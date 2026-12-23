@@ -74,6 +74,9 @@ class Colors():
         self.popup = (14 / 255, 32 / 255, 50 / 255, 0.98)
         self.overlay = (4 / 255, 10 / 255, 18 / 255, 0.72)
 
+        self.navigation = (8 / 255, 20 / 255, 33 / 255, 0.96)
+        self.gray_text = (190 / 255, 207 / 255, 220 / 255, 1)
+
         # Thin borders, information labels and empty parts of the bars
         self.border = (1, 1, 1, 0.16)
         self.pill = (1, 1, 1, 0.1)
@@ -122,6 +125,8 @@ ICON_BUTTON_SIZE = 0.08
 
 TOP_BAR_HEIGHT = 0.09
 BOTTOM_BAR_HEIGHT = 0.09
+NAVIGATION_BAR_HEIGHT = 0.085
+TABS_HEIGHT = 0.06
 BUTTON_BOTTOM_BAR_HEIGHT = 0.85
 HEADER_HEIGHT = 50
 SMALL_HEADER_HEIGHT = 35
@@ -130,6 +135,9 @@ CHARACTER_HEIGHT = 100
 MARGIN = 10
 SMALL_MARGIN = 8
 SKILL_HEIGHT = 30
+# Line with the trait or the fatigue, and complete description of the trait
+INFORMATION_HEIGHT = 20
+TRAIT_HEIGHT = 34
 MEDAL_HEIGHT = 45
 BUTTON_HEIGHT = 40
 BIG_BUTTON_HEIGHT = 65

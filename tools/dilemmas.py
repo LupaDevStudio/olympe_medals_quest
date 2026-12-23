@@ -1,0 +1,299 @@
+"""
+Module to handle the decisions that the user has to take between two events of the story.
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import random as rd
+
+### Local imports ###
+
+from tools.basic_tools import (
+    load_json_file
+)
+from tools.constants import (
+    TEXT,
+    USER_DATA
+)
+from tools.data_structures import (
+    clamp,
+    Athlete,
+    Game,
+    ILLNESS,
+    MAX_RIVALS_MALUS
+)
+from tools.olympe import (
+    check_event_conditions,
+    generate_athlete
+)
+from tools.path import (
+    PATH_DILEMMAS
+)
+
+#################
+### Constants ###
+#################
+
+DILEMMAS_DICT: dict[str, dict] = load_json_file(PATH_DILEMMAS)
+YEAR_BEGIN_DILEMMAS = 5
+PROBABILITY_DILEMMA = 0.3
+# Number of trimesters before the same dilemma can occur again
+TIME_BETWEEN_SAME_DILEMMA = 16
+# Effects displayed as percentages
+PERCENTAGE_EFFECTS = [
+    "fatigue", "athlete_fatigue", "experience_bonus", "rivals_malus", "research", "athlete_salary"]
+
+#################
+### Functions ###
+#################
+
+
+def check_dilemma_conditions(GAME: Game, dilemma_id: str) -> bool:
+    """
+    Check if a dilemma can be proposed to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    dilemma_id : str
+        Id of the dilemma.
+
+    Returns
+    -------
+    bool
+        True if all the conditions are satisfied and it has not been seen recently.
+    """
+    last_date = GAME.dilemmas_dates.get(dilemma_id)
+    if last_date is not None and GAME.date - last_date < TIME_BETWEEN_SAME_DILEMMA:
+        return False
+    return check_event_conditions(
+        GAME=GAME, conditions=DILEMMAS_DICT[dilemma_id]["conditions"])
+
+
+def choose_dilemma(GAME: Game) -> None:
+    """
+    Choose randomly a dilemma, only when the story is quiet.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    """
+    GAME.dilemma = {}
+    if GAME.year < YEAR_BEGIN_DILEMMAS or GAME.notifications_list != [] or \
+            GAME.get_main_action() != "plan" or rd.random() > PROBABILITY_DILEMMA:
+        return
+    possible_dilemmas = [
+        dilemma_id for dilemma_id in DILEMMAS_DICT
+        if check_dilemma_conditions(GAME=GAME, dilemma_id=dilemma_id)]
+    if possible_dilemmas == []:
+        return
+    # Prefer those that the user has never seen during the game
+    new_dilemmas = [
+        dilemma_id for dilemma_id in possible_dilemmas if dilemma_id not in GAME.dilemmas_dates]
+    begin_dilemma(GAME=GAME, dilemma_id=rd.choice(new_dilemmas or possible_dilemmas))
+
+
+def begin_dilemma(GAME: Game, dilemma_id: str) -> None:
+    """
+    Launch a dilemma and choose the athlete concerned.
+    """
+    athlete_id = ""
+    mode_athlete = DILEMMAS_DICT[dilemma_id].get("athlete")
+    if mode_athlete == "best":
+        athlete_id = max(GAME.team, key=lambda athlete: athlete.global_score).id
+    elif mode_athlete == "random":
+        athlete_id = rd.choice(GAME.team).id
+    GAME.dilemma = {"id": dilemma_id, "athlete_id": athlete_id}
+
+
+def get_dilemma_athlete(GAME: Game) -> Athlete | None:
+    return GAME.get_athlete_from_id(athlete_id=GAME.dilemma["athlete_id"])
+
+
+def add_athlete_name(GAME: Game, text: str) -> str:
+    """
+    Put the name of the athlete concerned by the dilemma in a text.
+    """
+    athlete = get_dilemma_athlete(GAME=GAME)
+    return text.replace("[NAME]", "" if athlete is None else athlete.full_name)
+
+
+def get_dilemma_text(GAME: Game) -> str:
+    return add_athlete_name(GAME=GAME, text=TEXT.dilemmas[GAME.dilemma["id"]]["text"])
+
+
+def get_choice_label(GAME: Game, choice_index: int) -> str:
+    return add_athlete_name(
+        GAME=GAME, text=TEXT.dilemmas[GAME.dilemma["id"]]["choices"][choice_index]["label"])
+
+
+def get_amount(GAME: Game, effect_id: str, value: float) -> float:
+    """
+    Adapt an effect to the size of the team, since the amounts of money increase with it.
+    """
+    if effect_id == "money":
+        return int(value * GAME.sports_complex.current_level)
+    return value
+
+
+def get_effects_text(GAME: Game, effects: dict) -> str:
+    """
+    Describe the consequences of a choice.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    effects : dict
+        Effects of the choice.
+
+    Returns
+    -------
+    str
+        Text to display.
+    """
+    list_effects = []
+    for effect_id, value in effects.items():
+        text: str = TEXT.dilemmas["effects"][effect_id]
+        value = get_amount(GAME=GAME, effect_id=effect_id, value=value)
+        if effect_id in PERCENTAGE_EFFECTS:
+            value = round(100 * value)
+        sign = "+" if value > 0 else "-"
+        if effect_id == "rivals_malus":
+            sign = "-"
+        number = TEXT.format_number(abs(value))
+        # The sign is always before the currency
+        list_effects.append(text.replace("$@", sign + "$" + number).replace("@", sign + number))
+    return ", ".join(list_effects) if list_effects != [] else TEXT.dilemmas["effects"]["nothing"]
+
+
+def get_choice_consequences(GAME: Game, choice: dict) -> str:
+    """
+    Describe all the possible consequences of a choice, with their probabilities.
+    """
+    if "probability" not in choice:
+        return get_effects_text(GAME=GAME, effects=choice["effects"])
+    probability = round(100 * choice["probability"])
+    percentage = " % : " if TEXT.language == "french" else "%: "
+    return "\n".join([
+        f"{chance}{percentage}{get_effects_text(GAME=GAME, effects=effects)}"
+        for chance, effects in (
+            (probability, choice["effects"]), (100 - probability, choice["failure"]))])
+
+
+def can_afford_choice(GAME: Game, choice: dict) -> bool:
+    """
+    Check that the team has enough money for a choice whose price is certain.
+    """
+    price = -get_amount(GAME=GAME, effect_id="money", value=choice["effects"].get("money", 0))
+    return price <= 0 or price <= GAME.money
+
+
+def add_talented_recruit(GAME: Game, bonus: float) -> None:
+    """
+    Add to the team an athlete better than the other ones.
+    """
+    athlete = generate_athlete(
+        GAME=GAME,
+        max_level=GAME.compute_average_level() + bonus,
+        main_sport=rd.choice(GAME.unlocked_sports),
+        recruit_price=0,
+        age=rd.randint(16, 21))
+    GAME.team.append(athlete)
+    GAME.update_athletes_bonus()
+
+
+def apply_dilemma_effects(GAME: Game, effects: dict, athlete: Athlete | None) -> None:
+    """
+    Apply the consequences of a choice on the game.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    effects : dict
+        Effects of the choice.
+    athlete : Athlete | None
+        Athlete concerned by the dilemma.
+    """
+    for effect_id, value in effects.items():
+        value = get_amount(GAME=GAME, effect_id=effect_id, value=value)
+        if effect_id == "money":
+            GAME.money += value
+        elif effect_id == "fatigue":
+            for member in GAME.team:
+                member.fatigue = clamp(member.fatigue + value)
+        elif effect_id == "reputation":
+            for member in GAME.team:
+                member.add_reputation(value)
+        elif effect_id == "experience_bonus":
+            GAME.experience_bonus += value
+            GAME.update_athletes_bonus()
+        elif effect_id == "rivals_malus":
+            GAME.rivals_malus = min(GAME.rivals_malus + value, MAX_RIVALS_MALUS)
+        elif effect_id == "cheating":
+            GAME.has_cheated = True
+        elif effect_id == "research":
+            GAME.progress_in_research(progress=value)
+        elif effect_id == "talent":
+            add_talented_recruit(GAME=GAME, bonus=value)
+        elif effect_id == "ill_athlete":
+            healthy_athletes = [member for member in GAME.team if not member.is_hurt]
+            if healthy_athletes != []:
+                GAME.hurt_athlete(
+                    athlete=rd.choice(healthy_athletes), health_type=ILLNESS, time_absent=value)
+        elif athlete is None or athlete not in GAME.team:
+            continue
+        elif effect_id == "athlete_fatigue":
+            athlete.fatigue = clamp(athlete.fatigue + value)
+        elif effect_id == "athlete_reputation":
+            athlete.add_reputation(value)
+        elif effect_id == "athlete_salary":
+            athlete.set_salary(salary=int(athlete.salary * (1 + value)))
+        elif effect_id == "athlete_leaves":
+            GAME.remove_from_team(athlete=athlete, new_team=GAME.fired_team)
+        else:
+            raise ValueError(f"Unknown effect of dilemma: {effect_id}")
+
+
+def solve_dilemma(GAME: Game, choice_index: int) -> str:
+    """
+    Apply the choice of the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    choice_index : int
+        Position of the choice.
+
+    Returns
+    -------
+    str
+        Text describing what happened.
+    """
+    dilemma_id = GAME.dilemma["id"]
+    choice = DILEMMAS_DICT[dilemma_id]["choices"][choice_index]
+    texts = TEXT.dilemmas[dilemma_id]["choices"][choice_index]
+    is_success = rd.random() < choice.get("probability", 1)
+    effects = choice["effects"] if is_success else choice["failure"]
+    text = texts["result"] if is_success else texts["failure"]
+
+    athlete = get_dilemma_athlete(GAME=GAME)
+    name = "" if athlete is None else athlete.full_name
+    # The effects are described before being applied, since they can change the team
+    text = text.replace("[NAME]", name)
+    if effects != {}:
+        text += "\n\n" + get_effects_text(GAME=GAME, effects=effects)
+    apply_dilemma_effects(GAME=GAME, effects=effects, athlete=athlete)
+
+    GAME.dilemmas_dates[dilemma_id] = GAME.date
+    GAME.dilemma = {}
+    USER_DATA.save_changes()
+    return text

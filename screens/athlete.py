@@ -16,10 +16,13 @@ from kivy.properties import (
 ### Local imports ###
 
 from lupa_libraries import (
+    AutoLabel,
     OlympeScreen,
+    StackCard,
     CharacterWithMainInfoFireLayout,
     SkillsCard,
-    MedalsCard
+    MedalsCard,
+    create_button_row
 )
 from tools.constants import (
     TEXT,
@@ -36,7 +39,12 @@ from tools.graphics import (
     CHARACTER_HEIGHT,
     BUTTON_HEIGHT,
     MEDAL_HEIGHT,
-    SKILL_HEIGHT
+    SKILL_HEIGHT,
+    COLORS,
+    FONTS_SIZES
+)
+from tools.path import (
+    PATH_TITLE_FONT
 )
 from tools.data_structures import (
     Athlete
@@ -56,6 +64,7 @@ class AthleteScreen(OlympeScreen):
     Class to manage the athlete screen of the game.
     """
 
+    navigation_id = "team"
     dict_type_screen = {
         SCREEN_TITLE_ICON: "team",
         SCREEN_BACK_ARROW: "backwards",
@@ -161,6 +170,34 @@ class AthleteScreen(OlympeScreen):
         )
         scrollview_layout.add_widget(self.main_info_card)
 
+        ### Schedule ###
+
+        if self.can_plan():
+            scrollview_layout.add_widget(create_button_row(
+                font_ratio=self.font_ratio,
+                list_buttons=[{
+                    "text": self.my_text["plan"],
+                    "release_function": self.go_to_schedule}]))
+
+        ### Trait ###
+
+        # The first athlete does not have any trait
+        if self.athlete.trait != "":
+            trait_card = StackCard(
+                font_ratio=self.font_ratio,
+                background_color=COLORS.card_in_card,
+                spacing=3*self.font_ratio)
+            trait_card.add_widget(AutoLabel(
+                text=self.my_text["trait"] + " : " + TEXT.traits[self.athlete.trait]["name"],
+                font_ratio=self.font_ratio,
+                label_font=PATH_TITLE_FONT,
+                label_size=FONTS_SIZES.button))
+            trait_card.add_widget(AutoLabel(
+                text=TEXT.traits[self.athlete.trait]["description"],
+                font_ratio=self.font_ratio,
+                color=COLORS.gray_text))
+            scrollview_layout.add_widget(trait_card)
+
         ### Skills ###
 
         height, athlete_skills = self.get_information_skills_card()
@@ -194,6 +231,15 @@ class AthleteScreen(OlympeScreen):
 
         else:
             self.medals_card = None
+
+    def can_plan(self) -> bool:
+        return "planification" in self.GAME.unlocked_modes and \
+            self.GAME.get_main_action() == "plan" and self.athlete in self.GAME.team
+
+    def go_to_schedule(self) -> None:
+        kwargs = {"athlete": self.athlete}
+        self.go_to_next_screen(
+            screen_name="schedule", current_dict_kwargs=kwargs, next_dict_kwargs=kwargs)
 
     def ask_fire_athlete(self):
         self.create_yes_no_popup(

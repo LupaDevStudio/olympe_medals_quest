@@ -1,0 +1,109 @@
+{
+    "talent_scout": {
+        "character": "hector", "image": "surprised",
+        "conditions": {"place_in_team": true},
+        "choices": [
+            {"effects": {"money": -12000, "talent": 0.12}},
+            {"probability": 0.5, "effects": {"talent": 0.12}, "failure": {}},
+            {"effects": {}}
+        ]
+    },
+    "midas_poaching": {
+        "character": "midas", "image": "neutral", "athlete": "best",
+        "conditions": {"min_number_athletes": 4},
+        "choices": [
+            {"effects": {"athlete_salary": 0.25, "athlete_reputation": 60}},
+            {"probability": 0.6, "effects": {"fatigue": -0.05}, "failure": {"athlete_leaves": true}},
+            {"effects": {"money": 50000, "athlete_leaves": true}}
+        ]
+    },
+    "daphne_training": {
+        "character": "daphne", "image": "happy",
+        "conditions": {"min_number_athletes": 3},
+        "choices": [
+            {"probability": 0.65, "effects": {"experience_bonus": 0.3}, "failure": {"fatigue": 0.15}},
+            {"effects": {"money": 8000}},
+            {"effects": {}}
+        ]
+    },
+    "narcisse_photo": {
+        "character": "narcisse", "image": "malicious", "athlete": "best",
+        "conditions": {"unlocked_characters": ["narcisse"], "min_number_athletes": 1},
+        "choices": [
+            {"probability": 0.6, "effects": {"money": 20000}, "failure": {"money": 20000, "athlete_reputation": -60}},
+            {"effects": {"athlete_reputation": 25, "athlete_fatigue": 0.1}},
+            {"effects": {}}
+        ]
+    },
+    "ariane_documentary": {
+        "character": "ariane", "image": "happy",
+        "conditions": {"unlocked_characters": ["ariane"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"reputation": 30, "fatigue": 0.1}},
+            {"effects": {"money": -5000, "reputation": 20}},
+            {"effects": {}}
+        ]
+    },
+    "diana_remedy": {
+        "character": "diana", "image": "happy_wink",
+        "conditions": {"unlocked_characters": ["diana"], "min_number_athletes": 1},
+        "choices": [
+            {"probability": 0.7, "effects": {"fatigue": -0.3}, "failure": {"ill_athlete": 1}},
+            {"effects": {"money": -4000, "fatigue": -0.15}},
+            {"effects": {}}
+        ]
+    },
+    "theresa_competition": {
+        "character": "theresa", "image": "neutral",
+        "conditions": {"min_room_level": ["canteen", 1], "min_number_athletes": 1},
+        "choices": [
+            {"effects": {"money": -6000, "fatigue": -0.1, "experience_bonus": 0.1}},
+            {"probability": 0.5, "effects": {"money": 15000}, "failure": {"fatigue": 0.05}}
+        ]
+    },
+    "simon_leak": {
+        "character": "simon", "image": "neutral",
+        "conditions": {"unlocked_characters": ["simon"], "min_number_athletes": 1},
+        "choices": [
+            {"effects": {"money": -10000}},
+            {"effects": {"fatigue": 0.1}},
+            {"probability": 0.5, "effects": {}, "failure": {"money": -20000}}
+        ]
+    },
+    "olympe_ceremony": {
+        "character": "olympe", "image": "happy",
+        "conditions": {"min_number_athletes": 2},
+        "choices": [
+            {"effects": {"money": 15000, "fatigue": 0.15}},
+            {"effects": {"money": 5000, "fatigue": 0.05}},
+            {"probability": 0.5, "effects": {"experience_bonus": 0.1}, "failure": {"money": -5000}}
+        ]
+    },
+    "athletes_quarrel": {
+        "character": "hector", "image": "sad", "athlete": "random",
+        "conditions": {"min_number_athletes": 3},
+        "choices": [
+            {"effects": {"athlete_fatigue": -0.2, "reputation": -10}},
+            {"probability": 0.6, "effects": {"experience_bonus": 0.15}, "failure": {"fatigue": 0.1}},
+            {"effects": {"money": -5000}}
+        ]
+    },
+    "narcisse_spy": {
+        "character": "narcisse", "image": "happy",
+        "conditions": {"seen_dialog": "narcisse_lobbying", "max_trimesters_before_fight": 6},
+        "choices": [
+            {"effects": {"money": -15000, "rivals_malus": 0.03, "cheating": true}},
+            {"probability": 0.5, "effects": {"money": 10000, "rivals_malus": 0.02, "cheating": true}, "failure": {"reputation": -50, "cheating": true}},
+            {"effects": {"reputation": 10}}
+        ]
+    },
+    "atlas_invitation": {
+        "character": "atlas", "image": "neutral",
+        "conditions": {"min_medals": 2, "researching_sport": true},
+        "choices": [
+            {"effects": {"money": -10000, "research": 0.15}},
+            {"probability": 0.4, "effects": {"research": 0.25}, "failure": {"reputation": -20}},
+            {"effects": {}}
+        ]
+    }
+}

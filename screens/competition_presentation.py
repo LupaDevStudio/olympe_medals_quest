@@ -30,8 +30,9 @@ from tools.constants import (
 from tools.path import (
     PATH_BACKGROUNDS
 )
-from tools.olympe import (
-    simulate_fight
+from tools.fight import (
+    simulate_fight,
+    start_fight
 )
 from tools import (
     music_mixer
@@ -62,8 +63,8 @@ class CompetitionPresentationScreen(OlympeScreen):
         self.can_skip = SHARED_DATA.dev_mode or self.GAME.current_edition > 1
         self.is_finished = False
 
-        # Compute the results while the text is displayed
-        simulate_fight(GAME=self.GAME)
+        # Pay the inscriptions and prepare the events
+        start_fight(GAME=self.GAME)
 
         self.dialog_frame_counter = -1
         self.dialog_content_list = TEXT.fight
@@ -152,6 +153,11 @@ class CompetitionPresentationScreen(OlympeScreen):
         Clock.unschedule(self.update_voice)
         Clock.unschedule(self.go_to_next_frame)
 
+        # Nobody to manage
+        if not any(self.GAME.selected_athletes_summer.values()):
+            simulate_fight(GAME=self.GAME)
+
         self.go_to_next_screen(
-            screen_name="competition_results"
+            screen_name="competition_event" if any(
+                self.GAME.selected_athletes_summer.values()) else "competition_results"
         )

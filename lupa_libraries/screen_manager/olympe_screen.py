@@ -24,9 +24,12 @@ from lupa_libraries.screen_manager import (
     ImprovedScreen
 )
 from lupa_libraries.custom_widgets import (
+    NavigationBar,
+    OlympeContentPopup,
     OlympeMessagePopup,
     OlympeYesNoPopup,
-    OlympeSpinnerPopup
+    OlympeSpinnerPopup,
+    SegmentedControl
 )
 from tools.constants import (
     SCREEN_MONEY_RIGHT,
@@ -40,13 +43,21 @@ from tools.constants import (
     SHARED_DATA
 )
 from tools.graphics import (
-    SCROLLVIEW_WIDTH
+    NAVIGATION_BAR_HEIGHT,
+    SCROLLVIEW_WIDTH,
+    TABS_HEIGHT,
+    TOP_BAR_HEIGHT
 )
 from tools.path import (
     PATH_ICONS
 )
 from tools.data_structures import (
     Game
+)
+from tools.navigation import (
+    NAVIGATION_ICONS,
+    get_navigation_menus,
+    is_menu_unlocked
 )
 
 #############
@@ -64,6 +75,17 @@ class OlympeScreen(ImprovedScreen):
     title_screen = StringProperty()
     title_icon_source = StringProperty()
     money_amount = NumericProperty()
+
+    # Item of the navigation bar selected on this screen, without any bar if it is empty
+    navigation_id: str = ""
+    # Other screens of the same part of the game, available with the tabs below the top bar
+    list_tabs: list[str] = []
+    navigation_bar = None
+    tabs = None
+
+    # Space available for the content, between the bars
+    content_y = NumericProperty(0.025)
+    content_height = NumericProperty(0.95 - TOP_BAR_HEIGHT)
     GAME = Game()
 
     def __init__(self, back_image_path=None, **kw):
@@ -149,6 +171,8 @@ class OlympeScreen(ImprovedScreen):
         if SCREEN_MONEY_RIGHT in self.dict_type_screen or SCREEN_SPEND_MONEY_RIGHT in self.dict_type_screen:
             self.money_amount = self.GAME.money
 
+        self.update_navigation()
+
         # Fill vertical scrollview if it exists
         if "scrollview_layout_vertical" in self.ids:
             self.fill_scrollview_vertical()
@@ -156,6 +180,70 @@ class OlympeScreen(ImprovedScreen):
         # Fill scrollview if it exists
         if "scrollview_layout" in self.ids:
             self.fill_scrollview()
+
+    ### Navigation ###
+
+    def update_navigation(self) -> None:
+        """
+        Display the navigation bar and the tabs with the menus already unlocked.
+        """
+        if self.navigation_id == "":
+            return
+
+        # Bar with the main parts of the game
+        if self.navigation_bar is None:
+            self.navigation_bar = NavigationBar(
+                size_hint=(1, NAVIGATION_BAR_HEIGHT),
+                pos_hint={"x": 0, "y": 0})
+            self.add_widget(self.navigation_bar)
+        self.navigation_bar.font_ratio = self.font_ratio
+        self.navigation_bar.build([{
+            "icon_source": PATH_ICONS + NAVIGATION_ICONS[screen_name] + ".png",
+            "text": TEXT.navigation[screen_name],
+            "is_selected": screen_name == self.navigation_id,
+            "badge": number_things,
+            "release_function": partial(self.go_to_menu, screen_name)
+        } for screen_name, number_things in get_navigation_menus(GAME=self.GAME).items()])
+
+        # Tabs with the menus of this part
+        list_tabs = [
+            screen_name for screen_name in self.list_tabs
+            if is_menu_unlocked(GAME=self.GAME, screen_name=screen_name)]
+        has_tabs = len(list_tabs) > 1
+        if self.tabs is not None:
+            self.remove_widget(self.tabs)
+            self.tabs = None
+        if has_tabs:
+            self.tabs = SegmentedControl(
+                size_hint=(SCROLLVIEW_WIDTH, TABS_HEIGHT * 0.8),
+                pos_hint={"center_x": 0.5, "top": 1 - TOP_BAR_HEIGHT - TABS_HEIGHT * 0.2},
+                font_ratio=self.font_ratio,
+                options=[(screen_name, TEXT.game[screen_name]) for screen_name in list_tabs],
+                selected_id=self.name,
+                select_function=self.go_to_menu)
+            self.add_widget(self.tabs)
+
+        margin = 0.015
+        self.content_y = NAVIGATION_BAR_HEIGHT + margin
+        self.content_height = 1 - TOP_BAR_HEIGHT - self.content_y - margin - \
+            (TABS_HEIGHT if has_tabs else 0)
+
+    def go_to_menu(self, screen_name: str) -> None:
+        if screen_name != self.name:
+            self.go_to_next_screen(screen_name=screen_name)
+
+    def press_back(self) -> bool:
+        """
+        Handle the back button of the phone.
+
+        Returns
+        -------
+        bool
+            False to close the application, True otherwise.
+        """
+        if SCREEN_BACK_ARROW in self.dict_type_screen:
+            self.ids.back_arrow.release_function()
+        return True
 
     def set_game(self):
         self.GAME = SHARED_DATA.GAME
@@ -233,6 +321,35 @@ class OlympeScreen(ImprovedScreen):
             popup_size_hint=popup_size_hint
         )
         popup.open()
+
+    def create_content_popup(self, title: str, list_widgets: list, popup_height: float = 0.8, **kwargs) -> OlympeContentPopup:
+        """
+        Open a popup with any widgets.
+
+        Parameters
+        ----------
+        title : str
+            Title of the popup.
+        list_widgets : list
+            Widgets to display one below the other.
+        popup_height : float, optional
+            Ratio of the height of the screen, by default 0.8
+        **kwargs
+            Texts and functions of the buttons.
+
+        Returns
+        -------
+        OlympeContentPopup
+            Popup opened.
+        """
+        popup = OlympeContentPopup(
+            title=title,
+            list_widgets=list_widgets,
+            font_ratio=self.font_ratio,
+            popup_size_hint=(SCROLLVIEW_WIDTH, popup_height),
+            **kwargs)
+        popup.open()
+        return popup
 
     def create_spinner_popup(self, code: str, confirm_function = lambda: 1 + 1, default_value = None, values = None, sort_values: bool = True):
         if values is None:

@@ -51,6 +51,8 @@ class MedalsScreen(OlympeScreen):
     Class to manage the medals screen of the game.
     """
 
+    navigation_id = "sports_menu"
+    list_tabs = ["sports_menu", "activities_menu", "medals"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "medals",
         SCREEN_BACK_ARROW : "game",

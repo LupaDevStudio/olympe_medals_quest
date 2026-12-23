@@ -23,7 +23,11 @@
         "unlocking": "Being unlocked",
         "new_sport": "New sport",
         "a_new_sport": "a new sport",
-        "retired": "Former athlete"
+        "retired": "Former athlete",
+        "later": "Later",
+        "all": "All",
+        "continue": "Continue",
+        "apply": "Apply"
     },
     "home": {
         "play": "Play"
@@ -35,7 +39,34 @@
         "medium": "Medium",
         "difficult": "Difficult",
         "load": "Load",
-        "information": "Year [YEAR] - Quarter [TRIMESTER]\nLast played: [DATE]"
+        "information": "Year [YEAR] - Quarter [TRIMESTER]\nLast played: [DATE]",
+        "heritage_title": "Your heritage",
+        "heritage_text": "You have already led Elysia to glory. Which heritage do you bring into this new game?",
+        "heritages": {
+            "money": {
+                "name": "War chest",
+                "description": "$30,000 from the start"
+            },
+            "experience": {
+                "name": "Proven method",
+                "description": "+10% experience for the whole team"
+            },
+            "network": {
+                "name": "Address book",
+                "description": "Sport negotiations 25% faster"
+            },
+            "none": {
+                "name": "None",
+                "description": "Start from scratch"
+            }
+        },
+        "difficulty_title": "New game",
+        "difficulties": {
+            "easy": "To follow the story at your own pace",
+            "medium": "The recommended experience",
+            "difficult": "Fearsome rivals and a tight budget"
+        },
+        "start": "Start"
     },
     "game": {
         "team": "Team",
@@ -52,7 +83,29 @@
         "fight_next_trimester": "FIGHT next quarter",
         "fight_in": "FIGHT in @ quarters",
         "hurt": "@ unavailable",
-        "tired": "@ exhausted"
+        "tired": "@ exhausted",
+        "talk_to": "Talk to @",
+        "talk_subtitle": "Someone would like to see you",
+        "talk_number": "@ conversations are waiting for you",
+        "solve_dilemma": "Make a decision",
+        "todo": "To do",
+        "all_good": "Everything is in order, you can plan the quarter.",
+        "resume_fight": "Resume the FIGHT",
+        "todo_dilemma": "@ is waiting for your answer",
+        "todo_hurt": "@ unavailable",
+        "todo_hurt_help": "See the state of the team",
+        "todo_tired": "@ exhausted",
+        "todo_tired_help": "Plan some rest in their schedule",
+        "todo_recruit": "Recruit an athlete",
+        "todo_recruit_help": "@ free place(s) in the team",
+        "todo_rooms": "Improve the facilities",
+        "todo_rooms_help": "@ purchase(s) within your means",
+        "todo_research": "Negotiate a new sport",
+        "todo_research_help": "No negotiation in progress",
+        "todo_offers": "Sponsor offers",
+        "todo_offers_help": "@ contract(s) to sign",
+        "todo_money": "Budget in the red",
+        "todo_money_help": "The planned expenses exceed your means"
     },
     "sports_complex": {
         "sports_category": "Category [CATEGORY] sports",
@@ -72,7 +125,12 @@
     },
     "planification": {
         "planification": "Planning",
-        "planning": "Schedule"
+        "planning": "Schedule",
+        "warning_title": "Before you confirm",
+        "warning_tired": "@: too tired at the end of the quarter",
+        "warning_injury": "@: €% risk of injury",
+        "warning_debt": "You will end the quarter with $@.",
+        "warning_question": "Confirm this quarter anyway?"
     },
     "schedule": {
         "progression": "Progress",
@@ -87,12 +145,21 @@
         "injury_risk": "Injury risk",
         "healing": "Speeds up recovery",
         "research": "Current research",
-        "rivals": "Level of the rivals"
+        "rivals": "Level of the rivals",
+        "three_times": "All 3 months",
+        "save_template": "Save"
     },
     "team": {
         "athlete": " athlete",
         "athletes": " athletes",
-        "recruit": "Recruit"
+        "recruit": "Recruit",
+        "sort": {
+            "level": "Level",
+            "fatigue": "Fatigue",
+            "salary": "Salary"
+        },
+        "fatigue": "Fatigue @%",
+        "available_in": "Unavailable"
     },
     "recruit": {
         "athlete": " athlete",
@@ -102,7 +169,9 @@
     },
     "athlete": {
         "fire": "Fire",
-        "fatigue": "Fatigue: @%"
+        "fatigue": "Fatigue: @%",
+        "trait": "Personality trait",
+        "plan": "Schedule"
     },
     "settings": {
         "language": "Language",
@@ -170,7 +239,20 @@
         "unselect": "Withdraw",
         "number_athletes": "@ / € athletes",
         "no_athlete": "None of your athletes practises this sport.",
-        "not_available": "Unavailable"
+        "not_available": "Unavailable",
+        "rivals": "Rivals",
+        "scout": "Study the rivals\n($@)",
+        "champions": "Favourites",
+        "no_champion": "No known champion in this sport.",
+        "rivals_level": "Level of the rivals",
+        "our_chances": "Your estimated chances",
+        "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
+        "scout_text": "For $@, Hector studies the rivals and estimates the chances of your athletes.",
+        "edition": "Edition @",
+        "launch_title": "Let the FIGHT begin!",
+        "launch_text": "Athletes registered: @\nTotal cost: $€\n\nThe registrations can no longer be changed.",
+        "years": "years old",
+        "auto": "Auto registration"
     },
     "stats": {
         "strength": "Strength",
@@ -825,6 +907,26 @@
         "retirement": {
             "title": "Retirement",
             "text": "From the age of 45, an athlete may decide to retire each year, with a probability that increases with age."
+        },
+        "objectives": {
+            "title": "Olympe's missions",
+            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Goals menu."
+        },
+        "contracts": {
+            "title": "Sponsor contracts",
+            "text": "Sponsors offer you contracts in the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
+        },
+        "event": {
+            "title": "The events of the FIGHT",
+            "text": "Each event is played in three rounds, and the points add up. Choose a tactic for your athletes before each round.\n\nCareful: regular result, and the athlete recovers.\nAll out: more points on average, but irregular, tiring and risky.\n\nTake risks when you are behind, and protect your lead when you are ahead!"
+        },
+        "traits": {
+            "title": "Character traits",
+            "text": "Each athlete has a character trait, with an advantage and a flaw. It is visible before the recruitment and on the page of the athlete.\n\nChoose your recruits according to their future role: a Tireless athlete copes with long trainings, a Competitor shines at the FIGHT."
+        },
+        "endless": {
+            "title": "Endless mode",
+            "text": "The story is over, but the FIGHT goes on! You can play for as long as you like. Your rivals will be stronger at each new edition.\n\nYou can also start a new game with a heritage of your choice."
         }
     },
     "popup": {
@@ -913,7 +1015,12 @@
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
         "achievement": "Achievement unlocked: [ACHIEVEMENT]",
-        "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY]."
+        "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY].",
+        "objective_done": "Mission of Olympe accomplished: [GOAL]. You earn $[MONEY]!",
+        "objectives_all_done": "All the missions are accomplished! Olympe adds a bonus of $[MONEY].",
+        "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
+        "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
+        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY]."
     },
     "achievements": {
         "first_medal": {
@@ -993,5 +1100,436 @@
         "Easy": "easy",
         "Medium": "medium",
         "Difficult": "difficult"
+    },
+    "traits": {
+        "party_animal": {
+            "name": "Party animal",
+            "description": "Reputation +30%, but fatigue +15%"
+        },
+        "perfectionist": {
+            "name": "Perfectionist",
+            "description": "Experience +15%, but fatigue +15%"
+        },
+        "crystal": {
+            "name": "Fragile talent",
+            "description": "Experience +20%, but injuries and illnesses +50%"
+        },
+        "tireless": {
+            "name": "Tireless",
+            "description": "Fatigue -20%, but experience -8%"
+        },
+        "competitor": {
+            "name": "Competitor",
+            "description": "Performance +4%, but salary +15%"
+        },
+        "anxious": {
+            "name": "Anxious",
+            "description": "Experience +10%, but performance -4%"
+        },
+        "greedy": {
+            "name": "Greedy",
+            "description": "Job and sponsor income +30%, but salary +20%"
+        },
+        "modest": {
+            "name": "Modest",
+            "description": "Salary -15%, but reputation -25%"
+        },
+        "showman": {
+            "name": "Flamboyant",
+            "description": "Reputation +25%, but very irregular performance"
+        },
+        "metronome": {
+            "name": "Metronome",
+            "description": "Very regular performance, but experience -5%"
+        },
+        "daredevil": {
+            "name": "Daredevil",
+            "description": "Performance +5%, but injuries and illnesses +50%"
+        },
+        "cautious": {
+            "name": "Cautious",
+            "description": "Injuries and illnesses -50%, but performance -2%"
+        }
+    },
+    "goals": {
+        "medals": {
+            "text": "Win @ medals at the FIGHT",
+            "one": "Win a medal at the FIGHT"
+        },
+        "gold": {
+            "text": "Win @ gold medals at the FIGHT",
+            "one": "Win a gold medal at the FIGHT"
+        },
+        "podiums": {
+            "text": "Reach the podium of a competition @ times",
+            "one": "Reach the podium of a competition"
+        },
+        "interviews": {
+            "text": "Give @ interviews or public statements",
+            "one": "Give an interview or a public statement"
+        },
+        "rooms": {
+            "text": "Improve the facilities @ times",
+            "one": "Buy or improve a room"
+        },
+        "sports": {
+            "text": "Get @ new sports accepted",
+            "one": "Get a new sport accepted"
+        },
+        "team_size": {
+            "text": "Have @ athletes in the team"
+        },
+        "money": {
+            "text": "Have $@ in the coffers"
+        },
+        "reputation": {
+            "text": "Have an athlete with a reputation of @"
+        },
+        "skill_rank": {
+            "text": "Reach rank @ in a skill"
+        },
+        "done": "Done!"
+    },
+    "objectives": {
+        "title": "Goals",
+        "missions": "Olympe's missions",
+        "reward": "Reward: $@ per mission",
+        "reward_all": "plus $@ for all three",
+        "no_mission": "Olympe will give you her first missions after your first FIGHT.",
+        "contracts": "Current contracts",
+        "offers": "Sponsor offers",
+        "no_contract": "No current contract.",
+        "no_offer": "No offer at the moment. The sponsors make new ones at the beginning of each year.",
+        "locked": "The sponsors are not interested in your team yet.",
+        "sign": "Sign",
+        "advance": "Advance: $@",
+        "bonus": "Bonus: $@",
+        "penalty": "Penalty: $@",
+        "time_left": "@ quarters left",
+        "time_left_one": "Last quarter!",
+        "duration": "Duration: @ quarters",
+        "number_contracts": "Contracts: @ / €",
+        "before_fight": "Before FIGHT no. @",
+        "sign_title": "Sign the contract",
+        "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
+    },
+    "plannings": {
+        "button": "Schedule templates",
+        "title": "Schedule templates",
+        "group": "For whom?",
+        "template": "Which schedule?",
+        "apply": "Apply",
+        "save": "Save this schedule",
+        "saved": "Saved!",
+        "custom": "My template @",
+        "applied": "Planning given to @ athlete(s). € could not follow it and keep their own.",
+        "applied_all": "New schedule given to @ athletes.",
+        "preview": "Athletes concerned: @\nCost: $€",
+        "preview_gain": "Athletes concerned: @\nIncome: $€",
+        "save_text": "This schedule is saved: you can give it to other athletes from the planning screen. The trainings will adapt to the sport of each athlete.",
+        "already_saved": "This schedule is already saved, or cannot suit other athletes.",
+        "groups": {
+            "all": "Whole team",
+            "fit": "Fit athletes",
+            "tired": "Tired athletes"
+        },
+        "templates": {
+            "auto": {
+                "name": "Automatic",
+                "description": "Training for the athletes in good shape, rest for the others"
+            },
+            "sport": {
+                "name": "Main sport",
+                "description": "Three trainings in the best sport"
+            },
+            "skills": {
+                "name": "Skills",
+                "description": "The weakest skills useful for the sport"
+            },
+            "balanced": {
+                "name": "Balanced",
+                "description": "Sport, skill and holidays"
+            },
+            "work": {
+                "name": "Work",
+                "description": "Three times the best paid job"
+            },
+            "interview": {
+                "name": "Fame",
+                "description": "Two interviews and holidays"
+            },
+            "rest": {
+                "name": "Rest",
+                "description": "Three periods of holidays"
+            }
+        },
+        "main_sport": "Main sport"
+    },
+    "competition_event": {
+        "round": "Round @ / €",
+        "before": "Choose your tactics",
+        "ranking": "Ranking",
+        "final": "Final ranking",
+        "play": "Start the round",
+        "next_event": "Next event",
+        "results": "Ceremony",
+        "skip": "Simulate the rest",
+        "points": "pts",
+        "injured": "Injured",
+        "exhausted": "Exhausted",
+        "effort": "Out of breath",
+        "fresh": "In shape",
+        "skip_title": "Simulate the rest",
+        "skip_text": "All the remaining events will be played with a balanced tactic. Do you want to continue?",
+        "tactics": {
+            "careful": "Careful",
+            "balanced": "Normal",
+            "risky": "All out"
+        },
+        "tactics_help": "Careful: slightly fewer points, but regular, and the athlete recovers.\nNormal: no particular effect.\nAll out: more points on average, but very irregular, exhausts the athlete and may cause an injury.",
+        "tired": "Tired",
+        "positions": [
+            "@st",
+            "@nd",
+            "@rd",
+            "@th"
+        ]
+    },
+    "dilemmas": {
+        "title": "A choice to make",
+        "effects": {
+            "nothing": "no consequence",
+            "money": "$@",
+            "fatigue": "@% fatigue for the team",
+            "reputation": "@ reputation for the team",
+            "experience_bonus": "@% experience this quarter",
+            "rivals_malus": "@% for the rivals at the FIGHT",
+            "cheating": "dishonest action",
+            "research": "@% for the sport in negotiation",
+            "talent": "a promising athlete joins the team",
+            "ill_athlete": "an athlete falls ill",
+            "athlete_fatigue": "@% fatigue for the athlete",
+            "athlete_reputation": "@ reputation for the athlete",
+            "athlete_salary": "@% salary for the athlete",
+            "athlete_leaves": "the athlete leaves the team"
+        },
+        "talent_scout": {
+            "text": "Phil, a young prodigy is training all alone behind the post office! I saw her jump over a van. A whole van! But her parents are asking for a bonus... What do we do?",
+            "choices": [
+                {
+                    "label": "Pay the bonus",
+                    "result": "The young recruit signs with Hector's favourite pen. He will never see it again."
+                },
+                {
+                    "label": "Negotiate",
+                    "result": "The parents accept, charmed by your past as a potter.",
+                    "failure": "The parents take offence and close the door. So does the van."
+                },
+                {
+                    "label": "Drop it",
+                    "result": "Hector sighs. \"It's always the same with me.\""
+                }
+            ]
+        },
+        "midas_poaching": {
+            "text": "Hello. Midas, coach of Hesperia. I am very interested in your [NAME]. At our place, the equipment works and there is heating. What would you say to an arrangement?",
+            "choices": [
+                {
+                    "label": "Give the athlete a raise",
+                    "result": "[NAME] stays with you, and the press praises this loyalty."
+                },
+                {
+                    "label": "Ignore him",
+                    "result": "[NAME] laughs in Midas' face and goes back to training.",
+                    "failure": "[NAME] left during the night, attracted by the heating."
+                },
+                {
+                    "label": "Accept his offer",
+                    "result": "Midas pays in cash. [NAME] is already sending you a postcard."
+                }
+            ]
+        },
+        "daphne_training": {
+            "text": "I am Daphne, advisor of Hesperia. Our two teams could train together. As friends, of course. You are not afraid of us, are you?",
+            "choices": [
+                {
+                    "label": "Take up the challenge",
+                    "result": "Your athletes wrote everything down, including what they should not have seen.",
+                    "failure": "The Hesperians mostly showed your team how to run to exhaustion."
+                },
+                {
+                    "label": "Sell tickets",
+                    "result": "A public training session, without contact and very profitable. Daphne is not delighted."
+                },
+                {
+                    "label": "Politely decline",
+                    "result": "Daphne smiles. \"I knew it.\""
+                }
+            ]
+        },
+        "narcisse_photo": {
+            "text": "My dear Phil, a magazine would pay a fortune for pictures of [NAME] waking up. It is art. Very well paid art.",
+            "choices": [
+                {
+                    "label": "Sell the pictures",
+                    "result": "The pictures are superb. Even the drool is photogenic.",
+                    "failure": "The pictures go around the island. [NAME] no longer speaks to you."
+                },
+                {
+                    "label": "Offer an official photo shoot",
+                    "result": "[NAME] poses for six hours. The result is very dignified."
+                },
+                {
+                    "label": "Refuse",
+                    "result": "Narcisse rolls his eyes. \"No vision.\""
+                }
+            ]
+        },
+        "ariane_documentary": {
+            "text": "Phil! I would like to shoot a documentary about your team. I would simply have to follow you everywhere with a camera. And a boom. And three spotlights.",
+            "choices": [
+                {
+                    "label": "Accept the shoot",
+                    "result": "The documentary moves the whole island. Your athletes spent two weeks under the spotlights."
+                },
+                {
+                    "label": "Pay for a film crew",
+                    "result": "A small, discreet crew does all the work. Your athletes did not notice anything."
+                },
+                {
+                    "label": "Another time",
+                    "result": "Ariane puts her boom away, a little disappointed."
+                }
+            ]
+        },
+        "diana_remedy": {
+            "text": "Phil! I invented a new potion against fatigue! It is pink, it makes bubbles and the laboratory mouse is still running. Since Tuesday. Shall we test it on your team?",
+            "choices": [
+                {
+                    "label": "Test the potion",
+                    "result": "The team has never been in such good shape. Everyone smells like strawberries.",
+                    "failure": "The potion had expired. On Tuesday, precisely."
+                },
+                {
+                    "label": "Pay for real vitamins",
+                    "result": "It is less fun, but Diana admits that it works."
+                },
+                {
+                    "label": "No thanks",
+                    "result": "Diana drinks the potion herself. She is fine. Well, she is fast."
+                }
+            ]
+        },
+        "theresa_competition": {
+            "text": "My dear, the contest for the best gratin of the island is on Sunday. Either I cook for your athletes, or I go and crush that pretentious Yolande. It is up to you.",
+            "choices": [
+                {
+                    "label": "A great feast for the team",
+                    "result": "Your athletes have never been so motivated, nor so heavy."
+                },
+                {
+                    "label": "Win the contest",
+                    "result": "Theresa wins first prize and shares the reward. Yolande is still crying.",
+                    "failure": "Theresa finishes second. The team eats cold gratin in deathly silence."
+                }
+            ]
+        },
+        "simon_leak": {
+            "text": "Boss. Roof. Leak.",
+            "choices": [
+                {
+                    "label": "Have the roof repaired",
+                    "result": "\"Done.\" Simon leaves. The roof is spotless."
+                },
+                {
+                    "label": "Put out some buckets",
+                    "result": "Your athletes zigzag between the buckets. It almost counts as training."
+                },
+                {
+                    "label": "Wait for good weather",
+                    "result": "The weather was good for three months. Simon said nothing, but he was surprised.",
+                    "failure": "The ceiling collapsed on the buckets that you had not put out."
+                }
+            ]
+        },
+        "olympe_ceremony": {
+            "text": "Phil! I am inaugurating a roundabout tomorrow. I need the best of the best to form a guard of honour! All day long! With flags! You agree, of course?",
+            "choices": [
+                {
+                    "label": "Bring the whole team",
+                    "result": "The ceremony lasts nine hours. Olympe cries with joy and opens the coffers."
+                },
+                {
+                    "label": "Send two volunteers",
+                    "result": "Olympe is satisfied. So is the roundabout."
+                },
+                {
+                    "label": "Give priority to training",
+                    "result": "Olympe admires your dedication and holds you up as an example.",
+                    "failure": "Olympe makes you pay for the unused flags."
+                }
+            ]
+        },
+        "athletes_quarrel": {
+            "text": "Phil, it is horrible! [NAME] accused the whole team of finishing the chocolate. Nobody is talking to anyone anymore. It is surely my fault.",
+            "choices": [
+                {
+                    "label": "Side with [NAME]",
+                    "result": "[NAME] smiles again. The others talk about it to the press."
+                },
+                {
+                    "label": "Organise a big discussion",
+                    "result": "Everyone cleared the air. The team is closer than ever.",
+                    "failure": "The discussion lasted all night, and the chocolate was never found."
+                },
+                {
+                    "label": "Buy more chocolate",
+                    "result": "The problem melts away at once. Hector confesses: it was him."
+                }
+            ]
+        },
+        "narcisse_spy": {
+            "text": "I happen to have the training notebooks of our rivals. Do not ask me how. We could study them, or lose them. Nobody would know.",
+            "choices": [
+                {
+                    "label": "Buy the notebooks",
+                    "result": "The rivals are still looking for their notebooks. You know all their weak points."
+                },
+                {
+                    "label": "Resell them secretly",
+                    "result": "The sale is a success, and the rivals are furious with each other.",
+                    "failure": "Ariane found out everything. The article makes the front page."
+                },
+                {
+                    "label": "Give them back",
+                    "result": "Narcisse is appalled. The rivals thank you publicly."
+                }
+            ]
+        },
+        "atlas_invitation": {
+            "text": "Dear Phil, the FIGHT committee is holding its annual dinner. New sports are often decided around the cheese. May I count on you?",
+            "choices": [
+                {
+                    "label": "Bring a nice gift",
+                    "result": "The committee is delighted. Your sport is mentioned from the starter."
+                },
+                {
+                    "label": "Improvise a speech",
+                    "result": "Your speech makes the whole committee laugh. Your sport is making great progress.",
+                    "failure": "You mistook Atlas for the waiter."
+                },
+                {
+                    "label": "Decline the invitation",
+                    "result": "Atlas understands. The cheese was good, apparently."
+                }
+            ]
+        }
+    },
+    "navigation": {
+        "game": "Home",
+        "team": "Team",
+        "sports_complex": "Facilities",
+        "sports_menu": "Sports",
+        "objectives": "Goals"
     }
 }

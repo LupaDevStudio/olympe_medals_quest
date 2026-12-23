@@ -13,8 +13,9 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
-    StringProperty,
-    BooleanProperty
+    BooleanProperty,
+    ListProperty,
+    StringProperty
 )
 from kivy.core.window import Window
 
@@ -35,11 +36,21 @@ from tools.graphics import (
     SCROLLVIEW_WIDTH,
     BIG_HEADER_HEIGHT,
     SKILL_HEIGHT,
+    INFORMATION_HEIGHT,
     MARGIN
 )
 from tools.data_structures import (
     Athlete
 )
+from tools.olympe import (
+    convert_ratio_to_percentage
+)
+
+#################
+### Constants ###
+#################
+
+MIN_ATHLETES_TO_SORT = 4
 
 #############
 ### Class ###
@@ -51,6 +62,8 @@ class TeamScreen(OlympeScreen):
     Class to manage the team screen of the game.
     """
 
+    navigation_id = "team"
+    list_tabs = ["team", "recruit"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "team",
         SCREEN_BACK_ARROW : "game",
@@ -58,15 +71,16 @@ class TeamScreen(OlympeScreen):
     }
     team_title = StringProperty()
     grid_view = BooleanProperty(False) # detailed view by default
-    recruit_label = StringProperty()
-    has_unlocked_recruit = BooleanProperty(False)
+    sort_options = ListProperty([])
+    sort_key = StringProperty("level")
+    can_sort = BooleanProperty(False)
 
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.team
 
-        self.recruit_label = my_text["recruit"]
-        self.has_unlocked_recruit = "recruit" in self.GAME.unlocked_modes
+        self.can_sort = self.GAME.number_athletes >= MIN_ATHLETES_TO_SORT
+        self.sort_options = list(my_text["sort"].items())
 
         number_athletes_current = self.GAME.number_athletes
         if number_athletes_current <= 1:
@@ -76,11 +90,47 @@ class TeamScreen(OlympeScreen):
             self.team_title = str(number_athletes_current) + " / " + str(
                 self.GAME.max_athletes) + my_text["athletes"]
 
+    def get_sorted_team(self) -> list[Athlete]:
+        """
+        Sort the athletes with the best, the most tired or the most expensive ones first.
+        """
+        if self.sort_key == "level":
+            def get_value(athlete: Athlete) -> float:
+                return max((
+                    skill["points"] for skill in athlete.get_best_sports().values()), default=0)
+        elif self.sort_key == "fatigue":
+            def get_value(athlete: Athlete) -> float:
+                return athlete.fatigue
+        else:
+            def get_value(athlete: Athlete) -> float:
+                return athlete.salary
+        return sorted(self.GAME.team, key=get_value, reverse=True)
+
+    def sort_team(self, sort_key: str) -> None:
+        self.sort_key = sort_key
+        self.ids.scrollview_layout.reset_scrollview()
+        self.fill_scrollview()
+
+    def get_information(self, athlete: Athlete) -> str:
+        """
+        Get the line summarizing the state and the trait of an athlete.
+        """
+        list_information = []
+        # The first athlete does not have any trait
+        if athlete.trait != "":
+            list_information.append(TEXT.traits[athlete.trait]["name"])
+        if athlete.is_hurt:
+            list_information.insert(0, TEXT.team["available_in"])
+        elif "fatigue" in self.GAME.unlocked_modes:
+            list_information.insert(0, TEXT.team["fatigue"].replace(
+                "@", convert_ratio_to_percentage(athlete.fatigue)))
+        return "  -  ".join(list_information)
+
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
         athlete: Athlete
-        for athlete in self.GAME.team:
+        for athlete in self.get_sorted_team():
 
             # Display the characters in a grid
             if self.grid_view:
@@ -102,13 +152,14 @@ class TeamScreen(OlympeScreen):
             else:
                 skills_dict = athlete.get_best_sports()
                 height = self.font_ratio * (
-                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2) 
+                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
 
                 athlete_button = CharacterInfoWithMainSportsLayout(
                     image_source=athlete.image,
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
+                    information=self.get_information(athlete=athlete),
                     skills_dict=skills_dict,
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),
@@ -130,6 +181,3 @@ class TeamScreen(OlympeScreen):
             screen_name="athlete",
             next_dict_kwargs={"athlete": athlete}
         )
-
-    def go_to_recruit(self):
-        self.go_to_next_screen(screen_name="recruit")

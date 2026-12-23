@@ -21,13 +21,15 @@ from tools.constants import (
 from tools.data_structures import (
     Game
 )
+from tools.fight import (
+    finish_fight,
+    simulate_fight
+)
 from tools.olympe import (
     finish_dialog,
-    finish_fight,
     generate_and_add_first_athlete,
     get_events_dict,
-    launch_new_phase,
-    simulate_fight
+    launch_new_phase
 )
 
 #################

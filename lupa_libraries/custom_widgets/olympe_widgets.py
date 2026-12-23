@@ -50,6 +50,8 @@ from tools.graphics import (
     BIG_HEADER_HEIGHT,
     CHARACTER_HEIGHT,
     SKILL_HEIGHT,
+    INFORMATION_HEIGHT,
+    TRAIT_HEIGHT,
     MARGIN,
     BUTTON_HEIGHT,
     RADIUS_SMALL,
@@ -514,6 +516,8 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
+    # Line at the bottom of the card, for the trait or the fatigue
+    information = StringProperty()
     foldable_mode = BooleanProperty(False)
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
@@ -545,7 +549,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             skills_dict=self.skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=MARGIN * self.font_ratio,
+            y=(MARGIN + (INFORMATION_HEIGHT if self.information != "" else 0)) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )
@@ -729,12 +733,14 @@ class RecruitCard(RelativeLayout):
             
             athlete_skills = self.athlete.get_best_sports()
             height = self.font_ratio * (
-                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2)
+                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
             self.reduced_recruit_card = CharacterInfoWithMainSportsLayout(
                     image_source=self.athlete.image,
                     is_hurt=self.athlete.is_hurt,
                     title_card=self.athlete.first_name + "\n" + self.athlete.name,
                     salary=self.athlete.salary,
+                    information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
+                    "  -  " + TEXT.traits[self.athlete.trait]["name"],
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
                     size_hint=(1, None),
@@ -752,10 +758,10 @@ class RecruitCard(RelativeLayout):
             athlete_skills = self.athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + TRAIT_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
             else:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT + TRAIT_HEIGHT)
 
             self.complete_recruit_card = CompleteRecruitCard(
                 image_source=self.athlete.image,
@@ -766,6 +772,8 @@ class RecruitCard(RelativeLayout):
                 title_card=self.athlete.full_name,
                 salary=self.athlete.salary,
                 age=TEXT.general["age"].replace("@", str(self.athlete.age)),
+                trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
+                TEXT.traits[self.athlete.trait]["description"],
                 reputation=TEXT.general["reputation"].replace(
                     "@", str(int(self.athlete.reputation))),
                 recruit_price=self.athlete.recruit_price,
@@ -790,6 +798,7 @@ class CompleteRecruitCard(RelativeLayout):
     title_card = StringProperty()
     image_source = StringProperty()
     age = StringProperty()
+    trait = StringProperty()
     reputation = StringProperty()
     reputation_unlocked = BooleanProperty(True)
     salary = NumericProperty()
@@ -826,7 +835,7 @@ class CompleteRecruitCard(RelativeLayout):
             skills_dict=self.skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=(MARGIN * 2 + self.recruit_button_height) * self.font_ratio,
+            y=(MARGIN * 2 + self.recruit_button_height + TRAIT_HEIGHT) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )

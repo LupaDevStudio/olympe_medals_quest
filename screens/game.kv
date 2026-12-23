@@ -6,7 +6,7 @@
 
     OlympeCard:
         pos_hint: {"center_x": 0.5, "top": 0.975-TOP_BAR_HEIGHT}
-        size_hint: (0.9, 0.12)
+        size_hint: (SCROLLVIEW_WIDTH, 0.12)
         font_ratio: root.font_ratio
 
         FramedImage:
@@ -79,40 +79,31 @@
             valign: "middle"
             color: COLORS.red_expense
 
-    ### List of actions allowed ###
+    ### Things to do and progress ###
 
-    GridLayout:
-        id: grid_layout
-        cols: 2
-        pos_hint: {"center_x": 0.5, "y": 0.3}
-        spacing: 0.05*root.width
-        padding: 0.05*root.width
+    CustomScrollview:
+        size_hint: (SCROLLVIEW_WIDTH, root.content_height - 0.12 - 0.015 - 0.085)
+        pos_hint: {"center_x": 0.5, "y": root.content_y + 0.085}
+        bar_width: 4*root.font_ratio
+        bar_color: COLORS.blue_olympe
+        bar_inactive_color: COLORS.transparent
+        do_scroll_x: False
 
-    ### Characters ###
-
-    CharacterButtonWithIcon:
-        id: notification_button
-        icon_mode: True
-        icon_flashing_mode: True
-        size_hint: (None, 0.15)
-        width: self.height
-        pos_hint: {"center_x": 0.5, "y": 0.15}
-        size_hint_character: (None, 1)
-        font_ratio: root.font_ratio
-        release_function: root.launch_dialog
-        opacity: 0 if root.notifications_list == [] else 1
-        disable_button: root.notifications_list == []
+        MyScrollViewLayout:
+            id: scrollview_layout
+            cols: 1
+            spacing: (10*root.font_ratio, 8*root.font_ratio)
+            padding: (0, 5*root.font_ratio, 0, 5*root.font_ratio)
 
     ### Main action button ###
 
     PressedButton:
-        text: root.launch_main_action_label if root.planification_unlocked else "???"
-        size_hint: (0.7, 0.07)
-        pos_hint: {"center_x": 0.5, "y": 0.04}
+        text: root.launch_main_action_label
+        size_hint: (SCROLLVIEW_WIDTH, 0.07)
+        pos_hint: {"center_x": 0.5, "y": root.content_y}
         font_ratio: root.font_ratio
         font_size: FONTS_SIZES.big_button
         background_color: COLORS.gold
         pressed_color: COLORS.gold_pressed
         font_color: COLORS.dark_blue
-        disable_button: root.notifications_list != [] or not root.planification_unlocked
         release_function: root.launch_main_action

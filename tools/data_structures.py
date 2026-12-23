@@ -18,6 +18,7 @@ from typing import Literal
 import uuid
 from datetime import datetime
 import time
+import zlib
 import random as rd
 
 ### Local imports ###
@@ -33,7 +34,8 @@ from tools.path import (
     PATH_ACTIVITIES,
     PATH_SPORTS_COMPLEX_DICT,
     PATH_ROOMS_DICT,
-    PATH_EVENTS
+    PATH_EVENTS,
+    PATH_TRAITS
 )
 from tools.basic_tools import (
     load_json_file,
@@ -51,6 +53,9 @@ PRECISION = "precision"
 CHARM = "charm"
 
 COUNTRY_NAME = "our_country"
+
+# Character traits with a bonus and a flaw, associating each effect with its relative variation
+TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
 
 # Fatigue from which the athletes look tired on their portrait
 MIN_FATIGUE_TIRED_PORTRAIT = 0.7
@@ -129,6 +134,8 @@ FACTOR_RIVALS_DIFFICULTY = {
 }
 # The other countries discover the first sport during the first edition
 FACTOR_RIVALS_FIRST_EDITION = 0.7
+# Reinforcement of the rivals for each edition after the end of the story
+FACTOR_RIVALS_ENDLESS = 0.04
 # Weakening of the rivals caused by the secret activities
 MAX_RIVALS_MALUS = 0.15
 PROBABILITY_SCANDAL = 0.15
@@ -151,6 +158,12 @@ COUNTRIES_STRENGTH = {
     "stygia": 1.06,
     "thanatara": 1.03
 }
+
+### New game after an ending ###
+
+HERITAGE_MONEY = 30000
+HERITAGE_EXPERIENCE = 0.1
+HERITAGE_NETWORK = 1.25
 
 ### Performance ###
 
@@ -670,6 +683,10 @@ class InterviewActivity(Activity):
         # The more the athlete is famous, the harder it is to become even more famous
         return round(gain_reputation * (1 - reputation_ratio), 1)
 
+    def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
+        super().apply_activity(athlete, game, activity_pos_in_planning)
+        game.increase_counter("interviews")
+
 
 class SponsorActivity(Activity):
     """
@@ -682,7 +699,7 @@ class SponsorActivity(Activity):
         self.category = "press"
 
     def get_gain(self, athlete: "Athlete", activity_pos_in_planning: int) -> int:
-        return int(FACTOR_SPONSOR_REPUTATION * athlete.reputation)
+        return int(FACTOR_SPONSOR_REPUTATION * athlete.reputation * athlete.get_trait_factor("money"))
 
 
 class JobActivity(Activity):
@@ -710,15 +727,16 @@ class JobActivity(Activity):
         return athlete.stats[self.stat]["points"] >= self.condition
 
     def get_gain(self, athlete: "Athlete", activity_pos_in_planning: int) -> int:
+        trait_factor = athlete.get_trait_factor("money")
         if self.stat is None:
-            return self.gain
+            return int(self.gain * trait_factor)
 
         current_skills = self.compute_virtual_progress_previous_activities(
             athlete=athlete,
             activity_pos_in_planning=activity_pos_in_planning
         )
         variable_part = self.gain * current_skills["stats"][self.stat] / MAX_XP
-        return self.gain + int(variable_part)
+        return int((self.gain + variable_part) * trait_factor)
 
     def get_gain_stats(self, athlete: "Athlete", activity_pos_in_planning: int) -> dict[str, float]:
         if self.stat is None:
@@ -760,6 +778,7 @@ class TribuneActivity(Activity):
 
     def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
         super().apply_activity(athlete, game, activity_pos_in_planning)
+        game.increase_counter("interviews")
         game.progress_in_research(
             progress=self.gain_research_in_sport(game=game))
 
@@ -863,6 +882,7 @@ class CompetitionActivity(Activity):
         if result in RATIO_REPUTATION_POSITION:
             athlete.add_reputation(
                 REPUTATION_COMPETITION[self.category_sport] * RATIO_REPUTATION_POSITION[result])
+            game.increase_counter("podiums")
         else:
             athlete.add_reputation(-REPUTATION_LOST_DEFEAT)
 
@@ -1101,6 +1121,10 @@ class Athlete():
     stats: dict[str, dict]
     sports: dict[str, dict]
     current_planning: list[str]
+    # Planning to restore once the athlete is healed
+    previous_planning: list[str]
+    # Id of the character trait, empty if the athlete does not have any
+    trait: str
 
     @ property
     def full_name(self) -> str:
@@ -1206,14 +1230,37 @@ class Athlete():
             if key in DEFAULT_STATS_DICT}
         self.sports = dict_to_load.get("sports", {})
 
+        self.trait = dict_to_load.get("trait")
+        if self.trait is None:
+            # Always give the same trait to the athletes of the old saves
+            self.trait = list(TRAITS)[zlib.crc32(self.id.encode()) % len(TRAITS)]
+
         # Bonus given by the rooms and the events, updated by the game
         self.fatigue_factor = 1
         self.experience_factor = 1
 
+        self.previous_planning = dict_to_load.get("previous_planning", [])
         self.current_planning = dict_to_load.get("current_planning", [])
         if len(self.current_planning) != NUMBER_ACTIVITIES_PER_TRIMESTER or any(
                 activity_id not in ACTIVITIES for activity_id in self.current_planning):
             self.current_planning = self.generate_default_planning()
+
+    def get_trait_factor(self, effect_id: str) -> float:
+        """
+        Get the multiplier given by the character trait.
+
+        Parameters
+        ----------
+        effect_id : str
+            "experience", "fatigue", "health_risk", "reputation", "fight", "deviation",
+            "salary" or "money".
+
+        Returns
+        -------
+        float
+            Multiplier, 1 if the trait has no influence.
+        """
+        return 1 + TRAITS.get(self.trait, {}).get(effect_id, 0)
 
     def generate_default_planning(self) -> list[str]:
         """
@@ -1290,6 +1337,8 @@ class Athlete():
             self.sports[sport_id]["points"] + points, max_value=MAX_XP)
 
     def add_reputation(self, reputation: float) -> None:
+        if reputation > 0:
+            reputation *= self.get_trait_factor("reputation")
         self.reputation = clamp(
             self.reputation + reputation, max_value=MAX_REPUTATION)
 
@@ -1312,10 +1361,17 @@ class Athlete():
             "type_injury": type_injury,
             "time_absent": time_absent
         }
+        # The planning is given back to the athlete once healed
+        if self.previous_planning == []:
+            self.previous_planning = list(self.current_planning)
         self.current_planning = self.generate_default_planning()
 
     def heal(self) -> None:
         self.health = copy.deepcopy(DEFAULT_HEALTH_DICT)
+        if self.previous_planning != [] and all(
+                activity_id in ACTIVITIES for activity_id in self.previous_planning):
+            self.current_planning = self.previous_planning
+        self.previous_planning = []
 
     def reduce_time_absent(self) -> None:
         if self.is_hurt:
@@ -1341,10 +1397,12 @@ class Athlete():
         """
         injury_risk = self.injury_risk if injury_risk is None else injury_risk
         fatigue = self.fatigue if fatigue is None else fatigue
-        return injury_risk * (0.5 + fatigue) * FACTOR_PROBABILITY_INJURY
+        return injury_risk * (0.5 + fatigue) * FACTOR_PROBABILITY_INJURY * \
+            self.get_trait_factor("health_risk")
 
     def get_probability_illness(self) -> float:
-        return BASE_PROBABILITY_ILLNESS + self.fatigue * FATIGUE_PROBABILITY_ILLNESS
+        return (BASE_PROBABILITY_ILLNESS + self.fatigue * FATIGUE_PROBABILITY_ILLNESS) * \
+            self.get_trait_factor("health_risk")
 
     def compute_performance(self, sport_id: str, with_random: bool = True) -> float:
         """
@@ -1368,8 +1426,10 @@ class Athlete():
             WEIGHT_SPORT_PERFORMANCE * self.sports[sport_id]["points"] +
             WEIGHT_STATS_PERFORMANCE * average_stats) / MAX_XP
         performance *= 1 - FATIGUE_PERFORMANCE_FACTOR * self.fatigue
+        performance *= self.get_trait_factor("fight")
         if with_random:
-            performance *= rd.gauss(1, RANDOM_PERFORMANCE_DEVIATION)
+            performance *= rd.gauss(
+                1, RANDOM_PERFORMANCE_DEVIATION * self.get_trait_factor("deviation"))
         return performance
 
     def get_best_sports(self, number_sports: int = 2):
@@ -1485,7 +1545,9 @@ class Athlete():
             "reputation": self.reputation,
             "stats": self.stats,
             "sports": self.sports,
-            "current_planning": [activity_id for activity_id in self.current_planning]
+            "current_planning": [activity_id for activity_id in self.current_planning],
+            "previous_planning": self.previous_planning,
+            "trait": self.trait
         }
 
 
@@ -1714,6 +1776,32 @@ class Game():
     # Number of the trimester when each dialog has been seen
     dialogs_dates: dict[str, int]
     ending: Literal["", "olympe", "ariane"]
+    # Edition of the FIGHT when the ending has been reached, 0 before
+    ending_edition: int
+    # Bonus chosen at the beginning of the game after having finished another one
+    heritage: Literal["", "money", "experience", "network"]
+    # Number of times each kind of event occured, used by the goals
+    counters: dict[str, int]
+    # Missions given by Olympe until the next FIGHT
+    objectives: list[dict]
+    objectives_edition: int
+    # Contracts proposed by the sponsors, then those accepted
+    sponsor_offers: list[dict]
+    contracts: list[dict]
+    # Decision waiting for an answer, with the "id" and the "athlete_id"
+    dilemma: dict
+    # Number of the trimester when each dilemma has been solved
+    dilemmas_dates: dict[str, int]
+    # Plannings saved by the user, with the generic names of the activities
+    planning_templates: list[list[str]]
+    # Best rivals of the previous editions for each sport, with their "athlete" and "medals"
+    champions: dict[str, list[dict]]
+    # Ids of the rivals taking part in the next FIGHT for each sport
+    fight_rivals: dict[str, list[str]]
+    # Sports whose rivals have been studied before the FIGHT
+    scouted_sports: list[str]
+    # Progress of the events of the current FIGHT
+    fight_state: dict[str, dict]
 
     @property
     def unlocked_sports(self) -> list[str]:
@@ -1818,6 +1906,23 @@ class Game():
         self.notifications_data = dict_to_load.get("notifications_data", {})
         self.dialogs_dates = dict_to_load.get("dialogs_dates", {})
         self.ending = dict_to_load.get("ending", "")
+        self.ending_edition = dict_to_load.get("ending_edition", 0)
+        if self.ending != "" and self.ending_edition == 0:
+            # Finished with an old version of the game
+            self.ending_edition = self.current_edition
+        self.heritage = dict_to_load.get("heritage", "")
+        self.counters = dict_to_load.get("counters", {})
+        self.objectives = dict_to_load.get("objectives", [])
+        self.objectives_edition = dict_to_load.get("objectives_edition", 0)
+        self.sponsor_offers = dict_to_load.get("sponsor_offers", [])
+        self.contracts = dict_to_load.get("contracts", [])
+        self.dilemma = dict_to_load.get("dilemma", {})
+        self.dilemmas_dates = dict_to_load.get("dilemmas_dates", {})
+        self.planning_templates = dict_to_load.get("planning_templates", [])
+        self.champions = dict_to_load.get("champions", {})
+        self.fight_rivals = dict_to_load.get("fight_rivals", {})
+        self.scouted_sports = dict_to_load.get("scouted_sports", [])
+        self.fight_state = dict_to_load.get("fight_state", {})
         self.first_sport = dict_to_load.get("first_sport", "")
         if self.first_sport == "":
             self.first_sport = self.generate_first_sport()
@@ -1862,6 +1967,9 @@ class Game():
         self.trimester_report.append(
             {"code": code, "parameters": parameters})
 
+    def increase_counter(self, counter_id: str) -> None:
+        self.counters[counter_id] = self.counters.get(counter_id, 0) + 1
+
     def is_room_introduced(self, room_id: str) -> bool:
         dialog_id = DIALOGS_UNLOCKING_ROOMS.get(room_id)
         return dialog_id is None or dialog_id in self.seen_dialogs
@@ -1897,9 +2005,11 @@ class Game():
         Give to the athletes of the team the bonus of the rooms and of the events.
         """
         for athlete in self.team:
-            athlete.fatigue_factor = 1 - self.get_room_effect("less_fatigue")
-            athlete.experience_factor = 1 + self.get_room_effect(
-                "more_experience") + self.experience_bonus
+            athlete.fatigue_factor = athlete.get_trait_factor("fatigue") * (
+                1 - self.get_room_effect("less_fatigue"))
+            athlete.experience_factor = athlete.get_trait_factor("experience") * (
+                1 + self.get_room_effect("more_experience") + self.experience_bonus +
+                (HERITAGE_EXPERIENCE if self.heritage == "experience" else 0))
 
     def get_unlocked_activities_from_category(self, category: str, god_mode: bool = False) -> list[str]:
         if god_mode:
@@ -2164,7 +2274,8 @@ class Game():
         if researching_sport_id is not None:
             category = SPORTS[researching_sport_id].category
             self.progress_in_research(
-                progress=1/TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1))
+                progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) /
+                TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1))
 
         # Update the stats of the athletes according to their age and health
         for athlete in self.team:
@@ -2445,7 +2556,21 @@ class Game():
             "pending_tutorials": self.pending_tutorials,
             "notifications_data": self.notifications_data,
             "dialogs_dates": self.dialogs_dates,
-            "ending": self.ending
+            "ending": self.ending,
+            "ending_edition": self.ending_edition,
+            "heritage": self.heritage,
+            "counters": self.counters,
+            "objectives": self.objectives,
+            "objectives_edition": self.objectives_edition,
+            "sponsor_offers": self.sponsor_offers,
+            "contracts": self.contracts,
+            "dilemma": self.dilemma,
+            "dilemmas_dates": self.dilemmas_dates,
+            "planning_templates": self.planning_templates,
+            "champions": self.champions,
+            "fight_rivals": self.fight_rivals,
+            "scouted_sports": self.scouted_sports,
+            "fight_state": self.fight_state
         }
 
 
@@ -2481,10 +2606,19 @@ class UserData():
         else:
             return self.game_3
 
-    def start_new_game(self, difficulty: Literal["easy", "medium", "difficult"]) -> int:
-        new_game = Game(
-            dict_to_load={"difficulty": difficulty}
-        )
+    @property
+    def has_heritage(self) -> bool:
+        """
+        Whether the user has already finished a game and deserves a bonus in the next ones.
+        """
+        return "olympe_ending" in self.achievements or "ariane_ending" in self.achievements
+
+    def start_new_game(self, difficulty: Literal["easy", "medium", "difficult"], heritage: str = "") -> int:
+        new_game = Game(dict_to_load={
+            "difficulty": difficulty,
+            "heritage": heritage,
+            "money": HERITAGE_MONEY if heritage == "money" else 0
+        })
 
         if self.game_1 is None:
             self.game_1 = new_game

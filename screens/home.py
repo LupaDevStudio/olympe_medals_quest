@@ -85,3 +85,7 @@ class HomeScreen(OlympeScreen):
 
     def go_to_settings(self):
         self.go_to_next_screen(screen_name="settings")
+
+    def press_back(self) -> bool:
+        # The application is closed from the title screen
+        return False

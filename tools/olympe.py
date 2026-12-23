@@ -31,7 +31,6 @@ from tools.data_structures import (
     generate_learning_rates,
     Activity,
     Athlete,
-    Country,
     Game,
     Sport,
     LearnSportActivity,
@@ -43,21 +42,24 @@ from tools.data_structures import (
     DEFAULT_STAT_DICT,
     EVENTS_DICT,
     FACTOR_RIVALS_DIFFICULTY,
+    FACTOR_RIVALS_ENDLESS,
     FACTOR_RIVALS_FIRST_EDITION,
-    FATIGUE_FIGHT,
     LEVELS_RIVALS_FIGHT,
     MAX_XP,
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
     MIN_LEVEL_BI_SPECIALIST,
-    NUMBER_RIVALS,
-    RATIO_REPUTATION_POSITION,
-    REPUTATION_FIGHT,
-    REWARD_FIGHT,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
+    TRAITS,
     MAX_REPUTATION,
     COUNTRY_NAME
+)
+from tools.goals import (
+    begin_sponsors,
+    get_goal_text,
+    update_contracts,
+    update_objectives
 )
 from tools.path import (
     PATH_COUNTRIES,
@@ -67,14 +69,6 @@ from tools.path import (
 #################
 ### Constants ###
 #################
-
-### Medals ###
-
-TYPES_MEDALS = {
-    1: "gold",
-    2: "silver",
-    3: "bronze"
-}
 
 ### Countries ###
 
@@ -128,7 +122,7 @@ def compute_salary(athlete: Athlete, game_difficulty: Literal["easy", "medium", 
     score_athlete = athlete.global_score_for_salary
     salary = base_salary + ((arithmetic_factor_salary * score_athlete) ** geometric_factor_salary)*1000
 
-    return int(salary)
+    return int(salary * athlete.get_trait_factor("salary"))
 
 def get_health_string(athlete: Athlete) -> str:
     is_hurt = athlete.is_hurt
@@ -175,9 +169,7 @@ def format_money(money: int) -> str:
     """
     Separate the thousands of an amount of money according to the language.
     """
-    text = f"{money:,}"
-    # Non-breaking space, to keep the amount on one line
-    return text.replace(",", "\u00a0") if TEXT.language == "french" else text
+    return TEXT.format_number(money)
 
 def get_report_text(GAME: Game) -> str:
     """
@@ -205,6 +197,8 @@ def get_report_text(GAME: Game) -> str:
                 value = TEXT.achievements[value]["name"]
             elif key == "MONEY":
                 value = format_money(value)
+            elif key == "GOAL":
+                value = get_goal_text(goal=value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)
     return "\n\n".join(list_lines)
@@ -564,7 +558,8 @@ def generate_athlete(
         max_level: float | None = None,
         main_sport: str = "random",
         second_sport: str | None = "random",
-        gender: Literal["male", "female"] | None = None) -> Athlete:
+        gender: Literal["male", "female"] | None = None,
+        trait: str | None = None) -> Athlete:
     """
     Generate an athlete of our country who can be recruited.
 
@@ -641,7 +636,8 @@ def generate_athlete(
         "time_for_recruit": time_for_recruit,
         "reputation": reputation,
         "stats": stats,
-        "sports": sports
+        "sports": sports,
+        "trait": rd.choice(list(TRAITS)) if trait is None else trait
     }
 
     athlete = Athlete(dict_to_load=dict_to_load)
@@ -737,7 +733,8 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     sport: Sport = SPORTS[sport_id]
     level = rd.uniform(*LEVELS_RIVALS_FIGHT[sport.category])
     level *= COUNTRIES_STRENGTH[country] * FACTOR_RIVALS_DIFFICULTY[GAME.difficulty]
-    level *= 1 - GAME.rivals_malus
+    if GAME.ending != "":
+        level *= 1 + FACTOR_RIVALS_ENDLESS * (GAME.current_edition - GAME.ending_edition)
     if GAME.current_edition == 1:
         level *= FACTOR_RIVALS_FIRST_EDITION
 
@@ -754,7 +751,8 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
         "nationality": country,
         "age": generate_age(),
         "stats": stats,
-        "sports": {sport_id: {"points": points, "learning_rate": 1}}
+        "sports": {sport_id: {"points": points, "learning_rate": 1}},
+        "trait": ""
     })
 
 def delete_portrait(athlete: Athlete) -> None:
@@ -782,7 +780,8 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
         salary=3500,
         main_sport=main_sport,
         second_sport=None,
-        gender=gender
+        gender=gender,
+        trait=""
     )
 
     GAME.update_recrutable_athletes(new_athletes_list=[first_athlete])
@@ -851,6 +850,14 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
         elif key == "years_since_dialog":
             dialog_date = GAME.dialogs_dates.get(value[0])
             is_satisfied = dialog_date is not None and GAME.date - dialog_date >= 4 * value[1]
+        elif key == "max_trimesters_before_fight":
+            is_satisfied = GAME.get_number_trimesters_before_fight() <= value
+        elif key == "place_in_team":
+            is_satisfied = (GAME.number_athletes < GAME.max_athletes) == value
+        elif key == "min_medals":
+            is_satisfied = len(GAME.medals) >= value
+        elif key == "researching_sport":
+            is_satisfied = (GAME.get_current_unlocking_sport() is not None) == value
         elif key == "min_age":
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":
@@ -1057,6 +1064,9 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
 
         elif key_effect == "ending":
             GAME.ending = value_effect
+            # The last FIGHT has just been finished
+            GAME.ending_edition = GAME.current_edition
+            GAME.pending_tutorials.append("endless")
 
 def finish_dialog(GAME: Game, dialog_code: str) -> None:
     """
@@ -1083,6 +1093,8 @@ def finish_dialog(GAME: Game, dialog_code: str) -> None:
         GAME=GAME,
         effects=get_events_dict(dialog_code=dialog_code).get("effects", {}),
         notification_data=GAME.notifications_data.get(dialog_code, {}))
+
+    begin_sponsors(GAME=GAME)
 
     # Remove the dialog from the notifications list
     if dialog_code in GAME.notifications_list:
@@ -1187,6 +1199,9 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
     str
         Main action of the new trimester.
     """
+    # Imported here because the dilemmas depend on this module
+    from tools.dilemmas import choose_dilemma
+
     previous_sports = GAME.unlocked_sports
 
     # Go to next trimester
@@ -1222,109 +1237,15 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
             # The athletes never accept a lower salary
             athlete.set_salary(salary=max(new_salary, athlete.salary))
 
+    # Update the missions of Olympe and the contracts of the sponsors
+    update_objectives(GAME=GAME)
+    update_contracts(GAME=GAME)
+
     # Update the list of notifications
     update_notifications(GAME=GAME)
+    choose_dilemma(GAME=GAME)
 
     update_achievements(GAME=GAME)
     USER_DATA.save_changes()
 
     return main_action
-
-#############
-### FIGHT ###
-#############
-
-def simulate_fight(GAME: Game) -> None:
-    """
-    Pay the inscriptions and compute the results of the FIGHT for all the sports.
-
-    Parameters
-    ----------
-    GAME : Game
-        Current game.
-    """
-    # The results are already known
-    if GAME.fight_results != {}:
-        return
-
-    GAME.money -= GAME.compute_total_spent_money_selection()
-
-    for sport_id in GAME.unlocked_sports:
-        participants = [
-            GAME.get_athlete_from_id(athlete_id=athlete_id)
-            for athlete_id in GAME.selected_athletes_summer[sport_id]]
-
-        # Complete the list of participants with the other countries
-        number_rivals = NUMBER_RIVALS + 1 - len(participants)
-        for country_id in rd.sample(list(COUNTRIES_STRENGTH), k=number_rivals):
-            if country_id not in GAME.countries:
-                GAME.countries[country_id] = Country(
-                    dict_to_load={"id": country_id})
-            rival = generate_rival(
-                GAME=GAME, country=country_id, sport_id=sport_id)
-            GAME.countries[country_id].team.append(rival)
-            participants.append(rival)
-
-        performances = {
-            athlete.id: athlete.compute_performance(sport_id=sport_id)
-            for athlete in participants}
-        ranking = sorted(
-            performances, key=performances.get, reverse=True)
-
-        # The team always wins at least a bronze medal during its first FIGHT
-        if GAME.current_edition == 1:
-            for athlete_id in GAME.selected_athletes_summer[sport_id][:1]:
-                position = min(ranking.index(athlete_id), len(TYPES_MEDALS) - 1)
-                ranking.remove(athlete_id)
-                ranking.insert(position, athlete_id)
-
-        GAME.fight_results[sport_id] = ranking
-
-    USER_DATA.save_changes()
-
-def finish_fight(GAME: Game) -> None:
-    """
-    Give the medals and the rewards of the FIGHT, then go to the next trimester.
-
-    Parameters
-    ----------
-    GAME : Game
-        Current game.
-    """
-    if GAME.fight_results == {}:
-        return
-
-    edition = GAME.current_edition
-    set_participants = set()
-    for sport_id, list_ids in GAME.fight_results.items():
-        category = SPORTS[sport_id].category
-        for position, athlete_id in enumerate(list_ids, start=1):
-            athlete = GAME.get_athlete_from_id(athlete_id=athlete_id)
-            if athlete.nationality != COUNTRY_NAME:
-                continue
-            set_participants.add(athlete)
-            if position in TYPES_MEDALS:
-                type_medal = TYPES_MEDALS[position]
-                GAME.win_medal(
-                    sport_id=sport_id,
-                    athlete_id=athlete_id,
-                    type=type_medal,
-                    edition=edition)
-                GAME.money += REWARD_FIGHT[category][type_medal]
-                athlete.add_reputation(
-                    REPUTATION_FIGHT[category] * RATIO_REPUTATION_POSITION[position])
-
-    for athlete in set_participants:
-        athlete.fatigue = clamp(athlete.fatigue + FATIGUE_FIGHT)
-
-    # Prepare the next edition
-    for country in GAME.countries.values():
-        for athlete in country.team:
-            delete_portrait(athlete=athlete)
-    GAME.countries = {}
-    GAME.fight_results = {}
-    GAME.rivals_malus = 0
-    for sport_id in GAME.selected_athletes_summer:
-        GAME.selected_athletes_summer[sport_id] = []
-
-    launch_new_phase(GAME=GAME, after_fight=True)

@@ -41,6 +41,10 @@ from tools.olympe import (
     get_fatigue_and_injury_labels,
     get_list_full_activity_ids
 )
+from tools.plannings import (
+    can_save_template,
+    save_template
+)
 
 #################
 ### Functions ###
@@ -70,6 +74,8 @@ class ScheduleScreen(OlympeScreen):
     }
     athlete: Athlete
     validate_label = StringProperty()
+    save_label = StringProperty()
+    has_other_athletes = BooleanProperty(False)
     header_text = StringProperty()
     spent_coins = NumericProperty()
     athlete_money_gain = NumericProperty()
@@ -90,6 +96,8 @@ class ScheduleScreen(OlympeScreen):
         super().reload_language()
         my_text = TEXT.schedule
         self.validate_label = TEXT.general["validate"]
+        self.save_label = my_text["save_template"]
+        self.has_other_athletes = self.GAME.number_athletes > 1
         self.progression_label = my_text["progression"]
         self.change_text = my_text["change"]
 
@@ -213,6 +221,38 @@ class ScheduleScreen(OlympeScreen):
 
         # Change the display of the consequences of this new activity
         self.reload_info()
+
+    ### Other athletes ###
+
+    def go_to_athlete(self, offset: int) -> None:
+        """
+        Display the schedule of the next or of the previous athlete of the team.
+        """
+        index = self.GAME.team.index(self.athlete) + offset
+        self.athlete = self.GAME.team[index % len(self.GAME.team)]
+        self.header_text = self.athlete.full_name
+        self.activities_ids_list = list(self.athlete.current_planning)
+        self.update_activities_label()
+        self.reload_info()
+
+    def go_to_previous_athlete(self):
+        self.go_to_athlete(offset=-1)
+
+    def go_to_next_athlete(self):
+        self.go_to_athlete(offset=1)
+
+    def save_planning(self) -> None:
+        """
+        Save the schedule as a template, to give it to other athletes.
+        """
+        planning = self.athlete.current_planning
+        is_new = can_save_template(GAME=self.GAME, planning=planning)
+        if is_new:
+            save_template(GAME=self.GAME, planning=planning)
+            USER_DATA.save_changes()
+        self.create_message_popup(
+            title=TEXT.plannings["saved" if is_new else "title"],
+            text=TEXT.plannings["save_text" if is_new else "already_saved"])
 
     def validate_planning(self):
         self.go_to_next_screen(

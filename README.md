@@ -7,9 +7,10 @@ You are Phil, a coach recruited by Olympe, the president of the island of Elysia
 ## Gameplay
 
 - Every quarter, choose three activities for each athlete: trainings, jobs, rest, interviews, competitions...
-- Every four years, register your athletes to the FIGHT and discover the results.
+- Every four years, register your athletes to the FIGHT, study the rivals and choose the tactics of each round.
+- Fulfil the missions of Olympe and the contracts of the sponsors, and take difficult decisions.
 - Recruit athletes, lobby for new sports and expand your sports complex.
-- Follow the story until one of the two endings.
+- Follow the story until one of the two endings, then continue as long as you want or begin a new game with a heritage.
 
 The game is available in French and in English, with three levels of difficulty.
 
@@ -39,9 +40,12 @@ The tests use a temporary folder and never modify your save.
 | `resources/languages/french.json`, `english.json` | Texts of the interface |
 | `resources/activities.json`, `rooms.json`, `sports_complex.json`, `sports.json` | Balancing |
 | `tools/data_structures.py` | Rules of the game and constants of balancing |
+| `resources/dilemmas.json`, `sponsors.json`, `traits.json` | Decisions, sponsors and traits of the athletes |
+| `tools/fight.py`, `goals.py`, `dilemmas.py`, `plannings.py` | Rounds of the FIGHT, missions and contracts, decisions, planning templates |
+| `tools/navigation.py` | Menus unlocked and things to do displayed on the main screen |
 | `tools/graphics.py` | Colors and sizes of the interface |
 | `design/face_generator/build_assets.py` | Drawings of the parts of the faces |
-| `tools/olympe.py` | Story, generation of the athletes and FIGHT |
+| `tools/olympe.py` | Story, generation of the athletes |
 
 To have access to all the menus and to skip the dialogs while developing, set `dev_mode` to `True` in `tools/constants.py`.
 

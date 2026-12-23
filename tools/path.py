@@ -65,6 +65,9 @@ PATH_ROOMS_DICT = PATH_RESOURCES + "rooms.json"
 PATH_SPORTS = PATH_RESOURCES + "sports.json"
 PATH_ACTIVITIES = PATH_RESOURCES + "activities.json"
 PATH_EVENTS = PATH_RESOURCES + "events.json"
+PATH_TRAITS = PATH_RESOURCES + "traits.json"
+PATH_DILEMMAS = PATH_RESOURCES + "dilemmas.json"
+PATH_SPONSORS = PATH_RESOURCES + "sponsors.json"
 
 # Path for the languages
 PATH_LANGUAGE = PATH_RESOURCES + "languages/"

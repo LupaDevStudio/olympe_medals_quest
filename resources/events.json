@@ -151,7 +151,8 @@
                     "number": 3
                 },
                 "tutorials": [
-                    "recruit"
+                    "recruit",
+                    "traits"
                 ]
             }
         },

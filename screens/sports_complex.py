@@ -61,6 +61,7 @@ class SportsComplexScreen(OlympeScreen):
     Class to manage the team screen of the game.
     """
 
+    navigation_id = "sports_complex"
     dict_type_screen = {
         SCREEN_TITLE_ICON : "sports_complex",
         SCREEN_BACK_ARROW : "game",

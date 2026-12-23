@@ -1,0 +1,377 @@
+"""
+Check the rules of the events of the FIGHT, the goals, the dilemmas and the plannings.
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import json
+import random as rd
+import unittest
+
+### Local imports ###
+
+import test
+from tools.constants import (
+    TEXT,
+    USER_DATA
+)
+from tools.data_structures import (
+    Athlete,
+    Game,
+    TRAITS
+)
+from tools.dilemmas import (
+    DILEMMAS_DICT,
+    begin_dilemma,
+    get_choice_consequences,
+    get_choice_label,
+    solve_dilemma
+)
+from tools.fight import (
+    NUMBER_ROUNDS,
+    RISKY,
+    estimate_probabilities,
+    finish_fight,
+    get_next_event,
+    get_ranking,
+    get_rivals,
+    is_fight_finished,
+    play_round,
+    prepare_rivals,
+    scout_sport,
+    select_best_athletes,
+    simulate_fight,
+    start_fight
+)
+from tools.goals import (
+    SPONSORS_DICT,
+    begin_sponsors,
+    get_goal_text,
+    get_goal_value,
+    generate_sponsor_offers,
+    sign_contract,
+    update_contracts,
+    update_objectives
+)
+from tools.navigation import (
+    get_navigation_menus,
+    get_tasks
+)
+from tools.olympe import (
+    generate_athlete,
+    get_report_text,
+    launch_new_phase
+)
+from tools.plannings import (
+    TEMPLATES_DICT,
+    apply_template,
+    get_planning_from_template,
+    save_template
+)
+from test.test_game import (
+    start_game
+)
+
+#################
+### Functions ###
+#################
+
+
+def prepare_game(number_athletes: int = 4, year: int = 7) -> Game:
+    """
+    Create a game with a full team, after the beginning of the story.
+    """
+    game = start_game(difficulty="medium")
+    game.team = [
+        generate_athlete(GAME=game, main_sport=game.first_sport, max_level=0.4)
+        for _ in range(number_athletes)]
+    game.year, game.trimester = year, 2
+    game.money = 200000
+    game.unlocked_menus = ["team", "recruit", "sports_complex", "sports_menu"]
+    game.unlocked_characters += ["narcisse", "ariane", "diana", "theresa"]
+    game.unlocked_modes += ["reputation"]
+    game.unlocked_activities = [
+        "sports_1_training_1", "sports_1_training_2", "stats_strength_1", "stats_speed_1",
+        "stats_technique_1", "stats_precision_1", "stats_charm_1", "vacation", "basic_job",
+        "interview", "competition_national_1"]
+    return game
+
+###############
+### Classes ###
+###############
+
+
+class TestFight(unittest.TestCase):
+
+    def test_event_can_be_resumed(self):
+        rd.seed(1)
+        game = prepare_game(year=8)
+        game.trimester = 3
+        sport_id = game.first_sport
+        game.selected_athletes_summer[sport_id] = [athlete.id for athlete in game.team[:2]]
+        start_fight(GAME=game)
+        self.assertEqual(game.money, 180000)
+        for number_round in range(NUMBER_ROUNDS):
+            self.assertEqual(get_next_event(GAME=game), sport_id)
+            play_round(GAME=game, sport_id=sport_id, tactics={game.team[0].id: RISKY})
+            ranking = get_ranking(GAME=game, sport_id=sport_id)
+            self.assertEqual(len(ranking), 10)
+            # The application is closed and opened between two rounds
+            game = Game(json.loads(json.dumps(game.export_dict())))
+            self.assertEqual(
+                [athlete.id for athlete, _ in get_ranking(GAME=game, sport_id=sport_id)],
+                [athlete.id for athlete, _ in ranking])
+            self.assertEqual(is_fight_finished(GAME=game), number_round == NUMBER_ROUNDS - 1)
+        # Starting again must not make the user pay twice
+        start_fight(GAME=game)
+        self.assertEqual(game.money, 180000)
+        finish_fight(GAME=game)
+        self.assertEqual((game.fight_state, game.fight_results, game.countries), ({}, {}, {}))
+        self.assertEqual((game.year, game.trimester), (8, 4))
+
+    def test_champions_come_back(self):
+        rd.seed(2)
+        game = prepare_game(year=8)
+        sport_id = game.first_sport
+        game.trimester = 3
+        simulate_fight(GAME=game)
+        finish_fight(GAME=game)
+        champions = game.champions[sport_id]
+        self.assertGreaterEqual(len(champions), 1)
+        self.assertEqual(champions[0]["medals"][0]["edition"], 2)
+        game.year, game.trimester = 12, 3
+        prepare_rivals(GAME=game)
+        rivals_ids = [rival.id for rival in get_rivals(GAME=game, sport_id=sport_id)]
+        for champion in champions:
+            self.assertIn(champion["athlete"]["id"], rivals_ids)
+
+    def test_scouting(self):
+        game = prepare_game(year=8)
+        game.trimester = 3
+        prepare_rivals(GAME=game)
+        scout_sport(GAME=game, sport_id=game.first_sport)
+        scout_sport(GAME=game, sport_id=game.first_sport)
+        self.assertEqual(game.money, 197000)
+        medal, gold = estimate_probabilities(
+            GAME=game, sport_id=game.first_sport, athlete=game.team[0])
+        self.assertTrue(0 <= gold <= medal <= 1)
+
+    def test_no_tactic_is_always_the_best(self):
+        """
+        The risky tactic must not be much better than the others on average.
+        """
+        rd.seed(3)
+        totals = {"careful": 0, "balanced": 0, "risky": 0}
+        for tactic in totals:
+            for _ in range(150):
+                game = prepare_game(number_athletes=1, year=8)
+                athlete: Athlete = game.team[0]
+                athlete.trait = ""
+                for skill in list(athlete.stats.values()) + list(athlete.sports.values()):
+                    skill["points"] = 35
+                sport_id = game.first_sport
+                game.selected_athletes_summer[sport_id] = [athlete.id]
+                start_fight(GAME=game)
+                for _ in range(NUMBER_ROUNDS):
+                    play_round(GAME=game, sport_id=sport_id, tactics={athlete.id: tactic})
+                totals[tactic] += dict(
+                    (other.id, points) for other, points in
+                    get_ranking(GAME=game, sport_id=sport_id))[athlete.id]
+        self.assertLess(max(totals.values()) / min(totals.values()), 1.06)
+
+
+class TestGoals(unittest.TestCase):
+
+    def test_objectives(self):
+        rd.seed(4)
+        game = prepare_game()
+        update_objectives(GAME=game)
+        self.assertEqual(len(game.objectives), 3)
+        self.assertEqual(game.objectives[0]["type"], "medals")
+        game.objectives[0]["baseline"] = -10
+        money = game.money
+        update_objectives(GAME=game)
+        update_objectives(GAME=game)
+        self.assertTrue(game.objectives[0]["done"])
+        # The reward is given only once
+        self.assertEqual(game.money, money + 15000)
+        self.assertIn(get_goal_text(goal=game.objectives[0]), get_report_text(GAME=game))
+        # New missions are given after the FIGHT
+        previous_objectives = game.objectives
+        game.year, game.trimester = 8, 4
+        update_objectives(GAME=game)
+        self.assertIsNot(game.objectives, previous_objectives)
+        self.assertEqual(game.objectives_edition, 3)
+
+    def test_contracts(self):
+        rd.seed(5)
+        game = prepare_game()
+        game.seen_dialogs.append("narcisse_sponsors")
+        begin_sponsors(GAME=game)
+        self.assertGreaterEqual(len(game.sponsor_offers), 2)
+        first_offer, second_offer = game.sponsor_offers[:2]
+        sign_contract(GAME=game, offer=first_offer)
+        sign_contract(GAME=game, offer=second_offer)
+        money = game.money
+        self.assertEqual(money, 200000 + first_offer["advance"] + second_offer["advance"])
+        first_offer["baseline"] = -10**6
+        second_offer["target"] = 10**6
+        second_offer["deadline"] = game.date
+        update_contracts(GAME=game)
+        self.assertEqual(game.contracts, [])
+        self.assertEqual(
+            game.money, money + first_offer["bonus"] - second_offer["penalty"])
+
+    def test_goals_are_not_already_reached(self):
+        rd.seed(6)
+        for _ in range(30):
+            game = prepare_game(number_athletes=rd.randint(1, 5))
+            game.seen_dialogs.append("narcisse_sponsors")
+            update_objectives(GAME=game)
+            generate_sponsor_offers(GAME=game)
+            for goal in game.objectives + game.sponsor_offers:
+                self.assertLess(
+                    get_goal_value(GAME=game, type_goal=goal["type"]) - goal["baseline"],
+                    goal["target"], goal)
+
+    def test_texts_of_goals(self):
+        for sponsor in SPONSORS_DICT.values():
+            for type_goal in sponsor["goals"]:
+                self.assertIn(type_goal, TEXT.goals)
+
+
+class TestDilemmas(unittest.TestCase):
+
+    def test_all_choices(self):
+        rd.seed(7)
+        for dilemma_id, dilemma in DILEMMAS_DICT.items():
+            self.assertEqual(
+                len(dilemma["choices"]), len(TEXT.dilemmas[dilemma_id]["choices"]))
+            for index, choice in enumerate(dilemma["choices"]):
+                self.assertEqual(
+                    "probability" in choice, "failure" in TEXT.dilemmas[dilemma_id]["choices"][index])
+                # Obtain both the success and the failure
+                for _ in range(8):
+                    game = prepare_game()
+                    begin_dilemma(GAME=game, dilemma_id=dilemma_id)
+                    self.assertNotEqual(get_choice_consequences(GAME=game, choice=choice), "")
+                    text = solve_dilemma(GAME=game, choice_index=index)
+                    self.assertNotIn("[", text)
+                    self.assertNotIn("@", text)
+                    self.assertEqual(game.dilemma, {})
+
+
+class TestPlannings(unittest.TestCase):
+
+    def test_templates(self):
+        rd.seed(8)
+        game = prepare_game()
+        for template in TEMPLATES_DICT:
+            for athlete in game.team:
+                planning = get_planning_from_template(
+                    GAME=game, athlete=athlete, template=template)
+                self.assertIsNotNone(planning, template)
+                self.assertEqual(len(planning), 3)
+        # The expensive trainings are not proposed to a poor team
+        game.money = 0
+        apply_template(GAME=game, list_athletes=game.team, template="sport")
+        self.assertEqual(
+            sum(athlete.get_trimester_price_activities() for athlete in game.team), 0)
+
+    def test_personal_template(self):
+        game = prepare_game()
+        sport_id = game.first_sport
+        planning = [f"sports_1_{sport_id}_training_2", "vacation", "interview"]
+        save_template(GAME=game, planning=planning)
+        save_template(GAME=game, planning=planning)
+        self.assertEqual(len(game.planning_templates), 1)
+        number_athletes = apply_template(
+            GAME=game, list_athletes=game.team, template=game.planning_templates[0])
+        self.assertEqual(number_athletes, 4)
+        self.assertEqual(game.team[0].current_planning[1:], planning[1:])
+
+    def test_planning_is_given_back_after_an_injury(self):
+        game = prepare_game()
+        athlete = game.team[0]
+        planning = ["vacation", "basic_job", "interview"]
+        athlete.current_planning = list(planning)
+        game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=1)
+        self.assertNotEqual(athlete.current_planning, planning)
+        athlete = Athlete(json.loads(json.dumps(athlete.export_dict())))
+        athlete.reduce_time_absent()
+        self.assertEqual(athlete.current_planning, planning)
+
+
+class TestTraitsAndHeritage(unittest.TestCase):
+
+    def test_traits(self):
+        for trait in TRAITS:
+            self.assertIn(trait, TEXT.traits)
+            # Each trait has a bonus and a flaw
+            self.assertEqual(len(TRAITS[trait]), 2)
+        # The athletes of the old saves always receive the same trait
+        old_athlete = {"id": "abc", "sports": {}, "stats": {}}
+        self.assertEqual(Athlete(old_athlete).trait, Athlete(old_athlete).trait)
+        self.assertIn(Athlete(old_athlete).trait, TRAITS)
+
+    def test_heritage(self):
+        for heritage, money in [("money", 30000), ("experience", 0), ("network", 0), ("", 0)]:
+            USER_DATA.game_1 = None
+            USER_DATA.start_new_game(difficulty="easy", heritage=heritage)
+            self.assertEqual(USER_DATA.game_1.money, money)
+            self.assertEqual(USER_DATA.game_1.heritage, heritage)
+
+    def test_endless_mode_is_harder(self):
+        from tools.fight import get_rivals_factor
+        game = prepare_game(year=17)
+        factor = get_rivals_factor(GAME=game)
+        game.ending, game.ending_edition = "olympe", 4
+        self.assertGreater(get_rivals_factor(GAME=game), factor)
+        launch_new_phase(GAME=game)
+        self.assertEqual(game.ending_edition, 4)
+
+
+class TestNavigation(unittest.TestCase):
+
+    def test_menus_follow_the_story(self):
+        game = start_game(difficulty="medium")
+        self.assertEqual(list(get_navigation_menus(GAME=game)), ["game"])
+        game = prepare_game()
+        self.assertEqual(
+            list(get_navigation_menus(GAME=game)),
+            ["game", "team", "sports_complex", "sports_menu"])
+
+    def test_tasks(self):
+        game = prepare_game()
+        game.recrutable_athletes = []
+        game.team[0].fatigue = 0.95
+        game.dilemma = {"id": "athletes_quarrel", "athlete_id": game.team[0].id}
+        tasks = {task["id"]: task for task in get_tasks(GAME=game)}
+        self.assertTrue(tasks["dilemma"]["is_urgent"])
+        self.assertEqual(tasks["tired"]["number"], 1)
+        for task_id in tasks:
+            self.assertIn("todo_" + task_id, TEXT.game)
+
+    def test_choices_with_the_name_of_the_athlete(self):
+        game = prepare_game()
+        for dilemma_id, dilemma in DILEMMAS_DICT.items():
+            game.dilemma = {"id": dilemma_id, "athlete_id": game.team[0].id}
+            for index in range(len(dilemma["choices"])):
+                self.assertNotIn("[", get_choice_label(GAME=game, choice_index=index))
+
+    def test_automatic_inscriptions(self):
+        game = prepare_game()
+        game.year, game.trimester = 8, 3
+        number_athletes = select_best_athletes(GAME=game)
+        self.assertGreater(number_athletes, 0)
+        self.assertLessEqual(game.compute_total_spent_money_selection(), game.money)
+        # Nobody is registered twice
+        self.assertEqual(select_best_athletes(GAME=game), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

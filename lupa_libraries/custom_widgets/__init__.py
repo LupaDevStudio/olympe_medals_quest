@@ -64,6 +64,18 @@ from lupa_libraries.custom_widgets.olympe_popups import (
     OlympePlanificationPopup,
     OlympeAthletePopup
 )
+from lupa_libraries.custom_widgets.olympe_panels import (
+    AutoLabel,
+    ChoiceCard,
+    GoalRow,
+    NavigationBar,
+    OlympeContentPopup,
+    RowLayout,
+    SegmentedControl,
+    StackCard,
+    TaskCard,
+    create_button_row
+)
 from .sports_tree import (
     SportsScrollView,
     SportsTreeContent,

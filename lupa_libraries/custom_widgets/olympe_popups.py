@@ -107,6 +107,13 @@ class OlympePopup(Popup):
         )
         self.ids.popup_layout.add_widget(buttons_separation_line)
 
+    def press_back(self) -> None:
+        """
+        Handle the back button of the phone, without confirming anything.
+        """
+        if hasattr(self, "cancel"):
+            self.cancel()
+
 class OlympeMessagePopup(OlympePopup):
     """
     Class to create a popup with a message and a confirm button.
@@ -123,6 +130,9 @@ class OlympeMessagePopup(OlympePopup):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.button_text = TEXT.popup["close"]
+
+    def press_back(self):
+        self.confirm()
 
     def confirm(self):
         self.dismiss()
@@ -228,12 +238,14 @@ class OlympePlanificationPopup(OlympePopup):
     number_activity = NumericProperty()
     cancel_button_text = StringProperty()
     confirm_button_text = StringProperty()
+    confirm_all_button_text = StringProperty()
     confirm_function = ObjectProperty(lambda: 1 + 1)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.confirm_button_text = TEXT.popup["validate"]
         self.cancel_button_text = TEXT.popup["cancel"]
+        self.confirm_all_button_text = TEXT.schedule["three_times"]
 
         # Update the values of the spinners
 
@@ -330,13 +342,22 @@ class OlympePlanificationPopup(OlympePopup):
             activity=activity,
             activity_pos_in_planning=self.number_activity) or TEXT.schedule["no_effect"]
 
+    def get_activity_chosen(self) -> str:
+        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
+        return self.code_values_activity[activity_index]
+
     def confirm(self):
         self.dismiss()
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
-        activity_chosen: str = self.code_values_activity[activity_index]
-        self.confirm_function(
-            self.number_activity,
-            activity_chosen)
+        self.confirm_function(self.number_activity, self.get_activity_chosen())
+
+    def confirm_all(self):
+        """
+        Choose the same activity for the whole trimester.
+        """
+        activity_chosen = self.get_activity_chosen()
+        self.dismiss()
+        for number_activity in range(len(self.athlete.current_planning)):
+            self.confirm_function(number_activity, activity_chosen)
 
     def cancel(self):
         self.dismiss()

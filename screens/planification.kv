@@ -24,13 +24,23 @@
                 spacing: (10*root.font_ratio, 10*root.font_ratio)
                 padding: (10*root.font_ratio, 5*root.font_ratio, 20*root.font_ratio, SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio)
 
+    PressedWithIconButton:
+        text: root.templates_label
+        icon_source: PATH_ICONS + "calendar.png"
+        font_size: FONTS_SIZES.label
+        size_hint: ((SCROLLVIEW_WIDTH-0.03)/2, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
+        pos_hint: {"x": (1-SCROLLVIEW_WIDTH)/2, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
+        font_ratio: root.font_ratio
+        opacity: 1 if root.planification_unlocked else 0
+        disable_button: not root.planification_unlocked
+        release_function: root.open_templates_popup
+
     PressedButton:
         text: root.validate_label
         background_color: COLORS.gold
         pressed_color: COLORS.gold_pressed
         font_color: COLORS.dark_blue
-        size_hint: (0.4, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
-        pos_hint: {"center_x": 0.5, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
+        size_hint: ((SCROLLVIEW_WIDTH-0.03)/2 if root.planification_unlocked else SCROLLVIEW_WIDTH, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
+        pos_hint: {"right": 1-(1-SCROLLVIEW_WIDTH)/2, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
         font_ratio: root.font_ratio
-        disable_button: root.spent_coins > root.money_amount
         release_function: root.ask_validate_planning

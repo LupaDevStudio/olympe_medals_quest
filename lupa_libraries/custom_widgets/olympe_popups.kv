@@ -279,12 +279,23 @@
             id: cancel_button
             text: root.cancel_button_text
             size_hint: (None, None)
-            width: (root.width-3*MARGIN*root.font_ratio)/2
+            width: (root.width-4*MARGIN*root.font_ratio)/3
             height: BUTTON_HEIGHT*root.font_ratio
             x: root.x + MARGIN*root.font_ratio
             y: root.y + MARGIN*root.font_ratio
             font_ratio: root.font_ratio
             release_function: root.cancel
+
+        # Same activity for the whole trimester
+        PressedButton:
+            text: root.confirm_all_button_text
+            size_hint: (None, None)
+            width: cancel_button.width
+            height: BUTTON_HEIGHT*root.font_ratio
+            x: root.x + self.width + 2*MARGIN*root.font_ratio
+            y: cancel_button.y
+            font_ratio: root.font_ratio
+            release_function: root.confirm_all
 
         PressedButton:
             text: root.confirm_button_text
@@ -294,7 +305,7 @@
             size_hint: (None, None)
             width: cancel_button.width 
             height: BUTTON_HEIGHT*root.font_ratio
-            x: root.x + self.width + 2*MARGIN*root.font_ratio
+            x: root.x + 2*self.width + 3*MARGIN*root.font_ratio
             y: root.y + MARGIN*root.font_ratio
             font_ratio: root.font_ratio
             release_function: root.confirm

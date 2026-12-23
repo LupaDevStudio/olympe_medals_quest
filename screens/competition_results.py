@@ -47,7 +47,7 @@ from tools.data_structures import (
     Athlete,
     COUNTRY_NAME
 )
-from tools.olympe import (
+from tools.fight import (
     finish_fight
 )
 from tools.path import (
@@ -70,33 +70,14 @@ class CompetitionResultsScreen(OlympeScreen):
         SCREEN_CUSTOM_TITLE: "edition",
         SCREEN_MONEY_RIGHT : True
     }
-    previous_label = StringProperty()
-    next_label = StringProperty()
     validate_label = StringProperty()
     list_sports = ListProperty([])
     selected_sport_id = NumericProperty(0)
 
     def reload_language(self):
         super().reload_language()
-        self.previous_label = TEXT.general["previous"]
-        self.next_label = TEXT.general["next"]
         self.validate_label = TEXT.general["validate"]
 
-        self.change_previous_next_buttons_text()
-
-    def change_previous_next_buttons_text(self):
-        if self.selected_sport_id == 0:
-            self.ids.previous_button.opacity = 0
-            self.ids.previous_button.disable_button = True
-        else:
-            self.ids.previous_button.disable_button = False
-            self.ids.previous_button.opacity = 1
-            self.ids.previous_button.text = self.previous_label
-
-        if self.selected_sport_id == len(self.list_sports) - 1:
-            self.ids.next_button.text = self.validate_label
-        else:
-            self.ids.next_button.text = self.next_label
 
     def on_pre_enter(self, *args):
         self.set_game()
@@ -266,20 +247,18 @@ class CompetitionResultsScreen(OlympeScreen):
     
     def select_sport(self, sport_counter):
         self.selected_sport_id = sport_counter
-        self.change_previous_next_buttons_text()
         self.reset_screen()
 
     def go_to_previous_sport(self):
         if self.selected_sport_id != 0:
             self.selected_sport_id -= 1
-            self.change_previous_next_buttons_text()
             self.reset_screen()
 
     def go_to_next_sport(self):
-        if self.selected_sport_id != len(self.list_sports) - 1:
+        if self.selected_sport_id < len(self.list_sports) - 1:
             self.selected_sport_id += 1
-            self.change_previous_next_buttons_text()
             self.reset_screen()
-        else:
-            finish_fight(GAME=self.GAME)
-            self.go_to_next_screen(screen_name="game")
+
+    def validate_results(self):
+        finish_fight(GAME=self.GAME)
+        self.go_to_next_screen(screen_name="game")

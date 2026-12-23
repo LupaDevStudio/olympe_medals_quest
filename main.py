@@ -50,6 +50,9 @@ SCREENS_WITHOUT_GAME = [
     "temp", "opening", "home", "settings", "save",
     "credits", "achievements", "tutorial"]
 
+# Code of the back button of the phone, and of the escape key of a computer
+KEY_BACK = 27
+
 ###############
 ### General ###
 ###############
@@ -139,7 +142,39 @@ class MainApp(App, Widget):
         Clock.schedule_once(
             self.root_window.children[0].get_screen("opening").launch_thread)
 
+        # Handle the back button of the phone
+        Window.bind(on_keyboard=self.press_key)
+
         return super().on_start()
+
+    def press_key(self, _window, key: int, *_args) -> bool:
+        """
+        Go to the previous screen or close the popup with the back button.
+
+        Parameters
+        ----------
+        _window : Window
+            Window of the application.
+        key : int
+            Code of the key, equal to 27 for the back button and for the escape key.
+
+        Returns
+        -------
+        bool
+            True if the key has been handled, False to let the application close.
+        """
+        if key != KEY_BACK:
+            return False
+
+        # A popup is always the first child of the window
+        widget = self.root_window.children[0]
+        if not isinstance(widget, WindowManager):
+            if hasattr(widget, "press_back"):
+                widget.press_back()
+            return True
+
+        screen = widget.current_screen
+        return screen.press_back() if hasattr(screen, "press_back") else True
 
     def on_stop(self):
         super().on_stop()

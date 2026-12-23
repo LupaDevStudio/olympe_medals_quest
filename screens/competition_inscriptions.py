@@ -17,15 +17,22 @@ from kivy.properties import (
     NumericProperty,
     ListProperty
 )
+from kivy.uix.image import Image
 
 ### Local imports ###
 
 from lupa_libraries import (
+    AutoLabel,
+    CharacterButtonWithIcon,
+    FramedImage,
     OlympeScreen,
+    RowLayout,
+    StackCard,
     SportLabelButton,
     create_information_label,
     CompleteInscriptionCard,
-    SmallInscriptionCard
+    SmallInscriptionCard,
+    create_button_row
 )
 from tools.constants import (
     TEXT,
@@ -42,7 +49,13 @@ from tools.graphics import (
     SKILL_HEIGHT,
     SCROLLVIEW_WIDTH,
     BIG_HEADER_HEIGHT,
-    COLORS
+    COLORS,
+    FONTS_SIZES
+)
+from tools.path import (
+    PATH_FLAGS_IMAGES,
+    PATH_MEDALS_IMAGES,
+    PATH_TITLE_FONT
 )
 from tools.data_structures import (
     Athlete,
@@ -58,6 +71,23 @@ from tools.olympe import (
     get_fatigue_and_injury_labels,
     get_health_string
 )
+from tools.fight import (
+    PRICE_SCOUTING,
+    can_scout,
+    estimate_probabilities,
+    get_champion_medals,
+    get_rivals,
+    prepare_rivals,
+    scout_sport,
+    select_best_athletes
+)
+
+#################
+### Constants ###
+#################
+
+MAX_CHAMPIONS_DISPLAYED = 3
+MAX_MEDALS_DISPLAYED = 4
 
 #############
 ### Class ###
@@ -74,9 +104,6 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         SCREEN_BACK_ARROW : "game",
         SCREEN_SPEND_MONEY_RIGHT : True
     }
-    cancel_label = StringProperty()
-    previous_label = StringProperty()
-    next_label = StringProperty()
     validate_label = StringProperty()
     list_sports = ListProperty([])
     selected_sport_counter = NumericProperty(0)
@@ -87,25 +114,12 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
     def reload_language(self):
         super().reload_language()
-        self.cancel_label = TEXT.general["cancel"]
-        self.previous_label = TEXT.general["previous"]
-        self.next_label = TEXT.general["next"]
         self.validate_label = TEXT.general["validate"]
 
-        self.change_previous_next_buttons_text()
+        self.update_validate_button()
 
-    def change_previous_next_buttons_text(self):
-        if self.selected_sport_counter == 0:
-            self.ids.previous_button.text = self.cancel_label
-        else:
-            self.ids.previous_button.text = self.previous_label
-
-        if self.selected_sport_counter == len(self.list_sports) - 1:
-            self.ids.next_button.text = self.validate_label
-            self.ids.next_button.disable_button = not self.can_validate()
-        else:
-            self.ids.next_button.text = self.next_label
-            self.ids.next_button.disable_button = False
+    def update_validate_button(self) -> None:
+        self.ids.validate_button.disable_button = not self.can_validate()
 
     def can_validate(self) -> bool:
         """
@@ -130,6 +144,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         self.selected_sport_counter = 0
         self.athlete_folded_dict = {}
         self.spent_coins = self.GAME.compute_total_spent_money_selection()
+        prepare_rivals(GAME=self.GAME)
+        self.probabilities = {}
         super().on_pre_enter(*args)
 
     def fill_scrollview_vertical(self):
@@ -187,6 +203,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         )
 
         scrollview_layout = self.ids["scrollview_layout"]
+
+        scrollview_layout.add_widget(self.create_rivals_card(sport_id=selected_sport_id))
 
         # Nobody can take part in this sport
         if not any(selected_sport_id in athlete.sports for athlete in self.GAME.team):
@@ -281,13 +299,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             athlete_id=athlete.id,
             sport_id=self.list_sports[self.selected_sport_counter]
         )
-        self.spent_coins = self.GAME.compute_total_spent_money_selection()
-        self.ids.money_frame.spent_coins_count = self.spent_coins
-
-        # Rebuild scrollview
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
-        self.change_previous_next_buttons_text()
+        USER_DATA.save_changes()
+        self.refresh_selection()
 
     def ask_redraw(self, widget):
         for athlete_id in self.athlete_folded_dict:
@@ -301,7 +314,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
     def reset_screen(self):
         self.athlete_folded_dict = {}
-        self.change_previous_next_buttons_text()
+        self.update_validate_button()
 
         # Reset scrollviews
         self.ids.scrollview_layout.reset_scrollview()
@@ -315,27 +328,159 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         self.selected_sport_counter = sport_counter
         self.reset_screen()
 
-    def go_to_previous_sport(self):
+    ### Rivals ###
+
+    def create_rivals_card(self, sport_id: str) -> StackCard:
+        """
+        Create the card with the champions to beat and the chances of the athletes registered.
+        """
+        my_text = TEXT.competition_inscriptions
+        card = StackCard(
+            font_ratio=self.font_ratio,
+            background_color=COLORS.card_in_card,
+            spacing=5 * self.font_ratio)
+
+        # Rivals with medals from the previous editions
+        list_champions = []
+        for athlete in get_rivals(GAME=self.GAME, sport_id=sport_id):
+            medals = get_champion_medals(
+                GAME=self.GAME, sport_id=sport_id, athlete_id=athlete.id)
+            if medals != []:
+                list_champions.append((athlete, medals))
+        card.add_widget(AutoLabel(
+            text=my_text["champions"],
+            font_ratio=self.font_ratio,
+            label_font=PATH_TITLE_FONT,
+            label_size=FONTS_SIZES.button))
+        if list_champions == []:
+            card.add_widget(AutoLabel(
+                text=my_text["no_champion"],
+                font_ratio=self.font_ratio,
+                label_size=FONTS_SIZES.small_label,
+                color=COLORS.gray_text))
+        for athlete, medals in list_champions[:MAX_CHAMPIONS_DISPLAYED]:
+            card.add_widget(self.create_champion_row(athlete=athlete, medals=medals))
+
+        # Chances of the athletes, once the rivals have been studied
+        is_scouted = sport_id in self.GAME.scouted_sports
+        if is_scouted:
+            for athlete in self.GAME.team:
+                if sport_id in athlete.sports and not athlete.is_hurt:
+                    medal, gold = self.get_probabilities(sport_id=sport_id, athlete=athlete)
+                    card.add_widget(AutoLabel(
+                        text=my_text["chance"].replace("[NAME]", athlete.full_name).replace(
+                            "[MEDAL]", str(round(100 * medal))).replace(
+                            "[GOLD]", str(round(100 * gold))),
+                        font_ratio=self.font_ratio,
+                        label_size=FONTS_SIZES.small_label,
+                        color=COLORS.gold))
+
+        list_buttons = [{
+            "text": my_text["auto"],
+            "font_size": FONTS_SIZES.small_label,
+            "release_function": self.select_automatically}]
+        if not is_scouted:
+            price = PRICE_SCOUTING[SPORTS[sport_id].category]
+            list_buttons.append({
+                "text": my_text["scout"].replace("@", TEXT.format_number(price)),
+                "font_size": FONTS_SIZES.small_label,
+                "disable_button": not can_scout(GAME=self.GAME, sport_id=sport_id),
+                "release_function": partial(self.scout, sport_id)})
+        card.add_widget(create_button_row(
+            font_ratio=self.font_ratio, list_buttons=list_buttons))
+        return card
+
+    def create_champion_row(self, athlete: Athlete, medals: list[dict]) -> RowLayout:
+        """
+        Create the line of a rival already seen on a podium.
+        """
+        height = 32 * self.font_ratio
+        row = RowLayout(font_ratio=self.font_ratio)
+        row.add_widget(CharacterButtonWithIcon(
+            image_source=athlete.image,
+            size_hint=(None, None),
+            size=(height, height),
+            font_ratio=self.font_ratio,
+            disable_button=True))
+        row.add_widget(FramedImage(
+            image_source=PATH_FLAGS_IMAGES + athlete.nationality + ".jpg",
+            size_hint=(None, None),
+            size=(1.73 * 0.6 * height, 0.6 * height),
+            pos_hint={"center_y": 0.5},
+            font_ratio=self.font_ratio))
+        row.add_widget(AutoLabel(
+            text=f"{athlete.full_name}, {athlete.age} " +
+            TEXT.competition_inscriptions["years"],
+            font_ratio=self.font_ratio,
+            label_size=FONTS_SIZES.small_label,
+            pos_hint={"center_y": 0.5}))
+        # Only the last medals can be displayed
+        for medal in medals[-MAX_MEDALS_DISPLAYED:]:
+            row.add_widget(Image(
+                source=PATH_MEDALS_IMAGES + medal["type"] + ".png",
+                size_hint=(None, None),
+                size=(0.7 * height, 0.7 * height),
+                pos_hint={"center_y": 0.5}))
+        return row
+
+    def get_probabilities(self, sport_id: str, athlete: Athlete) -> tuple[float, float]:
+        """
+        Get the chances of an athlete, computed only once since they come from simulations.
+        """
+        key = (sport_id, athlete.id)
+        if key not in self.probabilities:
+            self.probabilities[key] = estimate_probabilities(
+                GAME=self.GAME, sport_id=sport_id, athlete=athlete)
+        return self.probabilities[key]
+
+    def scout(self, sport_id: str) -> None:
+        scout_sport(GAME=self.GAME, sport_id=sport_id)
         USER_DATA.save_changes()
-        if self.selected_sport_counter != 0:
+        self.money_amount = self.GAME.money
+        self.refresh_selection()
+
+    def select_automatically(self) -> None:
+        select_best_athletes(GAME=self.GAME)
+        USER_DATA.save_changes()
+        self.refresh_selection()
+
+    def refresh_selection(self) -> None:
+        """
+        Update the screen after a change of the athletes registered.
+        """
+        self.spent_coins = self.GAME.compute_total_spent_money_selection()
+        self.ids.money_frame.spent_coins_count = self.spent_coins
+        self.ids.scrollview_layout.reset_scrollview()
+        self.fill_scrollview()
+        self.update_validate_button()
+
+    ### Actions ###
+
+    def go_to_previous_sport(self):
+        if self.selected_sport_counter > 0:
             self.selected_sport_counter -= 1
-            self.change_previous_next_buttons_text()
             self.reset_screen()
-        else:
-            self.go_to_next_screen(screen_name="game")
 
     def go_to_next_sport(self):
-        USER_DATA.save_changes()
-        if self.selected_sport_counter != len(self.list_sports) - 1:
+        if self.selected_sport_counter < len(self.list_sports) - 1:
             self.selected_sport_counter += 1
-            self.change_previous_next_buttons_text()
             self.reset_screen()
-        elif any(self.GAME.selected_athletes_summer.values()):
-            self.launch_fight()
-        else:
+
+    def validate_inscriptions(self):
+        USER_DATA.save_changes()
+        number_athletes = sum(
+            len(list_ids) for list_ids in self.GAME.selected_athletes_summer.values())
+        if number_athletes == 0:
             self.create_yes_no_popup(
                 code="no_inscription",
                 confirm_function=self.launch_fight)
+            return
+        self.create_yes_no_popup(
+            title=TEXT.competition_inscriptions["launch_title"],
+            text=TEXT.competition_inscriptions["launch_text"].replace(
+                "@", str(number_athletes)).replace(
+                "€", TEXT.format_number(self.spent_coins)),
+            confirm_function=self.launch_fight)
 
     def launch_fight(self):
         self.go_to_next_screen(

@@ -454,6 +454,24 @@
         line_width: root.line_width
         font_ratio: root.font_ratio
 
+    ### Trait or fatigue ###
+
+    Label:
+        text: root.information
+        size_hint: (0.9, None)
+        height: INFORMATION_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: 0.7*MARGIN*root.font_ratio
+        opacity: 1 if root.information != "" else 0
+        text_size: self.size
+        shorten: True
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.small_label*root.font_ratio
+        color: COLORS.gray_text
+        halign: "left"
+        valign: "middle"
+
+
 <SkillsCard>:
 
     # Background with title
@@ -489,7 +507,7 @@
         height: root.character_height*root.font_ratio
         width: self.height
         pos_hint: {"x": 0.05}
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.recruit_button_height)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT))
         font_ratio: root.font_ratio
         line_width: root.line_width
         disable_button: True
@@ -503,7 +521,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: root.width * (1 - 0.05*3) - character.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.recruit_button_height + 2*root.character_height/3 + 6)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + 2*root.character_height/3 + 6)
 
     SurroundedLabel:
         text: root.age
@@ -512,7 +530,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: salary_label.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.recruit_button_height + root.character_height/3 + 4)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.character_height/3 + 4)
 
     SurroundedLabel:
         text: root.reputation if root.reputation_unlocked else "???"
@@ -521,7 +539,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: salary_label.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.recruit_button_height + 2)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + 2)
 
     # Recruit button
     TextMoneyLayoutPressedButton:
@@ -533,6 +551,22 @@
         pos_hint: {"center_x": 0.5}
         release_function: root.recruit_release_function
         disable_button: root.disable_button
+
+    ### Trait ###
+
+    Label:
+        text: root.trait
+        size_hint: (0.9, None)
+        height: TRAIT_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: (1.5*MARGIN + root.recruit_button_height)*root.font_ratio
+        text_size: self.size
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.small_label*root.font_ratio
+        color: COLORS.gray_text
+        halign: "center"
+        valign: "middle"
+
 
 <CompleteInscriptionCard>:
 

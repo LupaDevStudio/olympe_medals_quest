@@ -46,8 +46,7 @@ from tools.graphics import (
     SCROLL_VIEW_SPACING_VERTICAL,
     LABEL_HEIGHT,
     MARGIN,
-    FONTS_SIZES,
-    TOP_BAR_HEIGHT
+    FONTS_SIZES
 )
 from tools.data_structures import (
     SPORTS
@@ -71,6 +70,8 @@ class ActivitiesMenuScreen(OlympeScreen):
     Class to manage the team screen of the game.
     """
 
+    navigation_id = "sports_menu"
+    list_tabs = ["sports_menu", "activities_menu", "medals"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "activities_menu",
         SCREEN_BACK_ARROW : "game",
@@ -144,7 +145,7 @@ class ActivitiesMenuScreen(OlympeScreen):
             button.icon_color = COLORS.dark_blue if is_selected else COLORS.white
 
         # Build the olympe card with the scrollview
-        height = Window.size[1]*(0.95-TOP_BAR_HEIGHT) - self.ids.categories_card.height*1.85 - \
+        height = Window.size[1]*self.content_height - self.ids.categories_card.height*1.85 - \
             2*MARGIN*self.font_ratio
         pos_y = self.ids.categories_card.y - MARGIN*self.font_ratio - height
         self.activities_card = OlympeCard(
@@ -214,7 +215,7 @@ class ActivitiesMenuScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=height,
-            pos_hint={"center_x":0.5, "y": 0.025}
+            pos_hint={"center_x":0.5, "y": self.content_y}
         )
 
         # Add the label of description of the activity

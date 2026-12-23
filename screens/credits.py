@@ -192,7 +192,13 @@ class CreditsScreen(OlympeScreen):
         Clock.schedule_once(self.leave_screen, 5)
 
     def leave_screen(self, *args):
-        self.go_to_next_screen(screen_name="home")
+        # The game can continue after the end of the story
+        self.go_to_next_screen(
+            screen_name="home" if self.mode == "normal" else "game")
+
+    def press_back(self) -> bool:
+        self.leave_screen()
+        return True
 
     def on_leave(self, *args):
         super().on_leave(*args)
