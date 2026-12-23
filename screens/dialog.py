@@ -183,7 +183,6 @@ class DialogScreen(OlympeScreen):
         popup = OlympeAthletePopup(
             font_ratio=self.font_ratio,
             title=first_athlete.full_name,
-            path_background=self.back_image_path,
             image=first_athlete.image,
             age=TEXT.general["age"].replace("@", str(first_athlete.age)),
             salary=first_athlete.salary,

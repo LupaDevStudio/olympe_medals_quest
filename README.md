@@ -39,9 +39,22 @@ The tests use a temporary folder and never modify your save.
 | `resources/languages/french.json`, `english.json` | Texts of the interface |
 | `resources/activities.json`, `rooms.json`, `sports_complex.json`, `sports.json` | Balancing |
 | `tools/data_structures.py` | Rules of the game and constants of balancing |
+| `tools/graphics.py` | Colors and sizes of the interface |
+| `design/face_generator/build_assets.py` | Drawings of the parts of the faces |
 | `tools/olympe.py` | Story, generation of the athletes and FIGHT |
 
 To have access to all the menus and to skip the dialogs while developing, set `dev_mode` to `True` in `tools/constants.py`.
+
+## Portraits of the athletes
+
+The portraits are made of layers colored and stacked by `lupa_libraries/face_generator`. A portrait only depends on the id, the gender and the age of the athlete, and changes when the athlete is exhausted or hurt.
+
+The layers are generated from vector shapes. To add a haircut for example, add its shape in `design/face_generator/build_assets.py`, its name in `face_generator.py`, and launch:
+
+```bash
+pip install resvg-py
+python design/face_generator/build_assets.py
+```
 
 ## Compilation
 

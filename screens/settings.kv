@@ -124,24 +124,20 @@
         id: olympe_card_achievements
         header_mode: True
         header_text: root.achievements_label
-        icon_mode: True
-        icon_source: PATH_ICONS + "achievements.png"
-        icon_function: root.go_to_achievements
         size_hint: (SCROLLVIEW_WIDTH, None)
-        height: olympe_card_configuration.y - self.y - MARGIN*root.font_ratio
+        height: root.font_ratio*(HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)
         pos_hint: {"center_x": 0.5}
-        y: olympe_card_credits.y + olympe_card_credits.height + root.font_ratio*MARGIN
-        opacity: 1 if self.height > HEADER_HEIGHT*root.font_ratio else 0
+        y: olympe_card_configuration.y - self.height - root.font_ratio*MARGIN
         font_ratio: root.font_ratio
 
     PressedButton:
+        id: achievements_button
         text: root.see_achievements_label
-        size_hint: (0.5, None)
+        size_hint: (None, None)
+        width: olympe_card_achievements.width - 2*MARGIN*root.font_ratio
         height: BUTTON_HEIGHT*root.font_ratio
         pos_hint: {"center_x": 0.5}
-        y: olympe_card_achievements.y + (olympe_card_achievements.height - HEADER_HEIGHT*root.font_ratio - self.height)/2
-        opacity: 1 if olympe_card_achievements.height > (HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)*root.font_ratio else 0
-        disable_button: self.opacity == 0
+        y: olympe_card_achievements.y + MARGIN*root.font_ratio
         font_ratio: root.font_ratio
         release_function: root.go_to_achievements
 
@@ -155,7 +151,7 @@
         width: (root.width*SCROLLVIEW_WIDTH-MARGIN*root.font_ratio)/2
         height: root.font_ratio*(HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)
         pos_hint: {"x": (1-SCROLLVIEW_WIDTH)/2}
-        y: root.height*0.025
+        y: olympe_card_achievements.y - self.height - root.font_ratio*MARGIN
         font_ratio: root.font_ratio
 
     PressedButton:

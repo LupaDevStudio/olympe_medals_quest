@@ -189,23 +189,31 @@ class OlympeScreen(ImprovedScreen):
         """
         widget.text_size = (value[0], None)
 
+    def get_popup_size_hint(self, text: str) -> tuple[float, float]:
+        """
+        Choose the size of a popup depending on the length of its text.
+        """
+        # Each paragraph takes at least one line
+        length = sum(max(len(line), 45) for line in text.split("\n"))
+        if length > 450:
+            return (SCROLLVIEW_WIDTH, 0.8)
+        if length > 300:
+            return (SCROLLVIEW_WIDTH, 0.6)
+        if length > 135:
+            return (SCROLLVIEW_WIDTH, 0.4)
+        return (SCROLLVIEW_WIDTH, 0.3)
+
     def create_message_popup(self, code: str | None = None, confirm_function = lambda: 1 + 1, title: str | None = None, text: str | None = None):
         if text is None:
             text = TEXT.popup[code]["text"]
         if title is None:
             title = TEXT.popup[code]["title"]
 
-        if len(text) > 450:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.8)
-        elif len(text) > 300:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.6)
-        else:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.4)
+        popup_size_hint = self.get_popup_size_hint(text=text)
         popup = OlympeMessagePopup(
             title=title,
             text=text,
             font_ratio=self.font_ratio,
-            path_background=self.back_image_path,
             confirm_function=confirm_function,
             popup_size_hint=popup_size_hint
         )
@@ -215,17 +223,11 @@ class OlympeScreen(ImprovedScreen):
         if code is not None:
             text = TEXT.popup[code]["text"]
             title = TEXT.popup[code]["title"]
-        if len(text) > 450:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.8)
-        elif len(text) > 300:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.6)
-        else:
-            popup_size_hint = (SCROLLVIEW_WIDTH, 0.4)
+        popup_size_hint = self.get_popup_size_hint(text=text)
         popup = OlympeYesNoPopup(
             title=title,
             text=text,
             font_ratio=self.font_ratio,
-            path_background=self.back_image_path,
             confirm_function=confirm_function,
             cancel_function=cancel_function,
             popup_size_hint=popup_size_hint
@@ -244,7 +246,6 @@ class OlympeScreen(ImprovedScreen):
             title=TEXT.popup[code]["title"],
             text=TEXT.popup[code]["text"],
             font_ratio=self.font_ratio,
-            path_background=self.back_image_path,
             confirm_function=confirm_function,
             values=values,
             default_value=default_value

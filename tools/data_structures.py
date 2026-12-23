@@ -52,6 +52,9 @@ CHARM = "charm"
 
 COUNTRY_NAME = "our_country"
 
+# Fatigue from which the athletes look tired on their portrait
+MIN_FATIGUE_TIRED_PORTRAIT = 0.7
+
 MAX_ATHLETES_TO_SELECT = 3
 PRICE_FIGHT_SELECTION = {
     1: 10000,
@@ -1104,8 +1107,32 @@ class Athlete():
         return self.first_name + " " + self.name
 
     @ property
+    def mood(self) -> Literal["normal", "tired", "hurt"]:
+        """
+        State of the athlete, visible on the portrait.
+        """
+        if self.is_hurt:
+            return "hurt"
+        if self.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT:
+            return "tired"
+        return "normal"
+
+    @ property
     def image(self) -> str:
-        return PATH_ATHLETES_IMAGES + f"athlete_{self.id}.png"
+        """
+        Path of the portrait, which is drawn the first time it is displayed.
+
+        The portrait only depends on the id, the gender and the age of the athlete.
+        """
+        # Imported here because the libraries depend on this module
+        from lupa_libraries.face_generator import Portrait, get_age_stage
+
+        path = PATH_ATHLETES_IMAGES + \
+            f"portrait_{self.id}_{get_age_stage(self.age)}_{self.mood}.png"
+        if not os.path.exists(path):
+            Portrait(gender=self.gender, seed=self.id, age=self.age).export_as_png(
+                export_path=path, mood=self.mood)
+        return path
 
     @ property
     def global_score_for_salary(self) -> float:
@@ -2242,6 +2269,13 @@ class Game():
             len(list_five_best_athletes)
 
         return max(average_score, MIN_LEVEL_ATHLETE)
+
+    def get_number_trimesters_before_fight(self) -> int:
+        """
+        Compute the number of trimesters before the next FIGHT, 0 if it takes place now.
+        """
+        number_trimesters = -self.year % NB_YEARS_BETWEEN_EDITION * 4 + 3 - self.trimester
+        return number_trimesters % (NB_YEARS_BETWEEN_EDITION * 4)
 
     def get_main_action(self) -> str:
 

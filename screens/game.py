@@ -66,6 +66,12 @@ class GameScreen(OlympeScreen):
     launch_main_action_label = StringProperty()
     main_action = "plan"  # can be "plan" or "begin_competition_{mode}"
     our_country_label = StringProperty()
+    fight_label = StringProperty()
+    team_state_label = StringProperty()
+    has_medals = BooleanProperty(False)
+    number_gold = StringProperty("0")
+    number_silver = StringProperty("0")
+    number_bronze = StringProperty("0")
     notifications_list = ListProperty([])
     planification_unlocked = BooleanProperty(True)
 
@@ -76,6 +82,32 @@ class GameScreen(OlympeScreen):
         self.launch_main_action_label = self.my_text[
             "see_results_summer" if self.GAME.fight_results != {} else self.main_action]
         self.our_country_label = TEXT.countries["our_country"]
+        self.update_situation()
+
+    def update_situation(self) -> None:
+        """
+        Update the medals won, the time before the FIGHT and the number of unavailable athletes.
+        """
+        list_types = [medal.type_medal for medal in self.GAME.medals]
+        self.has_medals = list_types != []
+        self.number_gold = str(list_types.count("gold"))
+        self.number_silver = str(list_types.count("silver"))
+        self.number_bronze = str(list_types.count("bronze"))
+
+        number_trimesters = self.GAME.get_number_trimesters_before_fight()
+        if number_trimesters == 0:
+            self.fight_label = self.my_text["fight_now"]
+        elif number_trimesters == 1:
+            self.fight_label = self.my_text["fight_next_trimester"]
+        else:
+            self.fight_label = self.my_text["fight_in"].replace("@", str(number_trimesters))
+
+        number_hurt = sum(athlete.is_hurt for athlete in self.GAME.team)
+        number_tired = sum(athlete.mood == "tired" for athlete in self.GAME.team)
+        self.team_state_label = "  ".join(
+            self.my_text[key].replace("@", str(number))
+            for key, number in (("hurt", number_hurt), ("tired", number_tired))
+            if number > 0)
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)

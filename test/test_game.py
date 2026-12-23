@@ -102,6 +102,13 @@ class TestGame(unittest.TestCase):
             self.assertEqual(
                 json.dumps(loaded_game.export_dict()), json.dumps(exported_game))
 
+    def test_time_before_fight(self):
+        game = start_game(difficulty="easy")
+        for year, trimester, expected in [(3, 1, 6), (4, 2, 1), (4, 3, 0), (4, 4, 15), (5, 1, 14)]:
+            game.year, game.trimester = year, trimester
+            self.assertEqual(game.get_number_trimesters_before_fight(), expected)
+            self.assertEqual(game.get_main_action() != "plan", expected == 0)
+
     def test_official_sports_need_their_room(self):
         game = start_game(difficulty="easy")
         self.assertFalse(game.can_unlock_official_sports())

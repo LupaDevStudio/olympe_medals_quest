@@ -26,7 +26,6 @@ from kivy.uix.image import Image
 from lupa_libraries import (
     OlympeScreen,
     SportLabelButton,
-    SeparationLine,
     CharacterButtonWithIcon,
     FramedImage,
     OlympeCard
@@ -41,7 +40,6 @@ from tools.graphics import (
     COLORS,
     SCROLLVIEW_WIDTH,
     HEADER_HEIGHT,
-    LARGE_LINE_WIDTH,
     BUTTON_LINE_WIDTH,
     MARGIN
 )
@@ -50,7 +48,6 @@ from tools.data_structures import (
     COUNTRY_NAME
 )
 from tools.olympe import (
-    create_missing_portrait,
     finish_fight
 )
 from tools.path import (
@@ -165,14 +162,13 @@ class CompetitionResultsScreen(OlympeScreen):
         for counter in range(len(list_results)):
             athlete: Athlete = list_results[counter]
             result_athlete = counter + 1
-            create_missing_portrait(athlete=athlete)
 
             ### Information on the current athlete ###
 
             if athlete.nationality == COUNTRY_NAME:
-                background_color = COLORS.transparent_blue_olympe
+                background_color = COLORS.blue_olympe
             else:
-                background_color = COLORS.transparent
+                background_color = COLORS.card_in_card
             relative_layout = OlympeCard(
                 size_hint=(1, None),
                 height=self.font_ratio*HEADER_HEIGHT,
@@ -258,18 +254,6 @@ class CompetitionResultsScreen(OlympeScreen):
 
             # Add the layout in the scrollview
             scrollview_layout.add_widget(relative_layout)
-
-            ### Separation line ###
-
-            if counter != len(list_results) - 1:
-
-                separation_line = SeparationLine(
-                    font_ratio=self.font_ratio,
-                    size_hint=(SCROLLVIEW_WIDTH, None),
-                    height=LARGE_LINE_WIDTH*self.font_ratio,
-                    line_width=LARGE_LINE_WIDTH
-                )
-                scrollview_layout.add_widget(separation_line)
 
     def reset_screen(self):
         # Reset scrollviews

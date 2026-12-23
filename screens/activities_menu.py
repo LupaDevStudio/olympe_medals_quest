@@ -15,6 +15,7 @@ from functools import partial
 from kivy.properties import (
     StringProperty
 )
+from kivy.clock import Clock
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
@@ -93,8 +94,21 @@ class ActivitiesMenuScreen(OlympeScreen):
         super().on_pre_enter(*args)
         self.fill_categories_layout()
 
+        # Wait for the position of the card of the categories
+        Clock.schedule_once(self.display_first_category)
+
+    def display_first_category(self, *args) -> None:
+        """
+        Display directly the activities of the first category.
+        """
+        list_categories = list(self.category_buttons)
+        if self.manager is not None and self.manager.current == self.name \
+                and list_categories != []:
+            self.fill_unlocked_activities_layout(category=list_categories[0])
+
     def fill_categories_layout(self):
         categories_layout = self.ids["categories_layout"]
+        self.category_buttons = {}
         width_button = (
             Window.size[0]*SCROLLVIEW_WIDTH-6*MARGIN*self.font_ratio)/5
 
@@ -113,6 +127,7 @@ class ActivitiesMenuScreen(OlympeScreen):
                 icon_source=PATH_CATEGORIES_ICONS+category+".png",
                 release_function=partial(self.fill_unlocked_activities_layout, category)
             )
+            self.category_buttons[category] = category_button
             categories_layout.add_widget(category_button)
 
     def fill_unlocked_activities_layout(self, category: str):
@@ -120,6 +135,13 @@ class ActivitiesMenuScreen(OlympeScreen):
             self.remove_widget(self.activities_card)
         if self.activity_details_card is not None:
             self.remove_widget(self.activity_details_card)
+
+        # Highlight the category selected
+        for name, button in self.category_buttons.items():
+            is_selected = name == category
+            button.background_color = COLORS.gold if is_selected else COLORS.blue_olympe
+            button.pressed_color = COLORS.gold_pressed if is_selected else COLORS.blue_pressed_olympe
+            button.icon_color = COLORS.dark_blue if is_selected else COLORS.white
 
         # Build the olympe card with the scrollview
         height = Window.size[1]*(0.95-TOP_BAR_HEIGHT) - self.ids.categories_card.height*1.85 - \

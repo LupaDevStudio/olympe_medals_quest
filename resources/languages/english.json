@@ -47,7 +47,12 @@
         "shop": "Shop",
         "plan": "Plan",
         "begin_competition_summer": "Start the FIGHT",
-        "see_results_summer": "FIGHT results"
+        "see_results_summer": "FIGHT results",
+        "fight_now": "Time for the FIGHT!",
+        "fight_next_trimester": "FIGHT next quarter",
+        "fight_in": "FIGHT in @ quarters",
+        "hurt": "@ unavailable",
+        "tired": "@ exhausted"
     },
     "sports_complex": {
         "sports_category": "Category [CATEGORY] sports",
@@ -80,7 +85,9 @@
         "reputation": "Reputation",
         "fatigue": "Fatigue",
         "injury_risk": "Injury risk",
-        "healing": "Speeds up recovery"
+        "healing": "Speeds up recovery",
+        "research": "Current research",
+        "rivals": "Level of the rivals"
     },
     "team": {
         "athlete": " athlete",

@@ -22,6 +22,13 @@
             pos: (self.pos[0], self.pos[1]+self.size[1]*OFFSET_PRESSED//2) if not self.press_button else (self.pos[0],self.pos[1] -self.size[1]*OFFSET_PRESSED//2)
             size: self.size
             radius: [self.radius*self.font_ratio]
+        # Light on the upper half
+        Color:
+            rgba: (1, 1, 1, 0.07) if not self.disable_button else COLORS.transparent
+        RoundedRectangle:
+            pos: (self.pos[0], self.pos[1]+self.size[1]/2+self.size[1]*OFFSET_PRESSED//2) if not self.press_button else (self.pos[0], self.pos[1]+self.size[1]/2-self.size[1]*OFFSET_PRESSED//2)
+            size: (self.size[0], self.size[1]/2)
+            radius: [self.radius*self.font_ratio, self.radius*self.font_ratio, 0, 0]
 
 <PressedButton>:
     # Background

@@ -3,20 +3,37 @@
 #:set CHARACTER_NAME_HEIGHT_HINT 0.3
 
 <CharacterButtonWithIcon>:
-    # Background
+    # Background, the image is cut to the shape of the frame
     canvas.before:
+        StencilPush
+        RoundedRectangle:
+            pos: (0, 0)
+            size: self.size
+            radius: [RADIUS_PORTRAIT*self.font_ratio]
+        StencilUse
         Color:
             rgba: self.background_color
         Rectangle:
             pos: (0, 0)
             size: self.size
+        Color:
+            rgba: (1, 1, 1, 0.1)
+        Ellipse:
+            pos: (-0.1*self.width, 0.25*self.height)
+            size: (1.2*self.width, 1.2*self.height)
 
     # Line
     canvas.after:
+        StencilUnUse
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [RADIUS_PORTRAIT*self.font_ratio]
+        StencilPop
         Color:
             rgba: self.line_color
         Line:
-            rectangle: (self.x, self.y, self.width, self.height)
+            rounded_rectangle: (self.x, self.y, self.width, self.height, RADIUS_PORTRAIT*self.font_ratio)
             width: self.line_width * self.font_ratio
 
     # Character image
@@ -45,12 +62,19 @@
         # Background
         Color:
             rgba: self.background_color
-        Rectangle:
+        RoundedRectangle:
             pos: (0, 0)
             size: self.size
-
+            radius: [self.radius*self.font_ratio]
         Color:
-            rgba: COLORS.white if self.header_mode and (not self.is_folded or self.keep_line_folded) else COLORS.transparent
+            rgba: COLORS.border if self.radius > 0 else COLORS.transparent
+        Line:
+            rounded_rectangle: (0, 0, self.width, self.height, max(self.radius, 0.1)*self.font_ratio)
+            width: BUTTON_LINE_WIDTH*self.font_ratio
+
+        # Line under the header
+        Color:
+            rgba: self.line_color if self.header_mode and (not self.is_folded or self.keep_line_folded) else COLORS.transparent
         Line:
             points: [self.line_offset_vertical*self.font_ratio, self.height - self.header_height*self.font_ratio, self.width - self.line_offset_vertical*self.font_ratio, self.height - self.font_ratio * self.header_height]
             width: LARGE_LINE_WIDTH*root.font_ratio
@@ -169,7 +193,7 @@
 
     canvas.before:
         Color:
-            rgba: COLORS.white
+            rgba: COLORS.border
         Line:
             points: [0, 0, self.width, 0]
             width: root.line_width*self.font_ratio
@@ -183,7 +207,7 @@
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
         color: root.line_color
         line_width: root.line_width
-        outline_mode: root.is_selected
+        background_color: COLORS.blue_olympe if root.is_selected else COLORS.pill
         font_size: root.font_size
         text_font_name: root.text_font_name
 
@@ -193,11 +217,12 @@
     canvas.before:
         Color:
             rgba: self.background_color
-        Rectangle:
+        RoundedRectangle:
             pos: (0, 0)
             size: self.size
+            radius: [RADIUS_PORTRAIT*self.font_ratio]
         Color:
-            rgba: self.line_color
+            rgba: COLORS.border
         Line:
             points: [CHARACTER_LINE_OFFSET_HORIZONTAL*self.font_ratio, self.height*(1-CHARACTER_NAME_HEIGHT_HINT), self.width-CHARACTER_LINE_OFFSET_HORIZONTAL*self.font_ratio, self.height*(1-CHARACTER_NAME_HEIGHT_HINT)]
             width: self.line_width*root.font_ratio
@@ -208,10 +233,13 @@
         font_name: root.text_font_name
         x: CHARACTER_LINE_OFFSET_HORIZONTAL*root.font_ratio
         y: root.height*(1-CHARACTER_NAME_HEIGHT_HINT/2) - self.height//2
-        shorten: False
+        shorten: True
+        shorten_from: "right"
         size_hint: (None, None)
-        size: self.texture_size
-        halign: "left"
+        width: root.width - 2*CHARACTER_LINE_OFFSET_HORIZONTAL*root.font_ratio
+        height: self.texture_size[1]
+        text_size: (self.width, None)
+        halign: "center"
         valign: "middle"
         color: root.font_color
 
@@ -235,6 +263,10 @@
         font_size: root.font_ratio * root.font_size
         font_name: root.text_font_name
         color: root.font_color
+        shorten: True
+        shorten_from: "right"
+        text_size: (self.width - 2*CHARACTER_LINE_OFFSET_HORIZONTAL*root.font_ratio, None)
+        halign: "center"
 
 <CharacterWithMainInfoFireLayout>:
 
@@ -331,8 +363,8 @@
         Color:
             rgba: root.color
         RoundedRectangle:
-            size: (self.width*0.25,self.height*0.9)
-            pos: (self.x,self.y+self.height*0.05)
+            size: (self.width*0.32,self.height*0.7)
+            pos: (self.x,self.y+self.height*0.15)
             radius: [self.radius*self.font_ratio]
 
 <CharacterStats>:
@@ -788,10 +820,11 @@
         pos_hint: {"right": 0.975}
         canvas.before:
             Color:
-                rgba: COLORS.transparent_black
-            Rectangle:
+                rgba: COLORS.card_in_card
+            RoundedRectangle:
                 pos: self.pos
                 size: self.size
+                radius: [RADIUS_PORTRAIT*root.font_ratio]
 
         CustomScrollview:
             id: scrollview_2

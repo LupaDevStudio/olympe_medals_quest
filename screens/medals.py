@@ -37,9 +37,6 @@ from tools.data_structures import (
     Medal,
     SPORTS
 )
-from tools.olympe import (
-    create_missing_portrait
-)
 from tools.path import (
     PATH_BACKGROUNDS
 )
@@ -82,7 +79,6 @@ class MedalsScreen(OlympeScreen):
         if athlete is None:
             name, image = TEXT.general["retired"], medal.image
         else:
-            create_missing_portrait(athlete=athlete)
             name, image = athlete.first_name, athlete.image
         return {
             "title": name,

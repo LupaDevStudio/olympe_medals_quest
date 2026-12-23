@@ -30,6 +30,13 @@ from tools.path import (
     ANDROID_MODE
 )
 
+#################
+### Constants ###
+#################
+
+# Width of the window, in pixels, for which the font ratio is limited to 1
+MIN_WIDTH_FOR_FONT_RATIO = 362
+
 ###############
 ### Classes ###
 ###############
@@ -268,6 +275,10 @@ class ImprovedScreen(Screen):
         else:
             self.font_ratio = Window.size[1] / \
                 600 + (Window.size[0] / Window.size[1] - 1) * 0.29
+
+        # On long screens, the width is the limit
+        self.font_ratio = min(
+            self.font_ratio, Window.size[0] / MIN_WIDTH_FOR_FONT_RATIO)
 
     def disable_widget(self, widget_id: str):
         """

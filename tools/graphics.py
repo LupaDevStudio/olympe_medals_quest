@@ -50,16 +50,35 @@ class Colors():
         self.blue_olympe = (36 / 255, 122 / 255, 145 / 255, 1)
         self.light_blue_olympe = (63 / 255, 158 / 255, 183 / 255, 1)
         self.blue_pressed_olympe = (22 / 255, 74 / 255, 87 / 255, 1)
-        self.gray_disable = (128 / 255, 128 / 255, 128 / 255, 1)
-        self.gray_pressed_disable = (102 / 255, 102 / 255, 102 / 255, 1)
-        self.red = (240 / 255, 0, 0, 1)
-        self.red_pressed = (128 / 255, 0, 0, 1)
+        self.gray_disable = (82 / 255, 97 / 255, 112 / 255, 1)
+        self.gray_pressed_disable = (56 / 255, 68 / 255, 80 / 255, 1)
+        self.red = (214 / 255, 64 / 255, 69 / 255, 1)
+        self.red_pressed = (128 / 255, 32 / 255, 40 / 255, 1)
+
+        # Main action of each screen
+        self.gold = (244 / 255, 190 / 255, 72 / 255, 1)
+        self.gold_pressed = (166 / 255, 114 / 255, 26 / 255, 1)
+        self.dark_blue = (12 / 255, 28 / 255, 44 / 255, 1)
+
+        # Gains and expenses
+        self.green_gain = (142 / 255, 230 / 255, 160 / 255, 1)
+        self.red_expense = (255 / 255, 160 / 255, 150 / 255, 1)
 
         self.white = (1, 1, 1, 1)
         self.black = (0, 0, 0, 1)
         self.transparent = (0, 0, 0, 0)
-        self.dark_transparent_black = (0, 0, 0, 0.6)
-        self.transparent_black = (0, 0, 0, 0.5)
+        # Backgrounds of the cards, of the cards inside other cards and of the bars
+        self.dark_transparent_black = (8 / 255, 20 / 255, 33 / 255, 0.88)
+        self.transparent_black = (12 / 255, 28 / 255, 44 / 255, 0.8)
+        self.card_in_card = (150 / 255, 195 / 255, 225 / 255, 0.1)
+        self.popup = (14 / 255, 32 / 255, 50 / 255, 0.98)
+        self.overlay = (4 / 255, 10 / 255, 18 / 255, 0.72)
+
+        # Thin borders, information labels and empty parts of the bars
+        self.border = (1, 1, 1, 0.16)
+        self.pill = (1, 1, 1, 0.1)
+        self.track = (1, 1, 1, 0.16)
+        self.portrait = (58 / 255, 104 / 255, 132 / 255, 1)
 
         self.tier_rank_s = (255 / 255, 126 / 255, 126 / 255, 1)
         self.tier_rank_a = (254 / 255, 191 / 255, 127 / 255, 1)
@@ -120,8 +139,10 @@ LABEL_HEIGHT = 25
 
 # Radius
 
-RADIUS = 9
-RADIUS_SMALL = 4
+RADIUS = 11
+RADIUS_SMALL = 7
+RADIUS_CARD = 14
+RADIUS_PORTRAIT = 10
 
 ### Scrollview ###
 

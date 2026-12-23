@@ -10,6 +10,8 @@
         background_color: COLORS.dark_transparent_black
         line_width: LARGE_LINE_WIDTH
         line_offset_vertical: 0
+        line_color: COLORS.border
+        radius: 0
         font_ratio: root.font_ratio
 
         CustomScrollview:
@@ -65,6 +67,9 @@
 
     PressedButton:
         id: next_button
+        background_color: COLORS.gold
+        pressed_color: COLORS.gold_pressed
+        font_color: COLORS.dark_blue
         size_hint: ((SCROLLVIEW_WIDTH-(1-SCROLLVIEW_WIDTH)/2)/2, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
         pos_hint: {"right": 1-(1-SCROLLVIEW_WIDTH)/2, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
         font_ratio: root.font_ratio

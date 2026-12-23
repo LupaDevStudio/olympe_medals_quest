@@ -141,7 +141,7 @@ class SettingsScreen(OlympeScreen):
                 if (i+1) <= level:
                     color = COLORS.white
                 else:
-                    color = COLORS.black
+                    color = COLORS.track
                 current_bar = StatBar(
                     y=y_pos,
                     x=offset_x+i*width+self.font_ratio*MARGIN+i*small_margin,

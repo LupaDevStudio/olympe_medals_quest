@@ -2,52 +2,89 @@
 
 <GameScreen>:
 
-    ### Name of the country ###
+    ### Country and situation of the team ###
 
-    RelativeLayout:
-        canvas.before:
-            Color:
-                rgba: COLORS.transparent_black
-            Rectangle:
-                pos: (0, 0)
-                size: self.size
+    OlympeCard:
+        pos_hint: {"center_x": 0.5, "top": 0.975-TOP_BAR_HEIGHT}
+        size_hint: (0.9, 0.12)
+        font_ratio: root.font_ratio
 
-        pos_hint: {"center_x": 0.5, "y": 0.8}
-        size_hint: (0.7, 0.08)
+        FramedImage:
+            id: flag
+            image_source: PATH_FLAGS_IMAGES + "our_country.jpg"
+            x: MARGIN*root.font_ratio
+            pos_hint: {"center_y": 0.7}
+            size_hint: (None, 0.38)
+            width: 1.73*self.height # Image ratio of the flags
+            font_ratio: root.font_ratio
 
         Label:
             text: root.our_country_label
             font_size: root.font_ratio * FONTS_SIZES.subtitle
-            pos_hint: {"x": 0.075, "center_y": 0.5}
-            size_hint: (1, 1)
-            shorten: False
+            x: flag.width + 2*MARGIN*root.font_ratio
+            pos_hint: {"center_y": 0.7}
+            size_hint: (0.4, 0.5)
             text_size: self.size
             font_name: PATH_TITLE_FONT
             halign: "left"
             valign: "middle"
-            line_height: 1
             color: COLORS.white
 
-        FramedImage:
-            image_source: PATH_FLAGS_IMAGES + "our_country.jpg"
-            pos_hint: {"right": 0.925, "center_y": 0.5}
-            size_hint: (None, 0.65)
-            width: 1.73*self.height # Image ratio of the flags
-            font_ratio: root.font_ratio
+        # Medals won
+        GridLayout:
+            rows: 1
+            pos_hint: {"right": 0.975, "center_y": 0.7}
+            size_hint: (0.46, 0.4)
+            opacity: 1 if root.has_medals else 0
+            Image:
+                source: PATH_IMAGES + "medals/gold.png"
+            Label:
+                text: root.number_gold
+                font_name: PATH_TITLE_FONT
+                font_size: FONTS_SIZES.label*root.font_ratio
+            Image:
+                source: PATH_IMAGES + "medals/silver.png"
+            Label:
+                text: root.number_silver
+                font_name: PATH_TITLE_FONT
+                font_size: FONTS_SIZES.label*root.font_ratio
+            Image:
+                source: PATH_IMAGES + "medals/bronze.png"
+            Label:
+                text: root.number_bronze
+                font_name: PATH_TITLE_FONT
+                font_size: FONTS_SIZES.label*root.font_ratio
+
+        # Time before the FIGHT and state of the team
+        Label:
+            text: root.fight_label
+            font_size: root.font_ratio * FONTS_SIZES.label
+            x: MARGIN*root.font_ratio
+            pos_hint: {"center_y": 0.25}
+            size_hint: (0.55, 0.5)
+            text_size: self.size
+            font_name: PATH_TEXT_FONT
+            halign: "left"
+            valign: "middle"
+            color: COLORS.gold
+
+        Label:
+            text: root.team_state_label
+            font_size: root.font_ratio * FONTS_SIZES.small_label
+            pos_hint: {"right": 0.975, "center_y": 0.25}
+            size_hint: (0.45, 0.5)
+            text_size: self.size
+            font_name: PATH_TEXT_FONT
+            halign: "right"
+            valign: "middle"
+            color: COLORS.red_expense
 
     ### List of actions allowed ###
 
     GridLayout:
-        canvas.before:
-            Color:
-                rgba: COLORS.transparent_black
-            Rectangle:
-                pos: self.pos
-                size: self.size
-
         id: grid_layout
         cols: 2
-        pos_hint: {"center_x": 0.5, "y": 0.325}
+        pos_hint: {"center_x": 0.5, "y": 0.3}
         spacing: 0.05*root.width
         padding: 0.05*root.width
 
@@ -74,5 +111,8 @@
         pos_hint: {"center_x": 0.5, "y": 0.04}
         font_ratio: root.font_ratio
         font_size: FONTS_SIZES.big_button
+        background_color: COLORS.gold
+        pressed_color: COLORS.gold_pressed
+        font_color: COLORS.dark_blue
         disable_button: root.notifications_list != [] or not root.planification_unlocked
         release_function: root.launch_main_action

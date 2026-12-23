@@ -9,9 +9,10 @@
         canvas.before:
             Color:
                 rgba: COLORS.transparent_black
-            Rectangle:
+            RoundedRectangle:
                 pos: 0, 0
                 size: self.size
+                radius: [RADIUS_CARD*root.font_ratio]
 
         # Dialog content
         Label:

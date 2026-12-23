@@ -1,5 +1,5 @@
 #:kivy 2.2.1
-#:set SKILL_RECT_HEIGHT_HINT 0.25
+#:set SKILL_RECT_HEIGHT_HINT 0.12
 
 <SportCard>:
 
@@ -13,7 +13,7 @@
 
         # Border
         Color:
-            rgba: COLORS.white
+            rgba: COLORS.border if self.state == "locked" else COLORS.gold if self.state == "in_research" else COLORS.light_blue_olympe
         Line:
             rectangle: [0,0,self.size[0], self.size[1]]
             width: self.line_width*self.font_ratio
@@ -26,7 +26,7 @@
             pos: (0,0)
             size: (self.size[0],self.size[1]*SKILL_RECT_HEIGHT_HINT)
         Color:
-            rgba: COLORS.white if self.sport_class == 1 else COLORS.transparent
+            rgba: COLORS.dark_blue if self.sport_class == 1 else COLORS.transparent
         Line:
             rectangle: [0,0,self.size[0], self.size[1]*SKILL_RECT_HEIGHT_HINT]
             width: self.line_width*self.font_ratio
@@ -43,7 +43,7 @@
             pos: (0 + self.size[0]/2, 0)
             size: (self.size[0]/2,self.size[1]*SKILL_RECT_HEIGHT_HINT)
         Color:
-            rgba: COLORS.white if self.sport_class == 2 else COLORS.transparent
+            rgba: COLORS.dark_blue if self.sport_class == 2 else COLORS.transparent
         Line:
             rectangle: [0,0,self.size[0]/2, self.size[1]*SKILL_RECT_HEIGHT_HINT]
             width: self.line_width*self.font_ratio
@@ -68,7 +68,7 @@
             pos: (0 + 2*self.size[0]/3, 0)
             size: (self.size[0]/3,self.size[1]*SKILL_RECT_HEIGHT_HINT)
         Color:
-            rgba: COLORS.white if self.sport_class == 3 else COLORS.transparent
+            rgba: COLORS.dark_blue if self.sport_class == 3 else COLORS.transparent
         Line:
             rectangle: [0,0,self.size[0]/3, self.size[1]*SKILL_RECT_HEIGHT_HINT]
             width: self.line_width*self.font_ratio
@@ -99,7 +99,7 @@
         text: root.unlock_button_text
         size_hint: (0.8, 0.25)
         font_ratio: root.font_ratio
-        pos_hint: {"center_x":0.5, "center_y":0.45}
+        pos_hint: {"center_x":0.5, "center_y":0.36}
         disable_button: False if root.state == "locked" else True
         release_function: root.start_researching
 
@@ -108,7 +108,7 @@
         text: root.unlocked_text
         size_hint: (0.8, 0.25)
         font_size: root.font_ratio * FONTS_SIZES.label
-        pos_hint: {"center_x":0.5,"center_y":0.45}
+        pos_hint: {"center_x":0.5,"center_y":0.36}
         opacity: 1 if root.state == "unlocked" else 0
         font_name: root.text_font_name
 
@@ -135,27 +135,27 @@
         text: root.unlocking_text
         size_hint: (0.8, 0.25)
         font_size: root.font_ratio * FONTS_SIZES.label
-        pos_hint: {"center_x":0.5,"center_y":0.55}
+        pos_hint: {"center_x":0.5,"center_y":0.46}
         opacity: 1 if root.state == "in_research" else 0
         font_name: root.text_font_name
     
     CustomProgressBar:
         id: research_progress_bar
-        pos_hint: {"center_x":0.5, "center_y": 0.38}
+        pos_hint: {"center_x":0.5, "center_y": 0.27}
         size_hint: (0.8, 0.07)
         value: root.research_progress
         radius: RADIUS_SMALL
         font_ratio: root.font_ratio
         opacity: 1 if root.state == "in_research" else 0
-        primary_color: COLORS.blue_olympe
-        secondary_color: COLORS.transparent
+        primary_color: COLORS.gold
+        secondary_color: COLORS.track
 
 <SportCardLink>:
     canvas:
         Color:
-            rgba: COLORS.white
+            rgba: COLORS.light_blue_olympe
         Line:
-            width: 2*self.font_ratio
+            width: 1.5*self.font_ratio
             bezier: [self.x, self.y, self.x, self.top, self.right, self.y, self.right, self.top] if self.mode == "right" else [self.x, self.top, self.x, self.y, self.right, self.top, self.right, self.y]
             cap: "none"
 

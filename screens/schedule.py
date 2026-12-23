@@ -194,7 +194,6 @@ class ScheduleScreen(OlympeScreen):
             category_title=TEXT.schedule["category"],
             activity_title=TEXT.schedule["activity"],
             font_ratio=self.font_ratio,
-            path_background=self.back_image_path,
             confirm_function=self.change_activity,
             number_activity=number_activity,
             code_values_category=list_categories,

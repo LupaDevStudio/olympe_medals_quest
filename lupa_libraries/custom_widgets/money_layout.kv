@@ -4,12 +4,12 @@
 
     # Background
     canvas.before:
-        # Border
         Color:
-            rgba: self.color if self.line_mode else COLORS.transparent
-        Line:
-            rounded_rectangle: [0,0,self.size[0],self.size[1],self.radius*self.font_ratio]
-            width: self.line_width*self.font_ratio
+            rgba: COLORS.pill if self.line_mode else COLORS.transparent
+        RoundedRectangle:
+            pos: (0, 0)
+            size: self.size
+            radius: [min(self.radius*self.font_ratio, self.height/2)]
 
     # Coins image
     Image:
@@ -20,7 +20,7 @@
         size_hint: (None, 0.3)
         width: self.height
         fit_mode: "contain"
-        color: root.color
+        color: COLORS.gold
 
     # Amount
     Label:
@@ -33,6 +33,6 @@
         x: root.width//2 - amount_label.size[0]//2 - coin_icon.width//2
         size: self.texture_size
         line_height: 1
-        color: root.color
+        color: COLORS.red_expense if root.minus_mode else COLORS.green_gain if root.plus_mode else root.color
         halign: "right"
         valign: "middle"

@@ -34,6 +34,9 @@ from tools.constants import (
     USER_DATA,
     SHARED_DATA
 )
+from tools.graphics import (
+    COLORS
+)
 import screens.opening
 from lupa_libraries import (
     LoadingPopup
@@ -104,7 +107,7 @@ class MainApp(App, Widget):
         Build the application.
         """
 
-        Window.clearcolor = (1, 1, 1, 1)
+        Window.clearcolor = COLORS.dark_blue
         self.icon = PATH_IMAGES + "logo.png"
 
     @mainthread

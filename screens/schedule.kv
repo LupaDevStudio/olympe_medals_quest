@@ -45,6 +45,7 @@
         SurroundedLabel:
             id: fatigue
             text: root.fatigue_label
+            font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
             size_hint: (0.425, None)
             pos_hint: {"x": 0.05}
@@ -54,6 +55,7 @@
 
         SurroundedLabel:
             text: root.injury_label
+            font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
             size_hint: fatigue.size_hint
             pos_hint: {"x": 0.525}
@@ -120,6 +122,9 @@
 
     PressedButton:
         text: root.validate_label
+        background_color: COLORS.gold
+        pressed_color: COLORS.gold_pressed
+        font_color: COLORS.dark_blue
         size_hint: (0.4, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
         pos_hint: {"center_x": 0.5, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
         font_ratio: root.font_ratio

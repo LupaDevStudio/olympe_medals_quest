@@ -5,12 +5,12 @@
     size_hint: self.popup_size_hint
     auto_dismiss: False
 
-    canvas.after:
-        Color:
-            rgba: root.border_color
-        Line:
-            width: root.border_width*self.font_ratio
-            rectangle: (self.x, self.y, self.width, self.height)
+    # Hide the default elements of Kivy, replaced by the card
+    background: ""
+    background_color: COLORS.transparent
+    overlay_color: COLORS.overlay
+    title_color: COLORS.transparent
+    separator_height: 0
 
 <OlympeMessagePopup>:
 
@@ -45,6 +45,9 @@
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}
@@ -87,6 +90,9 @@
 
         PressedButton:
             text: root.confirm_button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (None, None)
             width: cancel_button.width 
             height: BUTTON_HEIGHT*root.font_ratio
@@ -130,6 +136,9 @@
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}
@@ -279,6 +288,9 @@
 
         PressedButton:
             text: root.confirm_button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (None, None)
             width: cancel_button.width 
             height: BUTTON_HEIGHT*root.font_ratio
@@ -340,6 +352,9 @@
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}

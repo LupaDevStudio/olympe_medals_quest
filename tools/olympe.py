@@ -19,9 +19,6 @@ if __name__ == "__main__":
 
 ### Local imports ###
 
-from lupa_libraries.face_generator.face_generator import (
-    Portrait
-)
 from tools.basic_tools import (
     load_json_file
 )
@@ -38,6 +35,8 @@ from tools.data_structures import (
     Game,
     Sport,
     LearnSportActivity,
+    SecretActivity,
+    TribuneActivity,
     ACTIVITIES,
     COUNTRIES_STRENGTH,
     DEFAULT_STATS_DICT,
@@ -177,7 +176,8 @@ def format_money(money: int) -> str:
     Separate the thousands of an amount of money according to the language.
     """
     text = f"{money:,}"
-    return text.replace(",", " ") if TEXT.language == "french" else text
+    # Non-breaking space, to keep the amount on one line
+    return text.replace(",", "\u00a0") if TEXT.language == "french" else text
 
 def get_report_text(GAME: Game) -> str:
     """
@@ -381,6 +381,16 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         add_effect(
             TEXT.schedule["injury_risk"], round(100*activity.get_gain_injury_risk(athlete=athlete)), "%")
 
+    # Progress of the research of a sport and level of the rivals during the next FIGHT
+    research_progress = 0
+    if isinstance(activity, TribuneActivity):
+        research_progress = activity.gain_research_in_sport(game=GAME)
+    elif isinstance(activity, SecretActivity):
+        if GAME.get_current_unlocking_sport() is not None:
+            research_progress = activity.research_progress
+        add_effect(TEXT.schedule["rivals"], -round(100*activity.rivals_malus), "%")
+    add_effect(TEXT.schedule["research"], round(100*research_progress), "%")
+
     if activity.healed_health_type is not None:
         list_effects.append(TEXT.schedule["healing"])
 
@@ -554,8 +564,7 @@ def generate_athlete(
         max_level: float | None = None,
         main_sport: str = "random",
         second_sport: str | None = "random",
-        gender: Literal["male", "female"] | None = None,
-        portrait: Portrait | None = None) -> Athlete:
+        gender: Literal["male", "female"] | None = None) -> Athlete:
     """
     Generate an athlete of our country who can be recruited.
 
@@ -621,12 +630,6 @@ def generate_athlete(
 
     reputation = generate_reputation(stats["charm"])
 
-    ### Portrait ###
-
-    # Generate the portrait of the athlete
-    if portrait is None:
-        portrait = Portrait(gender=gender)
-
     ### Athlete ###
 
     dict_to_load = {
@@ -641,10 +644,7 @@ def generate_athlete(
         "sports": sports
     }
 
-    # Create the athlete and its associated image
     athlete = Athlete(dict_to_load=dict_to_load)
-    portrait.export_as_png(os.path.join(
-        PATH_ATHLETES_IMAGES, f"athlete_{athlete.id}.png"))
 
     ### Costs ###
 
@@ -757,19 +757,6 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
         "sports": {sport_id: {"points": points, "learning_rate": 1}}
     })
 
-def create_missing_portrait(athlete: Athlete) -> None:
-    """
-    Create the portrait of an athlete if it does not exist.
-
-    Parameters
-    ----------
-    athlete : Athlete
-        Athlete to draw.
-    """
-    if not os.path.exists(athlete.image):
-        gender = athlete.gender if athlete.gender != "" else rd.choice(["male", "female"])
-        Portrait(gender=gender).export_as_png(athlete.image)
-
 def delete_portrait(athlete: Athlete) -> None:
     """
     Delete the portrait of an athlete that will never be displayed anymore.
@@ -779,23 +766,14 @@ def delete_portrait(athlete: Athlete) -> None:
     athlete : Athlete
         Athlete concerned.
     """
-    if os.path.exists(athlete.image):
-        os.remove(athlete.image)
+    for file_name in os.listdir(PATH_ATHLETES_IMAGES):
+        if athlete.id in file_name:
+            os.remove(os.path.join(PATH_ATHLETES_IMAGES, file_name))
 
 def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
 
     # Woman athlete at the beginning
     gender = "female"
-
-    portrait = Portrait(
-        gender=gender,
-        hairs_behind_face=True,
-        mouth_shape=rd.choice(["mouth_happy", "mouth_glad"]),
-        eyebrow_y_offset=0,
-        eyes_x_offset=0,
-        eyes_y_offset=0,
-        eyes_shape="eye_1"
-    )
 
     first_athlete = generate_athlete(
         GAME=GAME,
@@ -804,8 +782,7 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
         salary=3500,
         main_sport=main_sport,
         second_sport=None,
-        gender=gender,
-        portrait=portrait
+        gender=gender
     )
 
     GAME.update_recrutable_athletes(new_athletes_list=[first_athlete])

@@ -9,7 +9,6 @@ Module to create popups for the game.
 ### Kivy imports ###
 
 from kivy.uix.popup import Popup
-from kivy.uix.image import Image
 from kivy.core.window import Window
 from kivy.properties import (
     BooleanProperty,
@@ -69,9 +68,7 @@ from lupa_libraries.custom_widgets import (
 
 class OlympePopup(Popup):
     # Colors
-    true_background_color = ColorProperty(COLORS.transparent_black)
-    border_color = ColorProperty(COLORS.white)
-    path_background = StringProperty()
+    border_color = ColorProperty(COLORS.gold)
 
     popup_size_hint = ObjectProperty((SCROLLVIEW_WIDTH, 0.8))
 
@@ -84,9 +81,6 @@ class OlympePopup(Popup):
     # Font ratio
     font_ratio = NumericProperty(1)
 
-    # Width for the border
-    border_width = NumericProperty(LARGE_LINE_WIDTH)
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
@@ -97,18 +91,11 @@ class OlympePopup(Popup):
             size=(self.popup_size_hint[0]*Window.size[0], self.popup_size_hint[1]*Window.size[1]),
             x=(1-self.popup_size_hint[0])/2*Window.size[0],
             y=(1-self.popup_size_hint[1])/2*Window.size[1],
-            header_text=self.title
+            header_text=self.title,
+            background_color=COLORS.popup,
+            line_color=self.border_color
         )
         self.ids.popup_layout.add_widget(self.black_background, 100)
-
-        background_image = Image(
-            source=self.path_background,
-            size_hint=(None, None),
-            size=Window.size,
-            pos=(0, 0),
-            fit_mode="cover"
-        )
-        self.ids.popup_layout.add_widget(background_image, 100)
 
         buttons_separation_line = SeparationLine(
             font_ratio=self.font_ratio,

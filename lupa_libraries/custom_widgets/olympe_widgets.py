@@ -52,7 +52,8 @@ from tools.graphics import (
     SKILL_HEIGHT,
     MARGIN,
     BUTTON_HEIGHT,
-    RADIUS_SMALL
+    RADIUS_SMALL,
+    RADIUS_CARD
 )
 from tools.path import (
     PATH_TITLE_FONT,
@@ -60,6 +61,12 @@ from tools.path import (
     PATH_ICONS,
     PATH_CHARACTERS_IMAGES
 )
+
+#################
+### Constants ###
+#################
+
+MAX_LENGTH_SKILL_LABEL = 18
 
 #################
 ### Functions ###
@@ -122,7 +129,7 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     ### Colors ###
 
     icon_color = ColorProperty(COLORS.white)
-    background_color = ColorProperty(COLORS.transparent_black)
+    background_color = ColorProperty(COLORS.portrait)
     line_color = ColorProperty(COLORS.white)
 
     ### Button behavior ###
@@ -228,7 +235,9 @@ class OlympeCard(RelativeLayout):
 
     line_offset_vertical = NumericProperty(8)
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
+    line_color = ColorProperty(COLORS.border)
     background_color = ColorProperty(COLORS.transparent_black)
+    radius = NumericProperty(RADIUS_CARD)
 
     font_size = NumericProperty(FONTS_SIZES.subtitle)
     text_font_name = StringProperty(PATH_TITLE_FONT)
@@ -239,6 +248,22 @@ class OlympeCard(RelativeLayout):
 
         self.bind(foldable_mode=self.apply_foldable_mode)
         self.bind(is_folded=self.apply_foldable_mode)
+
+        # The parents are only known just before the next frame
+        Clock.schedule_once(self.lighten_if_inside_card, -1)
+
+    def lighten_if_inside_card(self, *args) -> None:
+        """
+        Use a lighter background when the card is inside another card.
+        """
+        if tuple(self.background_color) != COLORS.transparent_black:
+            return
+        parent = self.parent
+        while parent is not None and parent is not parent.parent:
+            if isinstance(parent, OlympeCard):
+                self.background_color = COLORS.card_in_card
+                return
+            parent = parent.parent
 
     def apply_foldable_mode(self, *args):
         if self.foldable_mode:
@@ -324,7 +349,7 @@ class CharacterWithNameLayout(RelativeLayout):
 
     ### Colors ###
 
-    background_color = ColorProperty(COLORS.transparent_black)
+    background_color = ColorProperty(COLORS.card_in_card)
     font_color = ColorProperty(COLORS.white)
     line_color = ColorProperty(COLORS.white)
 
@@ -373,7 +398,7 @@ class CharacterStats(RelativeLayout):
     rank_letter = StringProperty()
     rank_color = ColorProperty()
     font_ratio = NumericProperty(1)
-    radius = NumericProperty(2)
+    radius = NumericProperty(5)
 
     def __init__(
             self,
@@ -404,9 +429,9 @@ class CharacterStats(RelativeLayout):
             if i <= self.current_level and not self.will_level_up:
                 color = COLORS.white
             elif i <= self.expected_level:
-                color = COLORS.blue_pressed_olympe
+                color = COLORS.gold
             else:
-                color = COLORS.black
+                color = COLORS.track
             current_bar = StatBar(
                 pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
                 size_hint=(0.1, 1),
@@ -449,9 +474,12 @@ class CharacterSkillsLayout(RelativeLayout):
             elif skill in TEXT.sports:
                 text = TEXT.sports[skill]["name"]
 
+            # The longest names are written on two lines
+            font_size = FONTS_SIZES.label if len(text) <= MAX_LENGTH_SKILL_LABEL \
+                else FONTS_SIZES.small_label
             skill_label = Label(
                 text=text,
-                font_size=FONTS_SIZES.label * self.font_ratio,
+                font_size=font_size * self.font_ratio,
                 font_name=PATH_TITLE_FONT,
                 color=COLORS.white,
                 size_hint=(0.5, None),
