@@ -26,42 +26,42 @@
     },
     "journalist": {
         "name": "Ariane",
-        "title": "Official journalist of Champions Voice",
+        "title": "Official journalist of the Voice of Champions",
         "voice": "feminine_voice_light"
     },
     "ariane": {
         "name": "Ariane",
-        "title": "Journalist of Elysia News",
+        "title": "Journalist at Elysia News",
         "voice": "feminine_voice_light"
     },
     "theresa": {
         "name": "Theresa",
-        "title": "TITRE",
+        "title": "Cook - Gatho's Good Food",
         "voice": "feminine_voice_medium"
     },
     "diana": {
         "name": "Diana",
-        "title": "Phil's little sister, student in medicine",
+        "title": "Phil's little sister, doctor",
         "voice": "feminine_voice_very_light"
     },
     "simon": {
         "name": "Simon",
-        "title": "TITRE",
+        "title": "Official builder of Elysia",
         "voice": "masculine_voice_heavy"
     },
     "narcisse": {
         "name": "Narcisse",
-        "title": "TITRE",
+        "title": "Lawyer and lobbyist of Elysia",
         "voice": "masculine_voice_medium"
     },
     "daphne": {
         "name": "Daphne",
-        "title": "TITRE",
+        "title": "Adviser of Hesperia",
         "voice": "feminine_voice_light"
     },
     "midas": {
         "name": "Midas",
-        "title": "TITRE",
+        "title": "Sports coach of Hesperia",
         "voice": "masculine_voice_heavy"
     }
 }

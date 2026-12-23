@@ -10,7 +10,9 @@
         "theresa": 0.8,
         "narcisse": 1.3,
         "diana": 1.1,
-        "simon": 0.6
+        "simon": 0.6,
+        "daphne": 1.1,
+        "midas": 1
     },
     "emotions": {
         "neutral": 1,
@@ -22,6 +24,10 @@
         "embarrassed": 0.7,
         "fear": 0.85,
         "disinterested": 0.9,
-        "happy_wink": 1.15
+        "happy_wink": 1.15,
+        "malicious": 0.85,
+        "delighted": 1.2,
+        "worry": 0.9,
+        "proud": 0.9
     }
 }

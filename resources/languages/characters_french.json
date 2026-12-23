@@ -36,32 +36,32 @@
     },
     "theresa": {
         "name": "Thérèse",
-        "title": "Cuisinière d'Aux bons plats de Gatho",
+        "title": "Cuisinière - Aux bons plats de Gatho",
         "voice": "feminine_voice_medium"
     },
     "diana": {
         "name": "Diane",
-        "title": "Petite sœur de Phil, étudiante en médecine",
+        "title": "Petite sœur de Phil, médecin",
         "voice": "feminine_voice_very_light"
     },
     "simon": {
         "name": "Simon",
-        "title": "TITRE",
+        "title": "Maçon officiel d'Elysia",
         "voice": "masculine_voice_very_heavy"
     },
     "narcisse": {
         "name": "Narcisse",
-        "title": "TITRE",
+        "title": "Avocat et lobbyiste d'Elysia",
         "voice": "masculine_voice_medium_heavy"
     },
     "daphne": {
         "name": "Daphnée",
-        "title": "TITRE",
+        "title": "Conseillère d'Hesperia",
         "voice": "feminine_voice_light"
     },
     "midas": {
         "name": "Midas",
-        "title": "TITRE",
+        "title": "Entraîneur sportif d'Hesperia",
         "voice": "masculine_voice_heavy"
     }
 }

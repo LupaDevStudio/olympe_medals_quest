@@ -1,68 +1,85 @@
 {
     "general": {
-        "year": "Année",
-        "trimester": "Trimestre",
-        "trimesters": "trimestres",
-        "settings": "Paramètres",
+        "year": "Year",
+        "trimester": "Quarter",
+        "trimesters": "quarters",
+        "settings": "Settings",
         "edition": "Edition @",
-        "salary": "Salaire : ",
-        "recruit": "Recruit : ",
-        "age": "Age : @ years",
-        "reputation": "Reputation : @",
-        "skills": "Compétences",
+        "salary": "Salary: ",
+        "recruit": "Recruit: ",
+        "age": "Age: @ years",
+        "reputation": "Reputation: @",
+        "skills": "Skills",
         "medals": "Medals",
         "validate": "Validate",
         "cancel": "Cancel",
         "next": "Next",
         "previous": "Previous",
-        "level": "Niveau",
-        "fatigue_evolution": "Fatigue : @% -> €%",
-        "injury_evolution": "Risque de blessure : @%",
-        "unlock": "Débloquer",
-        "unlocked": "Débloqué",
-        "unlocking": "En cours de débloquage"
+        "level": "Level",
+        "fatigue_evolution": "Fatigue: @% -> €%",
+        "injury_evolution": "Injury risk: @%",
+        "unlock": "Unlock",
+        "unlocked": "Unlocked",
+        "unlocking": "Being unlocked",
+        "new_sport": "New sport",
+        "a_new_sport": "a new sport",
+        "retired": "Former athlete"
     },
     "home": {
         "play": "Play"
     },
     "save": {
-        "new_game": "Nouvelle partie",
-        "save": "Sauvegarde @ - €",
-        "easy": "Facile",
+        "new_game": "New game",
+        "save": "Save @ - €",
+        "easy": "Easy",
         "medium": "Medium",
-        "difficult": "Difficile",
-        "load": "Charger",
-        "information": "Année [YEAR] - Trimestre [TRIMESTER]\nLast played: [DATE]"
+        "difficult": "Difficult",
+        "load": "Load",
+        "information": "Year [YEAR] - Quarter [TRIMESTER]\nLast played: [DATE]"
     },
     "game": {
-        "team": "Équipe",
-        "recruit": "Recruter",
-        "sports_complex": "Locaux",
+        "team": "Team",
+        "recruit": "Recruit",
+        "sports_complex": "Premises",
         "sports_menu": "Sports",
-        "activities_menu": "Activités",
-        "medals": "Médailles",
-        "shop": "Boutique",
-        "plan": "Planifier",
-        "begin_competition_summer": "Commencer le FIGHT"
+        "activities_menu": "Activities",
+        "medals": "Medals",
+        "shop": "Shop",
+        "plan": "Plan",
+        "begin_competition_summer": "Start the FIGHT",
+        "see_results_summer": "FIGHT results"
     },
     "sports_complex": {
-        "title": "Gestion des locaux",
-        "sports_complex": "Complexe sportif",
-        "expand": "Agrandir",
-        "buy": "Acheter",
-        "max_number_athletes": "Nombre d'athlètes : [NB_ATHLETES]",
-        "room": "[ROOM] - [LEVEL]"
+        "title": "Premises",
+        "sports_complex": "Sports complex",
+        "expand": "Expand",
+        "buy": "Buy",
+        "max_number_athletes": "Number of athletes: [NB_ATHLETES]",
+        "room": "[ROOM] - [LEVEL]",
+        "unlocked_activities": "Unlocked activities:",
+        "unlocked_rooms": "Unlocked rooms:",
+        "effects": "Effects:",
+        "less_fatigue": "Fatigue gained: -[VALUE]%",
+        "more_experience": "Experience gained: +[VALUE]%",
+        "official_sports": "Access to the official FIGHT sports",
+        "no_room": "No new room is available for now."
     },
     "planification": {
-        "planification": "Planification",
-        "planning": "Emploi du temps"
+        "planification": "Planning",
+        "planning": "Schedule"
     },
     "schedule": {
-        "progression": "Progression",
+        "progression": "Progress",
         "change": "Change",
-        "category": "Catégorie",
-        "activity": "Activité",
-        "take_all_trimester": "Cette activité durera l'intégralité du trimestre."
+        "category": "Category",
+        "activity": "Activity",
+        "take_all_trimester": "This activity will last the whole quarter.",
+        "effects": "Effects",
+        "no_effect": "No effect",
+        "reputation": "Reputation",
+        "fatigue": "Fatigue",
+        "injury_risk": "Injury risk",
+        "healing": "Speeds up recovery"
     },
     "team": {
         "athlete": " athlete",
@@ -73,66 +90,79 @@
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
-        "no_athlete": "Plus aucun athlète n'est disponible au recrutement. Veuillez revenir au trimestre prochain."
+        "no_athlete": "No more athletes are available for recruitment. Please come back next quarter."
     },
     "athlete": {
         "fire": "Fire",
-        "fatigue": "Fatigue : @ %"
+        "fatigue": "Fatigue: @%"
     },
     "settings": {
         "language": "Language",
         "configuration": "Configuration",
-        "music": "Volume de la musique",
-        "sound_effects": "Volume des bruitages",
-        "achievements": "Accomplissements",
-        "tutorial": "Tutoriel",
-        "see_tutorial": "Lire tutoriel",
-        "credits": "Crédits",
-        "see_credits": "Voir générique"
+        "music": "Music volume",
+        "sound_effects": "Sound effects volume",
+        "achievements": "Achievements",
+        "tutorial": "Tutorial",
+        "see_tutorial": "Read the tutorial",
+        "credits": "Credits",
+        "see_credits": "See the credits",
+        "see_achievements": "See the list"
     },
     "credits": {
         "title": "Olympe's Medals Quest",
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licenses",
-        "licenses_text": "Kivy, la meilleure bibliothèque graphique en Python\n\nOxanium, notre police préférée créée par Severin Meyer\n\nStable Diffusion et d'autres outils d'IA génératives pour créer les personnages et les décors\n\nTalking Head Anime, créé par Pramook Khungurn, pour changer les expressions faciales des personnages",
+        "licenses_text": "Kivy, the best graphics library in Python\n\nOxanium, our favourite font, created by Severin Meyer\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
         "images": "Images",
-        "sports_complex_2": "Complexe sportif 2",
-        "sports_complex_3": "Complexe sportif 3",
-        "sports_complex_4": "Complexe sportif 4",
-        "sports_complex_5": "Complexe sportif 5",
-        "stadium": "Stade pour la cérémonie du FIGHT",
-        "icons": "Icônes",
-        "sound_effects": "Effets sonores",
-        "sound_effects_text": "La Sonothèque créée par Joseph Sardin",
-        "musics": "Musiques",
-        "voices": "Doublages",
-        "voices_text": "Merci aux lignes de code chantantes qui ont donné vie à nos chers personnages !\n\nOlympe\nPhil\nHector\nAriane\nNarcisse\nDiane\nSimon\nThérèse\nAtlas\nMidas\nDaphnée",
-        "testing": "Testeurs",
-        "testing_text": "Merci beaucoup pour votre aide et soutien !\n\nAgathe\nAlexis\nAlicia\nDiane\nDmitry\nElies\nGuillaume\nGwladys\nHélène\nJeanne\nJoseph\nLorraine\nMarie\nMarion\nViviane",
-        "conclusion": "Merci d'avoir joué !"
+        "sports_complex_2": "Sports complex 2",
+        "sports_complex_3": "Sports complex 3",
+        "sports_complex_4": "Sports complex 4",
+        "sports_complex_5": "Sports complex 5",
+        "stadium": "Stadium of the FIGHT ceremony",
+        "icons": "Icons",
+        "sound_effects": "Sound effects",
+        "sound_effects_text": "La Sonothèque, created by Joseph Sardin",
+        "musics": "Music",
+        "voices": "Voices",
+        "voices_text": "Thank you to the singing lines of code that brought our dear characters to life!\n\nOlympe\nPhil\nHector\nAriane\nNarcisse\nDiana\nSimon\nTheresa\nAtlas\nMidas\nDaphne",
+        "testing": "Testers",
+        "testing_text": "Thank you so much for your help and support!\n\nAgathe\nAlexis\nAlicia\nDiana\nDmitry\nElies\nGuillaume\nGwladys\nHélène\nJeanne\nJoseph\nLorraine\nMarie\nMarion\nViviane",
+        "conclusion": "Thank you for playing!"
     },
     "sports_menu": {
         "title": "Sports",
-        "cancel_research_title": "Annuler la recherche en cours",
-        "cancel_research_text": "Une recherche est déjà en cours, souhaitez-vous l'annuler pour rechercher @ ?"
+        "cancel_research_title": "Cancel the current research",
+        "cancel_research_text": "A research is already in progress, would you like to cancel it to look into @ instead?",
+        "progress": "Lobbying progress: [PROGRESS]%",
+        "start_research": "Start the research",
+        "official_locked": "This official FIGHT sport will be available once the Hall of Champions has been built.",
+        "requirements": "Required sports: [SPORTS]",
+        "price_inscription": "FIGHT entry fee: $[PRICE] per athlete",
+        "stats": "Skills: [STATS]"
     },
     "activities_menu": {
-        "categories": "Catégories"
+        "categories": "Categories",
+        "no_activity": "No activity of this category has been unlocked yet."
     },
     "medals": {
-        "title": "Médailles",
-        "medal": "@ médaille",
-        "medals": "@ médailles"
+        "title": "Medals",
+        "medal": "@ medal",
+        "medals": "@ medals",
+        "no_medal": "No medal has been won during this edition yet."
     },
     "shop": {
-        "title": "Boutique"
+        "title": "Shop"
     },
-    "competition_results": {},
+    "competition_results": {
+        "no_result": "You did not enter any athlete in this edition of the FIGHT."
+    },
     "competition_inscriptions": {
-        "select": "Select",
-        "unselect": "Unselect",
-        "number_athletes": "@ / € athletes"
+        "select": "Enter",
+        "unselect": "Withdraw",
+        "number_athletes": "@ / € athletes",
+        "no_athlete": "None of your athletes practises this sport.",
+        "not_available": "Unavailable"
     },
     "stats": {
         "strength": "Strength",
@@ -198,8 +228,8 @@
         },
         "ladder-race": {
             "name": "Ladder Race",
-            "the_name": "the ladder race",
-            "a_name": "of the ladder race",
+            "the_name": "ladder racing",
+            "a_name": "ladder racing",
             "description": "Test your climbing skills in this frantic race where you must ascend unstable ladders with sometimes wobbly rungs. Be agile to reach the top before your competitors!"
         },
         "aqua-jogging": {
@@ -251,9 +281,9 @@
             "description": "Archery on the edge. Perform flips, spins, and mid-air shots while aiming for bullseyes. Cupid meets Cirque du Soleil with a quiver full of style."
         },
         "arc-escalation": {
-            "name": "Arc-Escalation",
-            "the_name": "arc-escalation",
-            "a_name": "arc-escalation",
+            "name": "Climbing Archery",
+            "the_name": "climbing archery",
+            "a_name": "climbing archery",
             "description": "A daring mix of archery and climbing. Scale walls and obstacles while aiming at targets with precision. It's like being a Spider-Man archer on a mission."
         },
         "parkour": {
@@ -263,15 +293,15 @@
             "description": "The art of making your morning commute an extreme sport. Leap, roll, and vault over urban obstacles like a ninja on caffeine."
         },
         "100m": {
-            "name": "100 meters Sprint",
-            "the_name": "100 meters sprint",
-            "a_name": "100 meters sprint",
+            "name": "100-Meter Sprint",
+            "the_name": "the 100-meter sprint",
+            "a_name": "the 100-meter sprint",
             "description": "A blink-and-you'll-miss-it race where athletes blast down the track faster than you can say 'Where's the fire?'"
         },
         "swim-100m": {
-            "name": "100 meters Swim",
-            "the_name": "100 meters swim",
-            "a_name": "100 meters swim",
+            "name": "100-Meter Swim",
+            "the_name": "the 100-meter swim",
+            "a_name": "the 100-meter swim",
             "description": "A splashy dash across the pool where speed demons race to the finish like they're escaping a school of hungry sharks."
         },
         "dance": {
@@ -300,8 +330,8 @@
         },
         "high-jump": {
             "name": "High Jump",
-            "the_name": "high jump",
-            "a_name": "high jump",
+            "the_name": "the high jump",
+            "a_name": "the high jump",
             "description": "The sport of leaping over a bar set increasingly higher, like playing limbo in reverse but with more flailing and less music."
         },
         "gymnastics": {
@@ -317,219 +347,495 @@
             "description": "The skill of shooting arrows at targets, making you feel like a modern-day Robin Hood or Katniss Everdeen, minus the medieval attire or dystopian drama."
         },
         "escalation": {
-            "name": "Escalation",
-            "the_name": "escalation",
-            "a_name": "escalation",
+            "name": "Climbing",
+            "the_name": "climbing",
+            "a_name": "climbing",
             "description": "The thrill of climbing up challenging routes or obstacle courses, battling gravity and channeling your inner Spider-Man."
         }
     },
     "countries": {
-        "our_country": "Elysia"
+        "our_country": "Elysia",
+        "acheron": "Acheron",
+        "asphodelia": "Asphodelia",
+        "cocytusia": "Cocytusia",
+        "erebonia": "Erebonia",
+        "hesperia": "Hesperia",
+        "letheia": "Letheia",
+        "leucius": "Leucius",
+        "lugentia": "Lugentia",
+        "melinoria": "Melinoria",
+        "mournia": "Mournia",
+        "nereida": "Nereida",
+        "noxia": "Noxia",
+        "phlegethos": "Phlegethos",
+        "stygia": "Stygia",
+        "thanatara": "Thanatara"
     },
     "rooms": {
         "hospital": {
-            "name": "Hôpital Dukoindlaru",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Dukoindlaru Hospital",
+            "description": "A brand new hospital where Diana treats your ill athletes to get them back on their feet faster."
         },
         "massage_room": {
-            "name": "Clinique Sakrak",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Sakrak Clinic",
+            "description": "Massages, therapeutic massages and physiotherapy: everything you need to reduce fatigue, avoid injuries and recover from them."
         },
         "conference_room": {
             "name": "Elysia News",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "description": "Ariane's press tower: interviews to build a reputation, sponsors to live off it, then columns to promote new sports."
         },
         "canteen": {
-            "name": "Aux bons plats de Gatho",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Gatho's Good Food",
+            "description": "Theresa's hearty meals reduce the fatigue gained by all your athletes."
         },
         "polyvalente_room": {
-            "name": "Salle polyvalente TODO",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Multipurpose Room",
+            "description": "A friendly place to help each other and share advice: all your athletes improve faster."
         },
         "job_room": {
-            "name": "Agence Oboulo",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Oboulo Agency",
+            "description": "A job agency that offers your athletes better-paid jobs suited to their skills."
         },
         "secret_affairs_room": {
-            "name": "Services Secrets Elysiens",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Elysian Secret Services",
+            "description": "Narcisse's secret room. Bribery, compromising files and dubious pizzas: effective, but beware of scandals."
         },
         "cryotherapy_room": {
-            "name": "Mr Freeze Thérapie",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Mr Freeze Therapy",
+            "description": "Intense cold sessions to wipe out fatigue in the blink of an eye. Wrap up warm!"
         },
         "multisports_room": {
-            "name": "Salle multi-sports",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Multi-sports Hall",
+            "description": "State-of-the-art equipment for more effective training in all the wacky sports."
         },
         "strength_room": {
-            "name": "Salle de musculation",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Weight Room",
+            "description": "Dumbbells, presses and mirrors: everything to build up your athletes' strength."
         },
         "speed_room": {
-            "name": "Salle de cardio-training",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Cardio Room",
+            "description": "Treadmills and stationary bikes to gain speed without moving an inch."
         },
         "technique_room": {
-            "name": "Salle de fitness",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Fitness Room",
+            "description": "Skipping ropes, rowing machines and juggling to perfect your athletes' technique."
         },
         "precision_room": {
-            "name": "Salle de méditation",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "name": "Meditation Room",
+            "description": "Absolute silence, ideal to work on precision. Hush!"
         },
         "charm_room": {
             "name": "Studio",
-            "description": "Ecrire la description avec le nombre de niveaux"
+            "description": "Drama, diction and dazzling smiles: the place where charm is learnt."
+        },
+        "sports_3_room": {
+            "name": "Hall of Champions",
+            "description": "A pool, a stadium, a dojo and a ballroom under the same roof: the key to the official FIGHT sports."
         }
     },
     "activities": {
         "vacation": {
-            "name": "Congés",
-            "description": "TODO"
+            "name": "Holiday",
+            "description": "The perfect time to rest and gather memories far away from any training!"
         },
-        "sports_training": {
-            "name": "[SPORT_NAME] - Lvl. [LEVEL]",
-            "description": "TODO"
+        "convalescence_1": {
+            "name": "Convalescence - Lvl. 1",
+            "description": "When you need a break to recover faster. A little rest at a reasonable price!"
+        },
+        "convalescence_2": {
+            "name": "Convalescence - Lvl. 2",
+            "description": "Complete rest that cures any illness. Perfect when you need to be back on your feet quickly."
+        },
+        "massage": {
+            "name": "Massage",
+            "description": "For those who want to relax without breaking the bank. A little help to release the tension, and maybe even the knots in your back."
+        },
+        "therapeutic_massage": {
+            "name": "Therapeutic Massage",
+            "description": "A massage that does more than relax you: it helps you recover. It's like a small miracle on top of a massage."
+        },
+        "reeducation": {
+            "name": "Physiotherapy",
+            "description": "When the injury won't go away, it's time to call in the physiotherapist. A return to normal, albeit at an outrageous price; health at all costs, right?"
+        },
+        "interview": {
+            "name": "Interview",
+            "description": "The moment to impress the media and prove that you are the ideal athlete. With a bit of charm, you could even boost your reputation, even if you're a little tired or injured!"
+        },
+        "sponsor": {
+            "name": "Sponsor",
+            "description": "The moment to help attract sponsors to your team. Show off your reputation and your charm to win over investors, even if you're a little tired or injured."
+        },
+        "basic_job": {
+            "name": "Waiter at McDuck",
+            "description": "For those who just want to do the job without racking their brains. The American dream, fast-food version!"
+        },
+        "strength_job": {
+            "name": "Mover",
+            "description": "A job that requires showing off your muscles. Ideal for those who like lifting heavy things and earning a bit of money!\n\nAvailable from rank C in strength."
+        },
+        "speed_job": {
+            "name": "Courier",
+            "description": "For lovers of speed and races against the clock. Run like the wind while filling your wallet.\n\nAvailable from rank C in speed."
+        },
+        "technique_job": {
+            "name": "Gardener",
+            "description": "If you excel in technique and have green fingers, this job is for you. Prune, plant, mow, and be rewarded for your budding talents as a landscape gardener!\n\nAvailable from rank C in technique."
+        },
+        "precision_job": {
+            "name": "Ceramist",
+            "description": "Put your eagle eye and your precision to good use to create ceramic works of art. Each refined piece will bring you tangible rewards.\n\nAvailable from rank C in precision."
+        },
+        "charm_job_1": {
+            "name": "Host",
+            "description": "Put your charm to work by welcoming visitors with elegance and earn some money. An excellent starting point to shine in the world of glamour, with just the right amount of smiles and finesse.\n\nAvailable from rank C in charm."
+        },
+        "charm_job_2": {
+            "name": "Tour Guide",
+            "description": "Take your charm to the next level while increasing your wages. Use your powers of persuasion to captivate visitors and boost your earnings!\n\nAvailable from rank A in charm."
+        },
+        "best_job": {
+            "name": "Administrative Assistant",
+            "description": "The dream job where organisational skills meet professional brilliance. Get paid like a superstar while tidying up files with elegance. The top of the career ladder is within your reach! But wait, weren't you an athlete before?"
+        },
+        "tribune_1": {
+            "name": "Column - Lvl. 1",
+            "description": "Express your ideas and make your voice heard to promote new sports in the FIGHT. Even if you're ill or injured, your opinion counts!"
+        },
+        "tribune_2": {
+            "name": "Column - Lvl. 2",
+            "description": "Step it up with more impactful pieces to introduce level 2 sports in the FIGHT. Your voice carries even further and your arguments are more convincing!"
+        },
+        "cryotherapy_1": {
+            "name": "Cryotherapy - Lvl. 1",
+            "description": "A little blast of cold to reduce fatigue. You won't turn into a snowman, but you'll feel better!"
+        },
+        "cryotherapy_2": {
+            "name": "Cryotherapy - Lvl. 2",
+            "description": "More cold, more effect. Get ready to freeze a little for a big reduction in fatigue."
+        },
+        "cryotherapy_3": {
+            "name": "Cryotherapy - Lvl. 3",
+            "description": "The big chill! Get ready for an icy immersion that wipes out every trace of fatigue. Cold has never been so refreshing."
+        },
+        "competition_world_1": {
+            "name": "World Competition - [SPORT]",
+            "description": "The competition where you face the best in the world. At this price, it's almost a trip around the globe!"
+        },
+        "competition_continental_2": {
+            "name": "Continental Competition - [SPORT]",
+            "description": "Challenge the talents of your continent without spending too much. Perfect to make a name for yourself on the international stage!"
+        },
+        "competition_world_2": {
+            "name": "World Competition - [SPORT]",
+            "description": "One step closer to worldwide glory. The level is high, and so is the prize!"
+        },
+        "competition_national_3": {
+            "name": "National Competition - [SPORT]",
+            "description": "Show your skills on home soil at a price that won't ruin you. National recognition awaits you!"
+        },
+        "competition_continental_3": {
+            "name": "Continental Competition - [SPORT]",
+            "description": "Face the best of your continent and get ready for a great adventure. All for a perfectly reasonable price!"
+        },
+        "competition_world_3": {
+            "name": "World Competition - [SPORT]",
+            "description": "The pinnacle of world competition. Get ready to shine among the greatest!"
+        },
+        "sports_training_1": {
+            "name": "[SPORT] - Lvl. 1",
+            "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank B."
+        },
+        "sports_training_2": {
+            "name": "[SPORT] - Lvl. 2",
+            "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank A."
+        },
+        "sports_training_3": {
+            "name": "[SPORT] - Lvl. 3",
+            "description": "Turn up the intensity and feel the difference. This is where the results start to show, despite the sore muscles!\n\nThis training has no effect before rank D."
+        },
+        "sports_training_4": {
+            "name": "[SPORT] - Lvl. 4",
+            "description": "The pinnacle of training in [SPORT_LOWER]! Get ready to push your limits and take on the real challenge, for a large financial investment.\n\nThis training has no effect before rank C."
         },
         "stats_strength_1": {
-            "name": "Force - Lvl. 1",
-            "description": "TODO"
+            "name": "Strength - Lvl. 1",
+            "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_strength_2": {
-            "name": "Force - Lvl. 2",
-            "description": "TODO"
+            "name": "Strength - Lvl. 2",
+            "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_strength_3": {
-            "name": "Force - Lvl. 3",
-            "description": "TODO"
+            "name": "Strength - Lvl. 3",
+            "description": "Maximum strength incoming! Get ready to be the Hercules of your group.\n\nThis training has no effect before rank D."
         },
         "stats_strength_4": {
-            "name": "Force - Lvl. 4",
-            "description": "TODO"
+            "name": "Strength - Lvl. 4",
+            "description": "Reach the peak of physical strength. You could lift a car if you wanted to!\n\nThis training has no effect before rank C."
+        },
+        "stats_strength_speed": {
+            "name": "Strength & Speed",
+            "description": "Combine power and speed to become a war machine. Because muscles and speed go well together!"
+        },
+        "stats_strength_technique": {
+            "name": "Strength & Technique",
+            "description": "Combine brute strength with technical finesse. For athletes who want to impress as much with their power as with their know-how."
+        },
+        "stats_strength_precision": {
+            "name": "Strength & Precision",
+            "description": "Combine incredible strength with surgical precision. Perfect for those who want to do everything with power and accuracy."
         },
         "stats_speed_1": {
-            "name": "Vitesse - Lvl. 1",
-            "description": "TODO"
+            "name": "Speed - Lvl. 1",
+            "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_speed_2": {
-            "name": "Vitesse - Lvl. 2",
-            "description": "TODO"
+            "name": "Speed - Lvl. 2",
+            "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_speed_3": {
-            "name": "Vitesse - Lvl. 3",
-            "description": "TODO"
+            "name": "Speed - Lvl. 3",
+            "description": "Speed takes on a new dimension. Get ready to break every record!\n\nThis training has no effect before rank D."
         },
         "stats_speed_4": {
-            "name": "Vitesse - Lvl. 4",
-            "description": "TODO"
+            "name": "Speed - Lvl. 4",
+            "description": "Maximum speed! You'll run faster than lightning. Be ready for top-level competitions!\n\nThis training has no effect before rank C."
+        },
+        "stats_speed_strength": {
+            "name": "Speed & Strength",
+            "description": "Combine speed and power for an explosive performance. You'll be as fast as a cheetah and as strong as a lion!"
+        },
+        "stats_speed_technique": {
+            "name": "Speed & Technique",
+            "description": "Blend speed and technical skills for exceptional performances. You'll shine in every field!"
+        },
+        "stats_speed_precision": {
+            "name": "Speed & Precision",
+            "description": "Speed and precision together for formidable efficiency. You'll strike fast and true!"
         },
         "stats_technique_1": {
             "name": "Technique - Lvl. 1",
-            "description": "TODO"
+            "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_technique_2": {
             "name": "Technique - Lvl. 2",
-            "description": "TODO"
+            "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_technique_3": {
             "name": "Technique - Lvl. 3",
-            "description": "TODO"
+            "description": "Reach high levels of technical mastery. You'll be the Picasso of your sport!\n\nThis training has no effect before rank D."
         },
         "stats_technique_4": {
             "name": "Technique - Lvl. 4",
-            "description": "TODO"
+            "description": "Technical perfection is yours. You'll have complete and impressive mastery!\n\nThis training has no effect before rank C."
+        },
+        "stats_technique_strength": {
+            "name": "Technique & Strength",
+            "description": "Combine refined technique with brute strength. A perfect duo to excel in every situation!"
+        },
+        "stats_technique_speed": {
+            "name": "Technique & Speed",
+            "description": "Combine speed and technical mastery for dazzling performances. Speed with a touch of elegance!"
+        },
+        "stats_technique_precision": {
+            "name": "Technique & Precision",
+            "description": "Perfect technique and first-class precision. You'll be as accurate as a laser!"
         },
         "stats_precision_1": {
-            "name": "Précision - Lvl. 1",
-            "description": "TODO"
+            "name": "Precision - Lvl. 1",
+            "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_precision_2": {
-            "name": "Précision - Lvl. 2",
-            "description": "TODO"
+            "name": "Precision - Lvl. 2",
+            "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_precision_3": {
-            "name": "Précision - Lvl. 3",
-            "description": "TODO"
+            "name": "Precision - Lvl. 3",
+            "description": "Hone your precision until you are close to perfection. Get ready to be the master of details!\n\nThis training has no effect before rank D."
         },
         "stats_precision_4": {
-            "name": "Précision - Lvl. 4",
-            "description": "TODO"
+            "name": "Precision - Lvl. 4",
+            "description": "Reach the pinnacle of precision. Your movements and shots will be flawless!\n\nThis training has no effect before rank C."
+        },
+        "stats_precision_strength": {
+            "name": "Precision & Strength",
+            "description": "Combine sharp precision with remarkable strength. The perfect combo for exceptional results!"
+        },
+        "stats_precision_speed": {
+            "name": "Precision & Speed",
+            "description": "A master's precision with a sprinter's speed. You'll strike fast and true!"
+        },
+        "stats_precision_technique": {
+            "name": "Precision & Technique",
+            "description": "Combine precision and technique for a flawless result. The art of precision with technical know-how!"
         },
         "stats_charm_1": {
-            "name": "Charme - Lvl. 1",
-            "description": "TODO"
+            "name": "Charm - Lvl. 1",
+            "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_charm_2": {
-            "name": "Charme - Lvl. 2",
-            "description": "TODO"
+            "name": "Charm - Lvl. 2",
+            "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_charm_3": {
-            "name": "Charme - Lvl. 3",
-            "description": "TODO"
+            "name": "Charm - Lvl. 3",
+            "description": "Your voice, your gestures and your smiles: here are the new things to polish to increase your already innate charm!\n\nThis training has no effect before rank D."
         },
         "stats_charm_4": {
-            "name": "Charme - Lvl. 4",
-            "description": "TODO"
+            "name": "Charm - Lvl. 4",
+            "description": "It's time to learn the latest practices that will make you the most charming athlete around!\n\nThis training has no effect before rank C."
+        },
+        "start_new_sport": {
+            "name": "Learn [THE_SPORT]",
+            "description": "Embark on a new sporting adventure. Get ready to tire yourself out and risk a few injuries, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it."
+        },
+        "transfer_sport": {
+            "name": "Transfer - [SPORT]",
+            "description": "It's time to climb the ladder of sporting prestige by discovering a higher-level sport!\n\nTo learn a level 2 sport, the athlete must practise one of its two level 1 parent sports, and part of this knowledge will be transferred: ideal to avoid starting from scratch. The same goes for a level 3 sport with one of its two level 2 parent sports."
+        },
+        "competition_national_1": {
+            "name": "National Competition - [SPORT]",
+            "description": "The little local tournament, among neighbours and friends. Ideal to get started and bring home a few banknotes!"
+        },
+        "competition_continental_1": {
+            "name": "Continental Competition - [SPORT]",
+            "description": "The level goes up a notch, and so do the prizes. Pack your suitcase, we're leaving the island!"
+        },
+        "secret_bribe": {
+            "name": "Little Banknote",
+            "description": "Slipping a little banknote into the pocket of the FIGHT steering committee greatly speeds up the acceptance of the sport being researched.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
+        },
+        "secret_files": {
+            "name": "Compromising Files",
+            "description": "A few well-chosen files are enough to unsettle the rival teams at the next FIGHT.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
+        },
+        "secret_pizzas": {
+            "name": "Pizza Delivery",
+            "description": "Slightly expired seafood pizzas, offered to the athletes of the other countries. They will be in much worse shape at the next FIGHT.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
         }
     },
     "activity_categories": {
         "competition": {
-            "name": "Compétitions",
-            "description": "TODO"
+            "name": "Competitions",
+            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. Useful to earn a bit of money and reputation, provided you win."
         },
         "break": {
-            "name": "Repos",
-            "description": "TODO"
+            "name": "Rest",
+            "description": "All the relaxing activities available to the athletes, from holidays at the beach to soothing massages, by way of the hospital and ice baths."
         },
         "press": {
-            "name": "Journalisme",
-            "description": "TODO"
+            "name": "Press",
+            "description": "All the activities related to the press, which use the athlete's charm and reputation to land great sponsors or carry out honourable lobbying."
         },
         "sports": {
-            "name": "Entraînement sportif",
-            "description": "TODO"
+            "name": "Sports training",
+            "description": "All the activities that let the athlete improve in a sport and, to a lesser extent, in the skills related to it."
         },
         "job": {
-            "name": "Métiers",
-            "description": "TODO"
+            "name": "Jobs",
+            "description": "All the paid activities that let the athlete put their time and skills to use by working to bring a bit of money to the team."
         },
         "stats": {
-            "name": "Entraînement des compétences",
-            "description": "TODO"
+            "name": "Skills training",
+            "description": "All the activities that let the athlete improve significantly in a particular skill, such as strength, speed, technique, precision and charm."
         },
         "secrets": {
-            "name": "Affaires secrètes",
-            "description": "TODO"
+            "name": "Secret affairs",
+            "description": "All the secret activities organised by Narcisse to give the Elysian team an edge, whatever the price and the honour."
         },
         "others": {
-            "name": "Autres",
-            "description": "TODO"
+            "name": "Others",
+            "description": "All the other activities, such as learning a new sport."
         }
     },
-    "tutorial": {},
+    "tutorial": {
+        "planning": {
+            "title": "Planning activities",
+            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
+        },
+        "money": {
+            "title": "Earning money",
+            "text": "Send your athletes to work when the coffers run dry! Later on, competitions, sponsors and medals will bring in much more.\n\nIf your debt exceeds one quarter of salaries, your athletes will eventually leave the team. Every year, Olympe also grants you a subsidy, which grows with the size of the sports complex."
+        },
+        "fatigue": {
+            "title": "Fatigue",
+            "text": "Every activity tires your athletes. A tired athlete improves more slowly, performs worse at the FIGHT and falls ill more easily.\n\nHolidays reduce fatigue. Remember to rest your athletes just before the FIGHT!"
+        },
+        "recruit": {
+            "title": "Recruiting athletes",
+            "text": "New athletes regularly show up in the Team menu. Each of them has a recruitment price, then a salary to be paid every quarter.\n\nAvailable athletes won't wait forever, and the number of places depends on the size of the sports complex."
+        },
+        "research": {
+            "title": "Researching new sports",
+            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
+        },
+        "transfer": {
+            "title": "Level 2 sports",
+            "text": "Level 2 sports combine two level 1 sports that you have already unlocked.\n\nAn athlete who has mastered one of them can learn the new sport with the Transfer activity, in the Others category: they will keep part of their experience."
+        },
+        "official_sports": {
+            "title": "Official FIGHT sports",
+            "text": "The official sports, at level 3, are already part of the FIGHT: no negotiation is needed.\n\nExpand the sports complex to level 3 and buy the Hall of Champions to access them. A gold medal in one of these sports would make Elysia a legend!"
+        },
+        "sports_complex": {
+            "title": "Sports complex",
+            "text": "The Premises menu lets you buy rooms, which unlock new activities or help the whole team.\n\nExpanding the sports complex offers more places for your athletes and gives access to new rooms."
+        },
+        "reputation": {
+            "title": "Reputation",
+            "text": "Interviews, competition victories and medals increase an athlete's reputation. It slowly decreases over time and after a defeat.\n\nA good reputation attracts generous sponsors, but it also raises the salary they ask for!"
+        },
+        "salary": {
+            "title": "Salaries and ageing",
+            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nWith age, athletes gradually lose their physical skills. Remember to prepare the next generation!"
+        },
+        "competitions": {
+            "title": "Competitions",
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly the podium is rewarded: aim for a level that suits your athlete."
+        },
+        "illness": {
+            "title": "Illnesses",
+            "text": "An ill athlete can no longer train for one or more quarters. Holidays give them rest, and convalescence in hospital speeds up their recovery."
+        },
+        "injury": {
+            "title": "Injuries",
+            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field and makes them lose skills.\n\nMassages reduce this risk, and physiotherapy speeds up recovery."
+        },
+        "expansion": {
+            "title": "Expansion",
+            "text": "Simon can now expand the sports complex from the Premises menu.\n\nEach expansion is expensive, but it lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy."
+        },
+        "fire": {
+            "title": "Dismissing an athlete",
+            "text": "From an athlete's profile, you can end their contract. You will no longer have to pay their salary, but their departure is permanent. Their medals remain in the history."
+        },
+        "secrets": {
+            "title": "Secret affairs",
+            "text": "In the Elysian Secret Services, Narcisse offers less than honourable activities to speed up his negotiations or weaken your rivals.\n\nThey can cause a scandal... and some people won't forgive you."
+        },
+        "retirement": {
+            "title": "Retirement",
+            "text": "From the age of 45, an athlete may decide to retire each year, with a probability that increases with age."
+        }
+    },
     "popup": {
         "close": "Close",
-        "yes": "Oui",
-        "no": "Non",
+        "yes": "Yes",
+        "no": "No",
         "validate": "Validate",
         "cancel": "Cancel",
-        "test": {
-            "title": "Title of the popup",
-            "text": "Text dans la popup"
-        },
         "fire_athlete": {
-            "title": "Licenciement",
-            "text": "Vous vous apprêtez à licencier un athlète. Il quittera donc votre équipe et vous ne pourrez plus l'entraîner, mais les médailles qu'il vous a rapportées seront conservées dans l'historique.\n\nSouhaitez-vous vraiment poursuivre ? Cette action ne pourra pas être par la suite annulée."
+            "title": "Dismissal",
+            "text": "You are about to dismiss an athlete. They will leave your team and you will no longer be able to train them, but the medals they won for you will be kept in the history.\n\nDo you really want to continue? This action cannot be undone."
         },
         "choose_language": {
-            "title": "Choix de la langue",
-            "text": "Veuillez choisir la langue dans laquelle vous souhaitez jouer. Vous pourrez changer plus tard au cours de la partie."
+            "title": "Choice of language",
+            "text": "Please choose the language in which you want to play. You can change it later during the game."
         },
         "choose_difficulty": {
-            "title": "Choix de la difficulté",
-            "text": "Veuillez choisir la difficulté dans laquelle vous souhaitez jouer cette partie. Vous ne pourrez plus changer la difficulté pour cette partie, mais vous pourrez par la suite en recommencer d'autres avec des difficultés différentes.",
+            "title": "Choice of difficulty",
+            "text": "Please choose the difficulty for this game. You won't be able to change it for this game, but you can start other games with different difficulties later.",
             "default_value": "Medium",
             "values": [
                 "Easy",
@@ -538,36 +844,146 @@
             ]
         },
         "delete_game_confirmation_1": {
-            "title": "Suppression des données de la partie",
-            "text": "Vous vous apprêtez à supprimer les données de cette partie. Voulez-vous poursuivre ?"
+            "title": "Delete the data of this game",
+            "text": "You are about to delete the data of this game. Do you want to continue?"
         },
         "delete_game_confirmation_2": {
-            "title": "Suppression des données de la partie",
-            "text": "Les données de cette partie seront définitivement supprimées et cette action ne pourra pas être annulée. Êtes-vous vraiment sûr de vouloir le faire ?"
+            "title": "Delete the data of this game",
+            "text": "The data of this game will be permanently deleted and this action cannot be undone. Are you really sure you want to do this?"
         },
         "recruit_athlete": {
-            "title": "Recrutement d'un athlète",
-            "text": "Êtes-vous sûr de vouloir recruter cet athlète ? Les coûts de recrutement ne seront pas remboursés si vous changez d'avis."
+            "title": "Recruit an athlete",
+            "text": "Are you sure you want to recruit this athlete? The recruitment costs won't be refunded if you change your mind."
         },
         "validate_planning": {
-            "title": "Validation de l'emploi du temps",
-            "text": "Êtes-vous satisfait de l'emploi du temps que vous avez créé pour ce trimestre ? Il ne pourra plus être modifié cette étape de validation passée."
+            "title": "Validate the schedule",
+            "text": "Are you happy with the schedule you have created for this quarter? It can no longer be changed once validated."
+        },
+        "not_enough_money": {
+            "title": "Not enough money",
+            "text": "You can't afford the paid activities of this schedule. Choose cheaper activities or send your athletes to work."
+        },
+        "no_inscription": {
+            "title": "No athlete entered",
+            "text": "You haven't entered any athlete in this edition of the FIGHT. Do you really want to skip it?"
+        },
+        "report": {
+            "title": "Quarterly report"
+        },
+        "no_athlete": {
+            "title": "Empty team",
+            "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
+        }
+    },
+    "injuries": {
+        "": "Healthy",
+        "illness_flu": "Flu",
+        "illness_gastroenteritis": "Gastroenteritis",
+        "illness_mononucleosis": "Mononucleosis",
+        "injury_sprain": "Sprain",
+        "injury_tendinitis": "Tendinitis",
+        "injury_muscle_tear": "Muscle tear",
+        "injury_fracture": "Fracture"
+    },
+    "fight": [
+        "The athletes stand ready, muscles tensed, their gaze as sharp as an eagle's eyeing its prey.",
+        "Short of breath, they feel the adrenaline rising, each heartbeat echoing like a war drum.",
+        "The fans hold their breath, the atmosphere is electric, charged with palpable tension.",
+        "When the decisive moment comes, each athlete surges forward with unshakeable power and conviction, aware that the time has come to prove their worth.",
+        "The events follow one another, each bringing its share of drama and triumph, the spectators captivated by this unbroken parade of feats.",
+        "Then comes the final verdict. The closing ceremony of this extraordinary edition of the FIGHT."
+    ],
+    "report": {
+        "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
+        "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",
+        "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",
+        "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
+        "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
+        "illness": "[NAME] is ill ([HEALTH]). Expected duration, in quarters: [TIME].",
+        "injury": "[NAME] got injured ([HEALTH]) and loses some skills. Expected duration, in quarters: [TIME].",
+        "unpaid_departure": "For lack of pay, [NAME] has left the team.",
+        "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
+        "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
+        "achievement": "Achievement unlocked: [ACHIEVEMENT]",
+        "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY]."
+    },
+    "achievements": {
+        "first_medal": {
+            "name": "A first!",
+            "description": "Win a first medal at the FIGHT."
+        },
+        "gold_1": {
+            "name": "Solid gold",
+            "description": "Win a gold medal in a level 1 sport."
+        },
+        "gold_2": {
+            "name": "A clever blend",
+            "description": "Win a gold medal in a level 2 sport."
+        },
+        "gold_3": {
+            "name": "The best of the best",
+            "description": "Win a gold medal in an official FIGHT sport."
+        },
+        "medals_10": {
+            "name": "A full display case",
+            "description": "Win 10 medals in the same game."
+        },
+        "medals_50": {
+            "name": "We need a bigger pavilion",
+            "description": "Win 50 medals in the same game."
+        },
+        "team_5": {
+            "name": "A dream team",
+            "description": "Have 5 athletes in your team."
+        },
+        "team_20": {
+            "name": "The whole island is here",
+            "description": "Have 20 athletes in your team."
+        },
+        "money": {
+            "name": "Hector finally smiles",
+            "description": "Own $1,000,000."
+        },
+        "sports_10": {
+            "name": "Jack of all trades",
+            "description": "Unlock 10 sports."
+        },
+        "sports_all": {
+            "name": "Disruptive",
+            "description": "Unlock every sport."
+        },
+        "sports_complex": {
+            "name": "Goodbye old shed",
+            "description": "Expand the sports complex to its maximum level."
+        },
+        "reputation": {
+            "name": "Superstar",
+            "description": "Bring an athlete to the height of their fame."
+        },
+        "rank_s": {
+            "name": "Rank S",
+            "description": "Reach rank S in a sport or a skill."
+        },
+        "secrets": {
+            "name": "A pact with a vampire",
+            "description": "Resort to Narcisse's secret services."
+        },
+        "olympe_ending": {
+            "name": "Dreaming together",
+            "description": "Finish the story with Olympe."
+        },
+        "ariane_ending": {
+            "name": "Integrity rewarded",
+            "description": "Finish the story with Ariane."
+        },
+        "difficult": {
+            "name": "Didn't hurt a bit",
+            "description": "Finish the story on Difficult."
         }
     },
     "difficulty": {
         "Easy": "easy",
         "Medium": "medium",
         "Difficult": "difficult"
-    },
-    "injuries": {
-        "": "En forme"
-    },
-    "fight": [
-        "Les athlètes se tiennent prêts, muscles tendus, le regard acéré comme celui d'un aigle fixant sa proie.",
-        "Le souffle court, ils sentent l'adrénaline monter, chaque battement de cœur résonnant comme un tambour de guerre.",
-        "Les supporters retiennent leur respiration, l'atmosphère est électrique, chargée d'une tension palpable.",
-        "Quand le moment décisif arrive, chaque athlète se lance avec une puissance et une conviction inébranlables, conscient que l'heure de faire ses preuves est venue.",
-        "Les épreuves s'enchaînent, chacune apportant son lot de drames et de triomphes, les spectateurs captivés par ce défilé ininterrompu de prouesses.",
-        "Puis vient le verdict final. La cérémonie de clôture de cette extraordinaire édition du FIGHT."
-    ]
+    }
 }

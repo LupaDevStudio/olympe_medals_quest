@@ -503,7 +503,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Elle ne manquera de rien pour finir ses études, j'y veillerai personnellement. C'est acté, désormais. Je reviendrais vers vous deux dans trois mois, le temps que je complète notre équipe de choc ! Annonce la bonne nouvelle à ta sœur, Phil, et fais tes valises !",
+            "text": "Elle ne manquera de rien pour finir ses études, j'y veillerai personnellement. C'est acté, désormais. Je reviendrai vers vous deux dans trois mois, le temps que je complète notre équipe de choc ! Annonce la bonne nouvelle à ta sœur, Phil, et fais tes valises !",
             "background": "office"
         }
     ],
@@ -639,13 +639,13 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "[NAME_ATHLETE] pense que ce n'est pas la meilleure façon de s'entraîner que de seulement pratiquer [THE_NEW_SPORT]. Je voulais ton avis plus expérimenté sur la question, si tu l'acceptes.",
+            "text": "[NAME_ATHLETE] pense que ce n'est pas la meilleure façon de s'entraîner que de seulement pratiquer [THE_NEW_SPORT]. Je voulais votre avis plus expérimenté sur la question, si vous l'acceptez.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Hum, [NAME_ATHLETE] a peut-être raison. Il faut qu'elle progresse aussi en [SKILL_NEW_SPORT]. C'est essentiel pour bien pratiquer [THE_NEW_SPORT]. Entraîne-la à fond sur là-dessus pour qu'elle rattrape son retard. Après cela, je te conseille d'équilibrer au mieux ces deux types d'entraînement, tu me comprends ?",
+            "text": "Hum, [NAME_ATHLETE] a peut-être raison. Il faut qu'elle progresse aussi en [SKILL_NEW_SPORT]. C'est essentiel pour bien pratiquer [THE_NEW_SPORT]. Entraîne-la à fond là-dessus pour qu'elle rattrape son retard. Après cela, je te conseille d'équilibrer au mieux ces deux types d'entraînement, tu me comprends ?",
             "background": "sports_complex"
         },
         {
@@ -848,7 +848,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "[NAME_ATHLETE] s'est fait arrêter par la police hier en rentrant chez elle. Elle s'était endormie au feu rouge. Depuis combien de temps exactement n'a-t'elle pas eu de jours de congé ?",
+            "text": "[NAME_ATHLETE] s'est fait arrêter par la police hier en rentrant chez elle. Elle s'était endormie au feu rouge. Depuis combien de temps exactement n'a-t-elle pas eu de jours de congé ?",
             "background": "sports_complex",
             "shake": "medium"
         },
@@ -874,7 +874,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Trêve de bavardages ! Elle va finir par se blesser si ça continue. Accorde lui trois mois de congés et fais attention à l'avenir !",
+            "text": "Trêve de bavardages ! Elle va finir par se blesser si ça continue. Accorde-lui trois mois de congés et fais attention à l'avenir !",
             "background": "sports_complex",
             "shake": "medium"
         },
@@ -889,7 +889,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Phil, Hector ! C'est le jour J ! Tant attendu depuis plus d'un an et demi ! Nous avons beaucoup travaillé pour en arriver là, j'espère que nous décrocherons une belle médaille ! D'ailleurs, voici 10 000 dollars pour inscrire [NAME_ATHLETE] à la compétition, au cas vous auriez déjà épuisé le budget. Allez, je vous laisse. Je compte sur vous !",
+            "text": "Phil, Hector ! C'est le jour J ! Tant attendu depuis plus d'un an et demi ! Nous avons beaucoup travaillé pour en arriver là, j'espère que nous décrocherons une belle médaille ! D'ailleurs, voici 10 000 dollars pour inscrire [NAME_ATHLETE] à la compétition, au cas où vous auriez déjà épuisé le budget. Allez, je vous laisse. Je compte sur vous !",
             "background": "sports_complex",
             "shake": "weak_no_sound"
         },
@@ -915,8 +915,2738 @@
         {
             "character": "phil_coach",
             "expression": "disinterested",
-            "text": "(Je ferai mieux de le laisser tranquille...)",
+            "text": "(Je ferais mieux de le laisser tranquille...)",
             "background": "sports_complex"
+        }
+    ],
+    "olympe_post_fight_gold": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Médaillé d'or ! Phil, c'est incroyable ! Toutes mes félicitations, je suis la plus heureuse des présidentes aujourd'hui ! Je t'embauche définitivement !",
+            "background": "stadium",
+            "shake": "weak_no_sound",
+            "music": "fight_ceremony"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Je ne crois pas avoir le choix avec vous, Olympe ! Mais moi aussi je suis content du résultat.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Seulement content ?! Phil, plus d'enthousiasme ! Prends exemple sur ta sœur, c'est une petite boule de joie !",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Hector, souris, toi aussi ! Nous avons gagné la médaille d'or [A_NEW_SPORT]. C'est le début de la gloire d'Elysia !",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Je reste votre ministre des sports... ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Mais bien sûr que oui, pourquoi en serait-il différemment ?! Ah, on a l'impression que vous faites des têtes d'enterrement tous les deux, vous êtes incorrigibles ! Venez, rentrons chez nous pour célébrer le début de la gloire d'Elysia ! Et je vous invite au restaurant en prime, vous le méritez bien !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Je sens que ça va passer sur notre budget ça...)",
+            "background": "stadium"
+        }
+    ],
+    "olympe_post_fight_silver": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Nous avons gagné une médaille ! C'est incroyable, toutes mes félicitations, Phil ! Vous aussi Hector et [NAME_ATHLETE] ! Je suis tellement heureuse ! Nous formons une équipe de choc, n'est-ce pas ?",
+            "background": "stadium",
+            "shake": "weak_no_sound",
+            "music": "fight_ceremony"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Tout à fait, Madame la Présidente ! Vous nous gardez pour les années qui suivent... ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Comment ? Mais pourquoi en serait-il différemment ?! Bien sûr que je vous garde, mes deux chouchous, vous m'avez rapporté cette belle médaille ! Venez, rentrons sur Elysia pour célébrer cette victoire !",
+            "background": "stadium"
+        }
+    ],
+    "olympe_medals_pavilion": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil ! J'espère que tu as pu te reposer depuis la fin du FIGHT !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Bonjour Olympe, ça va, merci.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Je voulais te montrer la nouvelle salle que j'ai fait aménager dans la ville ! Le pavillon des médailles !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous... (Elle a vraiment fait construire une salle juste pour une médaille ? Alors qu'on aurait pu s'en servir pour autre chose, comme une nouvelle salle de sport plus grande ?)",
+            "background": "corridor_office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Je perçois ton impatience, Phil, alors je t'en prie, viens la visiter avec moi !",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Je dois vraiment lui dire ce que j'en pense ?)",
+            "background": "medals"
+        }
+    ],
+    "hector_recruit": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil, viens par-là s'il te plaît, il faut que je te montre quelque chose !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Hector, vous avez l'air de bonne humeur, cela fait plaisir à voir.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Garde tes commentaires pour toi si tu veux préserver mon humeur.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Bref, des athlètes se sont présentés à moi ce matin. Ils veulent rejoindre notre équipe ! Visiblement ils ont entendu parler de notre performance au FIGHT et ils ont été impressionnés !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Super, c'est une bonne nouvelle !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Mais comme tu t'en doutes, nous n'aurons pas assez d'argent pour tous les embaucher et les payer. Mais l'un d'entre eux, ça devrait passer. Je te laisse choisir lequel pour agrandir notre équipe.",
+            "background": "sports_complex"
+        }
+    ],
+    "olympe_sports_research": [
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Bonjour Phil, j'ai quelqu'un à te présenter, veux-tu bien me suivre dans mon bureau ?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Je te présente, Narcisse, le meilleur avocat d'Elysia ! Et Narcisse, voici Phil, le meilleur des meilleurs de coachs sportifs.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(C'est moi ou tout le monde est le meilleur selon elle ?)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "...",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Je discutais avec Narcisse du FIGHT ce matin et il me proposait une stratégie pour que de nouveaux sports plus accessibles pour nous fassent leur apparition à la compétition ! Car, si [THE_NEW_SPORT] a été introduit au FIGHT l'année dernière, c'était exceptionnel et cela ne se reproduira sûrement pas les années suivantes si nous ne faisons rien pour.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous voulez dire que vous souhaiteriez introduire d'autres sports dans le même genre que [THE_NEW_SPORT] ?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Tout à fait, Phil, je suis contente que tu approuves ma stratégie !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Mais je n'ai rien dit ! Au contraire... nous allons finir les médaillés de tous les jeux d'enfants de cinq ans... quelle gloire !)",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Narcisse propose de s'occuper de faire pression sur la presse et le comité de direction du FIGHT pour qu'un nouveau sport soit accepté à la compétition ! Je te laisse voir avec lui quel sport tu souhaiterais ajouter. Hector m'a dit que tu recrutais, c'est peut-être l'occasion de promouvoir la discipline de prédilection d'un nouvel athlète ! Narcisse, penses-tu que tu réussiras avant la prochaine édition ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Si vous m'accordez un budget illimité, oui j'y parviendrai, Madame la Présidente.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Euh !",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Nous verrons ensemble plus tard, Narcisse. Je te laisse avec Phil, il faut que j'aille annoncer la bonne nouvelle à Hector !",
+            "background": "office"
+        }
+    ],
+    "ariane_interviews": [
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Bonjour...",
+            "background": "sports_complex",
+            "music": "ariane"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Bonjour Madame...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Mais ! Vous... vous êtes la journaliste officielle du FIGHT ?!",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Oui, effectivement, Ariane. Du moins je l'étais. J'ai démissionné.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Comment cela ? Je ne comprends pas, que faites-vous ici ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "J'ai beaucoup apprécié votre performance au FIGHT l'année dernière et je souhaitais rejoindre l'équipe d'Elysia News.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous avez dit que... (Elle a été impressionnée par notre maîtrise [A_NEW_SPORT] ?!)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Certes, ce n'est que [A_NEW_SPORT] mais je pense que c'est un début très prometteur pour un pays aussi petit que votre île ! Je souhaite rejoindre les coulisses et promouvoir vos efforts !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "C'est... inattendu, je dois dire. (Elle a vraiment démissionné de l'un des postes les plus prestigieux du journalisme actuel pour rejoindre Elysia ?!) Hum... Vous en avez parlé avec Olympe, Madame ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Oui bien sûr, elle a accepté officiellement hier que je me joigne à vous. Nous pensons que pour mieux promouvoir les compétences de nos sportifs, il faudrait construire une tour de presse. Dans un tel lieu, nous pourrons y réaliser des interviews de nos athlètes, sans compter que nous pourrons agrandir notre équipe de journalistes composée pour l'instant de seulement deux membres, moi comprise !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Bien sûr, ce projet de tour de presse nécessite des financements : Olympe m'a dit que c'était à vous d'en décider. Je vous laisse faire alors ce qu'il y a de mieux pour notre équipe naissante ! Bonne journée, Phil !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "D'accord, je vais y réfléchir. Bonne journée à vous aussi, Madame.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Et d'ailleurs, appelez-moi Ariane, ce sera très bien, nous faisons partie de la même équipe désormais.",
+            "background": "sports_complex"
+        }
+    ],
+    "ariane_reputation": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous revoilà, Ariane ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Re-bonjour Phil... Je suis désolée, dans mon enthousiasme j'ai oublié de vous parler tout à l'heure de l'objectif de mon travail. Mon discours a dû vous paraître un peu flou... J'en suis navrée... Tout est une question de réputation !",
+            "background": "sports_complex",
+            "music": "ariane"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Ce n'est rien ! Que dois-je savoir sur la réputation ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Chaque athlète possède une certaine réputation auprès du public, et les interviews dont je vous parlais tout à l'heure permettraient justement d'accroître cette réputation. D'ailleurs, la performance de [NAME_ATHLETE] l'année dernière au FIGHT n'est pas passée inaperçue et plusieurs articles sont parus à ce sujet ! Je suis convaincue que nous avons là une opportunité à ne pas manquer !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Bien sûr, la réussite d'une interview dépendra du charisme de l'athlète mais je ne doute pas un seul instant que [NAME_ATHLETE] émerveillera le public ! Si nos athlètes atteignent des réputations suffisamment élevées, nous pourrons sûrement attirer des sponsors qui soutiendront financièrement notre développement. C'est une perspective dont Olympe m'a justement conseillé de discuter avec l'un des membres de l'équipe : Narcisse, vous le connaissez ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Hum... oui, je l'ai déjà rencontré... (Je dois lui dire que je pense que c'est un vampire ?)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "D'accord ! Nous reviendrons vers vous quand cette idée sera plus mature et que nous aurons déjà effectué quelques interviews. Très bonne journée à vous, Phil, cette fois je n'ai rien oublié je crois !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Bonne journée à vous aussi, Ariane !",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_salary_augmentation": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Phil...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(Oh, encore une journée sans... Que lui arrive-t-il aujourd'hui ? Diane, ton enthousiasme me manque, sincèrement...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Oui, Hector ? Qu'est-ce qui vous tracasse ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "[NAME_ATHLETE] et les autres veulent une augmentation. Ils estiment avoir suffisamment progressé pour la mériter. Inutile que je te précise à quel point c'est désastreux pour nos finances...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "De combien ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Qu'est-ce que tu veux que j'en sache ?! Je ne fais pas partie d'un syndicat, je suis ministre, moi ! En plus ces bras cassés qui ne savent que pratiquer [THE_NEW_SPORT] vieillissent et ils deviennent de moins en moins performants, j'ai remarqué ! Ils perdent des compétences au cours du temps et en plus ils veulent une augmentation sur leurs maigres gains !",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "hector",
+            "expression": "disinterested",
+            "text": "Quelle bande d'incapables. Je te laisse les gérer.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Toujours aussi utile, c'est un plaisir Hector... Vous êtes désespérant. Je crois que je vais te rendre visite ce soir, Diane, j'ai besoin d'une pause rafraîchissante...)",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_competitions": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil, il faut que tu viennes !",
+            "background": "sports_complex",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Que se passe-t-il pour qu'il soit autant de bonne humeur ?! Il a reçu une promotion ?)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "J'ai eu une idée de génie cette nuit. En toute modestie !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Qu'est-ce, Hector ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "J'ai découvert hier qu'il existait des compétitions régulières autour [A_NEW_SPORT], un peu moins ardues que le FIGHT : au niveau national, continental et même mondial !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(Il n'est pas ministre des sports pour rien...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Étant donné notre performance au FIGHT, je me suis dit que c'était une belle opportunité de gagner de l'argent en remportant ces compétitions ! Bien sûr, il y a des coûts d'inscription mais bien moindres que ceux du FIGHT, et les récompenses ne sont pas dérisoires. Jusqu'à 50 000 dollars, c'est une belle somme ! Tu devrais y inscrire [NAME_ATHLETE] !",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_illness": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Ah, tu es là Phil...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(C'est moi ou il a l'air encore plus déprimé que d'habitude ?)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Que se passe-t-il, Hector ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Nos sportifs sont tous malades. Une épidémie de... j'ai oublié le nom. Mais c'est désastreux pour notre planning et notre préparation à cette deuxième participation au FIGHT. À tous les coups ce sera la dernière et Olympe va me virer...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Est-ce vraiment grave, Hector, cette...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Bah oui, il s'agit de mon métier quand même !",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Non, je voulais parler de l'épidémie. Peut-être que dans seulement une ou deux semaines nos athlètes seront rétablis !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "disinterested",
+            "text": "Une à deux semaines ! Ton optimisme est risible. Non, six mois.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Six mois ?! Autant ? Mais attendez, comment le savez-vous ?",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Olympe a dépêché un docteur tôt ce matin pour effectuer ce diagnostic. Elle m'a dit qu'il repasserait dans la journée avec elle pour te donner plus de précisions. J'imagine que nous verrons bien à ce moment-là. Mais j'ai très peu d'espoirs...",
+            "background": "sports_complex"
+        }
+    ],
+    "diana_hospital": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Diane !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Phil ! Je suis trop contente de te revoir, tu m'as manqué !",
+            "background": "sports_complex",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ça me fait plaisir aussi, mais que fais-tu ici ? Tu n'as pas cours ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Non, c'est mon premier jour de stage !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh, tu ne m'avais pas dit, où le fais-tu ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Ici !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Hein ?",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Diane, tant d'enthousiasme, cela fait plaisir à voir ! Oh, Phil tu es là...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Qu'est-ce que cela signifie, Olympe ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Diane va compléter notre équipe en tant que médecin ! Je me suis dit que cela vous ferait plaisir de travailler tous les jours ensemble !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Elle n'a pas fini ses études. Olympe, nous avions un engagement !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Elle devait faire un stage de deux ans pour clore sa scolarité, et je me suis dit qu'ici était une très belle opportunité pour elle !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Un stage implique un tuteur ! Elle n'a personne pour la former ici. Et comment ça un stage de deux ans ? C'est inepte.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "J'aurai quelques cours à la fac, j'ai réussi à obtenir cette dérogation. Ne t'inquiète pas, grand frère, tout va bien se passer. Je suis trop contente d'être ici !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Tu veux dire qu'Olympe a fait jouer son titre de présidente pour obtenir cette dérogation tout à fait anormale !",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Phil !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "angry",
+            "text": "Ce genre de propos à l'égard de ta présidente n'est guère approprié, Phil !",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Nous avions un engagement ! Cela fait maintenant quatre ans que je bosse en tant qu'entraîneur sportif sans avoir la moindre expérience en la matière ou la moindre passion ! Je le fais juste pour que les études de ma sœur soient financées ! Et vous, vous brisez votre parole !",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madame la Prési...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Plus tard, Hector.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "disinterested",
+            "text": "Ok...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Phil... je... Je ne souhaitais pas te décevoir. Je pensais honnêtement que tu serais plus heureux de travailler avec ta sœur.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je souhaite avant tout qu'elle finisse ses études dans les meilleures conditions possibles.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "D'accord, je vais revoir les termes de la dérogation avec le directeur de l'académie... Pour qu'il y ait plus de cours et pour qu'un vrai médecin encadre Diane lors de son stage. Cela t'irait-il, Phil ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Diane, qu'en penses-tu ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Ce serait top, oui ! Tant que je peux travailler à tes côtés, grand frère ! Quand même, ce n'est pas rien, tu es l'entraîneur d'une équipe médaillée !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Médaillée pour [THE_NEW_SPORT], oui...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Parfait, c'est acté !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "M'dame la Présidente ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Quoi donc, Simon ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'suis entré dans la salle de sport et... j'ai trouvé tous nos athlètes gémissant au sol !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Comment ça ?! Oh, Hector, il ne me prévient jamais, cet énergumène ! Diane, viens avec moi, nous allons avoir besoin de ton expertise ! Simon, parle du projet d'hôpital à Phil.",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "D'acc, du coup, M'dame la Présidente dit qu'il faut ouvrir un hôpital ici. Si t'as de quoi l'acheter. La fille aux cheveux roses pourra y bosser.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "La fille aux cheveux roses s'appelle Diane et c'est ma petite sœur.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "D'acc. M'dame la Présidente dit que ça permettra de guérir plus vite les athlètes. Franchement, j'les ai jamais vus aussi mal en point. J'sais pas ce qui leur arrive. Bref, fais-moi signe si t'as besoin que j'fasse les travaux pour l'hôpital. À plus !",
+            "background": "sports_complex"
+        }
+    ],
+    "simon_sports_complex": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "S'lut Phil !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Salut Simon, comment tu vas aujourd'hui ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "La forme. M'dame la Présidente m'a demandé de te parler d'un projet d'agrandissement du complexe sportif. Ça fait déjà deux participations au FIGHT et elle pense que tu voudrais peut-être agrandir davantage notre équipe d'athlètes.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Il est vrai que nos locaux actuels ne peuvent pas accueillir beaucoup de sportifs. Tu penses que tu réussirais à construire une annexe ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'dirais plutôt tout rénover, ça ressemble un peu à un vieil hangar c'machin.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Je ne suis pas le seul à le penser alors !)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Bon par contre M'dame la Présidente a pas les fonds en ce moment pour financer elle-même c'projet d'agrandissement donc elle s'tourne vers toi.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Sûrement Narcisse qui doit essayer de lui aspirer tous ses fonds pour son nouveau projet de lobbying !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Et puis cet agrandissement permettrait la construction d'autres salles, j'pense, ça pourrait lancer un peu plus ton activité. J't'ai noté mes idées sur ce papier, tiens, si ça peut t'aider à prendre ta décision. J'spère que t'arriveras à m'lire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ça marche, Simon, merci !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "T'inquiète, c'est normal. À plus !",
+            "background": "sports_complex"
+        }
+    ],
+    "diana_graduation": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Grand frère !",
+            "background": "sports_complex",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Diane ! Je suis heureux de te voir !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Moi aussi, Phil ! Tu savais que tu étais le meilleur des grands frères ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Euh ! Si tu le dis ! Tu as autant que ça parlé avec Olympe au point de reprendre son expression fétiche ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Ahah, peut-être ! Elle est adorable comme présidente !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Elle serait ravie de te l'entendre dire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Je lui ai déjà dit, t'inquiète ! Mais bref, tu sais pourquoi je suis là ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Euh... non ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Réfléchis un peu mieux grand frère !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Euh... Olympe a eu une nouvelle idée grandiose ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Mais non, idiot ! Enfin, si mais pas totalement !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Olympe, vous avez intérêt à ne pas avoir embarqué ma sœur dans l'une de vos stratégies folles...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Je suis diplômée ! Regarde, c'est mon certificat !",
+            "background": "sports_complex",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh déjà !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Bah oui, idiot, ça fait déjà plus de cinq ans que tu bosses avec Olympe !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Mais c'est super pour ton diplôme Diane ! Je suis tellement content pour toi !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Merci, Phil ! Et regarde, Olympe m'a offert une nouvelle blouse de travail, elle est toute blanche !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "C'est normal pour une blouse, non ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Il ne faut pas que je renverse mon chocolat chaud dessus ! J'avais totalement ruiné mon uniforme un jour, c'était l'angoisse !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Mais tu sais quoi grand frère ?! On va pouvoir travailler ensemble pour de bon maintenant que je suis diplômée !",
+            "background": "sports_complex"
+        }
+    ],
+    "diana_massages": [
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Phil !",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Diane ? Tu pleures ?! Mais que se passe-t-il ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "C'est [NAME_ATHLETE]... pendant l'entraînement...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Diane, reprends ta respiration, ça va aller...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Une blessure ! C'est une catastrophe ! Je ne sais pas quoi faire moi ! Je ne veux pas voir des gens qui se blessent !",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Euh, Diane, c'est le principe même d'être médecin...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "On ne peut pas faire grand-chose pour eux à l'hôpital, on est spécialisés pour guérir des maladies nous ! Phil, il faut absolument que tu prennes soin de nos athlètes lors de leurs entraînements ! Tu ne peux pas les laisser se blesser, s'il te plaît !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Diane...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Il faut que tu fasses attention à leur niveau de fatigue, plus ils sont fatigués, plus ils risquent de se blesser gravement ! Phil, promets-moi que tu feras attention à l'avenir !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Oui, Diane, je te le promets, sèche tes larmes...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Et je me dis que je pourrais ouvrir un cabinet de massage pour permettre à tes sportifs de se détendre et limiter les risques de blessure ! Et peut-être que je pourrais même faire de la rééducation avec eux pour qu'ils se remettent plus vite. Phil, tu en penses quoi de mon idée ? Tu me diras si tu ouvres un cabinet comme ça ? Je viendrai vous aider au mieux !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Oui, Diane, bien sûr que je te tiendrai informée. C'est une très bonne idée cette clinique de massage, j'en ferai part à Simon.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Merci, grand frère ! Tu es le meilleur !",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_fire": [
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Phil, il faut que nous parlions de l'équipe.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je vous écoute, Hector.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Nos athlètes nous coûtent une fortune chaque trimestre, qu'ils gagnent ou non. Si l'un d'eux ne nous est plus utile, ou si nous manquons d'argent, tu peux mettre fin à son contrat depuis sa fiche.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous voulez dire... le licencier ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Exactement. Nous garderions ses médailles, bien sûr, mais il ne reviendrait plus jamais.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Mais évite de le faire, je n'ose imaginer la tête d'Olympe si elle découvrait que nous avions licencié l'un de ses merveilleux athlètes à cause de soucis financiers. Si cela arrivait, Olympe n'hésiterait pas à...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Vous virer, c'est ça ? Oui, je connais la chanson.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Mais comment peux-tu me dire une telle chose ?! Retourne t'amuser avec tes athlètes, tu m'as suffisamment énervé pour aujourd'hui !",
+            "background": "sports_complex",
+            "shake": "medium"
+        }
+    ],
+    "narcisse_sponsors": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Bonjour Narcisse, vous m'avez demandé de vous rejoindre dans la salle de presse.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil, effectivement. Je discutais justement avec Ariane de projets de développement de la salle de presse que nous soumettrions à Olympe. Nous souhaitions ton avis sur la question.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Tout est parti d'un constat clair et évident. Nous manquons cruellement de fonds, toi-même tu ne pourrais le nier, Phil. Et les interviews bien que remarquables de notre chère Ariane rapportent malheureusement tout juste suffisamment d'argent pour entretenir ce bâtiment et payer son pauvre salaire qui a bien dû chuter depuis sa démission.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Venez-en au fait, Narcisse.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Rien donc qui ne nous permette d'étendre notre équipe ou nos aménagements, malgré la dévotion de notre chère journaliste.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Pour abréger ce discours inutilement long, nous pensions qu'il serait profitable pour l'économie et la renommée de notre équipe de faire venir des sponsors. Je vous en avais déjà un peu parlé le premier jour, Phil.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Faire venir des sponsors, votre façon de l'annoncer est si dénigrante vis-à-vis de mon sublime génie qui a conçu cette idée.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "disinterested",
+            "text": "Sublime génie... Narcisse, savez-vous que toute équipe du FIGHT a recours à du sponsoring ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Taisez-vous, vous n'aviez qu'à y penser plus tôt. Mais non, constatant la désastreuse situation financière du pôle journalisme d'Elysia, vous avez dû recourir à mes services.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Recourir à vos services ?! C'est vous qui êtes venu me voir sans que je ne vous aie sollicité ! Et j'en avais déjà...",
+            "background": "conference_room",
+            "shake": "medium"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "Non, je suis désolée, Phil, vous ne méritez pas d'assister à cette altercation...",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Reprenons sérieusement si vous le souhaitez bien.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Alors admettez vos torts, ma chère Ariane.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "En quoi consisteraient ces sponsors ? Que faudrait-il que je fasse ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Est-ce seulement une impression ou essayes-tu de détourner la conversation pour éviter à notre chère Ariane de reconnaître ses défauts ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je ne suis simplement pas très familier avec cet univers. Et je souhaite plus de précisions.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Encore un bel évitement, Phil.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Oh, très bien, j'admets mes torts, Narcisse ! Maintenant, si vous vouliez bien arrêter de nous faire perdre du temps !",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Vous voyez, ce n'était pas si compliqué ! Même si vous auriez pu...",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Narcisse, s'il vous plaît. Je n'ai pas ma journée à perdre. J'ai des entraînements à superviser.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Si tu insistes vraiment. Nos athlètes ont acquis grâce aux dernières éditions du FIGHT une certaine renommée, qui ne cessera de croître au cours des prochaines années, je peux compter sur toi. Je suis convaincu que nous pouvons tirer parti de cette réputation pour attirer de prestigieux sponsors qui nous rapporteront des fonds considérables. Et pour cela, il suffirait simplement que nos athlètes les plus célèbres soient envoyés en mission pour quelques mois afin de décrocher un beau contrat !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Très bien. Il est vrai que ce serait profitable à nos finances, nous pourrions croître plus rapidement. De quoi auriez-vous besoin pour cela ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "De nos meilleurs athlètes. Et bien sûr, d'un agrandissement de cette salle trop peu prestigieuse pour accueillir les meilleurs sponsors ! Il vous faudra travailler plus dur pour cela, ma chère Ariane. À moins que Phil n'ait lui-même les fonds pour lancer ce projet d'expansion, vous sauvant la mise...",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "...",
+            "background": "conference_room"
+        }
+    ],
+    "narcisse_lobbying": [
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Madame la Présidente ! J'ai eu une idée brillante cette nuit !",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Je suis tout ouïe, Narcisse.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Mon travail de lobbying auprès du FIGHT prend bien trop de temps. Avec quelques moyens discrets, nous pourrions accélérer les choses : un petit billet glissé dans la poche du comité, des dossiers compromettants sur nos rivaux, voire des pizzas aux fruits de mer légèrement périmées livrées aux autres équipes...",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "De la corruption ?! Narcisse, vous n'y songez pas sérieusement ! Vous ne pouvez pas soudoyer ainsi la presse et le comité de direction du FIGHT !",
+            "background": "office",
+            "shake": "medium"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Vraiment ? Permettez-moi alors de vous démentir en faisant accepter en des temps records un nouveau sport au FIGHT.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Vous n'y arriverez pas, Narcisse. Nos athlètes peuvent déjà écrire d'honnêtes tribunes dans la presse, et c'est amplement suffisant. Et imaginez le scandale si quelqu'un l'apprenait !",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Dites plutôt que vous ne voulez pas me voir réussir, ma chère Ariane. Madame la Présidente, que pensez-vous de cette idée de génie ?",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "worry",
+            "text": "Olympe, je vous en prie, ne laissez pas les mauvaises pratiques s'installer ici. Nous formons une équipe sportive intègre, et non pas un groupe de lobbying prêt à recourir à ce genre de stratégies calomnieuses.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Je... Je ne peux nier que c'est une opportunité intéressante pour la croissance de notre équipe, même si la manière d'y parvenir est peut-être discutable... Je ne peux pas m'y opposer, toutes les propositions méritent d'être entendues. Ce sera à Phil de décider s'il souhaite investir dans ces activités.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Bien sûr, je serai au centre du conflit...)",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Il nous faudrait une salle dédiée d'ailleurs, Narcisse ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Je vous remercie pour votre discernement, Madame la Présidente. Bien sûr, vous avez tout à fait raison, il nous faudra une salle spéciale, assez secrète pour éviter que de chastes oreilles ne s'y aventurent par mégarde. N'est-ce pas, ma chère Ariane ?",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Vous êtes abject comme personnage, Narcisse. Vous le saviez ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Tout compliment venant de vous est bon à prendre. Phil, je compte sur toi pour investir dans les meilleurs atouts. Je dois à présent prendre congé, j'ai fort à faire.",
+            "background": "office"
+        }
+    ],
+    "hector_retirement": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Phil, te voilà...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Qu'est-ce qui ne va pas encore, aujourd'hui ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "[NAME_ATHLETE] m'a parlé de partir à la retraite dans les prochaines années. C'était l'un de nos meilleurs atouts, c'est désastreux ! 45 ans, et voilà, ils veulent partir...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh, c'est pour aujourd'hui ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Non, tu n'as rien écouté ou quoi ?! Dans les prochaines années, je t'ai dit. Franchement, qui part à la retraite à 45 ans ? Moi je suis sûr que je vais encore bosser jusqu'à mes 70 ans... Sauf si Olympe me licencie avant...",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Et c'est reparti pour dix minutes d'auto-apitoiement...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Mon cousin ? Quand est-ce qu'il part à la retraite lui ? Sûrement plus tôt, et mieux payé...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Hector, vous aviez autre chose à me dire ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "disinterested",
+            "text": "Non, on va en rester là je pense...",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_no_money": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "PHIL !",
+            "background": "sports_complex",
+            "shake": "strong"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Que lui prend-il aujourd'hui ?!)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "C'est quoi ça ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Ça quoi ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Les finances de l'équipe, pardi ! Tu te rends compte que les caisses sont quasiment vides ?! On n'a même pas de quoi payer nos athlètes pour les trois prochains mois. Phil, tu te moques de moi ou quoi ?! Tu veux qu'Olympe me licencie pour récupérer mon poste, hein, c'est ça ?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Quoi ?! Mais non, Hector ! Je...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Alors règle cette situation ! Et sans en informer Olympe, sinon gare à toi ! Trouve une solution, n'importe laquelle ! Envoie nos athlètes travailler. Demande même à Narcisse de partager avec toi ses solutions les plus douteuses, je m'en fiche ! Licencie nos athlètes paresseux aussi, si ça te chante. Mais règle-moi cette situation avant qu'Olympe ne s'en aperçoive ! Pff, quel incompétent !",
+            "background": "sports_complex",
+            "shake": "medium"
+        }
+    ],
+    "hector_no_athletes": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "PHIL !",
+            "background": "sports_complex",
+            "shake": "strong"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(Il m'a l'air hors de lui, j'espère que sa colère n'a pas de lien avec l'état de notre équipe... je vais avoir du mal à lui expliquer pourquoi tous nos sportifs nous ont quittés...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Tu te fiches de moi ou quoi ?! J'ai envie de t'étriper ! À quoi pensais-tu ?! Pourquoi as-tu laissé partir tous nos athlètes ?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Tais-toi ! Je n'en ai rien à faire de tes excuses ! Ma vie est fichue désormais ! Olympe va me virer, nul doute. Et dire que mon cousin est ministre des sports d'Hesperia ! Hesperia, tu entends ?! Eux au moins ils gagnent des médailles dans des vrais sports ! Pas des sports de pacotille seulement bons pour des enfants de huit ans ! Je suis fichu. Ma carrière est fichue, ma vie est fichue... Et tout est ta faute Phil ! Pourquoi tu étais sur mon chemin ce jour-là dans le bureau d'Olympe ?! Tu ne pouvais pas être ailleurs pour que je ne te croise jamais ?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Vous n'aviez qu'à pas recourir au choix de facilité ! Je n'ai pas à me justifier en face de vous ! Vous êtes le premier à fuir vos obligations !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Phil, ça va ?! Je t'ai entendu crier !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Va-t'en, je ne veux plus voir personne de cette équipe désespérément nulle ! Nous avons échoué, nous sommes médiocres et je vais finir ma vie dans un trou à rats tandis que mon cousin sera au sommet de sa gloire ! Malheur à moi !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Euh, je vais prévenir Olympe.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Non, reviens ! Ne lui en parle pas ! Arrggh, elle est partie ! Vous êtes insupportables tous les deux ! Phil, tout est ta faute ! Tu es...",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Assez, arrêtez de vous lamenter et essayons plutôt de trouver des idées pour nous sortir de ce mauvais pas !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Mauvais pas, dis-tu ! Nous n'avons plus le moindre athlète dans nos rangs ! Rappelle ce que nous sommes ! Une équipe sportive ! Sans sportifs ! Il ne pouvait pas y avoir pire !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Phil, Hector, que se passe-t-il ?! Diane est venue me voir de toute urgence !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Votre meilleur des meilleurs entraîneurs sportifs, qui n'est en réalité que le premier idiot que j'ai croisé en sortant de votre bureau ce jour-là, vient de perdre toute notre équipe !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Phil ? Je ne comprends pas...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Hector n'a pas tout à fait tort Olympe... Nous n'avons plus d'athlètes dans nos rangs... Je suis...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Comment en êtes-vous arrivés là ?! Après toutes nos victoires ! Phil ! Hector ! Je suis extrêmement déçue, je ne comprends pas comment une telle chose a pu arriver !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je suis désolé, Olympe...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Je ne sais plus quoi penser... Nous formions une si belle équipe ! Nous avons accompli tant de choses ensemble !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Ce n'est qu'un mauvais pas ! Qu'une épreuve que la vie nous inflige. Mais nous allons la surmonter ensemble ! Nous allons remonter la pente tous ensemble et reformer la meilleure des équipes sportives ! Je... je vais vous trouver de toute urgence des fonds pour que vous puissiez recruter un nouvel athlète ! Attendez-moi ici !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Je suis fichu, je suis fichu, je suis fichu...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Heho, vous avez écouté ce qu'Olympe vient de dire ? Elle va trouver une solution, ne vous en faites pas !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Tais-toi, tu es trop jeune pour comprendre les tourments de la vie !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "Je soigne des malades, je vous rappelle ! Arrêtez de vous montrer aussi dépressif !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Laisse tomber Diane, il a toujours été comme ça...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Phil ! Arrête de faire une tête d'enterrement toi aussi ! Olympe va nous sortir de ce mauvais pas ! Nous allons y réussir, et ce dans la bonne humeur et non pas dans la dépression !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Me revoilà ! J'ai fait au plus vite ! Heureusement que Narcisse était là ! Il vous confie 10 000 dollars qu'il gardait au cas où ce genre de situation se produisait ! Je ne l'aurais pas cru aussi économe et prévoyant, mais tant mieux ! Et, évitez de lui demander d'où vient cet argent, je pense qu'il serait contrarié... Bref, Phil, Hector, recrutez un nouvel athlète et nous reviendrons en force !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Merci, Olympe... Merci à Narcisse également. Je suis désolé pour...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Ne t'excuse pas, Phil. Je suis sûre que tu fais de ton mieux, j'ai confiance en toi.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "...",
+            "background": "sports_complex"
+        }
+    ],
+    "ariane_secret_room": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ariane, je suis heureux de vous voir ici.",
+            "background": "sports_complex",
+            "music": "ariane"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Moi de même, Phil.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Que souhaitez-vous ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Je souhaitais voir un peu comment se passaient les entraînements de nos athlètes. La journée n'est pas très chargée de mon côté aujourd'hui puisque c'est dimanche. D'ailleurs ne prenez-vous pas votre weekend avec votre sœur ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Elle doit travailler aujourd'hui et je n'ai pas grand-chose de mieux à faire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Vous devez apprécier votre rôle d'entraîneur sportif alors. Et si justement je réalisais une interview de vous ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous n'y songez pas ! Je... non, je serais très mauvais à cette discipline... Diane serait beaucoup plus forte que moi pour plaire au public.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Très bien, je vous charriais simplement. Je me doute de toute façon que vous avez fort à faire avec toute cette gestion.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Sinon... j'étais venue ici pour vous parler de Narcisse...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Que se passe-t-il, Ariane ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Il est venu me voir ce matin pour me parler de sa fameuse salle secrète où il compte exercer ses activités douteuses de lobbying. Il était furieux qu'elle ne soit toujours pas construite et il m'a affirmé vouloir « vous faire entendre raison au plus vite » à ce sujet. Je souhaitais vous prévenir avant qu'il n'arrive. Le connaissant, il ne devrait pas tarder.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Et je voulais vous remercier de ne pas avoir financé ce projet. Du moins pour l'instant, même si j'espère qu'il ne réussira pas à vous faire changer d'avis sur ce point. Je suis heureuse que vous ne cautionniez pas non plus ces solutions non intègres.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil, te voilà !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "Oh, vous aussi, Ariane !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Tiens, aujourd'hui ce n'est pas « ma chère » Ariane ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Que faites-vous ici ? Étiez-vous en train de soudoyer Phil ?!",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Non, contrairement à vous, je refuse de me livrer à de telles pratiques. Je venais simplement observer l'entraînement de nos athlètes.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Comme si j'allais vous croire. Qu'importe. Phil, il faut que je te parle de mon projet d'acceptation de nouveaux sports au FIGHT si tu veux bien.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je vous écoute.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "J'ai comme l'impression qu'investir dans cet agrandissement de notre complexe sportif ne fait pas partie de tes priorités comme cela fait plusieurs années que je t'ai présenté le projet sans qu'aucune action n'ait été prise de ta part. Je ne t'accuse nullement, Phil, ne le prends pas mal, je me doute que tu as maintes obligations autres à côté.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Mais je voulais revenir et clarifier avec toi les avantages auxquels une telle salle nous permettrait d'accéder. Pour l'instant, mes travaux de recherche pour que de nouveaux sports soient acceptés par le comité de direction du FIGHT me prennent de longues années, parfois jusqu'à cinq ans pour les sports les plus ardus, et tu es sans doute d'accord avec moi pour dire que c'est une perte de temps phénoménale.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Vos travaux de recherche, Narcisse ? Voulez-vous dire vos stratégies de soudoiement ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Je crains que vous ne soyez trop naïve pour comprendre mon art de la négociation, ma chère Ariane. Mais ce n'est guère le sujet principal, je m'égare.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Il me semble crucial pour le bon développement de notre équipe que nous accélérions ces processus chronophages en investissant dans une salle dédiée. Grâce à un tel lieu, nos excellents athlètes pourront m'aider à convaincre le comité... discrètement.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Et votre idée de petit billet à glisser dans la poche du comité, où est-elle passée ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Vous ne comprendrez définitivement jamais le noble art de la négociation, ma chère Ariane. N'essayez plus désormais et cessez de m'interrompre.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Phil, aurais-tu des questions ? N'hésite pas, il faut absolument que nous clarifions tous les points qui ne sont pas clairs pour toi.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Tout me semble clair, merci Narcisse pour cette nouvelle explication.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Tu m'en vois ravi, Phil. J'ai hâte de pouvoir travailler dans ces nouveaux locaux. Venez-vous, ma chère Ariane ? Il me semble que nous avons du travail.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Je crois fort que le devoir m'appelle, navrée, Phil. Je suis heureuse de vous avoir parlé, bon dimanche à vous !",
+            "background": "sports_complex"
+        }
+    ],
+    "diana_potions_good": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Bonjour à tous ! J'ai préparé une nouvelle potion que devrait nous redonner de l'énergie à toute notre équipe ! Tenez !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Oh, il y a de quoi être inquiet là... La dernière fois que j'ai bu l'une de ses potions soi-disant miracles, je suis resté cloué au lit pendant des semaines...)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Oh, elle est délicieuse, ma petite ! Il faudra en repréparer, qu'en pensez-vous ?",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Euh... je...",
+            "background": "canteen"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Je suis tout à fait d'accord, elle devrait remonter le moral de nos sportifs ! Bravo Diane !",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Ah mince... je n'ai pas noté la recette...",
+            "background": "canteen"
+        }
+    ],
+    "diana_potions_neutral": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Bonjour à tous ! J'ai préparé une nouvelle potion que devrait nous redonner de l'énergie à toute notre équipe ! Tenez !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Oh, il y a de quoi être inquiet là... La dernière fois que j'ai bu l'une de ses potions soi-disant miracles, je suis resté cloué au lit pendant des semaines...)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Merci pour ces essais, ma petite, mais je suis sûre que tu es capable de faire mieux.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "C'est vrai qu'elle est un peu insipide...",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Autant dire qu'on a l'impression de boire de l'eau avec du sucre.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Oh, mais c'était ma recette !",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Quelle perte de temps.",
+            "background": "canteen"
+        }
+    ],
+    "diana_potions_bad": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Bonjour à tous ! J'ai préparé une nouvelle potion que devrait nous redonner de l'énergie à toute notre équipe ! Tenez !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Oh, il y a de quoi être inquiet là... La dernière fois que j'ai bu l'une de ses potions soi-disant miracles, je suis resté cloué au lit pendant des semaines...)",
+            "background": "canteen"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "...",
+            "background": "canteen"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "...",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "... (Qu'a-t-elle mis dedans... ?)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Elle a un goût... particulier... Je... vais aller me reposer, je crois... Je...",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "C'est abject ! Je...",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Je suis désolée... je crois que je me suis trompée dans les ingrédients...",
+            "background": "canteen"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Madame... la Présidente... Nos athlètes... il y avait une potion sur la table... ils sont tombés malades...",
+            "background": "canteen",
+            "shake": "weak"
+        }
+    ],
+    "diana_epidemic": [
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Phil, j'ai une mauvaise nouvelle...",
+            "background": "sports_complex",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Que se passe-t-il ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Une épidémie circule sur l'île, et elle n'a pas épargné nos vestiaires. Certains de nos athlètes ont de la fièvre !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Hector va encore me parler de son cousin...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Il leur faut du repos, tout simplement. Avec une vraie convalescence à l'hôpital, ils guériront plus vite !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Merci, Diane. Je vais revoir leurs emplois du temps.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Et toi, lave-toi les mains, grand frère !",
+            "background": "sports_complex"
+        }
+    ],
+    "theresa_canteen": [
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Entrez, entrez, jeune homme ! Vous n'avez que la peau sur les os, asseyez-vous donc !",
+            "background": "canteen",
+            "music": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Bonjour... Vous devez être Thérèse ? Olympe m'a dit que vous étiez la meilleure cuisinière d'Elysia.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "La meilleure, la meilleure... Je cuisine depuis soixante ans, voilà tout ! Et j'ai donné à cet endroit le nom de mon chat, Gatho.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Quelqu'un pourrait-il éteindre cette musique affreuse ? J'essaie de parler d'argent avec Phil.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "À mon époque, les jeunes garçons comme vous parlaient de filles et non pas d'argent ! Finissez donc votre soupe, mon petit.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "...",
+            "background": "canteen",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Je l'aime déjà beaucoup.)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Quant à vos sportifs, je vais leur préparer de bons petits plats. Vous verrez, ils seront bien moins fatigués ! Et si je suis d'humeur, je leur ferai peut-être même un banquet.",
+            "background": "canteen"
+        }
+    ],
+    "theresa_banquet": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Phil, Phil ! Viens voir ! Thérèse et moi, on a préparé un banquet pour toute l'équipe !",
+            "background": "canteen",
+            "shake": "weak_no_sound",
+            "music": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Thérèse et... toi ? (Pitié, pourvu qu'elle n'ait pas mis de potion dedans...)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Ne vous inquiétez pas, mon garçon, je l'ai surveillée de près. Elle n'a fait qu'éplucher les légumes.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Et j'ai goûté les desserts ! Tous !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ça sent délicieusement bon. Nos athlètes vont être motivés comme jamais !",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Un sportif bien nourri apprend bien plus vite, c'est ce que disait ma mère. Allez, à table !",
+            "background": "canteen"
+        }
+    ],
+    "theresa_restaurant": [
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil, je voulais faire le point avec toi sur nos finances, dans un endroit calme.",
+            "background": "canteen",
+            "music": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Encore un peu de gratin, mes petits ?",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Non merci. Je disais donc, Phil, que nos investissements...",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Et du pain ? On ne mange pas de gratin sans pain.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Madame, nous travaillons ! Et cette musique, franchement, comment faites-vous pour la supporter ?!",
+            "background": "canteen",
+            "shake": "weak"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Vous avez besoin d'une bonne tisane, jeune homme. Tenez, prenez ma petite cagnotte pour les jeunes qui s'entraînent si dur, cela vous déridera.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Merci, Thérèse, c'est vraiment gentil de votre part.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "... Je retire ce que j'ai dit sur la musique.",
+            "background": "canteen"
+        }
+    ],
+    "diana_no_hospital": [
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Phil...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Qu'est-ce qu'il y a, Diane ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Ça fait des années, et tu n'as toujours pas construit l'hôpital... Je soigne nos athlètes sur un tapis de gym, entre deux haltères !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je suis désolé, Diane, l'argent part toujours ailleurs...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "Et qui s'occupe d'eux quand ils sont malades pendant des mois, hein ? Avec un hôpital, ils se remettraient bien plus vite !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Tu as raison. J'en parlerai à Simon dès que possible.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Promis ? Tu es le meilleur, grand frère !",
+            "background": "sports_complex"
+        }
+    ],
+    "diana_no_massage": [
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Phil, tu te souviens de mon idée de clinique de massage ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Euh... oui, bien sûr ! (Oups...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "J'avais même acheté les huiles parfumées... Elles vont finir par périmer !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Il nous faut d'abord un complexe sportif assez grand pour l'accueillir, et ensuite de quoi l'ouvrir.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Je sais bien... Mais chaque fois qu'un athlète se blesse, je me dis qu'on aurait pu l'éviter.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Je n'oublie pas, Diane. Garde tes huiles au frais.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Je vais les mettre dans le frigo d'Hector !",
+            "background": "sports_complex"
+        }
+    ],
+    "narcisse_sports_2": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil, Narcisse vient de se surpasser !",
+            "background": "office",
+            "music": "olympe"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Vous êtes trop aimable, Madame la Présidente. Mais c'est exact.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(La modestie est contagieuse par ici.) De quoi s'agit-il ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Le comité de direction du FIGHT commence à connaître notre nom. Je peux désormais faire pression pour des sports plus prestigieux, savant mélange de ceux que nous pratiquons déjà.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Un mélange ? (Qu'est-ce qu'ils sont encore allés inventer...)",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "C'est génial ! Un athlète qui maîtrise déjà l'un des sports d'origine apprendra le nouveau bien plus vite ! Et les médailles rapportent beaucoup plus !",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "En revanche, ces négociations seront plus longues. Environ cinq ans. La perfection prend du temps, Phil.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Très bien, je vais regarder la liste des sports.",
+            "background": "office"
+        }
+    ],
+    "olympe_medal_2_gold": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil ! Encore une médaille d'or, et dans un sport que le monde entier commence à nous envier !",
+            "background": "medals",
+            "shake": "weak_no_sound",
+            "music": "fight_ceremony"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Nos athlètes ont été incroyables.",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Même mon cousin m'a appelé. Il était vert de jalousie !",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Cela me donne des idées... Et si nous nous attaquions aux sports officiels du FIGHT ? La boxe, la danse, l'escalade...",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Les vrais sports ?!",
+            "background": "medals",
+            "shake": "weak"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Narcisse n'aura même pas besoin de négocier, ils font déjà partie de la compétition ! Il nous faut simplement les installations : Simon dit qu'une fois le complexe sportif assez grand, il pourra construire le Hall des Champions dont nous avons besoin.",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Les grandes nations s'y entraînent depuis des siècles, Madame la Présidente...",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Alors nous ferions mieux de commencer tout de suite !",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Je n'aurais jamais cru dire ça un jour, mais... moi aussi, j'ai envie d'y croire.)",
+            "background": "medals"
+        }
+    ],
+    "olympe_medal_3_silver": [
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Phil... dis-moi que je ne rêve pas. Une médaille... dans un sport officiel du FIGHT ?!",
+            "background": "stadium",
+            "shake": "weak",
+            "music": "fight_ceremony"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Vous ne rêvez pas, Olympe.",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "J'ai... j'ai une poussière dans l'œil.",
+            "background": "stadium"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Hector, vous pleurez ?",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Pas du tout !",
+            "background": "stadium"
+        },
+        {
+            "character": "atlas",
+            "expression": "surprised",
+            "text": "Félicitations, Madame la Présidente. Quand ma petite-fille a glissé ce fameux sport dans mon discours, je n'imaginais pas voir un jour Elysia sur ce podium.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Et ce n'est qu'un début ! Il reste encore une marche sur ce podium, n'est-ce pas, Phil ?",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Une seule, Olympe. Nous y arriverons.",
+            "background": "stadium"
+        }
+    ],
+    "olympe_medal_3_gold": [
+        {
+            "character": "atlas",
+            "expression": "neutral",
+            "text": "Et la médaille d'or est attribuée à... Elysia !",
+            "background": "stadium",
+            "music": "fight_ceremony",
+            "shake": "flash",
+            "sound": "journalists_camera"
+        },
+        {
+            "character": "journalist",
+            "expression": "delighted",
+            "text": "Quelle victoire historique ! La plus petite nation du FIGHT vient de battre les plus grandes du monde !",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "On... on a gagné ?! Contre Hesperia ?! Cousin, tu as vu ça ?!",
+            "background": "stadium",
+            "shake": "medium"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Phil, tu as réussi ! Tu es vraiment le meilleur des meilleurs !",
+            "background": "stadium"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Je l'ai toujours dit. Enfin, je l'ai pensé très fort.",
+            "background": "stadium"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Il va me falloir un plus gros gâteau !",
+            "background": "stadium"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Va falloir agrandir l'pavillon des médailles aussi.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Elysia, médaillée d'or dans un sport officiel du FIGHT... Merci, merci à tous. Ce soir, tout le monde est invité au banquet !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Diane, Olympe, tout le monde... Et dire que je venais seulement pour une subvention.)",
+            "background": "stadium"
+        }
+    ],
+    "olympe_ending": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil, je te cherchais ! Pourquoi as-tu quitté le banquet en l'honneur de ta victoire ?!",
+            "background": "stadium",
+            "music": "olympe"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Olympe, j'avais seulement besoin d'un peu de calme pour réfléchir à ces dernières années. Que souhaitiez-vous me dire ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Te féliciter personnellement, pardi !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Mais vous l'avez déjà fait, Olympe !",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Ce n'est pas tous les jours que l'on gagne une médaille d'or au FIGHT dans l'un des sports les plus prestigieux ! Si on m'avait dit un jour que cela arriverait, je n'y aurais jamais cru !",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Quand j'étais petite, tu sais, Phil, je rêvais de tenir dans mes mains l'une de ces si belles médailles d'or que j'aurais gagnée moi-même ; j'observais avec tant d'admiration nos plus célèbres athlètes qui revenaient victorieux, leur médaille fièrement portée autour du cou !",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "J'ai bien sûr écarté tout de suite la possibilité de devenir moi-même athlète, rien que monter des escaliers m'épuise, donc je me suis dit au début que j'allais devenir entraîneuse sportive de l'équipe officielle de Stygia, mon pays natal. À treize ans, j'avais postulé : on m'avait refusée, prétextant que j'étais trop jeune. À seize ans, j'ai retenté ma chance : trop frêle, cette fois. Pff, je ne comprends toujours pas pourquoi quand je te vois, mais ce n'est pas grave !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Était-elle vraiment venue pour me complimenter ?)",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "On dit jamais deux sans trois, donc je n'ai pas voulu essuyer ce troisième échec. Quittant ma famille pour réaliser mon rêve, je suis partie au sud de Stygia, et j'ai pris le bateau pour Elysia. Oui, j'étais très insouciante, les débuts sur l'île n'ont pas été faciles, mais c'est une décision que je n'ai jamais regrettée. Encore moins aujourd'hui !",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Les gros avantages d'Elysia étaient sa toute petite taille, son nombre très faible d'habitants et son organisation particulièrement archaïque, si bien qu'il ne m'a fallu que quelques années pour devenir présidente de l'île.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Archaïque, c'est le moins qu'on puisse dire ! Et vous m'avez embauché trois ou quatre ans après votre nomination si je me souviens bien, Olympe ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Tout à fait ! En entendant le discours du président du FIGHT, j'ai compris que c'était l'occasion inespérée de réaliser mon rêve !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et vous avez eu raison. D'autant plus que vous avez su propager votre rêve à des centaines de personnes ; vous avez été une belle source d'inspiration pour beaucoup.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Oui, je m'en suis rendu compte au fur et à mesure de nos victoires au FIGHT ; les habitants s'intéressaient de plus en plus à cette compétition, nos athlètes étaient de plus en plus motivés, tout comme le reste de l'équipe. Je suis tellement contente de vous avoir tous réunis autour de mon rêve et de l'avoir partagé avec vous. Et je me rends compte à présent que sans toi, Phil, nous n'y serions jamais arrivés ; merci de m'avoir fait confiance et d'être resté dans l'équipe jusqu'au bout.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Je ne pense pas que vous auriez accepté que je la quitte cela dit, Olympe...",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Hum... il est peut-être vrai que je me suis montrée un peu directive à ton égard...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "C'est un euphémisme, Olympe ! Mais désormais je pense que vous avez bien fait, je suis très heureux de ma vie telle qu'elle est actuellement. Et Diane me semble très contente également et rien ne pourrait me faire plus plaisir.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Merci pour tout, Phil.",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "J'avais une autre requête à te faire...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Oui, de quoi s'agit-il, Olympe ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Sache d'abord que je ne te forcerai pas à l'accepter, celle-ci... Souhaiterais-tu partager d'autres rêves avec moi, Phil ?",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous avez d'autres rêves comme celui-ci ?!",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Je... je crois que tu n'as pas saisi ce que je voulais dire...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Comment... ? Oh !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous voulez dire...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous êtes vraiment sérieuse ?",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Je donne l'impression de ne pas l'être... ?",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Non, oui... enfin, je... C'est inattendu... Je ne sais plus quoi penser, Olympe...",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Il te suffit de me répondre...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Oui, Olympe, j'accepte avec joie. Je n'aurais jamais osé y croire pour tout vous avouer...",
+            "background": "stadium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil, il faut croire en tes rêves ! Nous pourrons croire aux nôtres ensemble désormais...",
+            "background": "stadium"
+        }
+    ],
+    "ariane_ending": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ariane, vous êtes encore là ? Ne voulez-vous pas rejoindre les autres au banquet ?",
+            "background": "stadium",
+            "music": "ariane"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Je pourrais vous retourner la remarque, Phil. Mais non, je souhaitais vous parler.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "De quoi donc ?",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Vous rappelez-vous que je vous ai un jour dit que je souhaitais faire une interview de vous ? J'avoue que l'idée me trotte toujours en tête pour que vous puissiez narrer au monde entier votre ascension !",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Ariane, je... ma réponse est toujours la même, je crains ! Je ne suis pas fait pour ce genre de...",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Je sais bien, Phil, et je ne compte nullement vous y forcer. Je souhaitais juste vous taquiner, avec certes le maigre espoir que vous ayez changé d'avis depuis !",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Mais je suis surtout venue ici pour vous remercier du fond du cœur pour tout ce que vous avez fait pour l'équipe. Vous avez mené l'un de nos merveilleux athlètes sur la plus haute marche du podium dans l'un des sports les plus célèbres du monde entier. Et cela, de manière tout à fait intègre sans recourir aux viles stratégies que Narcisse proposait. Je vous en suis terriblement reconnaissante.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Cela me semblait plus juste comme façon d'y parvenir. Même si Narcisse nous a quand même permis de faire accepter plusieurs sports au FIGHT, et je crains que nous n'y serions pas arrivés sans ces étapes intermédiaires.",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Oui, je sais bien. Mais ces activités n'engageaient que lui et pas la renommée tout entière de notre équipe. Et il n'a pas forcé nos athlètes à glisser des petits billets dans les mains de personnes suffisamment véreuses pour les accepter. Ou pire encore ! Quelles sottises infâmes il avait racontées ce jour-là !",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Je ne peux que vous remercier en tant que journaliste qui a toujours essayé de se montrer intègre. J'espère que j'y ai réussi au mieux pendant ma carrière, en tout cas, je peux vous assurer que la volonté y était.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Vous l'avez été, Ariane.",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Merci, Phil.",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Je... je voulais vous parler d'autre chose...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Oui, Ariane ?",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "J'ai beaucoup apprécié la tournure qu'a pris ma carrière quand j'ai choisi de rejoindre Elysia. Et je comprends désormais que vous y êtes pour beaucoup, à ce bonheur, Phil.",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Je... j'ai beaucoup apprécié travailler avec vous... Je vous apprécie beaucoup...",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "Pour être plus juste... Je vous aime, Phil...",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "!",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ariane...",
+            "background": "stadium"
         }
     ]
 }

@@ -2,7 +2,11 @@
     "story": {
         "introduction": {
             "effects": {
-                "unlocked_characters": ["phil", "olympe", "hector"]
+                "unlocked_characters": [
+                    "phil",
+                    "olympe",
+                    "hector"
+                ]
             }
         },
         "olympe_first_donation": {
@@ -12,9 +16,13 @@
             "pass_athlete_name": "first_athlete",
             "effects": {
                 "money": 10000,
-                "unlocked_menus": ["team"],
+                "unlocked_menus": [
+                    "team"
+                ],
                 "first_athlete": true,
-                "unlocked_characters": ["simon"]
+                "unlocked_characters": [
+                    "simon"
+                ]
             }
         },
         "hector_sports_activities": {
@@ -23,8 +31,15 @@
             "order": 2,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "unlocked_menus": ["activities_menu"],
-                "unlocked_activities": ["sports_1_training_1"]
+                "unlocked_menus": [
+                    "activities_menu"
+                ],
+                "unlocked_activities": [
+                    "sports_1_training_1"
+                ],
+                "tutorials": [
+                    "planning"
+                ]
             }
         },
         "hector_skills_activities": {
@@ -32,8 +47,12 @@
             "trimester": 2,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "unlocked_modes": ["planification"],
-                "unlocked_menus": ["sports_menu"],
+                "unlocked_modes": [
+                    "planification"
+                ],
+                "unlocked_menus": [
+                    "sports_menu"
+                ],
                 "unlocked_activities": [
                     "stats_strength_1",
                     "stats_speed_1",
@@ -66,9 +85,14 @@
             "trimester": 1,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "unlocked_modes": ["fatigue"],
+                "unlocked_modes": [
+                    "fatigue"
+                ],
                 "unlocked_activities": [
                     "vacation"
+                ],
+                "tutorials": [
+                    "fatigue"
                 ]
             }
         },
@@ -79,26 +103,527 @@
             "effects": {
                 "money": 10000
             }
+        },
+        "olympe_post_fight_gold": {
+            "year": 4,
+            "trimester": 4,
+            "order": 1,
+            "pass_athlete_name": "first_athlete",
+            "conditions": {
+                "first_fight_medals": [
+                    "gold"
+                ]
+            },
+            "effects": {}
+        },
+        "olympe_post_fight_silver": {
+            "year": 4,
+            "trimester": 4,
+            "order": 1,
+            "pass_athlete_name": "first_athlete",
+            "conditions": {
+                "first_fight_medals": [
+                    "silver",
+                    "bronze"
+                ]
+            },
+            "effects": {}
+        },
+        "olympe_medals_pavilion": {
+            "year": 4,
+            "trimester": 4,
+            "order": 2,
+            "effects": {
+                "unlocked_menus": [
+                    "medals"
+                ]
+            }
+        },
+        "hector_recruit": {
+            "year": 4,
+            "trimester": 4,
+            "order": 3,
+            "effects": {
+                "unlocked_menus": [
+                    "recruit"
+                ],
+                "recruits": {
+                    "number": 3
+                },
+                "tutorials": [
+                    "recruit"
+                ]
+            }
+        },
+        "olympe_sports_research": {
+            "year": 5,
+            "trimester": 1,
+            "order": 1,
+            "effects": {
+                "unlocked_characters": [
+                    "narcisse"
+                ],
+                "unlocked_modes": [
+                    "unlock_sports"
+                ],
+                "unlocked_activities": [
+                    "start_new_sport",
+                    "transfer_sport"
+                ],
+                "tutorials": [
+                    "research"
+                ]
+            }
+        },
+        "ariane_interviews": {
+            "year": 5,
+            "trimester": 3,
+            "order": 1,
+            "effects": {
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "unlocked_menus": [
+                    "sports_complex"
+                ],
+                "tutorials": [
+                    "sports_complex"
+                ]
+            }
+        },
+        "ariane_reputation": {
+            "year": 5,
+            "trimester": 3,
+            "order": 2,
+            "pass_athlete_name": "first_athlete",
+            "effects": {
+                "unlocked_modes": [
+                    "reputation"
+                ],
+                "tutorials": [
+                    "reputation"
+                ]
+            }
+        },
+        "hector_salary_augmentation": {
+            "year": 6,
+            "trimester": 1,
+            "order": 1,
+            "pass_athlete_name": "first_athlete",
+            "effects": {
+                "unlocked_modes": [
+                    "salary_augmentation",
+                    "grow_old"
+                ],
+                "tutorials": [
+                    "salary"
+                ]
+            }
+        },
+        "hector_competitions": {
+            "year": 6,
+            "trimester": 2,
+            "order": 1,
+            "pass_athlete_name": "first_athlete",
+            "effects": {
+                "unlocked_activities": [
+                    "competition_national_1",
+                    "competition_continental_1",
+                    "competition_world_1",
+                    "competition_continental_2",
+                    "competition_world_2",
+                    "competition_national_3",
+                    "competition_continental_3",
+                    "competition_world_3"
+                ],
+                "tutorials": [
+                    "competitions"
+                ]
+            }
+        },
+        "hector_illness": {
+            "year": 7,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "min_number_athletes": 1
+            },
+            "effects": {
+                "epidemic": 2,
+                "unlocked_modes": [
+                    "illness"
+                ]
+            }
+        },
+        "diana_hospital": {
+            "year": 7,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "hector_illness"
+            },
+            "effects": {
+                "unlocked_characters": [
+                    "diana"
+                ],
+                "tutorials": [
+                    "illness"
+                ]
+            }
+        },
+        "simon_sports_complex": {
+            "year": 8,
+            "trimester": 4,
+            "order": 1,
+            "effects": {
+                "tutorials": [
+                    "expansion"
+                ]
+            }
+        },
+        "diana_graduation": {
+            "year": 9,
+            "trimester": 1,
+            "order": 1,
+            "effects": {}
+        },
+        "diana_massages": {
+            "year": 9,
+            "trimester": 3,
+            "order": 1,
+            "pass_athlete_name": "most_tired_athlete",
+            "conditions": {
+                "min_number_athletes": 1
+            },
+            "effects": {
+                "injured_athlete": 2,
+                "unlocked_modes": [
+                    "injury"
+                ],
+                "tutorials": [
+                    "injury"
+                ]
+            }
+        },
+        "hector_fire": {
+            "year": 10,
+            "trimester": 2,
+            "order": 1,
+            "effects": {
+                "unlocked_modes": [
+                    "fire"
+                ],
+                "tutorials": [
+                    "fire"
+                ]
+            }
+        },
+        "narcisse_sponsors": {
+            "year": 12,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "min_room_level": [
+                    "conference_room",
+                    1
+                ]
+            },
+            "effects": {}
+        },
+        "narcisse_lobbying": {
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "effects": {
+                "tutorials": [
+                    "secrets"
+                ]
+            }
+        },
+        "theresa_canteen": {
+            "year": 5,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
+            },
+            "effects": {
+                "unlocked_characters": [
+                    "theresa"
+                ]
+            }
+        },
+        "hector_retirement": {
+            "year": 5,
+            "trimester": 1,
+            "order": 3,
+            "pass_athlete_name": "oldest_athlete",
+            "conditions": {
+                "min_age": 45
+            },
+            "effects": {
+                "unlocked_modes": [
+                    "retirement"
+                ],
+                "tutorials": [
+                    "retirement"
+                ]
+            }
+        },
+        "hector_no_money": {
+            "year": 5,
+            "trimester": 1,
+            "order": 3,
+            "conditions": {
+                "lack_of_money": true,
+                "min_number_athletes": 1
+            },
+            "effects": {
+                "tutorials": [
+                    "money"
+                ]
+            }
+        },
+        "diana_no_hospital": {
+            "year": 10,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "max_room_level": [
+                    "hospital",
+                    0
+                ],
+                "years_since_dialog": [
+                    "diana_hospital",
+                    3
+                ]
+            },
+            "effects": {}
+        },
+        "diana_no_massage": {
+            "year": 12,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "max_room_level": [
+                    "massage_room",
+                    0
+                ],
+                "years_since_dialog": [
+                    "diana_massages",
+                    3
+                ]
+            },
+            "effects": {}
+        },
+        "ariane_secret_room": {
+            "year": 16,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "max_room_level": [
+                    "secret_affairs_room",
+                    0
+                ],
+                "years_since_dialog": [
+                    "narcisse_lobbying",
+                    3
+                ]
+            },
+            "effects": {}
+        },
+        "narcisse_sports_2": {
+            "year": 5,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "available_sport_category": 2,
+                "seen_dialog": "olympe_sports_research"
+            },
+            "effects": {
+                "tutorials": [
+                    "transfer"
+                ]
+            }
+        },
+        "olympe_medal_2_gold": {
+            "year": 8,
+            "trimester": 4,
+            "order": 1,
+            "conditions": {
+                "medals": [
+                    2,
+                    [
+                        "gold"
+                    ]
+                ]
+            },
+            "effects": {
+                "tutorials": [
+                    "official_sports"
+                ]
+            }
+        },
+        "olympe_medal_3_silver": {
+            "year": 8,
+            "trimester": 4,
+            "order": 1,
+            "conditions": {
+                "medals": [
+                    3,
+                    [
+                        "silver",
+                        "bronze"
+                    ]
+                ],
+                "not_seen_dialog": "olympe_medal_3_gold"
+            },
+            "effects": {}
+        },
+        "olympe_medal_3_gold": {
+            "year": 8,
+            "trimester": 4,
+            "order": 1,
+            "conditions": {
+                "medals": [
+                    3,
+                    [
+                        "gold"
+                    ]
+                ]
+            },
+            "effects": {}
         }
     },
     "repeatable_events": {
-        "hector_bankrupt": {
+        "hector_no_athletes": {
+            "order": 1,
             "conditions": {
-                "min_money": 20000,
+                "min_year": 5,
                 "number_athletes": 0
             },
             "effects": {
-                "money": 20000
+                "money_restart": 20000,
+                "recruits": {
+                    "number": 3,
+                    "max_price": 12000
+                },
+                "bankruptcy": true
             }
         }
     },
     "random_events": {
+        "diana_potions_good": {
+            "conditions": {
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
+                ]
+            },
+            "probability": 0.03,
+            "effects": {
+                "fatigue": -0.4
+            }
+        },
+        "diana_potions_neutral": {
+            "conditions": {
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
+                ]
+            },
+            "probability": 0.03,
+            "effects": {}
+        },
         "diana_potions_bad": {
             "conditions": {
-                "unlocked_characters" : ["diana", "theresa"]
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
+                ],
+                "unlocked_modes": [
+                    "illness"
+                ]
+            },
+            "probability": 0.02,
+            "effects": {
+                "epidemic": 1
+            }
+        },
+        "diana_epidemic": {
+            "conditions": {
+                "unlocked_characters": [
+                    "diana"
+                ],
+                "unlocked_modes": [
+                    "illness"
+                ],
+                "min_number_athletes": 3,
+                "years_since_dialog": [
+                    "diana_hospital",
+                    2
+                ]
+            },
+            "probability": 0.015,
+            "effects": {
+                "partial_epidemic": 2
+            }
+        },
+        "theresa_banquet": {
+            "conditions": {
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
+            },
+            "probability": 0.03,
+            "probability_per_level": [
+                "canteen",
+                0.01
+            ],
+            "effects": {
+                "experience_bonus": 0.5
+            }
+        },
+        "theresa_restaurant": {
+            "conditions": {
+                "unlocked_characters": [
+                    "narcisse",
+                    "theresa"
+                ]
             },
             "probability": 0.05,
+            "only_once": true,
             "effects": {}
+        }
+    },
+    "endings": {
+        "ariane_ending": {
+            "conditions": {
+                "seen_dialog": "narcisse_lobbying",
+                "min_room_level": [
+                    "conference_room",
+                    3
+                ],
+                "without_cheating": true,
+                "without_bankruptcy": true
+            },
+            "effects": {
+                "ending": "ariane"
+            }
+        },
+        "olympe_ending": {
+            "conditions": {},
+            "effects": {
+                "ending": "olympe"
+            }
         }
     }
 }

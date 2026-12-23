@@ -1,8 +1,14 @@
 {
     "vacation": {
         "effects": [
-            ["fatigue", -0.1],
-            ["injury_risk", -0.1]
+            [
+                "fatigue",
+                -0.15
+            ],
+            [
+                "injury_risk",
+                -0.1
+            ]
         ],
         "category": "break",
         "can_be_done_when_ill": true,
@@ -10,83 +16,161 @@
     },
     "convalescence_1": {
         "effects": [
-            ["illness", "heal_one_trimester"]
+            [
+                "illness",
+                "heal_one_trimester"
+            ]
         ],
         "category": "break",
         "all_trimester": true,
-        "price": 10,
+        "price": 1000,
         "can_be_done_when_ill": true
     },
     "convalescence_2": {
         "effects": [
-            ["illness", "heal_all"]
+            [
+                "illness",
+                "heal_all"
+            ]
         ],
         "category": "break",
         "all_trimester": true,
         "can_be_done_when_ill": true,
-        "price": 10
+        "price": 5000
     },
     "massage": {
         "effects": [
-            ["fatigue", -0.2]
+            [
+                "fatigue",
+                -0.2
+            ]
         ],
         "category": "break",
-        "price": 10
+        "price": 1000
     },
     "therapeutic_massage": {
         "effects": [
-            ["fatigue", -0.2],
-            ["injury_risk", -0.2]
+            [
+                "fatigue",
+                -0.2
+            ],
+            [
+                "injury_risk",
+                -0.2
+            ]
         ],
         "category": "break",
-        "price": 10
+        "price": 5000
     },
     "reeducation": {
         "effects": [
-            ["injury", "heal_all"]
+            [
+                "injury",
+                "heal_all"
+            ]
         ],
         "category": "break",
         "all_trimester": true,
         "can_be_done_when_hurt": true,
-        "price": 10
+        "price": 10000
     },
     "interview": {
-        "can_be_done_when_hurt": true
+        "can_be_done_when_hurt": true,
+        "effects": [
+            [
+                "fatigue",
+                0.02
+            ]
+        ]
     },
     "sponsor": {
         "can_be_done_when_hurt": true,
-        "all_trimester": true
+        "all_trimester": true,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ]
+        ]
     },
     "basic_job": {
-        "gain": 2000
+        "gain": 2000,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "strength_job": {
         "condition": 30,
-        "gain": 2500
+        "gain": 2500,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "speed_job": {
         "condition": 30,
-        "gain": 2500
+        "gain": 2500,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "technique_job": {
         "condition": 30,
-        "gain": 2500
+        "gain": 2500,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "precision_job": {
         "condition": 30,
-        "gain": 2500
+        "gain": 2500,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "charm_job_1": {
         "condition": 30,
-        "gain": 2500
+        "gain": 2500,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "charm_job_2": {
         "condition": 50,
         "level_job": 2,
-        "gain": 5000
+        "gain": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "best_job": {
-        "gain": 5000
+        "gain": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ]
+        ]
     },
     "tribune_1": {
         "can_be_done_when_ill": true,
@@ -102,181 +186,737 @@
     },
     "cryotherapy_1": {
         "effects": [
-            ["fatigue", -0.2]
+            [
+                "fatigue",
+                -0.2
+            ]
         ],
         "category": "break",
-        "price": 10
+        "price": 1000
     },
     "cryotherapy_2": {
         "effects": [
-            ["fatigue", -0.4]
+            [
+                "fatigue",
+                -0.4
+            ]
         ],
         "category": "break",
-        "price": 10
+        "price": 5000
     },
     "cryotherapy_3": {
         "effects": [
-            ["fatigue", -0.8]
+            [
+                "fatigue",
+                -0.8
+            ]
         ],
         "category": "break",
-        "price": 10
-    },
-    "competition_world_1": {
         "price": 10000
     },
+    "competition_national_1": {
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
+    },
+    "competition_continental_1": {
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
+    },
+    "competition_world_1": {
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
+    },
     "competition_continental_2": {
-        "price": 10
+        "price": 20000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
     },
     "competition_world_2": {
-        "price": 10
+        "price": 30000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
     },
     "competition_national_3": {
-        "price": 10
+        "price": 30000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
     },
     "competition_continental_3": {
-        "price": 10
+        "price": 50000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
     },
     "competition_world_3": {
-        "price": 10
+        "price": 80000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
     },
     "sports_1_training_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "sports_1_training_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "sports_1_training_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "sports_1_training_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.08
+            ],
+            [
+                "injury_risk",
+                0.06
+            ]
+        ]
     },
     "sports_2_training_1": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "sports_2_training_2": {
-        "price": 10
+        "price": 3000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "sports_2_training_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "sports_2_training_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.08
+            ],
+            [
+                "injury_risk",
+                0.06
+            ]
+        ]
     },
     "sports_3_training_1": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "sports_3_training_2": {
-        "price": 10
+        "price": 15000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_strength_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ],
+            [
+                "injury_risk",
+                0.02
+            ]
+        ]
     },
     "stats_strength_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "stats_strength_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_strength_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "stats_speed_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ],
+            [
+                "injury_risk",
+                0.02
+            ]
+        ]
     },
     "stats_speed_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "stats_speed_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_speed_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "stats_technique_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ],
+            [
+                "injury_risk",
+                0.02
+            ]
+        ]
     },
     "stats_technique_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "stats_technique_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_technique_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "stats_precision_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ],
+            [
+                "injury_risk",
+                0.02
+            ]
+        ]
     },
     "stats_precision_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.03
+            ]
+        ]
     },
     "stats_precision_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_precision_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
     },
     "stats_charm_1": {
-        "price": 0
+        "price": 0,
+        "effects": [
+            [
+                "fatigue",
+                0.04
+            ],
+            [
+                "injury_risk",
+                0.01
+            ]
+        ]
     },
     "stats_charm_2": {
-        "price": 10
+        "price": 1000,
+        "effects": [
+            [
+                "fatigue",
+                0.05
+            ],
+            [
+                "injury_risk",
+                0.01
+            ]
+        ]
     },
     "stats_charm_3": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.01
+            ]
+        ]
     },
     "stats_charm_4": {
-        "price": 10
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.01
+            ]
+        ]
     },
     "stats_strength_speed": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_strength_technique": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_strength_precision": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_speed_strength": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_speed_technique": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_speed_precision": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_technique_strength": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_technique_speed": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_technique_precision": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_precision_strength": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_precision_speed": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "stats_precision_technique": {
-        "price": 10
+        "price": 5000,
+        "effects": [
+            [
+                "fatigue",
+                0.06
+            ],
+            [
+                "injury_risk",
+                0.04
+            ]
+        ]
     },
     "start_new_sport": {
         "all_trimester": true,
         "effects": [
-            ["fatigue", 0.6],
-            ["injury_risk", 0.3]
+            [
+                "fatigue",
+                0.6
+            ],
+            [
+                "injury_risk",
+                0.3
+            ]
         ]
     },
     "transfer_sport": {
         "all_trimester": true,
         "effects": [
-            ["fatigue", 0.6],
-            ["injury_risk", 0.3]
+            [
+                "fatigue",
+                0.6
+            ],
+            [
+                "injury_risk",
+                0.3
+            ]
         ]
+    },
+    "secret_bribe": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "price": 20000,
+        "research_progress": 0.1
+    },
+    "secret_files": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "price": 60000,
+        "rivals_malus": 0.04
+    },
+    "secret_pizzas": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "price": 120000,
+        "rivals_malus": 0.1
     }
 }
