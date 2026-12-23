@@ -13,8 +13,7 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
-    StringProperty,
-    BooleanProperty
+    StringProperty
 )
 from kivy.core.window import Window
 from kivy.uix.label import Label
@@ -25,14 +24,12 @@ from lupa_libraries import (
     OlympeScreen,
     IconPressedButton,
     OlympeCard,
-    LabelWithTutorial
+    LabelWithTutorial,
+    create_information_label
 )
 from lupa_libraries.custom_widgets import (
     CustomScrollview,
     MyScrollViewLayout
-)
-from tools.basic_tools import (
-    load_json_file
 )
 from tools.constants import (
     TEXT,
@@ -52,7 +49,6 @@ from tools.graphics import (
     TOP_BAR_HEIGHT
 )
 from tools.data_structures import (
-    ACTIVITIES,
     SPORTS
 )
 from tools.olympe import (
@@ -61,8 +57,7 @@ from tools.olympe import (
 )
 from tools.path import (
     PATH_CATEGORIES_ICONS,
-    PATH_TEXT_FONT,
-    PATH_ACTIVITIES
+    PATH_TEXT_FONT
 )
 
 #############
@@ -167,6 +162,10 @@ class ActivitiesMenuScreen(OlympeScreen):
             list_activities=list_activities,
             list_sports=list_sports
         )
+        if list_activities == []:
+            my_scrollview_layout.add_widget(create_information_label(
+                text=TEXT.activities_menu["no_activity"],
+                font_ratio=self.font_ratio))
         for full_activity_id in list_activities:
             activity_label = LabelWithTutorial(
                 font_ratio=self.font_ratio,

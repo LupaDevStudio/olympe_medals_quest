@@ -172,6 +172,13 @@ def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk:
             injury_risk=injury_risk, fatigue=fatigue)))
     return fatigue_label, injury_label
 
+def format_money(money: int) -> str:
+    """
+    Separate the thousands of an amount of money according to the language.
+    """
+    text = f"{money:,}"
+    return text.replace(",", " ") if TEXT.language == "french" else text
+
 def get_report_text(GAME: Game) -> str:
     """
     Convert the report of the trimester into a readable text.
@@ -197,7 +204,7 @@ def get_report_text(GAME: Game) -> str:
             elif key == "ACHIEVEMENT":
                 value = TEXT.achievements[value]["name"]
             elif key == "MONEY":
-                value = f"{value:,}".replace(",", " ")
+                value = format_money(value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)
     return "\n\n".join(list_lines)
@@ -294,6 +301,31 @@ def get_activity_name_or_description(full_activity_id: str, mode: Literal["name"
         text = TEXT.activities[full_activity_id][mode]
 
     return text
+
+def get_generic_activity_name_or_description(activity_id: str, mode: Literal["name", "description"] = "name") -> str:
+    """
+    Get the text of an activity unlocked by a room, before the choice of a sport.
+
+    Parameters
+    ----------
+    activity_id : str
+        Id of the activity, such as "sports_2_training_4" or "massage".
+    mode : Literal["name", "description"], optional (default is "name")
+        Text to return.
+
+    Returns
+    -------
+    str
+        Name or description of the activity.
+    """
+    if activity_id.startswith("sports_"):
+        _, category_sport, _, level_activity = activity_id.split("_")
+        name = TEXT.sports_complex["sports_category"].replace(
+            "[CATEGORY]", category_sport)
+        return TEXT.activities[f"sports_training_{level_activity}"][mode].replace(
+            "[SPORT]", name).replace("[SPORT_LOWER]", name.lower())
+    return get_activity_name_or_description(
+        full_activity_id=activity_id, mode=mode)
 
 def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, activity_pos_in_planning: int) -> str:
     """
@@ -663,6 +695,24 @@ def add_recruits_new_sports(GAME: Game, list_sports: list[str]) -> list[Athlete]
     return [
         generate_athlete(GAME=GAME, main_sport=sport_id)
         for sport_id in list_sports for _ in range(3)]
+
+def unlock_official_sport(GAME: Game, sport_id: str) -> None:
+    """
+    Unlock immediately a sport of the last category and attract new athletes.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    sport_id : str
+        Id of the sport to unlock.
+    """
+    GAME.unlock_new_sport(sport_id=sport_id)
+    GAME.update_recrutable_athletes(
+        new_athletes_list=add_recruits_new_sports(GAME=GAME, list_sports=[sport_id]),
+        new_trimester=False)
+    update_achievements(GAME=GAME)
+    USER_DATA.save_changes()
 
 def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     """

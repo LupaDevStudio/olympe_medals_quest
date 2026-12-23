@@ -36,9 +36,16 @@ from tools.constants import (
 )
 import screens.opening
 from lupa_libraries import (
-    LoadingPopup,
-    OlympePopup
+    LoadingPopup
 )
+
+#################
+### Constants ###
+#################
+
+SCREENS_WITHOUT_GAME = [
+    "temp", "opening", "home", "settings", "save",
+    "credits", "achievements", "tutorial"]
 
 ###############
 ### General ###
@@ -102,9 +109,12 @@ class MainApp(App, Widget):
 
     @mainthread
     def on_resume(self):
-        print("reloading")
-        current_screen_name = self.root_window.children[0].current
-        screen = self.root_window.children[0].get_screen(current_screen_name)
+        # A popup can be displayed above the screen manager
+        screen = next(
+            (widget.current_screen for widget in self.root_window.children
+             if isinstance(widget, WindowManager)), None)
+        if not hasattr(screen, "primary_color"):
+            return super().on_resume()
         loading_popup = LoadingPopup(
             font_ratio=screen.font_ratio,
             primary_color=screen.primary_color,
@@ -126,22 +136,15 @@ class MainApp(App, Widget):
         Clock.schedule_once(
             self.root_window.children[0].get_screen("opening").launch_thread)
 
-        print("Main app started")
-
         return super().on_start()
 
     def on_stop(self):
         super().on_stop()
-        current_widget = self.root_window.children[0]
-        if not isinstance(current_widget, OlympePopup):
-            current_screen_name = current_widget.current
-            if current_screen_name not in ["home", "settings", "save"]:
+        # A popup can be displayed above the screen manager
+        id_game = None
+        for widget in self.root_window.children:
+            if isinstance(widget, WindowManager) and widget.current not in SCREENS_WITHOUT_GAME:
                 id_game = SHARED_DATA.id_game
-            else:
-                id_game = None
-        else:
-            # TODO faire la distinction pour la popup du tuto
-            id_game = SHARED_DATA.id_game
         USER_DATA.stop_game(id_game=id_game)
         USER_DATA.save_changes()
 

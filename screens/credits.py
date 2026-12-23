@@ -9,7 +9,6 @@ Module to create the credits screen.
 ### Python imports ###
 
 from typing import Literal
-import os
 
 ### Kivy imports ###
 
@@ -26,8 +25,7 @@ from lupa_libraries import (
     OlympeScreen
 )
 from tools.path import (
-    PATH_BACKGROUNDS,
-    PATH_CHARACTERS_IMAGES
+    PATH_BACKGROUNDS
 )
 from tools.constants import (
     TEXT,
@@ -39,6 +37,27 @@ from tools.graphics import (
 from tools import (
     music_mixer
 )
+
+#################
+### Constants ###
+#################
+
+DURATION_CREDITS = 81
+
+# Position of the images of the characters along the text
+CHARACTERS_POSITIONS = {
+    "olympe": 0.93,
+    "phil": 0.78,
+    "hector": 0.715,
+    "ariane": 0.63,
+    "narcisse": 0.52,
+    "diana": 0.475,
+    "simon": 0.41,
+    "theresa": 0.35,
+    "atlas": 0.3,
+    "midas": 0.11,
+    "daphne": 0.02
+}
 
 #############
 ### Class ###
@@ -56,6 +75,11 @@ class CreditsScreen(OlympeScreen):
     credits_label = StringProperty()
     thanks_for_playing = StringProperty()
 
+    def __init__(self, **kw):
+        super().__init__(
+            back_image_path=PATH_BACKGROUNDS + "office.jpg",
+            **kw)
+
     def reload_kwargs(self, dict_kwargs):
         self.mode = dict_kwargs.get("mode", "normal")
         if self.mode == "normal":
@@ -63,7 +87,7 @@ class CreditsScreen(OlympeScreen):
         elif self.mode == "ariane":
             background_image = PATH_BACKGROUNDS + "ariane_ending.png"
         else:
-            background_image = PATH_BACKGROUNDS + "olympe_ending.jpg"
+            background_image = PATH_BACKGROUNDS + "medals.jpg"
         self.set_back_image_path(back_image_path=background_image)
 
     def reload_language(self):
@@ -148,17 +172,19 @@ class CreditsScreen(OlympeScreen):
         
     def launch_generic(self):
 
-        anim_duration = 81 # 81
-        
         scrolling_label = self.ids.scrolling_label
-        anim = Animation(y=Window.size[1]+10*self.font_ratio, duration=anim_duration)
-        anim.start(scrolling_label)
-        anim.on_complete = self.finish_animation
+        distance = Window.size[1] + 10*self.font_ratio + scrolling_label.height
 
-        list_characters = [d for d in os.listdir(PATH_CHARACTERS_IMAGES) if os.path.isdir(os.path.join(PATH_CHARACTERS_IMAGES, d))]
-        for character in list_characters:
+        # Start from the bottom of the screen, even if the credits have already been launched
+        scrolling_label.y = -scrolling_label.height
+        anim = Animation(y=scrolling_label.y+distance, duration=DURATION_CREDITS)
+        anim.bind(on_complete=self.finish_animation)
+        anim.start(scrolling_label)
+
+        for character, ratio in CHARACTERS_POSITIONS.items():
             character_image = self.ids[character]
-            anim = Animation(y=Window.size[1]+10*self.font_ratio+scrolling_label.height+character_image.y, duration=anim_duration)
+            character_image.y = scrolling_label.height * (ratio - 1)
+            anim = Animation(y=character_image.y+distance, duration=DURATION_CREDITS)
             anim.start(character_image)
 
     def finish_animation(self, *args):
@@ -166,5 +192,13 @@ class CreditsScreen(OlympeScreen):
         Clock.schedule_once(self.leave_screen, 5)
 
     def leave_screen(self, *args):
-        self.ids.thanks_for_playing_label.opacity = 0
         self.go_to_next_screen(screen_name="home")
+
+    def on_leave(self, *args):
+        super().on_leave(*args)
+
+        # Stop everything if the user skips the credits
+        Clock.unschedule(self.leave_screen)
+        for widget_id in ["scrolling_label", *CHARACTERS_POSITIONS]:
+            Animation.cancel_all(self.ids[widget_id])
+        self.ids.thanks_for_playing_label.opacity = 0

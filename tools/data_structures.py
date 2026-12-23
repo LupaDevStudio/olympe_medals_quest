@@ -8,6 +8,7 @@ Module with the class of the USER_DATA.
 
 ### Python imports ###
 
+import os
 import copy
 if __name__ == "__main__":
     import sys
@@ -1471,7 +1472,11 @@ class Room():
 
     @ property
     def image(self) -> str:
-        return PATH_BACKGROUNDS + f"{self.id}.jpg"
+        path_image = PATH_BACKGROUNDS + f"{self.id}.jpg"
+        # Some rooms do not have their own image
+        if not os.path.exists(path_image):
+            path_image = PATH_BACKGROUNDS + "stadium.jpg"
+        return path_image
 
     @ property
     def unlocked_activities(self) -> list[str]:

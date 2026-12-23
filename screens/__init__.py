@@ -26,6 +26,8 @@ from screens.medals import MedalsScreen
 from screens.schedule import ScheduleScreen
 from screens.save import SaveScreen
 from screens.credits import CreditsScreen
+from screens.achievements import AchievementsScreen
+from screens.tutorial import TutorialScreen
 
 ### Reference dict to create the screens ###
 
@@ -47,5 +49,7 @@ SCREENS_DICT = {
     "medals": MedalsScreen,
     "schedule": ScheduleScreen,
     "save": SaveScreen,
-    "credits": CreditsScreen
+    "credits": CreditsScreen,
+    "achievements": AchievementsScreen,
+    "tutorial": TutorialScreen
 }

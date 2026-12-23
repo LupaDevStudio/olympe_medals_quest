@@ -61,6 +61,43 @@ from tools.path import (
     PATH_CHARACTERS_IMAGES
 )
 
+#################
+### Functions ###
+#################
+
+
+def create_information_label(text: str, font_ratio: float) -> Label:
+    """
+    Create a label to fill a scrollview, whose height depends on its text.
+
+    Parameters
+    ----------
+    text : str
+        Text to display.
+    font_ratio : float
+        Font ratio of the screen.
+
+    Returns
+    -------
+    Label
+        Label to add in the scrollview.
+    """
+    label = Label(
+        text=text,
+        font_size=FONTS_SIZES.label * font_ratio,
+        font_name=PATH_TEXT_FONT,
+        color=COLORS.white,
+        size_hint=(1, None),
+        halign="left",
+        valign="middle",
+        padding=(MARGIN * font_ratio, MARGIN * font_ratio)
+    )
+    label.bind(width=lambda widget, width: setattr(
+        widget, "text_size", (width, None)))
+    label.bind(texture_size=lambda widget, size: setattr(
+        widget, "height", size[1]))
+    return label
+
 #######################
 ### General widgets ###
 #######################
@@ -364,20 +401,19 @@ class CharacterStats(RelativeLayout):
         self.rank_color = COLORS.tier_ranks[self.expected_rank]
 
         for i in range(1, 11):
-            for i in range(1, 11):
-                if i <= self.current_level and not self.will_level_up:
-                    color = COLORS.white
-                elif i <= self.expected_level:
-                    color = COLORS.blue_pressed_olympe
-                else:
-                    color = COLORS.black
-                current_bar = StatBar(
-                    pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
-                    size_hint=(0.1, 1),
-                    color=color,
-                    font_ratio=self.font_ratio
-                )
-                self.add_widget(current_bar)
+            if i <= self.current_level and not self.will_level_up:
+                color = COLORS.white
+            elif i <= self.expected_level:
+                color = COLORS.blue_pressed_olympe
+            else:
+                color = COLORS.black
+            current_bar = StatBar(
+                pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
+                size_hint=(0.1, 1),
+                color=color,
+                font_ratio=self.font_ratio
+            )
+            self.add_widget(current_bar)
 
 
 class CharacterSkillsLayout(RelativeLayout):
@@ -501,7 +537,7 @@ class MedalsCard(RelativeLayout):
     ### Information on the skills ###
 
     medals_list = ListProperty([])
-    title_card = StringProperty(TEXT.general["medals"])
+    title_card = StringProperty()
     is_folded = BooleanProperty(False)
 
     font_size = NumericProperty(FONTS_SIZES.label)
@@ -518,6 +554,16 @@ class MedalsCard(RelativeLayout):
 
     def __init__(self, **kw):
         super().__init__(**kw)
+
+        self.title_card = TEXT.general["medals"]
+        self.list_widgets = []
+        self.bind(medals_list=self.update_medals)
+        self.update_medals()
+
+    def update_medals(self, *args):
+        for widget in self.list_widgets:
+            self.remove_widget(widget)
+        self.list_widgets = []
 
         if not self.is_folded:
 
@@ -543,6 +589,7 @@ class MedalsCard(RelativeLayout):
                     pos_hint={"x": 0.03, "center_y": pos_y}
                 )
                 self.add_widget(medal_image)
+                self.list_widgets.append(medal_image)
 
                 medal_label = Label(
                     text=text,
@@ -558,6 +605,7 @@ class MedalsCard(RelativeLayout):
                 )
                 medal_label.bind(size=medal_label.setter('text_size'))
                 self.add_widget(medal_label)
+                self.list_widgets.append(medal_label)
 
                 idx += 1
 
@@ -573,7 +621,7 @@ class SkillsCard(RelativeLayout):
     ### Information on the skills ###
 
     skills_dict = ObjectProperty({})
-    title_card = StringProperty(TEXT.general["skills"])
+    title_card = StringProperty()
     is_folded = BooleanProperty(False)
 
     font_size = NumericProperty(FONTS_SIZES.label)
@@ -591,11 +639,16 @@ class SkillsCard(RelativeLayout):
     def __init__(self, **kw):
         super().__init__(**kw)
 
+        self.title_card = TEXT.general["skills"]
         self.character_skills_layout = None
         self.bind(skills_dict=self.update_skills_dict)
         self.update_skills_dict()
 
     def update_skills_dict(self, *args):
+        if self.character_skills_layout is not None:
+            self.remove_widget(self.character_skills_layout)
+            self.character_skills_layout = None
+
         if not self.is_folded:
             total_height = SKILL_HEIGHT * \
                 len(self.skills_dict) * self.font_ratio
@@ -608,9 +661,6 @@ class SkillsCard(RelativeLayout):
                 height=total_height
             )
             self.add_widget(self.character_skills_layout)
-        else:
-            if self.character_skills_layout is not None:
-                self.remove_widget(self.character_skills_layout)
 
     def ask_redraw(self):
         current_screen_name = self.get_root_window().children[0].current
@@ -671,19 +721,13 @@ class RecruitCard(RelativeLayout):
             if self.reduced_recruit_card is not None:
                 self.remove_widget(self.reduced_recruit_card)
 
-            stats_dict = self.athlete.stats
-            sports_dict = self.athlete.sports
-            athlete_skills = stats_dict
-            athlete_skills.update(sports_dict)
+            athlete_skills = self.athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
             else:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
-
-            # Sort reverse
-            athlete_skills = dict(reversed(athlete_skills.items()))
 
             self.complete_recruit_card = CompleteRecruitCard(
                 image_source=self.athlete.image,

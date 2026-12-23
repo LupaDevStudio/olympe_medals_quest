@@ -67,6 +67,8 @@ class OlympeScreen(ImprovedScreen):
     GAME = Game()
 
     def __init__(self, back_image_path=None, **kw):
+        # Without any specific background, the one of the sports complex is used
+        self.has_sports_complex_background = back_image_path is None
         if back_image_path is None:
             path_sports_complex = self.GAME.get_background_image()
             super().__init__(
@@ -141,6 +143,8 @@ class OlympeScreen(ImprovedScreen):
         super().on_pre_enter(*args)
         if self.name not in ["home", "settings", "save"]:
             self.set_game()
+            if self.has_sports_complex_background:
+                self.set_back_image_path(self.GAME.get_background_image())
         self.reload_language()
         if SCREEN_MONEY_RIGHT in self.dict_type_screen or SCREEN_SPEND_MONEY_RIGHT in self.dict_type_screen:
             self.money_amount = self.GAME.money

@@ -106,10 +106,7 @@ class RecruitScreen(OlympeScreen):
                 BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2)
 
         else:
-            stats_dict = athlete.stats
-            sports_dict = athlete.sports
-            athlete_skills = stats_dict
-            athlete_skills.update(sports_dict)
+            athlete_skills = athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + SKILL_HEIGHT * len(athlete_skills))

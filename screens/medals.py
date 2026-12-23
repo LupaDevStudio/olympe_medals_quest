@@ -6,10 +6,6 @@ Module to create the medals screen.
 ### Imports ###
 ###############
 
-### Python imports ###
-
-from functools import partial
-
 ### Kivy imports ###
 
 from kivy.properties import (
@@ -23,7 +19,8 @@ from kivy.core.window import Window
 from lupa_libraries import (
     OlympeScreen,
     CompleteMedalsCard,
-    SmallMedalsCard
+    SmallMedalsCard,
+    create_information_label
 )
 from tools.constants import (
     TEXT,
@@ -39,6 +36,9 @@ from tools.graphics import (
 from tools.data_structures import (
     Medal,
     SPORTS
+)
+from tools.olympe import (
+    create_missing_portrait
 )
 from tools.path import (
     PATH_BACKGROUNDS
@@ -73,6 +73,23 @@ class MedalsScreen(OlympeScreen):
         super().reload_language()
         my_text = TEXT.medals
         self.medals_title = my_text["title"]
+
+    def get_medal_content(self, medal: Medal, label: str) -> dict[str, str]:
+        """
+        Build the content of the card of a medal.
+        """
+        athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
+        if athlete is None:
+            name, image = TEXT.general["retired"], medal.image
+        else:
+            create_missing_portrait(athlete=athlete)
+            name, image = athlete.first_name, athlete.image
+        return {
+            "title": name,
+            "image": image,
+            "icon": medal.image,
+            "label": label
+        }
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
@@ -115,20 +132,20 @@ class MedalsScreen(OlympeScreen):
                     list_content = []
                     medal: Medal
                     for medal in list_medals:
-                        athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
-                        list_content.append({
-                            "title": athlete.first_name,
-                            "image": athlete.image,
-                            "icon": medal.image,
-                            "label": TEXT.general["edition"].replace(
-                                "@", str(medal.edition))
-                        })
+                        list_content.append(self.get_medal_content(
+                            medal=medal,
+                            label=TEXT.general["edition"].replace(
+                                "@", str(medal.edition))))
 
                     number_lines = (number_medals-1) // 3 + 1
                     height = self.font_ratio * (
                         HEADER_HEIGHT + \
                         MARGIN * (number_lines + 1)
                     ) + card_height * number_lines
+
+                    # Without any medal, only the title is displayed
+                    if number_medals == 0:
+                        height = self.font_ratio * HEADER_HEIGHT
 
                     medals_card = CompleteMedalsCard(
                         title_card=TEXT.sports[sport_id]["name"],
@@ -149,7 +166,14 @@ class MedalsScreen(OlympeScreen):
 
         else:
 
-            for edition in range(1, self.GAME.current_edition+1):
+            # The current edition is displayed only when it is finished
+            last_edition = max(
+                [medal.edition for medal in self.GAME.medals] + [self.GAME.current_edition - 1])
+            if last_edition == 0:
+                scrollview_layout.add_widget(create_information_label(
+                    text=TEXT.medals["no_medal"], font_ratio=self.font_ratio))
+
+            for edition in range(last_edition, 0, -1):
 
                 # Initialisation of the folded dictionary
                 if edition not in self.medals_per_edition_folded_dict:
@@ -177,13 +201,9 @@ class MedalsScreen(OlympeScreen):
                     list_content = []
                     medal: Medal
                     for medal in list_medals:
-                        athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
-                        list_content.append({
-                            "title": athlete.first_name,
-                            "image": athlete.image,
-                            "icon": medal.image,
-                            "label": TEXT.sports[medal.sport_id]["name"]
-                        })
+                        list_content.append(self.get_medal_content(
+                            medal=medal,
+                            label=TEXT.sports[medal.sport_id]["name"]))
 
                     number_lines = (number_medals-1) // 3 + 1
                     height = self.font_ratio * (
@@ -191,9 +211,13 @@ class MedalsScreen(OlympeScreen):
                         MARGIN * (number_lines + 1)
                     ) + card_height * number_lines
 
+                    # Without any medal, only the title is displayed
+                    if number_medals == 0:
+                        height = self.font_ratio * HEADER_HEIGHT
+
                     medals_card = CompleteMedalsCard(
                         title_card=TEXT.general["edition"].replace(
-                            "@", str(medal.edition)),
+                            "@", str(edition)),
                         medals_list=list_content,
                         font_ratio=self.font_ratio,
                         size_hint=(SCROLLVIEW_WIDTH, None),

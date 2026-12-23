@@ -126,6 +126,13 @@ class PlanificationScreen(OlympeScreen):
         )
 
     def ask_validate_planning(self):
+        # The team cannot get into debt to pay the activities
+        price_activities = sum(
+            athlete.get_trimester_price_activities() for athlete in self.GAME.team)
+        if price_activities > max(self.GAME.money, 0):
+            self.create_message_popup(code="not_enough_money")
+            return
+
         self.create_yes_no_popup(
             code="validate_planning",
             confirm_function=self.validate_planning

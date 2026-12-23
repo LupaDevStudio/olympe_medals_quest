@@ -13,17 +13,16 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
-    StringProperty,
-    BooleanProperty
+    StringProperty
 )
-from kivy.core.window import Window
 
 ### Local imports ###
 
 from lupa_libraries import (
     OlympeScreen,
     SmallRoomCard,
-    CompleteRoomCard
+    CompleteRoomCard,
+    create_information_label
 )
 from tools.constants import (
     TEXT,
@@ -42,7 +41,11 @@ from tools.graphics import (
 from tools.data_structures import (
     Room,
     SPORTS_COMPLEX_EVOLUTION_DICT,
+    ROOM_SPORTS_CATEGORY_3,
     ROOMS_EVOLUTION_DICT
+)
+from tools.olympe import (
+    get_generic_activity_name_or_description
 )
 from tools.path import (
     PATH_BACKGROUNDS
@@ -98,6 +101,46 @@ class SportsComplexScreen(OlympeScreen):
 
         return level_details
 
+    def get_info_from_room_level(self, room_id: str, room_level: int) -> list[dict]:
+        """
+        List the activities and the effects given by a level of a room.
+
+        Parameters
+        ----------
+        room_id : str
+            Id of the room.
+        room_level : int
+            Level of the room.
+
+        Returns
+        -------
+        list[dict]
+            Texts to display, with the function to call to have more details if there is one.
+        """
+        room = Room(dict_to_load={"id": room_id, "current_level": room_level})
+        level_details = []
+
+        for activity_id in room.unlocked_activities:
+            level_details.append({
+                "text": get_generic_activity_name_or_description(
+                    activity_id=activity_id),
+                "release_function": partial(
+                    self.open_tutorial_popup_activity, activity_id)
+            })
+
+        for effect_id, value in room.effects:
+            level_details.append({
+                "text": TEXT.sports_complex[effect_id].replace(
+                    "[VALUE]", str(round(value * 100)))
+            })
+
+        if room_id == ROOM_SPORTS_CATEGORY_3 and room_level == 1:
+            level_details.insert(0, {
+                "text": TEXT.sports_complex["official_sports"]
+            })
+
+        return level_details
+
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
@@ -106,7 +149,9 @@ class SportsComplexScreen(OlympeScreen):
         sports_complex_level = self.GAME.sports_complex.current_level
 
         # If the sports complex is not at its maximum level
-        if sports_complex_level != len(SPORTS_COMPLEX_EVOLUTION_DICT):
+        # and if its extension has been introduced
+        if sports_complex_level != len(SPORTS_COMPLEX_EVOLUTION_DICT) and \
+                self.GAME.is_room_introduced("sports_complex"):
 
             # Init the folded dictionary
             if "sports_complex" not in self.rooms_folded_dict:
@@ -163,13 +208,18 @@ class SportsComplexScreen(OlympeScreen):
         ### Rooms ###
 
         # Add the unlocked rooms not bought in the scrollview
-        for room_id in self.GAME.sports_complex.rooms_unlocked:
+        available_rooms = self.GAME.available_rooms
+        if available_rooms == {}:
+            scrollview_layout.add_widget(create_information_label(
+                text=TEXT.sports_complex["no_room"], font_ratio=self.font_ratio))
+
+        for room_id in available_rooms:
 
             # Init the folded dictionary
             if room_id not in self.rooms_folded_dict:
                 self.rooms_folded_dict[room_id] = [False, None]
 
-            room: Room = self.GAME.sports_complex.rooms_unlocked[room_id]
+            room: Room = available_rooms[room_id]
             room_title: str = TEXT.rooms[room_id]["name"] + " - " + TEXT.general[
                 "level"] + " " + str(room.current_level)
             
@@ -189,13 +239,13 @@ class SportsComplexScreen(OlympeScreen):
                 if next_level > 1:
                     button_text = TEXT.sports_complex["expand"]
                     current_level_title = TEXT.general["level"] + " " + str(next_level-1)
-                    current_level_details = []
-                    # TODO parcourir les activités et effets DANS UNE FONCTION
+                    current_level_details = self.get_info_from_room_level(
+                        room_id=room_id, room_level=next_level-1)
 
                 # Fill next details
                 next_level_title = TEXT.general["level"] + " " + str(next_level)
-                next_level_details = []
-                # TODO parcourir les activités et effets DANS UNE FONCTION
+                next_level_details = self.get_info_from_room_level(
+                    room_id=room_id, room_level=next_level)
 
                 price = ROOMS_EVOLUTION_DICT[room_id][str(next_level)]["price"]
                 room_card = CompleteRoomCard(
@@ -244,7 +294,10 @@ class SportsComplexScreen(OlympeScreen):
         )
 
     def open_tutorial_popup_activity(self, activity_id: str):
-        print("Open popup activity")
-
-    def open_tutorial_popup_effect(self, effect_id: str):
-        print("Open popup effect")
+        self.create_message_popup(
+            title=get_generic_activity_name_or_description(
+                activity_id=activity_id),
+            text=get_generic_activity_name_or_description(
+                activity_id=activity_id,
+                mode="description")
+        )

@@ -39,13 +39,10 @@ from tools.constants import (
     USER_DATA,
     SHARED_DATA
 )
-from tools.data_structures import (
-    Athlete
-)
 from tools.olympe import (
-    generate_athlete,
     generate_and_add_first_athlete,
-    EVENTS_DICT
+    get_events_dict,
+    get_report_text
 )
 from tools import (
     music_mixer
@@ -76,19 +73,12 @@ class GameScreen(OlympeScreen):
         super().reload_language()
         self.my_text = TEXT.game
         self.main_action = self.GAME.get_main_action()
-        self.launch_main_action_label = self.my_text[self.main_action]
+        self.launch_main_action_label = self.my_text[
+            "see_results_summer" if self.GAME.fight_results != {} else self.main_action]
         self.our_country_label = TEXT.countries["our_country"]
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
-
-        # TODO TEMP
-        # if self.GAME.recrutable_athletes == []:
-        #     list_athletes = []
-        #     for i in range(10):
-        #         list_athletes.append(generate_athlete(GAME=self.GAME))
-        #     self.GAME.update_recrutable_athletes(new_athletes_list=list_athletes)
-        #     USER_DATA.save_changes()
 
         # Update main_action
         self.main_action = self.GAME.get_main_action()
@@ -100,6 +90,30 @@ class GameScreen(OlympeScreen):
         self.notifications_list = self.GAME.notifications_list
         self.ids.notification_button.trigger_icon_flashing()
         self.update_notification_panel()
+
+        # Display what happened during the last trimester
+        self.display_pending_popups()
+
+    def display_pending_popups(self) -> None:
+        """
+        Open one after the other the report of the last trimester and the new tutorials.
+        """
+        if self.GAME.trimester_report != []:
+            text = get_report_text(GAME=self.GAME)
+            self.GAME.trimester_report = []
+            self.create_message_popup(
+                title=TEXT.popup["report"]["title"],
+                text=text,
+                confirm_function=self.display_pending_popups)
+        elif self.GAME.pending_tutorials != []:
+            tutorial = TEXT.tutorial[self.GAME.pending_tutorials.pop(0)]
+            self.create_message_popup(
+                title=tutorial["title"],
+                text=tutorial["text"],
+                confirm_function=self.display_pending_popups)
+        else:
+            return
+        USER_DATA.save_changes()
 
     def on_enter(self, *args):
         super().on_enter(*args)
@@ -170,26 +184,26 @@ class GameScreen(OlympeScreen):
     def launch_main_action(self):
         if self.main_action == "plan":
             self.go_to_next_screen(screen_name="planification")
+        elif self.GAME.fight_results != {}:
+            # The application was closed before the end of the FIGHT
+            self.go_to_next_screen(screen_name="competition_results")
         elif "begin_competition" in self.main_action:
             self.go_to_next_screen(screen_name="competition_inscriptions")
 
     def launch_dialog(self):
         dialog_id = self.notifications_list[0]
-        name_athlete = ""
+        event_dict = get_events_dict(dialog_code=dialog_id)
 
-        # Get the dict of details of the dialog
-        story_events = EVENTS_DICT["story"]
-        if dialog_id in story_events:
-            dialog_dict = story_events[dialog_id]
+        if "first_athlete" in event_dict.get("effects", {}) and self.GAME.team == []:
+            generate_and_add_first_athlete(
+                GAME=self.GAME,
+                main_sport=self.GAME.first_sport)
 
-            if "first_athlete" in dialog_dict["effects"] and self.GAME.team == []:
-                generate_and_add_first_athlete(
-                    GAME=self.GAME,
-                    main_sport=self.GAME.first_sport)
-        
-            if "pass_athlete_name" in dialog_dict:
-                if dialog_dict["pass_athlete_name"] == "first_athlete":
-                    name_athlete = self.GAME.team[0].full_name
+        name_athlete = self.GAME.notifications_data.get(
+            dialog_id, {}).get("name_athlete", "")
+        # The first athlete has just been created
+        if name_athlete == "" and self.GAME.team != []:
+            name_athlete = self.GAME.team[0].full_name
 
         self.go_to_next_screen(
             screen_name="dialog",

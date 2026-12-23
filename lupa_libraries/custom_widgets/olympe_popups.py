@@ -9,12 +9,7 @@ Module to create popups for the game.
 ### Kivy imports ###
 
 from kivy.uix.popup import Popup
-from kivy.clock import Clock
-from kivy.uix.behaviors import ButtonBehavior
-from kivy.uix.label import Label
 from kivy.uix.image import Image
-from kivy.uix.relativelayout import RelativeLayout
-from kivy.uix.floatlayout import FloatLayout
 from kivy.core.window import Window
 from kivy.properties import (
     BooleanProperty,
@@ -53,12 +48,12 @@ from tools.path import (
 )
 from tools.data_structures import (
     Athlete,
-    Sport,
     Activity,
-    SPORTS,
+    Game,
     ACTIVITIES
 )
 from tools.olympe import (
+    get_activity_effects_text,
     get_activity_name_or_description
 )
 from lupa_libraries.custom_widgets import (
@@ -208,6 +203,7 @@ class OlympePlanificationPopup(OlympePopup):
     Class to create a popup for the planification.
     """
 
+    GAME: Game = ObjectProperty()
     athlete: Athlete = ObjectProperty()
 
     ### Money options ###
@@ -223,6 +219,7 @@ class OlympePlanificationPopup(OlympePopup):
     activity_title = StringProperty()
     font_size_text = StringProperty(FONTS_SIZES.label)
     take_all_trimester_text = StringProperty()
+    effects_text = StringProperty()
 
     ### Spinners options ###
 
@@ -324,7 +321,7 @@ class OlympePlanificationPopup(OlympePopup):
         self.choose_activity(activity=self.default_activity)
 
     def choose_activity(self, activity: str):
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
+        activity_index = self.values_activity.index(activity)
         activity: Activity = ACTIVITIES[self.code_values_activity[activity_index]]
         
         # Indicate if it lasts all trimester or not
@@ -334,11 +331,17 @@ class OlympePlanificationPopup(OlympePopup):
             self.take_all_trimester_text = ""
 
         # Update the counter of money
-        self.gain = activity.gain - activity.price
+        self.gain = activity.get_gain(
+            athlete=self.athlete,
+            activity_pos_in_planning=self.number_activity) - activity.price
         self.update_cost()
 
         # Show the effects of this activity
-        print("TODO")
+        self.effects_text = get_activity_effects_text(
+            GAME=self.GAME,
+            athlete=self.athlete,
+            activity=activity,
+            activity_pos_in_planning=self.number_activity) or TEXT.schedule["no_effect"]
 
     def confirm(self):
         self.dismiss()

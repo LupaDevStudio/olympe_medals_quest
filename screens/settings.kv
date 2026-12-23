@@ -8,7 +8,7 @@
         id: olympe_card_language
         header_mode: True
         header_text: root.language_label
-        icon_mode: True
+        icon_mode: root.dev_mode
         icon_source: PATH_ICONS + "skip.png"
         icon_function: root.switch_to_god_mode
         size_hint: (SCROLLVIEW_WIDTH, None)
@@ -133,6 +133,17 @@
         y: olympe_card_credits.y + olympe_card_credits.height + root.font_ratio*MARGIN
         opacity: 1 if self.height > HEADER_HEIGHT*root.font_ratio else 0
         font_ratio: root.font_ratio
+
+    PressedButton:
+        text: root.see_achievements_label
+        size_hint: (0.5, None)
+        height: BUTTON_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: olympe_card_achievements.y + (olympe_card_achievements.height - HEADER_HEIGHT*root.font_ratio - self.height)/2
+        opacity: 1 if olympe_card_achievements.height > (HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)*root.font_ratio else 0
+        disable_button: self.opacity == 0
+        font_ratio: root.font_ratio
+        release_function: root.go_to_achievements
 
     ### Credits ###
 

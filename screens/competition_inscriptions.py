@@ -23,6 +23,7 @@ from kivy.properties import (
 from lupa_libraries import (
     OlympeScreen,
     SportLabelButton,
+    create_information_label,
     CompleteInscriptionCard,
     SmallInscriptionCard
 )
@@ -47,9 +48,14 @@ from tools.data_structures import (
     Athlete,
     Sport,
     SPORTS,
-    MAX_ATHLETES_TO_SELECT
+    FATIGUE_FIGHT,
+    MAX_ATHLETES_TO_SELECT,
+    PRICE_FIGHT_SELECTION,
+    clamp
 )
 from tools.olympe import (
+    format_money,
+    get_fatigue_and_injury_labels,
     get_health_string
 )
 
@@ -96,19 +102,34 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
         if self.selected_sport_counter == len(self.list_sports) - 1:
             self.ids.next_button.text = self.validate_label
-            if self.spent_coins > self.GAME.money:
-                self.ids.next_button.disable_button = True
-            # Special case for the first FIGHT : the user must select the athlete
-            elif self.GAME.current_edition == 1 and len(self.GAME.selected_athletes_summer[self.GAME.first_sport]) == 0:
-                self.ids.next_button.disable_button = True
-            else:
-                self.ids.next_button.disable_button = False
+            self.ids.next_button.disable_button = not self.can_validate()
         else:
             self.ids.next_button.text = self.next_label
+            self.ids.next_button.disable_button = False
+
+    def can_validate(self) -> bool:
+        """
+        Check that the inscriptions can be paid, and that they respect the first FIGHT.
+        """
+        if self.spent_coins > 0 and self.spent_coins > self.GAME.money:
+            return False
+
+        # Special case for the first FIGHT : the user must select the athlete if possible
+        first_sport = self.GAME.first_sport
+        if self.GAME.current_edition == 1 and self.GAME.get_number_athletes_selected_for_sport(sport_id=first_sport) == 0:
+            return not any(
+                first_sport in athlete.sports and self.GAME.can_select_athlete(
+                    athlete=athlete, sport_id=first_sport)["can_select"]
+                for athlete in self.GAME.team)
+
+        return True
 
     def on_pre_enter(self, *args):
         self.set_game()
         self.list_sports = self.GAME.unlocked_sports
+        self.selected_sport_counter = 0
+        self.athlete_folded_dict = {}
+        self.spent_coins = self.GAME.compute_total_spent_money_selection()
         super().on_pre_enter(*args)
 
     def fill_scrollview_vertical(self):
@@ -167,6 +188,12 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
         scrollview_layout = self.ids["scrollview_layout"]
 
+        # Nobody can take part in this sport
+        if not any(selected_sport_id in athlete.sports for athlete in self.GAME.team):
+            scrollview_layout.add_widget(create_information_label(
+                text=TEXT.competition_inscriptions["no_athlete"],
+                font_ratio=self.font_ratio))
+
         athlete: Athlete
         for athlete in self.GAME.team:
             if selected_sport_id in athlete.sports:
@@ -175,11 +202,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 if athlete.id not in self.athlete_folded_dict:
                     self.athlete_folded_dict[athlete.id] = [False, None]
 
+                all_skills = athlete.get_skills()
                 athlete_skills = {
-                    selected_sport_id: athlete.sports[selected_sport_id]
-                }
-                for stat in sport_stats:
-                    athlete_skills[stat] = athlete.stats[stat]
+                    skill: all_skills[skill] for skill in [selected_sport_id, *sport_stats]}
 
                 best_medal_source = self.GAME.get_best_medal_source_from_athlete_in_sport(
                             athlete_id=athlete.id, sport_id=selected_sport_id)
@@ -194,6 +219,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                     button_pressed_color = COLORS.red_pressed
                 else:
                     button_text = TEXT.competition_inscriptions["select"]
+                    price = PRICE_FIGHT_SELECTION[sport.category]
+                    if price > 0 and not self.athlete_folded_dict[athlete.id][0]:
+                        button_text += f" ({format_money(price)} $)"
                     button_color = COLORS.blue_olympe
                     button_pressed_color = COLORS.blue_pressed_olympe
                 disable_button = not selection_information["can_select"]
@@ -222,10 +250,10 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         height = self.font_ratio * (
                             HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
 
-                    fatigue_label = TEXT.general["fatigue_evolution"].replace(
-                        "@", "5").replace("€", "10") # TODO
-                    injury_label = TEXT.general["injury_evolution"].replace(
-                        "@", "5") # TODO
+                    fatigue_label, injury_label = get_fatigue_and_injury_labels(
+                        athlete=athlete,
+                        fatigue=clamp(athlete.fatigue + FATIGUE_FIGHT),
+                        injury_risk=athlete.injury_risk)
 
                     inscription_card = CompleteInscriptionCard(
                         title_card=athlete.full_name,
@@ -237,7 +265,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         height=height,
                         fatigue_evolution=fatigue_label,
                         wound_risk=injury_label,
-                        button_text=button_text, # TODO mettre le prix si besoin PRICES_SELECTION[sport.category]
+                        button_text=button_text,
                         button_color=button_color,
                         button_pressed_color=button_pressed_color,
                         best_medal_source=best_medal_source,
@@ -302,7 +330,14 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             self.selected_sport_counter += 1
             self.change_previous_next_buttons_text()
             self.reset_screen()
+        elif any(self.GAME.selected_athletes_summer.values()):
+            self.launch_fight()
         else:
-            self.go_to_next_screen(
-                screen_name="competition_presentation"
-            )
+            self.create_yes_no_popup(
+                code="no_inscription",
+                confirm_function=self.launch_fight)
+
+    def launch_fight(self):
+        self.go_to_next_screen(
+            screen_name="competition_presentation"
+        )

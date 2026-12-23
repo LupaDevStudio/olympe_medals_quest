@@ -50,6 +50,7 @@
         "see_results_summer": "FIGHT results"
     },
     "sports_complex": {
+        "sports_category": "Category [CATEGORY] sports",
         "title": "Premises",
         "sports_complex": "Sports complex",
         "expand": "Expand",

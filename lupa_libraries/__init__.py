@@ -29,6 +29,7 @@ from lupa_libraries.custom_widgets import (
     SkillsCard,
     MedalsCard,
     RecruitCard,
+    create_information_label,
     CompleteInscriptionCard,
     SmallInscriptionCard,
     PlanificationCard,

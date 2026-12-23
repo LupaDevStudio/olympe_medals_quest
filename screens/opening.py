@@ -25,9 +25,6 @@ from lupa_libraries import (
 from tools.path import (
     PATH_IMAGES
 )
-from tools.constants import (
-    USER_DATA
-)
 
 #############
 ### Class ###
@@ -54,7 +51,6 @@ class OpeningScreen(ImprovedScreen):
             self.opacity_state = -self.opacity_state
 
     def on_enter(self, *args):
-        print("Enter opening screen")
         # Schedule the update for the text opacity effect
         Clock.schedule_interval(self.update, 1 / 60)
 

@@ -34,14 +34,25 @@ from tools.graphics import (
 from tools.data_structures import (
     Athlete,
     Activity,
-    Sport,
-    SPORTS,
     ACTIVITIES
 )
 from tools.olympe import (
     get_activity_name_or_description,
+    get_fatigue_and_injury_labels,
     get_list_full_activity_ids
 )
+
+#################
+### Functions ###
+#################
+
+
+def split_label(label: str) -> str:
+    """
+    Display the value of a label on a second line.
+    """
+    name, value = label.split(":", maxsplit=1)
+    return name.strip() + "\n" + value.strip()
 
 #############
 ### Class ###
@@ -87,17 +98,17 @@ class ScheduleScreen(OlympeScreen):
         self.spent_coins = - self.GAME.get_trimester_gained_total_money()
         self.athlete_money_gain = self.athlete.get_trimester_gained_money()
 
-        self.fatigue_label = TEXT.general["fatigue_evolution"].replace(
-            " : ", "\n").replace("@", str(self.athlete.fatigue)).replace("€", "10") # TODO
-        self.injury_label = TEXT.general["injury_evolution"].replace(
-            " : ", "\n").replace("@", "5") # TODO
+        virtual_state = self.athlete.get_virtual_state_after_planning()
+        fatigue_label, injury_label = get_fatigue_and_injury_labels(
+            athlete=self.athlete,
+            fatigue=virtual_state["fatigue"],
+            injury_risk=virtual_state["injury_risk"])
+        self.fatigue_label = split_label(fatigue_label)
+        self.injury_label = split_label(injury_label)
 
         ### Stats ###
 
-        stats_dict = self.athlete.stats
-        sports_dict = self.athlete.sports
-        athlete_skills = dict(reversed(list(stats_dict.items())))
-        athlete_skills.update(sports_dict)
+        athlete_skills = self.athlete.get_skills()
 
         # Reset scrollview
         self.ids.stats_scrollview_layout.reset_scrollview()
@@ -111,7 +122,7 @@ class ScheduleScreen(OlympeScreen):
         self.injury_risk_unlocked = "injury" in self.GAME.unlocked_modes
 
         self.bind(activities_ids_list=self.update_activities_label)
-        self.activities_ids_list = self.athlete.current_planning
+        self.activities_ids_list = list(self.athlete.current_planning)
         self.reload_info()
 
     def update_activities_label(self, *args):
@@ -126,29 +137,15 @@ class ScheduleScreen(OlympeScreen):
             SKILL_HEIGHT * len(athlete_skills)
         )
 
+        # Compute the progress at the end of the trimester
+        virtual_state = self.athlete.get_virtual_state_after_planning()
         gain_skills_dict = {}
-        for counter_activity in range(len(self.athlete.current_planning)):
-            activity_id: str = self.athlete.current_planning[counter_activity]
-            activity: Activity = ACTIVITIES[activity_id]
-
-            gain_stats_dict = activity.get_gain_stats(
-                athlete=self.athlete,
-                activity_pos_in_planning=counter_activity)
-            for stat in gain_stats_dict:
-                if stat not in gain_skills_dict:
-                    gain_skills_dict[stat] = gain_stats_dict[stat]
-                else:
-                    gain_skills_dict[stat] += gain_stats_dict[stat]
-
-            gain_sports_dict = activity.get_gain_sports(
-                athlete=self.athlete,
-                activity_pos_in_planning=counter_activity)
-
-            for sport in gain_sports_dict:
-                if sport not in gain_skills_dict:
-                    gain_skills_dict[sport] = gain_sports_dict[sport]
-                else:
-                    gain_skills_dict[sport] += gain_sports_dict[sport]
+        for type_skill in ["stats", "sports"]:
+            for skill, dict_skill in getattr(self.athlete, type_skill).items():
+                gain = virtual_state[type_skill].get(
+                    skill, dict_skill["points"]) - dict_skill["points"]
+                if gain != 0:
+                    gain_skills_dict[skill] = gain
 
         skills_layout = CharacterSkillsLayout(
             skills_dict=athlete_skills,
@@ -175,13 +172,24 @@ class ScheduleScreen(OlympeScreen):
         current_activity: Activity = ACTIVITIES[self.athlete.current_planning[number_activity]]
         current_activity_id = current_activity.id
 
+        # Keep only the activities that the athlete can perform
         list_full_ids_activities = get_list_full_activity_ids(
             list_activities=self.GAME.unlocked_activities,
-            list_sports=self.athlete.sports
+            list_sports=list(self.athlete.sports),
+            athlete=self.athlete,
+            unlocked_sports=self.GAME.unlocked_sports
         )
+        if current_activity_id not in list_full_ids_activities:
+            list_full_ids_activities.append(current_activity_id)
+
+        list_categories = [
+            category for category in TEXT.activity_categories
+            if any(ACTIVITIES[activity_id].category == category
+                   for activity_id in list_full_ids_activities)]
 
         popup = OlympePlanificationPopup(
             title=self.athlete.full_name,
+            GAME=self.GAME,
             athlete=self.athlete,
             category_title=TEXT.schedule["category"],
             activity_title=TEXT.schedule["activity"],
@@ -189,7 +197,7 @@ class ScheduleScreen(OlympeScreen):
             path_background=self.back_image_path,
             confirm_function=self.change_activity,
             number_activity=number_activity,
-            code_values_category=self.GAME.unlocked_activity_categories,
+            code_values_category=list_categories,
             code_default_category=current_activity.category,
             all_unlocked_activities=list_full_ids_activities,
             code_default_activity=current_activity_id,
@@ -198,10 +206,10 @@ class ScheduleScreen(OlympeScreen):
         popup.open()
 
     def change_activity(self, number_activity: int, activity_chosen: str):
-        self.activities_ids_list[number_activity] = activity_chosen
-
         # Save the new activity
-        self.athlete.current_planning = self.activities_ids_list
+        self.athlete.change_activity(
+            position=number_activity, activity_id=activity_chosen)
+        self.activities_ids_list = list(self.athlete.current_planning)
         USER_DATA.save_changes()
 
         # Change the display of the consequences of this new activity

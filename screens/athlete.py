@@ -42,6 +42,7 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
+    convert_ratio_to_percentage,
     get_health_string
 )
 
@@ -68,6 +69,8 @@ class AthleteScreen(OlympeScreen):
     def reload_kwargs(self, dict_kwargs):
         self.athlete: Athlete = dict_kwargs["athlete"]
         self.athlete_title = self.athlete.full_name
+        self.medals_folded = False
+        self.skills_folded = False
 
     def reload_language(self):
         super().reload_language()
@@ -76,14 +79,7 @@ class AthleteScreen(OlympeScreen):
     def get_information_skills_card(self):
 
         if not self.skills_folded:
-            stats_dict = self.athlete.stats
-            sports_dict = self.athlete.sports
-            athlete_skills = stats_dict
-            athlete_skills.update(sports_dict)
-
-            # Sort reverse
-            athlete_skills = dict(reversed(athlete_skills.items()))
-
+            athlete_skills = self.athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + MARGIN*2 + SKILL_HEIGHT * len(athlete_skills))
@@ -125,7 +121,7 @@ class AthleteScreen(OlympeScreen):
         height, athlete_medals = self.get_information_medals_card()
 
         self.medals_card.height = height
-        self.medals_card.is_folded = self.skills_folded
+        self.medals_card.is_folded = self.medals_folded
         self.medals_card.medals_list = athlete_medals
 
     def fill_scrollview(self):
@@ -150,7 +146,7 @@ class AthleteScreen(OlympeScreen):
             reputation=TEXT.general["reputation"].replace(
                 "@", str(int(self.athlete.reputation))),
             fatigue=self.my_text["fatigue"].replace(
-                "@", str(self.athlete.fatigue)),
+                "@", convert_ratio_to_percentage(self.athlete.fatigue)),
             health=get_health_string(athlete=self.athlete),
             font_ratio=self.font_ratio,
             fire_text=self.my_text["fire"],

@@ -6,10 +6,6 @@ Module to create the team screen.
 ### Imports ###
 ###############
 
-### Python imports ###
-
-from functools import partial
-
 ### Kivy imports ###
 
 from kivy.properties import (

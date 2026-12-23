@@ -50,6 +50,7 @@
         "see_results_summer": "Résultats du FIGHT"
     },
     "sports_complex": {
+        "sports_category": "Sports de catégorie [CATEGORY]",
         "title": "Gestion des locaux",
         "sports_complex": "Complexe sportif",
         "expand": "Agrandir",
