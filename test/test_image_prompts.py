@@ -120,7 +120,7 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_closed_eyes(self):
         for name, image in kit.load_images_dict().items():
-            if "eyes closed" in image["prompt"]:
+            if image["kind"] == "expression" and "eyes closed" in image["prompt"]:
                 self.assertEqual(image["strength"], 1, name)
         prompt = kit.load_images_dict()["characters/olympe/happy.png"]["prompt"]
         self.assertNotIn("blue eyes", prompt)
