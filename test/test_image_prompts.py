@@ -144,7 +144,7 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertEqual(kit.get_variants("references/phil"), [])
 
     def test_alternatives(self):
-        name = "characters/olympe/happy.png"
+        name = "characters/olympe/embarrassed.png"
         image = kit.load_images_dict()[name]
         comfy = mock.Mock()
         comfy.upload.return_value = "a.png"

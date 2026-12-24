@@ -394,7 +394,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "But that's wonderful! Tell me more about yourself, my super coach!",
             "mystery": [
                 true,
@@ -502,7 +502,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "She'll have everything she needs to finish her studies, I'll see to it personally. It's settled! I'll get back to you both in three months, once I've completed our dream team! Tell your sister the good news, Phil, and pack your bags!",
             "background": "office"
         }
@@ -510,7 +510,7 @@
     "olympe_first_donation": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "My dear team, what a joy to see you again on this beautiful morning! I have plenty of good news! First, let me introduce Simon, the best builder in Elysia, who helped me create our very first sports complex!",
             "background": "office"
         },
@@ -826,7 +826,7 @@
     "olympe_new_funds": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Phil, I have wonderful news! I've secured 30,000 dollars so that [NAME_ATHLETE] can train with peace of mind until the FIGHT, where we'll win a beautiful medal! And new funding, of course!",
             "background": "sports_complex"
         },
@@ -1000,7 +1000,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Of course we have an anthem! I composed it this morning on the boat! It has nine verses!",
             "background": "stadium",
             "shake": "weak"
@@ -1057,7 +1057,7 @@
     "olympe_post_fight_gold": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "A gold medal! Phil, it's incredible! Congratulations, I'm the happiest of presidents! You're hired for good!",
             "background": "stadium",
             "shake": "weak_no_sound",
@@ -1077,7 +1077,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Hector, smile, you too! We've won the gold medal in [A_NEW_SPORT]! It's the beginning of Elysia's glory!",
             "background": "stadium"
         },
@@ -1103,7 +1103,7 @@
     "olympe_post_fight_silver": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "We've won a medal! It's incredible! Congratulations, Phil! And to you too, Hector and [NAME_ATHLETE]! We're a dream team, aren't we?",
             "background": "stadium",
             "shake": "weak_no_sound",
@@ -1612,7 +1612,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Diana, so much enthusiasm, what a pleasure to see! Oh, Phil... You're here...",
             "background": "sports_complex"
         },
@@ -2213,7 +2213,7 @@
     "olympe_contract": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Phil, wonderful news! Hesperia is offering us a great treaty of sporting friendship!",
             "background": "office"
         },
@@ -2337,7 +2337,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Such generosity! You see, Phil, they're charming after all!",
             "background": "office"
         },
@@ -3967,7 +3967,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "It's brilliant! An athlete who already masters one of the original sports will learn the new one much faster! And the medals bring in a lot more!",
             "background": "office"
         },
@@ -3987,7 +3987,7 @@
     "olympe_medal_2_gold": [
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Phil! Look how it shines! Our first medal in a sport the whole world is starting to envy us!",
             "background": "medals",
             "shake": "weak_no_sound",
@@ -4204,7 +4204,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Elysia, gold medallist in an official sport of the FIGHT... Thank you. Thank you all. Tonight, the whole island is invited to the banquet!",
             "background": "stadium"
         },
@@ -4407,7 +4407,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "Thank you for everything, Phil. Truly.",
             "background": "stadium"
         },
@@ -4491,7 +4491,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "You see, Phil, you must always believe in your dreams! From now on, we'll believe in ours together. And tomorrow, I'll show you the plans for the bridge!",
             "background": "stadium"
         }
@@ -5335,7 +5335,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "I cried from beginning to end! And the pigeon is outstanding!",
             "background": "sports_complex"
         }
@@ -5895,7 +5895,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "What a beautiful day! Here, a special grant for the team! You've earned it!",
             "background": "office"
         }
@@ -5921,7 +5921,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "delighted",
             "text": "A door of honour! Even better! Hector, you're a genius!",
             "background": "office"
         }

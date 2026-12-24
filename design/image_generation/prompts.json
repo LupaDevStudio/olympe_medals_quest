@@ -37,28 +37,16 @@
             "frame_color": "#00356B",
             "frame_background": "a slate blue wood-panelled presidential office",
             "expressions": {
-                "happy": [
-                    {
-                        "face": "a small soft smile, lips closed",
-                        "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 0.5
-                    },
-                    {
-                        "face": "a small soft smile, lips closed",
-                        "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 0.8
-                    },
-                    {
-                        "face": "a small soft smile, lips closed",
-                        "pose": "Her eyebrows are relaxed and slightly raised. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 0.6
-                    },
-                    {
-                        "face": "a small kind smile, lips just parted",
-                        "pose": "Her eyebrows are relaxed and slightly raised. The head is slightly tilted to the side.",
-                        "strength": 0.7
-                    }
-                ],
+                "happy": {
+                    "face": "a small kind smile, lips just parted",
+                    "pose": "Her eyebrows are relaxed and slightly raised. The head is slightly tilted to the side.",
+                    "strength": 0.7
+                },
+                "delighted": {
+                    "face": "a small soft smile, lips closed",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                    "strength": 0.8
+                },
                 "proud": {
                     "face": "a small confident smile, relaxed eyebrows",
                     "pose": "The chin is slightly raised.",
