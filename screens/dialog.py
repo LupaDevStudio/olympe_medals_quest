@@ -9,7 +9,6 @@ Module to create the dialog screen.
 ### Python imports ###
 
 import copy
-import os
 from functools import partial
 
 ### Kivy imports ###
@@ -35,8 +34,8 @@ from tools.constants import (
     TALKING_SPEED
 )
 from tools.path import (
-    PATH_BACKGROUNDS,
-    PATH_CHARACTERS_IMAGES
+    PATH_CHARACTERS_IMAGES,
+    get_background_path
 )
 from tools.graphics import (
     COLOR_THOUGHT
@@ -233,9 +232,7 @@ class DialogScreen(OlympeScreen):
         if background == "sports_complex":
             path_background = self.GAME.get_background_image()
         else:
-            path_background = PATH_BACKGROUNDS + f"{background}.jpg"
-            if not os.path.exists(path_background):
-                path_background = PATH_BACKGROUNDS + f"{background}.png"
+            path_background = get_background_path(background)
 
         self.set_back_image_path(path_background)
 

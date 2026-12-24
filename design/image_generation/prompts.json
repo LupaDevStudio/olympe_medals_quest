@@ -1,6 +1,6 @@
 {
     "styles": {
-        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
+        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
@@ -9,7 +9,8 @@
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
-        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
+        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground.",
+        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track."
     },
     "character_prompts": {
         "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
@@ -583,6 +584,14 @@
             ],
             "prompt": "The woman of image 1 and the man of image 2 hug each other tenderly, standing, eyes closed, smiling. She wears a white dress and he wears a brown suit. Both are adults and fully dressed. Keep their faces and their hair. Dark background with soft golden bokeh lights and a few falling petals, the couple in the centre."
         },
+        "backgrounds/olympe_ending.png": {
+            "kind": "ending",
+            "references": [
+                "olympe",
+                "phil"
+            ],
+            "prompt": "The woman of image 1 and the man of image 2 stand side by side on a terrace at night, close to each other, smiling tenderly, his arm around her shoulders. Together they hold a large unrolled architect's plan of a house, without any readable text. She keeps her glasses and her navy blue suit, he wears his beige trench coat. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the couple in the centre."
+        },
         "adaptative_logo_back.png": {
             "kind": "square",
             "prompt": "Flat vector illustration for a mobile app icon: a small green volcanic island with a brown rocky peak in the middle of a calm blue sea, light blue sky with a few white clouds, simple shapes, clean vivid colours."
@@ -663,6 +672,48 @@
             "kind": "background",
             "prompt": "A spectacular state-of-the-art sports centre. {gym} Glass roof, polished light wood, an indoor running track, a balcony, blue and gold accents, trees behind the glass walls, golden sunlight."
         },
+        "backgrounds/fight_desk.jpg": {
+            "kind": "background",
+            "prompt": "A registration desk in the entrance hall of a stadium, seen from the front of the queue. An old-fashioned wooden counter with a glass window, a big rubber stamp, a tall pile of forms and a steaming coffee mug. On the wall behind it, a large old map of the world with a round brown coffee stain in the middle of the ocean. A tall green potted plant on the right, red queue ropes, rows of colourful pennants on the ceiling, dull neon light."
+        },
+        "backgrounds/fight_podium.jpg": {
+            "kind": "background",
+            "prompt": "{stadium} In the centre of the field, an empty white winners' podium with three steps in front of three tall flagpoles, golden confetti falling, spotlights crossing in a deep blue evening sky, a huge blurred cheering crowd in the stands."
+        },
+        "backgrounds/fight_banquet.jpg": {
+            "kind": "background",
+            "prompt": "An outdoor banquet at night in the gardens of a stadium. Long tables with white tablecloths, dishes, glasses and a huge tiered cake decorated with a golden medal, strings of warm light bulbs hanging between the trees, paper lanterns, the illuminated stadium in the background, festive atmosphere."
+        },
+        "backgrounds/fight_night.jpg": {
+            "kind": "background",
+            "prompt": "A quiet empty terrace at the top of a stadium at night, with a stone balustrade. Below, far away, the warm lights of a party and strings of light bulbs. Above, a wide deep blue starry sky with a few golden fireworks, a large moon, romantic and peaceful mood."
+        },
+        "backgrounds/canteen_dark.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen at night with all the lamps switched off. The room is plunged into darkness, only a faint blue moonlight comes from the window and draws the outlines of the tables. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/canteen_birthday.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen decorated for a surprise birthday party: colourful paper garlands and balloons hanging from the ceiling, confetti, a four-tier cake with lit candles on the main table, wrapped presents, many extra mismatched chairs around the table, warm golden light. No text. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/gala_dinner.jpg": {
+            "kind": "background",
+            "prompt": "A solemn gala dinner in a very chic dining room. A long table with a white tablecloth, silver cutlery, crystal glasses, a monumental cheese platter in the centre, tall candelabras, red velvet curtains, a big golden chandelier, empty red chairs, five golden trophies on a marble fireplace."
+        },
+        "backgrounds/roundabout.jpg": {
+            "kind": "background",
+            "prompt": "The tiny brand new roundabout of a small island village on its inauguration day. One small round lawn with a disproportionately large golden statue of a medal in the middle, a cut red ribbon, dozens of small blue and gold flags, one single old bakery van driving around it, white houses with blue shutters, the sea in the background, bright sunshine, funny atmosphere."
+        },
+        "backgrounds/elysia_island.jpg": {
+            "kind": "background",
+            "prompt": "A panoramic aerial view of a tiny charming island republic in the middle of a turquoise sea. White houses with blue shutters around a small harbour with one old ferry, a small slate blue presidential palace on the hill, an old wooden hangar, green meadows with a few goats, golden morning light, a feeling of adventure."
+        },
         "backgrounds/hospital.jpg": {
             "kind": "room",
             "prompt": "A clean infirmary room in a sports centre with one adjustable bed, mint green blanket, a drip stand, a pair of crutches, a skeleton model wearing a sports headband, soft daylight."
@@ -710,6 +761,10 @@
         "backgrounds/secret_affairs_room.jpg": {
             "kind": "room",
             "prompt": "A shady secret meeting room with a long dark table, black leather chairs, one hanging lamp, a closed briefcase, wooden walls, a switched-off screen, thick shadows, film noir mood."
+        },
+        "backgrounds/sports_3_room.jpg": {
+            "kind": "room",
+            "prompt": "A grand hall of champions for official sports, all in one vast luxurious building: a boxing ring in the centre, a tall climbing wall on the left, a wall of ballroom mirrors with a dance barre on the right, a blue swimming pool behind a glass wall in the background, golden columns, white marble, championship atmosphere."
         },
         "medals/gold.png": {
             "kind": "cutout",

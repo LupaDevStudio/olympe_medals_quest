@@ -930,134 +930,134 @@
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Desk 12, registration of delegations. Here we are. Breathe, Phil. It's like applying for a grant, only bigger.)",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Hello! I've come to register an athlete for the FIGHT.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Nation?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Elysia.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "thinking",
             "text": "Elysia... I have Erebonia, I have Hesperia... No. No Elysia. Is it a brand of shampoo?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "It's an island!",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "An island. With people on it?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Yes! A few hundred! And a lot of goats!",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Sir, this is the official map of the world. In the place you're pointing at, there is a coffee stain.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "That's... that's us. Right underneath. Scratch a little.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "... Ah. Well, well. Thirty-two years on the job, and I've been putting my mug on a country.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Right. Form 27-B, \"Nations discovered at the desk\". Do you have a national anthem?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Uh... (Do we have an anthem?)",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "Of course we have an anthem! I composed it this morning on the boat! It has nine verses!",
-            "background": "stadium",
+            "background": "fight_desk",
             "shake": "weak"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "I'm ticking \"yes\". For pity's sake, don't sing. Event?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "[THE_NEW_SPORT_CAPITALIZE].",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "...",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Let me sum up. One athlete, one coach, and a president who composes. Is that all?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "And my Minister of Sports! He's over there, behind the potted plant.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "hector",
             "expression": "sad",
             "text": "I'm not hiding. I'm waiting for it to be over.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Stamped. Welcome to the FIGHT, Elysia. And for what it's worth... I've moved my mug.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(We exist! It's official, we exist!)",
-            "background": "stadium"
+            "background": "fight_desk"
         }
     ],
     "olympe_post_fight_gold": [
@@ -1065,7 +1065,7 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "A gold medal! Phil, it's incredible! Congratulations, I'm the happiest of presidents! You're hired for good!",
-            "background": "stadium",
+            "background": "fight_podium",
             "shake": "weak_no_sound",
             "music": "fight_ceremony"
         },
@@ -1073,37 +1073,37 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "I don't think I have a choice with you, Olympe! But I must admit I'm pleased too.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "Only pleased?! A bit of enthusiasm, Phil! Follow your sister's example: she screamed so loud that the stadium next door applauded!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "Hector, smile, you too! We've won the gold medal in [A_NEW_SPORT]! It's the beginning of Elysia's glory!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "hector",
             "expression": "surprised",
             "text": "So... I'm still your Minister of Sports?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "Of course! Why wouldn't you be?! Ah, those long faces, the pair of you, you're hopeless! Come on, let's go home and celebrate at the restaurant, it's on me!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(\"It's on me\"... I have a feeling this is coming out of our budget...)",
-            "background": "stadium"
+            "background": "fight_podium"
         }
     ],
     "olympe_post_fight_silver": [
@@ -1111,7 +1111,7 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "We've won a medal! It's incredible! Congratulations, Phil! And to you too, Hector and [NAME_ATHLETE]! We're a dream team, aren't we?",
-            "background": "stadium",
+            "background": "fight_podium",
             "shake": "weak_no_sound",
             "music": "fight_ceremony"
         },
@@ -1119,13 +1119,13 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Absolutely, Madam President! So... you're not firing us? I'd already packed my box.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "Fire you?! What a funny idea! I'm keeping you, my two favourites! Unpack your box, Hector, and let's go home to Elysia to celebrate this victory!",
-            "background": "stadium"
+            "background": "fight_podium"
         }
     ],
     "olympe_medals_pavilion": [
@@ -1794,170 +1794,170 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Phil, if you run into anyone wearing a red blazer, you don't know me.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Why a red blazer?",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "Hector! What a joy! Your cousin sends his regards. He even remembered your first name almost straight away.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "hector",
             "expression": "sad",
             "text": "... Too late.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "Midas, coach of the great, the immense, the modest Hesperia. And you must be the potter!",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Sports coach. (Five years telling everyone the opposite, and he's the one I say it to...)",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "And I'm Daphne, adviser of Hesperia. We adore Elysia! It's so... small. One feels like keeping you in a jewellery box.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "And your medal! We cried. With laughter, at first. Then with emotion, of course.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "(They're both smiling, but only with their teeth.)",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "You look dreadful, you poor thing. This queue, how awful! Give me your form, I'll hand it in with ours. Between neighbours...",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Oh, that's really kind of y...",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Phil. Hold on to that form.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "daphne",
             "expression": "surprised",
             "text": "Narcisse?!",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Daphne. As helpful as ever.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "And you, as suspicious as ever. What a... delightful surprise.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "You know each other?!",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
             "text": "Oh, hardly.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Barely. Do read your form again, Phil.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Barely? They look like two cats in front of the same armchair.) My form? Let's see...",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "\"Nation: Elysia. Athletes: none. Wishes to attend the FIGHT as... spectators. Standing room only.\"",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "hector",
             "expression": "angry",
             "text": "STANDING?!",
-            "background": "stadium",
+            "background": "fight_desk",
             "shake": "medium"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
             "text": "Oops. My pen must have slipped.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "It slipped over four lines. In capital letters.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Next! Ah, Elysia. The country under my mug. Give it here, I'll make you a clean form.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "What an amusing misunderstanding! May the best win. And good luck to the others.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Five years ago, I had a flooded shop. Today, I have international enemies.)",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "narcisse",
             "expression": "happy",
             "text": "Congratulations, Phil. People only sabotage those they're afraid of.",
-            "background": "stadium"
+            "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(I'll ask him some other day how he knows her. A day when he doesn't have that look on his face.)",
-            "background": "stadium"
+            "background": "fight_desk"
         }
     ],
     "simon_sports_complex": [
@@ -2676,13 +2676,13 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Is anyone there? Why is it so dark?",
-            "background": "canteen"
+            "background": "canteen_dark"
         },
         {
             "character": "diana",
             "expression": "happy",
             "text": "SURPRISE! Happy birthday, big brother!",
-            "background": "canteen",
+            "background": "canteen_birthday",
             "shake": "medium",
             "music": "canteen"
         },
@@ -2690,139 +2690,139 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "My birth... It's today?!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "diana",
             "expression": "happy_wink",
             "text": "You forget it every year! So, this year, I told the whole team!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "I wanted to make it a public holiday, but Diana refused. All I got was a speech.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "I thought you were going to fire me...",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "hector",
             "expression": "neutral",
             "text": "Welcome to my everyday life, Phil.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "theresa",
             "expression": "happy",
             "text": "Cake first, emotions later! Four tiers, my boy! And not a drop of potion: I searched the young lady at the door.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "diana",
             "expression": "angry",
             "text": "It was a tiny little bottle!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "simon",
             "expression": "neutral",
             "text": "Here, that's for you. I made you a shelf, for your vases. It's straight, I checked twice.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Simon, it's beautiful!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "simon",
             "expression": "happy",
             "text": "Thing is, it won't fit through your door. I'll come by Monday for the wall.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "Here's mine: all my articles about the team, bound together, from the very first one. You're smiling in two photos. I counted.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Ariane, you shouldn't have... Thank you.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "As for me, I reread your contract. I had a clause added: your birthday is now a paid day off. Retroactively.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Narcisse... That's really kind.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "narcisse",
             "expression": "angry",
             "text": "It's legal. Don't mix them up.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "hector",
             "expression": "embarrassed",
             "text": "I got you a potted plant. Tall enough for two. In case of bad results.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "theresa",
             "expression": "proud",
             "text": "Dinner's ready! And you, Mister lawyer, bring your plate. There's a slice for everyone, even for those who were odious this morning.",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "narcisse",
             "expression": "surprised",
             "text": "... For me?",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Diana... You organised all this?",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "diana",
             "expression": "happy",
             "text": "It used to be just the two of us, with a candle stuck in a failed bowl. This year, we had to add chairs!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(They had to add chairs. I think it's the best present anyone has ever given me.)",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "And now, my speech! It's in verse! Part one!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         },
         {
             "character": "hector",
             "expression": "surprised",
             "text": "Quick, Phil! Behind the plant!",
-            "background": "canteen"
+            "background": "canteen_birthday"
         }
     ],
     "narcisse_sponsors": [
@@ -4490,7 +4490,7 @@
             "character": "olympe",
             "expression": "surprised",
             "text": "Phil... pinch me. A medal... in an official sport of the FIGHT?!",
-            "background": "stadium",
+            "background": "fight_podium",
             "shake": "weak_no_sound",
             "music": "fight_ceremony"
         },
@@ -4498,67 +4498,67 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "You're not dreaming, Olympe. And if I pinch you, security will arrest me.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "A real sport! With real rules! And real opponents, who were actually trying to win!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "diana",
             "expression": "happy",
             "text": "We did it! We did... Hector? Are you okay?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "hector",
             "expression": "neutral",
             "text": "Perfectly fine. Why wouldn't I be?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "diana",
             "expression": "surprised",
             "text": "Your cheeks are all wet. Are you crying?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "hector",
             "expression": "angry",
             "text": "Not at all! I have a speck of dust in my eye!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "diana",
             "expression": "happy_wink",
             "text": "In both eyes?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "hector",
             "expression": "sad",
             "text": "It's... a big speck.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Hector crying with joy. Nobody will ever believe me.)",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "And it's only the beginning! We're still missing the most beautiful one of all, the gold one. Aren't we, Phil?",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Just one more step, Olympe. We'll get there.",
-            "background": "stadium"
+            "background": "fight_podium"
         }
     ],
     "olympe_medal_3_gold": [
@@ -4566,14 +4566,14 @@
             "character": "atlas",
             "expression": "neutral",
             "text": "Ladies and gentlemen, the gold medal goes to... Wait, where are my glasses...",
-            "background": "stadium",
+            "background": "fight_podium",
             "music": "fight_ceremony"
         },
         {
             "character": "atlas",
             "expression": "surprised",
             "text": "... To ELYSIA!",
-            "background": "stadium",
+            "background": "fight_podium",
             "shake": "flash",
             "sound": "journalists_camera"
         },
@@ -4581,56 +4581,56 @@
             "character": "ariane",
             "expression": "delighted",
             "text": "A historic victory! The smallest nation of the FIGHT has just beaten the greatest in the world! Sorry, I must remain objective... WE WON!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "hector",
             "expression": "surprised",
             "text": "We... we won? Against everyone? Even against Hesperia?!",
-            "background": "stadium",
+            "background": "fight_podium",
             "shake": "medium"
         },
         {
             "character": "hector",
             "expression": "proud",
             "text": "Oh, I can't wait for the next family dinner. I'm going to sit right across from my cousin, and I'll put the medal between us. Next to the salt.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "And I can't wait to follow all the interviews of our athlete! I already have twelve lined up for tomorrow. No, fifteen! We'll have to think about sleeping too, a little.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "diana",
             "expression": "happy",
             "text": "Phil, you did it! You really are the best of the best!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "narcisse",
             "expression": "happy",
             "text": "I always said so. Well, I thought it very loudly.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "simon",
             "expression": "happy",
             "text": "Gotta make the Medals Pavilion bigger. I'll go take the measurements.",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "Elysia, gold medallist in an official sport of the FIGHT... Thank you. Thank you all. Tonight, the whole island is invited to the banquet!",
-            "background": "stadium"
+            "background": "fight_podium"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Diana, Olympe, everyone... And to think I only came for a grant.)",
-            "background": "stadium"
+            "background": "fight_podium"
         }
     ],
     "midas_defeat": [
@@ -4638,85 +4638,85 @@
             "character": "midas",
             "expression": "neutral",
             "text": "Phil. We wanted to congratulate you. Sincerely.",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
             "text": "He practised in front of a mirror all night to be able to say it.",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "midas",
             "expression": "angry",
             "text": "Beaten in a real sport... A twenty-year career, only to finish behind a potter!",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "A former potter. I even sold the shop.",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "diana",
             "expression": "happy",
             "text": "To a gentleman who turned it into a swimming pool!",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "Daphne. A slice of cake?",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "daphne",
             "expression": "surprised",
             "text": "... Is it poisoned?",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Much worse. It's offered in good faith.",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "daphne",
             "expression": "sad",
             "text": "... It's very good. I hate you.",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "midas",
             "expression": "embarrassed",
             "text": "Say... You wouldn't happen to be looking for an assistant coach?",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "hector",
             "expression": "happy",
             "text": "There is an opening for someone to wash the saucepans!",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "midas",
             "expression": "neutral",
             "text": "... Twenty-four-centimetre ones?",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "hector",
             "expression": "proud",
             "text": "And that's not all! My cousin sent me a telegram! A single word: \"Congratulations.\" I'm going to have it framed!",
-            "background": "stadium"
+            "background": "fight_banquet"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(They're not so bad after all. I'll still count our medals again.)",
-            "background": "stadium"
+            "background": "fight_banquet"
         }
     ],
     "olympe_ending": [
@@ -4724,194 +4724,194 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Phil, I was looking for you! Why did you leave the banquet? It's in your honour! I've already given two speeches without you!",
-            "background": "stadium",
+            "background": "fight_night",
             "music": "olympe"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "I just needed some peace and quiet, to think back on all these years. Did you want to tell me something, Olympe?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "Congratulate you personally, of course!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "You already have, four times, Olympe! Once with a megaphone!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "Well, here's the fifth! A gold medal at the FIGHT, in one of the most prestigious sports! If someone had told me that one day...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "When I was little, you know, I dreamt of holding one of those gold medals in my hands. I would watch our athletes come home victorious, with their medal around their neck, and I'd clap until my hands hurt.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "Become an athlete? Impossible, climbing stairs exhausts me. So I wanted to become the coach of the team of Stygia, my home country. At thirteen, they found me too young. At sixteen, too frail. Pff! When I look at you, I still wonder why!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "(She did come to congratulate me, didn't she?)",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "I didn't wait for the third refusal. I packed my suitcase, went down to the south of Stygia, and took the first boat. It was going to Elysia. I had never heard that name in my life!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "The beginnings weren't easy. But the island was tiny, and so badly organised that it only took me a few years to become its president. I was the only one who had filled in the form.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Badly organised, to say the least! And three or four years later, you hired me.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "When I heard Atlas's speech, I knew it was now or never! And the door opened, and there you were, with clay all over your shoes.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "You were right to believe in it. And you ended up making a whole island believe in it. Even me. Even Hector, one day out of three.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "happy",
             "text": "I've noticed, yes... The people in the street, our athletes, the whole team... I had a dream all to myself, and now it belongs to everyone. But without you, Phil, none of it would have happened. Thank you for staying until the end.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "I'm not sure you would have let me leave, though...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "Hmm... It may be true that I was a tiny bit bossy.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "That's an understatement, Olympe! But you did the right thing. Diana is happy, and so am I. I wouldn't trade this life for any grant.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "Thank you for everything, Phil. Truly.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "I... I had one last request...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Let me guess. A statue? A tenth verse for the anthem? You're making me Minister of Goats?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "This one, you're allowed to refuse. That's new for me, so bear with me. Would you like... to share other dreams with me, Phil?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Other dreams? Which sport, this time?!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "I... I don't think you quite understood. It's not a sport.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "What...? Oh!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "You mean... you and... me?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Are you serious?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "Do I look like I'm not?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "No! Yes... I mean, I... It's unexpected... I still have cake cream on my sleeve...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
             "text": "You only have to answer, Phil. For once, I'll wait until you've finished your sentence.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "You...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Yes, Olympe. With joy. And for once, I know exactly what I'm saying yes to.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "You see, Phil, you must always believe in your dreams! From now on, we'll believe in ours together. And tomorrow, I'll show you the plans for our house! There's a workshop for your vases. And no stairs.",
-            "background": "stadium"
+            "background": "fight_night"
         }
     ],
     "ariane_ending": [
@@ -4919,122 +4919,122 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "Ariane, are you still here? Aren't you going to join the others at the banquet?",
-            "background": "stadium",
+            "background": "fight_night",
             "music": "ariane"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "I could ask you the same question, Phil. Olympe is on her third speech. Besides, I wanted to talk to you.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "What about?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "Do you remember the interview I once offered you? The idea is still on my mind. \"Phil, the man who watched vases dry\". The whole world would want to read that!",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Ariane, I... My answer hasn't changed, I'm afraid! I'm not made for that kind of...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "I know, I was teasing you. With a tiny bit of hope, all the same.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "Mostly, I came to thank you. You led a team everyone laughed at to the top step of the podium. And you did it honestly, without a single envelope, without a single pizza. You can't imagine what that means to me.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "It seemed fairer to me. Even if we owe a lot to Narcisse, it has to be said.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "neutral",
             "text": "I'll admit it. But only here, and only tonight. If he found out, he'd have that sentence framed.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "I have always tried to be an honest journalist. Some days, at the Voice of Champions, I wondered whether it still served any purpose. Here, I never wondered again.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "You have been, Ariane. Even when it suited no one.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "happy",
             "text": "Thank you, Phil.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "embarrassed",
             "text": "I... There was something else. And I didn't take any notes, so I'm sure I'll say it badly...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Yes, Ariane?",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "embarrassed",
             "text": "When I resigned, everyone called me crazy. And yet, I've never been as happy as I am here. For a long time I looked for the reason. I investigated, you know me...",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "embarrassed",
             "text": "And every lead pointed to you. I... I like you a lot, Phil. Really a lot.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "ariane",
             "expression": "delighted",
             "text": "No, let me start again. A good journalist gets straight to the point... I love you, Phil.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "! (Say something, Phil. Anything. Just not \"thank you\".)",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Me too. I mean... I love you too, Ariane.",
-            "background": "stadium"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "For a long time, I think. I was only missing a good journalist to find it out.",
-            "background": "stadium"
+            "background": "fight_night"
         }
     ],
     "dilemma_talent_scout": [
@@ -6303,25 +6303,25 @@
             "character": "olympe",
             "expression": "happy",
             "text": "A nine-hour ceremony! The baker's car went round forty times! I cried every time!",
-            "background": "office"
+            "background": "roundabout"
         },
         {
             "character": "phil_coach",
             "expression": "sad",
             "text": "Our athletes can't feel their arms anymore, Olympe. The flags were made of wood.",
-            "background": "office"
+            "background": "roundabout"
         },
         {
             "character": "hector",
             "expression": "sad",
             "text": "The baker is asking how to get out.",
-            "background": "office"
+            "background": "roundabout"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "What a beautiful day! Here, a special grant for the team! You've earned it!",
-            "background": "office"
+            "background": "roundabout"
         }
     ],
     "dilemma_olympe_ceremony_2": [
@@ -6756,19 +6756,19 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "I brought you a gift. It's a vase. I made it myself. And it's full of chocolates, just in case.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "atlas",
             "expression": "happy",
             "text": "A handmade vase! Magnificent! The previous guest gave me a promotional pen!",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "narcisse",
             "expression": "happy",
             "text": "The committee has been talking about our sport since the starter, Phil. The starter! Even I have never done better than the cheese.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         }
     ],
     "dilemma_atlas_invitation_2": [
@@ -6776,25 +6776,25 @@
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Uh... Good evening. My name is Phil. I'm a sports coach, but originally, I came for a grant...",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "atlas",
             "expression": "happy",
             "text": "Ha! Ha ha! A grant! What a sense of humour! Go on, go on!",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "But... it's not a joke...",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "They're all laughing, Phil. They're crying with laughter. Whatever you do, don't change a thing, and tell them about the warehouse.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         }
     ],
     "dilemma_atlas_invitation_2_failure": [
@@ -6802,25 +6802,25 @@
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Before I begin, could I have some water, please, sir?",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "atlas",
             "expression": "embarrassed",
             "text": "I am Atlas, Phil. The president of the FIGHT.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "... And the bill too, if possible.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         },
         {
             "character": "narcisse",
             "expression": "disinterested",
             "text": "I've never met this man.",
-            "background": "conference_room"
+            "background": "gala_dinner"
         }
     ],
     "dilemma_atlas_invitation_3": [

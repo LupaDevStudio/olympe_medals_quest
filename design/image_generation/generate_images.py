@@ -61,6 +61,7 @@ TIMEOUT = 3600
 # Size of the generation, must be divisible by 16
 GENERATION_SIZE = {
     "background": (864, 1536),
+    "background_edit": (864, 1536),
     "room": (1216, 832),
     "icon": (1024, 1024),
     "flag": (1344, 768),
@@ -77,6 +78,7 @@ GENERATION_SIZE = {
 # Size of the images in the game
 GAME_SIZE = {
     "background": (1080, 1920),
+    "background_edit": (1080, 1920),
     "room": (1080, 720),
     "icon": (512, 512),
     "flag": (512, 296),
@@ -99,8 +101,8 @@ STYLE_OF_KIND = {
     "logo_front": "object"
 }
 TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "retouch", "expression", "full_body"]
-# Kinds made by modifying an existing image of a character
-EDIT_KINDS = ["reference", "retouch", "expression", "frame", "full_body", "ending"]
+# Kinds made by modifying an existing image
+EDIT_KINDS = ["background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
 DERIVED_KINDS = ["compose", "neutral"]
 
@@ -237,9 +239,9 @@ def load_images_dict() -> dict[str, dict]:
         kind, prompt = image["kind"], image["prompt"]
         for variable, value in data["variables"].items():
             prompt = prompt.replace("{" + variable + "}", value)
-        if kind in EDIT_KINDS:
+        if kind in EDIT_KINDS and kind != "background_edit":
             prompt += " " + data["styles"]["character"]
-        elif kind != "compose":
+        elif kind not in ("background_edit", "compose"):
             prompt = f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
         images[name] = {**image, "prompt": prompt}
 
@@ -301,6 +303,9 @@ def get_character_name(character_id: str, use_retouch: bool = True) -> str:
     """
     Get the name of the image used as a model of a character, retouched if it exists.
     """
+    # The references of the backgrounds are other backgrounds
+    if "/" in character_id:
+        return character_id
     name = f"retouches/{character_id}"
     if use_retouch and get_variants(name) != []:
         return name
@@ -655,7 +660,8 @@ def get_reference_paths(image: dict) -> list[Path]:
             get_character_name(character_id, use_retouch=image["kind"] != "retouch"))
         if path is None:
             raise SystemExit(
-                f'Generate the reference first: generate "references/{character_id}"')
+                "Generate the reference first: generate "
+                f'"{get_character_name(character_id, use_retouch=False)}"')
         list_paths.append(path)
     return list_paths
 
@@ -684,7 +690,9 @@ def generate_images(
 
     # Check the references before launching a long generation
     for name, image in ordered:
-        if any(f"references/{reference}" not in images for reference in image.get("references", [])):
+        if any(
+                get_character_name(reference, use_retouch=False) not in images
+                for reference in image.get("references", [])):
             get_reference_paths(image)
 
     for index, (name, image) in enumerate(ordered):

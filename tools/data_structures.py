@@ -35,7 +35,8 @@ from tools.path import (
     PATH_SPORTS_COMPLEX_DICT,
     PATH_ROOMS_DICT,
     PATH_EVENTS,
-    PATH_TRAITS
+    PATH_TRAITS,
+    get_background_path
 )
 from tools.basic_tools import (
     load_json_file,
@@ -1562,11 +1563,7 @@ class Room():
 
     @ property
     def image(self) -> str:
-        path_image = PATH_BACKGROUNDS + f"{self.id}.jpg"
-        # Some rooms do not have their own image
-        if not os.path.exists(path_image):
-            path_image = PATH_BACKGROUNDS + "stadium.jpg"
-        return path_image
+        return get_background_path(self.id)
 
     @ property
     def unlocked_activities(self) -> list[str]:

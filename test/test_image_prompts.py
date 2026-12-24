@@ -25,6 +25,7 @@ from PIL import (
 import test
 from design.image_generation import generate_images as kit
 from tools.constants import DIALOGS_DICT
+from tools.path import CLOSEST_BACKGROUNDS
 
 #################
 ### Functions ###
@@ -72,6 +73,31 @@ class TestImagePrompts(unittest.TestCase):
                         frame["character"], frame["character"])
                     expression = frame.get("expression", "neutral")
                     self.assertIn(f"characters/{character_id}/{expression}.png", images)
+
+    def test_backgrounds_have_a_prompt(self):
+        images = kit.load_images_dict()
+        backgrounds = {
+            frame["background"] for frames in DIALOGS_DICT["french"].values() for frame in frames}
+        for name in (backgrounds | set(CLOSEST_BACKGROUNDS)) - {"sports_complex"}:
+            self.assertTrue(
+                f"backgrounds/{name}.jpg" in images or f"backgrounds/{name}.png" in images,
+                name)
+
+    def test_modified_background(self):
+        images = kit.load_images_dict()
+        image = images["backgrounds/canteen_dark.jpg"]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                self.assertRaises(SystemExit, kit.get_reference_paths, image)
+                create_variant(folder=output, name="backgrounds/canteen.jpg", kind="background")
+                self.assertIn("canteen.jpg", kit.get_reference_paths(image)[0].parts)
+                create_variant(
+                    folder=output, name="backgrounds/canteen_dark.jpg", kind="background_edit")
+                game = output / "game"
+                kit.install_images({"backgrounds/canteen_dark.jpg": image}, folder=game)
+                with Image.open(game / "backgrounds" / "canteen_dark.jpg") as result:
+                    self.assertEqual(result.size, (1080, 1920))
 
     def test_prompts_are_complete(self):
         for name, image in kit.load_images_dict().items():

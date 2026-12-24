@@ -53,6 +53,20 @@ PATH_CATEGORIES_ICONS = PATH_ICONS + "categories/"
 PATH_CHARACTERS_IMAGES = PATH_IMAGES + "characters/"
 PATH_BACKGROUNDS = PATH_IMAGES + "backgrounds/"
 PATH_MEDALS_IMAGES = PATH_IMAGES + "medals/"
+# Images used while those of some places do not exist
+CLOSEST_BACKGROUNDS = {
+    "fight_desk": "stadium",
+    "fight_podium": "stadium",
+    "fight_banquet": "stadium",
+    "fight_night": "stadium",
+    "canteen_dark": "canteen",
+    "canteen_birthday": "canteen",
+    "gala_dinner": "conference_room",
+    "roundabout": "office",
+    "elysia_island": "office",
+    "olympe_ending": "medals",
+    "sports_3_room": "stadium"
+}
 PATH_FLAGS_IMAGES = PATH_IMAGES + "flags/"
 
 PATH_FONTS = PATH_RESOURCES + "fonts/"
@@ -79,3 +93,29 @@ PATH_TITLE_FONT = PATH_FONTS + "Oxanium-ExtraBold.ttf"
 # Path for the credits
 PATH_LICENSES_FOLDER = "licenses/"
 PATH_CREDITS = PATH_LICENSES_FOLDER + "credits.json"
+
+#################
+### Functions ###
+#################
+
+
+def get_background_path(background: str) -> str:
+    """
+    Get the path of the image of a place, or of the closest one if it does not exist.
+
+    Parameters
+    ----------
+    background : str
+        Name of the image, without extension.
+
+    Returns
+    -------
+    str
+        Path of the image.
+    """
+    for name in (background, CLOSEST_BACKGROUNDS.get(background, background)):
+        for extension in (".jpg", ".png"):
+            path = PATH_BACKGROUNDS + name + extension
+            if os.path.exists(path):
+                return path
+    return PATH_BACKGROUNDS + "stadium.jpg"

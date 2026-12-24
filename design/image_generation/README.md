@@ -66,6 +66,16 @@ python design/image_generation/generate_images.py generate "characters/*" "backg
 
 ### 3. Les décors, les icônes et les médailles
 
+Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image dans le jeu :
+
+```bash
+python design/image_generation/generate_images.py generate "backgrounds/*"
+```
+
+L'histoire se lit dans des bulles qui couvrent la moitié basse de l'écran : les prompts placent donc l'essentiel en haut de l'image. `canteen_dark` et `canteen_birthday` modifient la cantine choisie. Si vous changez de cantine, refaites-les avec `--redo`. Tant qu'un décor manque, le jeu utilise le plus proche (`CLOSEST_BACKGROUNDS` dans `tools/path.py`).
+
+Puis, pour tout le reste :
+
 ```bash
 python design/image_generation/generate_images.py generate
 ```
