@@ -127,7 +127,8 @@ class DialogScreen(OlympeScreen):
             dialog_content_list=self.dialog_content_list,
             talking_speed_dict=TALKING_SPEED_DICT,
             sound_mixer=sound_mixer,
-            music_mixer=music_mixer
+            music_mixer=music_mixer,
+            voice_volume=USER_DATA.settings["voice_volume"]
         )
 
     def post_treat_dialog_text(self):

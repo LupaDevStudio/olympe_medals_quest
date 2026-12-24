@@ -82,7 +82,13 @@
         },
         {
             "character": "atlas",
-            "text": "Je... Oui, vous avez raison ! Soyons disruptifs, et introduisons ce sport si... si populaire ! (Cassie, tu es privée de dessert jusqu'à ta majorité.)",
+            "text": "Je... Oui, vous avez raison ! Soyons disruptifs, et introduisons ce sport si... si populaire !",
+            "background": "president_speech"
+        },
+        {
+            "character": "atlas",
+            "expression": "angry",
+            "text": "Cassie, tu es privée de dessert jusqu'à ta majorité.",
             "background": "president_speech"
         },
         {

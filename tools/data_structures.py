@@ -2583,7 +2583,8 @@ class UserData():
 
     def __init__(self) -> None:
         data = load_json_file(PATH_USER_DATA)
-        self.settings = data["settings"]
+        # The volume of the voices does not exist in the old saves
+        self.settings = {"voice_volume": 0.5, **data["settings"]}
         self.tutorial = data.get("tutorial", {})
         self.seen_dialogs = data.get("seen_dialogs", [])
         self.achievements = data.get("achievements", [])

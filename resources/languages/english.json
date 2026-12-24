@@ -178,6 +178,7 @@
         "configuration": "Configuration",
         "music": "Music volume",
         "sound_effects": "Sound effects volume",
+        "voices": "Voices volume",
         "achievements": "Achievements",
         "tutorial": "Tutorial",
         "see_tutorial": "Read the tutorial",

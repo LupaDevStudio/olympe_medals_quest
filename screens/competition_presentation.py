@@ -19,13 +19,14 @@ from kivy.clock import Clock
 from lupa_libraries import (
     OlympeScreen
 )
-from lupa_libraries.dialog_generator.dialog_layout import (
-    VOICE_MIXER
+from lupa_libraries.dialog_generator.voices import (
+    TalkingText
 )
 from tools.constants import (
     TEXT,
     SHARED_DATA,
-    TALKING_SPEED
+    TALKING_SPEED,
+    USER_DATA
 )
 from tools.path import (
     PATH_BACKGROUNDS
@@ -38,6 +39,11 @@ from tools import (
     music_mixer
 )
 
+#################
+### Constants ###
+#################
+
+NARRATOR_VOICE = "atlas"
 
 #############
 ### Class ###
@@ -56,6 +62,8 @@ class CompetitionPresentationScreen(OlympeScreen):
         super().__init__(
             back_image_path=PATH_BACKGROUNDS + "stadium.jpg",
             **kw)
+        self.talking_text = TalkingText(
+            on_update=self.update_label, on_end=self.wait_next_frame)
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
@@ -78,7 +86,6 @@ class CompetitionPresentationScreen(OlympeScreen):
 
     def go_to_next_frame(self, *args):
         self.dialog_frame_counter += 1
-        self.index_scrolling_label = 0
 
         # End of the presentation
         if self.dialog_frame_counter >= len(self.dialog_content_list):
@@ -87,60 +94,17 @@ class CompetitionPresentationScreen(OlympeScreen):
         
         self.frame_text = self.dialog_content_list[self.dialog_frame_counter]
 
-        self.text_delay = 1 / TALKING_SPEED
-        self.voice_delay = self.text_delay * 2
-        Clock.schedule_once(
-            self.update_label, self.text_delay)
-        Clock.schedule_once(
-            self.update_voice, self.text_delay)
+        self.talking_text.start(
+            text=self.frame_text,
+            voice_id=NARRATOR_VOICE,
+            delay=1 / TALKING_SPEED,
+            volume=USER_DATA.settings["voice_volume"])
 
-    def update_label(self, *args):
-        self.index_scrolling_label += 1
+    def update_label(self, number_letters: int):
+        self.text = self.frame_text[:number_letters]
 
-        # Update the content of the label
-        self.text = self.frame_text[0:self.index_scrolling_label]
-
-        if self.index_scrolling_label < len(self.frame_text):
-            current_letter = self.frame_text[self.index_scrolling_label - 1]
-        else:
-            Clock.schedule_once(
-                self.go_to_next_frame, 0.8)
-            return
-        if current_letter in [".", ",", "!"]:
-            next_delay = self.text_delay * 4
-        else:
-            next_delay = self.text_delay
-
-        # End condition
-        if self.index_scrolling_label < len(self.frame_text):
-            Clock.schedule_once(
-                self.update_label, next_delay)
-
-    def update_voice(self, *_):
-        if self.index_scrolling_label < len(self.frame_text):
-            current_letter = self.frame_text[self.index_scrolling_label - 1]
-        else:
-            return
-
-        # Extract the sound
-        sound = VOICE_MIXER.musics["masculine_thoughts_medium"]
-
-        # Play the sound
-        if current_letter not in [" ", "."]:
-            if current_letter in ["a", "e", "i", "o", "u", "y"]:
-                sound.pitch = 1.
-            else:
-                sound.pitch = 0.8
-            sound.play()
-
-        if current_letter in [".", ",", "!"]:
-            next_delay = self.voice_delay * 4
-        else:
-            next_delay = self.voice_delay
-
-        if self.index_scrolling_label < len(self.frame_text):
-            Clock.schedule_once(
-                self.update_voice, next_delay)
+    def wait_next_frame(self):
+        Clock.schedule_once(self.go_to_next_frame, 0.8)
 
     def finish_presentation(self):
         # The presentation can be skipped only once
@@ -149,8 +113,7 @@ class CompetitionPresentationScreen(OlympeScreen):
         self.is_finished = True
 
         # Stop the text and the voice
-        Clock.unschedule(self.update_label)
-        Clock.unschedule(self.update_voice)
+        self.talking_text.stop()
         Clock.unschedule(self.go_to_next_frame)
 
         # Nobody to manage

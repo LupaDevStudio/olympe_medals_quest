@@ -82,7 +82,13 @@
         },
         {
             "character": "atlas",
-            "text": "I... Yes, you're right! Let us be disruptive, and introduce this sport that is so... so popular! (Cassie, no dessert for you until you come of age.)",
+            "text": "I... Yes, you're right! Let us be disruptive, and introduce this sport that is so... so popular!",
+            "background": "president_speech"
+        },
+        {
+            "character": "atlas",
+            "expression": "angry",
+            "text": "Cassie, no dessert for you until you come of age.",
             "background": "president_speech"
         },
         {

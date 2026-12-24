@@ -11,12 +11,16 @@ Check that the texts, the dialogs and the assets are consistent.
 import os
 import re
 import unittest
-from unittest import mock
 
 ### Local imports ###
 
 import test
-from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
+from lupa_libraries.dialog_generator.voices import (
+    SAMPLE_RATE,
+    create_speech,
+    get_letter_times,
+    has_voice
+)
 from tools.basic_tools import (
     load_json_file
 )
@@ -114,17 +118,37 @@ class TestContent(unittest.TestCase):
                             f"{PATH_CHARACTERS_IMAGES}{folder}/neutral.png"))
 
     def test_voices_of_all_characters(self):
-        for language, characters in CHARACTERS_DICT.items():
+        for characters in CHARACTERS_DICT.values():
             for character_id, character in characters.items():
-                layout = mock.Mock(
-                    dialog_content_list=[{"character": character_id}], dialog_frame_counter=0,
-                    dialog_text="Voice", index_scrolling_label=1, voice_delay=10,
-                    character_dict=characters)
-                for is_thinking in (False, True):
-                    with self.subTest(
-                            language=language, character=character_id, is_thinking=is_thinking):
-                        layout.is_thinking = is_thinking
-                        DialogLayout.update_voice(layout)
+                self.assertTrue(has_voice(character["voice"]), character_id)
+                self.assertEqual(
+                    character["voice"], CHARACTERS_DICT["french"][character_id]["voice"])
+
+    def test_only_phil_is_thinking(self):
+        for language, dialogs in DIALOGS_DICT.items():
+            for dialog_id, list_frames in dialogs.items():
+                for frame in list_frames:
+                    if "(" in frame.get("text", ""):
+                        with self.subTest(language=language, dialog_id=dialog_id):
+                            self.assertIn(frame["character"], ["phil", "phil_coach"])
+                            self.assertEqual(
+                                frame["text"].count("("), frame["text"].count(")"))
+
+    def test_speeches(self):
+        # All the dialogs can be said, and the voice does not last longer than the text
+        for dialogs in DIALOGS_DICT.values():
+            for list_frames in list(dialogs.values())[::8]:
+                for frame in list_frames:
+                    if "text" not in frame:
+                        continue
+                    text, delay = frame["text"], 0.03
+                    speech = create_speech(
+                        text=text, voice_id="phil", expression=frame.get("expression", ""),
+                        delay=delay)
+                    self.assertEqual(
+                        len(speech) > 0, any(letter.isalnum() for letter in text), text)
+                    self.assertLess(
+                        len(speech) / SAMPLE_RATE, get_letter_times(text, delay)[-1] + 0.4, text)
 
     def test_sports_and_activities(self):
         texts = load_json_file(PATH_LANGUAGE + "french.json")
