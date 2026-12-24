@@ -3,7 +3,7 @@
         "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
         "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed shiny eyes, natural proportions, high quality.",
-        "icon": "Pure white thick outline with a uniform line weight and rounded ends, flat vector icon, centred, filling most of the image, on a solid pure black background. Only black and white, no shading, no gradient, no frame.",
+        "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
         "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
     },
@@ -331,279 +331,279 @@
         },
         "icons/achievements.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a trophy cup with a star on it."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a trophy cup with a star on it."
         },
         "icons/activities_menu.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a clipboard with check marks and a small dumbbell in front of it."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a clipboard with check marks and a small dumbbell in front of it."
         },
         "icons/calendar.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a calendar page with two rings and small day marks.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a calendar page with two rings and small day marks.",
             "is_optional": true
         },
         "icons/delete.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a trash can with a lid."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a trash can with a lid."
         },
         "icons/detailed_view.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a list: two squares on the left, each with two horizontal lines on its right.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a list: two squares on the left, each with two horizontal lines on its right.",
             "is_optional": true
         },
         "icons/dev_mode.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a browser window containing the symbol </>.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a browser window containing the symbol </>.",
             "is_optional": true
         },
         "icons/flame.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a single solid filled flame."
+            "prompt": "Solid pictogram of a single solid filled flame."
         },
         "icons/grid_view.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of four rounded squares in a two by two grid.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: four rounded squares in a two by two grid.",
             "is_optional": true
         },
         "icons/home.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a simple house with a door.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a simple house with a door.",
             "is_optional": true
         },
         "icons/hurt.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a thick solid filled medical cross.",
+            "prompt": "Solid pictogram of a thick solid filled medical cross.",
             "is_optional": true,
             "color": "#EF5959",
             "outline": "#000000"
         },
         "icons/idea.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a light bulb with short rays."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a light bulb with short rays."
         },
         "icons/left_arrow.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a solid filled arrowhead pointing left.",
+            "prompt": "Solid pictogram of a solid filled arrowhead pointing left.",
             "is_optional": true
         },
         "icons/level_up.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a solid filled arrow pointing up with three short bars under it.",
+            "prompt": "Solid pictogram of a solid filled arrow pointing up with three short bars under it.",
             "is_optional": true
         },
         "icons/medals.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a round medal hanging from a ribbon."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a round medal hanging from a ribbon."
         },
         "icons/minus.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of one thick solid horizontal bar.",
+            "prompt": "Solid pictogram of one thick solid horizontal bar.",
             "is_optional": true
         },
         "icons/money.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a coin with a letter E with two horizontal strokes.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a coin with a letter E with two horizontal strokes.",
             "is_optional": true
         },
         "icons/objectives.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a round target with an arrow in its centre."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a round target with an arrow in its centre."
         },
         "icons/plus.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a thick solid plus sign.",
+            "prompt": "Solid pictogram of a thick solid plus sign.",
             "is_optional": true
         },
         "icons/recruit.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a magnifying glass with the bust of a person in the lens."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a magnifying glass with the bust of a person in the lens."
         },
         "icons/right_arrow.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a solid filled arrowhead pointing right.",
+            "prompt": "Solid pictogram of a solid filled arrowhead pointing right.",
             "is_optional": true
         },
         "icons/settings.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a gear wheel."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a gear wheel."
         },
         "icons/shop.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a shopping cart."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a shopping cart."
         },
         "icons/skip.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of two chevrons pointing right.",
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two chevrons pointing right.",
             "is_optional": true
         },
         "icons/sports_complex.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a modern stadium with a flag."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a modern stadium with a flag."
         },
         "icons/sports_menu.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a running athlete with speed lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a running athlete with speed lines."
         },
         "icons/team.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of three people side by side, bust view."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: three people side by side, bust view."
         },
         "icons/tutorial.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a solid filled lowercase letter i.",
+            "prompt": "Solid pictogram of a solid filled lowercase letter i.",
             "is_optional": true
         },
         "icons/categories/break.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a deck chair under a beach umbrella."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a deck chair under a beach umbrella."
         },
         "icons/categories/competition.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a winners' podium with a trophy cup above it and two stars."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a winners' podium with a trophy cup above it and two stars."
         },
         "icons/categories/job.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a briefcase with a round check badge."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a briefcase with a round check badge."
         },
         "icons/categories/others.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a clock with a small plus sign in a circle."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a clock with a small plus sign in a circle."
         },
         "icons/categories/press.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a newspaper page with a portrait and a small megaphone."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a newspaper page with a portrait and a small megaphone."
         },
         "icons/categories/secrets.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a folder with the words \"TOP SECRET\" written on it."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a folder with the words \"TOP SECRET\" written on it."
         },
         "icons/categories/sports.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a sprinting athlete with speed lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a sprinting athlete with speed lines."
         },
         "icons/categories/stats.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a heart with a heartbeat line and a dumbbell in front of it."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a heart with a heartbeat line and a dumbbell in front of it."
         },
         "icons/sports/100m.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a running shoe with speed lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a running shoe with speed lines."
         },
         "icons/sports/swim-100m.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a swimming pool ladder above two waves."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming pool ladder above two waves."
         },
         "icons/sports/dance.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a disco ball with a music note and a sparkle."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a disco ball with a music note and a sparkle."
         },
         "icons/sports/fencing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of two crossed fencing foils."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed fencing foils."
         },
         "icons/sports/javelin-throwing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a javelin planted in the ground."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a javelin planted in the ground."
         },
         "icons/sports/boxing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a boxing glove."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove."
         },
         "icons/sports/high-jump.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a high jump bar between two posts with a mattress."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a high jump bar between two posts with a mattress."
         },
         "icons/sports/gymnastics.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of two gymnastic rings hanging above a pommel horse."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two gymnastic rings hanging above a pommel horse."
         },
         "icons/sports/archery.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a bow with an arrow."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow."
         },
         "icons/sports/escalation.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a climbing wall with holds."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds."
         },
         "icons/sports/parkour.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a person jumping over a block."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person jumping over a block."
         },
         "icons/sports/cheese-rolling.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a round wheel of cheese with holes rolling down a steep hill."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a whole round wheel of cheese with a few holes, rolling down a steep slope, with two speed lines behind it."
         },
         "icons/sports/buoy-racing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a swimming ring with the head of a duck."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming ring with the head of a duck."
         },
         "icons/sports/treadmill-choregraphy.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a treadmill with two sparkles above it."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a treadmill seen from the side, with a music note above it."
         },
         "icons/sports/iron-toe.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a foot seen from the front with a big toe and two impact marks."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a foot seen from the front with a big toe and two impact marks."
         },
         "icons/sports/donuts-throwing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a ring doughnut with icing and motion lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a ring doughnut with icing and motion lines."
         },
         "icons/sports/chess-boxing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a chess rook wearing a boxing glove."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a chess rook on the left and a boxing glove on the right, side by side."
         },
         "icons/sports/hopscotch.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a hopscotch court with the numbers 1, 2, 3 and 4."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a hopscotch court with the numbers 1, 2, 3 and 4."
         },
         "icons/sports/acrobatic-cup-and-ball.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a cup-and-ball toy with the ball flying on its string."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a cup-and-ball toy with the ball flying on its string."
         },
         "icons/sports/zipline-bow.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a person hanging from a zip line, holding a bow."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow hanging from a pulley on an inclined cable."
         },
         "icons/sports/ladder-race.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a leaning ladder with speed lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a leaning ladder with speed lines."
         },
         "icons/sports/aqua-jogging.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of two legs jogging under a water line."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two legs jogging under a water line."
         },
         "icons/sports/mermaid-swimming.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a mermaid tail coming out of the waves."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a mermaid tail coming out of the waves."
         },
         "icons/sports/musical-fencing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a sword with two music notes."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a sword with two music notes."
         },
         "icons/sports/umbrella-fight.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of two crossed closed umbrellas."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed closed umbrellas."
         },
         "icons/sports/tree-throwing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a flying tree log with motion lines."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a flying tree log with motion lines."
         },
         "icons/sports/jump-boxing.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a boxing ring seen from above with an arrow pointing up."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove with a large arrow pointing up under it."
         },
         "icons/sports/slackline-gym.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a person balancing on a slack line between two posts."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person balancing on a slack line between two posts."
         },
         "icons/sports/acrobatic-bow.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a person doing a somersault above a bow."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow, surrounded by one circular arrow."
         },
         "icons/sports/arc-escalation.png": {
             "kind": "icon",
-            "prompt": "Minimalist pictogram of a climbing wall with holds and two round targets."
+            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds and two round targets."
         },
         "flags/acheron.jpg": {
             "kind": "flag",
