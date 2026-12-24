@@ -156,7 +156,7 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
         prompts["expression"].format(
             face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
             # Their colour would open the eyes which must be closed
-            eyes="" if "eyes closed" in details["face"] else f"{character['eyes']}, ",
+            eyes="" if "eyes are gently closed" in details.get("pose", "") else f"{character['eyes']}, ",
             features=character["features"]).replace("  ", " ").replace("  ", " ")
         for face in (details["face"], prompts["neutral_face"]))
     return {
@@ -1017,6 +1017,9 @@ def get_arguments() -> argparse.Namespace:
                 "With several values, the variant 1 uses the first one, etc.")
             command_parser.add_argument(
                 "--redo", action="store_true", help="remove the existing variants before")
+            command_parser.add_argument(
+                "--keep-chosen", action="store_true",
+                help="do not touch the images for which a variant was chosen")
 
     choose = commands.add_parser("choose", help="choose the variants of one or several images")
     choose.add_argument(
@@ -1059,6 +1062,9 @@ def main() -> None:
                 for name, image in images.items() if image["kind"] == "expression"}
             if images == {}:
                 raise SystemExit("The option strength is only for the expressions.")
+        if arguments.keep_chosen:
+            choices = get_choices()
+            images = {name: image for name, image in images.items() if name not in choices}
         if arguments.redo:
             if arguments.patterns == []:
                 raise SystemExit("Give the names of the images to generate again.")

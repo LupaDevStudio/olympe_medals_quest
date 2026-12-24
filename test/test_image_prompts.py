@@ -120,12 +120,28 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertEqual(kit.get_choices(), {"references/phil": 1})
 
     def test_closed_eyes(self):
-        for name, image in kit.load_images_dict().items():
-            for alternative in image.get("alternatives", []):
-                if "eyes closed" in alternative["prompt"]:
-                    self.assertEqual(alternative["strength"], 1, name)
-        prompt = kit.load_images_dict()["characters/ariane/delighted.png"]["prompt"]
-        self.assertNotIn("amber eyes", prompt)
+        # The eyes must be closed in the two prompts, or be half open in the result
+        image = kit.load_images_dict()["characters/ariane/delighted.png"]
+        for key in ("prompt", "neutral_prompt"):
+            self.assertIn("eyes are gently closed", image[key])
+            self.assertNotIn("amber eyes", image[key])
+
+    def test_keep_chosen(self):
+        arguments = [
+            "generate_images.py", "generate", "references/olympe", "references/phil",
+            "--redo", "--keep-chosen"]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output), \
+                    mock.patch.object(kit, "generate_images") as generate, \
+                    mock.patch("sys.argv", arguments):
+                for name in ("references/olympe", "references/phil"):
+                    create_variant(folder=output, name=name, kind="reference")
+                kit.choose_variant("references/olympe", 1)
+                kit.main()
+                self.assertEqual(list(generate.call_args.kwargs["images"]), ["references/phil"])
+                self.assertEqual(len(kit.get_variants("references/olympe")), 1)
+                self.assertEqual(kit.get_variants("references/phil"), [])
 
     def test_alternatives(self):
         name = "characters/olympe/happy.png"

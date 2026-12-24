@@ -39,23 +39,23 @@
             "expressions": {
                 "happy": [
                     {
-                        "face": "a joyful smile with the mouth slightly open, both eyes closed by the smile, shaped like two upward arches, raised relaxed eyebrows",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 1
+                        "face": "a small soft smile, lips closed",
+                        "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "strength": 0.5
                     },
                     {
-                        "face": "a sweet cheerful smile showing the upper teeth, both eyes closed by the smile, shaped like two upward arches, raised relaxed eyebrows",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 1
+                        "face": "a small soft smile, lips closed",
+                        "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "strength": 0.8
                     },
                     {
-                        "face": "a short soft smile, both eyes closed by the smile, shaped like two upward arches, raised relaxed eyebrows",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 1
+                        "face": "a small soft smile, lips closed",
+                        "pose": "Her eyebrows are relaxed and slightly raised. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "strength": 0.6
                     },
                     {
-                        "face": "a warm smile showing a little of the upper teeth, eyes open and bright, raised relaxed eyebrows",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "face": "a small kind smile, lips just parted",
+                        "pose": "Her eyebrows are relaxed and slightly raised. The head is slightly tilted to the side.",
                         "strength": 0.7
                     }
                 ],
@@ -64,29 +64,12 @@
                     "pose": "The chin is slightly raised.",
                     "strength": 0.6
                 },
-                "thinking": [
-                    {
-                        "face": "a curious look, eyes looking up to the side, raised relaxed eyebrows, lips closed",
-                        "gesture": "The index finger of one hand touches her chin. Her other arm stays down, out of the image.",
-                        "strength": 1
-                    },
-                    {
-                        "face": "a calm look, eyes looking up to the side, a hint of a smile",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "gesture": "One hand holds her chin with the index finger along her cheek. Her other arm stays down, out of the image.",
-                        "strength": 0.8
-                    },
-                    {
-                        "face": "a calm concentrated look, eyes looking down to the side, relaxed eyebrows",
-                        "gesture": "One hand holds the side of her glasses. Her other arm stays down, out of the image.",
-                        "strength": 0.8
-                    },
-                    {
-                        "face": "a curious look, eyes looking up, one eyebrow slightly raised, lips closed",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 0.8
-                    }
-                ],
+                "thinking": {
+                    "face": "a calm look, eyes looking up to the side, a hint of a smile",
+                    "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                    "gesture": "One hand holds her chin with the index finger along her cheek. Her other arm stays down, out of the image.",
+                    "strength": 0.8
+                },
                 "surprised": {
                     "face": "mild surprise, slightly raised eyebrows, lips just parted",
                     "strength": 0.6
@@ -102,16 +85,6 @@
                     "strength": 0.6
                 },
                 "embarrassed": [
-                    {
-                        "face": "an apologetic little smile, inner eyebrows raised, eyes looking down",
-                        "pose": "The head is slightly lowered.",
-                        "strength": 0.8
-                    },
-                    {
-                        "face": "an apologetic little smile, inner eyebrows raised, eyes looking at the viewer",
-                        "gesture": "One hand rubs the back of her neck. Her other arm stays down, out of the image.",
-                        "strength": 0.8
-                    },
                     {
                         "face": "a nervous little smile showing the teeth, inner eyebrows raised",
                         "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
@@ -147,15 +120,15 @@
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand rubs his chin."
+                    "gesture": "One hand rubs his chin. The other arm stays down, out of the image."
                 },
                 "surprised": {
                     "face": "mild surprise, raised eyebrows"
                 },
                 "embarrassed": {
-                    "face": "an awkward half smile",
+                    "face": "an awkward little smile, inner eyebrows raised",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand is behind his neck."
+                    "strength": 0.7
                 },
                 "disinterested": {
                     "face": "a deadpan unimpressed look",
@@ -192,7 +165,7 @@
                 "proud": {
                     "face": "a faint pleased smile under his moustache",
                     "pose": "The chin is slightly raised.",
-                    "gesture": "One hand holds the knot of his tie.",
+                    "gesture": "One hand holds the knot of his tie. The other arm stays down, out of the image.",
                     "strength": 0.6
                 },
                 "sad": {
@@ -207,10 +180,10 @@
                     "strength": 0.6
                 },
                 "embarrassed": {
-                    "face": "a nervous small smile",
+                    "face": "a nervous little smile, inner eyebrows raised",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand holds the knot of his tie.",
-                    "strength": 0.6
+                    "gesture": "One hand holds the knot of his tie. The other arm stays down, out of the image.",
+                    "strength": 0.7
                 },
                 "disinterested": {
                     "face": "an indifferent look, half-closed eyelids, eyes turned to the side",
@@ -238,14 +211,14 @@
                     "pose": "The head is slightly tilted to the side."
                 },
                 "delighted": {
-                    "face": "a radiant smile, both eyes closed by the smile, shaped like two upward arches",
-                    "pose": "The head is slightly tilted to the side.",
-                    "strength": 1
+                    "face": "a radiant smile, lips just parted",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. The head is slightly tilted to the side.",
+                    "strength": 0.7
                 },
                 "embarrassed": {
                     "face": "a shy smile",
                     "pose": "The head is slightly lowered.",
-                    "gesture": "One hand tucks her hair behind her ear."
+                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
                 },
                 "surprised": {
                     "face": "mild surprise, lips slightly parted"
@@ -334,7 +307,7 @@
                 "happy_wink": {
                     "face": "a playful smile, one eye closed in a wink",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand makes a V sign near her cheek.",
+                    "gesture": "One hand makes a V sign near her cheek. The other arm stays down, out of the image.",
                     "strength": 1
                 },
                 "surprised": {
@@ -351,7 +324,7 @@
                 "embarrassed": {
                     "face": "an apologetic smile",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One finger scratches her cheek."
+                    "gesture": "One finger scratches her cheek. The other arm stays down, out of the image."
                 }
             }
         },
@@ -460,9 +433,9 @@
                     "face": "an annoyed look, closed mouth"
                 },
                 "embarrassed": {
-                    "face": "a stiff awkward smile",
-                    "pose": "The head is slightly turned to the side.",
-                    "gesture": "One hand is behind his neck."
+                    "face": "a stiff nervous smile, inner eyebrows raised",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 0.7
                 }
             }
         },
@@ -487,7 +460,7 @@
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
                     "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand holds his chin."
+                    "gesture": "One hand holds his chin. The other arm stays down, out of the image."
                 }
             }
         },
@@ -508,9 +481,9 @@
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
             "expressions": {
                 "happy": {
-                    "face": "a tender closed-mouth smile, both eyes closed by the smile, shaped like two upward arches",
-                    "pose": "The head is slightly tilted to the side.",
-                    "strength": 1
+                    "face": "a small tender smile, lips closed",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. The head is slightly tilted to the side.",
+                    "strength": 0.7
                 },
                 "proud": {
                     "face": "a satisfied closed-mouth smile",
@@ -519,7 +492,7 @@
                 },
                 "angry": {
                     "face": "a severe look, closed mouth",
-                    "gesture": "One index finger is raised."
+                    "gesture": "One index finger is raised. The other arm stays down, out of the image."
                 }
             }
         },
@@ -544,7 +517,7 @@
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
                     "pose": "The head is slightly lowered.",
-                    "gesture": "One hand touches his moustache."
+                    "gesture": "One hand touches his moustache. The other arm stays down, out of the image."
                 }
             }
         }
