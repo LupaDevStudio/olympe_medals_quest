@@ -107,6 +107,8 @@ FRAME_BORDER = 14
 JPG_QUALITY = 88
 # Luminance under which an icon is transparent, and above which it is opaque
 ICON_LEVELS = (50, 190)
+# Intensity of the expressions: 0 is the neutral face, 1 is what the model does by itself
+EXPRESSION_STRENGTH = 0.65
 # Top of the head and height of the face in the references, in proportion of the image
 HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
@@ -163,12 +165,18 @@ def load_images_dict() -> dict[str, dict]:
             "prompt": f"Cutout of references/{character_id}.",
             "references": [character_id]
         }
-        for expression, text in character["expressions"].items():
+        for expression, details in character["expressions"].items():
+            # The two prompts only differ by the face, so that the gesture is not reduced
+            prompt, neutral_prompt = (
+                prompts["expression"].format(
+                    face=face, gesture=details.get("gesture", ""),
+                    features=character["features"]).replace("  ", " ")
+                for face in (details["face"], prompts["neutral_face"]))
             images[f"characters/{character_id}/{expression}.png"] = {
                 "kind": "expression",
-                "prompt": prompts["expression"].format(
-                    expression=text, personality=character["personality"],
-                    features=character["features"]),
+                "prompt": prompt,
+                "neutral_prompt": neutral_prompt,
+                "strength": details.get("strength", EXPRESSION_STRENGTH),
                 "references": [character_id]
             }
         # The secondary characters are not displayed in the credits
@@ -423,6 +431,15 @@ def prepare_edit_workflow(
     set_input(workflow, "Steps", width=width, height=height)
     set_input(workflow, "Seed", noise_seed=seed)
     set_input(workflow, "Reference 1", image=list_files[0])
+    if image.get("strength", 1) != 1:
+        # At each step, the result is mixed with the one of the same prompt with a neutral face
+        prompt = workflow[get_node_id(workflow, "Prompt")]
+        workflow[get_node_id(workflow, "Empty negative prompt")] = {
+            "class_type": "CLIPTextEncode",
+            "_meta": {"title": "Neutral prompt"},
+            "inputs": {**prompt["inputs"], "text": image["neutral_prompt"]}
+        }
+        set_input(workflow, "Guider", cfg=image["strength"])
 
     if len(list_files) > 1:
         set_input(workflow, "Reference 2", image=list_files[1])
@@ -610,12 +627,21 @@ def generate_images(
     for index, (name, image) in enumerate(ordered):
         folder = OUTPUT_FOLDER / "variants" / name
         folder.mkdir(parents=True, exist_ok=True)
-        list_paths = [folder / f"{number}.png" for number in range(1, number_variants + 1)]
+        strengths = image.get("strengths", [])
+        # With several strengths, there is one variant for each, with the same seed
+        is_comparison = len(strengths) > 1
+        list_paths = [
+            folder / f"{number}.png"
+            for number in range(1, (len(strengths) if is_comparison else number_variants) + 1)]
         missing = [path for path in list_paths if not path.exists()]
-        for position in range(0, len(missing), batch_size):
-            batch = missing[position:position + batch_size]
+        step = 1 if is_comparison else batch_size
+        for position in range(0, len(missing), step):
+            batch = missing[position:position + step]
             start = time.time()
-            seed = get_seed(name, int(batch[0].stem))
+            number = int(batch[0].stem)
+            seed = get_seed(name, 1 if is_comparison else number)
+            if strengths != []:
+                image = {**image, "strength": strengths[number - 1 if is_comparison else 0]}
             if image["kind"] in EDIT_KINDS:
                 list_files = [comfy.upload(path) for path in get_reference_paths(image)]
                 workflow = prepare_edit_workflow(image, seed, list_files, len(batch))
@@ -918,6 +944,10 @@ def get_arguments() -> argparse.Namespace:
             command_parser.add_argument(
                 "--batch", type=int, default=4, help="variants generated at the same time")
             command_parser.add_argument(
+                "--strength", type=float, nargs="+", default=[],
+                help="intensity of the expressions, from 0 (neutral) to 1 (without limit). "
+                "With several values, the variant 1 uses the first one, etc.")
+            command_parser.add_argument(
                 "--redo", action="store_true", help="remove the existing variants before")
 
     choose = commands.add_parser("choose", help="choose the variants of one or several images")
@@ -955,6 +985,12 @@ def main() -> None:
             print(f"{name} [{image['kind']}]\n    {image['prompt']}")
         print(f"{len(images)} images")
     elif arguments.command == "generate":
+        if arguments.strength != []:
+            images = {
+                name: {**image, "strengths": arguments.strength}
+                for name, image in images.items() if image["kind"] == "expression"}
+            if images == {}:
+                raise SystemExit("The option strength is only for the expressions.")
         if arguments.redo:
             if arguments.patterns == []:
                 raise SystemExit("Give the names of the images to generate again.")

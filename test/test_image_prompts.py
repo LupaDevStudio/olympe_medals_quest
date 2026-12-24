@@ -118,6 +118,36 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertEqual(len(kit.get_variants("references/phil")), 1)
                 self.assertEqual(kit.get_choices(), {"references/phil": 1})
 
+    def test_strength_of_the_expressions(self):
+        image = kit.load_images_dict()["characters/olympe/thinking.png"]
+        self.assertIn("chin", image["neutral_prompt"])
+        workflow = kit.prepare_edit_workflow({**image, "strength": 0.5}, 1, ["a.png"])
+        texts = [
+            node["inputs"]["text"] for node in workflow.values()
+            if node["class_type"] == "CLIPTextEncode"]
+        self.assertCountEqual(texts, [image["prompt"], image["neutral_prompt"]])
+        self.assertEqual(workflow[kit.get_node_id(workflow, "Guider")]["inputs"]["cfg"], 0.5)
+
+    def test_comparison_of_strengths(self):
+        name = "characters/olympe/happy.png"
+        image = {**kit.load_images_dict()[name], "strengths": [0.4, 1]}
+        comfy = mock.Mock()
+        comfy.upload.return_value = "a.png"
+        comfy.run.side_effect = lambda workflow: [Image.new("RGBA", (768, 768), "grey")]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                kit.generate_images(comfy, {name: image}, number_variants=4, batch_size=4)
+                self.assertEqual(len(kit.get_variants(name)), 2)
+        workflows = [call.args[0] for call in comfy.run.call_args_list[:2]]
+        values = [
+            (workflow[kit.get_node_id(workflow, "Guider")]["inputs"]["cfg"],
+             workflow[kit.get_node_id(workflow, "Seed")]["inputs"]["noise_seed"])
+            for workflow in workflows]
+        self.assertEqual([cfg for cfg, _ in values], [0.4, 1])
+        self.assertEqual(values[0][1], values[1][1])
+
     def test_installation(self):
         images = {
             name: image for name, image in kit.load_images_dict().items()
