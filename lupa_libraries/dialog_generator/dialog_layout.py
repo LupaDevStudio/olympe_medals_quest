@@ -301,9 +301,11 @@ class DialogLayout(RelativeLayout):
         character_id: str = current_dialog_dict["character"]
         voice_id = self.character_dict[character_id]["voice"]
 
-        # Change voice if the character is thinking
+        # Change voice if the character is thinking, all the voices do not have a sound for it
         if self.is_thinking:
-            voice_id = voice_id.replace("voice", "thoughts")
+            thoughts_id = voice_id.replace("voice", "thoughts")
+            if thoughts_id in VOICE_MIXER.musics:
+                voice_id = thoughts_id
 
         # Extract the sound
         sound = VOICE_MIXER.musics[voice_id]

@@ -11,10 +11,12 @@ Check that the texts, the dialogs and the assets are consistent.
 import os
 import re
 import unittest
+from unittest import mock
 
 ### Local imports ###
 
 import test
+from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
 from tools.basic_tools import (
     load_json_file
 )
@@ -110,6 +112,19 @@ class TestContent(unittest.TestCase):
                         folder = DICT_IMAGES.get(character, character)
                         self.assertTrue(os.path.exists(
                             f"{PATH_CHARACTERS_IMAGES}{folder}/neutral.png"))
+
+    def test_voices_of_all_characters(self):
+        for language, characters in CHARACTERS_DICT.items():
+            for character_id, character in characters.items():
+                layout = mock.Mock(
+                    dialog_content_list=[{"character": character_id}], dialog_frame_counter=0,
+                    dialog_text="Voice", index_scrolling_label=1, voice_delay=10,
+                    character_dict=characters)
+                for is_thinking in (False, True):
+                    with self.subTest(
+                            language=language, character=character_id, is_thinking=is_thinking):
+                        layout.is_thinking = is_thinking
+                        DialogLayout.update_voice(layout)
 
     def test_sports_and_activities(self):
         texts = load_json_file(PATH_LANGUAGE + "french.json")
