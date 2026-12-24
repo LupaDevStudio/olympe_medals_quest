@@ -38,7 +38,7 @@ L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans c
 
 Tout le reste des personnages en dépend. Le script part des premiers portraits du jeu, rangés dans `originals/` : il place chaque tête au même endroit et à la même taille, puis FLUX.2 klein redessine l'image en haute définition, de face et avec une expression neutre. C'est ce qui garde le style d'origine, alors qu'un prompt seul donne un dessin animé.
 
-La `description` du personnage dans `prompts.json` corrige l'original : âge, coiffure, regard. Gontran n'a pas de portrait d'origine, il est donc créé à partir de celui de Simon, pour le style.
+La `description` du personnage dans `prompts.json` corrige l'original : âge, vêtements, regard. Pour changer sa coiffure, ajoutez `changed_hairstyle`. Gontran n'a pas de portrait d'origine, il est donc créé à partir de celui de Simon, pour le style.
 
 ```bash
 python design/image_generation/generate_images.py generate "references/*"
@@ -46,7 +46,7 @@ python design/image_generation/generate_images.py sheet "references/*"
 python design/image_generation/generate_images.py choose references/olympe 3
 ```
 
-La planche des variantes est enregistrée dans `output/sheet.png`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
+La planche des variantes est enregistrée dans `output/sheet.png`. La commande `choose` accepte plusieurs images à la suite : `choose references/olympe 2 references/phil 1`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
 
 Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
 

@@ -143,13 +143,17 @@ def load_images_dict() -> dict[str, dict]:
     images: dict[str, dict] = {}
 
     for character_id, character in data["characters"].items():
+        template = prompts[
+            "new_character" if character["original"].get("is_new_character", False)
+            else "reference"]
+        changed_hairstyle = character.get("changed_hairstyle", "")
         images[f"references/{character_id}"] = {
             "kind": "reference",
             "prompt": " ".join([
-                prompts[
-                    "new_character" if character["original"].get("is_new_character", False)
-                    else "reference"].format(description=character["description"]),
-                prompts["background"]]),
+                template.format(
+                    description=character["description"],
+                    hairstyle="" if changed_hairstyle else "the same hairstyle, "),
+                changed_hairstyle, prompts["background"]]).replace("  ", " "),
             "original": character["original"]
         }
 
@@ -916,9 +920,10 @@ def get_arguments() -> argparse.Namespace:
             command_parser.add_argument(
                 "--redo", action="store_true", help="remove the existing variants before")
 
-    choose = commands.add_parser("choose", help="choose the variant of an image")
-    choose.add_argument("name")
-    choose.add_argument("number", type=int)
+    choose = commands.add_parser("choose", help="choose the variants of one or several images")
+    choose.add_argument(
+        "choices", nargs="+", metavar="NAME NUMBER",
+        help="for example references/olympe 3 references/phil 1")
     return parser.parse_args()
 
 
@@ -937,7 +942,11 @@ def main() -> None:
         print("Missing:\n- " + "\n- ".join(missing) if missing else "Everything is ready.")
         return
     if arguments.command == "choose":
-        choose_variant(name=arguments.name, number=arguments.number)
+        names, numbers = arguments.choices[::2], arguments.choices[1::2]
+        if len(names) != len(numbers) or not all(number.isdigit() for number in numbers):
+            raise SystemExit("Give a number after each name.")
+        for name, number in zip(names, numbers):
+            choose_variant(name=name, number=int(number))
         return
 
     images = select_images(patterns=arguments.patterns, use_optional=arguments.all)

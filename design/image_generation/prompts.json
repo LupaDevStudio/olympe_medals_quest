@@ -12,7 +12,7 @@
         "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
     },
     "character_prompts": {
-        "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, the same hairstyle, the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
+        "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
         "new_character": "Replace the person of this portrait with another character, drawn in exactly the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
         "background": "Plain uniform light grey background, nothing else.",
         "expression": "Change only the expression and the gesture of this character: {expression}. The character is {personality}. The expression is subtle, natural and restrained, the face keeps its exact shape and proportions. The head stays exactly at the same place and at the same size, the frame still stops at the middle of the chest. Keep {features}, and keep the same person, the same hairstyle, the same clothes, the same front view, the same drawing style and the same plain light grey background.",
@@ -118,6 +118,7 @@
         },
         "narcisse": {
             "description": "a slim pale man in his late thirties with perfectly combed glossy jet black hair, slicked back with a neat side parting, forehead uncovered, cold grey eyes, a black suit jacket, a black shirt and a black tie",
+            "changed_hairstyle": "Change the hairstyle: all the hair is combed straight back and flat with gel, with a sharp side parting. The forehead and the eyebrows are entirely uncovered, no strand falls on the face.",
             "original": {
                 "file": "narcisse.png",
                 "head": {
@@ -250,7 +251,8 @@
             }
         },
         "theresa": {
-            "description": "a small woman of about eighty with many deep wrinkles, sagging cheeks, faded ginger hair with grey streaks tied in a high bun, thin metal glasses, a black collar and a white cook's apron",
+            "description": "a small kind grandmother of about eighty with wrinkles around the eyes and the mouth, faded ginger hair of one uniform colour, thin metal glasses, a soft calm look, a black collar and a white cook's apron over a white blouse",
+            "changed_hairstyle": "Change the hairstyle: all the hair is tied in one single round bun on the top of the head.",
             "original": {
                 "file": "theresa.png",
                 "head": {
