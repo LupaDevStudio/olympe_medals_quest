@@ -30,12 +30,13 @@
                     "center": 0.56
                 }
             },
-            "features": "her thin black rectangular glasses",
+            "features": "her bright blue eyes, her thin black rectangular glasses",
             "frame_color": "#00356B",
             "frame_background": "a slate blue wood-panelled presidential office",
             "expressions": {
                 "happy": {
-                    "face": "a bright friendly smile"
+                    "face": "a bright friendly smile",
+                    "strength": 0.6
                 },
                 "proud": {
                     "face": "a confident closed-mouth smile"
@@ -52,7 +53,8 @@
                     "gesture": "Her arms are crossed."
                 },
                 "sad": {
-                    "face": "a disappointed look, eyes open and closed mouth"
+                    "face": "a disappointed look, eyes open and closed mouth",
+                    "strength": 0.6
                 },
                 "embarrassed": {
                     "face": "a shy smile with a light blush",
@@ -70,7 +72,7 @@
                     "center": 0.533
                 }
             },
-            "features": "his light stubble",
+            "features": "his brown eyes, his light stubble",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
             "expressions": {
@@ -110,32 +112,36 @@
                     "center": 0.467
                 }
             },
-            "features": "his thin moustache and his goatee",
+            "features": "his amber eyes, his thin moustache and his goatee",
             "frame_color": "#FF1E00",
             "frame_background": "a blue sky with a few white clouds",
             "expressions": {
                 "happy": {
-                    "face": "a gentle relieved smile"
+                    "face": "a gentle relieved smile",
+                    "strength": 0.8
                 },
                 "proud": {
-                    "face": "a discreet self-satisfied smile",
-                    "gesture": "One hand holds the knot of his tie."
+                    "face": "a faint pleased smile under his moustache",
+                    "gesture": "One hand holds the knot of his tie.",
+                    "strength": 0.6
                 },
                 "sad": {
                     "face": "a discouraged sad look, eyes open and closed mouth"
                 },
                 "angry": {
-                    "face": "an annoyed look, closed mouth"
+                    "face": "an angry look, lowered eyebrows, closed mouth",
+                    "strength": 0.8
                 },
                 "surprised": {
-                    "face": "a worried surprise, lips slightly parted"
+                    "face": "surprise, raised eyebrows and wide open eyes"
                 },
                 "embarrassed": {
                     "face": "a nervous small smile",
-                    "gesture": "One hand holds the knot of his tie."
+                    "gesture": "One hand holds the knot of his tie.",
+                    "strength": 0.6
                 },
                 "disinterested": {
-                    "face": "a weary bored look, closed mouth"
+                    "face": "an indifferent look, half-closed eyelids, eyes turned to the side"
                 }
             }
         },
@@ -149,7 +155,7 @@
                     "center": 0.523
                 }
             },
-            "features": "her very long hair",
+            "features": "her brown amber eyes, her very long hair",
             "frame_color": "#FF9A00",
             "frame_background": "a dark city skyline at night with lit windows",
             "expressions": {
@@ -192,7 +198,7 @@
                     "center": 0.467
                 }
             },
-            "features": "his perfectly combed slicked back hair, without a single strand out of place",
+            "features": "his cold grey eyes, his perfectly combed slicked back hair, without a single strand out of place",
             "frame_color": "#000000",
             "frame_background": "a cold white misty window",
             "expressions": {
@@ -201,7 +207,7 @@
                 },
                 "malicious": {
                     "face": "a discreet sly smirk",
-                    "gesture": "The fingertips of both hands touch in front of his chest."
+                    "gesture": "He holds his two open hands in front of his chest with only the fingertips touching, fingers straight."
                 },
                 "proud": {
                     "face": "a self-satisfied closed-mouth smile",
@@ -231,7 +237,7 @@
                     "center": 0.467
                 }
             },
-            "features": "her green earrings",
+            "features": "her green eyes, her green earrings",
             "frame_color": "#FF809B",
             "frame_background": "a plain green wall crossed by a sunbeam",
             "expressions": {
@@ -268,7 +274,7 @@
                     "center": 0.483
                 }
             },
-            "features": "his full beard",
+            "features": "his brown eyes, his full beard",
             "frame_color": "#331900",
             "frame_background": "a black art deco wall with thin golden lines",
             "expressions": {
@@ -296,7 +302,7 @@
                     "center": 0.533
                 }
             },
-            "features": "her small golden earrings",
+            "features": "her grey violet eyes, her small golden earrings",
             "frame_color": "#9B0000",
             "frame_background": "a chic café with red leather seats",
             "expressions": {
@@ -334,7 +340,7 @@
                     "center": 0.5
                 }
             },
-            "features": "the golden pin on his blazer",
+            "features": "his brown eyes, the golden pin on his blazer",
             "frame_color": "#FF5500",
             "frame_background": "a sunlit school corridor with large windows",
             "expressions": {
@@ -367,7 +373,7 @@
                     "center": 0.5
                 }
             },
-            "features": "his bald head and his grey goatee",
+            "features": "his brown eyes, his bald head and his grey goatee",
             "frame_color": "#8C8C8C",
             "frame_background": "a warm beige wall with a painting of clouds",
             "expressions": {
@@ -391,7 +397,7 @@
                     "center": 0.517
                 }
             },
-            "features": "her wrinkles, her glasses and her high bun",
+            "features": "her brown eyes, her wrinkles, her glasses and her high bun",
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
             "expressions": {
@@ -419,7 +425,7 @@
                     "center": 0.5
                 }
             },
-            "features": "his half-moon glasses and his moustache",
+            "features": "his brown eyes, his half-moon glasses and his moustache",
             "expressions": {
                 "surprised": {
                     "face": "one slightly raised eyebrow, closed mouth"

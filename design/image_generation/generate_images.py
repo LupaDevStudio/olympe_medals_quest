@@ -108,7 +108,7 @@ JPG_QUALITY = 88
 # Luminance under which an icon is transparent, and above which it is opaque
 ICON_LEVELS = (50, 190)
 # Intensity of the expressions: 0 is the neutral face, 1 is what the model does by itself
-EXPRESSION_STRENGTH = 0.65
+EXPRESSION_STRENGTH = 0.7
 # Top of the head and height of the face in the references, in proportion of the image
 HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
