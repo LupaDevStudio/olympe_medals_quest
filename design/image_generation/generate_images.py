@@ -133,6 +133,40 @@ def load_json(path: Path) -> dict | list:
         return json.load(file)
 
 
+def describe_expression(prompts: dict[str, str], character: dict, details: dict) -> dict:
+    """
+    Create the prompts of an expression.
+
+    Parameters
+    ----------
+    prompts : dict[str, str]
+        Models of the prompts of the characters.
+    character : dict
+        Description of the character.
+    details : dict
+        Face, and optionally pose, gesture and strength of the expression.
+
+    Returns
+    -------
+    dict
+        Prompts with the expression and with a neutral face, strength and presence of a pose.
+    """
+    # The two prompts only differ by the face, to not reduce the pose and the gesture
+    prompt, neutral_prompt = (
+        prompts["expression"].format(
+            face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
+            # Their colour would open the eyes which must be closed
+            eyes="" if "eyes closed" in details["face"] else f"{character['eyes']}, ",
+            features=character["features"]).replace("  ", " ").replace("  ", " ")
+        for face in (details["face"], prompts["neutral_face"]))
+    return {
+        "prompt": prompt,
+        "neutral_prompt": neutral_prompt,
+        "has_pose": "pose" in details,
+        "strength": details.get("strength", EXPRESSION_STRENGTH)
+    }
+
+
 def load_images_dict() -> dict[str, dict]:
     """
     Load the description of all the images, in the order in which they must be generated.
@@ -180,21 +214,15 @@ def load_images_dict() -> dict[str, dict]:
             "references": [character_id]
         }
         for expression, details in character["expressions"].items():
-            # The two prompts only differ by the face, to not reduce the pose and the gesture
-            prompt, neutral_prompt = (
-                prompts["expression"].format(
-                    face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
-                    # Their colour would open the eyes which must be closed
-                    eyes="" if "eyes closed" in details["face"] else f"{character['eyes']}, ",
-                    features=character["features"]).replace("  ", " ").replace("  ", " ")
-                for face in (details["face"], prompts["neutral_face"]))
+            # An expression can have several descriptions, to compare them
+            alternatives = [
+                describe_expression(prompts, character, alternative)
+                for alternative in (details if isinstance(details, list) else [details])]
             images[f"characters/{character_id}/{expression}.png"] = {
                 "kind": "expression",
-                "prompt": prompt,
-                "neutral_prompt": neutral_prompt,
-                "has_pose": "pose" in details,
-                "strength": details.get("strength", EXPRESSION_STRENGTH),
-                "references": [character_id]
+                "references": [character_id],
+                "alternatives": alternatives,
+                **alternatives[0]
             }
         # The secondary characters are not displayed in the credits
         if "frame_color" in character:
@@ -669,12 +697,16 @@ def generate_images(
             folder / f"{number}.png"
             for number in range(1, (len(strengths) if is_comparison else number_variants) + 1)]
         missing = [path for path in list_paths if not path.exists()]
-        step = 1 if is_comparison else batch_size
+        alternatives = image.get("alternatives", [])
+        step = 1 if is_comparison or len(alternatives) > 1 else batch_size
         for position in range(0, len(missing), step):
             batch = missing[position:position + step]
             start = time.time()
             number = int(batch[0].stem)
             seed = get_seed(name, 1 if is_comparison else number)
+            if len(alternatives) > 1 and not is_comparison:
+                # The variants use the descriptions in turn
+                image = {**image, **alternatives[(number - 1) % len(alternatives)]}
             if strengths != []:
                 image = {**image, "strength": strengths[number - 1 if is_comparison else 0]}
             if image["kind"] in EDIT_KINDS:

@@ -121,14 +121,33 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_closed_eyes(self):
         for name, image in kit.load_images_dict().items():
-            if image["kind"] == "expression" and "eyes closed" in image["prompt"]:
-                self.assertEqual(image["strength"], 1, name)
-        prompt = kit.load_images_dict()["characters/olympe/happy.png"]["prompt"]
-        self.assertNotIn("blue eyes", prompt)
+            for alternative in image.get("alternatives", []):
+                if "eyes closed" in alternative["prompt"]:
+                    self.assertEqual(alternative["strength"], 1, name)
+        prompt = kit.load_images_dict()["characters/ariane/delighted.png"]["prompt"]
+        self.assertNotIn("amber eyes", prompt)
+
+    def test_alternatives(self):
+        name = "characters/olympe/happy.png"
+        image = kit.load_images_dict()[name]
+        comfy = mock.Mock()
+        comfy.upload.return_value = "a.png"
+        comfy.run.side_effect = lambda workflow: [Image.new("RGBA", (768, 768), "grey")]
+        number = len(image["alternatives"])
+        self.assertGreater(number, 1)
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                kit.generate_images(comfy, {name: image}, number_variants=number, batch_size=4)
+        texts = [
+            call.args[0][kit.get_node_id(call.args[0], "Prompt")]["inputs"]["text"]
+            for call in comfy.run.call_args_list[:number]]
+        self.assertEqual(texts, [element["prompt"] for element in image["alternatives"]])
 
     def test_strength_of_the_expressions(self):
-        image = kit.load_images_dict()["characters/olympe/thinking.png"]
-        self.assertIn("chin", image["neutral_prompt"])
+        image = kit.load_images_dict()["characters/hector/proud.png"]
+        self.assertIn("tie", image["neutral_prompt"])
         workflow = kit.prepare_edit_workflow({**image, "strength": 0.5}, 1, ["a.png"])
         texts = [
             node["inputs"]["text"] for node in workflow.values()
