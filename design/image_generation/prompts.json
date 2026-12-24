@@ -2,7 +2,7 @@
     "styles": {
         "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
-        "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed eyes, natural proportions, soft even front light.",
+        "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
         "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
@@ -12,14 +12,23 @@
         "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
     },
     "character_prompts": {
-        "reference": "Character portrait for a visual novel, strictly front view, symmetrical pose. The head is straight and centred, the face looks directly at the viewer, both shoulders are level and entirely visible, arms along the body. The frame goes from just above the hair down to the middle of the chest, the head takes up a little less than half of the height of the image. Neutral expression: relaxed eyebrows, closed mouth, no smile. The character is {description}.",
+        "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, the same hairstyle, the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
+        "new_character": "Replace the person of this portrait with another character, drawn in exactly the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
         "background": "Plain uniform light grey background, nothing else.",
         "expression": "Change only the expression and the gesture of this character: {expression}. The character is {personality}. The expression is subtle, natural and restrained, the face keeps its exact shape and proportions. The head stays exactly at the same place and at the same size, the frame still stops at the middle of the chest. Keep {features}, and keep the same person, the same hairstyle, the same clothes, the same front view, the same drawing style and the same plain light grey background.",
         "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background."
     },
     "characters": {
         "olympe": {
-            "description": "a young woman with silver grey hair in a chin-length bob with bangs, bright blue eyes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "description": "an elegant adult woman with a slender anime face, a small delicate nose, silver grey hair in a chin-length bob with side-swept bangs, big bright blue eyes with long eyelashes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "original": {
+                "file": "olympe.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.673,
+                    "center": 0.56
+                }
+            },
             "features": "her thin black rectangular glasses",
             "personality": "an enthusiastic and authoritative president, always upright and confident",
             "frame_color": "#00356B",
@@ -30,12 +39,20 @@
                 "thinking": "eyes looking up to the side, lips closed, one hand holding her chin with the index finger along her cheek",
                 "surprised": "slightly raised eyebrows, eyes a little wider, lips just parted",
                 "angry": "a strict look, eyebrows only slightly lowered, closed mouth, arms crossed high on her chest",
-                "sad": "a disappointed look, eyes lowered, inner eyebrows slightly raised, closed mouth",
+                "sad": "a disappointed look, eyes half open looking down, inner eyebrows slightly raised, closed mouth",
                 "embarrassed": "a shy small smile, eyes looking away to the side, a light blush, one hand adjusting her glasses"
             }
         },
         "phil": {
-            "description": "a man in his thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with an open collar over a pale grey t-shirt",
+            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt",
+            "original": {
+                "file": "phil.png",
+                "head": {
+                    "top": 0.09,
+                    "chin": 0.74,
+                    "center": 0.533
+                }
+            },
             "features": "his light stubble",
             "personality": "a kind and ironic man, tired but patient, never theatrical",
             "frame_color": "#004A0A",
@@ -51,15 +68,23 @@
             }
         },
         "hector": {
-            "description": "a man in his thirties with wild bright orange hair, amber eyes, a small goatee, a dark navy suit, a white shirt and a golden yellow tie",
-            "features": "his goatee",
+            "description": "a man of about forty with wild bright orange hair, amber eyes, a thin moustache and a small goatee, tired eyes, a dark navy suit, a white shirt and a golden yellow tie",
+            "original": {
+                "file": "hector.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.8,
+                    "center": 0.467
+                }
+            },
+            "features": "his thin moustache and his goatee",
             "personality": "a depressive and nervous minister, always expecting the worst",
             "frame_color": "#FF1E00",
             "frame_background": "a blue sky with a few white clouds",
             "expressions": {
-                "happy": "a small surprised smile, as if he was not used to it, slightly raised eyebrows",
+                "happy": "a shy but visible smile, as if he was not used to it, slightly raised eyebrows, soft eyes",
                 "proud": "a small smug closed-mouth smile, one hand holding the knot of his tie",
-                "sad": "a gloomy face, inner eyebrows raised, eyes looking down, mouth corners slightly down, shoulders lowered",
+                "sad": "a gloomy worried face, sad eyebrows rising towards the middle of the forehead, tired eyes half open looking down, mouth corners slightly down, shoulders lowered",
                 "angry": "eyebrows slightly lowered, mouth slightly open as if he was complaining, one index finger raised",
                 "surprised": "eyebrows raised, eyes a little wide, lips parted, one hand on his chest",
                 "embarrassed": "a forced tiny smile, eyes looking away, one drop of sweat on the temple, one hand loosening his collar",
@@ -67,7 +92,15 @@
             }
         },
         "ariane": {
-            "description": "a young woman with very long golden blond hair, amber eyes, a black shirt with an open collar under a dark coat",
+            "description": "a graceful adult woman with a slender anime face, a small delicate nose, very long golden blond hair parted in the middle, big brown amber eyes, small earrings, a black shirt with an open collar under a camel coat",
+            "original": {
+                "file": "ariane.png",
+                "head": {
+                    "top": 0.083,
+                    "chin": 0.747,
+                    "center": 0.523
+                }
+            },
             "features": "her very long hair",
             "personality": "an elegant, honest and gentle journalist",
             "frame_color": "#FF9A00",
@@ -84,8 +117,16 @@
             }
         },
         "narcisse": {
-            "description": "a slim pale man with tousled jet black hair falling over his eyes, cold grey eyes, a black shirt and a black tie",
-            "features": "the strands of hair falling over his eyes",
+            "description": "a slim pale man in his late thirties with perfectly combed glossy jet black hair, slicked back with a neat side parting, forehead uncovered, cold grey eyes, a black suit jacket, a black shirt and a black tie",
+            "original": {
+                "file": "narcisse.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.783,
+                    "center": 0.467
+                }
+            },
+            "features": "his perfectly combed slicked back hair, without a single strand out of place",
             "personality": "a vain, cold and controlled lawyer who never loses his composure",
             "frame_color": "#000000",
             "frame_background": "a cold white misty window",
@@ -100,7 +141,15 @@
             }
         },
         "diana": {
-            "description": "a young woman with fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck",
+            "description": "a cheerful young adult woman with a soft anime face, a small nose, fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck",
+            "original": {
+                "file": "diana.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.69,
+                    "center": 0.467
+                }
+            },
             "features": "her green earrings",
             "personality": "a cheerful and spontaneous young doctor, the most expressive of the team",
             "frame_color": "#FF809B",
@@ -115,7 +164,15 @@
             }
         },
         "atlas": {
-            "description": "a tall man in his forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie",
+            "description": "a tall man in his late forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie",
+            "original": {
+                "file": "atlas.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.817,
+                    "center": 0.483
+                }
+            },
             "features": "his full beard",
             "personality": "a charismatic and solemn president, a great orator",
             "frame_color": "#331900",
@@ -128,7 +185,15 @@
             }
         },
         "daphne": {
-            "description": "a young woman with platinum blond hair in a shoulder-length bob with side-swept bangs, grey violet eyes, small golden earrings, a white shirt with a red jacket on her shoulders",
+            "description": "a cold and haughty adult woman with a slender anime face, a small nose, platinum blond hair in a sharp shoulder-length bob with side-swept bangs, narrowed grey violet eyes with long eyelashes, a hard piercing look, thin arched eyebrows, a pointed chin, small golden earrings, a white shirt with a red jacket on her shoulders",
+            "original": {
+                "file": "daphne.png",
+                "head": {
+                    "top": 0.08,
+                    "chin": 0.743,
+                    "center": 0.533
+                }
+            },
             "features": "her small golden earrings",
             "personality": "a haughty and refined adviser, whose kindness is always fake",
             "frame_color": "#9B0000",
@@ -145,6 +210,14 @@
         },
         "midas": {
             "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie",
+            "original": {
+                "file": "midas.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.75,
+                    "center": 0.5
+                }
+            },
             "features": "the golden pin on his blazer",
             "personality": "a scheming coach, talkative and theatrical like a bad salesman",
             "frame_color": "#FF5500",
@@ -159,6 +232,14 @@
         },
         "simon": {
             "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt",
+            "original": {
+                "file": "simon.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.5
+                }
+            },
             "features": "his bald head and his grey goatee",
             "personality": "a gruff man of few words, almost expressionless",
             "frame_color": "#8C8C8C",
@@ -169,8 +250,16 @@
             }
         },
         "theresa": {
-            "description": "an elderly woman with ginger hair tied in a high bun, round thin glasses, wrinkles around the eyes, a black collar and a white cook's apron",
-            "features": "her round glasses and her high bun",
+            "description": "a small woman of about eighty with many deep wrinkles, sagging cheeks, faded ginger hair with grey streaks tied in a high bun, thin metal glasses, a black collar and a white cook's apron",
+            "original": {
+                "file": "theresa.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.517
+                }
+            },
+            "features": "her wrinkles, her glasses and her high bun",
             "personality": "a warm grandmother with a strong temper",
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
@@ -182,6 +271,15 @@
         },
         "clerk": {
             "description": "an office clerk in his sixties with thin grey hair combed over his bald head, half-moon glasses at the tip of his nose, a thick grey moustache, a dull green cardigan over a white shirt and a brown bow tie",
+            "original": {
+                "file": "simon.png",
+                "is_new_character": true,
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.5
+                }
+            },
             "features": "his half-moon glasses and his moustache",
             "personality": "a placid civil servant that nothing can move",
             "expressions": {

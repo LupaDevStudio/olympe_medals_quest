@@ -85,12 +85,46 @@ class TestImagePrompts(unittest.TestCase):
                     if isinstance(value, list):
                         self.assertIn(value[0], workflow)
 
+    def test_references_have_the_same_framing(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        for character_id, character in characters.items():
+            base = kit.create_base(character["original"])
+            self.assertEqual(base.size, kit.GENERATION_SIZE["reference"], character_id)
+            # The clothes go down to the bottom, and nothing touches the top
+            self.assertNotEqual(
+                base.getpixel((base.width // 2, base.height - 1)), base.getpixel((0, 0)))
+            self.assertEqual(base.getpixel((base.width // 2, 20)), base.getpixel((0, 0)))
+
+    def test_alignment(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        for character_id in ("olympe", "simon"):
+            reference = kit.create_base(characters[character_id]["original"])
+            moved = kit.transform_image(reference, 0.85, 0.03, -0.02)
+            zoom, _, _ = kit.find_alignment(reference, moved)
+            self.assertAlmostEqual(zoom, 1 / 0.85, delta=0.02)
+            aligned = kit.align_image(reference, moved)
+            self.assertLess(
+                abs(kit.find_alignment(reference, aligned)[0] - 1), 0.011)
+
+    def test_redo(self):
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                for name in ("references/olympe", "references/phil"):
+                    create_variant(folder=output, name=name, kind="reference")
+                    kit.choose_variant(name, 1)
+                kit.remove_variants({"references/olympe": {}})
+                self.assertEqual(kit.get_variants("references/olympe"), [])
+                self.assertEqual(len(kit.get_variants("references/phil")), 1)
+                self.assertEqual(kit.get_choices(), {"references/phil": 1})
+
     def test_installation(self):
         images = {
             name: image for name, image in kit.load_images_dict().items()
             if name in (
                 "adaptative_logo_back.png", "adaptative_logo_front.png", "logo.png",
-                "references/olympe", "characters/olympe/neutral.png", "characters/olympe/happy.png", "characters/full_olympe.png", "opening.jpg",
+                "references/olympe", "characters/olympe/neutral.png",
+                "characters/olympe/happy.png", "characters/full_olympe.png", "opening.jpg",
                 "characters/frame_olympe.jpg", "backgrounds/stadium.jpg", "icons/hurt.png",
                 "backgrounds/speed_room.jpg", "medals/gold.png", "flags/noxia.jpg")}
         with tempfile.TemporaryDirectory() as temporary_folder:

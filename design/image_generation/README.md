@@ -8,8 +8,8 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Références des personnages, décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien un cadrage imposé |
-| Expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
+| Décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
+| Références des personnages, expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
 Le modèle et son encodeur de texte tiennent ensemble dans 16 Go de VRAM. C'est ce qui évite de les recharger à chaque image. Tous ont une licence Apache 2.0 ou MIT, qui permet un usage commercial. À éviter pour ce jeu : Qwen-Image 2.1 et FLUX.2 klein 9B ou dev, dont les licences limitent l'usage commercial.
@@ -36,7 +36,9 @@ L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans c
 
 ### 1. Les références des personnages
 
-Tout le reste des personnages en dépend. Elles ont toutes le même cadrage : de face, tête au centre, épaules visibles, expression neutre. Seule la description du personnage change dans le prompt.
+Tout le reste des personnages en dépend. Le script part des premiers portraits du jeu, rangés dans `originals/` : il place chaque tête au même endroit et à la même taille, puis FLUX.2 klein redessine l'image en haute définition, de face et avec une expression neutre. C'est ce qui garde le style d'origine, alors qu'un prompt seul donne un dessin animé.
+
+La `description` du personnage dans `prompts.json` corrige l'original : âge, coiffure, regard. Gontran n'a pas de portrait d'origine, il est donc créé à partir de celui de Simon, pour le style.
 
 ```bash
 python design/image_generation/generate_images.py generate "references/*"
@@ -46,7 +48,7 @@ python design/image_generation/generate_images.py choose references/olympe 3
 
 La planche des variantes est enregistrée dans `output/sheet.png`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
 
-Si vous changez de référence après coup, supprimez les expressions déjà générées du personnage dans `output/variants/characters`.
+Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
 
 ### 2. Les expressions, les cadres et les scènes à plusieurs
 
@@ -73,8 +75,10 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 ## Réglages
 
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.
-- **Refaire une image** : supprimez son dossier dans `output/variants`, ou demandez plus de variantes avec `--variants 8`. Les variantes existantes sont conservées.
+- **Refaire une image** : ajoutez `--redo` à la commande `generate`, qui supprime d'abord les anciennes variantes, ou demandez plus de variantes avec `--variants 8`. Sans `--redo`, les variantes existantes sont conservées.
 - **Expressions** : chaque personnage a les siennes dans `characters`, avec son caractère (`personality`) et ses gestes. Si une expression est trop forte, retirez les mots d'intensité et décrivez un seul élément du visage. Le jeu utilise l'expression la plus proche quand une image manque.
+- **Cadrage des expressions** : le modèle recule souvent un peu quand les bras sont visibles. Le script compare chaque expression à sa référence, puis remet la tête à la même place et à la même taille.
+- **Nouveau personnage** : sans portrait de départ, mettez `"is_new_character": true` dans `original` et indiquez le portrait dont il doit reprendre le style.
 - **Vitesse** : les variantes d'une même image sont calculées en un seul lot (`--batch 4` par défaut), et les expressions en 768 x 768. Pour aller encore plus vite pendant les essais, demandez une seule variante avec `--variants 1`.
 - **Mémoire insuffisante** : essayez `--batch 2` ou `--batch 1`, surtout pour les décors.
 - **Utilisation à la main** : les fichiers de `workflows/` peuvent être glissés dans la fenêtre de ComfyUI.

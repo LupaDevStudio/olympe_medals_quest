@@ -18,6 +18,7 @@ Usage, from the root folder of the project, with ComfyUI opened:
 import argparse
 import fnmatch
 import io
+import itertools
 import json
 import shutil
 import time
@@ -32,10 +33,12 @@ from pathlib import Path
 
 from PIL import (
     Image,
+    ImageChops,
     ImageDraw,
     ImageFilter,
     ImageFont,
-    ImageOps
+    ImageOps,
+    ImageStat
 )
 
 #################
@@ -48,6 +51,8 @@ IMAGES_FOLDER = PROJECT_FOLDER / "resources" / "images"
 FONT_PATH = PROJECT_FOLDER / "resources" / "fonts" / "Oxanium-Bold.ttf"
 WORKFLOWS_FOLDER = FOLDER / "workflows"
 OUTPUT_FOLDER = FOLDER / "output"
+# First portraits of the characters, giving their style and their face to the references
+ORIGINALS_FOLDER = FOLDER / "originals"
 
 DEFAULT_SERVER = "http://127.0.0.1:8188"
 # Maximum time to wait for one image, in seconds
@@ -90,12 +95,11 @@ STYLE_OF_KIND = {
     "flag": "flag",
     "cutout": "object",
     "square": "",
-    "reference": "character",
     "logo_front": "object"
 }
 TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "expression", "full_body"]
-# Kinds made by modifying the reference of a character
-EDIT_KINDS = ["expression", "frame", "full_body", "ending"]
+# Kinds made by modifying an existing image of a character
+EDIT_KINDS = ["reference", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
 DERIVED_KINDS = ["compose", "neutral"]
 
@@ -103,6 +107,14 @@ FRAME_BORDER = 14
 JPG_QUALITY = 88
 # Luminance under which an icon is transparent, and above which it is opaque
 ICON_LEVELS = (50, 190)
+# Top of the head and height of the face in the references, in proportion of the image
+HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
+BACKGROUND_COLOR = "#D3D3D3"
+# Size of the images compared to align an expression with its reference
+ALIGNMENT_SIZE = 96
+# Part of the image containing the head, starting from the top
+ALIGNMENT_HEAD = 0.6
+ALIGNMENT_ZOOMS = (0.8, 1.35)
 # Part of the image filled by the medal of the adaptive logo
 LOGO_FRONT_RATIO = 0.55
 
@@ -134,8 +146,11 @@ def load_images_dict() -> dict[str, dict]:
         images[f"references/{character_id}"] = {
             "kind": "reference",
             "prompt": " ".join([
-                prompts["reference"].format(description=character["description"]),
-                data["styles"]["character"], prompts["background"]])
+                prompts[
+                    "new_character" if character["original"].get("is_new_character", False)
+                    else "reference"].format(description=character["description"]),
+                prompts["background"]]),
+            "original": character["original"]
         }
 
     for character_id, character in data["characters"].items():
@@ -236,6 +251,18 @@ def choose_variant(name: str, number: int) -> None:
     choices[name] = number
     with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
         json.dump(choices, file, indent=4)
+
+
+def remove_variants(images: dict[str, dict]) -> None:
+    """
+    Remove the variants of the images and their choice, to generate them again.
+    """
+    choices = {name: number for name, number in get_choices().items() if name not in images}
+    for name in images:
+        shutil.rmtree(OUTPUT_FOLDER / "variants" / name, ignore_errors=True)
+    if (OUTPUT_FOLDER / "choices.json").exists():
+        with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
+            json.dump(choices, file, indent=4)
 
 ###############
 ### ComfyUI ###
@@ -406,6 +433,125 @@ def prepare_edit_workflow(
             del workflow[get_node_id(workflow, title)]
     return workflow
 
+#################
+### Alignment ###
+#################
+
+
+def create_base(original: dict) -> Image.Image:
+    """
+    Place the original portrait of a character with the framing common to all the references.
+
+    Parameters
+    ----------
+    original : dict
+        File of the portrait and position of the head in it, in proportion of its size.
+
+    Returns
+    -------
+    Image.Image
+        Image to redraw, with the bottom of the clothes extended to fill it.
+    """
+    width, height = GENERATION_SIZE["reference"]
+    portrait = Image.open(ORIGINALS_FOLDER / original["file"]).convert("RGBA")
+    head = original["head"]
+    scale = HEAD_HEIGHT * height / ((head["chin"] - head["top"]) * portrait.height)
+    # The last lines are often half transparent
+    portrait = portrait.crop((0, 0, portrait.width, portrait.height - 2))
+    flat = Image.new("RGB", portrait.size, BACKGROUND_COLOR)
+    flat.paste(portrait, (0, 0), portrait)
+    flat = flat.resize(
+        (round(flat.width * scale), round(flat.height * scale)), Image.Resampling.LANCZOS)
+
+    base = Image.new("RGB", (width, height), BACKGROUND_COLOR)
+    left = round(width / 2 - head["center"] * flat.width)
+    top = round(HEAD_TOP * height - head["top"] * flat.height)
+    base.paste(flat, (left, top))
+    return extend_bottom(base, top + flat.height)
+
+
+def extend_bottom(image: Image.Image, bottom: int) -> Image.Image:
+    """
+    Repeat the last line of the content down to the bottom of the image.
+    """
+    if bottom < image.height:
+        line = image.crop((0, bottom - 1, image.width, bottom))
+        image.paste(line.resize((image.width, image.height - bottom)), (0, bottom))
+    return image
+
+
+def transform_image(image: Image.Image, zoom: float, x: float, y: float) -> Image.Image:
+    """
+    Zoom on the head and move the image, in proportion of its size.
+    """
+    width, height = image.size
+    center_x, center_y = width / 2, HEAD_TOP * height + HEAD_HEIGHT * height / 2
+    return image.transform(
+        image.size, Image.Transform.AFFINE, (
+            1 / zoom, 0, center_x - (center_x + x * width) / zoom,
+            0, 1 / zoom, center_y - (center_y + y * height) / zoom),
+        Image.Resampling.BICUBIC, fillcolor=image.getpixel((1, 1)))
+
+
+def find_alignment(reference: Image.Image, image: Image.Image) -> tuple[float, float, float]:
+    """
+    Find how to move an image to put the head at the same place as in the reference.
+
+    The model often moves back a little when the arms are visible, for example if they are crossed.
+
+    Parameters
+    ----------
+    reference : Image.Image
+        Reference of the character, on a plain background.
+    image : Image.Image
+        Expression of the same character.
+
+    Returns
+    -------
+    tuple[float, float, float]
+        Zoom, horizontal and vertical movements.
+    """
+    size = (ALIGNMENT_SIZE, ALIGNMENT_SIZE)
+    small_reference, small_image = (
+        element.convert("RGB").resize(size, Image.Resampling.BOX)
+        for element in (reference, image))
+    # The background counts less than the character, and the body does not count
+    background = Image.new("RGB", size, small_reference.getpixel((1, 1)))
+    mask = ImageChops.difference(small_reference, background).convert("L").point(
+        lambda value: 255 if value > 12 else 40)
+    mask.paste(0, (0, round(ALIGNMENT_HEAD * size[1]), *size))
+
+    def get_difference(alignment: tuple[float, float, float]) -> float:
+        moved = transform_image(small_image, *alignment)
+        return sum(ImageStat.Stat(ImageChops.difference(small_reference, moved), mask).mean)
+
+    best = (1., 0., 0.)
+    best_difference = get_difference(best)
+    for zoom_step, move_step in ((0.04, 0.03), (0.02, 0.015), (0.01, 0.008), (0.005, 0.004)):
+        is_improved = True
+        while is_improved:
+            is_improved = False
+            zoom, x, y = best
+            for i, j, k in itertools.product((-1, 0, 1), repeat=3):
+                candidate = (zoom + i * zoom_step, x + j * move_step, y + k * move_step)
+                if not ALIGNMENT_ZOOMS[0] <= candidate[0] <= ALIGNMENT_ZOOMS[1]:
+                    continue
+                difference = get_difference(candidate)
+                if difference < best_difference - 1e-6:
+                    best, best_difference, is_improved = candidate, difference, True
+    return best
+
+
+def align_image(reference: Image.Image, image: Image.Image) -> Image.Image:
+    """
+    Put the head at the same place and at the same size as in the reference.
+    """
+    zoom, x, y = find_alignment(reference, image)
+    result = transform_image(image, zoom, x, y)
+    center_y = (HEAD_TOP + HEAD_HEIGHT / 2) * image.height
+    bottom = int(center_y + y * image.height + (image.height - center_y) * zoom) - 2
+    return extend_bottom(result, bottom)
+
 ##################
 ### Generation ###
 ##################
@@ -415,6 +561,11 @@ def get_reference_paths(image: dict) -> list[Path]:
     """
     Get the images modified to create the given one.
     """
+    if image["kind"] == "reference":
+        path = OUTPUT_FOLDER / "bases" / f"{Path(image['original']['file']).stem}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        create_base(image["original"]).save(path)
+        return [path]
     list_paths = []
     for character_id in image["references"]:
         path = get_chosen_variant(f"references/{character_id}")
@@ -467,7 +618,11 @@ def generate_images(
             else:
                 workflow = prepare_text_workflow(image, seed, len(batch))
             for path, result in zip(batch, comfy.run(workflow)):
-                result.convert("RGB").save(path)
+                result = result.convert("RGB")
+                if image["kind"] == "expression":
+                    with Image.open(get_reference_paths(image)[0]) as reference:
+                        result = align_image(reference, result)
+                result.save(path)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "
                 f"{(time.time() - start) / len(batch):.0f} s per image", flush=True)
@@ -758,6 +913,8 @@ def get_arguments() -> argparse.Namespace:
             command_parser.add_argument("--variants", type=int, default=4)
             command_parser.add_argument(
                 "--batch", type=int, default=4, help="variants generated at the same time")
+            command_parser.add_argument(
+                "--redo", action="store_true", help="remove the existing variants before")
 
     choose = commands.add_parser("choose", help="choose the variant of an image")
     choose.add_argument("name")
@@ -789,6 +946,10 @@ def main() -> None:
             print(f"{name} [{image['kind']}]\n    {image['prompt']}")
         print(f"{len(images)} images")
     elif arguments.command == "generate":
+        if arguments.redo:
+            if arguments.patterns == []:
+                raise SystemExit("Give the names of the images to generate again.")
+            remove_variants(images)
         generate_images(
             comfy=comfy, images=images, number_variants=arguments.variants,
             batch_size=arguments.batch)
