@@ -65,8 +65,13 @@
         "voice": "masculine_voice_heavy"
     },
     "clerk": {
-        "name": "Gontran",
+        "name": "Argus",
         "title": "Agent du guichet 12",
         "voice": "masculine_voice_medium"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspecteur de la Fédération mondiale des haltères",
+        "voice": "masculine_voice_heavy"
     }
 }

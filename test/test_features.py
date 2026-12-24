@@ -23,6 +23,8 @@ from tools.constants import (
 from tools.data_structures import (
     Athlete,
     Game,
+    Medal,
+    SPORTS,
     TRAITS
 )
 from tools.dilemmas import (
@@ -290,7 +292,7 @@ class TestStory(unittest.TestCase):
     def test_arc_of_hesperia(self):
         rd.seed(9)
         game = prepare_game(year=8)
-        game.unlocked_characters += ["simon"]
+        game.unlocked_characters += ["simon", "theresa"]
         list_seen = []
         for year in range(8, 14):
             for trimester in range(1, 5):
@@ -301,6 +303,7 @@ class TestStory(unittest.TestCase):
                     finish_dialog(GAME=game, dialog_code=dialog_code)
         for expected in [
                 ("hector_hesperia", 8, 3), ("olympe_contract", 9, 4), ("hector_inspector", 10, 4),
+                ("diana_birthday", 11, 2),
                 ("midas_hotel", 12, 3), ("narcisse_offer", 13, 2)]:
             self.assertIn(expected, list_seen)
         # The desk is only discovered during the first FIGHT
@@ -313,6 +316,20 @@ class TestStory(unittest.TestCase):
         self.assertLess(
             game.notifications_list.index("olympe_fight"),
             game.notifications_list.index("clerk_inscription"))
+
+    def test_pottery_is_sold_after_the_first_medal(self):
+        game = prepare_game(year=8)
+        game.trimester = 4
+        game.unlocked_characters += ["diana"]
+        update_notifications(GAME=game)
+        self.assertNotIn("phil_pottery", game.notifications_list)
+        category_2 = next(
+            sport_id for sport_id, sport in SPORTS.items() if sport.category == 2)
+        game.medals.append(Medal({"type_medal": "bronze", "edition": 2, "sport_id": category_2}))
+        update_notifications(GAME=game)
+        self.assertLess(
+            game.notifications_list.index("olympe_medal_2_gold"),
+            game.notifications_list.index("phil_pottery"))
 
     def test_savings_of_theresa(self):
         game = prepare_game()

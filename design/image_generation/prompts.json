@@ -508,6 +508,30 @@
                     "gesture": "One hand touches his moustache. The other arm stays down, out of the image."
                 }
             }
+        },
+        "inspector": {
+            "description": "a man in his thirties in a clumsy disguise: a brown felt hat pulled down on dark wavy hair, round black sunglasses hiding his eyes, a thick fake dark moustache slightly crooked, a grey raincoat, a white shirt and a brown tie",
+            "original": {
+                "file": "midas.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.75,
+                    "center": 0.5
+                },
+                "is_new_character": true
+            },
+            "eyes": "round black sunglasses",
+            "features": "a brown felt hat and a thick crooked fake moustache",
+            "expressions": {
+                "happy": {
+                    "face": "a satisfied smile under the moustache",
+                    "strength": 0.7
+                },
+                "surprised": {
+                    "face": "mild surprise, raised eyebrows, lips just parted",
+                    "strength": 0.7
+                }
+            }
         }
     },
     "images": {

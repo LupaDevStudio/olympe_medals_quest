@@ -65,8 +65,13 @@
         "voice": "masculine_voice_heavy"
     },
     "clerk": {
-        "name": "Gordon",
+        "name": "Argus",
         "title": "Clerk at desk 12",
         "voice": "masculine_voice_medium"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspector of the World Dumbbell Federation",
+        "voice": "masculine_voice_heavy"
     }
 }

@@ -371,12 +371,27 @@
                     1
                 ],
                 "unlocked_characters": [
-                    "diana"
+                    "narcisse"
                 ]
             },
             "effects": {
                 "rivals_malus": 0.05
             }
+        },
+        "diana_birthday": {
+            "year": 11,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "diana",
+                    "narcisse",
+                    "ariane",
+                    "simon",
+                    "theresa"
+                ]
+            },
+            "effects": {}
         },
         "narcisse_sponsors": {
             "year": 12,
@@ -404,10 +419,7 @@
                     "ariane"
                 ]
             },
-            "effects": {
-                "fatigue": -0.1,
-                "rivals_malus": 0.03
-            }
+            "effects": {}
         },
         "narcisse_offer": {
             "year": 13,
@@ -561,6 +573,18 @@
                     "official_sports"
                 ]
             }
+        },
+        "phil_pottery": {
+            "year": 8,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "olympe_medal_2_gold",
+                "unlocked_characters": [
+                    "diana"
+                ]
+            },
+            "effects": {}
         },
         "olympe_medal_3_silver": {
             "year": 8,

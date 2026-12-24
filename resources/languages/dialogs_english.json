@@ -1561,7 +1561,7 @@
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Olympe sent a doctor early this morning. Rather young, that doctor. With pink hair. They're supposed to come back together later today. But I have very little hope...",
+            "text": "Olympe sent a doctor early this morning. I didn't see them, I had locked myself in the broom cupboard. As a precaution. They slipped a note under the door: \"Six months. Drink water!\" With a little smiling germ. They're supposed to come back later today. But I have very little hope...",
             "background": "sports_complex"
         }
     ],
@@ -1569,7 +1569,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Pink hair... Diana!",
+            "text": "(A doctor who draws smiling germs... We're in good hands.) Hello, doctor, I'm... Diana?!",
             "background": "sports_complex"
         },
         {
@@ -1864,14 +1864,14 @@
         },
         {
             "character": "narcisse",
-            "expression": "malicious",
-            "text": "Daphne. As helpful as ever. The last document you \"handed in\" for me was my final dissertation. It got the top grade. With your name on it.",
+            "expression": "neutral",
+            "text": "Daphne. As helpful as ever.",
             "background": "stadium"
         },
         {
             "character": "daphne",
-            "expression": "proud",
-            "text": "A very fine dissertation. I'm still proud of it.",
+            "expression": "happy",
+            "text": "And you, as suspicious as ever. What a... delightful surprise.",
             "background": "stadium"
         },
         {
@@ -1881,9 +1881,21 @@
             "background": "stadium"
         },
         {
+            "character": "daphne",
+            "expression": "disinterested",
+            "text": "Oh, hardly.",
+            "background": "stadium"
+        },
+        {
             "character": "narcisse",
-            "expression": "neutral",
-            "text": "Same law school, same year. She came first. I came out suspicious. Do read your form again, Phil. She had time to fill it in while paying you compliments.",
+            "expression": "disinterested",
+            "text": "Barely. Do read your form again, Phil.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Barely? They look like two cats in front of the same armchair.) My form? Let's see...",
             "background": "stadium"
         },
         {
@@ -1933,6 +1945,12 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Congratulations, Phil. People only sabotage those they're afraid of.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(I'll ask him some other day how he knows her. A day when he doesn't have that look on his face.)",
             "background": "stadium"
         }
     ],
@@ -2343,6 +2361,72 @@
         },
         {
             "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Narcisse. This time, you're not getting out of it. How do you know Daphne?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "I told you. Barely.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "She slammed the door screaming your first name. Nobody screams the first name of someone they \"barely\" know.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "... Very well. We studied law together. Same school, same year, same table in the library.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "sad",
+            "text": "The day our dissertations were due, I was running a terrible fever. She offered to hand mine in along with hers. \"Between friends...\"",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Just like our form!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Exactly like your form. My dissertation got the best grade in the school. With her name on it.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "And you?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "I wrote another one the following year. On document theft. It's still a reference.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "I'm sorry, Narcisse.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Don't be. She came out first, and I came out suspicious. But today, she's the one who signed without reading.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
             "expression": "happy",
             "text": "(He may be a vampire. But he's our vampire.)",
             "background": "office"
@@ -2413,139 +2497,326 @@
             "background": "sports_complex"
         },
         {
-            "character": "midas",
+            "character": "inspector",
             "expression": "neutral",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "Inspector Dimas, pleased to meet you. I'm here to count your dumbbells. And to take pictures of your training schedules. For the dumbbells.",
+            "text": "Inspector Dimas, pleased to meet you. Just a routine visit. I'm here to check that your dumbbells are properly... symmetrical.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "They are! Well, I think so! Phil, tell him they are!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "inspector",
+            "expression": "neutral",
+            "text": "I'd also need a few details for my report. Next to nothing. Your schedules, your exercises, your weak points...",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Red blazer, toothy smile... And that moustache is stuck on crooked.)",
-            "background": "sports_complex"
-        },
-        {
-            "character": "simon",
             "expression": "neutral",
-            "text": "Your moustache is comin' off, sir.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "midas",
-            "expression": "embarrassed",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "It's... the damp. Your premises are very damp.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "An inspector! Are your vaccinations up to date? Nobody comes in here without their vaccinations! As it happens, I have four left!",
-            "background": "sports_complex"
-        },
-        {
-            "character": "midas",
-            "expression": "surprised",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "Four?! No, I assure y... OUCH!",
+            "text": "Of course! So, we start with the warm-up. Then each athlete works on one specific point, and the whole secret is to...",
             "background": "sports_complex"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil, a word in private. That man is Midas.",
+            "text": "... say nothing without your lawyer, Phil.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "inspector",
+            "expression": "surprised",
+            "text": "And you are?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "The head of secret methods. Phil is far too modest to tell you about them.",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
-            "expression": "disinterested",
-            "text": "Yes, Narcisse. Even Simon recognised him.",
+            "expression": "surprised",
+            "text": "Our secret meth...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Far too modest, as I was saying.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "inspector",
+            "expression": "happy",
+            "text": "Secret methods? That is of great interest to... the dumbbells.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "This must stay between us. Every morning, our athletes hop backwards. While singing. With a saucepan on their heads.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "surprised",
-            "text": "WHAT?! That's MIDAS?!",
-            "background": "sports_complex",
-            "shake": "medium"
-        },
-        {
-            "character": "narcisse",
-            "expression": "malicious",
-            "text": "Keep your voice down. Throwing him out would be a waste. He wants to see our secret methods? Let's show him our secret methods.",
+            "text": "They do?!",
             "background": "sports_complex"
         },
         {
-            "character": "phil_coach",
-            "expression": "neutral",
-            "text": "But we don't have any secret methods.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "narcisse",
-            "expression": "malicious",
-            "text": "Precisely. Improvise.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "embarrassed",
-            "text": "Uh... Inspector! Perfect timing, it's time for our most confidential exercise! Our athletes... hop backwards... with a saucepan on their heads.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "midas",
+            "character": "inspector",
             "expression": "surprised",
-            "mystery": [
-                true,
-                true
-            ],
             "text": "A saucepan? What diameter?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Twenty-four centimetres. At twenty-two, you get hurt. At twenty-six, you lose.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "inspector",
+            "expression": "happy",
+            "text": "While singing... But of course, the breathing! Brilliant! Ahem. I mean: duly noted. Goodbye, gentlemen, and my congratulations to your dumbbells!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Did you hear that, Phil? He congratulated us! What a charming man!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Narcisse. We don't have any saucepans.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "And the World Dumbbell Federation doesn't exist.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "But then, who was that?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Write his name on a piece of paper, Phil. Then shuffle the letters.",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "Twenty-four centimetres. The diameter is crucial.",
+            "text": "\"Dimas\"... \"Sadim\"... Oh no.",
             "background": "sports_complex"
         },
         {
-            "character": "simon",
-            "expression": "happy",
-            "text": "And you gotta sing, too.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "midas",
-            "expression": "happy",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "While singing... But of course, the breathing! Brilliant! I'm writing it all down! For the dumbbells!",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "surprised",
-            "text": "He left hopping backwards... Do you think he's really going to train his whole team that way?",
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Sadim? Never heard of him.",
             "background": "sports_complex"
         },
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Until the next FIGHT, Diana. Until the next FIGHT.",
+            "text": "I can't wait for the next FIGHT.",
             "background": "sports_complex"
+        }
+    ],
+    "diana_birthday": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Everyone has been whispering since this morning. Ariane hid her notebook, Simon hid a ladder, and Hector hid all of himself.)",
+            "background": "corridor_office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Phil! What a surprise! I mean, no, not a surprise! There is no surprise! Anywhere!",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Is everything all right, Hector?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "I told them not to send me. Olympe is waiting for you in the canteen. It's... serious. Very serious. There.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(This is it. I'm getting fired. And in front of a gratin, too.)",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Is anyone there? Why is it so dark?",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "SURPRISE! Happy birthday, big brother!",
+            "background": "canteen",
+            "shake": "medium",
+            "music": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "My birth... It's today?!",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "You forget it every year! So, this year, I told the whole team!",
+            "background": "canteen"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "I wanted to make it a public holiday, but Diana refused. All I got was a speech.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "I thought you were going to fire me...",
+            "background": "canteen"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Welcome to my everyday life, Phil.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "Cake first, emotions later! Four tiers, my boy! And not a drop of potion: I searched the young lady at the door.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "It was a tiny little bottle!",
+            "background": "canteen"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Here, that's for you. I made you a shelf, for your vases. It's straight, I checked twice.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Simon, it's beautiful!",
+            "background": "canteen"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "Thing is, it won't fit through your door. I'll come by Monday for the wall.",
+            "background": "canteen"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Here's mine: all my articles about the team, bound together, from the very first one. You're smiling in two photos. I counted.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Ariane, you shouldn't have... Thank you.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "As for me, I reread your contract. I had a clause added: your birthday is now a paid day off. Retroactively.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Narcisse... That's really kind.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "It's legal. Don't mix them up.",
+            "background": "canteen"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "I got you a potted plant. Tall enough for two. In case of bad results.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Dinner's ready! And you, Mister lawyer, bring your plate. There's a slice for everyone, even for those who were odious this morning.",
+            "background": "canteen"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "... For me?",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Diana... You organised all this?",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "It used to be just the two of us, with a candle stuck in a failed bowl. This year, we had to add chairs!",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(They had to add chairs. I think it's the best present anyone has ever given me.)",
+            "background": "canteen"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "And now, my speech! It's in verse! Part one!",
+            "background": "canteen"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Quick, Phil! Behind the plant!",
+            "background": "canteen"
         }
     ],
     "narcisse_sponsors": [
@@ -2729,33 +3000,44 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "So we swapped the bookings. I hear their luxury hotel was charming, Phil?",
+            "text": "So we cancelled. Ariane had spotted a guest house by the lake. I took care of negotiating the price.",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "The landlady cried.",
+            "background": "stadium"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "With emotion.",
             "background": "stadium"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "There were bathrobes.",
-            "background": "stadium"
-        },
-        {
-            "character": "midas",
-            "expression": "surprised",
-            "text": "But then... our athletes...",
-            "background": "stadium"
-        },
-        {
-            "character": "hector",
-            "expression": "happy",
-            "text": "At the Cymbals Hotel! With the cymbals!",
+            "text": "There were bathrobes. And bread and jam.",
             "background": "stadium"
         },
         {
             "character": "daphne",
-            "expression": "angry",
-            "text": "So that's why our champion fell asleep in the fountain!",
-            "background": "stadium",
-            "shake": "weak"
+            "expression": "surprised",
+            "text": "Wait. You two... teamed up?",
+            "background": "stadium"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Just once. For eleven minutes.",
+            "background": "stadium"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "We signed a confidentiality agreement. You saw nothing.",
+            "background": "stadium"
         },
         {
             "character": "midas",
@@ -2790,7 +3072,7 @@
         {
             "character": "midas",
             "expression": "neutral",
-            "text": "A very reliable source! A top-secret exercise!",
+            "text": "A very reliable source! A top-secret exercise! I even wore a moustache to get it!",
             "background": "stadium"
         },
         {
@@ -4067,6 +4349,136 @@
             "background": "medals"
         }
     ],
+    "phil_pottery": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Olympe, could you lend me a pen?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "A pen? To sign what? Phil, don't tell me you're leaving us!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "No, no! It's for my pottery shop. I'm selling it.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "You're selling the shop?! But... what if we all get fired? I was planning to work there!",
+            "background": "office",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "In my shop?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "In the sad vase department. I had ideas.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "And who's buying it?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "A gentleman who wants to turn it into a swimming pool. He says most of the work is already done.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "But, Phil... It meant so much to you.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "I was keeping it \"just in case\". In case all this came to an end. In case someone noticed that I'm not a coach.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "And then, yesterday, a little boy stopped me in the street. He didn't want a vase. He wanted to know how you become a champion. I answered him for an hour.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "On my way home, I realised I hadn't lied once.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "Phil...",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "You're finally taking your role seriously! I knew it! I knew it from day one! I'm never wrong!",
+            "background": "office",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "On day one, I was a potter, Olympe.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "A mere detail!",
+            "background": "office"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Wait, Phil! Before you sign! I rescued this from the shop: your very first vase!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh no. The one that leans.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "It's hunched, it's cracked, and it's still standing. It looks like me.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "It will go to the medal pavilion, right next to our medals! It's settled! Here, take your pen!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(My shop is becoming a swimming pool, and my worst vase is going to a museum. Strangely, I've never been so sure of myself.)",
+            "background": "office"
+        }
+    ],
     "olympe_medal_3_silver": [
         {
             "character": "olympe",
@@ -4237,13 +4649,13 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "A former potter. I'm a sports coach now.",
+            "text": "A former potter. I even sold the shop.",
             "background": "stadium"
         },
         {
             "character": "diana",
             "expression": "happy",
-            "text": "He said it! He said it all by himself!",
+            "text": "To a gentleman who turned it into a swimming pool!",
             "background": "stadium"
         },
         {
@@ -4420,7 +4832,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Let me guess. A pavilion? A bridge? A second FIGHT?",
+            "text": "Let me guess. A statue? A tenth verse for the anthem? You're making me Minister of Goats?",
             "background": "stadium"
         },
         {
@@ -4492,7 +4904,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "You see, Phil, you must always believe in your dreams! From now on, we'll believe in ours together. And tomorrow, I'll show you the plans for the bridge!",
+            "text": "You see, Phil, you must always believe in your dreams! From now on, we'll believe in ours together. And tomorrow, I'll show you the plans for our house! There's a workshop for your vases. And no stairs.",
             "background": "stadium"
         }
     ],
@@ -4608,8 +5020,14 @@
         },
         {
             "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Me too. I mean... I love you too, Ariane.",
+            "background": "stadium"
+        },
+        {
+            "character": "phil_coach",
             "expression": "happy",
-            "text": "Ariane... About that interview, I think I've changed my mind. On one condition: that it lasts for a very, very long time.",
+            "text": "For a long time, I think. I was only missing a good journalist to find it out.",
             "background": "stadium"
         }
     ],
@@ -5685,19 +6103,19 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Boss. Roof. Leak.",
+            "text": "Hey, Phil. Got five minutes? It's about the roof. I got good news and bad news. The good news is, it's still there.",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "A leak? Where?",
+            "text": "And the bad news?",
             "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Everywhere. Well, there's one spot where it ain't leakin'. I marked it with a cross.",
+            "text": "It's rainin' inside. Pretty much everywhere. Well, there's one spot where it ain't leakin'. I marked it with a cross, if you wanna stay dry.",
             "background": "sports_complex"
         },
         {
@@ -5715,7 +6133,7 @@
         {
             "character": "simon",
             "expression": "thinking",
-            "text": "I saw a duck in the changing room. Looked right at home.",
+            "text": "Well, this mornin', I saw a duck in the changing room. Dryin' its feathers. Looked right at home.",
             "background": "sports_complex"
         },
         {
@@ -5729,7 +6147,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Done.",
+            "text": "There you go, all done! Good as new, your roof. You can dance on it, if you feel like it.",
             "background": "sports_complex"
         },
         {
@@ -5787,7 +6205,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "...",
+            "text": "Well, I'll be...",
             "background": "sports_complex"
         },
         {
@@ -5799,7 +6217,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "I'm very surprised.",
+            "text": "I'm very surprised. Thirty years on the job, never seen such a lucky hole.",
             "background": "sports_complex"
         }
     ],
@@ -5807,13 +6225,13 @@
         {
             "character": "simon",
             "expression": "thinking",
-            "text": "Boss. Roof. No more roof.",
+            "text": "Phil? Remember the good news, about the roof still bein' there? Well, there ain't no good news anymore.",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "What do you mean, \"no more roof\"?!",
+            "text": "What do you mean, \"no good news anymore\"?!",
             "background": "sports_complex",
             "shake": "medium"
         },
