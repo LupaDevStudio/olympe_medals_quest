@@ -213,6 +213,20 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertIn(
                     "references", kit.get_reference_paths(images["retouches/olympe"])[0].parts)
 
+    def test_sheet(self):
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                names = [f"icons/{number}.png" for number in range(16)]
+                for name in names:
+                    create_variant(folder=output, name=name, kind="icon")
+                kit.create_sheet({name: {} for name in names}, output / "sheet.png")
+                self.assertTrue((output / "sheet_2.png").exists())
+                kit.create_sheet({names[0]: {}}, output / "sheet.png")
+                self.assertFalse((output / "sheet_2.png").exists())
+                with Image.open(output / "sheet.png") as sheet:
+                    self.assertEqual(sheet.size, (520, 284))
+
     def test_installation(self):
         images = {
             name: image for name, image in kit.load_images_dict().items()

@@ -703,7 +703,9 @@ def generate_images(
             batch = missing[position:position + step]
             start = time.time()
             number = int(batch[0].stem)
-            seed = get_seed(name, 1 if is_comparison else number)
+            # The same variant of all the expressions of a character shares its seed, to look alike
+            seed_name = str(Path(name).parent) if image["kind"] == "expression" else name
+            seed = get_seed(Path(seed_name).as_posix(), 1 if is_comparison else number)
             if len(alternatives) > 1 and not is_comparison:
                 # The variants use the descriptions in turn
                 image = {**image, **alternatives[(number - 1) % len(alternatives)]}
@@ -919,34 +921,45 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
 
 def create_sheet(images: dict[str, dict], path: Path) -> None:
     """
-    Create an image showing all the variants, one line for each image.
+    Create images showing all the variants, one line for each image.
+
+    The lines are put in two columns if possible, and in several files, to keep them readable.
     """
-    cell, legend, max_rows = 260, 24, 60
+    cell, legend, max_rows = 260, 24, 7
     rows = [(name, get_variants(name)) for name in images]
     rows = [(name, variants) for name, variants in rows if variants != []]
     if rows == []:
         raise SystemExit("These images are not generated yet.")
     font = ImageFont.truetype(str(FONT_PATH), 16)
-    for page in range(0, len(rows), max_rows):
-        page_rows = rows[page:page + max_rows]
-        width = cell * max(2, max(len(variants) for _, variants in page_rows))
-        sheet = Image.new("RGB", (width, (cell + legend) * len(page_rows)), "#2B3245")
+    number_cells = max(2, max(len(variants) for _, variants in rows))
+    number_columns = 2 if number_cells <= 4 and len(rows) > max_rows else 1
+    page_size = max_rows * number_columns
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for old_path in path.parent.glob(f"{path.stem}_[0-9]*.png"):
+        old_path.unlink()
+    for page, start in enumerate(range(0, len(rows), page_size)):
+        page_rows = rows[start:start + page_size]
+        sheet = Image.new("RGB", (
+            cell * number_cells * number_columns,
+            (cell + legend) * min(max_rows, len(page_rows))), "#2B3245")
         draw = ImageDraw.Draw(sheet)
         for row, (name, variants) in enumerate(page_rows):
-            y = row * (cell + legend)
+            left = row // max_rows * number_cells * cell
+            y = row % max_rows * (cell + legend)
             chosen = get_chosen_variant(name)
-            draw.text((6, y + 3), name, font=font, fill="white")
+            draw.text((left + 6, y + 3), name, font=font, fill="white")
             for column, variant in enumerate(variants):
+                x = left + column * cell
                 source = get_cutout_path(variant)
                 image = Image.open(source if source.exists() else variant).convert("RGBA")
                 image.thumbnail((cell - 8, cell - 8))
-                sheet.paste(image, (column * cell + 4, y + legend), image)
+                sheet.paste(image, (x + 4, y + legend), image)
                 draw.text(
-                    (column * cell + 10, y + legend + 4), variant.stem, font=font,
+                    (x + 10, y + legend + 4), variant.stem, font=font,
                     fill="#F8C24E" if variant == chosen else "white",
                     stroke_width=2, stroke_fill="black")
-        page_path = path if page == 0 else path.with_name(f"{path.stem}_{page // max_rows + 1}.png")
-        page_path.parent.mkdir(parents=True, exist_ok=True)
+        page_path = path if page == 0 else path.with_name(f"{path.stem}_{page + 1}.png")
         sheet.save(page_path)
         print(f"Sheet saved in {page_path}")
 

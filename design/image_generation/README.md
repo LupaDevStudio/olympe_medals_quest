@@ -46,7 +46,7 @@ python design/image_generation/generate_images.py sheet "references/*"
 python design/image_generation/generate_images.py choose references/olympe 3
 ```
 
-La planche des variantes est enregistrée dans `output/sheet.png`. La commande `choose` accepte plusieurs images à la suite : `choose references/olympe 2 references/phil 1`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
+La planche des variantes est enregistrée dans `output/sheet.png`, puis `sheet_2.png`, etc. s'il y a plus de quatorze images. La commande `choose` accepte plusieurs images à la suite : `choose references/olympe 2 references/phil 1`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
 
 Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
 

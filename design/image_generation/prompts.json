@@ -97,7 +97,7 @@
                 }
             },
             "eyes": "brown eyes",
-            "features": "a short stubble beard on the jaw and the chin",
+            "features": "a clean jaw with only a faint shadow of stubble, exactly as in the image",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
             "expressions": {
@@ -209,7 +209,8 @@
                     "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
                 },
                 "surprised": {
-                    "face": "mild surprise, lips slightly parted"
+                    "face": "surprise, both eyebrows raised, eyes a little wider, lips parted",
+                    "strength": 0.9
                 },
                 "sad": {
                     "face": "a melancholic look, eyes open and closed mouth",
@@ -245,7 +246,8 @@
             "frame_background": "a cold white misty window",
             "expressions": {
                 "happy": {
-                    "face": "a thin satisfied closed-mouth smile"
+                    "face": "a thin satisfied smile, raised mouth corners, one eyebrow slightly raised",
+                    "strength": 0.9
                 },
                 "malicious": {
                     "face": "a discreet sly smirk",
@@ -261,15 +263,31 @@
                     "face": "a bored look, eyes turned to the side, closed mouth",
                     "pose": "The head is slightly turned to the side."
                 },
-                "angry": {
-                    "face": "a cold hard look, closed mouth"
-                },
-                "surprised": {
-                    "face": "one slightly raised eyebrow, closed mouth"
-                },
+                "angry": [
+                    {
+                        "face": "cold anger, eyebrows strongly lowered and drawn together, narrowed eyes, tight lips",
+                        "strength": 1
+                    },
+                    {
+                        "face": "contempt and anger, frowning eyebrows, one corner of the mouth raised in disdain",
+                        "pose": "The chin is slightly raised.",
+                        "strength": 0.9
+                    }
+                ],
+                "surprised": [
+                    {
+                        "face": "surprise, one eyebrow raised very high, the other one low, eyes a little wider, closed mouth",
+                        "strength": 1
+                    },
+                    {
+                        "face": "surprise, both eyebrows raised high, eyes wider, lips just parted",
+                        "strength": 0.9
+                    }
+                ],
                 "sad": {
-                    "face": "a slightly melancholic look, eyes open and closed mouth",
-                    "pose": "The head is slightly turned to the side."
+                    "face": "a melancholic look, inner eyebrows raised, eyes looking down, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.8
                 }
             }
         },
@@ -299,7 +317,8 @@
                     "strength": 1
                 },
                 "surprised": {
-                    "face": "mild surprise, raised eyebrows, small open mouth"
+                    "face": "surprise, both eyebrows raised high, eyes wider, small open mouth",
+                    "strength": 0.9
                 },
                 "sad": {
                     "face": "a sad look, eyes open and closed mouth",
@@ -415,15 +434,16 @@
                     "gesture": "He rubs his hands together in front of his chest."
                 },
                 "surprised": {
-                    "face": "mild surprise, raised eyebrows"
+                    "face": "surprise, both eyebrows raised high, eyes wider, mouth slightly open",
+                    "strength": 0.9
                 },
                 "angry": {
                     "face": "an annoyed look, closed mouth"
                 },
                 "embarrassed": {
-                    "face": "a stiff nervous smile, inner eyebrows raised",
+                    "face": "a stiff nervous smile showing the teeth, inner eyebrows raised, eyes looking away",
                     "pose": "The head is slightly tilted to the side.",
-                    "strength": 0.7
+                    "strength": 0.9
                 }
             }
         },
@@ -468,11 +488,18 @@
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
             "expressions": {
-                "happy": {
-                    "face": "a small tender smile, lips closed",
-                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. The head is slightly tilted to the side.",
-                    "strength": 0.7
-                },
+                "happy": [
+                    {
+                        "face": "a warm tender smile, raised relaxed eyebrows, eyes open and kind",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.8
+                    },
+                    {
+                        "face": "a warm cheerful smile, raised cheeks",
+                        "pose": "Her eyes are gently closed and her eyebrows are raised and relaxed. The head is slightly tilted to the side.",
+                        "strength": 0.9
+                    }
+                ],
                 "proud": {
                     "face": "a satisfied closed-mouth smile",
                     "pose": "The chin is slightly raised.",
@@ -498,10 +525,16 @@
             "eyes": "brown eyes",
             "features": "half-moon glasses and a thick grey moustache",
             "expressions": {
-                "surprised": {
-                    "face": "one slightly raised eyebrow, closed mouth",
-                    "pose": "The head is slightly lowered."
-                },
+                "surprised": [
+                    {
+                        "face": "surprise, both eyebrows raised very high above his glasses, wide open eyes, closed mouth",
+                        "strength": 1
+                    },
+                    {
+                        "face": "astonishment, both eyebrows raised high, wide open eyes, mouth slightly open under his moustache",
+                        "strength": 0.9
+                    }
+                ],
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
                     "pose": "The head is slightly lowered.",
