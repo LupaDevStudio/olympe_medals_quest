@@ -28,11 +28,13 @@ from tools.constants import (
     TALKING_SPEED
 )
 from tools.path import (
-    PATH_BACKGROUNDS,
-    PATH_SOUNDS
+    PATH_BACKGROUNDS
+)
+from tools.fight import (
+    simulate_fight,
+    start_fight
 )
 from tools import (
-    sound_mixer,
     music_mixer
 )
 
@@ -47,7 +49,7 @@ class CompetitionPresentationScreen(OlympeScreen):
     Class to manage the screen of the results presentation of the game.
     """
 
-    dev_mode = BooleanProperty()
+    can_skip = BooleanProperty(False)
     text = StringProperty()
 
     def __init__(self, **kw):
@@ -57,7 +59,12 @@ class CompetitionPresentationScreen(OlympeScreen):
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
-        self.dev_mode = SHARED_DATA.dev_mode
+        # The presentation can be skipped after the first FIGHT
+        self.can_skip = SHARED_DATA.dev_mode or self.GAME.current_edition > 1
+        self.is_finished = False
+
+        # Pay the inscriptions and prepare the events
+        start_fight(GAME=self.GAME)
 
         self.dialog_frame_counter = -1
         self.dialog_content_list = TEXT.fight
@@ -136,6 +143,21 @@ class CompetitionPresentationScreen(OlympeScreen):
                 self.update_voice, next_delay)
 
     def finish_presentation(self):
+        # The presentation can be skipped only once
+        if self.is_finished:
+            return
+        self.is_finished = True
+
+        # Stop the text and the voice
+        Clock.unschedule(self.update_label)
+        Clock.unschedule(self.update_voice)
+        Clock.unschedule(self.go_to_next_frame)
+
+        # Nobody to manage
+        if not any(self.GAME.selected_athletes_summer.values()):
+            simulate_fight(GAME=self.GAME)
+
         self.go_to_next_screen(
-            screen_name="competition_results"
+            screen_name="competition_event" if any(
+                self.GAME.selected_athletes_summer.values()) else "competition_results"
         )

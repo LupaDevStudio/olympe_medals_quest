@@ -41,6 +41,8 @@ from tools.graphics import (
     CHARACTER_HEIGHT,
     BIG_HEADER_HEIGHT,
     SKILL_HEIGHT,
+    INFORMATION_HEIGHT,
+    TRAIT_HEIGHT,
     SCROLLVIEW_WIDTH,
     COLORS,
     FONTS_SIZES,
@@ -60,20 +62,19 @@ class RecruitScreen(OlympeScreen):
     Class to manage the recruit screen of the game.
     """
 
+    navigation_id = "team"
+    list_tabs = ["team", "recruit"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "recruit",
         SCREEN_BACK_ARROW : "game",
         SCREEN_MONEY_RIGHT : True
     }
     recruit_title = StringProperty()
-    team_label = StringProperty()
     folded_dict = {}
 
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.recruit
-
-        self.team_label = my_text["team"]
 
         number_athletes_current = self.GAME.number_athletes
         if number_athletes_current <= 1:
@@ -103,19 +104,16 @@ class RecruitScreen(OlympeScreen):
         if self.folded_dict[athlete.id][0]:
             athlete_skills = athlete.get_best_sports()
             height = self.font_ratio * (
-                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2)
+                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
 
         else:
-            stats_dict = athlete.stats
-            sports_dict = athlete.sports
-            athlete_skills = stats_dict
-            athlete_skills.update(sports_dict)
+            athlete_skills = athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + TRAIT_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
             else:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT + TRAIT_HEIGHT)
 
         return height
 
@@ -183,6 +181,3 @@ class RecruitScreen(OlympeScreen):
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
         self.reload_language()
-
-    def go_to_team(self):
-        self.go_to_next_screen(screen_name="team")

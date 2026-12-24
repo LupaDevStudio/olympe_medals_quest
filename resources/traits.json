@@ -1,0 +1,14 @@
+{
+    "party_animal": {"reputation": 0.3, "fatigue": 0.15},
+    "perfectionist": {"experience": 0.15, "fatigue": 0.15},
+    "crystal": {"experience": 0.2, "health_risk": 0.5},
+    "tireless": {"fatigue": -0.2, "experience": -0.08},
+    "competitor": {"fight": 0.04, "salary": 0.15},
+    "anxious": {"experience": 0.1, "fight": -0.04},
+    "greedy": {"money": 0.3, "salary": 0.2},
+    "modest": {"salary": -0.15, "reputation": -0.25},
+    "showman": {"reputation": 0.25, "deviation": 0.6},
+    "metronome": {"deviation": -0.5, "experience": -0.05},
+    "daredevil": {"fight": 0.05, "health_risk": 0.5},
+    "cautious": {"health_risk": -0.5, "fight": -0.02}
+}

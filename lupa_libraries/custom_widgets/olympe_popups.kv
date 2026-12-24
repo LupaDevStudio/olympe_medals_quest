@@ -5,12 +5,12 @@
     size_hint: self.popup_size_hint
     auto_dismiss: False
 
-    canvas.after:
-        Color:
-            rgba: root.border_color
-        Line:
-            width: root.border_width*self.font_ratio
-            rectangle: (self.x, self.y, self.width, self.height)
+    # Hide the default elements of Kivy, replaced by the card
+    background: ""
+    background_color: COLORS.transparent
+    overlay_color: COLORS.overlay
+    title_color: COLORS.transparent
+    separator_height: 0
 
 <OlympeMessagePopup>:
 
@@ -18,25 +18,36 @@
         id: popup_layout
         size_hint: root.popup_size_hint
 
-        Label:
-            id: popup_label
-            text: root.text
-            size_hint: (1, None)
+        ScrollView:
+            size_hint: (None, None)
+            width: root.width*root.text_filling_ratio
             pos_hint: {"center_x": 0.5}
             height: root.height - confirm_button.height - 4*MARGIN*root.font_ratio - HEADER_HEIGHT*root.font_ratio
             y: confirm_button.y + confirm_button.height + 2*MARGIN*root.font_ratio
-            font_size: root.font_size_text * root.font_ratio
-            font_name: root.text_font_name
-            color: root.font_color
-            shorten: False
-            text_size: (self.width*root.text_filling_ratio, self.height)
-            valign: "top"
-            halign: "left"
-            line_height: 1
+            do_scroll_x: False
+            bar_width: 4*root.font_ratio
+            bar_color: COLORS.white
+
+            Label:
+                id: popup_label
+                text: root.text
+                size_hint: (1, None)
+                height: self.texture_size[1]
+                font_size: root.font_size_text * root.font_ratio
+                font_name: root.text_font_name
+                color: root.font_color
+                shorten: False
+                text_size: (self.width - 8*root.font_ratio, None)
+                valign: "top"
+                halign: "left"
+                line_height: 1
 
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}
@@ -79,6 +90,9 @@
 
         PressedButton:
             text: root.confirm_button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (None, None)
             width: cancel_button.width 
             height: BUTTON_HEIGHT*root.font_ratio
@@ -122,6 +136,9 @@
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}
@@ -241,25 +258,54 @@
             halign: "center"
             line_height: 1
 
+        Label:
+            text: root.effects_text
+            size_hint: (0.9, None)
+            pos_hint: {"center_x": 0.5}
+            height: take_all_trimester_label.y - self.y
+            y: cancel_button.y + cancel_button.height + 2*MARGIN*root.font_ratio
+            font_size: root.font_size_text * root.font_ratio
+            font_name: root.text_font_name
+            color: root.font_color
+            shorten: False
+            text_size: self.size
+            valign: "middle"
+            halign: "center"
+            line_height: 1
+
         ### Buttons ###
 
         PressedButton:
             id: cancel_button
             text: root.cancel_button_text
             size_hint: (None, None)
-            width: (root.width-3*MARGIN*root.font_ratio)/2
+            width: (root.width-4*MARGIN*root.font_ratio)/3
             height: BUTTON_HEIGHT*root.font_ratio
             x: root.x + MARGIN*root.font_ratio
             y: root.y + MARGIN*root.font_ratio
             font_ratio: root.font_ratio
             release_function: root.cancel
 
+        # Same activity for the whole trimester
+        PressedButton:
+            text: root.confirm_all_button_text
+            size_hint: (None, None)
+            width: cancel_button.width
+            height: BUTTON_HEIGHT*root.font_ratio
+            x: root.x + self.width + 2*MARGIN*root.font_ratio
+            y: cancel_button.y
+            font_ratio: root.font_ratio
+            release_function: root.confirm_all
+
         PressedButton:
             text: root.confirm_button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (None, None)
             width: cancel_button.width 
             height: BUTTON_HEIGHT*root.font_ratio
-            x: root.x + self.width + 2*MARGIN*root.font_ratio
+            x: root.x + 2*self.width + 3*MARGIN*root.font_ratio
             y: root.y + MARGIN*root.font_ratio
             font_ratio: root.font_ratio
             release_function: root.confirm
@@ -317,6 +363,9 @@
         PressedButton:
             id: confirm_button
             text: root.button_text
+            background_color: COLORS.gold
+            pressed_color: COLORS.gold_pressed
+            font_color: COLORS.dark_blue
             size_hint: (0.4, None)
             height: BUTTON_HEIGHT*root.font_ratio
             pos_hint: {"center_x": 0.5}

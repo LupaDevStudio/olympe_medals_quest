@@ -34,11 +34,24 @@ from tools.constants import (
     USER_DATA,
     SHARED_DATA
 )
+from tools.graphics import (
+    COLORS
+)
 import screens.opening
 from lupa_libraries import (
-    LoadingPopup,
-    OlympePopup
+    LoadingPopup
 )
+
+#################
+### Constants ###
+#################
+
+SCREENS_WITHOUT_GAME = [
+    "temp", "opening", "home", "settings", "save",
+    "credits", "achievements", "tutorial"]
+
+# Code of the back button of the phone, and of the escape key of a computer
+KEY_BACK = 27
 
 ###############
 ### General ###
@@ -97,14 +110,17 @@ class MainApp(App, Widget):
         Build the application.
         """
 
-        Window.clearcolor = (1, 1, 1, 1)
+        Window.clearcolor = COLORS.dark_blue
         self.icon = PATH_IMAGES + "logo.png"
 
     @mainthread
     def on_resume(self):
-        print("reloading")
-        current_screen_name = self.root_window.children[0].current
-        screen = self.root_window.children[0].get_screen(current_screen_name)
+        # A popup can be displayed above the screen manager
+        screen = next(
+            (widget.current_screen for widget in self.root_window.children
+             if isinstance(widget, WindowManager)), None)
+        if not hasattr(screen, "primary_color"):
+            return super().on_resume()
         loading_popup = LoadingPopup(
             font_ratio=screen.font_ratio,
             primary_color=screen.primary_color,
@@ -126,22 +142,47 @@ class MainApp(App, Widget):
         Clock.schedule_once(
             self.root_window.children[0].get_screen("opening").launch_thread)
 
-        print("Main app started")
+        # Handle the back button of the phone
+        Window.bind(on_keyboard=self.press_key)
 
         return super().on_start()
 
+    def press_key(self, _window, key: int, *_args) -> bool:
+        """
+        Go to the previous screen or close the popup with the back button.
+
+        Parameters
+        ----------
+        _window : Window
+            Window of the application.
+        key : int
+            Code of the key, equal to 27 for the back button and for the escape key.
+
+        Returns
+        -------
+        bool
+            True if the key has been handled, False to let the application close.
+        """
+        if key != KEY_BACK:
+            return False
+
+        # A popup is always the first child of the window
+        widget = self.root_window.children[0]
+        if not isinstance(widget, WindowManager):
+            if hasattr(widget, "press_back"):
+                widget.press_back()
+            return True
+
+        screen = widget.current_screen
+        return screen.press_back() if hasattr(screen, "press_back") else True
+
     def on_stop(self):
         super().on_stop()
-        current_widget = self.root_window.children[0]
-        if not isinstance(current_widget, OlympePopup):
-            current_screen_name = current_widget.current
-            if current_screen_name not in ["home", "settings", "save"]:
+        # A popup can be displayed above the screen manager
+        id_game = None
+        for widget in self.root_window.children:
+            if isinstance(widget, WindowManager) and widget.current not in SCREENS_WITHOUT_GAME:
                 id_game = SHARED_DATA.id_game
-            else:
-                id_game = None
-        else:
-            # TODO faire la distinction pour la popup du tuto
-            id_game = SHARED_DATA.id_game
         USER_DATA.stop_game(id_game=id_game)
         USER_DATA.save_changes()
 

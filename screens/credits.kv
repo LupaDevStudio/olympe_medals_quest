@@ -42,7 +42,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.93)
 
         Image:
             id: phil
@@ -50,7 +49,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"right": 0.95}
-            y: scrolling_label.height*(-1+0.78)
 
         Image:
             id: hector
@@ -58,7 +56,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.715)
 
         Image:
             id: ariane
@@ -66,7 +63,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"right": 0.95}
-            y: scrolling_label.height*(-1+0.63)
 
         Image:
             id: narcisse
@@ -74,7 +70,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.52)
 
         Image:
             id: diana
@@ -82,7 +77,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"right": 0.95}
-            y: scrolling_label.height*(-1+0.475)
 
         Image:
             id: simon
@@ -90,7 +84,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.41)
 
         Image:
             id: theresa
@@ -98,7 +91,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"right": 0.95}
-            y: scrolling_label.height*(-1+0.35)
 
         Image:
             id: atlas
@@ -106,7 +98,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.3)
 
         Image:
             id: midas
@@ -114,7 +105,6 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"right": 0.95}
-            y: scrolling_label.height*(-1+0.11)
 
         Image:
             id: daphne
@@ -122,4 +112,11 @@
             size_hint: (0.25, None)
             height: self.width
             pos_hint: {"x": 0.05}
-            y: scrolling_label.height*(-1+0.02)
+
+    IconPressedButton:
+        icon_source: PATH_ICONS + "skip.png"
+        release_function: root.leave_screen
+        size_hint: (None, ICON_BUTTON_SIZE)
+        width: self.height
+        pos_hint: POS_HINT_RIGHT_TOP_BUTTON
+        font_ratio: root.font_ratio

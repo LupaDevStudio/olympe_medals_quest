@@ -14,35 +14,37 @@
             Color:
                 rgba: root.background_color
             # Top rectangle
-            Rectangle:
+            RoundedRectangle:
                 pos: 0, (1-CHARACTER_HEIGHT_HINT)*self.height - 2*OFFSET*root.font_ratio
                 size: WIDTH_HINT_TOP*self.width, (CHARACTER_HEIGHT_HINT)*self.height + 2*OFFSET*root.font_ratio
-            # Image rectangle
-            Rectangle:
-                pos: OFFSET*root.font_ratio, (1-CHARACTER_HEIGHT_HINT)*self.height-OFFSET*root.font_ratio
-                size: CHARACTER_HEIGHT_HINT*self.height, CHARACTER_HEIGHT_HINT*self.height
+                radius: [RADIUS_CARD*root.font_ratio]
             # Bottom rectangle
-            Rectangle:
+            RoundedRectangle:
                 pos: 0, 0
                 size: self.width, (1-CHARACTER_HEIGHT_HINT)*self.height - 3*OFFSET*root.font_ratio
-
-        canvas.after:
-            # Frame around the image
+                radius: [RADIUS_CARD*root.font_ratio]
             Color:
-                rgba: root.frame_color
+                rgba: COLORS.border
             Line:
-                rectangle: self.x+OFFSET*root.font_ratio, self.y+(1-CHARACTER_HEIGHT_HINT)*self.height-OFFSET*root.font_ratio, CHARACTER_HEIGHT_HINT*self.height, CHARACTER_HEIGHT_HINT*self.height
-                width: root.frame_width*root.font_ratio
+                rounded_rectangle: 0, 0, self.width, (1-CHARACTER_HEIGHT_HINT)*self.height - 3*OFFSET*root.font_ratio, RADIUS_CARD*root.font_ratio
+                width: BUTTON_LINE_WIDTH*root.font_ratio
+            Line:
+                rounded_rectangle: 0, (1-CHARACTER_HEIGHT_HINT)*self.height - 2*OFFSET*root.font_ratio, WIDTH_HINT_TOP*self.width, (CHARACTER_HEIGHT_HINT)*self.height + 2*OFFSET*root.font_ratio, RADIUS_CARD*root.font_ratio
+                width: BUTTON_LINE_WIDTH*root.font_ratio
 
         # Image of the character
-        Image:
+        CharacterButtonWithIcon:
             id: image
-            source: root.character_image
+            image_source: root.character_image
+            size_hint_character: (None, 1)
+            line_color: root.frame_color
+            line_width: root.frame_width
+            font_ratio: root.font_ratio
+            disable_button: True
             x: OFFSET*root.font_ratio
             y: (1-CHARACTER_HEIGHT_HINT)*self.parent.height - OFFSET*root.font_ratio
             size_hint: (None, CHARACTER_HEIGHT_HINT)
             width: self.height
-            fit_mode: "cover"
         
         # Name of the character
         Label:
@@ -54,7 +56,7 @@
             height: CHARACTER_HEIGHT_HINT/2*self.parent.height - 3*OFFSET*root.font_ratio
             font_name: root.font_name_title
             font_size: root.font_ratio*root.font_size_character_name
-            color: root.font_color
+            color: COLORS.gold
             text_size: self.size
             halign: "left"
             valign: "middle"

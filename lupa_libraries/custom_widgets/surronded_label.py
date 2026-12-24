@@ -51,6 +51,7 @@ class SurroundedLabel(RelativeLayout):
     font_ratio = NumericProperty(1)
 
     color = ColorProperty(COLORS.white)
+    background_color = ColorProperty(COLORS.pill)
     radius = NumericProperty(RADIUS)
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)

@@ -1,1073 +1,441 @@
 """
-Module to create faces using the resources from the Kenney modular characters library.
+Module to generate the portraits of the athletes.
 
-Source of the assets : https://kenney.nl/assets/modular-characters
+A portrait is a stack of PNG layers drawn by `design/face_generator/build_assets.py`. The layers in
+gray levels are colored here, so that every haircut or cloth exists in all colors.
+A portrait only depends on its seed: the same athlete can be drawn again in another mood.
 """
 
-##############
-### Import ###
-##############
+###############
+### Imports ###
+###############
 
 ### Python imports ###
 
 import os
-import sys
+import random
+from functools import lru_cache
 from typing import Literal
-from functools import partial
-from random import random, randrange
-from math import sin, cos, pi
-import json
 
-### Pillow imports ###
+### Dependencies ###
 
-from PIL import Image, ImageOps
-
-### Local imports ###
-
-sys.path.append("./")
-from lupa_libraries.face_generator.image import get_image_size
+from PIL import (
+    Image,
+    ImageChops,
+    ImageOps
+)
 
 #################
 ### Constants ###
 #################
 
-__version__ = "1.0.0"
-
 ### Paths ###
 
-CURRENT_FOLDER = os.path.dirname(__file__)
-RESOURCES_FOLDER = os.path.join(CURRENT_FOLDER, "resources")
+RESOURCES_FOLDER = os.path.join(os.path.dirname(__file__), "resources")
 
+### Size ###
 
-### Image size ###
+IMAGE_SIZE = (400, 400)
 
-WIDTH = 250
-HEIGHT = 250
-IMAGE_SIZE = (WIDTH, HEIGHT)
+### Moods ###
 
+Mood = Literal["normal", "tired", "hurt"]
+MOODS = ("normal", "tired", "hurt")
 
-### Skin ###
-
-SKIN_FOLDER = os.path.join(RESOURCES_FOLDER, "skin")
+### Colors ###
 
 SKIN_COLORS = [
-    ("#ffe0b1", "#f5d29d"),
-    ("#f5d29d", "#e7c38c"),
-    ("#ffe9c9", "#ffe0b1"),
-    ("#ffe0b1", "#d2ac73"),
-    ("#d2ac73", "#bf9c66"),
-    ("#bf9c66", "#aa8956"),
-    ("#aa8956", "#957544"),
-    ("#957544", "#836538"),
-]
+    "#f7d7c0", "#f3cba9", "#eebd94", "#e2ab7d", "#d19a6b",
+    "#bd8458", "#a87149", "#91603d", "#7b4f33", "#66402a"]
+# From this index, the skin is considered as dark
+INDEX_DARK_SKIN = 6
 
-### Hair cut ###
-
-HAIRCUT_MALE_Y_CENTER = HEIGHT * 82 / 250
-HAIRCUT_FEMALE_Y_CENTER = HEIGHT * 165 / 250
-HAIRCUT_Y_MAX_OFFSET = 7
-HAIRCUT_MALE_FOLDER = os.path.join(RESOURCES_FOLDER, "men_hair")
-HAIRCUT_FEMALE_FOLDER = os.path.join(RESOURCES_FOLDER, "women_hair")
-
-
-HAIR_COLOR_FEMALE = [
-    "#3c3c3c",  # gray
-    "#000000",  # black
-    "#160800",  # black brown
-    "#370d00",  # dark brown
-    "#3d1f0a",  # grey dark brown
-    "#8b4700",  # light brown
-    "#612a00",  # brown
-    "#5f360c",  # brown 2
-    "#a93c06",  # ginger brown
-    "#ff5600",  # ginger
-    "#ffab27",  # blond
-    "#df790e",  # dark blond
-    "#a30000",  # red
-    "#e51364",  # pink lupa
-    "#247a91",  # blue lupa
-    "#7700db",  # purple
-    "#080072",  # dark blue
-    "#006e03",  # green
-    "#00947a",  # turquoise
-]
-HAIR_COLOR_MALE = [
-    "#3c3c3c",  # gray
-    "#000000",  # black
-    "#160800",  # black brown
-    "#370d00",  # dark brown
-    "#3d1f0a",  # grey dark brown
-    "#8b4700",  # light brown
-    "#612a00",  # brown
-    "#5f360c",  # brown 2
-    "#a93c06",  # ginger brown
-    "#ff5600",  # ginger
-    "#ffab27",  # blond
-    "#df790e",  # dark blond
-    "#a30000",  # red
-    "#247a91",  # blue lupa
-    "#080072",  # dark blue
-    "#006e03",  # green
-    "#00947a",  # turquoise
-]
-
-HAIRCUT_MALE_SHAPES = [name.replace(".png", "")
-                       for name in os.listdir(HAIRCUT_MALE_FOLDER)]
-HAIRCUT_FEMALE_SHAPES = [name.replace(".png", "")
-                         for name in os.listdir(HAIRCUT_FEMALE_FOLDER)]
-
-### Nose ###
-
-NOSE_X_MAX_OFFSET = 5
-NOSE_Y_MAX_OFFSET = 5
-NODE_X_CENTER = WIDTH / 2
-NODE_Y_CENTER = HEIGHT * 140 / 250
-NOSE_FOLDER = os.path.join(RESOURCES_FOLDER, "nose")
-
-NOSE_SHAPES = [name.replace(".png", "") for name in os.listdir(NOSE_FOLDER)]
-
-### Eyebrow ###
-
-EYEBROW_X_MAX_OFFSET = 5
-EYEBROW_Y_MAX_OFFSET = 5
-EYEBROW_ANGLE_MAX_DEV = 5
-EYEBROW_X_DEFAULT_OFFSET = 30
-EYEBROW_Y_CENTER = HEIGHT * 82 / 250
-EYEBROW_FOLDER = os.path.join(RESOURCES_FOLDER, "eyebrow")
-
-EYEBROW_SHAPES = [name.replace(".png", "")
-                  for name in os.listdir(EYEBROW_FOLDER)]
-
-### Mouth ###
-
-MOUTH_X_MAX_OFFSET = 5
-MOUTH_Y_MAX_OFFSET = 5
-MOUTH_X_CENTER = WIDTH / 2
-MOUTH_Y_CENTER = HEIGHT * 170 / 250
-MOUTH_ANGLE_MAX_DEV = 5
-MOUTH_FOLDER = os.path.join(RESOURCES_FOLDER, "mouth")
-
-MOUTH_SHAPES = [name.replace(".png", "") for name in os.listdir(MOUTH_FOLDER)]
-
-### Eyes ###
-
-EYES_DEFAULT_SPACING = 64
-EYES_MAX_VAR_SPACING = 8
-EYES_X_MAX_OFFSET = 5
-EYES_Y_MAX_OFFSET = 5
-EYES_X_CENTER = WIDTH / 2
-EYES_Y_CENTER = HEIGHT * 120 / 250
-EYES_FOLDER = os.path.join(RESOURCES_FOLDER, "eye")
+NATURAL_HAIR_COLORS = [
+    "#2a2430", "#35272a", "#4a3027", "#6b4229", "#8b5a35", "#a8683a",
+    "#c4552d", "#a23b26", "#d59a4a", "#e6bf6d", "#f0d894"]
+DARK_HAIR_COLORS = ["#2a2430", "#35272a", "#3b2a25", "#4a3027"]
+FANCY_HAIR_COLORS = [
+    "#2f7fa3", "#3d5bb5", "#7a4fb0", "#d9548f", "#e98aa8", "#38a08a", "#b9c4d6", "#c43a4e"]
+OLD_HAIR_COLORS = ["#8d8f98", "#b5b7bf", "#d3d3d6"]
+PROBABILITY_FANCY_HAIR = 0.22
 
 EYES_COLORS = [
-    "#612a00",  # brown
-    "#03661e",  # green
-    "#2c1000",  # dark brown
-    "#09005e",  # dark blue
-    "#4e5141",  # gray
-    "#005ebb",  # light blue
-    "#006b40",  # turquoise
-    "#160800",  # black
-]
+    "#6b4226", "#7f5530", "#4b3224", "#3f7d4e", "#5f8f4a", "#3a76b8", "#4fa3cf", "#7a8794", "#b07a32"]
 
-EYES_SHAPES = [name.replace(".png", "") for name in os.listdir(EYES_FOLDER)]
+# Main fabric and details
+CLOTHES_COLORS = [
+    ("#247a91", "#f4f6f8"), ("#1f3a5f", "#e8b84a"), ("#c8403f", "#f6f1e7"), ("#f1f3f6", "#247a91"),
+    ("#2f9e76", "#f4f6f8"), ("#e98a35", "#27364a"), ("#6a4c9c", "#e9d9f7"), ("#2b2f3a", "#e0564f"),
+    ("#e8b93f", "#2a4a73"), ("#d9628f", "#fbe9f0"), ("#5aa7d6", "#1f3a5f"), ("#8fae3f", "#2f3d2a")]
+HEADBAND_COLORS = ["#e0564f", "#f4f6f8", "#247a91", "#e8b84a", "#2b2f3a"]
 
-### Face ###
+### Shapes ###
 
-FACE_FILE = os.path.join(SKIN_FOLDER, "face.png")
-LOWER_FACE_FILE = os.path.join(SKIN_FOLDER, "lower_face.png")
-LOWER_FACE_PONYTAILS_FILE = os.path.join(
-    SKIN_FOLDER, "lower_face_ponytails.png")
+HEADS = {
+    "female": ["oval", "round", "heart", "oval", "long"],
+    "male": ["oval", "square", "round", "long", "square"]}
+EYES = ["almond", "round", "narrow", "hooded", "monolid", "downturned"]
+EYEBROWS = {
+    "female": ["arched", "thin", "soft", "straight"],
+    "male": ["straight", "thick", "angled", "soft"]}
+NOSES = ["button", "straight", "wide", "pointed", "aquiline", "small"]
+MOUTHS = {
+    "female": ["smile", "grin", "teeth", "smirk", "neutral", "full", "full"],
+    "male": ["smile", "grin", "teeth", "smirk", "neutral"]}
+BEARDS = ["full", "stubble", "goatee", "moustache", "chin"]
+PROBABILITY_BEARD = 0.4
+CLOTHES = ["tshirt", "vneck", "tracksuit", "tank", "hoodie", "polo"]
 
-### Body ###
+HAIRCUTS = {
+    "female": [
+        "long_straight", "long_fringe", "wavy", "bob", "ponytail", "pigtails", "bun", "afro",
+        "curly_long", "braids", "pixie", "side_swept", "half_up", "curly_short", "undercut"],
+    "male": [
+        "crew", "buzz", "side_part", "spiky", "undercut", "messy", "curly_short", "slick_back",
+        "mohawk", "quiff", "fade_curls", "bowl", "afro", "braids", "bun", "bald"]}
+# Haircuts which don't leave enough space for a headband
+HAIRCUTS_WITHOUT_HEADBAND = [
+    "long_fringe", "bowl", "bald", "buzz", "mohawk", "messy", "side_swept", "pixie", "spiky"]
 
-BODY_Y_MAX_OFFSET = 7
-NECK_Y_CENTER = HEIGHT * 210 / 250
-SHIRT_Y_CENTER = HEIGHT * 283 / 250
-ARM_Y_CENTER = HEIGHT * 262 / 250
-NECK_FILE = os.path.join(SKIN_FOLDER, "neck.png")
-CLOTHES_FOLDER = os.path.join(RESOURCES_FOLDER, "clothes")
-SHIRT_FOLDER = os.path.join(CLOTHES_FOLDER, "shirt")
-SHIRT_SHAPES = [name.replace(".png", "") for name in os.listdir(SHIRT_FOLDER)]
+### Accessories ###
 
-ARM_ANGLE = 28
-ARM_X_OFFSET = WIDTH * 77 / 250
-ARM_FILE = os.path.join(CLOTHES_FOLDER, "arm.png")
+PROBABILITY_ACCESSORIES = {
+    "glasses": 0.12,
+    "headband": 0.18,
+    "earrings": 0.35,
+    "freckles": 0.18,
+    "mole": 0.08,
+    "scar": 0.05
+}
 
-CLOTHES_COLOR = [
-    ("#eeeeee", "#d2d2d2"),  # white
-    ("#63b448", "#529c39"),  # green
-    ("#004800", "#003d00"),  # dark green
-    ("#16a085", "#108a72"),  # turquoise
-    ("#00305f", "#001933"),  # dark blue
-    ("#3498db", "#2a81bb"),  # light blue
-    ("#e05848", "#bf493b"),  # red
-    ("#95a5a6", "#7b8f91"),  # grey
-    ("#ffcc00", "#e7b900"),  # yellow
-    ("#ff9500", "#e77000"),  # orange
-    ("#5e00ff", "#3d00a5"),  # purple
-    ("#ff8ccc", "#ff63c2")  # pink
-]
+# Ages from which the athletes have gray hair or lines on the face
+AGE_GRAY_HAIR = 42
+AGE_LINES = 36
+AGE_BEARD = 20
 
+SHADOW_HAIR_OFFSET = 8
+SHADOW_HAIR_OPACITY = 0.45
 
 #################
 ### Functions ###
 #################
 
-def convert_html_color_to_tuple(html_color: str):
+
+def hex_to_rgb(color: str) -> tuple[int, int, int]:
     """
-    Convert the given html color into a tuple.
+    Convert an hexadecimal color to a tuple.
 
     Parameters
     ----------
-    html_color : str
-        HTML color code.
+    color : str
+        Color such as "#247a91".
 
     Returns
     -------
-    tuple[int]
-        Color in tuple format.
+    tuple[int, int, int]
+        Red, green and blue between 0 and 255.
     """
-
-    red = int(html_color[1:3], base=16)
-    green = int(html_color[3:5], base=16)
-    blue = int(html_color[5:7], base=16)
-
-    return (red, green, blue)
+    return tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def re_apply_boundary_color_tuple(tuple_color: tuple[int]):
+def mix_colors(first: str, second: str, ratio: float) -> tuple[int, int, int]:
     """
-    Re apply the limit to a tuple color to make sure it is valid.
+    Mix two colors.
 
     Parameters
     ----------
-    tuple_color : tuple[int]
-        Tuple color.
-    """
-
-    new_color = []
-
-    for i in range(3):
-        if tuple_color[i] > 255:
-            new_color.append(255)
-        elif tuple_color[i] < 0:
-            new_color.append(0)
-        else:
-            new_color.append(tuple_color[i])
-
-    return tuple(new_color)
-
-
-def change_brigthness_tuple_color(tuple_color: tuple[int], brightness_diff: int):
-    """
-    Modify the brigthness of a tuple color.
-
-    Parameters
-    ----------
-    tuple_color : tuple[int]
-        Tuple color.
-    brightness_diff : int
-        Difference to apply.
+    first : str
+        Hexadecimal color.
+    second : str
+        Hexadecimal color.
+    ratio : float
+        Part of the second color, between 0 and 1.
 
     Returns
     -------
-    tuple[int]
-        Modified tuple color.
+    tuple[int, int, int]
+        Color mixed.
     """
-
-    new_color = []
-
-    for i in range(3):
-        new_color.append(tuple_color[i] + brightness_diff)
-
-    return re_apply_boundary_color_tuple(new_color)
+    return tuple(
+        round(a * (1 - ratio) + b * ratio)
+        for a, b in zip(hex_to_rgb(first), hex_to_rgb(second)))
 
 
-def hex_with_fixed_length(number: int, fixed_length: int):
+def get_age_stage(age: int) -> int:
     """
-    Convert a number into hex string with fixed length.
+    Indicate the stage of life of an athlete. The portrait changes only between two stages.
 
     Parameters
     ----------
-    number : int
-        Number to convert.
-    fixed_length : int
-        Length to apply.
+    age : int
+        Age of the athlete.
 
     Returns
     -------
-    str
-        Hex string with fixed length.
+    int
+        Number between 0 and 3.
     """
-
-    hex_str = hex(number).replace("0x", "")
-
-    len_diff = fixed_length - len(hex_str)
-    if len_diff > 0:
-        hex_str = "0" * len_diff + hex_str
-
-    return hex_str
+    return sum(age >= limit for limit in (AGE_BEARD, AGE_LINES, AGE_GRAY_HAIR))
 
 
-def convert_tuple_color_to_html(tuple_color: tuple[int]):
+@lru_cache(maxsize=64)
+def load_layer(name: str) -> Image.Image:
     """
-    Convert a tuple color to html color.
+    Load a layer of the resources.
 
     Parameters
     ----------
-    tuple_color : tuple[int]
-        Tuple color
+    name : str
+        Path of the layer in the resources, without extension.
 
     Returns
     -------
-    str
-        HTML color.
+    Image.Image
+        Layer, in gray levels or in full color.
     """
-
-    red = hex_with_fixed_length(tuple_color[0], 2)
-    green = hex_with_fixed_length(tuple_color[1], 2)
-    blue = hex_with_fixed_length(tuple_color[2], 2)
-
-    return "#" + red + green + blue
+    with Image.open(os.path.join(RESOURCES_FOLDER, name + ".png")) as image:
+        image.load()
+        return image
 
 
-def change_brightness_html_color(html_color: str, brightness_diff: int):
+def color_layer(layer: Image.Image, color: str) -> Image.Image:
     """
-    Change the brightness of an html color.
+    Color a layer in gray levels.
 
     Parameters
     ----------
-    html_color : str
-        HTML color.
-    brightness_diff : int
-        Brigthness difference to apply.
+    layer : Image.Image
+        Layer whose gray 128 represents the main color.
+    color : str
+        Hexadecimal color.
 
     Returns
     -------
-    str
-        Modified html color.
+    Image.Image
+        Colored layer.
     """
-
-    tuple_color = convert_html_color_to_tuple(html_color)
-    new_tuple_color = change_brigthness_tuple_color(
-        tuple_color, brightness_diff)
-    new_html_color = convert_tuple_color_to_html(new_tuple_color)
-
-    return new_html_color
-
-
-def random_interval(min_value: float, max_value: float):
-    """
-    Return a random float in the given interval.
-
-    Parameters
-    ----------
-    min_value : float
-        Min boundary.
-    max_value : float
-        Max boundary
-
-    Returns
-    -------
-    float
-        Random number in the given interval
-    """
-
-    res = random() * (max_value - min_value) + min_value
-
-    return res
-
-
-def random_select(input_list: list):
-    """
-    Select an item randomly in a list.
-
-    Parameters
-    ----------
-    input_list : list
-        List where to pick a random item.
-
-    Returns
-    -------
-    Any
-        Random element of the list.
-    """
-
-    element_id = randrange(len(input_list))
-    element = input_list[element_id]
-
-    return element
+    gray, alpha = layer.split()
+    # The shadows are slightly blue and the lights slightly yellow
+    colored = ImageOps.colorize(
+        gray,
+        black=mix_colors(color, "#140b1e", 0.86),
+        mid=hex_to_rgb(color),
+        white=mix_colors(color, "#fff8e8", 0.85))
+    colored.putalpha(alpha)
+    return colored
 
 ###############
 ### Classes ###
 ###############
 
 
-class Part:
-
-    position: tuple[int]
-    image_src: str
-    primary_color: tuple[int] | str = (1, 1, 1)
-    secondary_color: tuple[int] | str = (0, 0, 0)
-
-    def paste_on_image(
-            self,
-            image: Image.Image,
-            h_flip: bool = False,
-            angle: float | None = None,
-            colorize: bool = True):
-        """
-        Paste the representation of the part on the given image.
-
-        Parameters
-        ----------
-        image : Image.Image
-            Image to use to paste the part.
-        h_flip : bool
-            Indicate whether to flip the part horizontally before pasting.
-        angle : float | None
-            Angle of rotation to apply to the part if not None.
-        colorize : bool
-            Indicate whether it is necessary to colorize the part.
-        """
-
-        # Open the source of the part
-        part = Image.open(self.image_src)
-
-        # Rotate if needed
-        if angle is not None:
-            part = part.rotate(angle, expand=True, resample=Image.BILINEAR)
-
-        # Flip horizontally if needed
-        if h_flip:
-            part = ImageOps.mirror(part)
-
-        # Colorize the part
-        if colorize:
-            part_colorized = part.convert("L")
-            part_colorized = ImageOps.colorize(
-                part_colorized, black=self.secondary_color, white=self.primary_color)
-        else:
-            part_colorized = part
-
-        # Paste the part onto the image
-        image.paste(part_colorized, self.position, mask=part)
-
-
-class HairCut(Part):
-
-    def __init__(
-            self,
-            color: tuple[int] | str,
-            y_offset: float,
-            shape: str,
-            gender: Literal["male", "female"] = "male") -> None:
-
-        self.primary_color = color
-        self.secondary_color = color
-        self.y_offset = y_offset
-
-        if gender == "male":
-            hair_folder = HAIRCUT_MALE_FOLDER
-            hair_shapes = HAIRCUT_MALE_SHAPES
-            self.haircut_y_center = HAIRCUT_MALE_Y_CENTER
-        else:
-            hair_folder = HAIRCUT_FEMALE_FOLDER
-            hair_shapes = HAIRCUT_FEMALE_SHAPES
-            self.haircut_y_center = HAIRCUT_FEMALE_Y_CENTER
-
-        self.image_src = os.path.join(hair_folder, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in hair_shapes:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the hair with the gender {gender}.")
-
-    @property
-    def position(self) -> tuple[int]:
-        # Get the size of the part
-        part_width, part_height = get_image_size(self.image_src)
-
-        x_pos = int(WIDTH / 2 - part_width / 2)
-        self.y_offset = 0
-        y_pos = int(self.haircut_y_center + self.y_offset - part_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Nose(Part):
-
-    def __init__(
-            self,
-            color: tuple[int] | str,
-            x_offset: float,
-            y_offset: float,
-            shape: str) -> None:
-
-        self.primary_color = color
-        self.secondary_color = color
-        self.x_offset = x_offset
-        self.y_offset = y_offset
-        self.image_src = os.path.join(
-            NOSE_FOLDER, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in NOSE_SHAPES:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the nose.")
-
-    @property
-    def position(self) -> tuple[int]:
-        # Get the size of the part
-        part_width, part_height = get_image_size(self.image_src)
-
-        x_pos = int(NODE_X_CENTER + self.x_offset - part_width / 2)
-        y_pos = int(NODE_Y_CENTER + self.y_offset - part_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Eye(Part):
-
-    def __init__(self, eyes, side: Literal["left", "right"]) -> None:
-        self.eyes: Eyes = eyes
-        self.side = side
-        self.primary_color = self.eyes.color
-        self.secondary_color = self.eyes.color
-        self.image_src = self.eyes.image_src
-
-        self.paste_on_image = partial(
-            self.paste_on_image, h_flip=side == "right")
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Attribute a sign for the offset depending on the side
-        if self.side == "left":
-            sign = -1
-        else:
-            sign = 1
-
-        x_offset = self.eyes.x_offset + sign * self.eyes.eye_spacing / 2
-        y_offset = self.eyes.y_offset
-
-        part_width, part_height = get_image_size(self.image_src)
-
-        x_pos = int(EYES_X_CENTER + x_offset - part_width / 2)
-        y_pos = int(EYES_Y_CENTER + y_offset - part_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Eyes:
-
-    def __init__(
-            self,
-            color: tuple[int] | str,
-            eye_spacing: float,
-            x_offset: float,
-            y_offset: float,
-            shape: str) -> None:
-
-        self.x_offset = x_offset
-        self.y_offset = y_offset
-        self.eye_spacing = eye_spacing
-        self.color = color
-        self.image_src = os.path.join(
-            EYES_FOLDER, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in EYES_SHAPES:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the eyes.")
-
-        # Create the right and left eyes
-        self.left_eye = Eye(self, side="left")
-        self.right_eye = Eye(self, side="right")
-
-    def paste_on_image(self, image: Image.Image):
-        self.right_eye.paste_on_image(image)
-        self.left_eye.paste_on_image(image)
-
-
-class Eyebrow(Part):
-
-    def __init__(
-            self,
-            angle: float,
-            x_offset: float,
-            y_offset: float,
-            color: tuple[int] | str,
-            shape: str,
-            side: Literal["left", "right"]) -> None:
-
-        self.x_offset = x_offset
-        self.y_offset = y_offset
-        self.side = side
-        # if side == "left":
-        #     self.angle = -angle
-        # else:
-        #     self.angle = angle
-        new_color = change_brightness_html_color(color, -20)
-        self.angle = angle
-        self.primary_color = new_color
-        self.secondary_color = new_color
-        self.image_src = os.path.join(
-            EYEBROW_FOLDER, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in EYEBROW_SHAPES:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the eyebrows.")
-
-        self.paste_on_image = partial(
-            self.paste_on_image, angle=self.angle, h_flip=side == "right")
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Attribute a sign for the offset depending on the side
-        if self.side == "left":
-            sign = -1
-        else:
-            sign = 1
-
-        # Use the size of the rotated image instead of the size of the source image
-        part_width, part_height = get_image_size(self.image_src)
-        part_rot_width = part_width * \
-            cos(self.angle / 180 * pi) + \
-            part_height * abs(sin(self.angle / 180 * pi))
-        part_rot_height = part_width * \
-            abs(sin(self.angle / 180 * pi)) + \
-            part_height * cos(self.angle / 180 * pi)
-
-        x_pos = int(WIDTH / 2 + self.x_offset * sign - part_rot_width / 2)
-        y_pos = int(EYEBROW_Y_CENTER + self.y_offset - part_rot_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Mouth(Part):
-
-    def __init__(
-            self,
-            angle: float,
-            x_offset: float,
-            y_offset: float,
-            shape: str) -> None:
-
-        self.angle = angle
-        self.x_offset = x_offset
-        self.y_offset = y_offset
-        self.image_src = os.path.join(
-            MOUTH_FOLDER, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in MOUTH_SHAPES:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the mouth.")
-
-        self.paste_on_image = partial(
-            self.paste_on_image, angle=self.angle, colorize=False)
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Use the size of the rotated image instead of the size of the source image
-        part_width, part_height = get_image_size(self.image_src)
-        part_rot_width = part_width * \
-            cos(self.angle / 180 * pi) + \
-            part_height * abs(sin(self.angle / 180 * pi))
-        part_rot_height = part_width * \
-            abs(sin(self.angle / 180 * pi)) + \
-            part_height * cos(self.angle / 180 * pi)
-
-        x_pos = int(MOUTH_X_CENTER + self.x_offset - part_rot_width / 2)
-        y_pos = int(MOUTH_Y_CENTER + self.y_offset - part_rot_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Face(Part):
-
-    image_src = FACE_FILE
-
-    def __init__(self, primary_color: tuple[int] | str, secondary_color: tuple[int] | str) -> None:
-        self.primary_color = primary_color
-        self.secondary_color = secondary_color
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Get the size of the face image
-        face_width, face_height = get_image_size(self.image_src)
-
-        # Center the face on the image
-        x_pos = int(WIDTH / 2 - face_width / 2)
-        y_pos = int(HEIGHT / 2 - face_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Neck(Part):
-
-    image_src = NECK_FILE
-
-    def __init__(
-            self,
-            primary_color: tuple[int] | str,
-            secondary_color: tuple[int] | str,
-            y_offset: float) -> None:
-
-        self.primary_color = primary_color
-        self.secondary_color = secondary_color
-        self.y_offset = y_offset
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Get the size of the part
-        part_width, part_height = get_image_size(self.image_src)
-
-        # Center the part on the image
-        x_pos = int(WIDTH / 2 - part_width / 2)
-        y_pos = int(NECK_Y_CENTER + self.y_offset - part_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Shirt(Part):
-
-    def __init__(
-            self,
-            primary_color: tuple[int] | str,
-            secondary_color: tuple[int] | str,
-            y_offset: float,
-            shape: str) -> None:
-
-        self.primary_color = primary_color
-        self.secondary_color = secondary_color
-        self.y_offset = y_offset
-
-        self.image_src = os.path.join(
-            SHIRT_FOLDER, shape + ".png")
-
-        # Verify that the image is in the database
-        if shape not in SHIRT_SHAPES:
-            raise ValueError(
-                f"The shape {shape} is not recognized for the shirt.")
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Get the size of the part
-        part_width, part_height = get_image_size(self.image_src)
-
-        # Center the part on the image
-        x_pos = int(WIDTH / 2 - part_width / 2)
-        y_pos = int(SHIRT_Y_CENTER + self.y_offset - part_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Arm(Part):
-    image_src = ARM_FILE
-
-    def __init__(
-            self,
-            primary_color: tuple[int] | str,
-            secondary_color: tuple[int] | str,
-            y_offset: float,
-            side: Literal["left", "right"]) -> None:
-
-        self.primary_color = primary_color
-        self.secondary_color = secondary_color
-        self.y_offset = y_offset
-        self.angle = -ARM_ANGLE
-        self.side = side
-
-        self.paste_on_image = partial(
-            self.paste_on_image, angle=self.angle, h_flip=side == "right")
-
-    @property
-    def position(self) -> tuple[int]:
-
-        # Attribute a sign for the offset depending on the side
-        if self.side == "right":
-            sign = -1
-        else:
-            sign = 1
-
-        # Use the size of the rotated image instead of the size of the source image
-        part_width, part_height = get_image_size(self.image_src)
-        part_rot_width = part_width * \
-            cos(self.angle / 180 * pi) + \
-            part_height * abs(sin(self.angle / 180 * pi))
-        part_rot_height = part_width * \
-            abs(sin(self.angle / 180 * pi)) + \
-            part_height * cos(self.angle / 180 * pi)
-
-        # Center the part on the image
-        x_pos = int(WIDTH / 2 + ARM_X_OFFSET * sign - part_rot_width / 2)
-        y_pos = int(ARM_Y_CENTER + self.y_offset - part_rot_height / 2)
-
-        return (x_pos, y_pos)
-
-
-class Body:
-
-    def __init__(
-            self,
-            skin_secondary_color: tuple[int] | str,
-            clothes_primary_color: tuple[int] | str,
-            clothes_secondary_color: tuple[int] | str,
-            y_offset: float,
-            shape: str) -> None:
-
-        self.neck = Neck(
-            primary_color=skin_secondary_color,
-            secondary_color=skin_secondary_color,
-            y_offset=y_offset
-        )
-        self.t_shirt = Shirt(
-            primary_color=clothes_primary_color,
-            secondary_color=clothes_secondary_color,
-            y_offset=y_offset,
-            shape=shape
-        )
-        self.left_arm = Arm(
-            primary_color=clothes_primary_color,
-            secondary_color=clothes_secondary_color,
-            y_offset=y_offset,
-            side="left"
-        )
-        self.right_arm = Arm(
-            primary_color=clothes_primary_color,
-            secondary_color=clothes_secondary_color,
-            y_offset=y_offset,
-            side="right"
-        )
-
-    def paste_on_image(self, image: Image.Image):
-        self.neck.paste_on_image(image)
-        self.left_arm.paste_on_image(image)
-        self.right_arm.paste_on_image(image)
-        self.t_shirt.paste_on_image(image)
-
-
-class LowerFacePonytails(Face):
-
-    image_src = LOWER_FACE_PONYTAILS_FILE
-
-
-class LowerFace(Face):
-
-    image_src = LOWER_FACE_FILE
-
-
 class Portrait:
+    """
+    Class representing the portrait of an athlete.
+
+    Parameters
+    ----------
+    gender : Literal["male", "female"] | None, optional (default is None)
+        Gender of the athlete, chosen with the seed if None.
+    seed : str | int | None, optional (default is None)
+        Seed of the portrait. The same seed always gives the same face.
+    age : int, optional (default is 25)
+        Age of the athlete.
+    **features
+        Features to impose instead of choosing them randomly, among the attributes of the class
+        (for example `haircut="bob"` or `eyes_color="#3a76b8"`).
+    """
 
     def __init__(
             self,
             gender: Literal["male", "female"] | None = None,
-            hair_color: tuple[int] | str | None = None,
-            hair_y_offset: float | None = None,
-            hair_shape: str | None = None,
-            eyes_color: tuple[int] | str | None = None,
-            eyes_x_offset: float | None = None,
-            eyes_y_offset: float | None = None,
-            eyes_spacing: float | None = None,
-            eyes_shape: float | None = None,
-            nose_x_offset: float | None = None,
-            nose_y_offset: float | None = None,
-            nose_shape: str | None = None,
-            eyebrow_shape: str | None = None,
-            eyebrow_x_offset: float | None = None,
-            eyebrow_y_offset: float | None = None,
-            eyebrow_angle: float | None = None,
-            mouth_shape: str | None = None,
-            mouth_x_offset: float | None = None,
-            mouth_y_offset: float | None = None,
-            mouth_angle: float | None = None,
-            body_y_offset: float | None = None,
-            clothes_color: tuple[tuple[int]] | tuple[str] | None = None,
-            shirt_shape: str | None = None,
-            skin_color: tuple[tuple[int]] | tuple[str] | None = None,
-            hairs_behind_face: bool | None = None) -> None:
+            seed: str | int | None = None,
+            age: int = 25,
+            **features) -> None:
 
-        # Set the gender
-        if gender is None:
-            gender = random_select(["male", "female"])
-        self.gender = gender
+        # Don't modify the global random generator
+        rng = random.Random(seed)
+        gender_drawn = rng.choice(["male", "female"])
+        self.gender = gender if gender else gender_drawn
+        self.age = age
 
-        # Set the hair color
-        if hair_color is None:
-            if self.gender == "male":
-                hair_color = random_select(HAIR_COLOR_MALE)
-            else:
-                hair_color = random_select(HAIR_COLOR_FEMALE)
-        self.hair_color = hair_color
+        ### Colors ###
 
-        # Set the haircut position
-        if hair_y_offset is None:
-            hair_y_offset = random_interval(-HAIRCUT_Y_MAX_OFFSET,
-                                            HAIRCUT_Y_MAX_OFFSET)
-        self.hair_y_offset = hair_y_offset
+        index_skin = rng.randrange(len(SKIN_COLORS))
+        self.skin_color = SKIN_COLORS[index_skin]
+        is_dark = index_skin >= INDEX_DARK_SKIN
+        natural_color = rng.choice(DARK_HAIR_COLORS if is_dark else NATURAL_HAIR_COLORS)
+        fancy_color = rng.choice(FANCY_HAIR_COLORS)
+        old_color = rng.choice(OLD_HAIR_COLORS)
+        self.hair_color = fancy_color if rng.random() < PROBABILITY_FANCY_HAIR else natural_color
+        if age >= AGE_GRAY_HAIR:
+            self.hair_color = old_color
+        self.eyes_color = rng.choice(EYES_COLORS[:3] if is_dark else EYES_COLORS)
+        self.clothes_colors = rng.choice(CLOTHES_COLORS)
+        self.headband_color = rng.choice(HEADBAND_COLORS)
 
-        # Set the hair shape
-        if hair_shape is None:
-            if gender == "male":
-                hair_shape = random_select(HAIRCUT_MALE_SHAPES)
-            else:
-                hair_shape = random_select(HAIRCUT_FEMALE_SHAPES)
-        self.hair_shape = hair_shape
+        ### Shapes ###
 
-        # Set the skin color
-        if skin_color is None:
-            skin_color = random_select(SKIN_COLORS)
-        self.skin_color = skin_color
+        self.head = rng.choice(HEADS[self.gender])
+        self.eyes = rng.choice(EYES)
+        self.eyebrows = rng.choice(EYEBROWS[self.gender])
+        self.nose = rng.choice(NOSES)
+        self.mouth = rng.choice(MOUTHS[self.gender])
+        self.haircut = rng.choice(HAIRCUTS[self.gender])
+        self.clothes = rng.choice(CLOTHES)
+        beard = rng.choice(BEARDS)
+        has_beard = rng.random() < PROBABILITY_BEARD
+        self.beard = beard if has_beard and self.gender == "male" and age >= AGE_BEARD else None
 
-        # Set the eyes color
-        if eyes_color is None:
-            eyes_color = random_select(EYES_COLORS)
-        self.eyes_color = eyes_color
+        ### Small variations of position, in pixels ###
 
-        # Set the eyes shape
-        if eyes_shape is None:
-            eyes_shape = random_select(EYES_SHAPES)
-        self.eyes_shape = eyes_shape
+        self.eyes_y_offset = rng.randint(-3, 3)
+        self.eyebrows_y_offset = rng.randint(-3, 3)
+        self.nose_y_offset = rng.randint(-2, 3)
+        self.mouth_y_offset = rng.randint(-2, 3)
 
-        # Set the eyes position
-        if eyes_x_offset is None:
-            eyes_x_offset = random_interval(-EYES_X_MAX_OFFSET,
-                                            EYES_X_MAX_OFFSET)
-        self.eyes_x_offset = eyes_x_offset
-        if eyes_y_offset is None:
-            eyes_y_offset = random_interval(-EYES_Y_MAX_OFFSET,
-                                            EYES_Y_MAX_OFFSET)
-        self.eyes_y_offset = eyes_y_offset
+        ### Accessories ###
 
-        # Set the eyes spacing
-        if eyes_spacing is None:
-            eyes_spacing = random_interval(-EYES_MAX_VAR_SPACING,
-                                           EYES_MAX_VAR_SPACING) + EYES_DEFAULT_SPACING
-        self.eyes_spacing = eyes_spacing
+        self.accessories = [
+            name for name, probability in PROBABILITY_ACCESSORIES.items()
+            if rng.random() < probability]
+        self.glasses = rng.choice(["glasses_round", "glasses_square"])
+        self.earrings = rng.choice(["earrings", "studs"])
 
-        # Set the nose position
-        if nose_x_offset is None:
-            nose_x_offset = random_interval(-NOSE_X_MAX_OFFSET,
-                                            NOSE_X_MAX_OFFSET)
-        self.nose_x_offset = nose_x_offset
-        if nose_y_offset is None:
-            nose_y_offset = random_interval(-NOSE_Y_MAX_OFFSET,
-                                            NOSE_Y_MAX_OFFSET)
-        self.nose_y_offset = nose_y_offset
+        ### Features imposed ###
 
-        # Set the nose shape
-        if nose_shape is None:
-            nose_shape = random_select(NOSE_SHAPES)
-        self.nose_shape = nose_shape
+        for name, value in features.items():
+            if not hasattr(self, name):
+                raise ValueError(f"The feature {name} does not exist.")
+            setattr(self, name, value)
 
-        # Set the eyebrow shape
-        if eyebrow_shape is None:
-            eyebrow_shape = random_select(EYEBROW_SHAPES)
-        self.eyebrow_shape = eyebrow_shape
-
-        # Set the eyebrow angle
-        if eyebrow_angle is None:
-            eyebrow_angle = random_interval(-EYEBROW_ANGLE_MAX_DEV,
-                                            EYEBROW_ANGLE_MAX_DEV)
-        self.eyebrow_angle = eyebrow_angle
-
-        # Set the eyebrow position
-        if eyebrow_x_offset is None:
-            eyebrow_x_offset = random_interval(-EYEBROW_X_MAX_OFFSET,
-                                               EYEBROW_X_MAX_OFFSET) + EYEBROW_X_DEFAULT_OFFSET
-        self.eyebrow_x_offset = eyebrow_x_offset
-        if eyebrow_y_offset is None:
-            eyebrow_y_offset = random_interval(-EYEBROW_Y_MAX_OFFSET,
-                                               EYEBROW_Y_MAX_OFFSET)
-        self.eyebrow_y_offset = eyebrow_y_offset
-
-        # Set the mouth shape
-        if mouth_shape is None:
-            mouth_shape = random_select(MOUTH_SHAPES)
-        self.mouth_shape = mouth_shape
-
-        # Set the mouth angle
-        if mouth_angle is None:
-            mouth_angle = random_interval(-MOUTH_ANGLE_MAX_DEV,
-                                          MOUTH_ANGLE_MAX_DEV)
-        self.mouth_angle = mouth_angle
-
-        # Set the mouth position
-        if mouth_x_offset is None:
-            mouth_x_offset = random_interval(-MOUTH_X_MAX_OFFSET,
-                                             MOUTH_X_MAX_OFFSET)
-        self.mouth_x_offset = mouth_x_offset
-        if mouth_y_offset is None:
-            mouth_y_offset = random_interval(-MOUTH_Y_MAX_OFFSET,
-                                             MOUTH_Y_MAX_OFFSET)
-        self.mouth_y_offset = mouth_y_offset
-
-        # Set the position of the body
-        if body_y_offset is None:
-            body_y_offset = random_interval(-BODY_Y_MAX_OFFSET,
-                                            BODY_Y_MAX_OFFSET)
-        self.body_y_offset = body_y_offset
-
-        # Set the clothes color
-        if clothes_color is None:
-            clothes_color = random_select(CLOTHES_COLOR)
-        self.clothes_color = clothes_color
-
-        # Set the shirt shape
-        if shirt_shape is None:
-            shirt_shape = random_select(SHIRT_SHAPES)
-        self.shirt_shape = shirt_shape
-
-        # Set the position of the hairs
-        if hairs_behind_face is None:
-            hairs_behind_face = bool(randrange(0, 2))
-            if self.hair_shape in ["man_6", "man_11"]:
-                hairs_behind_face = True
-        self.hairs_behind_face = hairs_behind_face
-
-    def get_dict(self) -> dict:
+    def draw(self, mood: Mood = "normal") -> Image.Image:
         """
-        Export the portrait as a dictionary.
-
-        Returns
-        -------
-        dict
-            Dictionary representing the portrait.
-        """
-
-        attributes_list = [a for a in dir(self) if not a.startswith(
-            '__') and not callable(getattr(self, a))]
-        export_dict = {}
-        for attribute in attributes_list:
-            export_dict[attribute] = self.__getattribute__(attribute)
-
-        return export_dict
-
-    def export_as_json(self, export_path: str):
-        """
-        Export the portrait as a json file.
+        Draw the portrait.
 
         Parameters
         ----------
-        export_path : str
-            Path to export the json.
+        mood : Literal["normal", "tired", "hurt"], optional (default is "normal")
+            State of the athlete.
+
+        Returns
+        -------
+        Image.Image
+            Portrait with a transparent background.
         """
+        if mood not in MOODS:
+            raise ValueError(f"The mood {mood} does not exist.")
+        image = Image.new("RGBA", IMAGE_SIZE, color=(0, 0, 0, 0))
 
-        export_dict = self.get_dict()
+        def paste(name: str, color: str | None = None, y_offset: int = 0) -> None:
+            layer = load_layer(name)
+            if color is not None:
+                layer = color_layer(layer=layer, color=color)
+            if y_offset >= 0:
+                image.alpha_composite(layer, dest=(0, y_offset))
+            else:
+                image.alpha_composite(layer, source=(0, -y_offset))
 
-        with open(export_path, "w", encoding="utf-8") as file:
-            json.dump(export_dict, file, indent=4)
+        ### Behind the head ###
 
-    def export_as_png(self, export_path: str):
+        if self.__has_hair_layer("back"):
+            paste(f"hair/{self.haircut}_back", self.hair_color)
+
+        ### Body ###
+
+        paste("body/neck", self.skin_color)
+        paste(f"body/{self.clothes}_primary", self.clothes_colors[0])
+        paste(f"body/{self.clothes}_secondary", self.clothes_colors[1])
+
+        ### Head ###
+
+        paste(f"head/{self.head}", self.skin_color)
+        self.__draw_shadow_of_hair(image)
+        if self.skin_color in SKIN_COLORS[:INDEX_DARK_SKIN]:
+            paste("mouth/blush")
+        for accessory in ("freckles", "mole"):
+            if accessory in self.accessories:
+                paste(f"extra/{accessory}", self.skin_color)
+        if self.age >= AGE_LINES:
+            paste("extra/age_lines", self.skin_color)
+        if mood == "tired":
+            paste("extra/eye_bags", self.skin_color, y_offset=self.eyes_y_offset)
+
+        ### Face ###
+
+        if self.beard is not None:
+            self.__draw_beard(image)
+        paste(f"nose/{self.nose}", self.skin_color, y_offset=self.nose_y_offset)
+        paste(
+            f"mouth/{self.mouth if mood == 'normal' else mood}", y_offset=self.mouth_y_offset)
+        if mood == "hurt":
+            paste("eye/closed", self.skin_color, y_offset=self.eyes_y_offset)
+        else:
+            paste(f"eye/{self.eyes}_white", y_offset=self.eyes_y_offset)
+            paste(f"eye/{self.eyes}_iris", self.eyes_color, y_offset=self.eyes_y_offset)
+            paste(f"eye/{self.eyes}_line", y_offset=self.eyes_y_offset)
+            if mood == "tired":
+                paste("eye/eyelid", self.skin_color, y_offset=self.eyes_y_offset)
+            elif self.gender == "female":
+                paste("eye/lashes", y_offset=self.eyes_y_offset)
+        paste(
+            f"eyebrow/{self.eyebrows}", self.hair_color,
+            y_offset=self.eyebrows_y_offset)
+        if "scar" in self.accessories:
+            paste("extra/scar", self.skin_color)
+
+        ### Before the head ###
+
+        if "glasses" in self.accessories:
+            paste(f"extra/{self.glasses}", y_offset=self.eyes_y_offset)
+        if self.__has_hair_layer("front"):
+            paste(f"hair/{self.haircut}_front", self.hair_color)
+        if self.__has_hair_layer("over"):
+            paste(f"hair/{self.haircut}_over", self.hair_color)
+        if self.gender == "female" and "earrings" in self.accessories:
+            paste(f"extra/{self.earrings}")
+
+        if mood == "hurt":
+            paste("extra/bandage")
+            paste("extra/plaster")
+        elif "headband" in self.accessories \
+                and self.haircut not in HAIRCUTS_WITHOUT_HEADBAND:
+            paste("extra/headband", self.headband_color)
+        if mood == "tired":
+            paste("extra/sweat")
+
+        return image
+
+    def __has_hair_layer(self, layer: str) -> bool:
+        return os.path.exists(
+            os.path.join(RESOURCES_FOLDER, f"hair/{self.haircut}_{layer}.png"))
+
+    def __draw_shadow_of_hair(self, image: Image.Image) -> None:
+        """
+        Draw on the forehead the shadow of the hair.
+        """
+        if not self.__has_hair_layer("front"):
+            return
+        head = load_layer(f"head/{self.head}").getchannel("A")
+        hair = load_layer(f"hair/{self.haircut}_front").getchannel("A")
+        mask = ImageChops.multiply(
+            ImageChops.offset(hair, 0, SHADOW_HAIR_OFFSET), head)
+        mask = mask.point(lambda value: int(value * SHADOW_HAIR_OPACITY))
+        shadow = Image.new("RGBA", IMAGE_SIZE, mix_colors(self.skin_color, "#5a1f2e", 0.6))
+        shadow.putalpha(mask)
+        image.alpha_composite(shadow)
+
+    def __draw_beard(self, image: Image.Image) -> None:
+        """
+        Draw the beard, limited to the shape of the head.
+        """
+        beard = color_layer(
+            layer=load_layer(f"beard/{self.beard}"), color=self.hair_color)
+        head = load_layer(f"head/{self.head}").getchannel("A")
+        beard.putalpha(ImageChops.multiply(beard.getchannel("A"), head))
+        image.alpha_composite(beard)
+
+    def export_as_png(self, export_path: str, mood: Mood = "normal") -> None:
         """
         Generate the image of the portrait.
 
@@ -1075,149 +443,7 @@ class Portrait:
         ----------
         export_path : str
             Path to export the image.
+        mood : Literal["normal", "tired", "hurt"], optional (default is "normal")
+            State of the athlete.
         """
-
-        # Create an empty image
-        image = Image.new("RGBA", IMAGE_SIZE, color=(0, 0, 0, 0))
-
-        # Add the face
-        face = Face(
-            primary_color=self.skin_color[0],
-            secondary_color=self.skin_color[1])
-
-        # Add the haircut
-        haircut = HairCut(
-            y_offset=self.hair_y_offset,
-            shape=self.hair_shape,
-            color=self.hair_color,
-            gender=self.gender)
-
-        if self.hairs_behind_face:
-            haircut.paste_on_image(image)
-            face.paste_on_image(image)
-        else:
-            face.paste_on_image(image)
-            haircut.paste_on_image(image)
-
-        # Add the body
-        body = Body(
-            skin_secondary_color=self.skin_color[1],
-            clothes_primary_color=self.clothes_color[0],
-            clothes_secondary_color=self.clothes_color[1],
-            y_offset=self.body_y_offset,
-            shape=self.shirt_shape)
-        body.paste_on_image(image)
-
-        # Add the lower face
-        if self.hair_shape in ["woman_17", "woman_18", "woman_19", "woman_20"]:
-            lower_face = LowerFacePonytails(
-                primary_color=self.skin_color[0],
-                secondary_color=self.skin_color[1])
-        else:
-            lower_face = LowerFace(
-                primary_color=self.skin_color[0],
-                secondary_color=self.skin_color[1])
-        lower_face.paste_on_image(image)
-
-        # Add the eyes
-        eyes = Eyes(
-            color=self.eyes_color,
-            eye_spacing=self.eyes_spacing,
-            x_offset=self.eyes_x_offset,
-            y_offset=self.eyes_y_offset,
-            shape=self.eyes_shape)
-        eyes.paste_on_image(image)
-
-        # Add the eyebrows
-        left_eyebrow = Eyebrow(
-            angle=self.eyebrow_angle,
-            x_offset=self.eyebrow_x_offset,
-            y_offset=self.eyebrow_y_offset,
-            color=self.hair_color,
-            shape=self.eyebrow_shape,
-            side="left"
-        )
-        left_eyebrow.paste_on_image(image)
-        right_eyebrow = Eyebrow(
-            angle=self.eyebrow_angle,
-            x_offset=self.eyebrow_x_offset,
-            y_offset=self.eyebrow_y_offset,
-            color=self.hair_color,
-            shape=self.eyebrow_shape,
-            side="right"
-        )
-        right_eyebrow.paste_on_image(image)
-
-        # Add the nose
-        nose = Nose(
-            x_offset=self.nose_x_offset,
-            y_offset=self.nose_y_offset,
-            shape=self.nose_shape,
-            color=self.skin_color[1])
-        nose.paste_on_image(image)
-
-        # Add the mouth
-        mouth = Mouth(
-            angle=self.mouth_angle,
-            x_offset=self.mouth_x_offset,
-            y_offset=self.mouth_y_offset,
-            shape=self.mouth_shape)
-        mouth.paste_on_image(image)
-
-        # Save the image
-        image.save(export_path)
-
-
-if __name__ == "__main__":
-    # for i in range(100):
-    #     portrait = Portrait(
-    #         hairs_behind_face=False
-    #     )
-    #     portrait.export_as_png(os.path.join(CURRENT_FOLDER, f"draft/{i}.png"))
-    #     portrait.export_as_json(os.path.join(
-    #         CURRENT_FOLDER, f"draft/{i}.json"))
-
-    # for i in range(10):
-    #     portrait = Portrait(
-    #         gender="female",
-    #         hair_color="#29546c",
-    #         hair_shape="woman_2",
-    #         eyes_color="#1e3581",
-    #         skin_color=("#f5d29d", "#e7c38c"),
-    #         nose_shape="nose_3",
-    #         mouth_shape="mouth_happy",
-    #         clothes_color=("#00305f", "#001933"),
-    #         shirt_shape="shirt_2",
-    #         hairs_behind_face=True
-    #     )
-    #     portrait.export_as_png(os.path.join(CURRENT_FOLDER, f"draft/olympe{i}.png"))
-
-    # for i in range(20):
-    #     portrait = Portrait(
-    #         gender="male",
-    #         hair_color="#a30000",
-    #         hair_shape="man_5",
-    #         eyes_color="#03661e",
-    #         skin_color=("#ffe0b1", "#d2ac73"),
-    #         nose_shape="nose_3",
-    #         mouth_shape="mouth_straight",
-    #         clothes_color=("#004800", "#003d00"),
-    #         shirt_shape="shirt_2",
-    #         hairs_behind_face=False
-    #     )
-    #     portrait.export_as_png(os.path.join(CURRENT_FOLDER, f"draft/hector{i}.png"))
-
-    portrait = Portrait(
-        gender="male",
-        hair_color="#d4a60f",
-        hair_shape="man_14",
-        eyes_color="#529ad1",
-        skin_color=("#faefd7", "#f2dfb1"),
-        nose_shape="nose_2",
-        mouth_shape="mouth_happy",
-        clothes_color=("#faf8f5", "#1c36c9"),
-        shirt_shape="shirt_5",
-        hairs_behind_face=False
-    )
-    portrait.export_as_png(os.path.join(
-        CURRENT_FOLDER, f"draft_tiktok/face.png"))
+        self.draw(mood=mood).save(export_path)

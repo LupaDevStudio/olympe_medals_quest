@@ -1,0 +1,802 @@
+"""
+Generate the images of the game with ComfyUI, choose the best ones and install them.
+
+Usage, from the root folder of the project, with ComfyUI opened:
+    python design/image_generation/generate_images.py check
+    python design/image_generation/generate_images.py generate "references/*"
+    python design/image_generation/generate_images.py choose references/olympe 3
+    python design/image_generation/generate_images.py generate "characters/olympe/*"
+    python design/image_generation/generate_images.py install "characters/olympe/*"
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import argparse
+import fnmatch
+import io
+import json
+import shutil
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+import zlib
+from pathlib import Path
+
+### Dependencies ###
+
+from PIL import (
+    Image,
+    ImageDraw,
+    ImageFilter,
+    ImageFont,
+    ImageOps
+)
+
+#################
+### Constants ###
+#################
+
+FOLDER = Path(__file__).resolve().parent
+PROJECT_FOLDER = FOLDER.parent.parent
+IMAGES_FOLDER = PROJECT_FOLDER / "resources" / "images"
+FONT_PATH = PROJECT_FOLDER / "resources" / "fonts" / "Oxanium-Bold.ttf"
+REFERENCES_FOLDER = FOLDER / "references"
+WORKFLOWS_FOLDER = FOLDER / "workflows"
+OUTPUT_FOLDER = FOLDER / "output"
+
+DEFAULT_SERVER = "http://127.0.0.1:8188"
+# Maximum time to wait for one image, in seconds
+TIMEOUT = 3600
+
+# Size of the generation, must be divisible by 16
+GENERATION_SIZE = {
+    "background": (864, 1536),
+    "room": (1216, 832),
+    "icon": (1024, 1024),
+    "flag": (1344, 768),
+    "cutout": (1024, 1024),
+    "square": (1024, 1024),
+    "logo_front": (1024, 1024),
+    "reference": (1024, 1024),
+    "expression": (1024, 1024),
+    "frame": (1024, 1024),
+    "full_body": (832, 1248),
+    "ending": (832, 1472)
+}
+# Size of the images in the game
+GAME_SIZE = {
+    "background": (1080, 1920),
+    "room": (1080, 720),
+    "icon": (512, 512),
+    "flag": (512, 296),
+    "cutout": (512, 512),
+    "square": (512, 512),
+    "logo_front": (512, 512),
+    "expression": (640, 640),
+    "frame": (512, 512),
+    "full_body": (1024, 1538),
+    "ending": (1080, 1920)
+}
+STYLE_OF_KIND = {
+    "background": "background",
+    "room": "room",
+    "icon": "icon",
+    "flag": "flag",
+    "cutout": "object",
+    "square": "",
+    "logo_front": "object"
+}
+TRANSPARENT_KINDS = ["cutout", "logo_front", "expression", "full_body"]
+# Kinds made by modifying the reference of a character
+EDIT_KINDS = ["reference", "expression", "frame", "full_body", "ending"]
+
+# Steps and guidance of the edit model
+QUALITY_SETTINGS = {
+    "fast": {"steps": 8, "cfg": 1.0, "has_lora": True},
+    "best": {"steps": 20, "cfg": 4.0, "has_lora": False}
+}
+
+FRAME_BORDER = 14
+JPG_QUALITY = 88
+# Luminance under which an icon is transparent, and above which it is opaque
+ICON_LEVELS = (50, 190)
+# Part of the image filled by the medal of the adaptive logo
+LOGO_FRONT_RATIO = 0.55
+
+####################
+### Descriptions ###
+####################
+
+
+def load_json(path: Path) -> dict | list:
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
+def load_images_dict() -> dict[str, dict]:
+    """
+    Load the description of all the images, in the order in which they must be generated.
+
+    Returns
+    -------
+    dict[str, dict]
+        The kind, the complete prompt and the references of each image. The keys are the paths in
+        the folder of the images of the game, except for the references of the characters.
+    """
+    data = load_json(FOLDER / "prompts.json")
+    character_style = " " + data["styles"]["character"]
+    images: dict[str, dict] = {}
+
+    for character_id, character in data["characters"].items():
+        images[f"references/{character_id}"] = {
+            "kind": "reference",
+            "prompt": data["character_prompts"]["reference"].format(**character) + character_style,
+            "files": [REFERENCES_FOLDER / f"{character_id}.png"]
+        }
+
+    for character_id, character in data["characters"].items():
+        for expression in character["expressions"]:
+            images[f"characters/{character_id}/{expression}.png"] = {
+                "kind": "expression",
+                "prompt": data["character_prompts"]["expression"].format(
+                    expression=data["expressions"][expression]),
+                "references": [character_id]
+            }
+        images[f"characters/frame_{character_id}.jpg"] = {
+            "kind": "frame",
+            "prompt": data["character_prompts"]["frame"].format(
+                background=character["frame_background"]),
+            "references": [character_id],
+            "color": character["frame_color"]
+        }
+
+    for name, image in data["images"].items():
+        kind, prompt = image["kind"], image["prompt"]
+        for variable, value in data["variables"].items():
+            prompt = prompt.replace("{" + variable + "}", value)
+        if kind in EDIT_KINDS:
+            prompt += character_style
+        elif kind != "compose":
+            prompt = f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
+        images[name] = {**image, "prompt": prompt}
+
+    # The composed images need the others
+    return dict(sorted(images.items(), key=lambda item: item[1]["kind"] == "compose"))
+
+
+def select_images(patterns: list[str], use_optional: bool = False) -> dict[str, dict]:
+    """
+    Select the images whose path matches one of the patterns.
+
+    The optional images are only kept if they are asked explicitly.
+    """
+    images = load_images_dict()
+    if patterns == []:
+        return {
+            name: image for name, image in images.items()
+            if use_optional or not image.get("is_optional", False)}
+    selected = {
+        name: image for name, image in images.items()
+        if any(fnmatch.fnmatch(name, pattern) for pattern in patterns)}
+    if selected == {}:
+        raise SystemExit("No image matches. See the available names with the command list.")
+    return selected
+
+###############
+### Choices ###
+###############
+
+
+def get_variants(name: str) -> list[Path]:
+    """
+    Get the variants already generated of an image, in order.
+    """
+    folder = OUTPUT_FOLDER / "variants" / name
+    return sorted(
+        (path for path in folder.glob("*.png") if path.stem.isdigit()),
+        key=lambda path: int(path.stem))
+
+
+def get_choices() -> dict[str, int]:
+    path = OUTPUT_FOLDER / "choices.json"
+    return load_json(path) if path.exists() else {}
+
+
+def get_chosen_variant(name: str) -> Path | None:
+    """
+    Get the variant chosen by the user, or the first one by default.
+    """
+    variants = get_variants(name)
+    number = str(get_choices().get(name, 1))
+    chosen = [path for path in variants if path.stem == number]
+    if chosen != []:
+        return chosen[0]
+    return variants[0] if variants != [] else None
+
+
+def get_cutout_path(variant: Path) -> Path:
+    return variant.with_name(variant.stem + "_cutout.png")
+
+
+def choose_variant(name: str, number: int) -> None:
+    if number not in [int(path.stem) for path in get_variants(name)]:
+        raise SystemExit(f"The variant {number} of {name} does not exist.")
+    choices = get_choices()
+    choices[name] = number
+    with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
+        json.dump(choices, file, indent=4)
+
+###############
+### ComfyUI ###
+###############
+
+
+class ComfyUI():
+    """
+    Client of the local API of ComfyUI.
+    """
+
+    def __init__(self, server: str) -> None:
+        self.server = server.rstrip("/")
+
+    def request(self, path: str, data: bytes | None = None, content_type: str = "") -> bytes:
+        headers = {"Content-Type": content_type} if content_type else {}
+        request = urllib.request.Request(self.server + path, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            details = error.read().decode(errors="replace")
+            raise SystemExit(f"ComfyUI refused the request {path}:\n{details}") from error
+        except urllib.error.URLError as error:
+            raise SystemExit(
+                f"ComfyUI does not answer on {self.server}. Is it opened?") from error
+
+    def upload(self, path: Path) -> str:
+        """
+        Send an image to ComfyUI and return its name there.
+        """
+        # The name depends on the content, to never use an old version of the image
+        content = path.read_bytes()
+        name = f"olympe_{zlib.crc32(content):08x}.png"
+        boundary = uuid.uuid4().hex
+        body = (
+            f'--{boundary}\r\nContent-Disposition: form-data; name="overwrite"\r\n\r\ntrue\r\n'
+            f'--{boundary}\r\nContent-Disposition: form-data; name="image"; filename="{name}"'
+            "\r\nContent-Type: image/png\r\n\r\n").encode() + content + \
+            f"\r\n--{boundary}--\r\n".encode()
+        answer = self.request(
+            "/upload/image", body, f"multipart/form-data; boundary={boundary}")
+        return json.loads(answer)["name"]
+
+    def run(self, workflow: dict) -> Image.Image:
+        """
+        Execute a workflow and return the image saved by it.
+        """
+        body = json.dumps({"prompt": workflow}).encode()
+        prompt_id = json.loads(self.request("/prompt", body, "application/json"))["prompt_id"]
+        end_time = time.time() + TIMEOUT
+        while time.time() < end_time:
+            history = json.loads(self.request(f"/history/{prompt_id}"))
+            if prompt_id in history:
+                return self.read_result(history[prompt_id])
+            time.sleep(1)
+        raise SystemExit("ComfyUI takes too much time to generate the image.")
+
+    def read_result(self, result: dict) -> Image.Image:
+        for output in result.get("outputs", {}).values():
+            for image in output.get("images", []):
+                content = self.request("/view?" + urllib.parse.urlencode(image))
+                return Image.open(io.BytesIO(content))
+        for message in result.get("status", {}).get("messages", []):
+            if message[0] == "execution_error":
+                raise SystemExit(
+                    f"Error in the node {message[1].get('node_type')}: "
+                    f"{message[1].get('exception_message')}")
+        raise SystemExit("ComfyUI did not return any image.")
+
+    def get_missing_elements(self) -> list[str]:
+        """
+        Get the nodes and the models used by the workflows which are not installed.
+        """
+        nodes = json.loads(self.request("/object_info"))
+        missing: list[str] = []
+        for path in sorted(WORKFLOWS_FOLDER.glob("*.json")):
+            for node in load_json(path).values():
+                class_type = node["class_type"]
+                if class_type not in nodes:
+                    missing.append(f"node {class_type}")
+                    continue
+                for key, value in node["inputs"].items():
+                    if key.endswith("_name") and str(value).endswith((".safetensors", ".gguf")):
+                        definition = nodes[class_type]["input"]["required"][key]
+                        # The list of files is first or in the options, according to the node
+                        files = definition[0] if isinstance(definition[0], list) else \
+                            definition[1].get("options", [])
+                        if value not in files:
+                            missing.append(f"model {value}")
+        return sorted(set(missing))
+
+
+def get_node_id(workflow: dict, title: str) -> str:
+    """
+    Get the id of the node with the given title.
+    """
+    for node_id, node in workflow.items():
+        if node["_meta"]["title"] == title:
+            return node_id
+    raise KeyError(title)
+
+
+def set_input(workflow: dict, title: str, **inputs) -> None:
+    workflow[get_node_id(workflow, title)]["inputs"].update(inputs)
+
+
+def get_seed(name: str, number: int) -> int:
+    """
+    Get a seed which is always the same for a variant.
+    """
+    return zlib.crc32(f"{name}-{number}".encode())
+
+
+def prepare_text_workflow(image: dict, seed: int) -> dict:
+    """
+    Prepare the workflow creating an image from a text.
+    """
+    workflow = load_json(WORKFLOWS_FOLDER / "text_to_image.json")
+    width, height = GENERATION_SIZE[image["kind"]]
+    set_input(workflow, "Prompt", text=image["prompt"])
+    set_input(workflow, "Size", width=width, height=height)
+    set_input(workflow, "Sampler", seed=seed)
+    return workflow
+
+
+def prepare_edit_workflow(
+        image: dict, seed: int, list_files: list[str], quality: str, negative_prompt: str) -> dict:
+    """
+    Prepare the workflow modifying one or two images.
+
+    Parameters
+    ----------
+    image : dict
+        Description of the image to generate.
+    seed : int
+        Seed of the generation.
+    list_files : list[str]
+        Names in ComfyUI of the images to modify.
+    quality : str
+        "fast" with the Lightning LoRA, "best" without it.
+    negative_prompt : str
+        Elements to avoid, only used with the best quality.
+
+    Returns
+    -------
+    dict
+        Workflow ready to be sent.
+    """
+    workflow = load_json(WORKFLOWS_FOLDER / "edit_image.json")
+    settings = QUALITY_SETTINGS[quality]
+    width, height = GENERATION_SIZE[image["kind"]]
+    set_input(workflow, "Prompt", prompt=image["prompt"])
+    set_input(workflow, "Size", width=width, height=height)
+    set_input(workflow, "Sampler", seed=seed, steps=settings["steps"], cfg=settings["cfg"])
+    set_input(workflow, "Reference 1", image=list_files[0])
+
+    if len(list_files) > 1:
+        set_input(workflow, "Reference 2", image=list_files[1])
+    else:
+        for title in ("Prompt", "Negative prompt"):
+            del workflow[get_node_id(workflow, title)]["inputs"]["image2"]
+        for title in ("Reference 2", "Resize reference 2"):
+            del workflow[get_node_id(workflow, title)]
+
+    if not settings["has_lora"]:
+        set_input(workflow, "Negative prompt", prompt=negative_prompt)
+        set_input(workflow, "Shift", model=[get_node_id(workflow, "Diffusion model"), 0])
+        del workflow[get_node_id(workflow, "Lightning LoRA")]
+    return workflow
+
+##################
+### Generation ###
+##################
+
+
+def get_reference_paths(image: dict) -> list[Path]:
+    """
+    Get the images modified to create the given one.
+    """
+    if "files" in image:
+        return image["files"]
+    list_paths = []
+    for character_id in image["references"]:
+        path = get_chosen_variant(f"references/{character_id}")
+        if path is None:
+            raise SystemExit(
+                f'Generate the reference first: generate "references/{character_id}"')
+        list_paths.append(path)
+    return list_paths
+
+
+def generate_images(
+        comfy: ComfyUI, images: dict[str, dict], number_variants: int, quality: str) -> None:
+    """
+    Generate the missing variants of the images, then remove their background if needed.
+
+    Parameters
+    ----------
+    comfy : ComfyUI
+        Client of ComfyUI.
+    images : dict[str, dict]
+        Images to generate.
+    number_variants : int
+        Number of variants wanted for each image. Those already generated are kept.
+    quality : str
+        Quality of the edit model.
+    """
+    negative_prompt = load_json(FOLDER / "prompts.json")["negative_prompt"]
+    # The images made by the same model are generated together, to load it only once
+    ordered = sorted(images.items(), key=lambda item: item[1]["kind"] in EDIT_KINDS)
+    list_cutouts: list[Path] = []
+
+    # Check the references before launching a long generation
+    for name, image in ordered:
+        if image["kind"] in EDIT_KINDS and (
+                "files" in image or any(
+                    f"references/{character_id}" not in images
+                    for character_id in image["references"])):
+            get_reference_paths(image)
+
+    for index, (name, image) in enumerate(ordered):
+        if image["kind"] == "compose":
+            continue
+        folder = OUTPUT_FOLDER / "variants" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for number in range(1, number_variants + 1):
+            path = folder / f"{number}.png"
+            if not path.exists():
+                start = time.time()
+                seed = get_seed(name, number)
+                if image["kind"] in EDIT_KINDS:
+                    list_files = [comfy.upload(path) for path in get_reference_paths(image)]
+                    workflow = prepare_edit_workflow(
+                        image, seed, list_files, quality, negative_prompt)
+                else:
+                    workflow = prepare_text_workflow(image, seed)
+                comfy.run(workflow).convert("RGB").save(path)
+                print(
+                    f"[{index + 1}/{len(ordered)}] {name} n°{number}: "
+                    f"{time.time() - start:.0f} s", flush=True)
+            if image["kind"] in TRANSPARENT_KINDS and not get_cutout_path(path).exists():
+                list_cutouts.append(path)
+
+    for path in list_cutouts:
+        workflow = load_json(WORKFLOWS_FOLDER / "remove_background.json")
+        set_input(workflow, "Image", image=comfy.upload(path))
+        comfy.run(workflow).convert("RGBA").save(get_cutout_path(path))
+    print("Done. Look at the variants with the command sheet.")
+
+##################
+### Processing ###
+##################
+
+
+def crop_empty_borders(image: Image.Image) -> Image.Image:
+    # The nearly transparent pixels are ignored
+    box = image.getchannel("A").point(lambda value: 255 if value > 20 else 0).getbbox()
+    return image if box is None else image.crop(box)
+
+
+def center_image(image: Image.Image, size: tuple[int, int], ratio: float = 1) -> Image.Image:
+    """
+    Put an image in the centre of a transparent one, filling the given part of it.
+    """
+    content = ImageOps.contain(
+        image, (round(size[0] * ratio), round(size[1] * ratio)), Image.Resampling.LANCZOS)
+    result = Image.new("RGBA", size, (0, 0, 0, 0))
+    result.paste(content, ((size[0] - content.width) // 2, (size[1] - content.height) // 2))
+    return result
+
+
+def clean_cutout(image: Image.Image) -> Image.Image:
+    """
+    Remove the light halo left by the background around a character.
+    """
+    image = image.convert("RGBA")
+    alpha = image.getchannel("A").filter(ImageFilter.MinFilter(3))
+    image.putalpha(alpha.point(lambda value: max(0, min(255, round((value - 20) * 255 / 215)))))
+    return image
+
+
+def process_icon(image: Image.Image, description: dict) -> Image.Image:
+    """
+    Convert a white drawing on a black background to a transparent icon.
+    """
+    low, high = ICON_LEVELS
+    alpha = image.convert("L").point(
+        lambda value: max(0, min(255, round((value - low) * 255 / (high - low)))))
+    icon = Image.new("RGBA", image.size, description.get("color", "#FFFFFF"))
+    icon.putalpha(alpha)
+    icon = crop_empty_borders(icon)
+    if "outline" not in description:
+        return center_image(icon, GAME_SIZE["icon"])
+    icon = center_image(icon, GAME_SIZE["icon"], ratio=0.94)
+    background = Image.new("RGBA", icon.size, description["outline"])
+    background.putalpha(icon.getchannel("A").filter(ImageFilter.MaxFilter(25)))
+    return Image.alpha_composite(background, icon)
+
+
+def process_image(variant: Path, description: dict) -> Image.Image:
+    """
+    Convert a generated image to the format expected by the game.
+
+    Parameters
+    ----------
+    variant : Path
+        Path of the generated image.
+    description : dict
+        Description of the image.
+
+    Returns
+    -------
+    Image.Image
+        Image ready to be saved in the resources.
+    """
+    kind = description["kind"]
+    size = GAME_SIZE[kind]
+    if kind in TRANSPARENT_KINDS:
+        variant = get_cutout_path(variant)
+    image = Image.open(variant)
+
+    if kind == "icon":
+        return process_icon(image, description)
+    if kind in ("cutout", "logo_front"):
+        ratio = LOGO_FRONT_RATIO if kind == "logo_front" else 1
+        return center_image(crop_empty_borders(clean_cutout(image)), size, ratio)
+    if kind == "expression":
+        # All the expressions keep the same framing, so that the character does not move
+        return clean_cutout(image).resize(size, Image.Resampling.LANCZOS)
+    if kind == "full_body":
+        body = ImageOps.contain(crop_empty_borders(clean_cutout(image)), size)
+        result = Image.new("RGBA", size, (0, 0, 0, 0))
+        result.paste(body, ((size[0] - body.width) // 2, size[1] - body.height))
+        return result
+    if kind == "frame":
+        inner_size = size[0] - 2 * FRAME_BORDER
+        portrait = ImageOps.fit(image.convert("RGB"), (inner_size, inner_size))
+        return ImageOps.expand(portrait, FRAME_BORDER, description["color"])
+    return ImageOps.fit(image.convert("RGB"), size, Image.Resampling.LANCZOS)
+
+
+def compose_image(name: str, folder: Path) -> Image.Image:
+    """
+    Create an image from others already installed.
+
+    Parameters
+    ----------
+    name : str
+        Path of the image to create.
+    folder : Path
+        Folder of the images of the game.
+
+    Returns
+    -------
+    Image.Image
+        Image ready to be saved.
+    """
+    if name == "logo.png":
+        back = Image.open(folder / "adaptative_logo_back.png").convert("RGBA")
+        front = crop_empty_borders(
+            Image.open(folder / "adaptative_logo_front.png").convert("RGBA"))
+        return Image.alpha_composite(back, center_image(front, back.size, ratio=0.8))
+
+    if name == "opening.jpg":
+        image = Image.open(folder / "backgrounds" / "stadium.jpg").convert("RGB")
+        image = ImageOps.fit(image, GAME_SIZE["background"])
+        olympe = Image.open(folder / "characters" / "full_olympe.png").convert("RGBA")
+        olympe = ImageOps.contain(olympe, (image.width, round(0.55 * image.height)))
+        image.paste(olympe, (-round(0.12 * olympe.width), image.height - olympe.height), olympe)
+        center = (image.width // 2, round(0.32 * image.height))
+        draw = ImageDraw.Draw(image, "RGBA")
+        draw.rectangle(
+            (center[0] - 420, center[1] - 110, center[0] + 420, center[1] + 110),
+            fill=(10, 20, 40, 215))
+        draw.text(
+            center, "Loading...", font=ImageFont.truetype(str(FONT_PATH), 120),
+            fill="white", anchor="mm")
+        return image
+
+    return Image.open(folder / "characters" / "daphne" / "neutral.png")
+
+
+def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> list[str]:
+    """
+    Convert the chosen variants and put them in the game, after a copy of the old images.
+
+    Parameters
+    ----------
+    images : dict[str, dict]
+        Images to install. Those which are not generated yet are ignored.
+    folder : Path, optional (default is the folder of the images of the game)
+        Folder in which to save the images.
+
+    Returns
+    -------
+    list[str]
+        Names of the images installed.
+    """
+    backup_folder = OUTPUT_FOLDER / "backup"
+    list_installed: list[str] = []
+    needs = {
+        "logo.png": ["adaptative_logo_back.png", "adaptative_logo_front.png"],
+        "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"],
+        "characters/daphne/daphne_face_neutral.png": ["characters/daphne/neutral.png"]
+    }
+    for name, description in images.items():
+        if description["kind"] == "reference":
+            continue
+        if description["kind"] == "compose":
+            if not any(need in list_installed for need in needs[name]):
+                continue
+            image = compose_image(name, folder)
+        else:
+            variant = get_chosen_variant(name)
+            if variant is None:
+                continue
+            image = process_image(variant, description)
+
+        path = folder / name
+        # Only the images of before the first installation are kept
+        if path.exists() and not (backup_folder / name).exists():
+            (backup_folder / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, backup_folder / name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.suffix == ".jpg":
+            image.convert("RGB").save(path, quality=JPG_QUALITY, optimize=True)
+        else:
+            image.save(path, optimize=True)
+        list_installed.append(name)
+    return list_installed
+
+
+def create_sheet(images: dict[str, dict], path: Path) -> None:
+    """
+    Create an image showing all the variants, one line for each image.
+    """
+    cell, legend, max_rows = 260, 24, 60
+    rows = [(name, get_variants(name)) for name in images]
+    rows = [(name, variants) for name, variants in rows if variants != []]
+    if rows == []:
+        raise SystemExit("These images are not generated yet.")
+    font = ImageFont.truetype(str(FONT_PATH), 16)
+    for page in range(0, len(rows), max_rows):
+        page_rows = rows[page:page + max_rows]
+        width = cell * max(2, max(len(variants) for _, variants in page_rows))
+        sheet = Image.new("RGB", (width, (cell + legend) * len(page_rows)), "#2B3245")
+        draw = ImageDraw.Draw(sheet)
+        for row, (name, variants) in enumerate(page_rows):
+            y = row * (cell + legend)
+            chosen = get_chosen_variant(name)
+            draw.text((6, y + 3), name, font=font, fill="white")
+            for column, variant in enumerate(variants):
+                source = get_cutout_path(variant)
+                image = Image.open(source if source.exists() else variant).convert("RGBA")
+                image.thumbnail((cell - 8, cell - 8))
+                sheet.paste(image, (column * cell + 4, y + legend), image)
+                draw.text(
+                    (column * cell + 10, y + legend + 4), variant.stem, font=font,
+                    fill="#F8C24E" if variant == chosen else "white",
+                    stroke_width=2, stroke_fill="black")
+        page_path = path if page == 0 else path.with_name(f"{path.stem}_{page // max_rows + 1}.png")
+        page_path.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(page_path)
+        print(f"Sheet saved in {page_path}")
+
+
+def print_models() -> None:
+    """
+    Print the models to download and their folder in ComfyUI.
+    """
+    models = load_json(FOLDER / "models.json")
+    for model in models:
+        print(f"models/{model['file']}  ({model['size_gb']} GB, {model['license']})")
+        print(f"    {model['url']}")
+    print(f"Total: {sum(model['size_gb'] for model in models):.0f} GB")
+
+
+def download_models(comfy_folder: Path) -> None:
+    """
+    Download the missing models in the folder of ComfyUI.
+    """
+    if not (comfy_folder / "models").is_dir():
+        raise SystemExit(f"There is no folder models in {comfy_folder}.")
+    for model in load_json(FOLDER / "models.json"):
+        path = comfy_folder / "models" / model["file"]
+        if path.exists():
+            print(f"Already there: {model['file']}")
+            continue
+        print(f"Download of {model['file']} ({model['size_gb']} GB)...", flush=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = path.with_name(path.name + ".part")
+        with urllib.request.urlopen(model["url"]) as response, open(temporary_path, "wb") as file:
+            shutil.copyfileobj(response, file, length=2**22)
+            expected_size = int(response.headers.get("Content-Length") or 0)
+        if expected_size and temporary_path.stat().st_size != expected_size:
+            raise SystemExit("The download was interrupted, launch the command again.")
+        temporary_path.rename(path)
+
+#################
+### Execution ###
+#################
+
+
+def get_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
+    parser.add_argument("--server", default=DEFAULT_SERVER, help="address of ComfyUI")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    models = commands.add_parser("models", help="show or download the models")
+    models.add_argument("--download", type=Path, metavar="COMFYUI_FOLDER")
+    commands.add_parser("check", help="check the models and the nodes installed in ComfyUI")
+
+    for command, help_text in (
+            ("list", "show the images and their prompts"),
+            ("generate", "generate the images"),
+            ("sheet", "show all the variants in one image"),
+            ("install", "put the chosen variants in the game")):
+        command_parser = commands.add_parser(command, help=help_text)
+        command_parser.add_argument(
+            "patterns", nargs="*", help='for example "characters/olympe/*", all by default')
+        command_parser.add_argument(
+            "--all", action="store_true", help="also use the optional icons and flags")
+        if command == "generate":
+            command_parser.add_argument("--variants", type=int, default=4)
+            command_parser.add_argument("--quality", choices=QUALITY_SETTINGS, default="fast")
+
+    choose = commands.add_parser("choose", help="choose the variant of an image")
+    choose.add_argument("name")
+    choose.add_argument("number", type=int)
+    return parser.parse_args()
+
+
+def main() -> None:
+    arguments = get_arguments()
+    comfy = ComfyUI(server=arguments.server)
+
+    if arguments.command == "models":
+        if arguments.download is None:
+            print_models()
+        else:
+            download_models(comfy_folder=arguments.download)
+        return
+    if arguments.command == "check":
+        missing = comfy.get_missing_elements()
+        print("Missing:\n- " + "\n- ".join(missing) if missing else "Everything is ready.")
+        return
+    if arguments.command == "choose":
+        choose_variant(name=arguments.name, number=arguments.number)
+        return
+
+    images = select_images(patterns=arguments.patterns, use_optional=arguments.all)
+    if arguments.command == "list":
+        for name, image in images.items():
+            print(f"{name} [{image['kind']}]\n    {image['prompt']}")
+        print(f"{len(images)} images")
+    elif arguments.command == "generate":
+        generate_images(
+            comfy=comfy, images=images, number_variants=arguments.variants,
+            quality=arguments.quality)
+    elif arguments.command == "sheet":
+        create_sheet(images=images, path=OUTPUT_FOLDER / "sheet.png")
+    elif arguments.command == "install":
+        list_installed = install_images(images=images)
+        print(f"{len(list_installed)} images installed: " + ", ".join(list_installed))
+
+
+if __name__ == "__main__":
+    main()

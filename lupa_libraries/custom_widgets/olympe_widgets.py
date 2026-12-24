@@ -50,9 +50,12 @@ from tools.graphics import (
     BIG_HEADER_HEIGHT,
     CHARACTER_HEIGHT,
     SKILL_HEIGHT,
+    INFORMATION_HEIGHT,
+    TRAIT_HEIGHT,
     MARGIN,
     BUTTON_HEIGHT,
-    RADIUS_SMALL
+    RADIUS_SMALL,
+    RADIUS_CARD
 )
 from tools.path import (
     PATH_TITLE_FONT,
@@ -60,6 +63,49 @@ from tools.path import (
     PATH_ICONS,
     PATH_CHARACTERS_IMAGES
 )
+
+#################
+### Constants ###
+#################
+
+MAX_LENGTH_SKILL_LABEL = 18
+
+#################
+### Functions ###
+#################
+
+
+def create_information_label(text: str, font_ratio: float) -> Label:
+    """
+    Create a label to fill a scrollview, whose height depends on its text.
+
+    Parameters
+    ----------
+    text : str
+        Text to display.
+    font_ratio : float
+        Font ratio of the screen.
+
+    Returns
+    -------
+    Label
+        Label to add in the scrollview.
+    """
+    label = Label(
+        text=text,
+        font_size=FONTS_SIZES.label * font_ratio,
+        font_name=PATH_TEXT_FONT,
+        color=COLORS.white,
+        size_hint=(1, None),
+        halign="left",
+        valign="middle",
+        padding=(MARGIN * font_ratio, MARGIN * font_ratio)
+    )
+    label.bind(width=lambda widget, width: setattr(
+        widget, "text_size", (width, None)))
+    label.bind(texture_size=lambda widget, size: setattr(
+        widget, "height", size[1]))
+    return label
 
 #######################
 ### General widgets ###
@@ -85,7 +131,7 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     ### Colors ###
 
     icon_color = ColorProperty(COLORS.white)
-    background_color = ColorProperty(COLORS.transparent_black)
+    background_color = ColorProperty(COLORS.portrait)
     line_color = ColorProperty(COLORS.white)
 
     ### Button behavior ###
@@ -191,7 +237,9 @@ class OlympeCard(RelativeLayout):
 
     line_offset_vertical = NumericProperty(8)
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
+    line_color = ColorProperty(COLORS.border)
     background_color = ColorProperty(COLORS.transparent_black)
+    radius = NumericProperty(RADIUS_CARD)
 
     font_size = NumericProperty(FONTS_SIZES.subtitle)
     text_font_name = StringProperty(PATH_TITLE_FONT)
@@ -202,6 +250,22 @@ class OlympeCard(RelativeLayout):
 
         self.bind(foldable_mode=self.apply_foldable_mode)
         self.bind(is_folded=self.apply_foldable_mode)
+
+        # The parents are only known just before the next frame
+        Clock.schedule_once(self.lighten_if_inside_card, -1)
+
+    def lighten_if_inside_card(self, *args) -> None:
+        """
+        Use a lighter background when the card is inside another card.
+        """
+        if tuple(self.background_color) != COLORS.transparent_black:
+            return
+        parent = self.parent
+        while parent is not None and parent is not parent.parent:
+            if isinstance(parent, OlympeCard):
+                self.background_color = COLORS.card_in_card
+                return
+            parent = parent.parent
 
     def apply_foldable_mode(self, *args):
         if self.foldable_mode:
@@ -287,7 +351,7 @@ class CharacterWithNameLayout(RelativeLayout):
 
     ### Colors ###
 
-    background_color = ColorProperty(COLORS.transparent_black)
+    background_color = ColorProperty(COLORS.card_in_card)
     font_color = ColorProperty(COLORS.white)
     line_color = ColorProperty(COLORS.white)
 
@@ -336,7 +400,7 @@ class CharacterStats(RelativeLayout):
     rank_letter = StringProperty()
     rank_color = ColorProperty()
     font_ratio = NumericProperty(1)
-    radius = NumericProperty(2)
+    radius = NumericProperty(5)
 
     def __init__(
             self,
@@ -364,20 +428,19 @@ class CharacterStats(RelativeLayout):
         self.rank_color = COLORS.tier_ranks[self.expected_rank]
 
         for i in range(1, 11):
-            for i in range(1, 11):
-                if i <= self.current_level and not self.will_level_up:
-                    color = COLORS.white
-                elif i <= self.expected_level:
-                    color = COLORS.blue_pressed_olympe
-                else:
-                    color = COLORS.black
-                current_bar = StatBar(
-                    pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
-                    size_hint=(0.1, 1),
-                    color=color,
-                    font_ratio=self.font_ratio
-                )
-                self.add_widget(current_bar)
+            if i <= self.current_level and not self.will_level_up:
+                color = COLORS.white
+            elif i <= self.expected_level:
+                color = COLORS.gold
+            else:
+                color = COLORS.track
+            current_bar = StatBar(
+                pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
+                size_hint=(0.1, 1),
+                color=color,
+                font_ratio=self.font_ratio
+            )
+            self.add_widget(current_bar)
 
 
 class CharacterSkillsLayout(RelativeLayout):
@@ -413,9 +476,12 @@ class CharacterSkillsLayout(RelativeLayout):
             elif skill in TEXT.sports:
                 text = TEXT.sports[skill]["name"]
 
+            # The longest names are written on two lines
+            font_size = FONTS_SIZES.label if len(text) <= MAX_LENGTH_SKILL_LABEL \
+                else FONTS_SIZES.small_label
             skill_label = Label(
                 text=text,
-                font_size=FONTS_SIZES.label * self.font_ratio,
+                font_size=font_size * self.font_ratio,
                 font_name=PATH_TITLE_FONT,
                 color=COLORS.white,
                 size_hint=(0.5, None),
@@ -450,6 +516,8 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
+    # Line at the bottom of the card, for the trait or the fatigue
+    information = StringProperty()
     foldable_mode = BooleanProperty(False)
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
@@ -481,7 +549,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             skills_dict=self.skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=MARGIN * self.font_ratio,
+            y=(MARGIN + (INFORMATION_HEIGHT if self.information != "" else 0)) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )
@@ -501,7 +569,7 @@ class MedalsCard(RelativeLayout):
     ### Information on the skills ###
 
     medals_list = ListProperty([])
-    title_card = StringProperty(TEXT.general["medals"])
+    title_card = StringProperty()
     is_folded = BooleanProperty(False)
 
     font_size = NumericProperty(FONTS_SIZES.label)
@@ -518,6 +586,16 @@ class MedalsCard(RelativeLayout):
 
     def __init__(self, **kw):
         super().__init__(**kw)
+
+        self.title_card = TEXT.general["medals"]
+        self.list_widgets = []
+        self.bind(medals_list=self.update_medals)
+        self.update_medals()
+
+    def update_medals(self, *args):
+        for widget in self.list_widgets:
+            self.remove_widget(widget)
+        self.list_widgets = []
 
         if not self.is_folded:
 
@@ -543,6 +621,7 @@ class MedalsCard(RelativeLayout):
                     pos_hint={"x": 0.03, "center_y": pos_y}
                 )
                 self.add_widget(medal_image)
+                self.list_widgets.append(medal_image)
 
                 medal_label = Label(
                     text=text,
@@ -558,6 +637,7 @@ class MedalsCard(RelativeLayout):
                 )
                 medal_label.bind(size=medal_label.setter('text_size'))
                 self.add_widget(medal_label)
+                self.list_widgets.append(medal_label)
 
                 idx += 1
 
@@ -573,7 +653,7 @@ class SkillsCard(RelativeLayout):
     ### Information on the skills ###
 
     skills_dict = ObjectProperty({})
-    title_card = StringProperty(TEXT.general["skills"])
+    title_card = StringProperty()
     is_folded = BooleanProperty(False)
 
     font_size = NumericProperty(FONTS_SIZES.label)
@@ -591,11 +671,16 @@ class SkillsCard(RelativeLayout):
     def __init__(self, **kw):
         super().__init__(**kw)
 
+        self.title_card = TEXT.general["skills"]
         self.character_skills_layout = None
         self.bind(skills_dict=self.update_skills_dict)
         self.update_skills_dict()
 
     def update_skills_dict(self, *args):
+        if self.character_skills_layout is not None:
+            self.remove_widget(self.character_skills_layout)
+            self.character_skills_layout = None
+
         if not self.is_folded:
             total_height = SKILL_HEIGHT * \
                 len(self.skills_dict) * self.font_ratio
@@ -608,9 +693,6 @@ class SkillsCard(RelativeLayout):
                 height=total_height
             )
             self.add_widget(self.character_skills_layout)
-        else:
-            if self.character_skills_layout is not None:
-                self.remove_widget(self.character_skills_layout)
 
     def ask_redraw(self):
         current_screen_name = self.get_root_window().children[0].current
@@ -651,12 +733,14 @@ class RecruitCard(RelativeLayout):
             
             athlete_skills = self.athlete.get_best_sports()
             height = self.font_ratio * (
-                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2)
+                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
             self.reduced_recruit_card = CharacterInfoWithMainSportsLayout(
                     image_source=self.athlete.image,
                     is_hurt=self.athlete.is_hurt,
                     title_card=self.athlete.first_name + "\n" + self.athlete.name,
                     salary=self.athlete.salary,
+                    information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
+                    "  -  " + TEXT.traits[self.athlete.trait]["name"],
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
                     size_hint=(1, None),
@@ -671,19 +755,13 @@ class RecruitCard(RelativeLayout):
             if self.reduced_recruit_card is not None:
                 self.remove_widget(self.reduced_recruit_card)
 
-            stats_dict = self.athlete.stats
-            sports_dict = self.athlete.sports
-            athlete_skills = stats_dict
-            athlete_skills.update(sports_dict)
+            athlete_skills = self.athlete.get_skills()
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + TRAIT_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
             else:
                 height = self.font_ratio * (
-                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
-
-            # Sort reverse
-            athlete_skills = dict(reversed(athlete_skills.items()))
+                    HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT + TRAIT_HEIGHT)
 
             self.complete_recruit_card = CompleteRecruitCard(
                 image_source=self.athlete.image,
@@ -694,6 +772,8 @@ class RecruitCard(RelativeLayout):
                 title_card=self.athlete.full_name,
                 salary=self.athlete.salary,
                 age=TEXT.general["age"].replace("@", str(self.athlete.age)),
+                trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
+                TEXT.traits[self.athlete.trait]["description"],
                 reputation=TEXT.general["reputation"].replace(
                     "@", str(int(self.athlete.reputation))),
                 recruit_price=self.athlete.recruit_price,
@@ -718,6 +798,7 @@ class CompleteRecruitCard(RelativeLayout):
     title_card = StringProperty()
     image_source = StringProperty()
     age = StringProperty()
+    trait = StringProperty()
     reputation = StringProperty()
     reputation_unlocked = BooleanProperty(True)
     salary = NumericProperty()
@@ -754,7 +835,7 @@ class CompleteRecruitCard(RelativeLayout):
             skills_dict=self.skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=(MARGIN * 2 + self.recruit_button_height) * self.font_ratio,
+            y=(MARGIN * 2 + self.recruit_button_height + TRAIT_HEIGHT) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )

@@ -29,6 +29,7 @@ from lupa_libraries.custom_widgets import (
     SkillsCard,
     MedalsCard,
     RecruitCard,
+    create_information_label,
     CompleteInscriptionCard,
     SmallInscriptionCard,
     PlanificationCard,
@@ -48,7 +49,17 @@ from lupa_libraries.custom_widgets import (
     SeparationLine,
     StatsLegend,
     SportsTreeContent,
-    LabelWithTutorial
+    LabelWithTutorial,
+    AutoLabel,
+    ChoiceCard,
+    CustomScrollview,
+    GoalRow,
+    OlympeContentPopup,
+    RowLayout,
+    SegmentedControl,
+    StackCard,
+    TaskCard,
+    create_button_row
 )
 
 ### Dialog generator ###

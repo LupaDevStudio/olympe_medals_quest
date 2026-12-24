@@ -13,6 +13,7 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
+    BooleanProperty,
     StringProperty,
     NumericProperty
 )
@@ -20,15 +21,21 @@ from kivy.properties import (
 ### Local imports ###
 
 from lupa_libraries import (
+    AutoLabel,
+    ChoiceCard,
     OlympeScreen,
-    PlanificationCard
+    PlanificationCard,
+    SegmentedControl
 )
 from tools.constants import (
     TEXT,
     SCREEN_BACK_ARROW,
-    SCREEN_SPEND_MONEY_RIGHT
+    SCREEN_SPEND_MONEY_RIGHT,
+    USER_DATA
 )
 from tools.graphics import (
+    COLORS,
+    FONTS_SIZES,
     SCROLLVIEW_WIDTH,
     BIG_HEADER_HEIGHT,
     CHARACTER_HEIGHT,
@@ -37,11 +44,27 @@ from tools.graphics import (
     MARGIN
 )
 from tools.data_structures import (
+    MIN_FATIGUE_TIRED_PORTRAIT,
     Athlete
 )
 from tools.olympe import (
     launch_new_phase
 )
+from tools.plannings import (
+    apply_template,
+    get_athletes_from_group,
+    get_gain_from_planning,
+    get_planning_from_template,
+    get_template_text
+)
+
+#################
+### Constants ###
+#################
+
+# Problems displayed before the validation
+MIN_INJURY_RISK_WARNING = 0.5
+MAX_WARNINGS = 5
 
 #############
 ### Class ###
@@ -58,6 +81,8 @@ class PlanificationScreen(OlympeScreen):
         SCREEN_SPEND_MONEY_RIGHT : True
     }
     validate_label = StringProperty()
+    templates_label = StringProperty()
+    planification_unlocked = BooleanProperty(False)
     spent_coins = NumericProperty()
     header_text = StringProperty()
     folded_dict = {}
@@ -66,6 +91,8 @@ class PlanificationScreen(OlympeScreen):
         super().reload_language()
         my_text = TEXT.planification
         self.validate_label = TEXT.general["validate"]
+        self.templates_label = TEXT.plannings["button"]
+        self.planification_unlocked = "planification" in self.GAME.unlocked_modes
         self.header_text = my_text["planification"]
 
     def get_information_planification_card(self, athlete: Athlete):
@@ -125,9 +152,145 @@ class PlanificationScreen(OlympeScreen):
             next_dict_kwargs={"athlete": athlete}
         )
 
+    def rebuild_cards(self) -> None:
+        self.ids.scrollview_layout.reset_scrollview()
+        self.fill_scrollview()
+
+    ### Templates ###
+
+    def open_templates_popup(self) -> None:
+        """
+        Give the same type of planning to several athletes in one time.
+        """
+        self.selected_group = "all"
+        self.selected_template = "auto"
+
+        # Templates of the game, then the ones saved by the user
+        self.templates_dict = {
+            template: (template, texts["name"], texts["description"])
+            for template, texts in TEXT.plannings["templates"].items()}
+        for index, template in enumerate(self.GAME.planning_templates):
+            self.templates_dict[f"custom_{index}"] = (
+                template,
+                TEXT.plannings["custom"].replace("@", str(index + 1)),
+                get_template_text(template=template))
+
+        self.template_cards = {
+            template_id: ChoiceCard(
+                font_ratio=self.font_ratio,
+                title=name,
+                subtitle=description,
+                is_selected=template_id == self.selected_template,
+                release_function=partial(self.select_template, template_id))
+            for template_id, (_, name, description) in self.templates_dict.items()}
+        self.preview_label = AutoLabel(font_ratio=self.font_ratio, color=COLORS.gold)
+
+        self.create_content_popup(
+            title=TEXT.plannings["title"],
+            list_widgets=[
+                AutoLabel(text=TEXT.plannings["group"], font_ratio=self.font_ratio),
+                SegmentedControl(
+                    font_ratio=self.font_ratio,
+                    font_size_buttons=FONTS_SIZES.small_label,
+                    options=list(TEXT.plannings["groups"].items()),
+                    selected_id=self.selected_group,
+                    select_function=self.select_group),
+                self.preview_label,
+                AutoLabel(text=TEXT.plannings["template"], font_ratio=self.font_ratio),
+                *self.template_cards.values()],
+            cancel_button_text=TEXT.general["cancel"],
+            confirm_button_text=TEXT.plannings["apply"],
+            confirm_function=self.apply_selected_template)
+        self.update_preview()
+
+    def select_group(self, group: str) -> None:
+        self.selected_group = group
+        self.update_preview()
+
+    def select_template(self, template_id: str) -> None:
+        self.selected_template = template_id
+        for card_id, template_card in self.template_cards.items():
+            template_card.is_selected = card_id == template_id
+        self.update_preview()
+
+    def update_preview(self) -> None:
+        """
+        Display the number of athletes concerned and the money of the activities.
+        """
+        template = self.templates_dict[self.selected_template][0]
+        list_plannings = [
+            (athlete, get_planning_from_template(
+                GAME=self.GAME, athlete=athlete, template=template))
+            for athlete in get_athletes_from_group(GAME=self.GAME, group=self.selected_group)]
+        list_plannings = [
+            (athlete, planning) for athlete, planning in list_plannings if planning is not None]
+        gain = sum(
+            get_gain_from_planning(athlete=athlete, planning=planning)
+            for athlete, planning in list_plannings)
+        self.preview_label.text = TEXT.plannings["preview_gain" if gain >= 0 else "preview"].replace(
+            "@", str(len(list_plannings))).replace("€", TEXT.format_number(abs(gain)))
+
+    def apply_selected_template(self) -> None:
+        list_athletes = get_athletes_from_group(GAME=self.GAME, group=self.selected_group)
+        number_athletes = apply_template(
+            GAME=self.GAME,
+            list_athletes=list_athletes,
+            template=self.templates_dict[self.selected_template][0])
+        USER_DATA.save_changes()
+        self.rebuild_cards()
+
+        # The changes are already visible on the cards if everybody is concerned
+        if number_athletes < len(list_athletes):
+            self.create_message_popup(
+                title=TEXT.plannings["title"],
+                text=TEXT.plannings["applied"].replace("@", str(number_athletes)).replace(
+                    "€", str(len(list_athletes) - number_athletes)))
+
+    ### Validation ###
+
+    def get_warnings(self) -> list[str]:
+        """
+        List the bad consequences of the plannings that the user may have missed.
+        """
+        my_text = TEXT.planification
+        list_warnings = []
+        for athlete in self.GAME.team:
+            if athlete.is_hurt:
+                continue
+            virtual_state = athlete.get_virtual_state_after_planning()
+            if "injury" in self.GAME.unlocked_modes and \
+                    virtual_state["injury_risk"] >= MIN_INJURY_RISK_WARNING:
+                list_warnings.append(my_text["warning_injury"].replace(
+                    "@", athlete.full_name).replace(
+                    "€", str(round(100 * virtual_state["injury_risk"]))))
+            elif "fatigue" in self.GAME.unlocked_modes and \
+                    virtual_state["fatigue"] >= MIN_FATIGUE_TIRED_PORTRAIT:
+                list_warnings.append(my_text["warning_tired"].replace("@", athlete.full_name))
+
+        final_money = self.GAME.money + self.GAME.get_trimester_gained_total_money()
+        if final_money < 0:
+            list_warnings.append(my_text["warning_debt"].replace(
+                "@", TEXT.format_number(final_money)))
+        return list_warnings
+
     def ask_validate_planning(self):
+        # The team cannot get into debt to pay the activities
+        price_activities = sum(
+            athlete.get_trimester_price_activities() for athlete in self.GAME.team)
+        if price_activities > max(self.GAME.money, 0):
+            self.create_message_popup(code="not_enough_money")
+            return
+
+        # Ask a confirmation only if there is a problem
+        list_warnings = self.get_warnings()
+        if list_warnings == []:
+            self.validate_planning()
+            return
+        if len(list_warnings) > MAX_WARNINGS:
+            list_warnings = list_warnings[:MAX_WARNINGS] + ["..."]
         self.create_yes_no_popup(
-            code="validate_planning",
+            title=TEXT.planification["warning_title"],
+            text="\n".join(list_warnings) + "\n\n" + TEXT.planification["warning_question"],
             confirm_function=self.validate_planning
         )
 

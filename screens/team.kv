@@ -5,12 +5,28 @@
     OlympeCard:
         header_mode: True
         header_text: root.team_title
-        pos_hint: {"center_x":0.5, "y": BOTTOM_BAR_HEIGHT + 0.025}
-        size_hint: (SCROLLVIEW_WIDTH, 0.95 - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT)
+        pos_hint: {"center_x":0.5, "y": root.content_y}
+        size_hint: (SCROLLVIEW_WIDTH, root.content_height)
         icon_mode: True
         icon_source: PATH_ICONS + "detailed_view.png" if root.grid_view else PATH_ICONS + "grid_view.png"
         icon_function: root.change_view_mode
         font_ratio: root.font_ratio
+
+        # Order of the athletes
+        SegmentedControl:
+            id: sort_control
+            font_ratio: root.font_ratio
+            font_size_buttons: FONTS_SIZES.small_label
+            size_hint: (1 - 20*root.font_ratio/self.parent.width, None)
+            # Useless with a small team
+            height: 30*root.font_ratio if root.can_sort else 0
+            opacity: 1 if root.can_sort else 0
+            disabled: not root.can_sort
+            pos_hint: {"center_x": 0.5}
+            y: self.parent.height - HEADER_HEIGHT*root.font_ratio - self.height - 2*root.font_ratio
+            options: root.sort_options
+            selected_id: root.sort_key
+            select_function: root.sort_team
 
         CustomScrollview:
             id: scrollview
@@ -18,7 +34,7 @@
             bar_color: COLORS.blue_olympe
             bar_inactive_color: COLORS.blue_pressed_olympe
             size_hint: (1, None)
-            height: self.parent.height - HEADER_HEIGHT*root.font_ratio - SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio
+            height: self.parent.height - HEADER_HEIGHT*root.font_ratio - (sort_control.height + 6*root.font_ratio if root.can_sort else 0) - SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio
             bar_margin: 8*root.font_ratio
 
             MyScrollViewLayout:
@@ -26,13 +42,3 @@
                 cols: 3 if root.grid_view else 1
                 spacing: (10*root.font_ratio, 10*root.font_ratio)
                 padding: (10*root.font_ratio, 5*root.font_ratio, 20*root.font_ratio, SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio)
-
-    PressedWithIconButton:
-        text: root.recruit_label
-        icon_source: PATH_ICONS + "recruit.png"
-        size_hint: (0.4, BUTTON_BOTTOM_BAR_HEIGHT*BOTTOM_BAR_HEIGHT)
-        pos_hint: {"center_x": 0.5, "y": 0.025/2+(1-BUTTON_BOTTOM_BAR_HEIGHT)/2*BOTTOM_BAR_HEIGHT}
-        font_ratio: root.font_ratio
-        release_function: root.go_to_recruit
-        opacity: 1 if root.has_unlocked_recruit else 0
-        disable_button: not root.has_unlocked_recruit

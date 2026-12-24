@@ -1,0 +1,11 @@
+{
+    "choco_cola": {"name": "Choco-Cola", "goals": ["interviews", "reputation"]},
+    "toy_yoda": {"name": "Toy-Yoda", "goals": ["podiums", "skill_rank"]},
+    "samsquash": {"name": "Samsquash", "goals": ["medals", "podiums"]},
+    "alphamega": {"name": "Alphamega", "goals": ["medals"]},
+    "hairbnb": {"name": "Hairbnb", "goals": ["team_size", "interviews"]},
+    "intelephant": {"name": "Intelephant", "goals": ["skill_rank", "podiums"]},
+    "alligagator": {"name": "Alligagator", "goals": ["reputation", "medals"]},
+    "mcduck": {"name": "McDuck", "goals": ["team_size", "reputation"]},
+    "poopsy": {"name": "Poopsy", "goals": ["interviews", "podiums"]}
+}

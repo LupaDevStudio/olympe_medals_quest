@@ -35,6 +35,7 @@ from tools.graphics import (
     BUTTON_LINE_WIDTH
 )
 from tools.data_structures import (
+    PRICE_FIGHT_SELECTION,
     SPORTS,
     Sport
 )
@@ -43,10 +44,11 @@ from tools.constants import (
     SHARED_DATA,
     USER_DATA
 )
-from ._common import hide_widget
-from lupa_libraries.custom_widgets.olympe_popups import (
-    OlympeYesNoPopup
+from tools.olympe import (
+    format_money,
+    unlock_official_sport
 )
+from ._common import hide_widget
 
 #################
 ### Constants ###
@@ -152,14 +154,27 @@ class SportCard(RelativeLayout):
 
         self.update_display()
 
+    def get_current_screen(self):
+        screen_manager = self.get_root_window().children[0]
+        return screen_manager.get_screen(screen_manager.current)
+
     def start_researching(self):
+        GAME = SHARED_DATA.GAME
+
+        # The official sports do not need any lobbying
+        if SPORTS[self.sport_id].category == 3:
+            if GAME.can_unlock_official_sports():
+                unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
+                self.parent.update_all_sports_cards()
+            else:
+                self.get_current_screen().create_message_popup(
+                    title=TEXT.sports[self.sport_id]["name"],
+                    text=TEXT.sports_menu["official_locked"])
+            return
+
         # Check if a sport is already in research
-        sport_in_research = SHARED_DATA.GAME.get_current_unlocking_sport()
-        if sport_in_research is not None:
-            current_screen_name = self.get_root_window().children[0].current
-            screen = self.get_root_window().children[0].get_screen(
-                current_screen_name)
-            screen.create_yes_no_popup(
+        if GAME.get_current_unlocking_sport() is not None:
+            self.get_current_screen().create_yes_no_popup(
                 title=TEXT.sports_menu["cancel_research_title"],
                 text=TEXT.sports_menu["cancel_research_text"].replace(
                     "@", TEXT.sports[self.sport_id]["the_name"]),
@@ -213,7 +228,31 @@ class SportCard(RelativeLayout):
             hide_widget(self.ids.sport_icon, do_hide=False)
 
     def open_info(self):
-        pass
+        sport: Sport = SPORTS[self.sport_id]
+        list_stats = [TEXT.stats[stat] for stat in sport.stats]
+        list_lines = [
+            TEXT.sports[self.sport_id]["description"],
+            TEXT.sports_menu["stats"].replace("[STATS]", ", ".join(list_stats))
+        ]
+
+        if sport.requirements != []:
+            list_requirements = [
+                TEXT.sports[sport_id]["name"] for sport_id in sport.requirements]
+            list_lines.append(TEXT.sports_menu["requirements"].replace(
+                "[SPORTS]", ", ".join(list_requirements)))
+
+        price = PRICE_FIGHT_SELECTION[sport.category]
+        if price > 0:
+            list_lines.append(TEXT.sports_menu["price_inscription"].replace(
+                "[PRICE]", format_money(price)))
+
+        if self.state == "in_research":
+            list_lines.append(TEXT.sports_menu["progress"].replace(
+                "[PROGRESS]", str(int(self.research_progress * 100))))
+
+        self.get_current_screen().create_message_popup(
+            title=TEXT.sports[self.sport_id]["name"],
+            text="\n\n".join(list_lines))
 
 
 class SportCardLink(Widget):

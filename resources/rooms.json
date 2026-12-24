@@ -57,31 +57,46 @@
     "canteen": {
         "1": {
             "effects": [
-                ["less_fatigue", 0.05]
+                [
+                    "less_fatigue",
+                    0.05
+                ]
             ],
             "price": 10000
         },
         "2": {
             "effects": [
-                ["less_fatigue", 0.1]
+                [
+                    "less_fatigue",
+                    0.1
+                ]
             ],
             "price": 40000
         },
         "3": {
             "effects": [
-                ["less_fatigue", 0.15]
+                [
+                    "less_fatigue",
+                    0.15
+                ]
             ],
             "price": 100000
         },
         "4": {
             "effects": [
-                ["less_fatigue", 0.20]
+                [
+                    "less_fatigue",
+                    0.2
+                ]
             ],
             "price": 200000
         },
         "5": {
             "effects": [
-                ["less_fatigue", 0.25]
+                [
+                    "less_fatigue",
+                    0.25
+                ]
             ],
             "price": 450000
         }
@@ -89,31 +104,46 @@
     "polyvalente_room": {
         "1": {
             "effects": [
-                ["more_experience", 0.05]
+                [
+                    "more_experience",
+                    0.05
+                ]
             ],
             "price": 10000
         },
         "2": {
             "effects": [
-                ["more_experience", 0.1]
+                [
+                    "more_experience",
+                    0.1
+                ]
             ],
             "price": 40000
         },
         "3": {
             "effects": [
-                ["more_experience", 0.15]
+                [
+                    "more_experience",
+                    0.15
+                ]
             ],
             "price": 100000
         },
         "4": {
             "effects": [
-                ["more_experience", 0.20]
+                [
+                    "more_experience",
+                    0.2
+                ]
             ],
             "price": 200000
         },
         "5": {
             "effects": [
-                ["more_experience", 0.25]
+                [
+                    "more_experience",
+                    0.25
+                ]
             ],
             "price": 450000
         }
@@ -139,15 +169,21 @@
     },
     "secret_affairs_room": {
         "1": {
-            "unlocked_activities": [],
+            "unlocked_activities": [
+                "secret_bribe"
+            ],
             "price": 15000
         },
         "2": {
-            "unlocked_activities": [],
+            "unlocked_activities": [
+                "secret_files"
+            ],
             "price": 60000
         },
         "3": {
-            "unlocked_activities": [],
+            "unlocked_activities": [
+                "secret_pizzas"
+            ],
             "price": 120000
         }
     },
@@ -243,7 +279,7 @@
         },
         "3": {
             "unlocked_activities": [
-                "stats_speed_strength", 
+                "stats_speed_strength",
                 "stats_speed_technique",
                 "stats_speed_precision"
             ],

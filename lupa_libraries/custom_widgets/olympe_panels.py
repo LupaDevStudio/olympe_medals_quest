@@ -1,0 +1,283 @@
+"""
+Module with the widgets whose size depends on their content, and with the navigation bar.
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+from functools import partial
+
+### Kivy imports ###
+
+from kivy.properties import (
+    BooleanProperty,
+    ColorProperty,
+    ListProperty,
+    NumericProperty,
+    ObjectProperty,
+    StringProperty
+)
+from kivy.uix.behaviors import ButtonBehavior
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.label import Label
+from kivy.uix.relativelayout import RelativeLayout
+from kivy.uix.widget import Widget
+
+### Local imports ###
+
+from lupa_libraries.custom_widgets.olympe_popups import (
+    OlympePopup
+)
+from lupa_libraries.custom_widgets.pressed_buttons import (
+    PressedButton
+)
+from tools.graphics import (
+    BUTTON_HEIGHT,
+    COLORS,
+    FONTS_SIZES
+)
+from tools.path import (
+    PATH_TEXT_FONT
+)
+
+###############
+### Classes ###
+###############
+
+### Generic widgets ###
+
+
+class AutoLabel(Label):
+    """
+    Label whose height depends on its text.
+    """
+
+    font_ratio = NumericProperty(1)
+    label_size = NumericProperty(FONTS_SIZES.label)
+    label_font = StringProperty(PATH_TEXT_FONT)
+
+
+class StackCard(ButtonBehavior, BoxLayout):
+    """
+    Card displaying widgets one below the other, which can be pressed if it has a function.
+    """
+
+    font_ratio = NumericProperty(1)
+    background_color = ColorProperty(COLORS.transparent_black)
+    border_color = ColorProperty(COLORS.border)
+    # Color of the thin line on the left, used to highlight some cards
+    accent_color = ColorProperty(COLORS.transparent)
+    release_function = ObjectProperty(None, allownone=True)
+
+    def on_release(self):
+        if self.release_function is not None:
+            self.release_function()
+
+
+class RowLayout(BoxLayout):
+    """
+    Horizontal layout with the height of its highest widget.
+    """
+
+    font_ratio = NumericProperty(1)
+
+
+class TaskCard(ButtonBehavior, BoxLayout):
+    """
+    Shortcut towards something to do, with an image, a title and a subtitle.
+    """
+
+    font_ratio = NumericProperty(1)
+    image_source = StringProperty()
+    # The portraits are framed, contrary to the icons
+    portrait_mode = BooleanProperty(False)
+    title = StringProperty()
+    subtitle = StringProperty()
+    background_color = ColorProperty(COLORS.transparent_black)
+    accent_color = ColorProperty(COLORS.light_blue_olympe)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        self.release_function()
+
+
+class ProgressLine(Widget):
+    """
+    Thin progress bar.
+    """
+
+    font_ratio = NumericProperty(1)
+    # Progress between 0 and 1
+    progress = NumericProperty(0)
+    color = ColorProperty(COLORS.gold)
+
+
+class GoalRow(BoxLayout):
+    """
+    Description of a goal with its progress.
+    """
+
+    font_ratio = NumericProperty(1)
+    text = StringProperty()
+    progress_text = StringProperty()
+    progress = NumericProperty(0)
+    is_done = BooleanProperty(False)
+
+
+class ChoiceCard(StackCard):
+    """
+    Possible answer to a question, with its consequences.
+    """
+
+    title = StringProperty()
+    subtitle = StringProperty()
+    is_selected = BooleanProperty(False)
+    is_disabled = BooleanProperty(False)
+
+    def on_release(self):
+        if not self.is_disabled:
+            super().on_release()
+
+
+class SegmentedControl(BoxLayout):
+    """
+    Row of buttons with only one of them selected.
+    """
+
+    font_ratio = NumericProperty(1)
+    font_size_buttons = NumericProperty(FONTS_SIZES.label)
+    # Ids and texts of the options
+    options = ListProperty([])
+    selected_id = StringProperty()
+    selected_color = ColorProperty(COLORS.light_blue_olympe)
+    is_disabled = BooleanProperty(False)
+    # Function called with the id of the option
+    select_function = ObjectProperty(lambda option_id: 1 + 1)
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.fbind("options", self.build)
+        self.fbind("selected_id", self.build)
+        self.fbind("is_disabled", self.build)
+        self.fbind("font_ratio", self.build)
+        self.build()
+
+    def build(self, *args) -> None:
+        """
+        Create the buttons of all the options.
+        """
+        self.clear_widgets()
+        for option_id, text in self.options:
+            is_selected = option_id == self.selected_id
+            self.add_widget(PressedButton(
+                text=text,
+                font_ratio=self.font_ratio,
+                font_size=self.font_size_buttons,
+                text_filling_ratio=0.96,
+                background_color=self.selected_color if is_selected else COLORS.pill,
+                pressed_color=COLORS.blue_pressed_olympe,
+                font_color=COLORS.dark_blue if is_selected and
+                self.selected_color == COLORS.gold else COLORS.white,
+                disable_button=self.is_disabled,
+                release_function=partial(self.select, option_id)))
+
+    def select(self, option_id: str) -> None:
+        if option_id != self.selected_id:
+            self.selected_id = option_id
+            self.select_function(option_id)
+
+### Navigation ###
+
+
+class NavigationItem(ButtonBehavior, RelativeLayout):
+    """
+    Button of the navigation bar.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    text = StringProperty()
+    is_selected = BooleanProperty(False)
+    # Number displayed in a red circle, hidden if equal to 0
+    badge = NumericProperty(0)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        self.release_function()
+
+
+class NavigationBar(BoxLayout):
+    """
+    Bar at the bottom of the screen to go directly from a menu to another one.
+    """
+
+    font_ratio = NumericProperty(1)
+
+    def build(self, list_items: list[dict]) -> None:
+        """
+        Create the buttons of the bar.
+
+        Parameters
+        ----------
+        list_items : list[dict]
+            Properties of each button.
+        """
+        self.clear_widgets()
+        for item in list_items:
+            self.add_widget(NavigationItem(font_ratio=self.font_ratio, **item))
+
+### Popups ###
+
+
+class OlympeContentPopup(OlympePopup):
+    """
+    Popup displaying any list of widgets, with one or two buttons.
+    """
+
+    cancel_button_text = StringProperty()
+    confirm_button_text = StringProperty()
+    confirm_function = ObjectProperty(lambda: 1 + 1)
+    # The button can wait for a choice of the user
+    can_confirm = BooleanProperty(True)
+
+    def __init__(self, list_widgets: list[Widget], **kwargs):
+        super().__init__(**kwargs)
+        for widget in list_widgets:
+            self.ids.content_layout.add_widget(widget)
+
+    def confirm(self):
+        self.dismiss()
+        self.confirm_function()
+
+    def press_back(self):
+        self.dismiss()
+
+
+def create_button_row(font_ratio: float, list_buttons: list[dict]) -> RowLayout:
+    """
+    Create a row of buttons with the same width.
+
+    Parameters
+    ----------
+    font_ratio : float
+        Font ratio of the screen.
+    list_buttons : list[dict]
+        Properties of each button.
+
+    Returns
+    -------
+    RowLayout
+        Row to add in a card.
+    """
+    row = RowLayout(font_ratio=font_ratio)
+    for button in list_buttons:
+        row.add_widget(PressedButton(
+            font_ratio=font_ratio,
+            size_hint=(1, None),
+            height=BUTTON_HEIGHT * font_ratio,
+            text_filling_ratio=0.94,
+            **button))
+    return row

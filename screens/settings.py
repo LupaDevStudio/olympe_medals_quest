@@ -9,6 +9,7 @@ Module to create the home screen.
 ### Kivy imports ###
 
 from kivy.properties import (
+    BooleanProperty,
     StringProperty,
     ListProperty,
     NumericProperty
@@ -18,8 +19,7 @@ from kivy.properties import (
 
 from lupa_libraries import (
     OlympeScreen,
-    StatBar,
-    OlympeMessagePopup
+    StatBar
 )
 from tools.path import (
     PATH_BACKGROUNDS
@@ -68,14 +68,16 @@ class SettingsScreen(OlympeScreen):
 
     configuration_label = StringProperty()
     music_label = StringProperty()
-    music_level = NumericProperty(int(USER_DATA.settings["music_volume"]*10))
+    music_level = NumericProperty(round(USER_DATA.settings["music_volume"]*10))
     sound_effects_label = StringProperty()
-    sound_effects_level = NumericProperty(int(USER_DATA.settings["sound_volume"]*10))
+    sound_effects_level = NumericProperty(round(USER_DATA.settings["sound_volume"]*10))
     list_bars = []
+    dev_mode = BooleanProperty(False)
 
     ### Achievements ###
 
     achievements_label = StringProperty()
+    see_achievements_label = StringProperty()
 
     ### Tutorial ###
 
@@ -92,6 +94,7 @@ class SettingsScreen(OlympeScreen):
             back_image_path=PATH_BACKGROUNDS + "office.jpg",
             **kw)
         
+        self.dev_mode = SHARED_DATA.dev_mode
         self.list_languages = sorted(list(DICT_LANGUAGE_NAME_TO_CODE.keys()))
 
     def reload_language(self):
@@ -104,6 +107,7 @@ class SettingsScreen(OlympeScreen):
         self.music_label = my_text["music"]
         self.sound_effects_label = my_text["sound_effects"]
         self.achievements_label = my_text["achievements"]
+        self.see_achievements_label = my_text["see_achievements"]
         self.tutorial_label = my_text["tutorial"]
         self.see_tutorial_label = my_text["see_tutorial"]
         self.credits_label = my_text["credits"]
@@ -137,7 +141,7 @@ class SettingsScreen(OlympeScreen):
                 if (i+1) <= level:
                     color = COLORS.white
                 else:
-                    color = COLORS.black
+                    color = COLORS.track
                 current_bar = StatBar(
                     y=y_pos,
                     x=offset_x+i*width+self.font_ratio*MARGIN+i*small_margin,
@@ -153,6 +157,9 @@ class SettingsScreen(OlympeScreen):
     def rebuild_configuration_bars(self):
         # Update the volume of the music and sounds effects
         music_mixer.change_volume(USER_DATA.settings["music_volume"])
+        music_mixer.default_volume = USER_DATA.settings["music_volume"]
+        music_mixer.volume = USER_DATA.settings["music_volume"]
+        sound_mixer.volume = USER_DATA.settings["sound_volume"]
         sound_mixer.change_volume(USER_DATA.settings["sound_volume"])
 
         # Remove the bars
@@ -199,13 +206,15 @@ class SettingsScreen(OlympeScreen):
         self.rebuild_configuration_bars()
 
     def go_to_achievements(self):
-        print("TODO create the achievements screen")
+        self.go_to_next_screen(screen_name="achievements")
 
     def launch_credits(self):
-        self.go_to_next_screen(screen_name="credits", next_dict_kwargs={"mode":"ariane"})
+        self.go_to_next_screen(screen_name="credits", next_dict_kwargs={"mode": "normal"})
 
     def launch_tutorial(self):
-        print("TODO launch the tutorial")
+        self.go_to_next_screen(screen_name="tutorial")
 
     def switch_to_god_mode(self):
-        SHARED_DATA.set_god_mode(god_mode=not SHARED_DATA.god_mode)
+        # Only for the developers
+        if SHARED_DATA.dev_mode:
+            SHARED_DATA.set_god_mode(god_mode=not SHARED_DATA.god_mode)

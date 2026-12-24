@@ -266,7 +266,7 @@ class DialogLayout(RelativeLayout):
         # Insert thoughts in a different color
         self.dialog_text = self.dialog_text.replace(
             "(", f"[color={self.color_thought}](")
-        self.dialog_text = self.dialog_text.replace(")", f")[/color]")
+        self.dialog_text = self.dialog_text.replace(")", ")[/color]")
 
     def update_voice(self, *_):
         """
@@ -319,11 +319,13 @@ class DialogLayout(RelativeLayout):
         None
         """
         # Update the display of the label
-        if self.dialog_text[self.index_scrolling_label:self.index_scrolling_label + 14] == f"[color={self.color_thought}]":
-            self.index_scrolling_label += 15
+        opening_tag = f"[color={self.color_thought}]"
+        closing_tag = "[/color]"
+        if self.dialog_text.startswith(opening_tag, self.index_scrolling_label):
+            self.index_scrolling_label += len(opening_tag) + 1
             self.is_thinking = True
-        elif self.dialog_text[self.index_scrolling_label:self.index_scrolling_label + 8] == f"[/color]":
-            self.index_scrolling_label += 9
+        elif self.dialog_text.startswith(closing_tag, self.index_scrolling_label):
+            self.index_scrolling_label += len(closing_tag) + 1
             self.is_thinking = False
         else:
             self.index_scrolling_label += 1
@@ -357,6 +359,7 @@ class DialogLayout(RelativeLayout):
         -------
         None
         """
+        self.stop_scrolling()
         self.dialog_frame_counter += 1
 
         # Change screen if the dialog is finished
@@ -389,8 +392,11 @@ class DialogLayout(RelativeLayout):
             elif character_id == "phil_coach":
                 character_id_for_image = "phil"
             expression: str = current_dialog_dict.get("expression", "neutral")
-            self.character_image = self.path_character_images + \
-                f"{character_id_for_image}/{expression}.png"
+            path_folder = self.path_character_images + f"{character_id_for_image}/"
+            self.character_image = path_folder + f"{expression}.png"
+            # Some characters do not have all the expressions
+            if not os.path.exists(self.character_image):
+                self.character_image = path_folder + "neutral.png"
 
             # Hide the name and the title of the character if necessary
             mystery: bool = current_dialog_dict.get("mystery", [False, False])
@@ -409,8 +415,8 @@ class DialogLayout(RelativeLayout):
             self.text = ""
             self.index_scrolling_label = 0
             self.text_delay = 1 / self.talking_speed_base / \
-                self.talking_speed_dict["characters"][character_id] / \
-                self.talking_speed_dict["emotions"][expression]
+                self.talking_speed_dict["characters"].get(character_id, 1) / \
+                self.talking_speed_dict["emotions"].get(expression, 1)
             self.voice_delay = self.text_delay * 2
             Clock.schedule_once(
                 self.update_label, self.text_delay)
@@ -442,6 +448,14 @@ class DialogLayout(RelativeLayout):
             if "volume" in current_dialog_dict:
                 self.music_mixer.change_volume(
                     self.music_mixer.default_volume * current_dialog_dict["volume"])
+
+    def stop_scrolling(self):
+        """
+        Stop the text and the voice of the current frame.
+        """
+        Clock.unschedule(self.update_label)
+        Clock.unschedule(self.update_voice)
+        self.is_thinking = False
 
     def enable_next_button_when_completed(self, *args):
         self.ids.next_button.disable_button = False

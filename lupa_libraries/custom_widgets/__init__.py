@@ -27,6 +27,7 @@ from lupa_libraries.custom_widgets.pressed_buttons import (
 from lupa_libraries.custom_widgets.money_layout import MoneyLayout
 from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.olympe_widgets import (
+    create_information_label,
     CharacterButtonWithIcon,
     OlympeCard,
     SportLabelButton,
@@ -62,6 +63,18 @@ from lupa_libraries.custom_widgets.olympe_popups import (
     OlympeSpinnerPopup,
     OlympePlanificationPopup,
     OlympeAthletePopup
+)
+from lupa_libraries.custom_widgets.olympe_panels import (
+    AutoLabel,
+    ChoiceCard,
+    GoalRow,
+    NavigationBar,
+    OlympeContentPopup,
+    RowLayout,
+    SegmentedControl,
+    StackCard,
+    TaskCard,
+    create_button_row
 )
 from .sports_tree import (
     SportsScrollView,

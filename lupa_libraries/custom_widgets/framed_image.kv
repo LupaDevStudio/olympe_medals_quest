@@ -7,7 +7,7 @@
         Color:
             rgba: self.line_color
         Line:
-            rectangle: (self.x, self.y, self.width, self.height)
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 3*self.font_ratio)
             width: self.line_width * self.font_ratio
 
     # Character image

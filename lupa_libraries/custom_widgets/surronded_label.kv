@@ -4,12 +4,12 @@
 
     # Background
     canvas.before:
-        # Border
         Color:
-            rgba: self.color if self.outline_mode else COLORS.transparent
-        Line:
-            rounded_rectangle: [0,0,self.size[0],self.size[1],self.radius*self.font_ratio]
-            width: self.line_width*self.font_ratio
+            rgba: self.background_color if self.outline_mode else COLORS.transparent
+        RoundedRectangle:
+            pos: (0, 0)
+            size: self.size
+            radius: [min(self.radius*self.font_ratio, self.height/2)]
 
     # Text
     Label:
@@ -18,7 +18,7 @@
         font_name: root.text_font_name
         pos_hint: {"center_y":0.5}
         size_hint: (1, 1)
-        text_size: self.size
+        text_size: (self.width - SMALL_MARGIN*root.font_ratio, self.height)
         line_height: 1
         color: root.color
         shorten: True

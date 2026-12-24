@@ -13,9 +13,9 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
-    StringProperty,
-    BooleanProperty
+    StringProperty
 )
+from kivy.clock import Clock
 from kivy.core.window import Window
 from kivy.uix.label import Label
 
@@ -25,14 +25,12 @@ from lupa_libraries import (
     OlympeScreen,
     IconPressedButton,
     OlympeCard,
-    LabelWithTutorial
+    LabelWithTutorial,
+    create_information_label
 )
 from lupa_libraries.custom_widgets import (
     CustomScrollview,
     MyScrollViewLayout
-)
-from tools.basic_tools import (
-    load_json_file
 )
 from tools.constants import (
     TEXT,
@@ -48,11 +46,9 @@ from tools.graphics import (
     SCROLL_VIEW_SPACING_VERTICAL,
     LABEL_HEIGHT,
     MARGIN,
-    FONTS_SIZES,
-    TOP_BAR_HEIGHT
+    FONTS_SIZES
 )
 from tools.data_structures import (
-    ACTIVITIES,
     SPORTS
 )
 from tools.olympe import (
@@ -61,8 +57,7 @@ from tools.olympe import (
 )
 from tools.path import (
     PATH_CATEGORIES_ICONS,
-    PATH_TEXT_FONT,
-    PATH_ACTIVITIES
+    PATH_TEXT_FONT
 )
 
 #############
@@ -75,6 +70,8 @@ class ActivitiesMenuScreen(OlympeScreen):
     Class to manage the team screen of the game.
     """
 
+    navigation_id = "sports_menu"
+    list_tabs = ["sports_menu", "activities_menu", "medals"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "activities_menu",
         SCREEN_BACK_ARROW : "game",
@@ -98,8 +95,21 @@ class ActivitiesMenuScreen(OlympeScreen):
         super().on_pre_enter(*args)
         self.fill_categories_layout()
 
+        # Wait for the position of the card of the categories
+        Clock.schedule_once(self.display_first_category)
+
+    def display_first_category(self, *args) -> None:
+        """
+        Display directly the activities of the first category.
+        """
+        list_categories = list(self.category_buttons)
+        if self.manager is not None and self.manager.current == self.name \
+                and list_categories != []:
+            self.fill_unlocked_activities_layout(category=list_categories[0])
+
     def fill_categories_layout(self):
         categories_layout = self.ids["categories_layout"]
+        self.category_buttons = {}
         width_button = (
             Window.size[0]*SCROLLVIEW_WIDTH-6*MARGIN*self.font_ratio)/5
 
@@ -118,6 +128,7 @@ class ActivitiesMenuScreen(OlympeScreen):
                 icon_source=PATH_CATEGORIES_ICONS+category+".png",
                 release_function=partial(self.fill_unlocked_activities_layout, category)
             )
+            self.category_buttons[category] = category_button
             categories_layout.add_widget(category_button)
 
     def fill_unlocked_activities_layout(self, category: str):
@@ -126,8 +137,15 @@ class ActivitiesMenuScreen(OlympeScreen):
         if self.activity_details_card is not None:
             self.remove_widget(self.activity_details_card)
 
+        # Highlight the category selected
+        for name, button in self.category_buttons.items():
+            is_selected = name == category
+            button.background_color = COLORS.gold if is_selected else COLORS.blue_olympe
+            button.pressed_color = COLORS.gold_pressed if is_selected else COLORS.blue_pressed_olympe
+            button.icon_color = COLORS.dark_blue if is_selected else COLORS.white
+
         # Build the olympe card with the scrollview
-        height = Window.size[1]*(0.95-TOP_BAR_HEIGHT) - self.ids.categories_card.height*1.85 - \
+        height = Window.size[1]*self.content_height - self.ids.categories_card.height*1.85 - \
             2*MARGIN*self.font_ratio
         pos_y = self.ids.categories_card.y - MARGIN*self.font_ratio - height
         self.activities_card = OlympeCard(
@@ -167,6 +185,10 @@ class ActivitiesMenuScreen(OlympeScreen):
             list_activities=list_activities,
             list_sports=list_sports
         )
+        if list_activities == []:
+            my_scrollview_layout.add_widget(create_information_label(
+                text=TEXT.activities_menu["no_activity"],
+                font_ratio=self.font_ratio))
         for full_activity_id in list_activities:
             activity_label = LabelWithTutorial(
                 font_ratio=self.font_ratio,
@@ -193,7 +215,7 @@ class ActivitiesMenuScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=height,
-            pos_hint={"center_x":0.5, "y": 0.025}
+            pos_hint={"center_x":0.5, "y": self.content_y}
         )
 
         # Add the label of description of the activity

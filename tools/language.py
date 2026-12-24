@@ -61,6 +61,7 @@ class Text():
         self.medals = data["medals"]
         self.schedule = data["schedule"]
         self.save = data["save"]
+        self.navigation = data["navigation"]
 
         self.general = data["general"]
         self.injuries = data["injuries"]
@@ -74,5 +75,32 @@ class Text():
 
         self.fight = data["fight"]
 
+        self.report = data["report"]
+        self.achievements = data["achievements"]
         self.tutorial = data["tutorial"]
         self.popup = data["popup"]
+
+        self.traits = data["traits"]
+        self.goals = data["goals"]
+        self.dilemmas = data["dilemmas"]
+        self.plannings = data["plannings"]
+        self.objectives = data["objectives"]
+        self.competition_event = data["competition_event"]
+
+    def format_number(self, number: int) -> str:
+        """
+        Separate the thousands of a number according to the language.
+
+        Parameters
+        ----------
+        number : int
+            Number to display.
+
+        Returns
+        -------
+        str
+            Text of the number.
+        """
+        text = f"{number:,}"
+        # Non-breaking space, to keep the number on one line
+        return text.replace(",", "\u00a0") if self.language == "french" else text

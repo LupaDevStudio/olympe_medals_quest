@@ -9,12 +9,6 @@ Module to create popups for the game.
 ### Kivy imports ###
 
 from kivy.uix.popup import Popup
-from kivy.clock import Clock
-from kivy.uix.behaviors import ButtonBehavior
-from kivy.uix.label import Label
-from kivy.uix.image import Image
-from kivy.uix.relativelayout import RelativeLayout
-from kivy.uix.floatlayout import FloatLayout
 from kivy.core.window import Window
 from kivy.properties import (
     BooleanProperty,
@@ -53,12 +47,12 @@ from tools.path import (
 )
 from tools.data_structures import (
     Athlete,
-    Sport,
     Activity,
-    SPORTS,
+    Game,
     ACTIVITIES
 )
 from tools.olympe import (
+    get_activity_effects_text,
     get_activity_name_or_description
 )
 from lupa_libraries.custom_widgets import (
@@ -74,9 +68,7 @@ from lupa_libraries.custom_widgets import (
 
 class OlympePopup(Popup):
     # Colors
-    true_background_color = ColorProperty(COLORS.transparent_black)
-    border_color = ColorProperty(COLORS.white)
-    path_background = StringProperty()
+    border_color = ColorProperty(COLORS.gold)
 
     popup_size_hint = ObjectProperty((SCROLLVIEW_WIDTH, 0.8))
 
@@ -89,9 +81,6 @@ class OlympePopup(Popup):
     # Font ratio
     font_ratio = NumericProperty(1)
 
-    # Width for the border
-    border_width = NumericProperty(LARGE_LINE_WIDTH)
-
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
@@ -102,18 +91,11 @@ class OlympePopup(Popup):
             size=(self.popup_size_hint[0]*Window.size[0], self.popup_size_hint[1]*Window.size[1]),
             x=(1-self.popup_size_hint[0])/2*Window.size[0],
             y=(1-self.popup_size_hint[1])/2*Window.size[1],
-            header_text=self.title
+            header_text=self.title,
+            background_color=COLORS.popup,
+            line_color=self.border_color
         )
         self.ids.popup_layout.add_widget(self.black_background, 100)
-
-        background_image = Image(
-            source=self.path_background,
-            size_hint=(None, None),
-            size=Window.size,
-            pos=(0, 0),
-            fit_mode="cover"
-        )
-        self.ids.popup_layout.add_widget(background_image, 100)
 
         buttons_separation_line = SeparationLine(
             font_ratio=self.font_ratio,
@@ -124,6 +106,13 @@ class OlympePopup(Popup):
             line_width=LARGE_LINE_WIDTH
         )
         self.ids.popup_layout.add_widget(buttons_separation_line)
+
+    def press_back(self) -> None:
+        """
+        Handle the back button of the phone, without confirming anything.
+        """
+        if hasattr(self, "cancel"):
+            self.cancel()
 
 class OlympeMessagePopup(OlympePopup):
     """
@@ -141,6 +130,9 @@ class OlympeMessagePopup(OlympePopup):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.button_text = TEXT.popup["close"]
+
+    def press_back(self):
+        self.confirm()
 
     def confirm(self):
         self.dismiss()
@@ -208,6 +200,7 @@ class OlympePlanificationPopup(OlympePopup):
     Class to create a popup for the planification.
     """
 
+    GAME: Game = ObjectProperty()
     athlete: Athlete = ObjectProperty()
 
     ### Money options ###
@@ -223,6 +216,7 @@ class OlympePlanificationPopup(OlympePopup):
     activity_title = StringProperty()
     font_size_text = StringProperty(FONTS_SIZES.label)
     take_all_trimester_text = StringProperty()
+    effects_text = StringProperty()
 
     ### Spinners options ###
 
@@ -244,12 +238,14 @@ class OlympePlanificationPopup(OlympePopup):
     number_activity = NumericProperty()
     cancel_button_text = StringProperty()
     confirm_button_text = StringProperty()
+    confirm_all_button_text = StringProperty()
     confirm_function = ObjectProperty(lambda: 1 + 1)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.confirm_button_text = TEXT.popup["validate"]
         self.cancel_button_text = TEXT.popup["cancel"]
+        self.confirm_all_button_text = TEXT.schedule["three_times"]
 
         # Update the values of the spinners
 
@@ -324,7 +320,7 @@ class OlympePlanificationPopup(OlympePopup):
         self.choose_activity(activity=self.default_activity)
 
     def choose_activity(self, activity: str):
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
+        activity_index = self.values_activity.index(activity)
         activity: Activity = ACTIVITIES[self.code_values_activity[activity_index]]
         
         # Indicate if it lasts all trimester or not
@@ -334,19 +330,34 @@ class OlympePlanificationPopup(OlympePopup):
             self.take_all_trimester_text = ""
 
         # Update the counter of money
-        self.gain = activity.gain - activity.price
+        self.gain = activity.get_gain(
+            athlete=self.athlete,
+            activity_pos_in_planning=self.number_activity) - activity.price
         self.update_cost()
 
         # Show the effects of this activity
-        print("TODO")
+        self.effects_text = get_activity_effects_text(
+            GAME=self.GAME,
+            athlete=self.athlete,
+            activity=activity,
+            activity_pos_in_planning=self.number_activity) or TEXT.schedule["no_effect"]
+
+    def get_activity_chosen(self) -> str:
+        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
+        return self.code_values_activity[activity_index]
 
     def confirm(self):
         self.dismiss()
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
-        activity_chosen: str = self.code_values_activity[activity_index]
-        self.confirm_function(
-            self.number_activity,
-            activity_chosen)
+        self.confirm_function(self.number_activity, self.get_activity_chosen())
+
+    def confirm_all(self):
+        """
+        Choose the same activity for the whole trimester.
+        """
+        activity_chosen = self.get_activity_chosen()
+        self.dismiss()
+        for number_activity in range(len(self.athlete.current_planning)):
+            self.confirm_function(number_activity, activity_chosen)
 
     def cancel(self):
         self.dismiss()

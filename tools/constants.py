@@ -40,7 +40,7 @@ from tools.language import (
 
 ### Version ###
 
-__version__ = "0.0.10"
+__version__ = "1.0.0"
 
 ### Mode ###
 
@@ -83,7 +83,7 @@ class SharedData():
         if self.god_mode:
             self.dev_mode = True
         else:
-            self.dev_mode = True # change here
+            self.dev_mode = False # change here
 
     def set_god_mode(self, god_mode: bool):
         self.god_mode = god_mode

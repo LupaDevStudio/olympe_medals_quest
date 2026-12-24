@@ -8,7 +8,6 @@ Module to create the save screen.
 
 ### Python imports ###
 
-from typing import Literal
 from functools import partial
 from datetime import datetime
 
@@ -23,6 +22,8 @@ from kivy.core.window import Window
 ### Local imports ###
 
 from lupa_libraries import (
+    AutoLabel,
+    ChoiceCard,
     OlympeScreen,
     SaveCard
 )
@@ -170,15 +171,58 @@ class SaveScreen(OlympeScreen):
         self.fill_save_cards()
 
     def ask_start_new_game(self):
-        # Choose the difficulty of the game
-        self.create_spinner_popup(
-            code="choose_difficulty",
-            confirm_function=self.start_new_game,
-            sort_values=False)
+        """
+        Choose the difficulty and the heritage of the new game.
+        """
+        self.selected_options = {"difficulty": "medium", "heritage": "none"}
+        self.option_cards = {}
 
-    def start_new_game(self, name_difficulty: str):
-        code_difficulty: Literal["easy", "medium", "difficult"] = TEXT.difficulty[name_difficulty]
-        id_game = USER_DATA.start_new_game(difficulty=code_difficulty)
+        list_widgets = [AutoLabel(
+            text=TEXT.popup["choose_difficulty"]["text"], font_ratio=self.font_ratio)]
+        for difficulty, description in TEXT.save["difficulties"].items():
+            list_widgets.append(self.create_option_card(
+                "difficulty", difficulty, TEXT.save[difficulty], description))
+
+        # Reward for the users who have already finished the story
+        if USER_DATA.has_heritage:
+            list_widgets.append(AutoLabel(
+                text=TEXT.save["heritage_text"], font_ratio=self.font_ratio))
+            for heritage, texts in TEXT.save["heritages"].items():
+                list_widgets.append(self.create_option_card(
+                    "heritage", heritage, texts["name"], texts["description"]))
+
+        self.create_content_popup(
+            title=TEXT.save["difficulty_title"],
+            list_widgets=list_widgets,
+            popup_height=0.85 if USER_DATA.has_heritage else 0.72,
+            cancel_button_text=TEXT.general["cancel"],
+            confirm_button_text=TEXT.save["start"],
+            confirm_function=self.start_new_game)
+
+    def create_option_card(self, category: str, option: str, title: str, subtitle: str) -> ChoiceCard:
+        """
+        Create the card to choose an option of the new game.
+        """
+        option_card = ChoiceCard(
+            font_ratio=self.font_ratio,
+            title=title,
+            subtitle=subtitle,
+            is_selected=self.selected_options[category] == option,
+            release_function=partial(self.select_option, category, option))
+        self.option_cards[(category, option)] = option_card
+        return option_card
+
+    def select_option(self, category: str, option: str) -> None:
+        self.selected_options[category] = option
+        for (card_category, card_option), option_card in self.option_cards.items():
+            if card_category == category:
+                option_card.is_selected = card_option == option
+
+    def start_new_game(self):
+        heritage = self.selected_options["heritage"]
+        id_game = USER_DATA.start_new_game(
+            difficulty=self.selected_options["difficulty"],
+            heritage="" if heritage == "none" else heritage)
         USER_DATA.save_changes()
         self.launch_game(id_game=id_game)
 

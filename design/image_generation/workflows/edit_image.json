@@ -1,0 +1,259 @@
+{
+    "1": {
+        "class_type": "UnetLoaderGGUF",
+        "_meta": {
+            "title": "Diffusion model"
+        },
+        "inputs": {
+            "unet_name": "qwen-image-edit-2511-Q4_K_M.gguf"
+        }
+    },
+    "2": {
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+            "title": "Lightning LoRA"
+        },
+        "inputs": {
+            "lora_name": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+            "strength_model": 1.0,
+            "model": [
+                "1",
+                0
+            ]
+        }
+    },
+    "3": {
+        "class_type": "ModelSamplingAuraFlow",
+        "_meta": {
+            "title": "Shift"
+        },
+        "inputs": {
+            "shift": 3.1,
+            "model": [
+                "2",
+                0
+            ]
+        }
+    },
+    "4": {
+        "class_type": "CFGNorm",
+        "_meta": {
+            "title": "CFG norm"
+        },
+        "inputs": {
+            "strength": 1.0,
+            "model": [
+                "3",
+                0
+            ]
+        }
+    },
+    "5": {
+        "class_type": "CLIPLoader",
+        "_meta": {
+            "title": "Text encoder"
+        },
+        "inputs": {
+            "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+            "type": "qwen_image",
+            "device": "default"
+        }
+    },
+    "6": {
+        "class_type": "VAELoader",
+        "_meta": {
+            "title": "VAE"
+        },
+        "inputs": {
+            "vae_name": "qwen_image_vae.safetensors"
+        }
+    },
+    "7": {
+        "class_type": "LoadImage",
+        "_meta": {
+            "title": "Reference 1"
+        },
+        "inputs": {
+            "image": "olympe.png"
+        }
+    },
+    "8": {
+        "class_type": "FluxKontextImageScale",
+        "_meta": {
+            "title": "Resize reference 1"
+        },
+        "inputs": {
+            "image": [
+                "7",
+                0
+            ]
+        }
+    },
+    "9": {
+        "class_type": "LoadImage",
+        "_meta": {
+            "title": "Reference 2"
+        },
+        "inputs": {
+            "image": "phil.png"
+        }
+    },
+    "10": {
+        "class_type": "FluxKontextImageScale",
+        "_meta": {
+            "title": "Resize reference 2"
+        },
+        "inputs": {
+            "image": [
+                "9",
+                0
+            ]
+        }
+    },
+    "11": {
+        "class_type": "TextEncodeQwenImageEditPlus",
+        "_meta": {
+            "title": "Prompt"
+        },
+        "inputs": {
+            "prompt": "",
+            "clip": [
+                "5",
+                0
+            ],
+            "vae": [
+                "6",
+                0
+            ],
+            "image1": [
+                "8",
+                0
+            ],
+            "image2": [
+                "10",
+                0
+            ]
+        }
+    },
+    "12": {
+        "class_type": "TextEncodeQwenImageEditPlus",
+        "_meta": {
+            "title": "Negative prompt"
+        },
+        "inputs": {
+            "prompt": "",
+            "clip": [
+                "5",
+                0
+            ],
+            "vae": [
+                "6",
+                0
+            ],
+            "image1": [
+                "8",
+                0
+            ],
+            "image2": [
+                "10",
+                0
+            ]
+        }
+    },
+    "13": {
+        "class_type": "FluxKontextMultiReferenceLatentMethod",
+        "_meta": {
+            "title": "Reference method (prompt)"
+        },
+        "inputs": {
+            "reference_latents_method": "index_timestep_zero",
+            "conditioning": [
+                "11",
+                0
+            ]
+        }
+    },
+    "14": {
+        "class_type": "FluxKontextMultiReferenceLatentMethod",
+        "_meta": {
+            "title": "Reference method (negative prompt)"
+        },
+        "inputs": {
+            "reference_latents_method": "index_timestep_zero",
+            "conditioning": [
+                "12",
+                0
+            ]
+        }
+    },
+    "15": {
+        "class_type": "EmptySD3LatentImage",
+        "_meta": {
+            "title": "Size"
+        },
+        "inputs": {
+            "width": 1024,
+            "height": 1024,
+            "batch_size": 1
+        }
+    },
+    "16": {
+        "class_type": "KSampler",
+        "_meta": {
+            "title": "Sampler"
+        },
+        "inputs": {
+            "seed": 1,
+            "steps": 8,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "denoise": 1.0,
+            "model": [
+                "4",
+                0
+            ],
+            "positive": [
+                "13",
+                0
+            ],
+            "negative": [
+                "14",
+                0
+            ],
+            "latent_image": [
+                "15",
+                0
+            ]
+        }
+    },
+    "17": {
+        "class_type": "VAEDecode",
+        "_meta": {
+            "title": "Decode"
+        },
+        "inputs": {
+            "samples": [
+                "16",
+                0
+            ],
+            "vae": [
+                "6",
+                0
+            ]
+        }
+    },
+    "18": {
+        "class_type": "SaveImage",
+        "_meta": {
+            "title": "Save"
+        },
+        "inputs": {
+            "filename_prefix": "olympe/edit_image",
+            "images": [
+                "17",
+                0
+            ]
+        }
+    }
+}
