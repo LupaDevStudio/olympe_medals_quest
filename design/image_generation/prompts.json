@@ -2,7 +2,7 @@
     "styles": {
         "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
-        "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed shiny eyes, natural proportions, high quality.",
+        "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed eyes, natural proportions, soft even front light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
         "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
@@ -11,169 +11,172 @@
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
         "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
     },
-    "negative_prompt": "blurry, low quality, deformed face, extra fingers, text, watermark",
     "character_prompts": {
-        "reference": "Redraw the person of the image as a high quality character portrait. This is {description}. Keep the same identity, haircut, hair colour, eye colour, clothes and face shape. Bust portrait, facing the viewer, the top of the hair fully visible with a small margin above, the shoulders cut by the bottom edge of the image, calm neutral face. Plain light grey background.",
-        "expression": "Change only the facial expression of the person: {expression}. Keep exactly the same person, haircut, clothes, pose, framing, size, line art and colours. Plain light grey background.",
-        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, haircut, clothes, pose and framing. Match the light of the background."
+        "reference": "Character portrait for a visual novel, strictly front view, symmetrical pose. The head is straight and centred, the face looks directly at the viewer, both shoulders are level and entirely visible, arms along the body. The frame goes from just above the hair down to the middle of the chest, the head takes up a little less than half of the height of the image. Neutral expression: relaxed eyebrows, closed mouth, no smile. The character is {description}.",
+        "background": "Plain uniform light grey background, nothing else.",
+        "expression": "Change only the expression and the gesture of this character: {expression}. The character is {personality}. The expression is subtle, natural and restrained, the face keeps its exact shape and proportions. Keep the same person, the same hairstyle, the same clothes, the same front view, the same framing, the same drawing style and the same plain light grey background.",
+        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, hairstyle, clothes, pose, framing and drawing style. Match the light of the background."
     },
     "characters": {
         "olympe": {
-            "description": "a young woman with silver grey hair in a chin-length bob with bangs, bright blue eyes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie. Intelligent and authoritative",
+            "description": "a young woman with silver grey hair in a chin-length bob with bangs, bright blue eyes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "personality": "an enthusiastic and authoritative president, always upright and confident",
             "frame_color": "#00356B",
             "frame_background": "a slate blue wood-panelled presidential office",
-            "expressions": [
-                "angry",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "thinking"
-            ]
+            "expressions": {
+                "happy": "a bright confident smile showing a little of the upper teeth, lively eyes, chin slightly up",
+                "proud": "a satisfied closed-mouth smile, chin slightly up, both arms crossed over her chest",
+                "thinking": "eyes looking up to the side, lips closed, one hand holding her chin with the index finger along her cheek",
+                "surprised": "slightly raised eyebrows, eyes a little wider, lips just parted",
+                "angry": "a strict look, slightly frowning eyebrows, lips pressed together, one hand on her hip",
+                "sad": "a disappointed look, eyes lowered, inner eyebrows slightly raised, closed mouth",
+                "embarrassed": "a shy small smile, eyes looking away to the side, a light blush, one hand adjusting her glasses"
+            }
         },
         "phil": {
-            "description": "a man in his thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt. Tired but kind",
+            "description": "a man in his thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with an open collar over a pale grey t-shirt",
+            "personality": "a kind and ironic man, tired but patient, never theatrical",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "thinking"
-            ]
+            "expressions": {
+                "happy": "a gentle closed-mouth smile, warm eyes",
+                "thinking": "eyes looking to the side, lips closed, one hand rubbing the stubble on his chin",
+                "surprised": "both eyebrows raised, eyes a little wider, lips just parted",
+                "embarrassed": "an awkward half smile, eyes looking away, one hand behind his neck",
+                "disinterested": "a deadpan look, half-closed eyelids, one eyebrow slightly raised, flat mouth, arms crossed",
+                "sad": "tired sad eyes looking down, closed mouth, shoulders slightly lowered",
+                "angry": "slightly frowning eyebrows, firm closed mouth, a serious direct look"
+            }
         },
         "hector": {
-            "description": "a man in his thirties with wild bright orange hair, amber eyes, a small goatee, a dark navy suit, a white shirt and a golden yellow tie. Nervous and touching",
+            "description": "a man in his thirties with wild bright orange hair, amber eyes, a small goatee, a dark navy suit, a white shirt and a golden yellow tie",
+            "personality": "a depressive and nervous minister, always expecting the worst",
             "frame_color": "#FF1E00",
             "frame_background": "a blue sky with a few white clouds",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": "a small surprised smile, as if he was not used to it, slightly raised eyebrows",
+                "proud": "a small smug closed-mouth smile, one hand holding the knot of his tie",
+                "sad": "a gloomy face, inner eyebrows raised, eyes looking down, mouth corners slightly down, shoulders lowered",
+                "angry": "frowning eyebrows, mouth slightly open as if he was complaining, one index finger raised",
+                "surprised": "eyebrows raised, eyes a little wide, lips parted, one hand on his chest",
+                "embarrassed": "a forced tiny smile, eyes looking away, one drop of sweat on the temple, one hand loosening his collar",
+                "disinterested": "a bored look, half-closed eyelids, flat mouth, his cheek resting on one hand"
+            }
         },
         "ariane": {
-            "description": "a young woman with very long golden blond hair, amber eyes, a black shirt with an open collar under a dark coat. Elegant and gentle",
+            "description": "a young woman with very long golden blond hair, amber eyes, a black shirt with an open collar under a dark coat",
+            "personality": "an elegant, honest and gentle journalist",
             "frame_color": "#FF9A00",
             "frame_background": "a dark city skyline at night with lit windows",
-            "expressions": [
-                "angry",
-                "delighted",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "worry"
-            ]
+            "expressions": {
+                "happy": "a soft warm smile, slightly narrowed smiling eyes",
+                "delighted": "a radiant smile showing a little of the upper teeth, both hands joined in front of her chest",
+                "embarrassed": "a shy smile, eyes looking down to the side, a light blush, one hand tucking her hair behind her ear",
+                "surprised": "slightly raised eyebrows, eyes a little wider, fingertips of one hand near her lips",
+                "sad": "melancholic eyes looking down, closed mouth, inner eyebrows slightly raised",
+                "angry": "an indignant look, slightly frowning eyebrows, closed mouth, arms crossed",
+                "disinterested": "an unimpressed look, one eyebrow slightly raised, flat mouth",
+                "worry": "inner eyebrows slightly raised, tense closed lips, one hand held against her chest"
+            }
         },
         "narcisse": {
-            "description": "a slim pale man with tousled jet black hair falling over his eyes, cold grey eyes, a black shirt and a black tie. Mysterious and arrogant",
+            "description": "a slim pale man with tousled jet black hair falling over his eyes, cold grey eyes, a black shirt and a black tie",
+            "personality": "a vain, cold and controlled lawyer who never loses his composure",
             "frame_color": "#000000",
             "frame_background": "a cold white misty window",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "happy",
-                "malicious",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": "a thin satisfied closed-mouth smile, slightly narrowed eyes",
+                "malicious": "a discreet smirk on one side of the mouth, narrowed eyes, the fingertips of both hands touching in front of his chest",
+                "proud": "a self-satisfied closed-mouth smile, chin slightly up, one hand flat on his chest",
+                "disinterested": "a bored look, half-closed eyelids, looking at the nails of one raised hand",
+                "angry": "cold narrowed eyes, slightly frowning eyebrows, tight closed lips",
+                "surprised": "one eyebrow raised, eyes slightly wider, closed mouth",
+                "sad": "eyes lowered to the side, closed mouth, a barely visible melancholy"
+            }
         },
         "diana": {
-            "description": "a young woman with fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck. Lively and mischievous",
+            "description": "a young woman with fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck",
+            "personality": "a cheerful and spontaneous young doctor, the most expressive of the team",
             "frame_color": "#FF809B",
             "frame_background": "a plain green wall crossed by a sunbeam",
-            "expressions": [
-                "angry",
-                "happy",
-                "happy_wink",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": "a big cheerful smile with a slightly open mouth, bright eyes",
+                "happy_wink": "a playful closed-mouth smile, one eye winking, one hand making a small V sign near her cheek",
+                "surprised": "raised eyebrows, wide eyes, small open mouth, one hand near her mouth",
+                "sad": "teary eyes looking at the viewer, inner eyebrows raised, a small pout, both hands held together against her chest",
+                "angry": "puffed cheeks, slightly frowning eyebrows, both fists on her hips",
+                "embarrassed": "an apologetic smile, eyes looking to the side, a light blush, one hand scratching her cheek"
+            }
         },
         "atlas": {
-            "description": "a tall man in his forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie. Charismatic and imposing",
+            "description": "a tall man in his forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie",
+            "personality": "a charismatic and solemn president, a great orator",
             "frame_color": "#331900",
             "frame_background": "a black art deco wall with thin golden lines",
-            "expressions": [
-                "angry",
-                "embarrassed",
-                "neutral",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": "a warm dignified smile, one open hand presented forward as a welcome",
+                "surprised": "raised eyebrows, eyes slightly wider, lips parted",
+                "angry": "frowning eyebrows, a stern look to the side, closed mouth",
+                "embarrassed": "a polite tense smile, eyes looking away, one hand in front of his mouth as if he was coughing"
+            }
         },
         "daphne": {
-            "description": "a young woman with platinum blond hair in a shoulder-length bob with side-swept bangs, grey violet eyes, small golden earrings, a white shirt with a red jacket on her shoulders. Haughty and refined",
+            "description": "a young woman with platinum blond hair in a shoulder-length bob with side-swept bangs, grey violet eyes, small golden earrings, a white shirt with a red jacket on her shoulders",
+            "personality": "a haughty and refined adviser, whose kindness is always fake",
             "frame_color": "#9B0000",
             "frame_background": "a chic café with red leather seats",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "happy",
-                "malicious",
-                "neutral",
-                "proud",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": "a perfect polite smile that does not reach her eyes, head very slightly tilted",
+                "proud": "a superior closed-mouth smile, chin slightly up, one hand flicking her hair behind her shoulder",
+                "malicious": "a discreet smirk, narrowed eyes, the back of one hand close to her chin",
+                "disinterested": "a disdainful look to the side, half-closed eyelids, flat mouth",
+                "surprised": "raised eyebrows, eyes slightly wider, lips parted",
+                "angry": "frowning eyebrows, tight lips, arms crossed",
+                "sad": "lowered vulnerable eyes, closed mouth, inner eyebrows slightly raised"
+            }
         },
         "midas": {
-            "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie. Confident and scheming",
+            "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie",
+            "personality": "a scheming coach, talkative and theatrical like a bad salesman",
             "frame_color": "#FF5500",
             "frame_background": "a sunlit school corridor with large windows",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": "a wide salesman smile showing the upper teeth, both open hands presented in front of him",
+                "malicious": "a sly closed-mouth smile, one eyebrow raised, rubbing his hands together in front of his chest",
+                "surprised": "raised eyebrows, eyes slightly wider, mouth slightly open",
+                "angry": "frowning eyebrows, clenched jaw, one hand pulling on his tie",
+                "embarrassed": "a stiff smile, eyes looking away, one hand behind his neck"
+            }
         },
         "simon": {
-            "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt. Gruff and stern",
+            "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt",
+            "personality": "a gruff man of few words, almost expressionless",
             "frame_color": "#8C8C8C",
             "frame_background": "a warm beige wall with a painting of clouds",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": "a barely visible smile at one corner of the mouth, slightly softer eyes",
+                "thinking": "eyes looking up to the side, closed mouth, one hand scratching the top of his bald head"
+            }
         },
         "theresa": {
-            "description": "a smiling elderly woman with ginger hair tied in a high bun, round thin glasses, wrinkles around the eyes, a black collar and a white cook's apron. Warm and maternal",
+            "description": "an elderly woman with ginger hair tied in a high bun, round thin glasses, wrinkles around the eyes, a black collar and a white cook's apron",
+            "personality": "a warm grandmother with a strong temper",
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": "a tender smile, narrowed smiling eyes, both hands joined on her apron",
+                "proud": "a satisfied closed-mouth smile, chin slightly up, both fists on her hips",
+                "angry": "slightly frowning eyebrows, pursed lips, a severe look over her glasses, one index finger raised"
+            }
         },
         "clerk": {
-            "description": "a placid office clerk in his sixties with thin grey hair combed over his bald head, half-moon glasses at the tip of his nose, a thick grey moustache, a dull green cardigan over a white shirt and a brown bow tie. Bored and imperturbable",
-            "expressions": [
-                "neutral"
-            ]
+            "description": "an office clerk in his sixties with thin grey hair combed over his bald head, half-moon glasses at the tip of his nose, a thick grey moustache, a dull green cardigan over a white shirt and a brown bow tie",
+            "personality": "a placid civil servant that nothing can move",
+            "expressions": {
+                "surprised": "one eyebrow slightly raised, closed mouth, looking over his glasses",
+                "thinking": "eyes looking down through his glasses, closed mouth, one hand smoothing his moustache"
+            }
         }
-    },
-    "expressions": {
-        "neutral": "calm neutral face, closed mouth, relaxed eyebrows, looking at the viewer",
-        "happy": "sincere happy smile, slightly open mouth, raised cheeks, bright eyes",
-        "happy_wink": "playful smile while winking with one eye",
-        "delighted": "overjoyed, closed smiling eyes, wide open smile, blushing cheeks",
-        "sad": "sad, lowered head, inner eyebrows raised, watery eyes, corners of the mouth turned down",
-        "angry": "angry, frowning eyebrows drawn together, hard stare, clenched teeth",
-        "surprised": "very surprised, eyes wide open, raised eyebrows, small round open mouth",
-        "embarrassed": "embarrassed, eyes looking away to the side, awkward small smile, blushing cheeks, one drop of sweat on the temple",
-        "disinterested": "bored and unimpressed, half-closed eyelids, flat mouth, eyes looking to the side",
-        "thinking": "thinking, eyes looking up to the side, one eyebrow raised, lips pressed together",
-        "malicious": "malicious smirk on one side of the mouth, narrowed eyes, one eyebrow raised",
-        "proud": "proud, chin slightly raised, confident closed-mouth smile, half-closed eyes",
-        "worry": "worried, tense raised eyebrows, uneasy eyes, slightly open mouth"
     },
     "images": {
         "characters/full_olympe.png": {
@@ -206,10 +209,6 @@
         "opening.jpg": {
             "kind": "compose",
             "prompt": "Made of backgrounds/stadium.jpg and characters/full_olympe.png."
-        },
-        "characters/daphne/daphne_face_neutral.png": {
-            "kind": "compose",
-            "prompt": "Copy of characters/daphne/neutral.png."
         },
         "backgrounds/office.jpg": {
             "kind": "background",

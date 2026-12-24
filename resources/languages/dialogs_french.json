@@ -946,7 +946,7 @@
         },
         {
             "character": "clerk",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "Elysia... J'ai Erebonia, j'ai Hesperia... Non. Pas d'Elysia. C'est une marque de shampoing ?",
             "background": "stadium"
         },
@@ -958,7 +958,7 @@
         },
         {
             "character": "clerk",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "Une île. Avec des gens dessus ?",
             "background": "stadium"
         },
@@ -982,7 +982,7 @@
         },
         {
             "character": "clerk",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "... Ah. Tiens. Trente-deux ans de maison, et je posais ma tasse sur un pays.",
             "background": "stadium"
         },
@@ -1019,7 +1019,7 @@
         },
         {
             "character": "clerk",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "...",
             "background": "stadium"
         },
@@ -1149,7 +1149,7 @@
         },
         {
             "character": "olympe",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Je perçois ton impatience, alors viens vite ! Regarde, trois cents mètres carrés ! J'ai mis notre médaille au milieu. Avec un projecteur !",
             "background": "medals"
         },
@@ -1472,7 +1472,7 @@
         },
         {
             "character": "hector",
-            "expression": "happy",
+            "expression": "proud",
             "text": "J'ai eu une idée de génie, cette nuit. En toute modestie ! C'est ma première, alors laisse-moi en profiter.",
             "background": "sports_complex"
         },
@@ -1798,7 +1798,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Hector ! Quelle joie ! Votre cousin vous salue. Il a même retrouvé votre prénom presque tout de suite.",
             "background": "stadium"
         },
@@ -1810,7 +1810,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Midas, entraîneur de la grande, de l'immense, de la modeste Hesperia. Et vous, vous devez être le potier !",
             "background": "stadium"
         },
@@ -1828,7 +1828,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Et votre médaille ! Nous en avons pleuré. De rire, d'abord. Puis d'émotion, bien sûr.",
             "background": "stadium"
         },
@@ -1919,7 +1919,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Quel malentendu amusant ! Que le meilleur gagne. Et bonne chance aux autres.",
             "background": "stadium"
         },
@@ -1939,7 +1939,7 @@
     "simon_sports_complex": [
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "S'lut, Phil !",
             "background": "sports_complex"
         },
@@ -1987,7 +1987,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "Avec plus d'place, j'pourrai t'faire d'autres salles, aussi. J't'ai noté mes idées sur c'papier. J'spère que t'arriveras à m'lire. Moi, des fois, j'y arrive pas.",
             "background": "sports_complex"
         },
@@ -1999,7 +1999,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "T'inquiète, c'est normal. À plus !",
             "background": "sports_complex"
         }
@@ -2323,7 +2323,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "malicious",
+            "expression": "proud",
             "text": "Un don de 15 000 dollars d'Hesperia aux petites nations sportives. Il n'y en a qu'une. C'est nous.",
             "background": "office"
         },
@@ -2436,7 +2436,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "embarrassed",
             "mystery": [
                 true,
                 true
@@ -2452,7 +2452,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "surprised",
             "mystery": [
                 true,
                 true
@@ -2505,7 +2505,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "surprised",
             "mystery": [
                 true,
                 true
@@ -2521,13 +2521,13 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Et faut chanter, aussi.",
             "background": "sports_complex"
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "mystery": [
                 true,
                 true
@@ -2587,7 +2587,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "« Faire venir des sponsors »... Quelle façon affreuse de résumer un éclair de génie qui m'a tenu éveillé toute la nuit.",
             "background": "conference_room"
         },
@@ -2698,7 +2698,7 @@
     "midas_hotel": [
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Phil ! Mon cher collègue ! Vous avez l'air reposé. C'est... surprenant.",
             "background": "stadium"
         },
@@ -2740,7 +2740,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "Mais alors... nos athlètes...",
             "background": "stadium"
         },
@@ -2759,7 +2759,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Peu importe ! Nous avons une méthode d'entraînement révolutionnaire ! Presque deux ans de travail ! Athlètes, en position !",
             "background": "stadium"
         },
@@ -2801,7 +2801,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "... C'était VOUS ?!",
             "background": "stadium",
             "shake": "medium"
@@ -3532,7 +3532,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Oh, elle est délicieuse, ma petite ! Je sens mes genoux de vingt ans qui reviennent ! Il faudra en refaire !",
             "background": "canteen"
         },
@@ -3550,7 +3550,7 @@
         },
         {
             "character": "diana",
-            "expression": "sad",
+            "expression": "embarrassed",
             "text": "Ah, mince... je n'ai pas noté la recette... Il y avait du citron... ou alors c'était le liquide vaisselle...",
             "background": "canteen"
         }
@@ -3644,7 +3644,7 @@
         },
         {
             "character": "diana",
-            "expression": "sad",
+            "expression": "embarrassed",
             "text": "Je suis désolée... Je crois que j'ai confondu le sucre avec... autre chose...",
             "background": "canteen"
         },
@@ -3704,7 +3704,7 @@
     "theresa_canteen": [
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Entrez, entrez, jeune homme ! Vous n'avez que la peau sur les os ! Asseyez-vous, je vous sers. Non, ne répondez pas, je vous sers.",
             "background": "canteen",
             "music": "canteen"
@@ -3717,7 +3717,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "La meilleure, la meilleure... Je cuisine depuis soixante ans, voilà tout ! J'ai donné à cet endroit le nom de mon chat, Gatho. C'est lui qui goûte tout en premier.",
             "background": "canteen"
         },
@@ -3729,7 +3729,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "À mon époque, les jeunes garçons comme vous parlaient de filles et non pas d'argent ! Finissez donc votre soupe, mon petit.",
             "background": "canteen"
         },
@@ -3748,7 +3748,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Quant à vos sportifs, je vais leur préparer de bons petits plats. Vous verrez, ils seront bien moins fatigués ! Et si je suis d'humeur, je leur ferai peut-être même un banquet.",
             "background": "canteen"
         }
@@ -3770,7 +3770,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Ne vous inquiétez pas, mon garçon, je l'ai surveillée de près. Elle n'a fait qu'éplucher les légumes. Il en reste même un peu.",
             "background": "canteen"
         },
@@ -3788,7 +3788,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "Un sportif bien nourri apprend bien plus vite, c'est ce que disait ma mère. Allez, à table ! Et le premier qui laisse son gratin fera des pompes !",
             "background": "canteen"
         }
@@ -3803,7 +3803,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Encore un peu de gratin, mes petits ?",
             "background": "canteen"
         },
@@ -3828,7 +3828,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Je suis un peu sourde, mon petit, c'est très pratique. Vous manquez d'argent ? Il fallait le dire ! Tenez, ma cagnotte. Il y a 15 000 dollars, dans la boîte à biscuits. Je les gardais pour la jeunesse qui transpire.",
             "background": "canteen"
         },
@@ -3943,7 +3943,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "malicious",
+            "expression": "proud",
             "text": "Vous êtes trop aimable, Madame la Présidente. Mais c'est exact.",
             "background": "office"
         },
@@ -4001,7 +4001,7 @@
         },
         {
             "character": "hector",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Même mon cousin m'a appelé ! Il n'a rien dit. J'ai seulement entendu ses dents grincer. Un délice !",
             "background": "medals"
         },
@@ -4056,7 +4056,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "T'ouvres la liste des sports, tu choisis l'tien, et c'est parti. Ah, et tu m'paies. Surtout, tu m'paies.",
             "background": "medals"
         },
@@ -4174,7 +4174,7 @@
         },
         {
             "character": "hector",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Oh, j'ai hâte d'être au prochain repas de famille. Je vais m'asseoir juste en face de mon cousin, et je poserai la médaille entre nous. À côté du sel.",
             "background": "stadium"
         },
@@ -4198,7 +4198,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Va falloir agrandir l'pavillon des médailles. J'vais prendre les mesures.",
             "background": "stadium"
         },
@@ -4230,7 +4230,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "Battus dans un vrai sport... Vingt ans de carrière, pour finir derrière un potier !",
             "background": "stadium"
         },
@@ -4272,7 +4272,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "embarrassed",
             "text": "Dites... Vous ne chercheriez pas un entraîneur adjoint, par hasard ?",
             "background": "stadium"
         },
@@ -4290,7 +4290,7 @@
         },
         {
             "character": "hector",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Et ce n'est pas tout ! Mon cousin m'a envoyé un télégramme ! Un seul mot : « Bravo. » Je vais le faire encadrer !",
             "background": "stadium"
         },
@@ -4395,7 +4395,7 @@
         },
         {
             "character": "olympe",
-            "expression": "thinking",
+            "expression": "embarrassed",
             "text": "Hum... Il est peut-être vrai que j'ai été un tout petit peu directive.",
             "background": "stadium"
         },
@@ -4413,7 +4413,7 @@
         },
         {
             "character": "olympe",
-            "expression": "thinking",
+            "expression": "embarrassed",
             "text": "Je... J'avais une dernière requête...",
             "background": "stadium"
         },
@@ -4425,7 +4425,7 @@
         },
         {
             "character": "olympe",
-            "expression": "thinking",
+            "expression": "embarrassed",
             "text": "Celle-ci, tu as le droit de la refuser. C'est nouveau, pour moi, alors sois indulgent. Souhaiterais-tu... partager d'autres rêves avec moi, Phil ?",
             "background": "stadium"
         },
@@ -4437,7 +4437,7 @@
         },
         {
             "character": "olympe",
-            "expression": "sad",
+            "expression": "embarrassed",
             "text": "Je... je crois que tu n'as pas bien saisi. Ce n'est pas un sport.",
             "background": "stadium"
         },
@@ -4461,7 +4461,7 @@
         },
         {
             "character": "olympe",
-            "expression": "sad",
+            "expression": "embarrassed",
             "text": "Je donne l'impression de ne pas l'être ?",
             "background": "stadium"
         },
@@ -4473,7 +4473,7 @@
         },
         {
             "character": "olympe",
-            "expression": "thinking",
+            "expression": "embarrassed",
             "text": "Il te suffit de répondre, Phil. Pour une fois, j'attendrai que tu aies fini ta phrase.",
             "background": "stadium"
         },
@@ -4764,7 +4764,7 @@
     "dilemma_midas_poaching": [
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Bonjour, bonjour ! Ne vous dérangez pas, je ne fais que passer. Avec un contrat.",
             "background": "sports_complex"
         },
@@ -4776,7 +4776,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "malicious",
             "text": "La porte. Elle ne ferme pas. Votre athlète, [NAME_ATHLETE], m'intéresse beaucoup. À Hesperia, nous avons du matériel qui fonctionne. Et du chauffage.",
             "background": "sports_complex"
         },
@@ -4788,7 +4788,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "malicious",
             "text": "Tout le monde a un prix, mon ami. J'ai déjà glissé notre brochure dans tous les vestiaires. Il y a un poster.",
             "background": "sports_complex"
         },
@@ -4814,7 +4814,7 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "Une augmentation ?! Avec quel argent ?!",
             "background": "sports_complex"
         },
@@ -4852,13 +4852,13 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "[NAME_ATHLETE] m'a demandé si nous avions la mer, un ministre qui pleure et un maçon qui dit « d'acc ». J'ai dit non. On m'a répondu : « C'est bien ce que je pensais. »",
             "background": "sports_complex"
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Au fait, m'sieur, j'ai réparé la porte. Vous voulez l'essayer ?",
             "background": "sports_complex"
         }
@@ -4899,19 +4899,19 @@
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "surprised",
             "text": "Quand cela ?!",
             "background": "sports_complex"
         },
         {
             "character": "narcisse",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Cette nuit. On m'avait signalé un blazer rouge sur le port. Voici la facture.",
             "background": "sports_complex"
         },
         {
             "character": "midas",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "« Préjudice moral, usure de la porte, retrait du poster »... Vous êtes un monstre !",
             "background": "sports_complex"
         },
@@ -5175,7 +5175,7 @@
     "dilemma_narcisse_photo_1": [
         {
             "character": "narcisse",
-            "expression": "happy",
+            "expression": "proud",
             "text": "Un triomphe ! Le numéro est épuisé ! Même la trace d'oreiller a son fan-club !",
             "background": "sports_complex"
         },
@@ -5471,7 +5471,7 @@
     "dilemma_diana_remedy_1_failure": [
         {
             "character": "diana",
-            "expression": "sad",
+            "expression": "embarrassed",
             "text": "Phil... Tu te souviens de la date sur la bouteille ?",
             "background": "sports_complex"
         },
@@ -5489,7 +5489,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "Y'en a un qui fait la même couleur qu'le mur. J'le retrouvais plus.",
             "background": "sports_complex"
         }
@@ -5568,7 +5568,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "Dimanche a lieu le concours du meilleur gratin de l'île. Et cette prétentieuse de Yolande participe.",
             "background": "canteen"
         },
@@ -5580,7 +5580,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "En 1974, elle a mis des raisins secs dans un gratin. Des RAISINS SECS. Et le jury a applaudi.",
             "background": "canteen"
         },
@@ -5600,7 +5600,7 @@
     "dilemma_theresa_competition_1": [
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Allez, encore une assiette ! Personne ne quitte cette table en marchant droit !",
             "background": "canteen"
         },
@@ -5618,7 +5618,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "J'ai mon plan pour l'année prochaine. Il me faut seulement une pelle.",
             "background": "canteen"
         }
@@ -5626,7 +5626,7 @@
     "dilemma_theresa_competition_2": [
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "Premier prix ! À l'unanimité ! Le jury a léché le plat !",
             "background": "canteen"
         },
@@ -5638,7 +5638,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "proud",
             "text": "Très dignement. Elle a pleuré derrière la salle des fêtes pendant deux heures. J'ai apporté une chaise pour regarder.",
             "background": "canteen"
         },
@@ -5652,7 +5652,7 @@
     "dilemma_theresa_competition_2_failure": [
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "Deuxième.",
             "background": "canteen"
         },
@@ -5664,7 +5664,7 @@
         },
         {
             "character": "theresa",
-            "expression": "neutral",
+            "expression": "angry",
             "text": "DEUXIÈME. Derrière des raisins secs.",
             "background": "canteen"
         },
@@ -5714,7 +5714,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "J'ai vu un canard dans l'vestiaire. Il avait l'air chez lui.",
             "background": "sports_complex"
         },
@@ -5728,7 +5728,7 @@
     "dilemma_simon_leak_1": [
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Fini.",
             "background": "sports_complex"
         },
@@ -5772,7 +5772,7 @@
         },
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "L'canard a pris l'plus grand seau.",
             "background": "sports_complex"
         }
@@ -5806,7 +5806,7 @@
     "dilemma_simon_leak_3_failure": [
         {
             "character": "simon",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "Chef. Toit. Plus d'toit.",
             "background": "sports_complex"
         },
@@ -6286,7 +6286,7 @@
     "dilemma_atlas_invitation": [
         {
             "character": "atlas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Mon cher Phil ! Le comité du FIGHT organise son dîner annuel, et j'ai pensé à vous !",
             "background": "conference_room"
         },
@@ -6316,7 +6316,7 @@
         },
         {
             "character": "atlas",
-            "expression": "neutral",
+            "expression": "happy",
             "text": "Trois fois rien ! Un mot gentil, un petit discours, peut-être un cadeau. Ma petite-fille Cassie sera là. Elle vous adore. Elle a encore des idées de sports.",
             "background": "conference_room"
         },
@@ -6336,7 +6336,7 @@
         },
         {
             "character": "atlas",
-            "expression": "surprised",
+            "expression": "happy",
             "text": "Un vase artisanal ! Magnifique ! Le précédent invité m'avait offert un stylo publicitaire !",
             "background": "conference_room"
         },
@@ -6356,7 +6356,7 @@
         },
         {
             "character": "atlas",
-            "expression": "surprised",
+            "expression": "happy",
             "text": "Ha ! Ha ha ! Une subvention ! Quel humour ! Continuez, continuez !",
             "background": "conference_room"
         },

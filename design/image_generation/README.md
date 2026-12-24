@@ -8,17 +8,17 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Personnages et expressions | Qwen-Image-Edit 2511, version GGUF Q4_K_M, avec la LoRA Lightning en 8 étapes | Il modifie une image de référence en gardant le même visage. Il remplace l'ancien script d'expressions faciales |
-| Décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il tient en entier dans la VRAM |
+| Références des personnages, décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien un cadrage imposé |
+| Expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
-Tous ont une licence Apache 2.0 ou MIT, qui permet un usage commercial. À éviter pour ce jeu : Qwen-Image 2.1 et FLUX.2 klein 9B ou dev, dont les licences limitent l'usage commercial.
+Le modèle et son encodeur de texte tiennent ensemble dans 16 Go de VRAM. C'est ce qui évite de les recharger à chaque image. Tous ont une licence Apache 2.0 ou MIT, qui permet un usage commercial. À éviter pour ce jeu : Qwen-Image 2.1 et FLUX.2 klein 9B ou dev, dont les licences limitent l'usage commercial.
 
 ## Installation
 
 1. Installez [ComfyUI](https://www.comfy.org/download), dans une version récente : le détourage utilise des nœuds intégrés depuis peu.
-2. Dans ComfyUI, ouvrez le gestionnaire d'extensions et installez **ComfyUI-GGUF** (de city96), puis redémarrez.
-3. Depuis la racine du projet, téléchargez les modèles (36 Go) en indiquant le dossier de ComfyUI qui contient `models` :
+2. Aucune extension n'est nécessaire.
+3. Depuis la racine du projet, téléchargez les modèles (17 Go) en indiquant le dossier de ComfyUI qui contient `models` :
 
 ```bash
 python design/image_generation/generate_images.py models --download "CHEMIN/VERS/ComfyUI"
@@ -36,7 +36,7 @@ L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans c
 
 ### 1. Les références des personnages
 
-Tout le reste des personnages en dépend. Le script redessine les anciens portraits, rangés dans `references/`.
+Tout le reste des personnages en dépend. Elles ont toutes le même cadrage : de face, tête au centre, épaules visibles, expression neutre. Seule la description du personnage change dans le prompt.
 
 ```bash
 python design/image_generation/generate_images.py generate "references/*"
@@ -44,7 +44,9 @@ python design/image_generation/generate_images.py sheet "references/*"
 python design/image_generation/generate_images.py choose references/olympe 3
 ```
 
-La planche des variantes est enregistrée dans `output/sheet.png`. Sans choix de votre part, la variante 1 est utilisée.
+La planche des variantes est enregistrée dans `output/sheet.png`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
+
+Si vous changez de référence après coup, supprimez les expressions déjà générées du personnage dans `output/variants/characters`.
 
 ### 2. Les expressions, les cadres et les scènes à plusieurs
 
@@ -72,15 +74,17 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.
 - **Refaire une image** : supprimez son dossier dans `output/variants`, ou demandez plus de variantes avec `--variants 8`. Les variantes existantes sont conservées.
-- **Expression trop timide ou visage abîmé** : essayez `--quality best`. Elle n'utilise pas la LoRA et fait 20 étapes : c'est nettement plus lent.
-- **Mémoire insuffisante** : remplacez Q4_K_M par Q4_K_S dans `workflows/edit_image.json` et `models.json`. Si tout va bien, Q5_K_S est un peu plus fidèle.
+- **Expressions** : chaque personnage a les siennes dans `characters`, avec son caractère (`personality`) et ses gestes. Si une expression est trop forte, retirez les mots d'intensité et décrivez un seul élément du visage. Le jeu utilise l'expression la plus proche quand une image manque.
+- **Vitesse** : les variantes d'une même image sont calculées en un seul lot (`--batch 4` par défaut), et les expressions en 768 x 768. Pour aller encore plus vite pendant les essais, demandez une seule variante avec `--variants 1`.
+- **Mémoire insuffisante** : essayez `--batch 2` ou `--batch 1`, surtout pour les décors.
 - **Utilisation à la main** : les fichiers de `workflows/` peuvent être glissés dans la fenêtre de ComfyUI.
 
 | Type d'image | Taille générée | Taille dans le jeu |
 | --- | --- | --- |
 | Décors | 864 x 1536 | 1080 x 1920 |
 | Salles du complexe | 1216 x 832 | 1080 x 720 |
-| Expressions | 1024 x 1024 | 640 x 640, transparent |
+| Références et expression neutre | 1024 x 1024 | 640 x 640, transparent |
+| Autres expressions | 768 x 768 | 640 x 640, transparent |
 | Icônes et médailles | 1024 x 1024 | 512 x 512, transparent |
 
 ## À vérifier ensuite

@@ -70,6 +70,14 @@ SHAKE_SOUND_EFFECTS = {
     "weak": "pat"
 }
 
+# Expression used when a character does not have the image of the first one
+CLOSEST_EXPRESSIONS = {
+    "embarrassed": "thinking",
+    "proud": "happy",
+    "malicious": "happy",
+    "delighted": "happy",
+    "worry": "sad"
+}
 
 #################
 ### Functions ###
@@ -101,6 +109,17 @@ def get_flash_animation(animation: Animation | None = None, number_blinks: int =
         animation += new_animation
 
     return animation
+
+
+def get_expression_image(path_folder: str, expression: str) -> str:
+    """
+    Get the image of an expression, or of the closest one if it does not exist.
+    """
+    for possible_expression in (expression, CLOSEST_EXPRESSIONS.get(expression, "")):
+        path_image = f"{path_folder}{possible_expression}.png"
+        if os.path.exists(path_image):
+            return path_image
+    return path_folder + "neutral.png"
 
 
 def get_shake_animation(widget: Widget, shake_type: str) -> Animation:
@@ -393,10 +412,8 @@ class DialogLayout(RelativeLayout):
                 character_id_for_image = "phil"
             expression: str = current_dialog_dict.get("expression", "neutral")
             path_folder = self.path_character_images + f"{character_id_for_image}/"
-            self.character_image = path_folder + f"{expression}.png"
-            # Some characters do not have all the expressions
-            if not os.path.exists(self.character_image):
-                self.character_image = path_folder + "neutral.png"
+            self.character_image = get_expression_image(
+                path_folder=path_folder, expression=expression)
 
             # Hide the name and the title of the character if necessary
             mystery: bool = current_dialog_dict.get("mystery", [False, False])

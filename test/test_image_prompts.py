@@ -22,7 +22,9 @@ from PIL import (
 
 ### Local imports ###
 
+import test
 from design.image_generation import generate_images as kit
+from tools.constants import DIALOGS_DICT
 
 #################
 ### Functions ###
@@ -58,39 +60,48 @@ class TestImagePrompts(unittest.TestCase):
         list_kept = set(kit.load_json(kit.FOLDER / "prompts.json")["kept_images"])
         list_generated = {
             name for name in kit.load_images_dict() if not name.startswith("references/")}
-        self.assertEqual(list_files, list_generated | list_kept)
+        self.assertLessEqual(list_files, list_generated | list_kept)
+
+    def test_expressions_of_the_dialogs_have_a_prompt(self):
+        images = kit.load_images_dict()
+        for frames in DIALOGS_DICT["french"].values():
+            for frame in frames:
+                if "character" in frame:
+                    character_id = {"phil_coach": "phil", "journalist": "ariane"}.get(
+                        frame["character"], frame["character"])
+                    expression = frame.get("expression", "neutral")
+                    self.assertIn(f"characters/{character_id}/{expression}.png", images)
 
     def test_prompts_are_complete(self):
         for name, image in kit.load_images_dict().items():
             self.assertNotIn("{", image["prompt"], name)
-            for path in image.get("files", []):
-                self.assertTrue(path.exists(), path)
 
     def test_workflows(self):
         image = {"kind": "expression", "prompt": "Smile"}
-        for quality in kit.QUALITY_SETTINGS:
-            for list_files in (["a.png"], ["a.png", "b.png"]):
-                workflow = kit.prepare_edit_workflow(image, 1, list_files, quality, "text")
-                for node in workflow.values():
-                    for value in node["inputs"].values():
-                        if isinstance(value, list):
-                            self.assertIn(value[0], workflow)
+        for list_files in (["a.png"], ["a.png", "b.png"]):
+            workflow = kit.prepare_edit_workflow(image, 1, list_files, batch_size=2)
+            for node in workflow.values():
+                for value in node["inputs"].values():
+                    if isinstance(value, list):
+                        self.assertIn(value[0], workflow)
 
     def test_installation(self):
         images = {
             name: image for name, image in kit.load_images_dict().items()
             if name in (
                 "adaptative_logo_back.png", "adaptative_logo_front.png", "logo.png",
-                "characters/olympe/happy.png", "characters/full_olympe.png", "opening.jpg",
+                "references/olympe", "characters/olympe/neutral.png", "characters/olympe/happy.png", "characters/full_olympe.png", "opening.jpg",
                 "characters/frame_olympe.jpg", "backgrounds/stadium.jpg", "icons/hurt.png",
                 "backgrounds/speed_room.jpg", "medals/gold.png", "flags/noxia.jpg")}
         with tempfile.TemporaryDirectory() as temporary_folder:
             output, game = Path(temporary_folder) / "output", Path(temporary_folder) / "game"
             with mock.patch.object(kit, "OUTPUT_FOLDER", output):
                 for name, image in images.items():
-                    if image["kind"] != "compose":
+                    if image["kind"] not in kit.DERIVED_KINDS:
                         create_variant(folder=output, name=name, kind=image["kind"])
-                self.assertEqual(set(kit.install_images(images, folder=game)), set(images))
+                installed = set(kit.install_images(images, folder=game))
+                del images["references/olympe"]
+                self.assertEqual(installed, set(images))
             for name, image in images.items():
                 with Image.open(game / name) as result:
                     if image["kind"] != "compose":

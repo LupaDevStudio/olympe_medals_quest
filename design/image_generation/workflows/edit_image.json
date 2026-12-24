@@ -1,74 +1,60 @@
 {
     "1": {
-        "class_type": "UnetLoaderGGUF",
+        "class_type": "UNETLoader",
         "_meta": {
             "title": "Diffusion model"
         },
         "inputs": {
-            "unet_name": "qwen-image-edit-2511-Q4_K_M.gguf"
+            "unet_name": "flux-2-klein-4b-fp8.safetensors",
+            "weight_dtype": "default"
         }
     },
     "2": {
-        "class_type": "LoraLoaderModelOnly",
-        "_meta": {
-            "title": "Lightning LoRA"
-        },
-        "inputs": {
-            "lora_name": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
-            "strength_model": 1.0,
-            "model": [
-                "1",
-                0
-            ]
-        }
-    },
-    "3": {
-        "class_type": "ModelSamplingAuraFlow",
-        "_meta": {
-            "title": "Shift"
-        },
-        "inputs": {
-            "shift": 3.1,
-            "model": [
-                "2",
-                0
-            ]
-        }
-    },
-    "4": {
-        "class_type": "CFGNorm",
-        "_meta": {
-            "title": "CFG norm"
-        },
-        "inputs": {
-            "strength": 1.0,
-            "model": [
-                "3",
-                0
-            ]
-        }
-    },
-    "5": {
         "class_type": "CLIPLoader",
         "_meta": {
             "title": "Text encoder"
         },
         "inputs": {
-            "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
-            "type": "qwen_image",
+            "clip_name": "qwen_3_4b_fp8_mixed.safetensors",
+            "type": "flux2",
             "device": "default"
         }
     },
-    "6": {
+    "3": {
         "class_type": "VAELoader",
         "_meta": {
             "title": "VAE"
         },
         "inputs": {
-            "vae_name": "qwen_image_vae.safetensors"
+            "vae_name": "flux2-vae.safetensors"
         }
     },
-    "7": {
+    "4": {
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+            "title": "Prompt"
+        },
+        "inputs": {
+            "text": "",
+            "clip": [
+                "2",
+                0
+            ]
+        }
+    },
+    "5": {
+        "class_type": "ConditioningZeroOut",
+        "_meta": {
+            "title": "Empty negative prompt"
+        },
+        "inputs": {
+            "conditioning": [
+                "4",
+                0
+            ]
+        }
+    },
+    "6": {
         "class_type": "LoadImage",
         "_meta": {
             "title": "Reference 1"
@@ -77,19 +63,70 @@
             "image": "olympe.png"
         }
     },
-    "8": {
-        "class_type": "FluxKontextImageScale",
+    "7": {
+        "class_type": "ImageScaleToTotalPixels",
         "_meta": {
             "title": "Resize reference 1"
         },
         "inputs": {
             "image": [
+                "6",
+                0
+            ],
+            "upscale_method": "lanczos",
+            "megapixels": 0.6,
+            "resolution_steps": 16
+        }
+    },
+    "8": {
+        "class_type": "VAEEncode",
+        "_meta": {
+            "title": "Encode reference 1"
+        },
+        "inputs": {
+            "pixels": [
                 "7",
+                0
+            ],
+            "vae": [
+                "3",
                 0
             ]
         }
     },
     "9": {
+        "class_type": "ReferenceLatent",
+        "_meta": {
+            "title": "Add reference 1 (prompt)"
+        },
+        "inputs": {
+            "conditioning": [
+                "4",
+                0
+            ],
+            "latent": [
+                "8",
+                0
+            ]
+        }
+    },
+    "10": {
+        "class_type": "ReferenceLatent",
+        "_meta": {
+            "title": "Add reference 1 (negative prompt)"
+        },
+        "inputs": {
+            "conditioning": [
+                "5",
+                0
+            ],
+            "latent": [
+                "8",
+                0
+            ]
+        }
+    },
+    "11": {
         "class_type": "LoadImage",
         "_meta": {
             "title": "Reference 2"
@@ -98,152 +135,175 @@
             "image": "phil.png"
         }
     },
-    "10": {
-        "class_type": "FluxKontextImageScale",
+    "12": {
+        "class_type": "ImageScaleToTotalPixels",
         "_meta": {
             "title": "Resize reference 2"
         },
         "inputs": {
             "image": [
-                "9",
-                0
-            ]
-        }
-    },
-    "11": {
-        "class_type": "TextEncodeQwenImageEditPlus",
-        "_meta": {
-            "title": "Prompt"
-        },
-        "inputs": {
-            "prompt": "",
-            "clip": [
-                "5",
+                "11",
                 0
             ],
-            "vae": [
-                "6",
-                0
-            ],
-            "image1": [
-                "8",
-                0
-            ],
-            "image2": [
-                "10",
-                0
-            ]
-        }
-    },
-    "12": {
-        "class_type": "TextEncodeQwenImageEditPlus",
-        "_meta": {
-            "title": "Negative prompt"
-        },
-        "inputs": {
-            "prompt": "",
-            "clip": [
-                "5",
-                0
-            ],
-            "vae": [
-                "6",
-                0
-            ],
-            "image1": [
-                "8",
-                0
-            ],
-            "image2": [
-                "10",
-                0
-            ]
+            "upscale_method": "lanczos",
+            "megapixels": 0.6,
+            "resolution_steps": 16
         }
     },
     "13": {
-        "class_type": "FluxKontextMultiReferenceLatentMethod",
+        "class_type": "VAEEncode",
         "_meta": {
-            "title": "Reference method (prompt)"
+            "title": "Encode reference 2"
         },
         "inputs": {
-            "reference_latents_method": "index_timestep_zero",
-            "conditioning": [
-                "11",
+            "pixels": [
+                "12",
+                0
+            ],
+            "vae": [
+                "3",
                 0
             ]
         }
     },
     "14": {
-        "class_type": "FluxKontextMultiReferenceLatentMethod",
+        "class_type": "ReferenceLatent",
         "_meta": {
-            "title": "Reference method (negative prompt)"
+            "title": "Add reference 2 (prompt)"
         },
         "inputs": {
-            "reference_latents_method": "index_timestep_zero",
             "conditioning": [
-                "12",
+                "9",
+                0
+            ],
+            "latent": [
+                "13",
                 0
             ]
         }
     },
     "15": {
-        "class_type": "EmptySD3LatentImage",
+        "class_type": "ReferenceLatent",
         "_meta": {
-            "title": "Size"
+            "title": "Add reference 2 (negative prompt)"
         },
         "inputs": {
-            "width": 1024,
-            "height": 1024,
-            "batch_size": 1
-        }
-    },
-    "16": {
-        "class_type": "KSampler",
-        "_meta": {
-            "title": "Sampler"
-        },
-        "inputs": {
-            "seed": 1,
-            "steps": 8,
-            "cfg": 1.0,
-            "sampler_name": "euler",
-            "scheduler": "simple",
-            "denoise": 1.0,
-            "model": [
-                "4",
+            "conditioning": [
+                "10",
                 0
             ],
-            "positive": [
+            "latent": [
                 "13",
-                0
-            ],
-            "negative": [
-                "14",
-                0
-            ],
-            "latent_image": [
-                "15",
                 0
             ]
         }
     },
+    "16": {
+        "class_type": "KSamplerSelect",
+        "_meta": {
+            "title": "Sampling method"
+        },
+        "inputs": {
+            "sampler_name": "euler"
+        }
+    },
     "17": {
+        "class_type": "Flux2Scheduler",
+        "_meta": {
+            "title": "Steps"
+        },
+        "inputs": {
+            "steps": 4,
+            "width": 768,
+            "height": 768
+        }
+    },
+    "18": {
+        "class_type": "RandomNoise",
+        "_meta": {
+            "title": "Seed"
+        },
+        "inputs": {
+            "noise_seed": 1
+        }
+    },
+    "19": {
+        "class_type": "EmptyFlux2LatentImage",
+        "_meta": {
+            "title": "Size"
+        },
+        "inputs": {
+            "width": 768,
+            "height": 768,
+            "batch_size": 1
+        }
+    },
+    "20": {
+        "class_type": "CFGGuider",
+        "_meta": {
+            "title": "Guider"
+        },
+        "inputs": {
+            "model": [
+                "1",
+                0
+            ],
+            "positive": [
+                "14",
+                0
+            ],
+            "negative": [
+                "15",
+                0
+            ],
+            "cfg": 1.0
+        }
+    },
+    "21": {
+        "class_type": "SamplerCustomAdvanced",
+        "_meta": {
+            "title": "Sampler"
+        },
+        "inputs": {
+            "noise": [
+                "18",
+                0
+            ],
+            "guider": [
+                "20",
+                0
+            ],
+            "sampler": [
+                "16",
+                0
+            ],
+            "sigmas": [
+                "17",
+                0
+            ],
+            "latent_image": [
+                "19",
+                0
+            ]
+        }
+    },
+    "22": {
         "class_type": "VAEDecode",
         "_meta": {
             "title": "Decode"
         },
         "inputs": {
             "samples": [
-                "16",
+                "21",
                 0
             ],
             "vae": [
-                "6",
+                "3",
                 0
             ]
         }
     },
-    "18": {
+    "23": {
         "class_type": "SaveImage",
         "_meta": {
             "title": "Save"
@@ -251,7 +311,7 @@
         "inputs": {
             "filename_prefix": "olympe/edit_image",
             "images": [
-                "17",
+                "22",
                 0
             ]
         }

@@ -18,27 +18,15 @@
         "license": "Apache-2.0"
     },
     {
-        "file": "diffusion_models/qwen-image-edit-2511-Q4_K_M.gguf",
-        "url": "https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/main/qwen-image-edit-2511-Q4_K_M.gguf",
-        "size_gb": 12.84,
+        "file": "diffusion_models/flux-2-klein-4b-fp8.safetensors",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors",
+        "size_gb": 4.07,
         "license": "Apache-2.0"
     },
     {
-        "file": "loras/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
-        "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
-        "size_gb": 0.85,
-        "license": "Apache-2.0"
-    },
-    {
-        "file": "text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
-        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
-        "size_gb": 9.38,
-        "license": "Apache-2.0"
-    },
-    {
-        "file": "vae/qwen_image_vae.safetensors",
-        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
-        "size_gb": 0.25,
+        "file": "vae/flux2-vae.safetensors",
+        "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "size_gb": 0.34,
         "license": "Apache-2.0"
     },
     {
