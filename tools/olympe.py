@@ -45,6 +45,7 @@ from tools.data_structures import (
     FACTOR_RIVALS_ENDLESS,
     FACTOR_RIVALS_FIRST_EDITION,
     LEVELS_RIVALS_FIGHT,
+    MAX_RIVALS_MALUS,
     MAX_XP,
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
@@ -831,12 +832,16 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
     for key, value in conditions.items():
         if key == "min_year":
             is_satisfied = GAME.year >= value
+        elif key == "max_year":
+            is_satisfied = GAME.year <= value
         elif key == "number_athletes":
             is_satisfied = GAME.number_athletes == value
         elif key == "min_number_athletes":
             is_satisfied = GAME.number_athletes >= value
         elif key == "unlocked_characters":
             is_satisfied = set(value) <= set(GAME.unlocked_characters)
+        elif key == "unlocked_menus":
+            is_satisfied = set(value) <= set(GAME.unlocked_menus)
         elif key == "unlocked_modes":
             is_satisfied = set(value) <= set(GAME.unlocked_modes)
         elif key == "min_room_level":
@@ -1058,6 +1063,10 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
             GAME.experience_bonus = value_effect
             GAME.update_athletes_bonus()
             GAME.add_to_report("experience_bonus", BONUS=int(100*value_effect))
+
+        elif key_effect == "rivals_malus":
+            GAME.rivals_malus = min(GAME.rivals_malus + value_effect, MAX_RIVALS_MALUS)
+            GAME.add_to_report("rivals_malus", MALUS=round(100*value_effect))
 
         elif key_effect == "bankruptcy":
             GAME.has_been_bankrupt = True

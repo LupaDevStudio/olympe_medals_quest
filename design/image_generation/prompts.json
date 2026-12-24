@@ -152,6 +152,12 @@
             "expressions": [
                 "neutral"
             ]
+        },
+        "clerk": {
+            "description": "a placid office clerk in his sixties with thin grey hair combed over his bald head, half-moon glasses at the tip of his nose, a thick grey moustache, a dull green cardigan over a white shirt and a brown bow tie. Bored and imperturbable",
+            "expressions": [
+                "neutral"
+            ]
         }
     },
     "expressions": {

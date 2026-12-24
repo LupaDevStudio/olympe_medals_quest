@@ -12,7 +12,8 @@
         "diana": 1.1,
         "simon": 0.6,
         "daphne": 1.1,
-        "midas": 1
+        "midas": 1,
+        "clerk": 0.7
     },
     "emotions": {
         "neutral": 1,

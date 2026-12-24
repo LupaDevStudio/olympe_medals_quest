@@ -16,6 +16,7 @@ import unittest
 
 import test
 from tools.constants import (
+    DIALOGS_DICT,
     TEXT,
     USER_DATA
 )
@@ -29,6 +30,7 @@ from tools.dilemmas import (
     begin_dilemma,
     get_choice_consequences,
     get_choice_label,
+    get_dilemma_dialog,
     solve_dilemma
 )
 from tools.fight import (
@@ -62,9 +64,11 @@ from tools.navigation import (
     get_tasks
 )
 from tools.olympe import (
+    finish_dialog,
     generate_athlete,
     get_report_text,
-    launch_new_phase
+    launch_new_phase,
+    update_notifications
 )
 from tools.plannings import (
     TEMPLATES_DICT,
@@ -251,18 +255,77 @@ class TestDilemmas(unittest.TestCase):
         for dilemma_id, dilemma in DILEMMAS_DICT.items():
             self.assertEqual(
                 len(dilemma["choices"]), len(TEXT.dilemmas[dilemma_id]["choices"]))
+            self.assertIn(get_dilemma_dialog(dilemma_id=dilemma_id), DIALOGS_DICT["french"])
             for index, choice in enumerate(dilemma["choices"]):
-                self.assertEqual(
-                    "probability" in choice, "failure" in TEXT.dilemmas[dilemma_id]["choices"][index])
+                has_failure = get_dilemma_dialog(
+                    dilemma_id=dilemma_id, choice_index=index, is_success=False
+                ) in DIALOGS_DICT["french"]
+                self.assertEqual("probability" in choice, has_failure)
                 # Obtain both the success and the failure
                 for _ in range(8):
                     game = prepare_game()
                     begin_dilemma(GAME=game, dilemma_id=dilemma_id)
                     self.assertNotEqual(get_choice_consequences(GAME=game, choice=choice), "")
-                    text = solve_dilemma(GAME=game, choice_index=index)
+                    dialog_code, text = solve_dilemma(GAME=game, choice_index=index)
+                    self.assertIn(dialog_code, DIALOGS_DICT["french"])
                     self.assertNotIn("[", text)
                     self.assertNotIn("@", text)
                     self.assertEqual(game.dilemma, {})
+
+    def test_characters_are_already_met(self):
+        for dilemma_id, dilemma in DILEMMAS_DICT.items():
+            conditions = dilemma["conditions"]
+            list_met = ["phil_coach", "olympe", "hector", "atlas"]
+            list_met += conditions.get("unlocked_characters", [])
+            if conditions.get("seen_dialog") == "hector_hesperia":
+                list_met += ["midas", "daphne"]
+            for dialog_code, frames in DIALOGS_DICT["french"].items():
+                if dialog_code.startswith(f"dilemma_{dilemma_id}"):
+                    for frame in frames:
+                        self.assertIn(frame["character"], list_met, dialog_code)
+
+
+class TestStory(unittest.TestCase):
+
+    def test_arc_of_hesperia(self):
+        rd.seed(9)
+        game = prepare_game(year=8)
+        game.unlocked_characters += ["simon"]
+        list_seen = []
+        for year in range(8, 14):
+            for trimester in range(1, 5):
+                game.year, game.trimester = year, trimester
+                update_notifications(GAME=game)
+                for dialog_code in list(game.notifications_list):
+                    list_seen.append((dialog_code, year, trimester))
+                    finish_dialog(GAME=game, dialog_code=dialog_code)
+        for expected in [
+                ("hector_hesperia", 8, 3), ("olympe_contract", 9, 4), ("hector_inspector", 10, 4),
+                ("midas_hotel", 12, 3), ("narcisse_offer", 13, 2)]:
+            self.assertIn(expected, list_seen)
+        # The desk is only discovered during the first FIGHT
+        self.assertNotIn("clerk_inscription", game.seen_dialogs)
+
+    def test_registration_to_the_first_fight(self):
+        game = prepare_game(year=4)
+        game.trimester = 3
+        update_notifications(GAME=game)
+        self.assertLess(
+            game.notifications_list.index("olympe_fight"),
+            game.notifications_list.index("clerk_inscription"))
+
+    def test_savings_of_theresa(self):
+        game = prepare_game()
+        money = game.money
+        finish_dialog(GAME=game, dialog_code="theresa_restaurant")
+        self.assertEqual(game.money, money + 15000)
+
+    def test_first_medal_opens_the_official_sports(self):
+        game = prepare_game(year=12)
+        game.sports_complex.current_level = 3
+        self.assertNotIn("sports_3_room", game.available_rooms)
+        finish_dialog(GAME=game, dialog_code="olympe_medal_2_gold")
+        self.assertIn("sports_3_room", game.available_rooms)
 
 
 class TestPlannings(unittest.TestCase):

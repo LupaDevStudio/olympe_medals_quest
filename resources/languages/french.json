@@ -1020,7 +1020,8 @@
         "objectives_all_done": "Toutes les missions sont accomplies ! Olympe ajoute une prime de [MONEY] $.",
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
         "contract_done": "Contrat rempli avec [SPONSOR] : vous recevez une prime de [MONEY] $ !",
-        "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $."
+        "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
+        "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT."
     },
     "achievements": {
         "first_medal": {
@@ -1296,7 +1297,7 @@
         ]
     },
     "dilemmas": {
-        "title": "Un choix à faire",
+        "title": "Conséquences",
         "effects": {
             "nothing": "aucune conséquence",
             "money": "@ $",
@@ -1314,216 +1315,89 @@
             "athlete_leaves": "l'athlète quitte l'équipe"
         },
         "talent_scout": {
-            "text": "Phil, une jeune prodige s'entraîne toute seule derrière la poste ! Je l'ai vue sauter par-dessus une camionnette. Une camionnette entière ! Mais ses parents demandent une prime... Qu'est-ce qu'on fait ?",
             "choices": [
-                {
-                    "label": "Payer la prime",
-                    "result": "La jeune recrue signe avec le stylo préféré d'Hector. Il ne le reverra jamais."
-                },
-                {
-                    "label": "Négocier",
-                    "result": "Les parents acceptent, séduits par votre passé de potier.",
-                    "failure": "Les parents se vexent et ferment la porte. La camionnette aussi."
-                },
-                {
-                    "label": "Laisser tomber",
-                    "result": "Hector soupire. « C'est toujours pareil avec moi. »"
-                }
+                "Payer la prime",
+                "Négocier",
+                "Laisser tomber"
             ]
         },
         "midas_poaching": {
-            "text": "Bonjour. Midas, entraîneur d'Hesperia. Votre [NAME] m'intéresse beaucoup. Chez nous, il y a du matériel qui fonctionne et du chauffage. Que diriez-vous d'un arrangement ?",
             "choices": [
-                {
-                    "label": "Augmenter l'athlète",
-                    "result": "[NAME] reste avec vous, et la presse salue cette fidélité."
-                },
-                {
-                    "label": "L'ignorer",
-                    "result": "[NAME] rit au nez de Midas et retourne s'entraîner.",
-                    "failure": "[NAME] est parti pendant la nuit, attiré par le chauffage."
-                },
-                {
-                    "label": "Accepter son offre",
-                    "result": "Midas paie comptant. [NAME] vous envoie déjà une carte postale."
-                }
+                "Augmenter l'athlète",
+                "Faire confiance à l'athlète",
+                "Laisser faire Narcisse"
             ]
         },
         "daphne_training": {
-            "text": "Je suis Daphnée, conseillère d'Hesperia. Nos deux équipes pourraient s'entraîner ensemble. En toute amitié, bien sûr. Vous n'avez tout de même pas peur de nous ?",
             "choices": [
-                {
-                    "label": "Relever le défi",
-                    "result": "Vos athlètes ont tout noté, y compris ce qu'ils n'auraient pas dû voir.",
-                    "failure": "Les Hespériens ont surtout montré à votre équipe comment courir jusqu'à l'épuisement."
-                },
-                {
-                    "label": "Vendre des places",
-                    "result": "Un entraînement public, sans contact et très rentable. Daphnée n'est pas ravie."
-                },
-                {
-                    "label": "Refuser poliment",
-                    "result": "Daphnée sourit. « Je le savais. »"
-                }
+                "Relever le défi",
+                "Envoyer de faux athlètes",
+                "Refuser"
             ]
         },
         "narcisse_photo": {
-            "text": "Mon cher Phil, un magazine paierait une fortune pour des photos de [NAME] au réveil. C'est de l'art. De l'art très bien payé.",
             "choices": [
-                {
-                    "label": "Vendre les photos",
-                    "result": "Les photos sont superbes. Même la bave est photogénique.",
-                    "failure": "Les photos font le tour de l'île. [NAME] ne vous adresse plus la parole."
-                },
-                {
-                    "label": "Proposer une séance officielle",
-                    "result": "[NAME] prend la pose pendant six heures. Le résultat est très digne."
-                },
-                {
-                    "label": "Refuser",
-                    "result": "Narcisse lève les yeux au ciel. « Aucune vision. »"
-                }
+                "Vendre les photos",
+                "Proposer une séance officielle",
+                "Refuser"
             ]
         },
         "ariane_documentary": {
-            "text": "Phil ! J'aimerais tourner un documentaire sur votre équipe. Il faudrait simplement que je vous suive partout avec une caméra. Et une perche. Et trois projecteurs.",
             "choices": [
-                {
-                    "label": "Accepter le tournage",
-                    "result": "Le documentaire émeut toute l'île. Vos athlètes ont passé deux semaines sous les projecteurs."
-                },
-                {
-                    "label": "Financer une équipe de tournage",
-                    "result": "Une petite équipe discrète fait tout le travail. Vos athlètes n'ont rien remarqué."
-                },
-                {
-                    "label": "Une autre fois",
-                    "result": "Ariane range sa perche, un peu déçue."
-                }
+                "Accepter le tournage",
+                "Financer une équipe de tournage",
+                "Une autre fois"
             ]
         },
         "diana_remedy": {
-            "text": "Phil ! J'ai inventé une nouvelle potion contre la fatigue ! Elle est rose, elle fait des bulles et la souris du laboratoire court toujours. Depuis mardi. On la teste sur ton équipe ?",
             "choices": [
-                {
-                    "label": "Tester la potion",
-                    "result": "L'équipe n'a jamais été aussi en forme. Tout le monde sent la fraise.",
-                    "failure": "La potion était périmée depuis mardi, justement."
-                },
-                {
-                    "label": "Financer de vraies vitamines",
-                    "result": "C'est moins amusant, mais Diane reconnaît que cela fonctionne."
-                },
-                {
-                    "label": "Non merci",
-                    "result": "Diane boit la potion elle-même. Elle va bien. Enfin, elle va vite."
-                }
+                "Tester la potion",
+                "Financer de vraies vitamines",
+                "Non merci"
             ]
         },
         "theresa_competition": {
-            "text": "Mon petit, le concours du meilleur gratin de l'île a lieu dimanche. Soit je cuisine pour vos athlètes, soit je vais écraser cette prétentieuse de Yolande. À vous de voir.",
             "choices": [
-                {
-                    "label": "Un grand festin pour l'équipe",
-                    "result": "Vos athlètes n'ont jamais été aussi motivés, ni aussi lourds."
-                },
-                {
-                    "label": "Gagner le concours",
-                    "result": "Thérèse remporte le premier prix et partage la récompense. Yolande pleure encore.",
-                    "failure": "Thérèse termine deuxième. L'équipe mange du gratin froid dans un silence de plomb."
-                }
+                "Un grand festin pour l'équipe",
+                "Gagner le concours"
             ]
         },
         "simon_leak": {
-            "text": "Chef. Toit. Fuite.",
             "choices": [
-                {
-                    "label": "Faire réparer le toit",
-                    "result": "« Fini. » Simon repart. Le toit est impeccable."
-                },
-                {
-                    "label": "Placer des seaux",
-                    "result": "Vos athlètes slaloment entre les seaux. Cela compte presque comme un entraînement."
-                },
-                {
-                    "label": "Attendre qu'il fasse beau",
-                    "result": "Il a fait beau pendant trois mois. Simon n'a rien dit, mais il était surpris.",
-                    "failure": "Le plafond s'est effondré sur les seaux que vous n'aviez pas mis."
-                }
+                "Faire réparer le toit",
+                "Placer des seaux",
+                "Attendre qu'il fasse beau"
             ]
         },
         "olympe_ceremony": {
-            "text": "Phil ! J'inaugure un rond-point demain. Il me faut les meilleurs des meilleurs pour faire une haie d'honneur ! Toute la journée ! Avec des drapeaux ! Vous êtes d'accord, évidemment ?",
             "choices": [
-                {
-                    "label": "Venir au complet",
-                    "result": "La cérémonie dure neuf heures. Olympe pleure de joie et ouvre les caisses."
-                },
-                {
-                    "label": "Envoyer deux volontaires",
-                    "result": "Olympe est satisfaite. Le rond-point aussi."
-                },
-                {
-                    "label": "Donner la priorité à l'entraînement",
-                    "result": "Olympe admire votre sérieux et vous cite en exemple.",
-                    "failure": "Olympe vous fait payer les drapeaux inutilisés."
-                }
+                "Venir au complet",
+                "Envoyer deux volontaires",
+                "Donner la priorité à l'entraînement"
             ]
         },
         "athletes_quarrel": {
-            "text": "Phil, c'est horrible ! [NAME] a accusé toute l'équipe d'avoir fini le chocolat. Plus personne ne se parle. C'est sûrement ma faute.",
             "choices": [
-                {
-                    "label": "Donner raison à [NAME]",
-                    "result": "[NAME] retrouve le sourire. Les autres en parlent à la presse."
-                },
-                {
-                    "label": "Organiser une grande discussion",
-                    "result": "Tout le monde s'est expliqué. L'équipe est plus soudée que jamais.",
-                    "failure": "La discussion a duré toute la nuit, et le chocolat n'a pas été retrouvé."
-                },
-                {
-                    "label": "Racheter du chocolat",
-                    "result": "Le problème fond aussitôt. Hector avoue : c'était lui."
-                }
+                "Donner raison à [NAME]",
+                "Organiser une grande discussion",
+                "Racheter du chocolat"
             ]
         },
         "narcisse_spy": {
-            "text": "J'ai sous la main les carnets d'entraînement de nos rivaux. Ne me demandez pas comment. Nous pourrions les étudier, ou les égarer. Personne n'en saurait rien.",
             "choices": [
-                {
-                    "label": "Acheter les carnets",
-                    "result": "Les rivaux cherchent encore leurs carnets. Vous savez tout de leurs points faibles."
-                },
-                {
-                    "label": "Les revendre en secret",
-                    "result": "La vente est un succès, et les rivaux sont furieux les uns contre les autres.",
-                    "failure": "Ariane a tout découvert. L'article fait la une."
-                },
-                {
-                    "label": "Rendre les carnets",
-                    "result": "Narcisse est consterné. Les rivaux vous remercient publiquement."
-                }
+                "Acheter les carnets",
+                "Les revendre en secret",
+                "Rendre les carnets"
             ]
         },
         "atlas_invitation": {
-            "text": "Cher Phil, le comité du FIGHT organise son dîner annuel. C'est souvent autour du fromage que se décident les nouvelles disciplines. Puis-je compter sur vous ?",
             "choices": [
-                {
-                    "label": "Venir avec un beau cadeau",
-                    "result": "Le comité est enchanté. Votre sport est évoqué dès l'entrée."
-                },
-                {
-                    "label": "Improviser un discours",
-                    "result": "Votre discours fait rire tout le comité. Votre sport avance à grands pas.",
-                    "failure": "Vous avez confondu Atlas avec le serveur."
-                },
-                {
-                    "label": "Décliner l'invitation",
-                    "result": "Atlas comprend. Le fromage était bon, paraît-il."
-                }
+                "Venir avec un beau cadeau",
+                "Improviser un discours",
+                "Décliner l'invitation"
             ]
-        }
+        },
+        "choose": "Que décidez-vous ?"
     },
     "navigation": {
         "game": "Accueil",

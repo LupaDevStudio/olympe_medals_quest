@@ -298,7 +298,8 @@ DIALOGS_UNLOCKING_ROOMS = {
     "hospital": "diana_hospital",
     "massage_room": "diana_massages",
     "cryotherapy_room": "diana_massages",
-    "secret_affairs_room": "narcisse_lobbying"
+    "secret_affairs_room": "narcisse_lobbying",
+    "sports_3_room": "olympe_medal_2_gold"
 }
 
 ##############
@@ -1972,7 +1973,8 @@ class Game():
 
     def is_room_introduced(self, room_id: str) -> bool:
         dialog_id = DIALOGS_UNLOCKING_ROOMS.get(room_id)
-        return dialog_id is None or dialog_id in self.seen_dialogs
+        return dialog_id is None or dialog_id in self.seen_dialogs or \
+            room_id in self.sports_complex.rooms_bought
 
     def get_room_level(self, room_id: str) -> int:
         if room_id not in self.sports_complex.rooms_bought:

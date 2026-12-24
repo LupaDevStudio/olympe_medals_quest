@@ -1020,7 +1020,8 @@
         "objectives_all_done": "All the missions are accomplished! Olympe adds a bonus of $[MONEY].",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
         "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
-        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY]."
+        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
+        "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT."
     },
     "achievements": {
         "first_medal": {
@@ -1296,7 +1297,7 @@
         ]
     },
     "dilemmas": {
-        "title": "A choice to make",
+        "title": "Consequences",
         "effects": {
             "nothing": "no consequence",
             "money": "$@",
@@ -1314,216 +1315,89 @@
             "athlete_leaves": "the athlete leaves the team"
         },
         "talent_scout": {
-            "text": "Phil, a young prodigy is training all alone behind the post office! I saw her jump over a van. A whole van! But her parents are asking for a bonus... What do we do?",
             "choices": [
-                {
-                    "label": "Pay the bonus",
-                    "result": "The young recruit signs with Hector's favourite pen. He will never see it again."
-                },
-                {
-                    "label": "Negotiate",
-                    "result": "The parents accept, charmed by your past as a potter.",
-                    "failure": "The parents take offence and close the door. So does the van."
-                },
-                {
-                    "label": "Drop it",
-                    "result": "Hector sighs. \"It's always the same with me.\""
-                }
+                "Pay the bonus",
+                "Negotiate",
+                "Drop it"
             ]
         },
         "midas_poaching": {
-            "text": "Hello. Midas, coach of Hesperia. I am very interested in your [NAME]. At our place, the equipment works and there is heating. What would you say to an arrangement?",
             "choices": [
-                {
-                    "label": "Give the athlete a raise",
-                    "result": "[NAME] stays with you, and the press praises this loyalty."
-                },
-                {
-                    "label": "Ignore him",
-                    "result": "[NAME] laughs in Midas' face and goes back to training.",
-                    "failure": "[NAME] left during the night, attracted by the heating."
-                },
-                {
-                    "label": "Accept his offer",
-                    "result": "Midas pays in cash. [NAME] is already sending you a postcard."
-                }
+                "Give the athlete a raise",
+                "Trust the athlete",
+                "Leave it to Narcisse"
             ]
         },
         "daphne_training": {
-            "text": "I am Daphne, advisor of Hesperia. Our two teams could train together. As friends, of course. You are not afraid of us, are you?",
             "choices": [
-                {
-                    "label": "Take up the challenge",
-                    "result": "Your athletes wrote everything down, including what they should not have seen.",
-                    "failure": "The Hesperians mostly showed your team how to run to exhaustion."
-                },
-                {
-                    "label": "Sell tickets",
-                    "result": "A public training session, without contact and very profitable. Daphne is not delighted."
-                },
-                {
-                    "label": "Politely decline",
-                    "result": "Daphne smiles. \"I knew it.\""
-                }
+                "Take up the challenge",
+                "Send fake athletes",
+                "Decline"
             ]
         },
         "narcisse_photo": {
-            "text": "My dear Phil, a magazine would pay a fortune for pictures of [NAME] waking up. It is art. Very well paid art.",
             "choices": [
-                {
-                    "label": "Sell the pictures",
-                    "result": "The pictures are superb. Even the drool is photogenic.",
-                    "failure": "The pictures go around the island. [NAME] no longer speaks to you."
-                },
-                {
-                    "label": "Offer an official photo shoot",
-                    "result": "[NAME] poses for six hours. The result is very dignified."
-                },
-                {
-                    "label": "Refuse",
-                    "result": "Narcisse rolls his eyes. \"No vision.\""
-                }
+                "Sell the pictures",
+                "Offer an official photo shoot",
+                "Refuse"
             ]
         },
         "ariane_documentary": {
-            "text": "Phil! I would like to shoot a documentary about your team. I would simply have to follow you everywhere with a camera. And a boom. And three spotlights.",
             "choices": [
-                {
-                    "label": "Accept the shoot",
-                    "result": "The documentary moves the whole island. Your athletes spent two weeks under the spotlights."
-                },
-                {
-                    "label": "Pay for a film crew",
-                    "result": "A small, discreet crew does all the work. Your athletes did not notice anything."
-                },
-                {
-                    "label": "Another time",
-                    "result": "Ariane puts her boom away, a little disappointed."
-                }
+                "Accept the shoot",
+                "Pay for a film crew",
+                "Another time"
             ]
         },
         "diana_remedy": {
-            "text": "Phil! I invented a new potion against fatigue! It is pink, it makes bubbles and the laboratory mouse is still running. Since Tuesday. Shall we test it on your team?",
             "choices": [
-                {
-                    "label": "Test the potion",
-                    "result": "The team has never been in such good shape. Everyone smells like strawberries.",
-                    "failure": "The potion had expired. On Tuesday, precisely."
-                },
-                {
-                    "label": "Pay for real vitamins",
-                    "result": "It is less fun, but Diana admits that it works."
-                },
-                {
-                    "label": "No thanks",
-                    "result": "Diana drinks the potion herself. She is fine. Well, she is fast."
-                }
+                "Test the potion",
+                "Pay for real vitamins",
+                "No thanks"
             ]
         },
         "theresa_competition": {
-            "text": "My dear, the contest for the best gratin of the island is on Sunday. Either I cook for your athletes, or I go and crush that pretentious Yolande. It is up to you.",
             "choices": [
-                {
-                    "label": "A great feast for the team",
-                    "result": "Your athletes have never been so motivated, nor so heavy."
-                },
-                {
-                    "label": "Win the contest",
-                    "result": "Theresa wins first prize and shares the reward. Yolande is still crying.",
-                    "failure": "Theresa finishes second. The team eats cold gratin in deathly silence."
-                }
+                "A great feast for the team",
+                "Win the contest"
             ]
         },
         "simon_leak": {
-            "text": "Boss. Roof. Leak.",
             "choices": [
-                {
-                    "label": "Have the roof repaired",
-                    "result": "\"Done.\" Simon leaves. The roof is spotless."
-                },
-                {
-                    "label": "Put out some buckets",
-                    "result": "Your athletes zigzag between the buckets. It almost counts as training."
-                },
-                {
-                    "label": "Wait for good weather",
-                    "result": "The weather was good for three months. Simon said nothing, but he was surprised.",
-                    "failure": "The ceiling collapsed on the buckets that you had not put out."
-                }
+                "Have the roof repaired",
+                "Put out some buckets",
+                "Wait for good weather"
             ]
         },
         "olympe_ceremony": {
-            "text": "Phil! I am inaugurating a roundabout tomorrow. I need the best of the best to form a guard of honour! All day long! With flags! You agree, of course?",
             "choices": [
-                {
-                    "label": "Bring the whole team",
-                    "result": "The ceremony lasts nine hours. Olympe cries with joy and opens the coffers."
-                },
-                {
-                    "label": "Send two volunteers",
-                    "result": "Olympe is satisfied. So is the roundabout."
-                },
-                {
-                    "label": "Give priority to training",
-                    "result": "Olympe admires your dedication and holds you up as an example.",
-                    "failure": "Olympe makes you pay for the unused flags."
-                }
+                "Bring the whole team",
+                "Send two volunteers",
+                "Give priority to training"
             ]
         },
         "athletes_quarrel": {
-            "text": "Phil, it is horrible! [NAME] accused the whole team of finishing the chocolate. Nobody is talking to anyone anymore. It is surely my fault.",
             "choices": [
-                {
-                    "label": "Side with [NAME]",
-                    "result": "[NAME] smiles again. The others talk about it to the press."
-                },
-                {
-                    "label": "Organise a big discussion",
-                    "result": "Everyone cleared the air. The team is closer than ever.",
-                    "failure": "The discussion lasted all night, and the chocolate was never found."
-                },
-                {
-                    "label": "Buy more chocolate",
-                    "result": "The problem melts away at once. Hector confesses: it was him."
-                }
+                "Side with [NAME]",
+                "Organise a big discussion",
+                "Buy more chocolate"
             ]
         },
         "narcisse_spy": {
-            "text": "I happen to have the training notebooks of our rivals. Do not ask me how. We could study them, or lose them. Nobody would know.",
             "choices": [
-                {
-                    "label": "Buy the notebooks",
-                    "result": "The rivals are still looking for their notebooks. You know all their weak points."
-                },
-                {
-                    "label": "Resell them secretly",
-                    "result": "The sale is a success, and the rivals are furious with each other.",
-                    "failure": "Ariane found out everything. The article makes the front page."
-                },
-                {
-                    "label": "Give them back",
-                    "result": "Narcisse is appalled. The rivals thank you publicly."
-                }
+                "Buy the notebooks",
+                "Resell them secretly",
+                "Give them back"
             ]
         },
         "atlas_invitation": {
-            "text": "Dear Phil, the FIGHT committee is holding its annual dinner. New sports are often decided around the cheese. May I count on you?",
             "choices": [
-                {
-                    "label": "Bring a nice gift",
-                    "result": "The committee is delighted. Your sport is mentioned from the starter."
-                },
-                {
-                    "label": "Improvise a speech",
-                    "result": "Your speech makes the whole committee laugh. Your sport is making great progress.",
-                    "failure": "You mistook Atlas for the waiter."
-                },
-                {
-                    "label": "Decline the invitation",
-                    "result": "Atlas understands. The cheese was good, apparently."
-                }
+                "Bring a nice gift",
+                "Improvise a speech",
+                "Decline the invitation"
             ]
-        }
+        },
+        "choose": "What do you decide?"
     },
     "navigation": {
         "game": "Home",

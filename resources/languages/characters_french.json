@@ -63,5 +63,10 @@
         "name": "Midas",
         "title": "Entraîneur sportif d'Hesperia",
         "voice": "masculine_voice_heavy"
+    },
+    "clerk": {
+        "name": "Gontran",
+        "title": "Agent du guichet 12",
+        "voice": "masculine_voice_medium"
     }
 }

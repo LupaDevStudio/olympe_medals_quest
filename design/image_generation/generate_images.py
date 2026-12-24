@@ -148,6 +148,9 @@ def load_images_dict() -> dict[str, dict]:
                     expression=data["expressions"][expression]),
                 "references": [character_id]
             }
+        # The secondary characters are not displayed in the credits
+        if "frame_color" not in character:
+            continue
         images[f"characters/frame_{character_id}.jpg"] = {
             "kind": "frame",
             "prompt": data["character_prompts"]["frame"].format(

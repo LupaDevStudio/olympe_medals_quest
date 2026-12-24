@@ -63,5 +63,10 @@
         "name": "Midas",
         "title": "Sports coach of Hesperia",
         "voice": "masculine_voice_heavy"
+    },
+    "clerk": {
+        "name": "Gordon",
+        "title": "Clerk at desk 12",
+        "voice": "masculine_voice_medium"
     }
 }

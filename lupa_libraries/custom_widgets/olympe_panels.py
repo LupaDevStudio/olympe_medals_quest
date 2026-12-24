@@ -240,6 +240,7 @@ class OlympeContentPopup(OlympePopup):
     cancel_button_text = StringProperty()
     confirm_button_text = StringProperty()
     confirm_function = ObjectProperty(lambda: 1 + 1)
+    cancel_function = ObjectProperty(lambda: 1 + 1)
     # The button can wait for a choice of the user
     can_confirm = BooleanProperty(True)
 
@@ -252,8 +253,12 @@ class OlympeContentPopup(OlympePopup):
         self.dismiss()
         self.confirm_function()
 
-    def press_back(self):
+    def cancel(self):
         self.dismiss()
+        self.cancel_function()
+
+    def press_back(self):
+        self.cancel()
 
 
 def create_button_row(font_ratio: float, list_buttons: list[dict]) -> RowLayout:
