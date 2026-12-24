@@ -117,6 +117,8 @@ ALIGNMENT_SIZE = 96
 # Part of the image containing the head, starting from the top
 ALIGNMENT_HEAD = 0.6
 ALIGNMENT_ZOOMS = (0.8, 1.35)
+# Difference of zoom ignored when the head is tilted
+POSE_TOLERANCE = 0.03
 # Part of the image filled by the medal of the adaptive logo
 LOGO_FRONT_RATIO = 0.55
 
@@ -166,16 +168,19 @@ def load_images_dict() -> dict[str, dict]:
             "references": [character_id]
         }
         for expression, details in character["expressions"].items():
-            # The two prompts only differ by the face, so that the gesture is not reduced
+            # The two prompts only differ by the face, to not reduce the pose and the gesture
             prompt, neutral_prompt = (
                 prompts["expression"].format(
-                    face=face, gesture=details.get("gesture", ""),
-                    features=character["features"]).replace("  ", " ")
+                    face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
+                    # Their colour would open the eyes which must be closed
+                    eyes="" if "eyes closed" in details["face"] else f"{character['eyes']}, ",
+                    features=character["features"]).replace("  ", " ").replace("  ", " ")
                 for face in (details["face"], prompts["neutral_face"]))
             images[f"characters/{character_id}/{expression}.png"] = {
                 "kind": "expression",
                 "prompt": prompt,
                 "neutral_prompt": neutral_prompt,
+                "has_pose": "pose" in details,
                 "strength": details.get("strength", EXPRESSION_STRENGTH),
                 "references": [character_id]
             }
@@ -563,11 +568,18 @@ def find_alignment(reference: Image.Image, image: Image.Image) -> tuple[float, f
     return best
 
 
-def align_image(reference: Image.Image, image: Image.Image) -> Image.Image:
+def align_image(
+        reference: Image.Image, image: Image.Image, has_pose: bool = False) -> Image.Image:
     """
     Put the head at the same place and at the same size as in the reference.
+
+    If the head has a different pose, only the zoom is corrected, to not move the shoulders.
     """
     zoom, x, y = find_alignment(reference, image)
+    if has_pose:
+        if abs(zoom - 1) <= POSE_TOLERANCE:
+            return image
+        x = 0
     result = transform_image(image, zoom, x, y)
     center_y = (HEAD_TOP + HEAD_HEIGHT / 2) * image.height
     bottom = int(center_y + y * image.height + (image.height - center_y) * zoom) - 2
@@ -651,7 +663,8 @@ def generate_images(
                 result = result.convert("RGB")
                 if image["kind"] == "expression":
                     with Image.open(get_reference_paths(image)[0]) as reference:
-                        result = align_image(reference, result)
+                        result = align_image(
+                            reference, result, has_pose=image.get("has_pose", False))
                 result.save(path)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "

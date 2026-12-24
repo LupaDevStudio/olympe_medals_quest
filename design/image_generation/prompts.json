@@ -15,7 +15,7 @@
         "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
         "new_character": "Replace the person of this portrait with another character, drawn in exactly the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
         "background": "Plain uniform light grey background, nothing else.",
-        "expression": "Change only the facial expression of this character: {face}. {gesture} Everything else stays identical: the same person, the same head shape and size, the same hairstyle, the same clothes, the same front view, the same framing, the same drawing style and the same plain light grey background. Keep {features}.",
+        "expression": "This character has {eyes}{features}. Change only the facial expression: {face}. {pose} {gesture} Everything else stays identical: the same person, the same head size, the same hairstyle, the same clothes, the shoulders facing the viewer, the same framing, the same drawing style and the same plain light grey background. Keep {features}.",
         "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background.",
         "neutral_face": "a calm neutral expression, closed mouth"
     },
@@ -30,35 +30,46 @@
                     "center": 0.56
                 }
             },
-            "features": "her bright blue eyes, her thin black rectangular glasses",
+            "eyes": "blue eyes",
+            "features": "thin black rectangular glasses",
             "frame_color": "#00356B",
             "frame_background": "a slate blue wood-panelled presidential office",
             "expressions": {
                 "happy": {
-                    "face": "a bright friendly smile",
-                    "strength": 0.6
+                    "face": "a gentle happy smile, mouth closed, both eyes closed in soft curved lines",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 1
                 },
                 "proud": {
-                    "face": "a confident closed-mouth smile"
+                    "face": "a confident closed-mouth smile, eyes open",
+                    "pose": "The chin is slightly raised.",
+                    "strength": 0.8
                 },
                 "thinking": {
-                    "face": "a thoughtful look, eyes turned to the side",
-                    "gesture": "One hand holds her chin."
+                    "face": "a thoughtful look, eyes looking up, closed mouth",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand holds her chin.",
+                    "strength": 0.8
                 },
                 "surprised": {
-                    "face": "mild surprise, lips slightly parted"
+                    "face": "surprise, raised eyebrows, wide open eyes, small open mouth",
+                    "strength": 0.8
                 },
                 "angry": {
-                    "face": "a strict disapproving look, closed mouth",
-                    "gesture": "Her arms are crossed."
+                    "face": "a stern look, lowered eyebrows, closed mouth",
+                    "gesture": "Her arms are crossed.",
+                    "strength": 0.8
                 },
                 "sad": {
-                    "face": "a disappointed look, eyes open and closed mouth",
-                    "strength": 0.6
+                    "face": "a sad look, worried eyebrows, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.7
                 },
                 "embarrassed": {
-                    "face": "a shy smile with a light blush",
-                    "gesture": "One hand adjusts her glasses."
+                    "face": "a shy closed-mouth smile, eyes looking away, light blush",
+                    "pose": "The head is slightly turned to the side.",
+                    "gesture": "One hand adjusts her glasses.",
+                    "strength": 0.8
                 }
             }
         },
@@ -72,15 +83,18 @@
                     "center": 0.533
                 }
             },
-            "features": "his brown eyes, his light stubble",
+            "eyes": "brown eyes",
+            "features": "a short stubble beard on the jaw and the chin",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
             "expressions": {
                 "happy": {
-                    "face": "a gentle smile"
+                    "face": "a gentle smile",
+                    "pose": "The head is slightly tilted to the side."
                 },
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "One hand rubs his chin."
                 },
                 "surprised": {
@@ -88,6 +102,7 @@
                 },
                 "embarrassed": {
                     "face": "an awkward half smile",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "One hand is behind his neck."
                 },
                 "disinterested": {
@@ -95,7 +110,8 @@
                     "gesture": "His arms are crossed."
                 },
                 "sad": {
-                    "face": "a tired sad look, eyes open"
+                    "face": "a tired sad look, eyes open",
+                    "pose": "The head is slightly lowered."
                 },
                 "angry": {
                     "face": "a serious annoyed look, closed mouth"
@@ -112,7 +128,8 @@
                     "center": 0.467
                 }
             },
-            "features": "his amber eyes, his thin moustache and his goatee",
+            "eyes": "amber eyes",
+            "features": "a thin orange moustache above the lips and a short orange beard on the chin",
             "frame_color": "#FF1E00",
             "frame_background": "a blue sky with a few white clouds",
             "expressions": {
@@ -122,11 +139,13 @@
                 },
                 "proud": {
                     "face": "a faint pleased smile under his moustache",
+                    "pose": "The chin is slightly raised.",
                     "gesture": "One hand holds the knot of his tie.",
                     "strength": 0.6
                 },
                 "sad": {
-                    "face": "a discouraged sad look, eyes open and closed mouth"
+                    "face": "a discouraged sad look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
                 },
                 "angry": {
                     "face": "an angry look, lowered eyebrows, closed mouth",
@@ -137,11 +156,13 @@
                 },
                 "embarrassed": {
                     "face": "a nervous small smile",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "One hand holds the knot of his tie.",
                     "strength": 0.6
                 },
                 "disinterested": {
-                    "face": "an indifferent look, half-closed eyelids, eyes turned to the side"
+                    "face": "an indifferent look, half-closed eyelids, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
                 }
             }
         },
@@ -155,32 +176,39 @@
                     "center": 0.523
                 }
             },
-            "features": "her brown amber eyes, her very long hair",
+            "eyes": "brown amber eyes",
+            "features": "very long blond hair",
             "frame_color": "#FF9A00",
             "frame_background": "a dark city skyline at night with lit windows",
             "expressions": {
                 "happy": {
-                    "face": "a soft warm smile"
+                    "face": "a soft warm smile",
+                    "pose": "The head is slightly tilted to the side."
                 },
                 "delighted": {
-                    "face": "a radiant smile"
+                    "face": "a radiant smile, both eyes closed in soft curved lines",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 1
                 },
                 "embarrassed": {
                     "face": "a shy smile with a light blush",
+                    "pose": "The head is slightly lowered.",
                     "gesture": "One hand tucks her hair behind her ear."
                 },
                 "surprised": {
                     "face": "mild surprise, lips slightly parted"
                 },
                 "sad": {
-                    "face": "a melancholic look, eyes open and closed mouth"
+                    "face": "a melancholic look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
                 },
                 "angry": {
                     "face": "an indignant look, closed mouth",
                     "gesture": "Her arms are crossed."
                 },
                 "disinterested": {
-                    "face": "an unimpressed look, closed mouth"
+                    "face": "an unimpressed look, closed mouth",
+                    "pose": "The head is slightly turned to the side."
                 },
                 "worry": {
                     "face": "a worried look, closed mouth"
@@ -198,7 +226,8 @@
                     "center": 0.467
                 }
             },
-            "features": "his cold grey eyes, his perfectly combed slicked back hair, without a single strand out of place",
+            "eyes": "cold grey eyes",
+            "features": "perfectly combed slicked back black hair, without a single strand out of place",
             "frame_color": "#000000",
             "frame_background": "a cold white misty window",
             "expressions": {
@@ -207,14 +236,17 @@
                 },
                 "malicious": {
                     "face": "a discreet sly smirk",
+                    "pose": "The head is slightly lowered.",
                     "gesture": "He holds his two open hands in front of his chest with only the fingertips touching, fingers straight."
                 },
                 "proud": {
                     "face": "a self-satisfied closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
                     "gesture": "His arms are crossed."
                 },
                 "disinterested": {
-                    "face": "a bored look, eyes turned to the side, closed mouth"
+                    "face": "a bored look, eyes turned to the side, closed mouth",
+                    "pose": "The head is slightly turned to the side."
                 },
                 "angry": {
                     "face": "a cold hard look, closed mouth"
@@ -223,7 +255,8 @@
                     "face": "one slightly raised eyebrow, closed mouth"
                 },
                 "sad": {
-                    "face": "a slightly melancholic look, eyes open and closed mouth"
+                    "face": "a slightly melancholic look, eyes open and closed mouth",
+                    "pose": "The head is slightly turned to the side."
                 }
             }
         },
@@ -237,22 +270,27 @@
                     "center": 0.467
                 }
             },
-            "features": "her green eyes, her green earrings",
+            "eyes": "green eyes",
+            "features": "round green earrings",
             "frame_color": "#FF809B",
             "frame_background": "a plain green wall crossed by a sunbeam",
             "expressions": {
                 "happy": {
-                    "face": "a cheerful open smile"
+                    "face": "a cheerful open smile",
+                    "pose": "The head is slightly tilted to the side."
                 },
                 "happy_wink": {
-                    "face": "a playful smile and a wink",
-                    "gesture": "One hand makes a V sign near her cheek."
+                    "face": "a playful smile, one eye closed in a wink",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand makes a V sign near her cheek.",
+                    "strength": 1
                 },
                 "surprised": {
                     "face": "surprise, wide eyes and slightly open mouth"
                 },
                 "sad": {
-                    "face": "a sad look, eyes open and closed mouth"
+                    "face": "a sad look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
                 },
                 "angry": {
                     "face": "a sulky pout",
@@ -260,6 +298,7 @@
                 },
                 "embarrassed": {
                     "face": "an apologetic smile with a light blush",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "One finger scratches her cheek."
                 }
             }
@@ -274,12 +313,14 @@
                     "center": 0.483
                 }
             },
-            "features": "his brown eyes, his full beard",
+            "eyes": "brown eyes",
+            "features": "a dark brown full beard with a moustache",
             "frame_color": "#331900",
             "frame_background": "a black art deco wall with thin golden lines",
             "expressions": {
                 "happy": {
-                    "face": "a warm dignified smile"
+                    "face": "a warm dignified smile",
+                    "pose": "The chin is slightly raised."
                 },
                 "surprised": {
                     "face": "mild surprise, raised eyebrows"
@@ -288,7 +329,8 @@
                     "face": "a stern look, closed mouth"
                 },
                 "embarrassed": {
-                    "face": "a polite tense smile, eyes turned to the side"
+                    "face": "a polite tense smile, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
                 }
             }
         },
@@ -302,21 +344,26 @@
                     "center": 0.533
                 }
             },
-            "features": "her grey violet eyes, her small golden earrings",
+            "eyes": "grey violet eyes",
+            "features": "small golden earrings",
             "frame_color": "#9B0000",
             "frame_background": "a chic café with red leather seats",
             "expressions": {
                 "happy": {
-                    "face": "a polite cold smile"
+                    "face": "a polite cold smile",
+                    "pose": "The head is slightly tilted to the side."
                 },
                 "proud": {
-                    "face": "a haughty closed-mouth smile"
+                    "face": "a haughty closed-mouth smile",
+                    "pose": "The chin is slightly raised."
                 },
                 "malicious": {
-                    "face": "a discreet sly smirk"
+                    "face": "a discreet sly smirk",
+                    "pose": "The head is slightly lowered."
                 },
                 "disinterested": {
-                    "face": "a disdainful look, eyes turned to the side"
+                    "face": "a disdainful look, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
                 },
                 "surprised": {
                     "face": "mild surprise, lips slightly parted"
@@ -326,7 +373,8 @@
                     "gesture": "Her arms are crossed."
                 },
                 "sad": {
-                    "face": "a vulnerable sad look, eyes open and closed mouth"
+                    "face": "a vulnerable sad look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
                 }
             }
         },
@@ -340,7 +388,8 @@
                     "center": 0.5
                 }
             },
-            "features": "his brown eyes, the golden pin on his blazer",
+            "eyes": "brown eyes",
+            "features": "a small golden pin on the blazer",
             "frame_color": "#FF5500",
             "frame_background": "a sunlit school corridor with large windows",
             "expressions": {
@@ -349,6 +398,7 @@
                 },
                 "malicious": {
                     "face": "a sly closed-mouth smile",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "He rubs his hands together in front of his chest."
                 },
                 "surprised": {
@@ -359,6 +409,7 @@
                 },
                 "embarrassed": {
                     "face": "a stiff awkward smile",
+                    "pose": "The head is slightly turned to the side.",
                     "gesture": "One hand is behind his neck."
                 }
             }
@@ -373,7 +424,8 @@
                     "center": 0.5
                 }
             },
-            "features": "his brown eyes, his bald head and his grey goatee",
+            "eyes": "brown eyes",
+            "features": "a completely bald head and a short grey beard with a moustache",
             "frame_color": "#8C8C8C",
             "frame_background": "a warm beige wall with a painting of clouds",
             "expressions": {
@@ -382,6 +434,7 @@
                 },
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly tilted to the side.",
                     "gesture": "One hand holds his chin."
                 }
             }
@@ -397,15 +450,19 @@
                     "center": 0.517
                 }
             },
-            "features": "her brown eyes, her wrinkles, her glasses and her high bun",
+            "eyes": "brown eyes",
+            "features": "wrinkles, thin metal glasses and a high bun",
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
             "expressions": {
                 "happy": {
-                    "face": "a tender closed-mouth smile"
+                    "face": "a tender closed-mouth smile, both eyes closed in soft curved lines",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 1
                 },
                 "proud": {
                     "face": "a satisfied closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
                     "gesture": "Her arms are crossed."
                 },
                 "angry": {
@@ -425,13 +482,16 @@
                     "center": 0.5
                 }
             },
-            "features": "his brown eyes, his half-moon glasses and his moustache",
+            "eyes": "brown eyes",
+            "features": "half-moon glasses and a thick grey moustache",
             "expressions": {
                 "surprised": {
-                    "face": "one slightly raised eyebrow, closed mouth"
+                    "face": "one slightly raised eyebrow, closed mouth",
+                    "pose": "The head is slightly lowered."
                 },
                 "thinking": {
                     "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly lowered.",
                     "gesture": "One hand touches his moustache."
                 }
             }

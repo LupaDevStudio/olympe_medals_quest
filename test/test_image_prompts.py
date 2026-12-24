@@ -118,6 +118,13 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertEqual(len(kit.get_variants("references/phil")), 1)
                 self.assertEqual(kit.get_choices(), {"references/phil": 1})
 
+    def test_closed_eyes(self):
+        for name, image in kit.load_images_dict().items():
+            if "eyes closed" in image["prompt"]:
+                self.assertEqual(image["strength"], 1, name)
+        prompt = kit.load_images_dict()["characters/olympe/happy.png"]["prompt"]
+        self.assertNotIn("blue eyes", prompt)
+
     def test_strength_of_the_expressions(self):
         image = kit.load_images_dict()["characters/olympe/thinking.png"]
         self.assertIn("chin", image["neutral_prompt"])
@@ -147,6 +154,15 @@ class TestImagePrompts(unittest.TestCase):
             for workflow in workflows]
         self.assertEqual([cfg for cfg, _ in values], [0.4, 1])
         self.assertEqual(values[0][1], values[1][1])
+
+    def test_alignment_with_a_pose(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        reference = kit.create_base(characters["olympe"]["original"])
+        # The shoulders do not move to compensate the pose of the head
+        moved = kit.transform_image(reference, 1, 0.03, 0)
+        self.assertEqual(
+            kit.align_image(reference, moved, has_pose=True).tobytes(), moved.tobytes())
+        self.assertNotEqual(kit.align_image(reference, moved).tobytes(), moved.tobytes())
 
     def test_installation(self):
         images = {
