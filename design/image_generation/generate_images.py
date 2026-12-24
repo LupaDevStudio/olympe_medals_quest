@@ -148,7 +148,8 @@ def load_images_dict() -> dict[str, dict]:
             images[f"characters/{character_id}/{expression}.png"] = {
                 "kind": "expression",
                 "prompt": prompts["expression"].format(
-                    expression=text, personality=character["personality"]),
+                    expression=text, personality=character["personality"],
+                    features=character["features"]),
                 "references": [character_id]
             }
         # The secondary characters are not displayed in the credits
