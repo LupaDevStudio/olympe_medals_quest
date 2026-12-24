@@ -188,3 +188,5 @@ cython_debug/
 
 # Ignore docs temp files
 .~lock*
+# Ignore the images being generated
+design/image_generation/output

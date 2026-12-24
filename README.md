@@ -60,6 +60,10 @@ pip install resvg-py
 python design/face_generator/build_assets.py
 ```
 
+## Images
+
+All the images can be generated again with ComfyUI. The models, the workflows, the prompts and the script are in [design/image_generation](design/image_generation/README.md).
+
 ## Compilation
 
 See [Compilation.md](Compilation.md).

@@ -1,0 +1,693 @@
+{
+    "styles": {
+        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
+        "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
+        "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed shiny eyes, natural proportions, high quality.",
+        "icon": "Pure white thick outline with a uniform line weight and rounded ends, flat vector icon, centred, filling most of the image, on a solid pure black background. Only black and white, no shading, no gradient, no frame.",
+        "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
+        "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
+    },
+    "variables": {
+        "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
+        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
+    },
+    "negative_prompt": "blurry, low quality, deformed face, extra fingers, text, watermark",
+    "character_prompts": {
+        "reference": "Redraw the person of the image as a high quality character portrait. This is {description}. Keep the same identity, haircut, hair colour, eye colour, clothes and face shape. Bust portrait, facing the viewer, the top of the hair fully visible with a small margin above, the shoulders cut by the bottom edge of the image, calm neutral face. Plain light grey background.",
+        "expression": "Change only the facial expression of the person: {expression}. Keep exactly the same person, haircut, clothes, pose, framing, size, line art and colours. Plain light grey background.",
+        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, haircut, clothes, pose and framing. Match the light of the background."
+    },
+    "characters": {
+        "olympe": {
+            "description": "a young woman with silver grey hair in a chin-length bob with bangs, bright blue eyes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie. Intelligent and authoritative",
+            "frame_color": "#00356B",
+            "frame_background": "a slate blue wood-panelled presidential office",
+            "expressions": [
+                "angry",
+                "happy",
+                "neutral",
+                "sad",
+                "surprised",
+                "thinking"
+            ]
+        },
+        "phil": {
+            "description": "a man in his thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt. Tired but kind",
+            "frame_color": "#004A0A",
+            "frame_background": "a bright apartment with a window and a small painting",
+            "expressions": [
+                "angry",
+                "disinterested",
+                "embarrassed",
+                "happy",
+                "neutral",
+                "sad",
+                "surprised",
+                "thinking"
+            ]
+        },
+        "hector": {
+            "description": "a man in his thirties with wild bright orange hair, amber eyes, a small goatee, a dark navy suit, a white shirt and a golden yellow tie. Nervous and touching",
+            "frame_color": "#FF1E00",
+            "frame_background": "a blue sky with a few white clouds",
+            "expressions": [
+                "angry",
+                "disinterested",
+                "embarrassed",
+                "happy",
+                "neutral",
+                "sad",
+                "surprised"
+            ]
+        },
+        "ariane": {
+            "description": "a young woman with very long golden blond hair, amber eyes, a black shirt with an open collar under a dark coat. Elegant and gentle",
+            "frame_color": "#FF9A00",
+            "frame_background": "a dark city skyline at night with lit windows",
+            "expressions": [
+                "angry",
+                "delighted",
+                "disinterested",
+                "embarrassed",
+                "happy",
+                "neutral",
+                "sad",
+                "surprised",
+                "worry"
+            ]
+        },
+        "narcisse": {
+            "description": "a slim pale man with tousled jet black hair falling over his eyes, cold grey eyes, a black shirt and a black tie. Mysterious and arrogant",
+            "frame_color": "#000000",
+            "frame_background": "a cold white misty window",
+            "expressions": [
+                "angry",
+                "disinterested",
+                "happy",
+                "malicious",
+                "neutral",
+                "sad",
+                "surprised"
+            ]
+        },
+        "diana": {
+            "description": "a young woman with fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck. Lively and mischievous",
+            "frame_color": "#FF809B",
+            "frame_background": "a plain green wall crossed by a sunbeam",
+            "expressions": [
+                "angry",
+                "happy",
+                "happy_wink",
+                "neutral",
+                "sad",
+                "surprised"
+            ]
+        },
+        "atlas": {
+            "description": "a tall man in his forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie. Charismatic and imposing",
+            "frame_color": "#331900",
+            "frame_background": "a black art deco wall with thin golden lines",
+            "expressions": [
+                "angry",
+                "embarrassed",
+                "neutral",
+                "surprised"
+            ]
+        },
+        "daphne": {
+            "description": "a young woman with platinum blond hair in a shoulder-length bob with side-swept bangs, grey violet eyes, small golden earrings, a white shirt with a red jacket on her shoulders. Haughty and refined",
+            "frame_color": "#9B0000",
+            "frame_background": "a chic café with red leather seats",
+            "expressions": [
+                "angry",
+                "disinterested",
+                "happy",
+                "malicious",
+                "neutral",
+                "proud",
+                "sad",
+                "surprised"
+            ]
+        },
+        "midas": {
+            "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie. Confident and scheming",
+            "frame_color": "#FF5500",
+            "frame_background": "a sunlit school corridor with large windows",
+            "expressions": [
+                "neutral"
+            ]
+        },
+        "simon": {
+            "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt. Gruff and stern",
+            "frame_color": "#8C8C8C",
+            "frame_background": "a warm beige wall with a painting of clouds",
+            "expressions": [
+                "neutral"
+            ]
+        },
+        "theresa": {
+            "description": "a smiling elderly woman with ginger hair tied in a high bun, round thin glasses, wrinkles around the eyes, a black collar and a white cook's apron. Warm and maternal",
+            "frame_color": "#FFBF7F",
+            "frame_background": "a cosy old kitchen with wooden cupboards and pans",
+            "expressions": [
+                "neutral"
+            ]
+        }
+    },
+    "expressions": {
+        "neutral": "calm neutral face, closed mouth, relaxed eyebrows, looking at the viewer",
+        "happy": "sincere happy smile, slightly open mouth, raised cheeks, bright eyes",
+        "happy_wink": "playful smile while winking with one eye",
+        "delighted": "overjoyed, closed smiling eyes, wide open smile, blushing cheeks",
+        "sad": "sad, lowered head, inner eyebrows raised, watery eyes, corners of the mouth turned down",
+        "angry": "angry, frowning eyebrows drawn together, hard stare, clenched teeth",
+        "surprised": "very surprised, eyes wide open, raised eyebrows, small round open mouth",
+        "embarrassed": "embarrassed, eyes looking away to the side, awkward small smile, blushing cheeks, one drop of sweat on the temple",
+        "disinterested": "bored and unimpressed, half-closed eyelids, flat mouth, eyes looking to the side",
+        "thinking": "thinking, eyes looking up to the side, one eyebrow raised, lips pressed together",
+        "malicious": "malicious smirk on one side of the mouth, narrowed eyes, one eyebrow raised",
+        "proud": "proud, chin slightly raised, confident closed-mouth smile, half-closed eyes",
+        "worry": "worried, tense raised eyebrows, uneasy eyes, slightly open mouth"
+    },
+    "images": {
+        "characters/full_olympe.png": {
+            "kind": "full_body",
+            "references": [
+                "olympe"
+            ],
+            "prompt": "Show the woman of the image from the head to the upper thighs, standing in a three-quarter view turned to the right, one hand on her hip, confident slight smile, looking at the viewer. Same face, same glasses, same hair and same navy blue suit, with a buttoned jacket. Plain light grey background."
+        },
+        "backgrounds/ariane_ending.png": {
+            "kind": "ending",
+            "references": [
+                "ariane",
+                "phil"
+            ],
+            "prompt": "The woman of image 1 and the man of image 2 hug each other tenderly, standing, eyes closed, smiling. She wears a white dress and he wears a brown suit. Both are adults and fully dressed. Keep their faces and their hair. Dark background with soft golden bokeh lights and a few falling petals, the couple in the centre."
+        },
+        "adaptative_logo_back.png": {
+            "kind": "square",
+            "prompt": "Flat vector illustration for a mobile app icon: a small green volcanic island with a brown rocky peak in the middle of a calm blue sea, light blue sky with a few white clouds, simple shapes, clean vivid colours."
+        },
+        "adaptative_logo_front.png": {
+            "kind": "logo_front",
+            "prompt": "Flat vector illustration for a mobile app icon: one round gold medal with an orange star, hanging from a red V-shaped ribbon, front view, symmetrical, simple shapes, clean vivid colours."
+        },
+        "logo.png": {
+            "kind": "compose",
+            "prompt": "Made of adaptative_logo_back.png and adaptative_logo_front.png."
+        },
+        "opening.jpg": {
+            "kind": "compose",
+            "prompt": "Made of backgrounds/stadium.jpg and characters/full_olympe.png."
+        },
+        "characters/daphne/daphne_face_neutral.png": {
+            "kind": "compose",
+            "prompt": "Copy of characters/daphne/neutral.png."
+        },
+        "backgrounds/office.jpg": {
+            "kind": "background",
+            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk."
+        },
+        "backgrounds/corridor_office.jpg": {
+            "kind": "background",
+            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor."
+        },
+        "backgrounds/medals.jpg": {
+            "kind": "background",
+            "prompt": "A quiet corner of a presidential office turned into a trophy room. {palace} A tall glass cabinet with empty velvet shelves on the left, a round blue rug, warm lamp light, large calm empty wall in the centre."
+        },
+        "backgrounds/olympe_phone.jpg": {
+            "kind": "background",
+            "prompt": "Close-up of an old black rotary telephone ringing on a carved slate blue desk. {palace} The background is blurred. Dramatic low angle, cool light."
+        },
+        "backgrounds/olympe_tv.jpg": {
+            "kind": "background",
+            "prompt": "First-person view of a woman's hand in a navy suit sleeve pointing a black remote control at a large wall television. The screen shows a blurred stadium. {palace} The room is dim, lit by the screen."
+        },
+        "backgrounds/hector_phone.jpg": {
+            "kind": "background",
+            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light."
+        },
+        "backgrounds/president_speech.jpg": {
+            "kind": "background",
+            "prompt": "A huge modern auditorium seen from the back rows. On the stage, a single small silhouette of a man in a dark suit stands behind a lectern in front of a bright white screen. The dark silhouettes of the audience fill the lower half. Solemn ceremony, spotlights."
+        },
+        "backgrounds/president_speech_sheet.jpg": {
+            "kind": "background",
+            "prompt": "First-person view of a hand in a dark suit sleeve holding a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. In the background, a large blurred audience under spotlights."
+        },
+        "backgrounds/stadium.jpg": {
+            "kind": "background",
+            "prompt": "A gigantic international sports stadium seen from the upper stands on a sunny day. Blue seats full of a colourful blurred crowd, a perfect green field surrounded by a running track in the centre, a large blue sky with light clouds, confetti in the air."
+        },
+        "backgrounds/canteen.jpg": {
+            "kind": "background",
+            "prompt": "A warm and welcoming canteen in a sports centre. Long wooden tables with metal chairs, copper hanging lamps, a brick wall, steaming dishes and fresh bread on the counter, checked curtains, a cork board with an empty menu sheet."
+        },
+        "backgrounds/conference_room.jpg": {
+            "kind": "background",
+            "prompt": "A bright press conference room. A long white table with three microphones and glasses of water, a plain blue backdrop behind it, rows of empty blue chairs in the foreground, cameras on tripods at the sides."
+        },
+        "backgrounds/sport_complex_1.jpg": {
+            "kind": "background",
+            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak."
+        },
+        "backgrounds/sport_complex_2.jpg": {
+            "kind": "background",
+            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps."
+        },
+        "backgrounds/sport_complex_3.jpg": {
+            "kind": "background",
+            "prompt": "A tidy medium-sized gymnasium. {gym} White walls, large windows, red rubber floor, climbing ropes, wall bars, weight racks, orderly equipment, bright daylight."
+        },
+        "backgrounds/sport_complex_4.jpg": {
+            "kind": "background",
+            "prompt": "A large new gymnasium. {gym} Purple and green accents, rows of modern machines, a boxing ring, a climbing wall, white linear lights on the ceiling."
+        },
+        "backgrounds/sport_complex_5.jpg": {
+            "kind": "background",
+            "prompt": "A spectacular state-of-the-art sports centre. {gym} Glass roof, polished light wood, an indoor running track, a balcony, blue and gold accents, trees behind the glass walls, golden sunlight."
+        },
+        "backgrounds/hospital.jpg": {
+            "kind": "room",
+            "prompt": "A clean infirmary room in a sports centre with one adjustable bed, mint green blanket, a drip stand, a pair of crutches, a skeleton model wearing a sports headband, soft daylight."
+        },
+        "backgrounds/strength_room.jpg": {
+            "kind": "room",
+            "prompt": "A weights room with dumbbell racks, a squat rack, heavy plates, a huge tractor tyre, black rubber floor, red accents, dramatic light."
+        },
+        "backgrounds/speed_room.jpg": {
+            "kind": "room",
+            "prompt": "A cardio room with treadmills lined up in front of a glass wall with a view of the sea, a short sprint lane with starting blocks, light blue accents."
+        },
+        "backgrounds/technique_room.jpg": {
+            "kind": "room",
+            "prompt": "A coordination training room with an agility ladder on the floor, cones, balance boards, hanging rings, a large mirror, green accents."
+        },
+        "backgrounds/precision_room.jpg": {
+            "kind": "room",
+            "prompt": "A calm wooden dojo with a bamboo garden behind large windows, archery targets at the end of the room, a dart board, yellow mats, warm light."
+        },
+        "backgrounds/charm_room.jpg": {
+            "kind": "room",
+            "prompt": "A glamorous dressing room with mirrors surrounded by light bulbs, a rack of sparkling costumes, a make-up table, a small photo studio backdrop, purple accents."
+        },
+        "backgrounds/multisports_room.jpg": {
+            "kind": "room",
+            "prompt": "An indoor multi-sport hall with a green synthetic lane, court lines of many colours, a basketball hoop, a vaulting horse, a huge toy duck buoy in a corner, dynamic lighting."
+        },
+        "backgrounds/polyvalente_room.jpg": {
+            "kind": "room",
+            "prompt": "A comfortable common room with red and black armchairs, low tables, board games, a small stage with a projector, large windows, evening light."
+        },
+        "backgrounds/job_room.jpg": {
+            "kind": "room",
+            "prompt": "A small open-plan office with a black table, a laptop, a pizza delivery bag, a mover's trolley with cardboard boxes, a pin board covered with small blank notes, daylight."
+        },
+        "backgrounds/massage_room.jpg": {
+            "kind": "room",
+            "prompt": "A quiet massage room with a white table, rolled towels, candles, flowers, an ornate mirror, soft pink and cream colours, dim warm light."
+        },
+        "backgrounds/cryotherapy_room.jpg": {
+            "kind": "room",
+            "prompt": "A futuristic cryotherapy room with a glowing ice bath and an icy vapour, blue tiled walls, frost on the windows, cold cyan light."
+        },
+        "backgrounds/secret_affairs_room.jpg": {
+            "kind": "room",
+            "prompt": "A shady secret meeting room with a long dark table, black leather chairs, one hanging lamp, a closed briefcase, wooden walls, a switched-off screen, thick shadows, film noir mood."
+        },
+        "medals/gold.png": {
+            "kind": "cutout",
+            "prompt": "One gold medal for a video game reward. A round gold disc with a five-pointed faceted star in relief, a pair of small stylised gold wings on its sides, hanging from a short red ribbon with a white stripe and a gold bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
+        },
+        "medals/silver.png": {
+            "kind": "cutout",
+            "prompt": "One silver medal for a video game reward. A round silver disc with a five-pointed faceted star in relief, a pair of small stylised silver wings on its sides, hanging from a short blue ribbon with a white stripe and a silver bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
+        },
+        "medals/bronze.png": {
+            "kind": "cutout",
+            "prompt": "One bronze medal for a video game reward. A round bronze disc with a five-pointed faceted star in relief, a pair of small stylised bronze wings on its sides, hanging from a short green ribbon with a white stripe and a bronze bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
+        },
+        "icons/achievements.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a trophy cup with a star on it."
+        },
+        "icons/activities_menu.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a clipboard with check marks and a small dumbbell in front of it."
+        },
+        "icons/calendar.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a calendar page with two rings and small day marks.",
+            "is_optional": true
+        },
+        "icons/delete.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a trash can with a lid."
+        },
+        "icons/detailed_view.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a list: two squares on the left, each with two horizontal lines on its right.",
+            "is_optional": true
+        },
+        "icons/dev_mode.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a browser window containing the symbol </>.",
+            "is_optional": true
+        },
+        "icons/flame.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a single solid filled flame."
+        },
+        "icons/grid_view.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of four rounded squares in a two by two grid.",
+            "is_optional": true
+        },
+        "icons/home.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a simple house with a door.",
+            "is_optional": true
+        },
+        "icons/hurt.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a thick solid filled medical cross.",
+            "is_optional": true,
+            "color": "#EF5959",
+            "outline": "#000000"
+        },
+        "icons/idea.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a light bulb with short rays."
+        },
+        "icons/left_arrow.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a solid filled arrowhead pointing left.",
+            "is_optional": true
+        },
+        "icons/level_up.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a solid filled arrow pointing up with three short bars under it.",
+            "is_optional": true
+        },
+        "icons/medals.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a round medal hanging from a ribbon."
+        },
+        "icons/minus.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of one thick solid horizontal bar.",
+            "is_optional": true
+        },
+        "icons/money.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a coin with a letter E with two horizontal strokes.",
+            "is_optional": true
+        },
+        "icons/objectives.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a round target with an arrow in its centre."
+        },
+        "icons/plus.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a thick solid plus sign.",
+            "is_optional": true
+        },
+        "icons/recruit.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a magnifying glass with the bust of a person in the lens."
+        },
+        "icons/right_arrow.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a solid filled arrowhead pointing right.",
+            "is_optional": true
+        },
+        "icons/settings.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a gear wheel."
+        },
+        "icons/shop.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a shopping cart."
+        },
+        "icons/skip.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of two chevrons pointing right.",
+            "is_optional": true
+        },
+        "icons/sports_complex.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a modern stadium with a flag."
+        },
+        "icons/sports_menu.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a running athlete with speed lines."
+        },
+        "icons/team.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of three people side by side, bust view."
+        },
+        "icons/tutorial.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a solid filled lowercase letter i.",
+            "is_optional": true
+        },
+        "icons/categories/break.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a deck chair under a beach umbrella."
+        },
+        "icons/categories/competition.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a winners' podium with a trophy cup above it and two stars."
+        },
+        "icons/categories/job.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a briefcase with a round check badge."
+        },
+        "icons/categories/others.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a clock with a small plus sign in a circle."
+        },
+        "icons/categories/press.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a newspaper page with a portrait and a small megaphone."
+        },
+        "icons/categories/secrets.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a folder with the words \"TOP SECRET\" written on it."
+        },
+        "icons/categories/sports.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a sprinting athlete with speed lines."
+        },
+        "icons/categories/stats.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a heart with a heartbeat line and a dumbbell in front of it."
+        },
+        "icons/sports/100m.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a running shoe with speed lines."
+        },
+        "icons/sports/swim-100m.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a swimming pool ladder above two waves."
+        },
+        "icons/sports/dance.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a disco ball with a music note and a sparkle."
+        },
+        "icons/sports/fencing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of two crossed fencing foils."
+        },
+        "icons/sports/javelin-throwing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a javelin planted in the ground."
+        },
+        "icons/sports/boxing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a boxing glove."
+        },
+        "icons/sports/high-jump.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a high jump bar between two posts with a mattress."
+        },
+        "icons/sports/gymnastics.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of two gymnastic rings hanging above a pommel horse."
+        },
+        "icons/sports/archery.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a bow with an arrow."
+        },
+        "icons/sports/escalation.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a climbing wall with holds."
+        },
+        "icons/sports/parkour.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a person jumping over a block."
+        },
+        "icons/sports/cheese-rolling.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a round wheel of cheese with holes rolling down a steep hill."
+        },
+        "icons/sports/buoy-racing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a swimming ring with the head of a duck."
+        },
+        "icons/sports/treadmill-choregraphy.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a treadmill with two sparkles above it."
+        },
+        "icons/sports/iron-toe.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a foot seen from the front with a big toe and two impact marks."
+        },
+        "icons/sports/donuts-throwing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a ring doughnut with icing and motion lines."
+        },
+        "icons/sports/chess-boxing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a chess rook wearing a boxing glove."
+        },
+        "icons/sports/hopscotch.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a hopscotch court with the numbers 1, 2, 3 and 4."
+        },
+        "icons/sports/acrobatic-cup-and-ball.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a cup-and-ball toy with the ball flying on its string."
+        },
+        "icons/sports/zipline-bow.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a person hanging from a zip line, holding a bow."
+        },
+        "icons/sports/ladder-race.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a leaning ladder with speed lines."
+        },
+        "icons/sports/aqua-jogging.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of two legs jogging under a water line."
+        },
+        "icons/sports/mermaid-swimming.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a mermaid tail coming out of the waves."
+        },
+        "icons/sports/musical-fencing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a sword with two music notes."
+        },
+        "icons/sports/umbrella-fight.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of two crossed closed umbrellas."
+        },
+        "icons/sports/tree-throwing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a flying tree log with motion lines."
+        },
+        "icons/sports/jump-boxing.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a boxing ring seen from above with an arrow pointing up."
+        },
+        "icons/sports/slackline-gym.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a person balancing on a slack line between two posts."
+        },
+        "icons/sports/acrobatic-bow.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a person doing a somersault above a bow."
+        },
+        "icons/sports/arc-escalation.png": {
+            "kind": "icon",
+            "prompt": "Minimalist pictogram of a climbing wall with holds and two round targets."
+        },
+        "flags/acheron.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: navy blue with one thin white vertical stripe near each side and a white sailing junk on small waves in the centre.",
+            "is_optional": true
+        },
+        "flags/asphodelia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: three horizontal bands, green, white and green, with a thin white line in each green band and a yellow daisy outline in the centre.",
+            "is_optional": true
+        },
+        "flags/cocytusia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: yellow with one broad red diagonal band from the upper left to the lower right and a red maple leaf outline in the two other corners.",
+            "is_optional": true
+        },
+        "flags/erebonia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: very dark purple with one broad violet diagonal band from the lower left to the upper right, a large white star in the centre and a small white star in two corners.",
+            "is_optional": true
+        },
+        "flags/hesperia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: three horizontal bands, orange red, orange and orange red, with a red rising sun above hills in the centre.",
+            "is_optional": true
+        },
+        "flags/letheia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: dark blue with one broad light cyan vertical band near each side and three light cyan waves in the centre.",
+            "is_optional": true
+        },
+        "flags/leucius.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: white with green diagonal lines in the upper left and lower right corners and a yellow sun outline in the centre.",
+            "is_optional": true
+        },
+        "flags/lugentia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: navy blue and light grey diagonal stripes from the upper left to the lower right with one thin red diagonal line in the middle.",
+            "is_optional": true
+        },
+        "flags/melinoria.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: dark green with two thin white vertical lines near each side and a white crescent ring in the centre.",
+            "is_optional": true
+        },
+        "flags/mournia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: grey with thin white and dark red horizontal lines at the top and the bottom and a white and red rose in the centre.",
+            "is_optional": true
+        },
+        "flags/nereida.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: three horizontal bands, turquoise, white and turquoise, with a turquoise seashell in the centre.",
+            "is_optional": true
+        },
+        "flags/noxia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: three horizontal bands, midnight blue, royal blue and midnight blue, with five white stars in a row on the central band, the middle one larger.",
+            "is_optional": true
+        },
+        "flags/our_country.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: white with thin teal lines forming a large diamond around the centre and a golden shooting star outline in the centre.",
+            "is_optional": true
+        },
+        "flags/phlegethos.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: bright red with one dark red horizontal band near the top and one near the bottom and a dark red erupting volcano in the centre.",
+            "is_optional": true
+        },
+        "flags/stygia.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: three horizontal bands, crimson pink, white and crimson pink, separated by thin dark green lines, with a crimson five-petal flower outline in the centre.",
+            "is_optional": true
+        },
+        "flags/thanatara.jpg": {
+            "kind": "flag",
+            "prompt": "The flag of a fictional country: pink with a thin white rectangular border near the edges and a white feather in the centre.",
+            "is_optional": true
+        }
+    },
+    "kept_images": {
+        "loading.png": "Logo of the studio",
+        "lupa_logo.png": "Logo of the studio"
+    }
+}
