@@ -59,7 +59,8 @@ class TestImagePrompts(unittest.TestCase):
             for path in kit.IMAGES_FOLDER.rglob("*") if path.is_file()}
         list_kept = set(kit.load_json(kit.FOLDER / "prompts.json")["kept_images"])
         list_generated = {
-            name for name in kit.load_images_dict() if not name.startswith("references/")}
+            name for name in kit.load_images_dict()
+            if not name.startswith(("references/", "retouches/"))}
         self.assertLessEqual(list_files, list_generated | list_kept)
 
     def test_expressions_of_the_dialogs_have_a_prompt(self):
@@ -163,6 +164,19 @@ class TestImagePrompts(unittest.TestCase):
         self.assertEqual(
             kit.align_image(reference, moved, has_pose=True).tobytes(), moved.tobytes())
         self.assertNotEqual(kit.align_image(reference, moved).tobytes(), moved.tobytes())
+
+    def test_retouch_replaces_the_reference(self):
+        images = kit.load_images_dict()
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                happy = images["characters/olympe/happy.png"]
+                self.assertIn("references", kit.get_reference_paths(happy)[0].parts)
+                create_variant(folder=output, name="retouches/olympe", kind="retouch")
+                self.assertIn("retouches", kit.get_reference_paths(happy)[0].parts)
+                self.assertIn(
+                    "references", kit.get_reference_paths(images["retouches/olympe"])[0].parts)
 
     def test_installation(self):
         images = {

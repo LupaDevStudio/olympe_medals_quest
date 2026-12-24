@@ -68,6 +68,7 @@ GENERATION_SIZE = {
     "square": (1024, 1024),
     "logo_front": (1024, 1024),
     "reference": (1024, 1024),
+    "retouch": (1024, 1024),
     "expression": (768, 768),
     "frame": (768, 768),
     "full_body": (832, 1248),
@@ -97,9 +98,9 @@ STYLE_OF_KIND = {
     "square": "",
     "logo_front": "object"
 }
-TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "expression", "full_body"]
+TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image of a character
-EDIT_KINDS = ["reference", "expression", "frame", "full_body", "ending"]
+EDIT_KINDS = ["reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
 DERIVED_KINDS = ["compose", "neutral"]
 
@@ -160,6 +161,17 @@ def load_images_dict() -> dict[str, dict]:
                 changed_hairstyle, prompts["background"]]).replace("  ", " "),
             "original": character["original"]
         }
+
+    # Corrections of the chosen references, used instead of them for all the other images
+    for character_id, character in data["characters"].items():
+        if "retouch" in character:
+            images[f"retouches/{character_id}"] = {
+                "kind": "retouch",
+                "prompt": prompts["retouch"].format(
+                    eyes=f"{character['eyes']}, ", features=character["features"],
+                    retouch=character["retouch"]),
+                "references": [character_id]
+            }
 
     for character_id, character in data["characters"].items():
         images[f"characters/{character_id}/neutral.png"] = {
@@ -255,6 +267,16 @@ def get_chosen_variant(name: str) -> Path | None:
     if chosen != []:
         return chosen[0]
     return variants[0] if variants != [] else None
+
+
+def get_character_name(character_id: str, use_retouch: bool = True) -> str:
+    """
+    Get the name of the image used as a model of a character, retouched if it exists.
+    """
+    name = f"retouches/{character_id}"
+    if use_retouch and get_variants(name) != []:
+        return name
+    return f"references/{character_id}"
 
 
 def get_cutout_path(variant: Path) -> Path:
@@ -601,7 +623,8 @@ def get_reference_paths(image: dict) -> list[Path]:
         return [path]
     list_paths = []
     for character_id in image["references"]:
-        path = get_chosen_variant(f"references/{character_id}")
+        path = get_chosen_variant(
+            get_character_name(character_id, use_retouch=image["kind"] != "retouch"))
         if path is None:
             raise SystemExit(
                 f'Generate the reference first: generate "references/{character_id}"')
@@ -661,7 +684,7 @@ def generate_images(
                 workflow = prepare_text_workflow(image, seed, len(batch))
             for path, result in zip(batch, comfy.run(workflow)):
                 result = result.convert("RGB")
-                if image["kind"] == "expression":
+                if image["kind"] in ("retouch", "expression"):
                     with Image.open(get_reference_paths(image)[0]) as reference:
                         result = align_image(
                             reference, result, has_pose=image.get("has_pose", False))
@@ -834,7 +857,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] == "reference":
+        if description["kind"] in ("reference", "retouch"):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):
@@ -842,7 +865,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
             image = compose_image(name, folder)
         else:
             variant = get_chosen_variant(
-                f"references/{description['references'][0]}"
+                get_character_name(description["references"][0])
                 if description["kind"] == "neutral" else name)
             if variant is None:
                 continue

@@ -50,6 +50,14 @@ La planche des variantes est enregistrée dans `output/sheet.png`. La commande `
 
 Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
 
+Certains personnages ont une correction (`retouch` dans `prompts.json`), par exemple Olympe pour ses joues et ses sourcils. Générez-la et choisissez une variante de la même façon : elle remplace ensuite la référence pour toutes les autres images.
+
+```bash
+python design/image_generation/generate_images.py generate "retouches/*"
+python design/image_generation/generate_images.py sheet "retouches/*"
+python design/image_generation/generate_images.py choose retouches/olympe 2
+```
+
 ### 2. Les expressions, les cadres et les scènes à plusieurs
 
 ```bash
