@@ -24,6 +24,7 @@ from tools.data_structures import (
     Athlete,
     Game,
     Medal,
+    Room,
     SPORTS,
     TRAITS
 )
@@ -308,6 +309,100 @@ class TestStory(unittest.TestCase):
             self.assertIn(expected, list_seen)
         # The desk is only discovered during the first FIGHT
         self.assertNotIn("clerk_inscription", game.seen_dialogs)
+
+    def play_story(self, game: Game, first_year: int, last_year: int) -> list[tuple[str, int, int]]:
+        list_seen = []
+        for year in range(first_year, last_year + 1):
+            for trimester in range(1, 5):
+                game.year, game.trimester = year, trimester
+                update_notifications(GAME=game)
+                for dialog_code in list(game.notifications_list):
+                    list_seen.append((dialog_code, year, trimester))
+                    finish_dialog(GAME=game, dialog_code=dialog_code)
+        return list_seen
+
+    def test_late_scenes(self):
+        game = prepare_game(year=14)
+        game.unlocked_characters += ["simon"]
+        list_seen = self.play_story(game=game, first_year=14, last_year=24)
+        for expected in [
+                ("olympe_stygia", 19, 2), ("theresa_blackout", 20, 3), ("ariane_pottery", 22, 2)]:
+            self.assertIn(expected, list_seen)
+
+    def test_story_stops_after_the_ending(self):
+        game = prepare_game(year=14)
+        game.unlocked_characters += ["simon"]
+        game.ending, game.ending_edition = "olympe", 3
+        list_seen = [event[0] for event in self.play_story(game=game, first_year=14, last_year=24)]
+        self.assertNotIn("olympe_stygia", list_seen)
+        self.assertNotIn("ariane_pottery", list_seen)
+
+    def test_fights_continue_after_the_ending(self):
+        game = prepare_game(year=36)
+        game.trimester = 3
+        game.ending, game.ending_edition = "ariane", 8
+        sport_id = game.first_sport
+        game.selected_athletes_summer[sport_id] = [game.team[0].id]
+        for stat in SPORTS[sport_id].stats:
+            game.team[0].stats[stat]["points"] = 10**6
+        game.team[0].sports[sport_id]["points"] = 10**6
+        start_fight(GAME=game)
+        simulate_fight(GAME=game)
+        finish_fight(GAME=game)
+        self.assertEqual((game.year, game.trimester), (36, 4))
+        self.assertEqual(len(game.get_medals_from_edition(edition=9)), 1)
+        self.assertNotIn("ariane_ending", game.notifications_list)
+
+    def test_fight_without_medal(self):
+        game = prepare_game(year=8)
+        game.trimester = 4
+        game.unlocked_characters += ["simon"]
+        # Nobody took part in the FIGHT
+        update_notifications(GAME=game)
+        self.assertNotIn("olympe_no_medal", game.notifications_list)
+        game.number_fight_participants = 2
+        update_notifications(GAME=game)
+        self.assertEqual(game.notifications_list[0], "olympe_no_medal")
+        game.medals.append(Medal({
+            "type_medal": "bronze", "edition": 2, "sport_id": game.first_sport}))
+        update_notifications(GAME=game)
+        self.assertNotIn("olympe_no_medal", game.notifications_list)
+
+    def test_secret_room_disappoints_ariane(self):
+        game = prepare_game(year=15)
+        game.seen_dialogs.append("narcisse_lobbying")
+        update_notifications(GAME=game)
+        self.assertNotIn("ariane_secret_room_built", game.notifications_list)
+        game.sports_complex.rooms_bought["secret_affairs_room"] = Room(
+            {"id": "secret_affairs_room", "current_level": 1})
+        update_notifications(GAME=game)
+        self.assertIn("ariane_secret_room_built", game.notifications_list)
+
+    def test_first_massage(self):
+        game = prepare_game(year=11)
+        game.seen_dialogs.append("diana_massages")
+        update_notifications(GAME=game)
+        self.assertNotIn("diana_first_massage", game.notifications_list)
+        athlete = game.team[2]
+        athlete.current_planning = ["massage", "vacation", "vacation"]
+        launch_new_phase(GAME=game)
+        self.assertIn("diana_first_massage", game.notifications_list)
+        self.assertEqual(
+            game.notifications_data["diana_first_massage"]["athlete_id"], athlete.id)
+        # The first massage is saved with the game
+        self.assertEqual(Game(game.export_dict()).first_performers["massage"], athlete.id)
+
+    def test_empty_team_before_the_arrival_of_diana(self):
+        game = prepare_game(number_athletes=0, year=6)
+        game.unlocked_characters.remove("diana")
+        update_notifications(GAME=game)
+        self.assertIn("hector_no_athletes_early", game.notifications_list)
+        self.assertNotIn("hector_no_athletes", game.notifications_list)
+        game.unlocked_characters.append("diana")
+        game.seen_dialogs.append("diana_hospital")
+        update_notifications(GAME=game)
+        self.assertNotIn("hector_no_athletes_early", game.notifications_list)
+        self.assertIn("hector_no_athletes", game.notifications_list)
 
     def test_registration_to_the_first_fight(self):
         game = prepare_game(year=4)

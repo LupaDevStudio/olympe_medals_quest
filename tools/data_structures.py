@@ -246,6 +246,8 @@ SPORTS_COMPLEX_EVOLUTION_DICT = load_json_file(PATH_SPORTS_COMPLEX_DICT)
 ROOMS_EVOLUTION_DICT = load_json_file(PATH_ROOMS_DICT)
 
 NB_YEARS_BETWEEN_EDITION = 4
+# Activities performed by Diana in the massage room
+MASSAGES = ["massage", "therapeutic_massage", "reeducation"]
 
 FACTOR_SPONSOR_REPUTATION = 30
 MAX_REPUTATION = 1000
@@ -1772,6 +1774,10 @@ class Game():
     has_cheated: bool
     # Whether the team has already been empty
     has_been_bankrupt: bool
+    # First athlete who has performed each activity
+    first_performers: dict[str, str]
+    # Number of athletes of the user in the last FIGHT
+    number_fight_participants: int
     # Temporary bonus of experience for the current trimester
     experience_bonus: float
     # Events of the last trimester, waiting to be displayed
@@ -1907,6 +1913,8 @@ class Game():
         self.rivals_malus = dict_to_load.get("rivals_malus", 0)
         self.has_cheated = dict_to_load.get("has_cheated", False)
         self.has_been_bankrupt = dict_to_load.get("has_been_bankrupt", False)
+        self.first_performers = dict_to_load.get("first_performers", {})
+        self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
         self.trimester_report = dict_to_load.get("trimester_report", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
@@ -2276,6 +2284,7 @@ class Game():
             for athlete in self.team:
                 for activity in athlete.get_effective_planning():
                     activity.apply_activity(athlete=athlete, game=self)
+                    self.first_performers.setdefault(activity.id, athlete.id)
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
@@ -2559,6 +2568,8 @@ class Game():
             "rivals_malus": self.rivals_malus,
             "has_cheated": self.has_cheated,
             "has_been_bankrupt": self.has_been_bankrupt,
+            "first_performers": self.first_performers,
+            "number_fight_participants": self.number_fight_participants,
             "experience_bonus": self.experience_bonus,
             "trimester_report": self.trimester_report,
             "pending_tutorials": self.pending_tutorials,

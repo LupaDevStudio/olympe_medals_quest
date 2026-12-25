@@ -44,14 +44,14 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
 - Les athlètes réclament des augmentations, vieillissent, et participent à des compétitions nationales, continentales et mondiales.
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
-- Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage.
+- Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage. Le jour de son premier massage, terrifiée par un genou, elle demande à Phil d'attendre derrière la porte. Le genou fait « crac », mais un bon « crac » : elle n'a plus peur.
 
 ## Acte III : l'ambition et ses compromis (années 10 à 16)
 
 - Hector explique comment licencier un athlète, tout en suppliant Phil de ne pas le faire.
 - Une fois un premier sport « mélangé » à portée, Narcisse vise des disciplines plus prestigieuses.
 - Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée.
-- **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister.
+- **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas.
 
 ## Les rivaux d'Hesperia (années 8 à 13)
 
@@ -65,7 +65,17 @@ Midas et Daphnée tentent un mauvais coup à chaque rencontre, et l'équipe le r
 
 ## L'anniversaire de Phil (année 11)
 
-Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 $, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « mon tout premier patient ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
+Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 $, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « le patient le plus patient que j'aie jamais eu ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
+
+## Les années de maturité (années 19 à 22)
+
+- **La lettre de Stygia (année 19)** : le pays natal d'Olympe, qui l'a refusée deux fois, lui propose de diriger son équipe nationale. Phil trouve la lettre sous une tasse et n'ose pas lui dire de rester. Hector, qui écoutait à la porte, panique : « Qui va ne pas me licencier, si vous n'êtes plus là ?! » Olympe répond à Stygia avec les mots de leur ancien refus.
+- **La panne générale (année 20, veille du FIGHT)** : Olympe a branché un deuxième projecteur au pavillon des médailles, et l'île est dans le noir. À la cantine, à la bougie, chacun raconte pourquoi il est resté. Quand la lumière revient, ils l'éteignent exprès. La scène demande que la cantine soit ouverte.
+- **Le dimanche à l'atelier (année 22)** : Ariane découvre la remise où Phil fait ses vases, et rate le sien. Elle reviendra dimanche. « Pour le vase, bien entendu. » La scène n'arrive pas si le joueur a triché.
+
+## Le retour sans médaille
+
+La première fois que l'équipe rentre d'un FIGHT sans médaille, Olympe ne dit plus un mot. Hector, qui redoutait ce jour depuis des années, découvre qu'il a seulement faim. Au port, toute l'île attend sous une banderole mal orthographiée : « BRAVO CAN MÊME ! »
 
 ## Acte IV : les vrais sports
 

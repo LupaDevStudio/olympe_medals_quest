@@ -27,6 +27,8 @@ from tools.constants import (
     USER_DATA
 )
 from tools.data_structures import (
+    MASSAGES,
+    NB_YEARS_BETWEEN_EDITION,
     clamp,
     generate_learning_rates,
     Activity,
@@ -883,6 +885,16 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":
             is_satisfied = not GAME.has_been_bankrupt
+        elif key == "before_ending":
+            is_satisfied = (GAME.ending == "") == value
+        elif key == "performed_activities":
+            is_satisfied = not set(value).isdisjoint(GAME.first_performers)
+        elif key == "fight_without_medal":
+            # Only just after a FIGHT with at least one athlete of the team
+            is_satisfied = (
+                GAME.year % NB_YEARS_BETWEEN_EDITION == 0 and GAME.trimester == 4 and
+                GAME.number_fight_participants > 0 and
+                GAME.get_medals_from_edition(edition=GAME.current_edition) == []) == value
         else:
             raise ValueError(f"Unknown condition of event: {key}")
 
@@ -899,7 +911,7 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
     GAME : Game
         Current game.
     mode : str
-        "first_athlete", "most_tired_athlete" or "oldest_athlete".
+        "first_athlete", "first_massaged_athlete", "most_tired_athlete" or "oldest_athlete".
 
     Returns
     -------
@@ -910,6 +922,10 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
         return None
     if mode == "oldest_athlete":
         return max(GAME.team, key=lambda athlete: athlete.age)
+    if mode == "first_massaged_athlete":
+        for athlete in GAME.team:
+            if athlete.id in [GAME.first_performers.get(activity) for activity in MASSAGES]:
+                return athlete
     if mode == "most_tired_athlete":
         return max(
             GAME.team, key=lambda athlete: (not athlete.is_hurt, athlete.fatigue))

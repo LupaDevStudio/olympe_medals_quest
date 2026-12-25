@@ -150,6 +150,24 @@
                 ]
             }
         },
+        "olympe_no_medal": {
+            "year": 8,
+            "trimester": 4,
+            "order": 0,
+            "conditions": {
+                "fight_without_medal": true,
+                "unlocked_characters": [
+                    "narcisse",
+                    "ariane",
+                    "diana",
+                    "simon"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "experience_bonus": 0.2
+            }
+        },
         "hector_recruit": {
             "year": 4,
             "trimester": 4,
@@ -334,6 +352,24 @@
                 ]
             }
         },
+        "diana_first_massage": {
+            "year": 9,
+            "trimester": 3,
+            "order": 2,
+            "pass_athlete_name": "first_massaged_athlete",
+            "conditions": {
+                "seen_dialog": "diana_massages",
+                "performed_activities": [
+                    "massage",
+                    "therapeutic_massage",
+                    "reeducation"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "fatigue": -0.1
+            }
+        },
         "olympe_contract": {
             "year": 9,
             "trimester": 4,
@@ -446,6 +482,65 @@
                     "secrets"
                 ]
             }
+        },
+        "ariane_secret_room_built": {
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "seen_dialog": "narcisse_lobbying",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "olympe_stygia": {
+            "year": 19,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "theresa_blackout": {
+            "year": 20,
+            "trimester": 3,
+            "order": 1,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "seen_dialog": "olympe_stygia",
+                "unlocked_characters": [
+                    "diana",
+                    "narcisse",
+                    "ariane",
+                    "simon",
+                    "theresa"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "fatigue": -0.2
+            }
+        },
+        "ariane_pottery": {
+            "year": 22,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "without_cheating": true,
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
         },
         "theresa_canteen": {
             "year": 5,
@@ -639,7 +734,26 @@
             "order": 1,
             "conditions": {
                 "min_year": 5,
-                "number_athletes": 0
+                "number_athletes": 0,
+                "unlocked_characters": [
+                    "diana"
+                ]
+            },
+            "effects": {
+                "money_restart": 20000,
+                "recruits": {
+                    "number": 3,
+                    "max_price": 12000
+                },
+                "bankruptcy": true
+            }
+        },
+        "hector_no_athletes_early": {
+            "order": 1,
+            "conditions": {
+                "min_year": 5,
+                "number_athletes": 0,
+                "not_seen_dialog": "diana_hospital"
             },
             "effects": {
                 "money_restart": 20000,

@@ -527,6 +527,8 @@ def finish_fight(GAME: Game) -> None:
     set_injured_ids = {
         athlete_id for state in GAME.fight_state.values() for athlete_id in state["injured"]}
 
+    GAME.number_fight_participants = len(set_participants)
+
     # Prepare the next edition
     for country in GAME.countries.values():
         for athlete in country.team:

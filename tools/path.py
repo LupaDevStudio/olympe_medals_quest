@@ -61,6 +61,8 @@ CLOSEST_BACKGROUNDS = {
     "fight_night": "stadium",
     "canteen_dark": "canteen",
     "canteen_birthday": "canteen",
+    "canteen_candles": "canteen",
+    "pottery_studio": "job_room",
     "gala_dinner": "conference_room",
     "roundabout": "office",
     "elysia_island": "office",

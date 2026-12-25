@@ -1166,6 +1166,152 @@
             "background": "medals"
         }
     ],
+    "olympe_no_medal": [
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(The ferry is heading home to Elysia. No medal, this time. And Olympe hasn't said a word for three hours. That's the worst part.)",
+            "background": "elysia_island"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Phil... Our athletes gave everything, you know. I counted the blisters.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "I know, Diana. I'm the one who trained them. If someone is to blame, it's me.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Move over a little, Phil. I'm sitting down.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Hector? You're not... hiding behind something?",
+            "background": "elysia_island"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "I've been afraid of this day for years. I had prepared a box, a letter of apology and a false name. And now that it's here... well, I'm hungry. That's all.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "That's the most comforting thing you've ever said to me.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "hector",
+            "expression": "disinterested",
+            "text": "Don't get used to it. Tomorrow, I'll start being afraid again.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Olympe? I'm sorry. You wanted a medal, and we're coming home empty-handed.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "I had written a speech for our victory. Nine pages. I don't have another one. The whole island is waiting for us, Phil, and I don't know what to tell them.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Um... You should look at the harbour!",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(They're all there. The baker, the postman, the goats. And a huge banner, slightly crooked.)",
+            "background": "elysia_island"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "\"WELL DONE ENYWAY!\" There's a mistake, and it's the most beautiful headline I've ever read.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "Hi! I hung it up. But I'm not the one who wrote it.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "But... we lost. Do they know we lost?",
+            "background": "elysia_island"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Well, yeah. They watched it all on TV. Some of 'em have no voice left.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "One does not celebrate a defeat. Legally, it makes no sense.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Ah. There is cake. I withdraw my objection.",
+            "background": "elysia_island"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Then I'm changing my speech! My dear fellow citizens! We lost! But we lost like the best of the best!",
+            "background": "elysia_island"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "So... you're not firing me?",
+            "background": "elysia_island"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Fire you? Hector, you're the one who found Phil for me! I will never part with a man who has such a nose for talent!",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(I was sitting in the corridor. But this is no time to bring it up.)",
+            "background": "elysia_island"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "And in four years, we'll go back! It's settled!",
+            "background": "elysia_island"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(We didn't win anything. And yet, I've never seen so many people waiting for us.)",
+            "background": "elysia_island"
+        }
+    ],
     "hector_recruit": [
         {
             "character": "hector",
@@ -2234,6 +2380,129 @@
             "background": "sports_complex"
         }
     ],
+    "diana_first_massage": [
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "Phil! Don't go! [NAME_ATHLETE] will be here in five minutes! It's my very first massage!",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "But that's wonderful! You've dreamed of it for so long!",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Yes, but it's for a knee. A KNEE, Phil. Last time, it went \"crack\", and I cried louder than the patient.",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "You know every muscle by heart, Diana. You used to recite them to me at breakfast.",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Reciting them is easy! They don't scream!",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Do you remember my first vases? I was so afraid of breaking them that I barely touched them. They all collapsed.",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "And what did you do?",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "I stopped thinking about the broken vase. I thought about the one that would hold.",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "... All right. I'm thinking about the knee that holds. Wait behind the door. But not far!",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(One minute. Two minutes. Not a sound. That's a good sign, I thi...)",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(\"CRACK\"?! Oh no.)",
+            "background": "corridor_office",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Diana! Are you all right?!",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Phil! It went \"crack\"!",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Don't cry, I'll go and get...",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "But a GOOD \"crack\"! Everything went back into place! [NAME_ATHLETE] said \"aaah\", and there's already some snoring!",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "You see? You did it. All by yourself.",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "And I didn't cry! Well, a little, but the good kind!",
+            "background": "massage_room"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Next! I have my oils, my candles, and I'm not afraid of knees anymore!",
+            "background": "massage_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Hum. I heard an \"aaah\" from the corridor. Do I need an appointment?",
+            "background": "massage_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(My little sister doesn't need me to wait behind the door anymore. I'll still stay a little.)",
+            "background": "massage_room"
+        }
+    ],
     "olympe_contract": [
         {
             "character": "olympe",
@@ -2839,7 +3108,7 @@
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "Into eleven pieces. I kept them all. And I stitched it back together, with glue and golden paint. It was my very first patient!",
+            "text": "Into eleven pieces! I found them last month, at the bottom of a box from the shop. So I stitched it back together, with glue and golden paint. It's the most patient patient I've ever had!",
             "background": "canteen_birthday"
         },
         {
@@ -3367,6 +3636,626 @@
             "background": "office"
         }
     ],
+    "ariane_secret_room_built": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Come in, Phil, come in! Admire! No windows, a single lamp, and walls that heard nothing. I am moved.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "It's... dark.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "That's the whole point! No more brooms! I even have a swivel chair. Look, I can turn around slowly.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Simon told me I would find you here.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Ariane! I... It's not what you think.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "I think it is, Phil. It's even written on the door: \"Cupboard. Nothing to see.\"",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "A masterpiece of discretion.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "I was furious, coming down the stairs. I had prepared a whole speech. And now that I see you here, I can't even find the strength to be angry.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Ariane...",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "When people ask me why I left the Voice of Champions, I always talk about you. I say: \"Over there, there is an honest man.\"",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(I would have preferred her to shout.)",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Come now, my dear Ariane. It's only a room with a lamp.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "For now, yes. What it becomes depends only on you, Phil. Nobody is forcing you to use it.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "Don't worry, I won't write anything. For the first time since I came here, I don't feel like telling this story. Have a good day.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "She didn't even smile at me.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "sad",
+            "text": "She didn't even insult me. That's a very bad sign.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Do you regret it, Narcisse?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Me? Never. I have a swivel chair.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(He hasn't turned it once since she left.)",
+            "background": "secret_affairs_room"
+        }
+    ],
+    "olympe_stygia": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Olympe hasn't said \"it's settled\" for two days. She hasn't inaugurated anything either. Something is wrong.)",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Olympe? I'm bringing you this quarter's schedules. I'll put them on your desk.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Thank you, Phil. Put them... there. Somewhere.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(She didn't say they were the best of the best schedules. This is serious.)",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Oh, there's a letter under your cup. With a golden seal... \"Republic of Stygia, Ministry of Sports\"?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Don't read it! ... Right. You've read it.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "\"In view of your remarkable results, we have the honour of offering you the leadership of the national team of Stygia.\" Olympe... THE great Stygia?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "My native country. I applied there twice, when I was very young. Twice, they said no.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "You never told me about it.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "It's a long story. I'll tell you the day we get the gold.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "And how long have you had this letter?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Three weeks. I've read it forty times. I know every comma of it.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Tell her to stay. No, tell her to do what she wants. No, tell her... Hector would know what to do: he would hide.)",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "It was your dream, Olympe. If you want to leave, nobody here will have the right to hold it against you.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "I WILL!",
+            "background": "office",
+            "shake": "medium",
+            "sound": "door_slam"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Hector?! Were you listening at the door?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "I was waiting to be fired! And I find out that YOU are the one leaving, Madam President?! Who is going to not fire me, if you're gone?!",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Nobody is leaving, Hector.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "You've made your decision?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Just now. At sixteen, I would have swum across the sea for this letter. But the day I received it, I didn't think of Stygia. I thought: \"I have to show them this.\" You.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "You don't leave the people you want to show your letters to.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "And what will you answer to Stygia?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "The same thing they did, word for word. I kept their answer, back then. \"Your application has been examined with the greatest attention. It was not successful.\"",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Oh, that's beautiful. Can we make a copy for my cousin?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "It's settled! And now, show me those schedules, Phil! I'm sure they're the best of the best!",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "And... thank you for not telling me to stay. I needed to decide on my own.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(I really wanted to, though.)",
+            "background": "office"
+        }
+    ],
+    "theresa_blackout": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Not a single light left on the whole island. The day before leaving for the FIGHT, of course.)",
+            "background": "canteen_candles",
+            "music": "canteen"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "It's a sign, Phil. We leave tomorrow, and even the light bulbs have given up.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "Sit down, all of you! My stove runs on wood. It has never heard of electricity.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "I found some candles! Seventy-two! I was keeping them for the massages!",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Simon, is it serious?",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nah. It's the medals pavilion. The President plugged in a second spotlight. It went \"poof\".",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "Our medals had a shadow on their left side!",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "I'll fix it tomorrow morning. Right now, I can't see my hands.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "So we are condemned to conversation. How dreadful.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Then let's play! Everyone says why they stayed in Elysia! And no lying, that's the rule of the candles!",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "This rule has no legal value.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "I came for one winter, when I was young. I missed the boat home, and someone asked me if there was any soup left. There always is.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "I came for one article. I've written six hundred, and I still haven't found the ending.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Me, I was born here.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "And you never wanted to leave?",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Well... there was always a roof to finish.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "As for me, nobody else wanted me.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Oh, Hector...",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Let me finish. Nobody else wanted me. And here, they keep a chair for me. Always the same one. It even has my name carved underneath.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "That was so you'd find it.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "I could have left, once. But there were schedules to read.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(She looked at me when she said that. Or maybe it was the candle.)",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "And you, Narcisse?",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "The soup is decent. I have nothing else to declare.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "But... you have a tear on your cheek!",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "It's wax!",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "And you, big brother?",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Me? I only came for a grant.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "I'm still waiting for the answer, by the way.",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "What grant?",
+            "background": "canteen_candles"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Huh. It came back by itself.",
+            "background": "canteen",
+            "shake": "flash"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "We can see everything now. It's awful.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Switch that off, my dears. We haven't finished the soup.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Tomorrow, we will face the whole world. Tonight, we switched the light off on purpose.)",
+            "background": "canteen_candles"
+        }
+    ],
+    "ariane_pottery": [
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Phil? The door was open. Am I disturbing you?",
+            "background": "pottery_studio",
+            "music": "ariane"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Ariane! No, come in! Mind the step, the bucket, and... everything else.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "So this is where you disappear on Sundays! I've been investigating for a month.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "It's just a shed behind the gym. I set up my wheel here. It helps me think about the schedules.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Will you show me?",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Now? You'll get clay everywhere.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "I've covered eleven marathons in the rain, Phil. Give me an apron.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "All right. Wet hands, right in the centre. Gently. You mustn't force it. You must go along with it.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Is that what you tell your athletes?",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "... Yes. Word for word. I had never noticed.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "There it is, your secret! You train people like vases!",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Don't write that. I beg you.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Look, it's rising! It's rising! It's... Oh. It sat down.",
+            "background": "pottery_studio",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Everyone fails their first one. Mine leaned so much that it had to be propped up with a book.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "It looks like Hector on a Monday morning.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Then we're keeping it. I'll fire it tonight.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "And that interview, Phil? \"The man who watched vases dry\". I already have the headline.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "The answer is no, Ariane.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "In that case, I'll have to come back on Sunday. For the vase, of course.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "For the vase. Of course.",
+            "background": "pottery_studio"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(She left with clay on her nose. I should have told her. I'll tell her on Sunday.)",
+            "background": "pottery_studio"
+        }
+    ],
     "hector_retirement": [
         {
             "character": "hector",
@@ -3636,6 +4525,198 @@
             "character": "diana",
             "expression": "happy",
             "text": "And you, Phil, stop pulling that long face! We'll get through this, and with a smile! Doctor's orders!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "I'm back! Narcisse is giving us 20,000 dollars, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Thank you, Olympe... And thanks to Narcisse. I'm sorry for...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Don't apologise, Phil. You're doing your best, and I trust you. Here, have a T-shirt.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(It's too small. But I'm keeping it.)",
+            "background": "sports_complex"
+        }
+    ],
+    "hector_no_athletes_early": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "PHIL!",
+            "background": "sports_complex",
+            "shake": "strong"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "(He looks beside himself... I hope it has nothing to do with the team. Well, with the lack of a team.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Are you kidding me?! The changing rooms are empty! EMPTY! I shouted \"hello\", and it was the echo that answered! Why did you let all our athletes go?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "I...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Be quiet! My life is ruined! Olympe is going to fire me! And to think that my cousin is the Minister of Sports of Hesperia! Hesperia, do you hear me?! At least they have athletes! That's the bare minimum! Why did you have to be sitting in that corridor that day?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "And you, why did you hire the first person you ran into?! I told you I was a potter! A POTTER!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Phil, you okay?! Heard you shouting from the roof!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Go away! I don't want to see anyone! We have failed, we are mediocre, and I'll end my days in a rat hole! And even the rats will leave! Woe is me!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Uh... I'll go tell the President.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "No, come back! Don't tell her! Arrggh, he's gone! He runs fast, too! Why isn't he an athlete?!",
+            "background": "sports_complex",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "That's enough, Hector! Stop feeling sorry for yourself, and let's find a way out of this!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "A way out! We're a sports team! Without any athletes! Do you know what you call a sports team without athletes? A debating society!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Phil, Hector, what's going on?! Simon came running into my office! Simon! Running!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "What's going on is that your best of the best coaches, who is really just the first person I ran into outside your office, has just lost our entire team!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "I...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Phil? I don't understand...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Hector isn't entirely wrong, Olympe... We don't have a single athlete left... I'm...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "Not a single one?! After everything we've accomplished! Phil! Hector! I'm extremely disappointed!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "I'm sorry, Olympe...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "I don't know what to think anymore... We were such a great team... I'd even had T-shirts printed...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Well, we'll put them to use! It's only a setback! We'll climb back up and build the best of the best teams again! I'll find you some money urgently. Don't move!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "I'm done for, I'm done for, I'm done for...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Hey, you hear what she said? She's gonna find a solution.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Be quiet, you're too calm to understand the torments of life!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "I fix roofs all year long. Even they complain less than you do.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Forget it, Simon, he's always been like that...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "And you, Phil, don't make that face. When a wall falls down, you build it back up. Trust me on that one.",
             "background": "sports_complex"
         },
         {

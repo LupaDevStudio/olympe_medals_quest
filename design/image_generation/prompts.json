@@ -696,6 +696,17 @@
             ],
             "prompt": "The same canteen at night with all the lamps switched off. The room is plunged into darkness, only a faint blue moonlight comes from the window and draws the outlines of the tables. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
         },
+        "backgrounds/canteen_candles.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen at night during a power cut, all the lamps switched off, lit only by dozens of small candles on the tables and a wood stove glowing in the back. Soft warm golden light, long gentle shadows, a cosy and intimate mood. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/pottery_studio.jpg": {
+            "kind": "background",
+            "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
+        },
         "backgrounds/canteen_birthday.jpg": {
             "kind": "background_edit",
             "references": [
