@@ -1,4 +1,5 @@
 #:kivy 2.2.1
+#:set ARENA_HEIGHT 0.18
 
 <CompetitionEventScreen>:
 
@@ -12,11 +13,23 @@
         font_ratio: root.font_ratio
         release_function: root.open_tutorial
 
+    ### Place of the event ###
+
+    FramedImage:
+        image_source: root.arena_image
+        fit_mode: "cover"
+        size_hint: (SCROLLVIEW_WIDTH, ARENA_HEIGHT)
+        pos_hint: {"center_x": 0.5, "top": 0.975 - TOP_BAR_HEIGHT}
+        opacity: 1 if root.arena_image != "" else 0
+        disable_button: True
+        line_color: COLORS.border
+        font_ratio: root.font_ratio
+
     ### Current event ###
 
     OlympeCard:
         pos_hint: {"center_x":0.5, "y": BOTTOM_BAR_HEIGHT + 0.025}
-        size_hint: (SCROLLVIEW_WIDTH, 0.95 - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT)
+        size_hint: (SCROLLVIEW_WIDTH, 0.95 - TOP_BAR_HEIGHT - BOTTOM_BAR_HEIGHT - (ARENA_HEIGHT + 0.015 if root.arena_image != "" else 0))
         header_mode: True
         header_text: root.sport_label + "  -  " + root.round_label
         font_ratio: root.font_ratio

@@ -104,6 +104,7 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 | Type d'image | Taille générée | Taille dans le jeu |
 | --- | --- | --- |
 | Décors | 864 x 1536 | 1080 x 1920 |
+| Arènes des épreuves | 1344 x 768 | 1080 x 617, en bandeau |
 | Salles du complexe | 1216 x 832 | 1080 x 720 |
 | Références et expression neutre | 1024 x 1024 | 640 x 640, transparent |
 | Autres expressions | 768 x 768 | 640 x 640, transparent |

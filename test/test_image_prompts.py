@@ -25,6 +25,7 @@ from PIL import (
 import test
 from design.image_generation import generate_images as kit
 from tools.constants import DIALOGS_DICT
+from tools.data_structures import SPORTS
 from tools.path import CLOSEST_BACKGROUNDS
 
 #################
@@ -82,6 +83,16 @@ class TestImagePrompts(unittest.TestCase):
             self.assertTrue(
                 f"backgrounds/{name}.jpg" in images or f"backgrounds/{name}.png" in images,
                 name)
+
+    def test_sports_have_an_arena(self):
+        images = kit.load_images_dict()
+        for sport_id, sport in SPORTS.items():
+            self.assertEqual(
+                images[f"backgrounds/arena_{sport.arena}.jpg"]["kind"], "arena", sport_id)
+        # All the arenas are used
+        self.assertEqual(
+            {f"backgrounds/arena_{sport.arena}.jpg" for sport in SPORTS.values()},
+            {name for name, image in images.items() if image["kind"] == "arena"})
 
     def test_modified_background(self):
         images = kit.load_images_dict()

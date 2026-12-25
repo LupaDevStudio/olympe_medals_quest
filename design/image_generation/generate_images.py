@@ -63,6 +63,7 @@ GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
     "room": (1216, 832),
+    "arena": (1344, 768),
     "icon": (1024, 1024),
     "flag": (1344, 768),
     "cutout": (1024, 1024),
@@ -80,6 +81,7 @@ GAME_SIZE = {
     "background": (1080, 1920),
     "background_edit": (1080, 1920),
     "room": (1080, 720),
+    "arena": (1080, 617),
     "icon": (512, 512),
     "flag": (512, 296),
     "cutout": (512, 512),
@@ -94,6 +96,7 @@ GAME_SIZE = {
 STYLE_OF_KIND = {
     "background": "background",
     "room": "room",
+    "arena": "arena",
     "icon": "icon",
     "flag": "flag",
     "cutout": "object",

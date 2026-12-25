@@ -1085,6 +1085,15 @@ class Sport():
     stats: list[str]
     requirements: list[str]
     mode_summer_winter: Literal["summer", "winter"]
+    arena: str
+
+    @ property
+    def arena_image(self) -> str:
+        """
+        Path of the image of the place of the event, empty if it does not exist yet.
+        """
+        path_image = PATH_BACKGROUNDS + f"arena_{self.arena}.jpg"
+        return path_image if os.path.exists(path_image) else ""
 
     @ property
     def category(self) -> int:
@@ -1100,6 +1109,7 @@ class Sport():
         self.requirements = list(dict_to_load.get("requirements", ()))
         self.mode_summer_winter = dict_to_load.get(
             "mode_summer_winter", "summer")
+        self.arena = dict_to_load["arena"]
 
 
 class Athlete():
@@ -2685,7 +2695,8 @@ for sport_id in SPORTS:
         dict_to_load={
             "id": sport_id,
             "stats": SPORTS[sport_id]["stats"],
-            "requirements": SPORTS[sport_id]["requirements"]
+            "requirements": SPORTS[sport_id]["requirements"],
+            "arena": SPORTS[sport_id]["arena"]
         }
     )
 SPORTS: dict[str, Sport]

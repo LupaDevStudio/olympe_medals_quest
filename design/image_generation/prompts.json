@@ -2,6 +2,7 @@
     "styles": {
         "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
+        "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
@@ -765,6 +766,42 @@
         "backgrounds/sports_3_room.jpg": {
             "kind": "room",
             "prompt": "A grand hall of champions for official sports, all in one vast luxurious building: a boxing ring in the centre, a tall climbing wall on the left, a wall of ballroom mirrors with a dance barre on the right, a blue swimming pool behind a glass wall in the background, golden columns, white marble, championship atmosphere."
+        },
+        "backgrounds/arena_pool.jpg": {
+            "kind": "arena",
+            "prompt": "An Olympic swimming pool in a huge glass hall, turquoise water with coloured lane ropes, starting blocks, a few giant yellow duck buoys floating at the side, light reflections on the ceiling."
+        },
+        "backgrounds/arena_ring.jpg": {
+            "kind": "arena",
+            "prompt": "A boxing ring with red, white and blue ropes in the centre of a dark arena, powerful white spotlights, light smoke. In a corner of the ring, a small table with a chessboard and a clock."
+        },
+        "backgrounds/arena_stage.jpg": {
+            "kind": "arena",
+            "prompt": "A large show stage with a shiny floor, purple and pink spotlights, red velvet curtains, a big glittering disco ball, a row of treadmills at the back of the stage, a long empty jury table in front of it."
+        },
+        "backgrounds/arena_piste.jpg": {
+            "kind": "arena",
+            "prompt": "A long narrow illuminated fencing piste on an elevated platform in an elegant dark hall, blue light along the edges, two empty weapon racks with foils and colourful umbrellas, the instruments of an orchestra in the background."
+        },
+        "backgrounds/arena_gymnasium.jpg": {
+            "kind": "arena",
+            "prompt": "A bright gymnastics arena, blue mats, a balance beam, uneven bars, hanging rings, a stretched slackline between two posts, a colourful hopscotch drawn on the floor."
+        },
+        "backgrounds/arena_climbing.jpg": {
+            "kind": "arena",
+            "prompt": "A monumental indoor climbing wall with colourful holds, tall wooden ladders, urban parkour blocks and gaps in front of it, small round archery targets fixed on the wall, thick orange mats."
+        },
+        "backgrounds/arena_targets.jpg": {
+            "kind": "arena",
+            "prompt": "An outdoor shooting range on a green lawn, a row of big colourful archery targets, a zipline crossing the sky from a wooden tower, a stand with giant pink donuts hanging on hooks, forest edge, sunny day."
+        },
+        "backgrounds/arena_hill.jpg": {
+            "kind": "arena",
+            "prompt": "A very steep green hill set up for a competition, seen from the bottom, a big round yellow cheese wheel at the top next to a finish arch, straw bales on the sides, enormous tree trunks lying on the grass, small flags, countryside sky."
+        },
+        "backgrounds/arena_track.jpg": {
+            "kind": "arena",
+            "prompt": "A red athletics track with white lanes seen at ground level, starting blocks in the foreground, a high jump bar with a blue landing mat and a javelin field on the grass behind it, a large stadium, late afternoon sun."
         },
         "medals/gold.png": {
             "kind": "cutout",
