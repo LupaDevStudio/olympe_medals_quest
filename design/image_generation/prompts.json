@@ -971,126 +971,6 @@
             "kind": "icon",
             "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a heart with a heartbeat line and a dumbbell in front of it."
         },
-        "icons/sports/100m.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a running shoe with speed lines."
-        },
-        "icons/sports/swim-100m.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming pool ladder above two waves."
-        },
-        "icons/sports/dance.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a disco ball with a music note and a sparkle."
-        },
-        "icons/sports/fencing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed fencing foils."
-        },
-        "icons/sports/javelin-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a javelin planted in the ground."
-        },
-        "icons/sports/boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove."
-        },
-        "icons/sports/high-jump.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a high jump bar between two posts with a mattress."
-        },
-        "icons/sports/gymnastics.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two gymnastic rings hanging above a pommel horse."
-        },
-        "icons/sports/archery.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow."
-        },
-        "icons/sports/escalation.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds."
-        },
-        "icons/sports/parkour.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person jumping over a block."
-        },
-        "icons/sports/cheese-rolling.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a whole round wheel of cheese with a few holes, rolling down a steep slope, with two speed lines behind it."
-        },
-        "icons/sports/buoy-racing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming ring with the head of a duck."
-        },
-        "icons/sports/treadmill-choregraphy.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a treadmill seen from the side, with a music note above it."
-        },
-        "icons/sports/iron-toe.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a foot seen from the front with a big toe and two impact marks."
-        },
-        "icons/sports/donuts-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a ring doughnut with icing and motion lines."
-        },
-        "icons/sports/chess-boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a chess rook on the left and a boxing glove on the right, side by side."
-        },
-        "icons/sports/hopscotch.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a hopscotch court with the numbers 1, 2, 3 and 4."
-        },
-        "icons/sports/acrobatic-cup-and-ball.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a cup-and-ball toy with the ball flying on its string."
-        },
-        "icons/sports/zipline-bow.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow hanging from a pulley on an inclined cable."
-        },
-        "icons/sports/ladder-race.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a leaning ladder with speed lines."
-        },
-        "icons/sports/aqua-jogging.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two legs jogging under a water line."
-        },
-        "icons/sports/mermaid-swimming.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a mermaid tail coming out of the waves."
-        },
-        "icons/sports/musical-fencing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a sword with two music notes."
-        },
-        "icons/sports/umbrella-fight.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed closed umbrellas."
-        },
-        "icons/sports/tree-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a flying tree log with motion lines."
-        },
-        "icons/sports/jump-boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove with a large arrow pointing up under it."
-        },
-        "icons/sports/slackline-gym.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person balancing on a slack line between two posts."
-        },
-        "icons/sports/acrobatic-bow.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow, surrounded by one circular arrow."
-        },
-        "icons/sports/arc-escalation.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds and two round targets."
-        },
         "flags/acheron.jpg": {
             "kind": "flag",
             "prompt": "The flag of a fictional country: navy blue with one thin white vertical stripe near each side and a white sailing junk on small waves in the centre.",
@@ -1174,6 +1054,36 @@
     },
     "kept_images": {
         "loading.png": "Logo of the studio",
-        "lupa_logo.png": "Logo of the studio"
+        "lupa_logo.png": "Logo of the studio",
+        "icons/sports/100m.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/swim-100m.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/dance.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/fencing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/javelin-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/high-jump.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/gymnastics.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/archery.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/escalation.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/parkour.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/cheese-rolling.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/buoy-racing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/treadmill-choregraphy.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/iron-toe.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/donuts-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/chess-boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/hopscotch.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/acrobatic-cup-and-ball.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/zipline-bow.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/ladder-race.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/aqua-jogging.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/mermaid-swimming.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/musical-fencing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/umbrella-fight.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/tree-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/jump-boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/slackline-gym.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/acrobatic-bow.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/arc-escalation.png": "Drawn by design/pictograms/generate_icons.py"
     }
 }

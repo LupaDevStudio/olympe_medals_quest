@@ -82,6 +82,8 @@ python design/image_generation/generate_images.py generate
 
 Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée. Les 14 icônes géométriques (flèches, plus, moins…) et les 16 drapeaux sont facultatifs, car les versions actuelles ne vieillissent pas. Ajoutez `--all` pour les refaire aussi.
 
+Les 30 icônes des sports ne viennent pas de ComfyUI : ce sont des poses des pictogrammes animés de `tools/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
+
 ### 4. L'installation dans le jeu
 
 ```bash
