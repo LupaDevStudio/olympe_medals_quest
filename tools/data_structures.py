@@ -1090,10 +1090,9 @@ class Sport():
     @ property
     def arena_image(self) -> str:
         """
-        Path of the image of the place of the event, empty if it does not exist yet.
+        Path of the image of the place of the event.
         """
-        path_image = PATH_BACKGROUNDS + f"arena_{self.arena}.jpg"
-        return path_image if os.path.exists(path_image) else ""
+        return get_background_path(f"arena_{self.arena}")
 
     @ property
     def category(self) -> int:

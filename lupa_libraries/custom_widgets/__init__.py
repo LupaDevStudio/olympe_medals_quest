@@ -26,6 +26,7 @@ from lupa_libraries.custom_widgets.pressed_buttons import (
 
 from lupa_libraries.custom_widgets.money_layout import MoneyLayout
 from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.pictogram import Pictogram
 from lupa_libraries.custom_widgets.olympe_widgets import (
     create_information_label,
     CharacterButtonWithIcon,

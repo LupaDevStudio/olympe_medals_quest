@@ -87,8 +87,9 @@ class CompetitionEventScreen(OlympeScreen):
     is_finished = BooleanProperty(False)
     has_next_event = BooleanProperty(True)
     sport_id: str | None = None
-    # Place of the event, displayed above the ranking if its image exists
-    arena_image = StringProperty()
+    # Place of the event, displayed above the ranking with the pictogram of the sport
+    arena_image = StringProperty(PATH_BACKGROUNDS + "stadium.jpg")
+    pictogram_id = StringProperty()
 
     def __init__(self, **kw):
         super().__init__(
@@ -143,6 +144,7 @@ class CompetitionEventScreen(OlympeScreen):
         self.is_finished = is_event_finished(GAME=self.GAME, sport_id=self.sport_id)
         self.sport_label = TEXT.sports[self.sport_id]["name"]
         self.arena_image = SPORTS[self.sport_id].arena_image
+        self.pictogram_id = self.sport_id
 
         number_rounds = len(self.GAME.fight_state[self.sport_id]["rounds"])
         self.has_next_event = any(

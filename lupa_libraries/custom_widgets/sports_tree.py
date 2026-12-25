@@ -49,6 +49,8 @@ from tools.olympe import (
     unlock_official_sport
 )
 from ._common import hide_widget
+from .olympe_panels import AutoLabel
+from .pictogram import Pictogram
 
 #################
 ### Constants ###
@@ -58,6 +60,7 @@ X_SPACING_SPORT_CARDS = 25
 Y_SPACING_SPORT_CARDS = 30
 X_SIZE_SPORT_CARD = 200
 Y_SIZE_SPORT_CARD = 120
+PICTOGRAM_HEIGHT = 200
 
 #################
 ### Functions ###
@@ -250,9 +253,17 @@ class SportCard(RelativeLayout):
             list_lines.append(TEXT.sports_menu["progress"].replace(
                 "[PROGRESS]", str(int(self.research_progress * 100))))
 
-        self.get_current_screen().create_message_popup(
+        self.get_current_screen().create_content_popup(
             title=TEXT.sports[self.sport_id]["name"],
-            text="\n\n".join(list_lines))
+            list_widgets=[
+                Pictogram(
+                    sport_id=self.sport_id,
+                    size_hint=(1, None),
+                    height=PICTOGRAM_HEIGHT * self.font_ratio,
+                    font_ratio=self.font_ratio),
+                AutoLabel(text="\n\n".join(list_lines), font_ratio=self.font_ratio)],
+            popup_height=0.75,
+            confirm_button_text=TEXT.popup["close"])
 
 
 class SportCardLink(Widget):

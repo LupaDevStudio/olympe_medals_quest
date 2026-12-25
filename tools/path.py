@@ -113,7 +113,7 @@ def get_background_path(background: str) -> str:
     str
         Path of the image.
     """
-    for name in (background, CLOSEST_BACKGROUNDS.get(background, background)):
+    for name in (background, CLOSEST_BACKGROUNDS.get(background, "stadium")):
         for extension in (".jpg", ".png"):
             path = PATH_BACKGROUNDS + name + extension
             if os.path.exists(path):
