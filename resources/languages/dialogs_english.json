@@ -2766,8 +2766,32 @@
         },
         {
             "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Retroactively? Meaning?",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "You have worked on every one of your birthdays since you arrived. With overtime and late payment interest, that makes 20,000 dollars. I sent the bill to the FIGHT committee.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "And they paid?!",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Article 58. Nobody ever reads article 58.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
             "expression": "happy",
-            "text": "Narcisse... That's really kind.",
+            "text": "Then it goes into the team's funds. That's really kind, Narcisse.",
             "background": "canteen_birthday"
         },
         {
@@ -2803,13 +2827,43 @@
         {
             "character": "diana",
             "expression": "happy",
-            "text": "It used to be just the two of us, with a candle stuck in a failed bowl. This year, we had to add chairs!",
+            "text": "Of course! And you haven't opened my present yet! Careful, it's fragile. Well, it used to be.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "But... it's our bowl! The failed bowl! I thought it had been smashed in the flood!",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Into eleven pieces. I kept them all. And I stitched it back together, with glue and golden paint. It was my very first patient!",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "The operation took three nights. It will keep some scars, but it's out of danger!",
             "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(They had to add chairs. I think it's the best present anyone has ever given me.)",
+            "text": "It's far more beautiful than before, Diana.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "It used to be just the two of us on your birthday, with a candle stuck in it. I put the candle back. But this year, we had to add chairs!",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Eleven pieces glued back together, and extra chairs. I think it's the best birthday of my life.)",
             "background": "canteen_birthday"
         },
         {
@@ -5028,12 +5082,6 @@
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Me too. I mean... I love you too, Ariane.",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "For a long time, I think. I was only missing a good journalist to find it out.",
             "background": "fight_night"
         }
     ],

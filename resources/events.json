@@ -391,7 +391,9 @@
                     "theresa"
                 ]
             },
-            "effects": {}
+            "effects": {
+                "money": 20000
+            }
         },
         "narcisse_sponsors": {
             "year": 12,

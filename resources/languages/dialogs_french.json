@@ -2766,8 +2766,32 @@
         },
         {
             "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Rétroactif ? C'est-à-dire ?",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Tu as travaillé à chacun de tes anniversaires depuis ton arrivée. Avec les majorations et les intérêts de retard, cela fait 20 000 dollars. J'ai envoyé la facture au comité du FIGHT.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et ils ont payé ?!",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Article 58. Personne ne lit jamais l'article 58.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
             "expression": "happy",
-            "text": "Narcisse... C'est vraiment gentil.",
+            "text": "Alors, ce sera pour la caisse de l'équipe. C'est vraiment gentil, Narcisse.",
             "background": "canteen_birthday"
         },
         {
@@ -2803,13 +2827,43 @@
         {
             "character": "diana",
             "expression": "happy",
-            "text": "Avant, on le fêtait à deux, avec une bougie plantée dans un bol raté. Cette année, il a fallu rajouter des chaises !",
+            "text": "Bien sûr ! Et tu n'as pas encore ouvert mon cadeau ! Attention, c'est fragile. Enfin, ça l'a été.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Mais... c'est notre bol ! Le bol raté ! Je croyais qu'il s'était brisé dans l'inondation !",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "En onze morceaux. Je les ai tous gardés. Et je l'ai recousu, à la colle et à la peinture dorée. C'était mon tout premier patient !",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "L'opération a duré trois nuits. Il gardera des cicatrices, mais il est tiré d'affaire !",
             "background": "canteen_birthday"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Il a fallu rajouter des chaises. Je crois que c'est le plus beau cadeau que l'on m'ait jamais fait.)",
+            "text": "Il est bien plus beau qu'avant, Diane.",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Avant, on fêtait ton anniversaire à deux, avec une bougie plantée dedans. J'ai remis la bougie. Mais cette année, il a fallu rajouter des chaises !",
+            "background": "canteen_birthday"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Onze morceaux recollés, et des chaises en plus. Je crois que c'est le plus bel anniversaire de ma vie.)",
             "background": "canteen_birthday"
         },
         {
@@ -5028,12 +5082,6 @@
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Moi aussi. Enfin... Je vous aime aussi, Ariane.",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Depuis longtemps, je crois. Il me manquait seulement une bonne journaliste pour le découvrir.",
             "background": "fight_night"
         }
     ],

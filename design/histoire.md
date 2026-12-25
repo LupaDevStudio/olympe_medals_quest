@@ -65,7 +65,7 @@ Midas et Daphnée tentent un mauvais coup à chaque rencontre, et l'équipe le r
 
 ## L'anniversaire de Phil (année 11)
 
-Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une clause de contrat de Narcisse, une plante verte d'Hector assez haute pour deux. Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
+Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 $, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « mon tout premier patient ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
 
 ## Acte IV : les vrais sports
 
@@ -79,7 +79,7 @@ Une médaille d'argent ou de bronze y fait déjà pleurer Hector, qui accuse une
 
 Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 
-**Fin d'Ariane, « Intégrité récompensée »**. Conditions : avoir entendu la proposition de Narcisse, ne jamais avoir mené d'activité secrète, ne jamais s'être retrouvé sans athlète, et avoir porté la salle de presse au niveau 3. Ariane remercie Phil d'avoir gagné honnêtement, puis lui avoue qu'elle l'aime. Il l'aime aussi, il lui manquait « seulement une bonne journaliste pour le découvrir ». L'image finale les montre enlacés.
+**Fin d'Ariane, « Intégrité récompensée »**. Conditions : avoir entendu la proposition de Narcisse, ne jamais avoir mené d'activité secrète, ne jamais s'être retrouvé sans athlète, et avoir porté la salle de presse au niveau 3. Ariane remercie Phil d'avoir gagné honnêtement, puis lui avoue qu'elle l'aime. Il l'aime aussi. L'image finale les montre enlacés.
 
 **Fin d'Olympe, « Rêver à deux »**. C'est la fin obtenue dans tous les autres cas. Olympe raconte son enfance à Stygia : refusée comme entraîneuse à treize puis à seize ans, elle est partie pour Elysia et en est devenue présidente. Elle demande à Phil s'il souhaite partager « d'autres rêves » avec elle. Il met un moment à comprendre, puis accepte. Elle a déjà les plans de leur maison : un atelier pour ses vases, et aucun escalier.
 
@@ -98,16 +98,3 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 - **La famille** : le lien entre Phil et Diane, puis celle que forme l'équipe.
 - **L'intégrité ou l'efficacité** : le duel entre Ariane et Narcisse, arbitré par le joueur.
 - **La satire du sport** : sponsors parodiques, disciplines grotesques, politique spectacle.
-
-## Idées de nouvelles scènes
-
-1. **Le remords** : si le joueur a triché, Olympe y fait allusion dans sa fin. Aujourd'hui, elle n'en dit rien.
-2. **Le cousin en chair et en os** : le cousin d'Hector débarque à Elysia. Il est adorable, et c'est lui qui est jaloux d'Hector depuis l'enfance.
-3. **Le stage de Cassie** : la petite-fille d'Atlas passe une semaine avec l'équipe et invente un sport par heure. Le joueur en choisit un, qui avance dans les négociations.
-4. **Gatho a disparu** : toute l'île cherche le chat de Thérèse. Il dort au pavillon des médailles, sur la seule médaille éclairée.
-5. **Les élections** : Olympe se représente, et son seul adversaire est une chèvre qui monte dans les sondages. Narcisse dirige les deux campagnes.
-6. **Le contrôle antidopage** : l'inspecteur du FIGHT, un vrai cette fois, analyse une potion de Diane. L'équipe le prend pour Midas et lui tire la moustache.
-7. **La grève des athlètes** : ils réclament des serviettes propres et moins de discours d'Olympe. Hector doit négocier et fond en larmes avec eux.
-8. **Simon parle** : bloqué dans un ascenseur avec Phil, Simon prononce plus de dix phrases. Il écrit de la poésie.
-9. **Yolande** : la rivale de Thérèse ouvre un restaurant en face de la cantine. Avec des raisins secs partout.
-10. **Le doute de Daphnée** : après le gâteau, une enveloppe anonyme prévient Phil du prochain coup de Midas. L'écriture ressemble beaucoup à celle d'un certain mémoire.
