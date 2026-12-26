@@ -719,7 +719,10 @@
             "trimester": 2,
             "order": 2,
             "conditions": {
-                "available_sport_category": 2,
+                "min_number_sports_category": [
+                    1,
+                    3
+                ],
                 "seen_dialog": "olympe_sports_research"
             },
             "effects": {

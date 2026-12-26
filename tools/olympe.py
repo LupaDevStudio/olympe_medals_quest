@@ -952,11 +952,10 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = any(
                 SPORTS[medal.sport_id].category == value[0] and medal.type_medal in value[1]
                 for medal in GAME.medals)
-        elif key == "available_sport_category":
-            # All the requirements of at least one sport are unlocked
-            is_satisfied = any(
-                sport.category == value and set(sport.requirements) <= set(GAME.unlocked_sports)
-                for sport in SPORTS.values())
+        elif key == "min_number_sports_category":
+            is_satisfied = sum(
+                SPORTS[sport_id].category == value[0]
+                for sport_id in GAME.unlocked_sports) >= value[1]
         elif key == "without_cheating":
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":

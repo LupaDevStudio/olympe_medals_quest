@@ -98,12 +98,7 @@ def get_sport_state(sport_id):
     elif unlocking_progress > 0:
         return "in_research"
     else:
-        # List the requirements
-        requirements = SPORTS[sport_id].requirements
-        for requirement in requirements:
-            if requirement not in SHARED_DATA.GAME.sports_unlocking_progress or SHARED_DATA.GAME.sports_unlocking_progress[requirement] < 1:
-                return "unknown"
-        return "locked"
+        return "locked" if SHARED_DATA.GAME.is_sport_available(sport_id=sport_id) else "unknown"
 
 ###############
 ### Classes ###

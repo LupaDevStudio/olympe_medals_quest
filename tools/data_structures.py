@@ -283,6 +283,8 @@ TIME_NUMBER_TRIMESTERS_LOBBYING = {
 }
 # Room needed to unlock the official sports, that do not require any lobbying
 ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
+# Dialog introducing the sports of the second category
+DIALOG_SPORTS_CATEGORY_2 = "narcisse_sports_2"
 
 ### Ages ###
 
@@ -2164,6 +2166,15 @@ class Game():
         return [
             self.get_athlete_from_id(athlete_id=athlete_id)
             for athlete_id in self.fight_results.get(sport_id, [])]
+
+    def is_sport_available(self, sport_id: str) -> bool:
+        """
+        Check that a sport can be chosen: it has been introduced, and its requirements are unlocked.
+        """
+        sport: Sport = SPORTS[sport_id]
+        if sport.category == 2 and DIALOG_SPORTS_CATEGORY_2 not in self.seen_dialogs:
+            return False
+        return set(sport.requirements) <= set(self.unlocked_sports)
 
     def can_unlock_official_sports(self) -> bool:
         return self.get_room_level(room_id=ROOM_SPORTS_CATEGORY_3) > 0

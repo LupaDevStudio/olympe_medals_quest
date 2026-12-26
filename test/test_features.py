@@ -767,6 +767,29 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(len(game.objectives), 3)
         self.assertIn("objectives", game.pending_tutorials)
 
+    def test_sports_of_level_2_wait_for_their_dialog(self):
+        game = prepare_game(number_athletes=1, year=5)
+        game.seen_dialogs.append("olympe_sports_research")
+        sport_id = next(sport_id for sport_id in SPORTS if SPORTS[sport_id].category == 2)
+        requirements = SPORTS[sport_id].requirements
+        third_sport_id = next(
+            other_id for other_id in SPORTS
+            if SPORTS[other_id].category == 1 and other_id not in requirements)
+        self.assertTrue(game.is_sport_available(sport_id=third_sport_id))
+
+        # Two sports are enough for the requirements, but not for the dialog
+        game.sports_unlocking_progress = dict.fromkeys(requirements, 1)
+        update_notifications(GAME=game)
+        self.assertNotIn("narcisse_sports_2", game.notifications_list)
+        self.assertFalse(game.is_sport_available(sport_id=sport_id))
+
+        game.sports_unlocking_progress[third_sport_id] = 1
+        update_notifications(GAME=game)
+        self.assertIn("narcisse_sports_2", game.notifications_list)
+        self.assertFalse(game.is_sport_available(sport_id=sport_id))
+        finish_dialog(GAME=game, dialog_code="narcisse_sports_2")
+        self.assertTrue(game.is_sport_available(sport_id=sport_id))
+
     def test_templates_are_introduced_by_simon(self):
         game = prepare_game(number_athletes=1, year=5)
         game.unlocked_characters.append("simon")
