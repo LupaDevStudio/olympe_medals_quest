@@ -273,6 +273,9 @@ def update_objectives(GAME: Game) -> None:
     """
     if GAME.year < YEAR_BEGIN_OBJECTIVES:
         return
+    # The first missions come after the trimester when the second sport and the recruits arrive
+    if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
+        return
 
     for objective in GAME.objectives:
         if objective["done"] or get_goal_progress(

@@ -726,6 +726,8 @@ class TestPlannings(unittest.TestCase):
         self.assertLess(
             game.notifications_list.index("narcisse_first_sport"),
             game.notifications_list.index("hector_recruit"))
+        # The sport just accepted must not look like a mission which is not accomplished
+        self.assertEqual(game.objectives, [])
         finish_dialog(GAME=game, dialog_code="hector_recruit")
         recruits = game.recrutable_athletes[-3:]
         self.assertEqual(sum(sport_id in athlete.sports for athlete in recruits[1:]), 2)
@@ -736,6 +738,8 @@ class TestPlannings(unittest.TestCase):
         game.sports_unlocking_progress[third_sport_id] = 0.001
         launch_new_phase(GAME=game)
         self.assertNotIn(third_sport_id, game.unlocked_sports)
+        self.assertEqual(len(game.objectives), 3)
+        self.assertIn("objectives", game.pending_tutorials)
 
     def test_templates_are_introduced_by_simon(self):
         game = prepare_game(number_athletes=1, year=5)
