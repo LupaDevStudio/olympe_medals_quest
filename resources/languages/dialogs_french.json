@@ -1634,6 +1634,92 @@
             "background": "sports_complex"
         }
     ],
+    "simon_first_rooms": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Un sandwich sur le banc de musculation. Deux yaourts dans un casier. Et une paire de chaussettes qui sèche sur notre unique ballon.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Simon, où est-ce que l'équipe mange, d'habitude ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Debout.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Et pour se reposer, ou discuter un peu entre deux entraînements ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Debout aussi. Mais moins longtemps.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "angry",
+            "text": "Debout ?! C'est indigne d'une grande nation sportive ! Il nous faut une cantine ! Je connais justement la meilleure cuisinière d'Elysia : son gratin a fait pleurer deux ambassadeurs !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Un vrai repas chaud, tous les midis... Tout le monde serait bien moins fatigué.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Pendant qu'j'y suis, j'peux monter une salle polyvalente. Quatre murs, des chaises. Chacun y r'file ses astuces, et tout l'monde progresse plus vite.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "C'est une excellente idée ! Et sinon, à quoi servirait-elle ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "À tout. C'est l'principe.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Une cantine et une salle polyvalente, c'est acté ! Je te laisse choisir par laquelle commencer, Phil. Et la financer, bien sûr !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(« Bien sûr »... Je me disais aussi que c'était trop simple.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Excusez-moi... Quelqu'un aurait-il vu mon sandwich ? Je l'avais posé sur le banc de musculation.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "L'était bon.",
+            "background": "sports_complex"
+        }
+    ],
     "hector_salary_augmentation": [
         {
             "character": "hector",

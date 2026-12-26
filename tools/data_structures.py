@@ -312,6 +312,8 @@ YEAR_BEGIN_SUBSIDY = 5
 # Dialogs to see before being able to build the rooms
 DIALOGS_UNLOCKING_ROOMS = {
     "sports_complex": "simon_sports_complex",
+    "canteen": "simon_first_rooms",
+    "polyvalente_room": "simon_first_rooms",
     "hospital": "diana_hospital",
     "massage_room": "diana_massages",
     "cryotherapy_room": "diana_massages",

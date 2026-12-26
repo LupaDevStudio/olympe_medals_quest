@@ -280,6 +280,15 @@
                 ]
             }
         },
+        "simon_first_rooms": {
+            "year": 5,
+            "trimester": 4,
+            "order": 1,
+            "conditions": {
+                "seen_dialog": "ariane_interviews"
+            },
+            "effects": {}
+        },
         "hector_salary_augmentation": {
             "year": 6,
             "trimester": 1,

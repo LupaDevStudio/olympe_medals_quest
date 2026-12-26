@@ -804,6 +804,20 @@ class TestPlannings(unittest.TestCase):
         self.assertIn("planning_templates", game.unlocked_modes)
         self.assertIn("templates", game.pending_tutorials)
 
+    def test_first_rooms_are_introduced_by_simon(self):
+        game = prepare_game(number_athletes=1, year=5)
+        game.trimester = 3
+        game.seen_dialogs.append("ariane_interviews")
+        update_notifications(GAME=game)
+        self.assertNotIn("simon_first_rooms", game.notifications_list)
+        self.assertEqual(list(game.available_rooms), ["conference_room"])
+        game.trimester = 4
+        update_notifications(GAME=game)
+        self.assertIn("simon_first_rooms", game.notifications_list)
+        finish_dialog(GAME=game, dialog_code="simon_first_rooms")
+        self.assertEqual(
+            set(game.available_rooms), {"conference_room", "canteen", "polyvalente_room"})
+
     def test_templates_wait_for_their_activities(self):
         game = prepare_game()
         self.assertIn("interview", get_unlocked_templates(GAME=game))

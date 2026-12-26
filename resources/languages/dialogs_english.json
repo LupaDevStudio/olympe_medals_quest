@@ -1634,6 +1634,92 @@
             "background": "sports_complex"
         }
     ],
+    "simon_first_rooms": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(A sandwich on the weight bench. Two yoghurts in a locker. And a pair of socks drying on our only ball.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Simon, where does the team usually eat?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Standin' up.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "And to rest, or have a chat between two training sessions?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Standin' up too. But not for as long.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "angry",
+            "text": "Standing up?! That's unworthy of a great sporting nation! We need a canteen! I happen to know the best cook in Elysia: her gratin made two ambassadors cry!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "A proper hot meal, every day... Everyone would be a lot less tired.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "While I'm at it, I can put up a multi-purpose room. Four walls, some chairs. Folks swap tips in there, and everyone improves faster.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "That's an excellent idea! And what else would it be for?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Everythin'. That's the point.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "A canteen and a multi-purpose room, it's settled! I'll let you choose which one to start with, Phil. And pay for it, of course!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(\"Of course\"... I knew it was too easy.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Excuse me... Has anyone seen my sandwich? I'd left it on the weight bench.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "It was good.",
+            "background": "sports_complex"
+        }
+    ],
     "hector_salary_augmentation": [
         {
             "character": "hector",

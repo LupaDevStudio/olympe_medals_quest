@@ -44,6 +44,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Il promet de faire au plus vite, d'ici le prochain FIGHT, et revient au bout de trois mois avec un deuxième sport accepté : une prouesse, obtenue en menaçant le comité de rester.
 - Hector annonce alors les premières recrues, dont certaines pratiquent déjà ce nouveau sport.
 - **Ariane** a démissionné de son poste prestigieux, impressionnée par la performance de l'île. Elle veut une tour de presse et explique l'importance de la réputation.
+- L'équipe mange et se repose debout, entre deux machines. **Simon** et Olympe proposent à Phil d'ouvrir une cantine et une salle polyvalente. Hector cherche encore son sandwich.
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
 - Les athlètes réclament des augmentations, vieillissent, et participent à des compétitions nationales, continentales et mondiales.
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
