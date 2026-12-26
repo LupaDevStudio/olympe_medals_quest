@@ -132,7 +132,8 @@
         "todo_offers": "Sponsor offers",
         "todo_offers_help": "@ contract(s) to sign",
         "todo_money": "Budget in the red",
-        "todo_money_help": "The planned expenses exceed your means"
+        "todo_money_help": "The planned expenses exceed your means",
+        "choose_sport": "Choose a sport"
     },
     "sports_complex": {
         "sports_category": "Category [CATEGORY] sports",
@@ -903,7 +904,7 @@
         },
         "research": {
             "title": "Researching new sports",
-            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. The first one will be accepted from the next quarter. The next ones will take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
+            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
         },
         "transfer": {
             "title": "Level 2 sports",
@@ -1028,6 +1029,10 @@
         "no_athlete": {
             "title": "Empty team",
             "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
+        },
+        "choose_sport": {
+            "title": "Choose a sport",
+            "text": "Narcisse is waiting for your decision! Before going to the next quarter, choose in the Sports menu the one he has to get accepted at the FIGHT."
         }
     },
     "injuries": {

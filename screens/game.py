@@ -60,7 +60,8 @@ from tools.graphics import (
 )
 from tools.navigation import (
     get_character_name,
-    get_tasks
+    get_tasks,
+    must_choose_sport
 )
 from tools.olympe import (
     generate_and_add_first_athlete,
@@ -168,6 +169,9 @@ class GameScreen(OlympeScreen):
         elif self.GAME.dilemma != {}:
             self.next_step = "dilemma"
             label = self.my_text["solve_dilemma"]
+        elif must_choose_sport(GAME=self.GAME):
+            self.next_step = "choose_sport"
+            label = self.my_text["choose_sport"]
         elif self.main_action == "plan":
             self.next_step = "plan"
             label = self.my_text["plan"]
@@ -340,6 +344,8 @@ class GameScreen(OlympeScreen):
             self.launch_dilemma()
         elif self.next_step == "plan":
             self.go_to_next_screen(screen_name="planification")
+        elif self.next_step == "choose_sport":
+            self.go_to_next_screen(screen_name="sports_menu")
         else:
             self.go_to_next_screen(screen_name="competition_" + self.next_step)
 

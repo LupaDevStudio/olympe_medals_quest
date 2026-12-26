@@ -198,10 +198,21 @@
                 ]
             }
         },
-        "hector_recruit": {
+        "narcisse_first_sport": {
             "year": 5,
             "trimester": 1,
             "order": 1,
+            "conditions": {
+                "min_number_sports": 2,
+                "max_year": 5,
+                "seen_dialog": "olympe_sports_research"
+            },
+            "effects": {}
+        },
+        "hector_recruit": {
+            "year": 5,
+            "trimester": 1,
+            "order": 2,
             "conditions": {
                 "min_number_sports": 2
             },

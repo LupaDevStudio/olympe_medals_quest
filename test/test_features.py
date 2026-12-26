@@ -73,6 +73,7 @@ from tools.goals import (
 )
 from tools.navigation import (
     get_navigation_menus,
+    must_choose_sport,
     get_tasks
 )
 from tools.olympe import (
@@ -702,14 +703,20 @@ class TestPlannings(unittest.TestCase):
         game.seen_dialogs.append("olympe_sports_research")
         launch_new_phase(GAME=game)
         self.assertEqual((game.year, game.trimester), (5, 1))
-        # The recruits wait for the choice of a second sport
+        # The recruits wait for the choice of a second sport, which is mandatory
+        self.assertTrue(must_choose_sport(GAME=game))
+        self.assertNotIn("narcisse_first_sport", game.notifications_list)
         self.assertNotIn("hector_recruit", game.notifications_list)
         sport_id = next(
             sport_id for sport_id in SPORTS if sport_id not in game.unlocked_sports)
         game.sports_unlocking_progress[sport_id] = 0.001
+        self.assertFalse(must_choose_sport(GAME=game))
         launch_new_phase(GAME=game)
         self.assertEqual(game.unlocked_sports, [game.first_sport, sport_id])
-        self.assertIn("hector_recruit", game.notifications_list)
+        self.assertFalse(must_choose_sport(GAME=game))
+        self.assertLess(
+            game.notifications_list.index("narcisse_first_sport"),
+            game.notifications_list.index("hector_recruit"))
         finish_dialog(GAME=game, dialog_code="hector_recruit")
         recruits = game.recrutable_athletes[-3:]
         self.assertEqual(sum(sport_id in athlete.sports for athlete in recruits[1:]), 2)

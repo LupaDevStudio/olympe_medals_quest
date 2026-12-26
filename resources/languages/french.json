@@ -132,7 +132,8 @@
         "todo_offers": "Offres des sponsors",
         "todo_offers_help": "@ contrat(s) à signer",
         "todo_money": "Budget dans le rouge",
-        "todo_money_help": "Les dépenses prévues dépassent vos moyens"
+        "todo_money_help": "Les dépenses prévues dépassent vos moyens",
+        "choose_sport": "Choisir un sport"
     },
     "sports_complex": {
         "sports_category": "Sports de catégorie [CATEGORY]",
@@ -903,7 +904,7 @@
         },
         "research": {
             "title": "Rechercher de nouveaux sports",
-            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Le premier sera accepté dès le prochain trimestre. Les suivants demanderont environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être recherché à la fois, et changer de sport fait perdre l'avancement en cours."
+            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Ces négociations durent environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être recherché à la fois, et changer de sport fait perdre l'avancement en cours."
         },
         "transfer": {
             "title": "Sports de niveau 2",
@@ -1028,6 +1029,10 @@
         "no_athlete": {
             "title": "Équipe vide",
             "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
+        },
+        "choose_sport": {
+            "title": "Choisissez un sport",
+            "text": "Narcisse attend votre décision ! Avant de passer au prochain trimestre, choisissez dans le menu Sports celui qu'il doit faire accepter au FIGHT."
         }
     },
     "injuries": {

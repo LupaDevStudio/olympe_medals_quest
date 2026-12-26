@@ -1299,25 +1299,99 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Narcisse will put pressure on the press and on the committee, and you will choose the sport to defend! Choose wisely: your next athletes will have to specialise in it. Narcisse, how long will you need?",
+            "text": "Narcisse will put pressure on the press and on the committee, and you will choose the sport to defend! Choose wisely: your next athletes will have to specialise in it. Narcisse, will you manage it before the next edition?",
             "background": "office"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "For the first one, three months. The committee is still weeping with emotion over your medal. For the next ones, count on three years. And an unlimited budget.",
+            "text": "I will be as quick as possible, Madam President. It should be feasible by the next FIGHT. It will all depend on the budget.",
             "background": "office"
         },
         {
             "character": "olympe",
             "expression": "surprised",
-            "text": "Uh! Unlimited up to how much?",
+            "text": "Uh... What kind of budget?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Unlimited.",
             "background": "office"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "We'll talk about it later, Narcisse! I'll leave you with Phil, I'm off to tell Hector the good news. He'll be so happy!",
+            "background": "office"
+        }
+    ],
+    "narcisse_first_sport": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Phil, Madam President, please sit down. What I am about to announce deserves silence.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "You're back already, Narcisse? The committee refused, is that it?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Refused? The committee has just officially accepted [THE_LAST_SPORT] at the FIGHT. In a single quarter.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "In three months?! But we still had more than three years left!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "A remarkable feat. The previous record was two years, and the lawyer never recovered from it.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "That's wonderful, Narcisse! How did you do it?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "I was charming for eleven weeks.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "And the twelfth?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "I threatened to stay.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Don't get used to it. They have changed the lock. For the next sport, count on three years instead.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(A second sport! Now all we need is someone to practise it.)",
             "background": "office"
         }
     ],
@@ -1343,13 +1417,13 @@
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Anyway, some athletes showed up this morning. They want to join our team! Of their own free will! I checked twice. Our medal impressed them, and some of them even practise [THE_LAST_SPORT]!",
+            "text": "Anyway, some athletes showed up this morning. They want to join our team! Of their own free will! I checked twice. And thanks to Narcisse, we can even recruit athletes who practise [THE_LAST_SPORT]!",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "The very sport Narcisse has just had accepted? But that's excellent news!",
+            "text": "Specialists of our new sport? But that's excellent news!",
             "background": "sports_complex"
         },
         {

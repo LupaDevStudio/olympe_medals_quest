@@ -41,8 +41,8 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 ## Acte II : l'équipe se construit (années 5 à 9)
 
 - Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
-- **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Le comité, encore ému, en accepte un deuxième en trois mois.
-- Les premières recrues se présentent alors, et certaines pratiquent déjà ce nouveau sport.
+- **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Il promet de faire au plus vite, d'ici le prochain FIGHT, et revient au bout de trois mois avec un deuxième sport accepté : une prouesse, obtenue en menaçant le comité de rester.
+- Hector annonce alors les premières recrues, dont certaines pratiquent déjà ce nouveau sport.
 - **Ariane** a démissionné de son poste prestigieux, impressionnée par la performance de l'île. Elle veut une tour de presse et explique l'importance de la réputation.
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
 - Les athlètes réclament des augmentations, vieillissent, et participent à des compétitions nationales, continentales et mondiales.

@@ -48,6 +48,7 @@ from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
     Athlete
 )
+from tools.navigation import must_choose_sport
 from tools.olympe import (
     launch_new_phase
 )
@@ -278,6 +279,13 @@ class PlanificationScreen(OlympeScreen):
         return list_warnings
 
     def ask_validate_planning(self):
+        # This screen can also be opened with the shortcuts
+        if must_choose_sport(GAME=self.GAME):
+            self.create_message_popup(
+                code="choose_sport",
+                confirm_function=partial(self.go_to_next_screen, screen_name="sports_menu"))
+            return
+
         # The team cannot get into debt to pay the activities
         price_activities = sum(
             athlete.get_trimester_price_activities() for athlete in self.GAME.team)
