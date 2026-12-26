@@ -42,6 +42,7 @@ from tools.graphics import (
 from tools.path import (
     PATH_TEXT_FONT
 )
+from tools.sounds import play_effect
 
 ###############
 ### Classes ###
@@ -74,6 +75,7 @@ class StackCard(ButtonBehavior, BoxLayout):
 
     def on_release(self):
         if self.release_function is not None:
+            play_effect("click")
             self.release_function()
 
 
@@ -101,6 +103,7 @@ class TaskCard(ButtonBehavior, BoxLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
+        play_effect("click")
         self.release_function()
 
 
@@ -206,6 +209,7 @@ class NavigationItem(ButtonBehavior, RelativeLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
+        play_effect("click")
         self.release_function()
 
 

@@ -55,6 +55,7 @@ from tools.olympe import (
     get_activity_effects_text,
     get_activity_name_or_description
 )
+from tools.sounds import play_effect
 from lupa_libraries.custom_widgets import (
     OlympeCard,
     SeparationLine,
@@ -106,6 +107,9 @@ class OlympePopup(Popup):
             line_width=LARGE_LINE_WIDTH
         )
         self.ids.popup_layout.add_widget(buttons_separation_line)
+
+    def on_open(self) -> None:
+        play_effect("popup")
 
     def press_back(self) -> None:
         """

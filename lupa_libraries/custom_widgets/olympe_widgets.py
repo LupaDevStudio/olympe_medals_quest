@@ -63,6 +63,7 @@ from tools.path import (
     PATH_ICONS,
     PATH_CHARACTERS_IMAGES
 )
+from tools.sounds import play_effect
 
 #################
 ### Constants ###
@@ -183,6 +184,7 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
             self.stop_icon_flashing()
+            play_effect("click")
             self.release_function()
 
 
@@ -303,6 +305,7 @@ class SportLabelButton(ButtonBehavior, RelativeLayout):
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y):
+            play_effect("click")
             self.release_function()
 
 

@@ -14,6 +14,7 @@ from typing import Literal
 
 ### Kivy imports ###
 
+from kivy.clock import Clock
 from kivy.core.audio import SoundLoader, Sound
 
 ### Local imports ###
@@ -180,6 +181,103 @@ class DynamicMusicMixer(MusicMixer):
         # Remove executed instruction
         for el in pop_list:
             self.instructions.remove(el)
+
+
+class CrossfadeMusicMixer(DynamicMusicMixer):
+    """
+    Class to play musics, the previous one becoming quieter while the new one begins.
+    """
+
+    def __init__(self, dict_music: dict[str, Sound], volume: float, duration: float = 1.2):
+        """
+        Parameters
+        ----------
+        dict_music : dict[str, Sound]
+            Musics already loaded.
+        volume : float
+            Volume chosen by the user.
+        duration : float, optional (default is 1.2)
+            Duration of the transition between two musics, in seconds.
+        """
+        super().__init__(dict_music, volume)
+        self.duration = duration
+        self.current_music = ""
+        self.current_volume = volume
+        # Part of the volume of each music being played, between 0 and 1
+        self.levels: dict[str, float] = {}
+
+    def play(self, name: str, loop: bool = False) -> None:
+        """
+        Go gradually to another music, nothing changes if it is already played.
+
+        Parameters
+        ----------
+        name : str
+            Name of the music.
+        loop : bool, optional (default is False)
+            Whether the music begins again at its end.
+        """
+        music = self.musics.get(name)
+        if music is None:
+            return
+        if name != self.current_music or music.state != "play":
+            # The first music begins immediately
+            is_silent = all(level == 0 for level in self.levels.values())
+            self.current_music = name
+            self.levels.setdefault(name, 1. if is_silent else 0.)
+            self.update_volumes()
+            if music.state != "play":
+                music.play()
+            Clock.unschedule(self.update_transition)
+            Clock.schedule_interval(self.update_transition, 1 / FPS)
+        music.loop = loop
+
+    def update_transition(self, delay: float) -> bool:
+        """
+        Update the levels of the musics, until the end of the transition.
+
+        Parameters
+        ----------
+        delay : float
+            Time since the last update.
+
+        Returns
+        -------
+        bool
+            Whether the transition must continue.
+        """
+        # A slow frame must not cut the transition
+        change = min(delay, 0.1) / self.duration
+        for name in list(self.levels):
+            if name == self.current_music:
+                self.levels[name] = min(1, self.levels[name] + change)
+            else:
+                self.levels[name] -= change
+                if self.levels[name] <= 0:
+                    self.musics[name].stop()
+                    del self.levels[name]
+        self.update_volumes()
+        return self.levels != {self.current_music: 1}
+
+    def update_volumes(self) -> None:
+        for name, level in self.levels.items():
+            self.musics[name].volume = self.current_volume * level
+
+    def change_volume(self, new_volume: float) -> None:
+        self.current_volume = new_volume
+        self.update_volumes()
+
+    def is_playing(self, name: str) -> bool:
+        """
+        Check whether a music is the current one, and not only finishing.
+        """
+        return self.current_music == name and self.musics[name].state == "play"
+
+    def stop(self) -> None:
+        Clock.unschedule(self.update_transition)
+        super().stop()
+        self.levels = {}
+        self.current_music = ""
 
 
 class SoundMixer:

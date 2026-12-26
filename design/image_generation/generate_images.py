@@ -410,13 +410,13 @@ class ComfyUI():
                     f"{message[1].get('exception_message')}")
         raise SystemExit("ComfyUI did not return any image.")
 
-    def get_missing_elements(self) -> list[str]:
+    def get_missing_elements(self, folder: Path = WORKFLOWS_FOLDER) -> list[str]:
         """
         Get the nodes and the models used by the workflows which are not installed.
         """
         nodes = json.loads(self.request("/object_info"))
         missing: list[str] = []
-        for path in sorted(WORKFLOWS_FOLDER.glob("*.json")):
+        for path in sorted(folder.glob("*.json")):
             for node in load_json(path).values():
                 class_type = node["class_type"]
                 if class_type not in nodes:
@@ -975,24 +975,24 @@ def create_sheet(images: dict[str, dict], path: Path) -> None:
         print(f"Sheet saved in {page_path}")
 
 
-def print_models() -> None:
+def print_models(path: Path = FOLDER / "models.json") -> None:
     """
     Print the models to download and their folder in ComfyUI.
     """
-    models = load_json(FOLDER / "models.json")
+    models = load_json(path)
     for model in models:
         print(f"models/{model['file']}  ({model['size_gb']} GB, {model['license']})")
         print(f"    {model['url']}")
     print(f"Total: {sum(model['size_gb'] for model in models):.0f} GB")
 
 
-def download_models(comfy_folder: Path) -> None:
+def download_models(comfy_folder: Path, models_path: Path = FOLDER / "models.json") -> None:
     """
     Download the missing models in the folder of ComfyUI.
     """
     if not (comfy_folder / "models").is_dir():
         raise SystemExit(f"There is no folder models in {comfy_folder}.")
-    for model in load_json(FOLDER / "models.json"):
+    for model in load_json(models_path):
         path = comfy_folder / "models" / model["file"]
         if path.exists():
             print(f"Already there: {model['file']}")

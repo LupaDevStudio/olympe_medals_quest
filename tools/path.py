@@ -69,10 +69,16 @@ CLOSEST_BACKGROUNDS = {
     "olympe_ending": "medals",
     "sports_3_room": "stadium"
 }
+# Musics used while those of some scenes do not exist, the current one continues for the others
+CLOSEST_MUSICS = {
+    "olympe_ending": "olympe",
+    "ariane_ending": "ariane"
+}
 PATH_FLAGS_IMAGES = PATH_IMAGES + "flags/"
 
 PATH_FONTS = PATH_RESOURCES + "fonts/"
 PATH_SOUNDS = PATH_RESOURCES + "sounds/"
+PATH_SOUND_EFFECTS = PATH_SOUNDS + "effects/"
 PATH_MUSICS = PATH_RESOURCES + "musics/"
 PATH_COUNTRIES = PATH_RESOURCES + "countries.json"
 PATH_SPORTS_COMPLEX_DICT = PATH_RESOURCES + "sports_complex.json"

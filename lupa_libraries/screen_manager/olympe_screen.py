@@ -126,6 +126,8 @@ class OlympeScreen(ImprovedScreen):
             else:
                 top_bar.remove_widget(self.ids.title_icon)
                 
+            self.ids.back_arrow.effect = "back"
+
             # Display the back arrow or not
             if not SCREEN_BACK_ARROW in self.dict_type_screen:
                 top_bar.remove_widget(self.ids.back_arrow)

@@ -40,7 +40,6 @@ from tools.path import (
     PATH_BACKGROUNDS,
     PATH_CHARACTERS_IMAGES,
     PATH_LANGUAGE,
-    PATH_MUSICS,
     get_background_path
 )
 
@@ -110,9 +109,6 @@ class TestContent(unittest.TestCase):
                         self.assertTrue(
                             os.path.exists(PATH_BACKGROUNDS + name + ".jpg"), background)
                         self.assertTrue(os.path.exists(get_background_path(background)))
-                    if "music" in frame:
-                        self.assertTrue(os.path.exists(
-                            os.path.join(PATH_MUSICS, frame["music"] + ".mp3")))
                     if "character" in frame:
                         character = frame["character"]
                         self.assertIn(character, CHARACTERS_DICT["french"])

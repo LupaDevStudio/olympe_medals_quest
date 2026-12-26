@@ -24,7 +24,6 @@ from kivy.properties import (
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.animation import Animation, AnimationTransition
 from kivy.uix.widget import Widget
-from kivy.core.audio import SoundLoader
 
 ### Local imports ###
 
@@ -32,7 +31,7 @@ from tools.path import (
     PATH_TEXT_FONT,
     PATH_TITLE_FONT,
     PATH_BACKGROUNDS,
-    PATH_MUSICS
+    CLOSEST_MUSICS
 )
 from tools.graphics import (
     COLORS,
@@ -269,14 +268,6 @@ class DialogLayout(RelativeLayout):
         self.music_mixer = music_mixer
         self.voice_volume = voice_volume
 
-        # Load the required musics for the dialog
-        for dialog_dict in dialog_content_list:
-            if "music" in dialog_dict:
-                if dialog_dict["music"] not in music_mixer.musics:
-                    sound_to_add = SoundLoader.load(os.path.join(
-                        PATH_MUSICS, dialog_dict["music"] + ".mp3"))
-                    music_mixer.add_sound(sound_to_add, dialog_dict["music"])
-
         # Update the volume of the mixer
         SHAKE_SOUND_MIXER.change_volume(self.sound_mixer.volume)
 
@@ -403,6 +394,8 @@ class DialogLayout(RelativeLayout):
             # Play the music if needed
             if "music" in current_dialog_dict:
                 music_id = current_dialog_dict["music"]
+                if music_id not in self.music_mixer.musics:
+                    music_id = CLOSEST_MUSICS.get(music_id, music_id)
                 self.music_mixer.play(music_id, loop=True)
 
             if "volume" in current_dialog_dict:

@@ -9,6 +9,7 @@ Package containing tools and functions for sound management.
 
 from .sound import (
     MusicMixer,
+    CrossfadeMusicMixer,
     DynamicMusicMixer,
     SoundMixer,
     load_sounds

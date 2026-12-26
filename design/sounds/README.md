@@ -1,0 +1,86 @@
+# Sons et musiques du jeu
+
+## Les bruitages
+
+Ils sont entièrement calculés par `generate_sounds.py`, donc libres de droits. Chaque son est une petite fonction, et son niveau se règle dans `SOUNDS`, à la fin du fichier. Après une modification :
+
+```bash
+python design/sounds/generate_sounds.py
+```
+
+Pour remplacer un bruitage par un enregistrement, posez un fichier WAV du même nom dans `resources/sounds/effects`, puis retirez-le de `SOUNDS` pour qu'il ne soit pas écrasé.
+
+## Les musiques avec ComfyUI
+
+Le script `generate_musics.py` envoie les descriptions de `musics.json` à ComfyUI, sur le même principe que le kit d'images.
+
+### Le modèle
+
+**ACE Music v1 Flash** (décembre 2026) : un seul fichier de 6,9 Go, qui convient à une carte de 16 Go. Sa licence autorise l'usage commercial tant que le revenu annuel ne dépasse pas 500 000 $, et ses auteurs ne réclament aucun droit sur les morceaux produits. Il est interdit d'imiter un artiste réel : ne citez aucun nom dans les descriptions.
+
+### Installation
+
+1. Mettez ComfyUI à jour : les nœuds de ce modèle datent de décembre 2026.
+2. Installez les dépendances, dans l'environnement Python qui lance le script :
+
+```bash
+pip install numpy pillow soundfile
+```
+
+3. Téléchargez le modèle, en indiquant le dossier de ComfyUI qui contient `models` :
+
+```bash
+python design/sounds/generate_musics.py models --download "CHEMIN/VERS/ComfyUI"
+```
+
+4. Avec ComfyUI ouvert, vérifiez que rien ne manque :
+
+```bash
+python design/sounds/generate_musics.py check
+```
+
+Pour l'application de bureau, ajoutez `--server http://127.0.0.1:8000` juste après `generate_musics.py`.
+
+### Générer, choisir, installer
+
+Commencez par un seul morceau, pour juger du style :
+
+```bash
+python design/sounds/generate_musics.py generate emotion
+```
+
+Les quatre variantes sont dans `design/sounds/output/emotion`. Gardez votre préférée :
+
+```bash
+python design/sounds/generate_musics.py choose emotion 3
+```
+
+Puis générez tous les autres :
+
+```bash
+python design/sounds/generate_musics.py generate
+```
+
+Et mettez-les dans le jeu :
+
+```bash
+python design/sounds/generate_musics.py install
+```
+
+`install` retire les silences, mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.
+
+| Nom | Où elle est jouée | En attendant |
+| --- | --- | --- |
+| `emotion` | Lettre de Stygia, retour sans médaille, déception d'Ariane | La musique en cours continue |
+| `panic` | Paniques d'Hector, potions | La musique en cours continue |
+| `intrigue` | Narcisse, salle secrète, carnets volés | La musique en cours continue |
+| `diana` | Scènes de Diane | La musique en cours continue |
+| `tension` | Dernière manche de chaque épreuve | La musique du FIGHT |
+| `olympe_ending` | Fin d'Olympe | Le thème d'Olympe |
+| `ariane_ending` | Fin d'Ariane | Le thème d'Ariane |
+
+Les scènes sont déjà reliées : il suffit que le fichier existe dans `resources/musics`.
+
+### Essayer à la main
+
+Faites glisser `workflows/text_to_music.json` dans ComfyUI. Remplissez `caption` et `duration` de la même façon dans les nœuds « Score » et « Music », et laissez `lyrics` vide pour rester sans voix.

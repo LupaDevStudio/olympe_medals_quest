@@ -67,6 +67,7 @@ from tools.olympe import (
     get_events_dict,
     get_report_text
 )
+from tools.sounds import play_report_effect
 from tools import (
     music_mixer
 )
@@ -214,6 +215,7 @@ class GameScreen(OlympeScreen):
             return
         if self.GAME.trimester_report != []:
             text = get_report_text(GAME=self.GAME)
+            play_report_effect(report=self.GAME.trimester_report)
             self.GAME.trimester_report = []
             self.create_message_popup(
                 title=TEXT.popup["report"]["title"],
@@ -233,7 +235,7 @@ class GameScreen(OlympeScreen):
         super().on_enter(*args)
 
         # Launch the music of the game
-        if music_mixer.musics["game"].state == "stop":
+        if not music_mixer.is_playing("game"):
             music_mixer.play("game", loop=True)
 
     def go_backwards(self):

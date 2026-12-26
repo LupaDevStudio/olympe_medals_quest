@@ -35,6 +35,7 @@ from tools.fight import (
     simulate_fight,
     start_fight
 )
+from tools.sounds import play_effect
 from tools import (
     music_mixer
 )
@@ -83,6 +84,7 @@ class CompetitionPresentationScreen(OlympeScreen):
 
         # Launch the music of the FIGHT
         music_mixer.play("fight", loop=True)
+        play_effect("fight_start")
 
     def go_to_next_frame(self, *args):
         self.dialog_frame_counter += 1

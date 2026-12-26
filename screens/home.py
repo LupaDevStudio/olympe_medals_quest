@@ -60,7 +60,7 @@ class HomeScreen(OlympeScreen):
                 confirm_function=self.change_language_and_go_to_save)
 
         # Launch the music of the game title
-        elif music_mixer.musics["game_title"].state == "stop":
+        elif not music_mixer.is_playing("game_title"):
             music_mixer.play("game_title", loop=True)
 
     def reload_language(self):
