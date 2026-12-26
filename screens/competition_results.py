@@ -30,6 +30,9 @@ from lupa_libraries import (
     FramedImage,
     OlympeCard
 )
+from tools import (
+    music_mixer
+)
 from tools.constants import (
     TEXT,
     SCREEN_MONEY_RIGHT,
@@ -55,6 +58,7 @@ from tools.path import (
     PATH_MEDALS_IMAGES,
     PATH_FLAGS_IMAGES
 )
+from tools.sounds import play_effect
 
 #############
 ### Class ###
@@ -91,6 +95,15 @@ class CompetitionResultsScreen(OlympeScreen):
         self.selected_sport_id = 0
 
         super().on_pre_enter(*args)
+
+    def on_enter(self, *args):
+        super().on_enter(*args)
+        # Celebrate the medals of the edition
+        music_mixer.play("fight", loop=True)
+        has_medal = any(
+            athlete.nationality == COUNTRY_NAME for sport_id in self.list_sports
+            for athlete in self.GAME.compute_results_fight_from_sport(sport_id=sport_id)[:3])
+        play_effect("victory" if has_medal else "crowd")
 
     def fill_scrollview_vertical(self):
         scrollview_layout = self.ids["scrollview_layout_vertical"]

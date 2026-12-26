@@ -42,6 +42,7 @@ from tools.graphics import (
 from tools.path import (
     PATH_TEXT_FONT
 )
+from tools.sounds import play_effect
 
 ###############
 ### Classes ###
@@ -74,6 +75,7 @@ class StackCard(ButtonBehavior, BoxLayout):
 
     def on_release(self):
         if self.release_function is not None:
+            play_effect("click")
             self.release_function()
 
 
@@ -101,6 +103,7 @@ class TaskCard(ButtonBehavior, BoxLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
+        play_effect("click")
         self.release_function()
 
 
@@ -206,6 +209,7 @@ class NavigationItem(ButtonBehavior, RelativeLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
+        play_effect("click")
         self.release_function()
 
 
@@ -240,6 +244,7 @@ class OlympeContentPopup(OlympePopup):
     cancel_button_text = StringProperty()
     confirm_button_text = StringProperty()
     confirm_function = ObjectProperty(lambda: 1 + 1)
+    cancel_function = ObjectProperty(lambda: 1 + 1)
     # The button can wait for a choice of the user
     can_confirm = BooleanProperty(True)
 
@@ -252,8 +257,12 @@ class OlympeContentPopup(OlympePopup):
         self.dismiss()
         self.confirm_function()
 
-    def press_back(self):
+    def cancel(self):
         self.dismiss()
+        self.cancel_function()
+
+    def press_back(self):
+        self.cancel()
 
 
 def create_button_row(font_ratio: float, list_buttons: list[dict]) -> RowLayout:

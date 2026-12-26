@@ -8,10 +8,12 @@ Module to create an improved Kivy screen for Lemon Energy application.
 
 ### Python imports ###
 
+from collections.abc import Callable
 from functools import partial
 
 ### Kivy imports ###
 
+from kivy.clock import Clock
 from kivy.properties import (
     StringProperty,
     NumericProperty,
@@ -60,6 +62,13 @@ from tools.navigation import (
     is_menu_unlocked
 )
 
+#################
+### Constants ###
+#################
+
+# Widgets of the long lists created before the screen is displayed
+NUMBER_FIRST_WIDGETS = 5
+
 #############
 ### Class ###
 #############
@@ -84,6 +93,8 @@ class OlympeScreen(ImprovedScreen):
     tabs = None
 
     # Space available for the content, between the bars
+    # Widgets of a long list which are still to create
+    filling_event = None
     content_y = NumericProperty(0.025)
     content_height = NumericProperty(0.95 - TOP_BAR_HEIGHT)
     GAME = Game()
@@ -126,6 +137,8 @@ class OlympeScreen(ImprovedScreen):
             else:
                 top_bar.remove_widget(self.ids.title_icon)
                 
+            self.ids.back_arrow.effect = "back"
+
             # Display the back arrow or not
             if not SCREEN_BACK_ARROW in self.dict_type_screen:
                 top_bar.remove_widget(self.ids.back_arrow)
@@ -369,8 +382,43 @@ class OlympeScreen(ImprovedScreen):
         )
         popup.open()
 
+    ### Long lists ###
+
+    def fill_progressively(self, list_items: list, create_widget: Callable) -> None:
+        """
+        Add the first widgets of a list immediately, and the next ones little by little.
+
+        Parameters
+        ----------
+        list_items : list
+            Elements to display.
+        create_widget : Callable
+            Function creating the widget of an element.
+        """
+        self.cancel_filling()
+        scrollview_layout = self.ids.scrollview_layout
+        for item in list_items[:NUMBER_FIRST_WIDGETS]:
+            scrollview_layout.add_widget(create_widget(item))
+
+        remaining_items = iter(list_items[NUMBER_FIRST_WIDGETS:])
+
+        def add_next_widget(*_) -> bool:
+            item = next(remaining_items, None)
+            if item is None:
+                return False
+            scrollview_layout.add_widget(create_widget(item))
+            return True
+
+        self.filling_event = Clock.schedule_interval(add_next_widget, 0)
+
+    def cancel_filling(self) -> None:
+        if self.filling_event is not None:
+            self.filling_event.cancel()
+            self.filling_event = None
+
     def on_leave(self, *args):
         super().on_leave(*args)
+        self.cancel_filling()
 
         # Reset scrollview if it exists
         if "scrollview_layout" in self.ids:

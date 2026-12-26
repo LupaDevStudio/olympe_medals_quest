@@ -24,6 +24,7 @@ from tools.graphics import(
     COLORS,
     BUTTON_LINE_WIDTH
 )
+from tools.sounds import play_effect
 
 #############
 ### Class ###
@@ -55,4 +56,5 @@ class FramedImage(ButtonBehavior, RelativeLayout):
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect("click")
             self.release_function()

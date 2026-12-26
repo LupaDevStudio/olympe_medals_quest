@@ -195,7 +195,7 @@ def update_champions(GAME: Game, sport_id: str, ranking: list[str]) -> None:
             points *= 0.9
         # A champion stays among the best athletes of the world
         strength = MAX_XP * COUNTRIES_STRENGTH[rival.nationality] * \
-            get_rivals_factor(GAME=GAME)
+            get_rivals_factor(GAME=GAME) * GAME.get_prestige_factor(sport_id=sport_id)
         points = min(
             max(points, strength * rd.uniform((min_level + max_level) / 2, max_level)),
             1.1 * strength * max_level, MAX_XP)
@@ -527,6 +527,8 @@ def finish_fight(GAME: Game) -> None:
     set_injured_ids = {
         athlete_id for state in GAME.fight_state.values() for athlete_id in state["injured"]}
 
+    GAME.number_fight_participants = len(set_participants)
+
     # Prepare the next edition
     for country in GAME.countries.values():
         for athlete in country.team:
@@ -540,7 +542,8 @@ def finish_fight(GAME: Game) -> None:
     for sport_id in GAME.selected_athletes_summer:
         GAME.selected_athletes_summer[sport_id] = []
 
-    launch_new_phase(GAME=GAME, after_fight=True)
+    launch_new_phase(
+        GAME=GAME, participants_fight=[athlete.id for athlete in set_participants])
 
     # The injuries of the FIGHT are part of the report of the new trimester
     for athlete in GAME.team:

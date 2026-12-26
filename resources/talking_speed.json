@@ -12,7 +12,10 @@
         "diana": 1.1,
         "simon": 0.6,
         "daphne": 1.1,
-        "midas": 1
+        "midas": 1,
+        "clerk": 0.7,
+        "inspector": 0.9,
+        "icarus": 1.25
     },
     "emotions": {
         "neutral": 1,
@@ -22,6 +25,8 @@
         "surprised": 1.5,
         "sad": 0.75,
         "embarrassed": 0.7,
+        "happy_clay": 1.1,
+        "embarrassed_clay": 0.7,
         "fear": 0.85,
         "disinterested": 0.9,
         "happy_wink": 1.15,

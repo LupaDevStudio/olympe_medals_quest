@@ -40,7 +40,8 @@ from tools.path import (
 
 DILEMMAS_DICT: dict[str, dict] = load_json_file(PATH_DILEMMAS)
 YEAR_BEGIN_DILEMMAS = 5
-PROBABILITY_DILEMMA = 0.3
+# The probability increases with each trimester since the last dilemma
+PROBABILITY_DILEMMA = 0.35
 # Number of trimesters before the same dilemma can occur again
 TIME_BETWEEN_SAME_DILEMMA = 16
 # Effects displayed as percentages
@@ -75,6 +76,14 @@ def check_dilemma_conditions(GAME: Game, dilemma_id: str) -> bool:
         GAME=GAME, conditions=DILEMMAS_DICT[dilemma_id]["conditions"])
 
 
+def get_probability_dilemma(GAME: Game) -> float:
+    """
+    Compute the probability that a dilemma occurs, to avoid both long silences and repetitions.
+    """
+    last_date = max(GAME.dilemmas_dates.values(), default=GAME.date - 2)
+    return PROBABILITY_DILEMMA * max(GAME.date - last_date, 1)
+
+
 def choose_dilemma(GAME: Game) -> None:
     """
     Choose randomly a dilemma, only when the story is quiet.
@@ -86,7 +95,7 @@ def choose_dilemma(GAME: Game) -> None:
     """
     GAME.dilemma = {}
     if GAME.year < YEAR_BEGIN_DILEMMAS or GAME.notifications_list != [] or \
-            GAME.get_main_action() != "plan" or rd.random() > PROBABILITY_DILEMMA:
+            GAME.get_main_action() != "plan" or rd.random() > get_probability_dilemma(GAME=GAME):
         return
     possible_dilemmas = [
         dilemma_id for dilemma_id in DILEMMAS_DICT
@@ -116,21 +125,38 @@ def get_dilemma_athlete(GAME: Game) -> Athlete | None:
     return GAME.get_athlete_from_id(athlete_id=GAME.dilemma["athlete_id"])
 
 
-def add_athlete_name(GAME: Game, text: str) -> str:
+def get_dilemma_dialog(dilemma_id: str, choice_index: int | None = None, is_success: bool = True) -> str:
     """
-    Put the name of the athlete concerned by the dilemma in a text.
+    Get the id of the dialog introducing a dilemma or following a choice.
+
+    Parameters
+    ----------
+    dilemma_id : str
+        Id of the dilemma.
+    choice_index : int | None, optional (default is None)
+        Position of the choice, None for the introduction.
+    is_success : bool, optional (default is True)
+        Whether the choice was a success.
+
+    Returns
+    -------
+    str
+        Id of the dialog.
     """
+    dialog_code = f"dilemma_{dilemma_id}"
+    if choice_index is not None:
+        dialog_code += f"_{choice_index + 1}"
+    return dialog_code if is_success else dialog_code + "_failure"
+
+
+def get_dilemma_athlete_name(GAME: Game) -> str:
     athlete = get_dilemma_athlete(GAME=GAME)
-    return text.replace("[NAME]", "" if athlete is None else athlete.full_name)
-
-
-def get_dilemma_text(GAME: Game) -> str:
-    return add_athlete_name(GAME=GAME, text=TEXT.dilemmas[GAME.dilemma["id"]]["text"])
+    return "" if athlete is None else athlete.full_name
 
 
 def get_choice_label(GAME: Game, choice_index: int) -> str:
-    return add_athlete_name(
-        GAME=GAME, text=TEXT.dilemmas[GAME.dilemma["id"]]["choices"][choice_index]["label"])
+    label: str = TEXT.dilemmas[GAME.dilemma["id"]]["choices"][choice_index]
+    return label.replace("[NAME]", get_dilemma_athlete_name(GAME=GAME))
 
 
 def get_amount(GAME: Game, effect_id: str, value: float) -> float:
@@ -170,7 +196,13 @@ def get_effects_text(GAME: Game, effects: dict) -> str:
         number = TEXT.format_number(abs(value))
         # The sign is always before the currency
         list_effects.append(text.replace("$@", sign + "$" + number).replace("@", sign + number))
-    return ", ".join(list_effects) if list_effects != [] else TEXT.dilemmas["effects"]["nothing"]
+    if list_effects == []:
+        list_effects = [TEXT.dilemmas["effects"]["nothing"]]
+    return ", ".join(list_effects)
+
+
+def capitalize_text(text: str) -> str:
+    return text[:1].upper() + text[1:]
 
 
 def get_choice_consequences(GAME: Game, choice: dict) -> str:
@@ -178,7 +210,7 @@ def get_choice_consequences(GAME: Game, choice: dict) -> str:
     Describe all the possible consequences of a choice, with their probabilities.
     """
     if "probability" not in choice:
-        return get_effects_text(GAME=GAME, effects=choice["effects"])
+        return capitalize_text(get_effects_text(GAME=GAME, effects=choice["effects"]))
     probability = round(100 * choice["probability"])
     percentage = " % : " if TEXT.language == "french" else "%: "
     return "\n".join([
@@ -262,7 +294,7 @@ def apply_dilemma_effects(GAME: Game, effects: dict, athlete: Athlete | None) ->
             raise ValueError(f"Unknown effect of dilemma: {effect_id}")
 
 
-def solve_dilemma(GAME: Game, choice_index: int) -> str:
+def solve_dilemma(GAME: Game, choice_index: int) -> tuple[str, str]:
     """
     Apply the choice of the user.
 
@@ -275,25 +307,28 @@ def solve_dilemma(GAME: Game, choice_index: int) -> str:
 
     Returns
     -------
-    str
-        Text describing what happened.
+    tuple[str, str]
+        Id of the dialog telling what happened, and text describing the effects.
     """
     dilemma_id = GAME.dilemma["id"]
     choice = DILEMMAS_DICT[dilemma_id]["choices"][choice_index]
-    texts = TEXT.dilemmas[dilemma_id]["choices"][choice_index]
     is_success = rd.random() < choice.get("probability", 1)
     effects = choice["effects"] if is_success else choice["failure"]
-    text = texts["result"] if is_success else texts["failure"]
 
-    athlete = get_dilemma_athlete(GAME=GAME)
-    name = "" if athlete is None else athlete.full_name
     # The effects are described before being applied, since they can change the team
-    text = text.replace("[NAME]", name)
-    if effects != {}:
-        text += "\n\n" + get_effects_text(GAME=GAME, effects=effects)
-    apply_dilemma_effects(GAME=GAME, effects=effects, athlete=athlete)
+    effects_text = "" if effects == {} else capitalize_text(
+        get_effects_text(GAME=GAME, effects=effects))
+    apply_dilemma_effects(
+        GAME=GAME, effects=effects, athlete=get_dilemma_athlete(GAME=GAME))
+
+    # The dialogs already seen can be skipped during the next games
+    dialog_code = get_dilemma_dialog(
+        dilemma_id=dilemma_id, choice_index=choice_index, is_success=is_success)
+    for code in [get_dilemma_dialog(dilemma_id=dilemma_id), dialog_code]:
+        if code not in USER_DATA.seen_dialogs:
+            USER_DATA.seen_dialogs.append(code)
 
     GAME.dilemmas_dates[dilemma_id] = GAME.date
     GAME.dilemma = {}
     USER_DATA.save_changes()
-    return text
+    return dialog_code, effects_text

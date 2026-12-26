@@ -104,6 +104,17 @@
                 "money": 10000
             }
         },
+        "clerk_inscription": {
+            "year": 4,
+            "trimester": 3,
+            "order": 2,
+            "pass_athlete_name": "first_athlete",
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "max_year": 4
+            },
+            "effects": {}
+        },
         "olympe_post_fight_gold": {
             "year": 4,
             "trimester": 4,
@@ -137,6 +148,24 @@
                 "unlocked_menus": [
                     "medals"
                 ]
+            }
+        },
+        "olympe_no_medal": {
+            "year": 8,
+            "trimester": 4,
+            "order": 0,
+            "conditions": {
+                "fight_without_medal": true,
+                "unlocked_characters": [
+                    "narcisse",
+                    "ariane",
+                    "diana",
+                    "simon"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "experience_bonus": 0.2
             }
         },
         "hector_recruit": {
@@ -272,6 +301,41 @@
                 ]
             }
         },
+        "diana_decline": {
+            "year": 7,
+            "trimester": 3,
+            "order": 3,
+            "pass_athlete_name": "oldest_athlete",
+            "conditions": {
+                "min_age": 31,
+                "min_number_athletes": 2,
+                "unlocked_modes": [
+                    "grow_old"
+                ],
+                "unlocked_characters": [
+                    "diana"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "hector_hesperia": {
+            "year": 8,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "unlocked_characters": [
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "unlocked_characters": [
+                    "midas",
+                    "daphne"
+                ]
+            }
+        },
         "simon_sports_complex": {
             "year": 8,
             "trimester": 4,
@@ -306,6 +370,38 @@
                 ]
             }
         },
+        "diana_first_massage": {
+            "year": 9,
+            "trimester": 3,
+            "order": 2,
+            "pass_athlete_name": "first_massaged_athlete",
+            "conditions": {
+                "seen_dialog": "diana_massages",
+                "performed_activities": [
+                    "massage",
+                    "therapeutic_massage",
+                    "reeducation"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "fatigue": -0.1
+            }
+        },
+        "olympe_contract": {
+            "year": 11,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "hector_hesperia",
+                    1
+                ]
+            },
+            "effects": {
+                "money": 15000
+            }
+        },
         "hector_fire": {
             "year": 10,
             "trimester": 2,
@@ -317,6 +413,40 @@
                 "tutorials": [
                     "fire"
                 ]
+            }
+        },
+        "hector_inspector": {
+            "year": 14,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "olympe_contract",
+                    1
+                ],
+                "unlocked_characters": [
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "rivals_malus": 0.05
+            }
+        },
+        "diana_birthday": {
+            "year": 13,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "diana",
+                    "narcisse",
+                    "ariane",
+                    "simon",
+                    "theresa"
+                ]
+            },
+            "effects": {
+                "money": 20000
             }
         },
         "narcisse_sponsors": {
@@ -331,6 +461,36 @@
             },
             "effects": {}
         },
+        "midas_hotel": {
+            "year": 16,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "years_since_dialog": [
+                    "hector_inspector",
+                    1
+                ],
+                "unlocked_characters": [
+                    "ariane"
+                ]
+            },
+            "effects": {}
+        },
+        "narcisse_offer": {
+            "year": 17,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "midas_hotel",
+                "unlocked_characters": [
+                    "ariane"
+                ]
+            },
+            "effects": {
+                "experience_bonus": 0.1
+            }
+        },
         "narcisse_lobbying": {
             "year": 14,
             "trimester": 1,
@@ -340,6 +500,79 @@
                     "secrets"
                 ]
             }
+        },
+        "ariane_secret_room_built": {
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "seen_dialog": "narcisse_lobbying",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "narcisse_first_bribe": {
+            "year": 14,
+            "trimester": 1,
+            "order": 2,
+            "pass_athlete_name": "first_briber",
+            "conditions": {
+                "seen_dialog": "ariane_secret_room_built",
+                "performed_activities": [
+                    "secret_bribe"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "olympe_stygia": {
+            "year": 19,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "theresa_blackout": {
+            "year": 20,
+            "trimester": 3,
+            "order": 1,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "seen_dialog": "olympe_stygia",
+                "unlocked_characters": [
+                    "diana",
+                    "narcisse",
+                    "ariane",
+                    "simon",
+                    "theresa"
+                ],
+                "before_ending": true
+            },
+            "effects": {
+                "fatigue": -0.2
+            }
+        },
+        "ariane_pottery": {
+            "year": 22,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "without_cheating": true,
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
         },
         "theresa_canteen": {
             "year": 5,
@@ -458,7 +691,9 @@
                 "medals": [
                     2,
                     [
-                        "gold"
+                        "gold",
+                        "silver",
+                        "bronze"
                     ]
                 ]
             },
@@ -467,6 +702,18 @@
                     "official_sports"
                 ]
             }
+        },
+        "phil_pottery": {
+            "year": 8,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "olympe_medal_2_gold",
+                "unlocked_characters": [
+                    "diana"
+                ]
+            },
+            "effects": {}
         },
         "olympe_medal_3_silver": {
             "year": 8,
@@ -497,6 +744,79 @@
                 ]
             },
             "effects": {}
+        },
+        "midas_defeat": {
+            "year": 8,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "midas_hotel",
+                "medals": [
+                    3,
+                    [
+                        "gold"
+                    ]
+                ]
+            },
+            "effects": {}
+        },
+        "icarus_lawyer": {
+            "year": 6,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "narcisse"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_cook": {
+            "year": 9,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "theresa"
+                ],
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_journalist": {
+            "year": 12,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_carpenter": {
+            "year": 15,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_coach": {
+            "year": 21,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_carpenter",
+                "before_ending": true
+            },
+            "effects": {}
         }
     },
     "repeatable_events": {
@@ -504,7 +824,26 @@
             "order": 1,
             "conditions": {
                 "min_year": 5,
-                "number_athletes": 0
+                "number_athletes": 0,
+                "unlocked_characters": [
+                    "diana"
+                ]
+            },
+            "effects": {
+                "money_restart": 20000,
+                "recruits": {
+                    "number": 3,
+                    "max_price": 12000
+                },
+                "bankruptcy": true
+            }
+        },
+        "hector_no_athletes_early": {
+            "order": 1,
+            "conditions": {
+                "min_year": 5,
+                "number_athletes": 0,
+                "not_seen_dialog": "diana_hospital"
             },
             "effects": {
                 "money_restart": 20000,
@@ -575,6 +914,7 @@
         },
         "theresa_banquet": {
             "conditions": {
+                "min_trimesters_before_fight": 1,
                 "unlocked_characters": [
                     "diana",
                     "theresa"
@@ -602,7 +942,9 @@
             },
             "probability": 0.05,
             "only_once": true,
-            "effects": {}
+            "effects": {
+                "money": 15000
+            }
         }
     },
     "endings": {

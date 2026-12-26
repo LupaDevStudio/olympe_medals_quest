@@ -1,7 +1,7 @@
 {
     "talent_scout": {
-        "character": "hector", "image": "surprised",
-        "conditions": {"place_in_team": true},
+        "character": "hector",
+        "conditions": {"unlocked_menus": ["recruit"], "min_year": 6, "place_in_team": true},
         "choices": [
             {"effects": {"money": -12000, "talent": 0.12}},
             {"probability": 0.5, "effects": {"talent": 0.12}, "failure": {}},
@@ -9,26 +9,26 @@
         ]
     },
     "midas_poaching": {
-        "character": "midas", "image": "neutral", "athlete": "best",
-        "conditions": {"min_number_athletes": 4},
+        "character": "midas", "athlete": "best",
+        "conditions": {"seen_dialog": "hector_hesperia", "unlocked_characters": ["narcisse", "ariane", "simon"], "min_number_athletes": 4},
         "choices": [
             {"effects": {"athlete_salary": 0.25, "athlete_reputation": 60}},
-            {"probability": 0.6, "effects": {"fatigue": -0.05}, "failure": {"athlete_leaves": true}},
-            {"effects": {"money": 50000, "athlete_leaves": true}}
+            {"probability": 0.6, "effects": {"experience_bonus": 0.1}, "failure": {"athlete_leaves": true}},
+            {"probability": 0.6, "effects": {"money": 25000}, "failure": {"money": -15000}}
         ]
     },
     "daphne_training": {
-        "character": "daphne", "image": "happy",
-        "conditions": {"min_number_athletes": 3},
+        "character": "daphne",
+        "conditions": {"seen_dialog": "hector_hesperia", "unlocked_characters": ["narcisse", "diana", "simon"], "min_number_athletes": 3},
         "choices": [
-            {"probability": 0.65, "effects": {"experience_bonus": 0.3}, "failure": {"fatigue": 0.15}},
-            {"effects": {"money": 8000}},
-            {"effects": {}}
+            {"probability": 0.35, "effects": {"experience_bonus": 0.3}, "failure": {"fatigue": 0.2}},
+            {"probability": 0.6, "effects": {"rivals_malus": 0.04}, "failure": {"reputation": -30}},
+            {"effects": {"reputation": -10}}
         ]
     },
     "narcisse_photo": {
-        "character": "narcisse", "image": "malicious", "athlete": "best",
-        "conditions": {"unlocked_characters": ["narcisse"], "min_number_athletes": 1},
+        "character": "narcisse", "athlete": "best",
+        "conditions": {"seen_dialog": "ariane_reputation", "unlocked_characters": ["narcisse", "ariane"], "min_number_athletes": 2},
         "choices": [
             {"probability": 0.6, "effects": {"money": 20000}, "failure": {"money": 20000, "athlete_reputation": -60}},
             {"effects": {"athlete_reputation": 25, "athlete_fatigue": 0.1}},
@@ -36,8 +36,8 @@
         ]
     },
     "ariane_documentary": {
-        "character": "ariane", "image": "happy",
-        "conditions": {"unlocked_characters": ["ariane"], "min_number_athletes": 2},
+        "character": "ariane",
+        "conditions": {"seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane"], "min_room_level": ["conference_room", 1], "min_number_athletes": 2},
         "choices": [
             {"effects": {"reputation": 30, "fatigue": 0.1}},
             {"effects": {"money": -5000, "reputation": 20}},
@@ -45,8 +45,8 @@
         ]
     },
     "diana_remedy": {
-        "character": "diana", "image": "happy_wink",
-        "conditions": {"unlocked_characters": ["diana"], "min_number_athletes": 1},
+        "character": "diana",
+        "conditions": {"seen_dialog": "diana_graduation", "unlocked_characters": ["diana", "simon"], "min_number_athletes": 1},
         "choices": [
             {"probability": 0.7, "effects": {"fatigue": -0.3}, "failure": {"ill_athlete": 1}},
             {"effects": {"money": -4000, "fatigue": -0.15}},
@@ -54,16 +54,16 @@
         ]
     },
     "theresa_competition": {
-        "character": "theresa", "image": "neutral",
-        "conditions": {"min_room_level": ["canteen", 1], "min_number_athletes": 1},
+        "character": "theresa",
+        "conditions": {"unlocked_characters": ["theresa", "diana", "narcisse"], "min_room_level": ["canteen", 1], "min_number_athletes": 1},
         "choices": [
             {"effects": {"money": -6000, "fatigue": -0.1, "experience_bonus": 0.1}},
             {"probability": 0.5, "effects": {"money": 15000}, "failure": {"fatigue": 0.05}}
         ]
     },
     "simon_leak": {
-        "character": "simon", "image": "neutral",
-        "conditions": {"unlocked_characters": ["simon"], "min_number_athletes": 1},
+        "character": "simon",
+        "conditions": {"seen_dialog": "simon_sports_complex", "unlocked_characters": ["simon", "diana"], "min_number_athletes": 1},
         "choices": [
             {"effects": {"money": -10000}},
             {"effects": {"fatigue": 0.1}},
@@ -71,8 +71,8 @@
         ]
     },
     "olympe_ceremony": {
-        "character": "olympe", "image": "happy",
-        "conditions": {"min_number_athletes": 2},
+        "character": "olympe",
+        "conditions": {"seen_dialog": "olympe_medals_pavilion", "min_year": 6, "min_number_athletes": 2},
         "choices": [
             {"effects": {"money": 15000, "fatigue": 0.15}},
             {"effects": {"money": 5000, "fatigue": 0.05}},
@@ -80,8 +80,8 @@
         ]
     },
     "athletes_quarrel": {
-        "character": "hector", "image": "sad", "athlete": "random",
-        "conditions": {"min_number_athletes": 3},
+        "character": "hector", "athlete": "random",
+        "conditions": {"seen_dialog": "diana_graduation", "unlocked_characters": ["ariane", "diana", "simon"], "min_number_athletes": 3},
         "choices": [
             {"effects": {"athlete_fatigue": -0.2, "reputation": -10}},
             {"probability": 0.6, "effects": {"experience_bonus": 0.15}, "failure": {"fatigue": 0.1}},
@@ -89,8 +89,8 @@
         ]
     },
     "narcisse_spy": {
-        "character": "narcisse", "image": "happy",
-        "conditions": {"seen_dialog": "narcisse_lobbying", "max_trimesters_before_fight": 6},
+        "character": "narcisse",
+        "conditions": {"seen_dialog": "narcisse_lobbying", "unlocked_characters": ["narcisse", "ariane"], "max_trimesters_before_fight": 6},
         "choices": [
             {"effects": {"money": -15000, "rivals_malus": 0.03, "cheating": true}},
             {"probability": 0.5, "effects": {"money": 10000, "rivals_malus": 0.02, "cheating": true}, "failure": {"reputation": -50, "cheating": true}},
@@ -98,12 +98,102 @@
         ]
     },
     "atlas_invitation": {
-        "character": "atlas", "image": "neutral",
-        "conditions": {"min_medals": 2, "researching_sport": true},
+        "character": "atlas",
+        "conditions": {"unlocked_characters": ["narcisse"], "min_medals": 2, "researching_sport": true},
         "choices": [
             {"effects": {"money": -10000, "research": 0.15}},
             {"probability": 0.4, "effects": {"research": 0.25}, "failure": {"reputation": -20}},
             {"effects": {}}
+        ]
+    },
+    "hector_sock": {
+        "character": "hector",
+        "conditions": {"min_year": 6, "unlocked_menus": ["recruit"], "unlocked_characters": ["simon"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"fatigue": -0.08, "reputation": 10}},
+            {"probability": 0.55, "effects": {"experience_bonus": 0.15}, "failure": {"ill_athlete": 1}},
+            {"effects": {"money": -4000, "reputation": 25}}
+        ]
+    },
+    "theresa_vegetables": {
+        "character": "theresa",
+        "conditions": {"min_year": 7, "min_room_level": ["canteen", 1], "unlocked_characters": ["theresa", "diana"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"fatigue": -0.12}},
+            {"probability": 0.6, "effects": {"experience_bonus": 0.15}, "failure": {"fatigue": 0.12}},
+            {"effects": {"money": -7000, "fatigue": -0.08, "experience_bonus": 0.08}}
+        ]
+    },
+    "simon_sand": {
+        "character": "simon",
+        "conditions": {"min_year": 9, "seen_dialog": "simon_sports_complex", "unlocked_characters": ["simon", "diana"], "min_number_athletes": 2},
+        "choices": [
+            {"probability": 0.7, "effects": {"experience_bonus": 0.15}, "failure": {"fatigue": 0.12}},
+            {"effects": {"money": 10000}},
+            {"effects": {"money": -3000, "reputation": 30}}
+        ]
+    },
+    "olympe_statue": {
+        "character": "olympe",
+        "conditions": {"min_year": 10, "seen_dialog": "olympe_medals_pavilion", "unlocked_characters": ["diana"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"money": -10000, "reputation": 40}},
+            {"probability": 0.5, "effects": {"reputation": 45}, "failure": {"reputation": -20}},
+            {"effects": {"money": 8000}}
+        ]
+    },
+    "ariane_rumor": {
+        "character": "ariane", "athlete": "random",
+        "conditions": {"min_year": 8, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "narcisse"], "min_number_athletes": 3},
+        "choices": [
+            {"effects": {"athlete_reputation": 20, "reputation": 5}},
+            {"probability": 0.5, "effects": {"athlete_reputation": 90}, "failure": {"athlete_reputation": -40, "athlete_fatigue": 0.1}},
+            {"effects": {"money": 12000, "athlete_reputation": -15}}
+        ]
+    },
+    "midas_bet": {
+        "character": "midas",
+        "conditions": {"min_year": 10, "seen_dialog": "hector_hesperia", "unlocked_characters": ["narcisse", "simon"], "min_number_athletes": 3},
+        "choices": [
+            {"probability": 0.55, "effects": {"money": 20000}, "failure": {"money": -20000}},
+            {"probability": 0.5, "effects": {"reputation": 40}, "failure": {"reputation": -25}},
+            {"effects": {"fatigue": -0.03}}
+        ]
+    },
+    "diana_students": {
+        "character": "diana",
+        "conditions": {"min_year": 10, "seen_dialog": "diana_graduation", "unlocked_characters": ["diana", "theresa"], "min_number_athletes": 2},
+        "choices": [
+            {"probability": 0.7, "effects": {"fatigue": -0.25}, "failure": {"fatigue": 0.12}},
+            {"effects": {"fatigue": -0.05, "reputation": 15}},
+            {"effects": {"money": -4000, "fatigue": -0.15}}
+        ]
+    },
+    "hector_fans": {
+        "character": "hector", "athlete": "best",
+        "conditions": {"min_year": 8, "unlocked_characters": ["simon", "diana"], "min_medals": 1, "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"athlete_reputation": 50, "athlete_fatigue": 0.15}},
+            {"effects": {"money": 12000, "fatigue": 0.08}},
+            {"effects": {"money": -3000, "fatigue": -0.06}}
+        ]
+    },
+    "ariane_school": {
+        "character": "ariane", "athlete": "random",
+        "conditions": {"min_year": 9, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "diana"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"athlete_reputation": 45, "athlete_fatigue": 0.1}},
+            {"probability": 0.6, "effects": {"reputation": 30, "experience_bonus": 0.05}, "failure": {"reputation": 20, "fatigue": 0.1}},
+            {"effects": {"athlete_reputation": 15}}
+        ]
+    },
+    "narcisse_auction": {
+        "character": "narcisse",
+        "conditions": {"min_year": 14, "seen_dialog": "narcisse_sponsors", "unlocked_characters": ["narcisse", "ariane", "simon"], "min_medals": 3, "min_number_athletes": 3},
+        "choices": [
+            {"probability": 0.6, "effects": {"money": 28000}, "failure": {"money": 4000, "reputation": -20}},
+            {"effects": {"reputation": 35}},
+            {"effects": {"money": 9000}}
         ]
     }
 }

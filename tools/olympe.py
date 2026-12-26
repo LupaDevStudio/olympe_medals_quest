@@ -10,6 +10,7 @@ Module to handle all the backend of the game.
 
 import random as rd
 import os
+from collections.abc import Sequence
 from typing import Literal
 import copy
 if __name__ == "__main__":
@@ -27,6 +28,8 @@ from tools.constants import (
     USER_DATA
 )
 from tools.data_structures import (
+    MASSAGES,
+    NB_YEARS_BETWEEN_EDITION,
     clamp,
     generate_learning_rates,
     Activity,
@@ -45,6 +48,7 @@ from tools.data_structures import (
     FACTOR_RIVALS_ENDLESS,
     FACTOR_RIVALS_FIRST_EDITION,
     LEVELS_RIVALS_FIGHT,
+    MAX_RIVALS_MALUS,
     MAX_XP,
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
@@ -98,6 +102,15 @@ for key in first_names_dict:
     if key != COUNTRY_NAME:
         for name in names_dict[key]:
             names_dict[COUNTRY_NAME].append(name)
+
+# Activities whose first performer is mentioned by a dialog
+FIRST_PERFORMERS = {
+    "first_massaged_athlete": MASSAGES,
+    "first_briber": ["secret_bribe"]
+}
+# Events of the report about the competitions
+REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
+MAX_COMPETITIONS_REPORT = 3
 
 #################
 ### Functions ###
@@ -171,6 +184,32 @@ def format_money(money: int) -> str:
     """
     return TEXT.format_number(money)
 
+def get_potential_text(
+        GAME: Game, athlete: Athlete, mode: Literal["name", "short", "description"]) -> str:
+    """
+    Describe the physical potential of an athlete.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    athlete : Athlete
+        Athlete concerned.
+    mode : Literal["name", "short", "description"]
+        Potential alone, its shorter version, or explanations for the page of the athlete.
+
+    Returns
+    -------
+    str
+        Text to display, empty if the effects of the age are not known yet.
+    """
+    if "grow_old" not in GAME.unlocked_modes:
+        return ""
+    return TEXT.potential[mode].replace(
+        "[POTENTIAL]", str(round(100 * athlete.get_physical_potential()))).replace(
+        "[NEXT]", str(round(100 * athlete.get_physical_potential(years=1))))
+
+
 def get_report_text(GAME: Game) -> str:
     """
     Convert the report of the trimester into a readable text.
@@ -186,7 +225,24 @@ def get_report_text(GAME: Game) -> str:
         Text to display, empty if nothing happened.
     """
     list_lines = []
-    for event in GAME.trimester_report:
+    report = GAME.trimester_report
+
+    # The results of the competitions are summarized when there are too many of them
+    competitions = [
+        event["parameters"] for event in report if event["code"] in REPORT_COMPETITIONS]
+    if len(competitions) > MAX_COMPETITIONS_REPORT:
+        podiums = [result for result in competitions if result["MONEY"] > 0]
+        report = [event for event in report if event["code"] not in REPORT_COMPETITIONS]
+        report.insert(0, {"code": "competitions_summary", "parameters": {
+            "PODIUMS": len(podiums),
+            "NUMBER": len(competitions),
+            "MONEY": sum(result["MONEY"] for result in podiums),
+            "NAMES": ", ".join(
+                f"{result['NAME']} ({result['POSITION']})" for result in sorted(
+                    podiums, key=lambda result: (result["POSITION"], -result["MONEY"]))
+            ) or "-"}})
+
+    for event in report:
         text: str = TEXT.report[event["code"]]
         for key, value in event["parameters"].items():
             if key == "SPORT":
@@ -356,6 +412,16 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         "stats": activity.get_gain_stats(
             athlete=athlete, activity_pos_in_planning=activity_pos_in_planning)
     }
+
+    # The gains stop once the potential of the athlete is reached
+    current_skills = activity.compute_virtual_progress_previous_activities(
+        athlete=athlete, activity_pos_in_planning=activity_pos_in_planning)
+    for type_skill, gains in gain_skills.items():
+        for skill_id, gain in gains.items():
+            if skill_id in current_skills[type_skill]:
+                gains[skill_id] = athlete.limit_gain(
+                    skill_id, points=current_skills[type_skill][skill_id], gain=gain)
+
     for sport_id in gain_skills["sports"]:
         add_effect(TEXT.sports[sport_id]["name"], round(gain_skills["sports"][sport_id], 2))
     for stat in gain_skills["stats"]:
@@ -641,6 +707,7 @@ def generate_athlete(
     }
 
     athlete = Athlete(dict_to_load=dict_to_load)
+    athlete.limit_to_potential()
 
     ### Costs ###
 
@@ -733,6 +800,7 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     sport: Sport = SPORTS[sport_id]
     level = rd.uniform(*LEVELS_RIVALS_FIGHT[sport.category])
     level *= COUNTRIES_STRENGTH[country] * FACTOR_RIVALS_DIFFICULTY[GAME.difficulty]
+    level *= GAME.get_prestige_factor(sport_id=sport_id)
     if GAME.ending != "":
         level *= 1 + FACTOR_RIVALS_ENDLESS * (GAME.current_edition - GAME.ending_edition)
     if GAME.current_edition == 1:
@@ -831,12 +899,16 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
     for key, value in conditions.items():
         if key == "min_year":
             is_satisfied = GAME.year >= value
+        elif key == "max_year":
+            is_satisfied = GAME.year <= value
         elif key == "number_athletes":
             is_satisfied = GAME.number_athletes == value
         elif key == "min_number_athletes":
             is_satisfied = GAME.number_athletes >= value
         elif key == "unlocked_characters":
             is_satisfied = set(value) <= set(GAME.unlocked_characters)
+        elif key == "unlocked_menus":
+            is_satisfied = set(value) <= set(GAME.unlocked_menus)
         elif key == "unlocked_modes":
             is_satisfied = set(value) <= set(GAME.unlocked_modes)
         elif key == "min_room_level":
@@ -852,6 +924,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = dialog_date is not None and GAME.date - dialog_date >= 4 * value[1]
         elif key == "max_trimesters_before_fight":
             is_satisfied = GAME.get_number_trimesters_before_fight() <= value
+        elif key == "min_trimesters_before_fight":
+            is_satisfied = GAME.get_number_trimesters_before_fight() >= value
         elif key == "place_in_team":
             is_satisfied = (GAME.number_athletes < GAME.max_athletes) == value
         elif key == "min_medals":
@@ -878,6 +952,16 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":
             is_satisfied = not GAME.has_been_bankrupt
+        elif key == "before_ending":
+            is_satisfied = (GAME.ending == "") == value
+        elif key == "performed_activities":
+            is_satisfied = not set(value).isdisjoint(GAME.first_performers)
+        elif key == "fight_without_medal":
+            # Only just after a FIGHT with at least one athlete of the team
+            is_satisfied = (
+                GAME.year % NB_YEARS_BETWEEN_EDITION == 0 and GAME.trimester == 4 and
+                GAME.number_fight_participants > 0 and
+                GAME.get_medals_from_edition(edition=GAME.current_edition) == []) == value
         else:
             raise ValueError(f"Unknown condition of event: {key}")
 
@@ -894,7 +978,8 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
     GAME : Game
         Current game.
     mode : str
-        "first_athlete", "most_tired_athlete" or "oldest_athlete".
+        "first_athlete", "first_massaged_athlete", "first_briber", "most_tired_athlete" or
+        "oldest_athlete".
 
     Returns
     -------
@@ -905,6 +990,11 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
         return None
     if mode == "oldest_athlete":
         return max(GAME.team, key=lambda athlete: athlete.age)
+    if mode in FIRST_PERFORMERS:
+        list_ids = [GAME.first_performers.get(activity) for activity in FIRST_PERFORMERS[mode]]
+        for athlete in GAME.team:
+            if athlete.id in list_ids:
+                return athlete
     if mode == "most_tired_athlete":
         return max(
             GAME.team, key=lambda athlete: (not athlete.is_hurt, athlete.fatigue))
@@ -1059,6 +1149,10 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
             GAME.update_athletes_bonus()
             GAME.add_to_report("experience_bonus", BONUS=int(100*value_effect))
 
+        elif key_effect == "rivals_malus":
+            GAME.rivals_malus = min(GAME.rivals_malus + value_effect, MAX_RIVALS_MALUS)
+            GAME.add_to_report("rivals_malus", MALUS=round(100*value_effect))
+
         elif key_effect == "bankruptcy":
             GAME.has_been_bankrupt = True
 
@@ -1183,7 +1277,7 @@ def get_number_new_recruits(GAME: Game) -> int:
         return rd.randint(6, 10)
     return rd.randint(8, 12)
 
-def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
+def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None) -> str:
     """
     Go to the next trimester and prepare everything that happens at its beginning.
 
@@ -1191,8 +1285,8 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
     ----------
     GAME : Game
         Current game.
-    after_fight : bool, optional (default is False)
-        Whether the trimester that ends was dedicated to the FIGHT.
+    participants_fight : Sequence[str] | None, optional (default is None)
+        Ids of the athletes who have just taken part in the FIGHT, None if there was not any.
 
     Returns
     -------
@@ -1205,7 +1299,7 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
     previous_sports = GAME.unlocked_sports
 
     # Go to next trimester
-    main_action = GAME.go_to_next_trimester(after_fight=after_fight)
+    main_action = GAME.go_to_next_trimester(participants_fight=participants_fight)
 
     # Handle recrutements
     if "recruit" in GAME.unlocked_menus:

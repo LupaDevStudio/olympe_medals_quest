@@ -1,0 +1,8 @@
+[
+    {
+        "file": "checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+        "url": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+        "size_gb": 6.9,
+        "license": "ACE Music v1 Flash Community License"
+    }
+]

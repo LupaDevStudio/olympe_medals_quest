@@ -34,6 +34,7 @@ from tools.constants import (
 #################
 
 TITLE_COLOR = "7fd4f0"
+LOCKED_TITLE_COLOR = "bed0dc"
 
 #############
 ### Class ###
@@ -73,8 +74,8 @@ class AchievementsScreen(OlympeScreen):
             is_unlocked = achievement_id in USER_DATA.achievements
             achievement = TEXT.achievements[achievement_id]
             label = create_information_label(
-                text=f"[font={PATH_TITLE_FONT}][color={TITLE_COLOR}]{achievement['name']}[/color][/font]\n{achievement['description']}",
+                text=f"[font={PATH_TITLE_FONT}][color={TITLE_COLOR if is_unlocked else LOCKED_TITLE_COLOR}]{achievement['name']}[/color][/font]\n{achievement['description']}",
                 font_ratio=self.font_ratio)
             label.markup = True
-            label.opacity = 1 if is_unlocked else 0.4
+            label.opacity = 1 if is_unlocked else 0.75
             scrollview_layout.add_widget(label)

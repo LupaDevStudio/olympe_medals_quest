@@ -162,6 +162,7 @@
         "available_in": "Unavailable"
     },
     "recruit": {
+        "costs": "Recruitment: $[PRICE]  -  Salary: $[SALARY]",
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
@@ -178,6 +179,7 @@
         "configuration": "Configuration",
         "music": "Music volume",
         "sound_effects": "Sound effects volume",
+        "voices": "Voices volume",
         "achievements": "Achievements",
         "tutorial": "Tutorial",
         "see_tutorial": "Read the tutorial",
@@ -234,6 +236,16 @@
     "competition_results": {
         "no_result": "You did not enter any athlete in this edition of the FIGHT."
     },
+    "competitions": {
+        "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
+        "favourite": "To beat: [NAME] ([COUNTRY])",
+        "title": "Title to defend: rivals +@%"
+    },
+    "potential": {
+        "name": "Physical potential: [POTENTIAL]%",
+        "short": "Potential: [POTENTIAL]%",
+        "description": "This is the highest level that can be reached in strength, in speed and in each sport. It drops every year after the age of 30, and so do these skills.\n\nNext year: [NEXT]%"
+    },
     "competition_inscriptions": {
         "select": "Enter",
         "unselect": "Withdraw",
@@ -244,6 +256,7 @@
         "scout": "Study the rivals\n($@)",
         "champions": "Favourites",
         "no_champion": "No known champion in this sport.",
+        "prestige": "Your gold medals attract better rivals: + @% in level.",
         "rivals_level": "Level of the rivals",
         "our_chances": "Your estimated chances",
         "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
@@ -529,11 +542,11 @@
             "description": "The perfect time to rest and gather memories far away from any training!"
         },
         "convalescence_1": {
-            "name": "Convalescence - Lvl. 1",
+            "name": "Convalescence - Lvl. 1",
             "description": "When you need a break to recover faster. A little rest at a reasonable price!"
         },
         "convalescence_2": {
-            "name": "Convalescence - Lvl. 2",
+            "name": "Convalescence - Lvl. 2",
             "description": "Complete rest that cures any illness. Perfect when you need to be back on your feet quickly."
         },
         "massage": {
@@ -589,23 +602,23 @@
             "description": "The dream job where organisational skills meet professional brilliance. Get paid like a superstar while tidying up files with elegance. The top of the career ladder is within your reach! But wait, weren't you an athlete before?"
         },
         "tribune_1": {
-            "name": "Column - Lvl. 1",
+            "name": "Column - Lvl. 1",
             "description": "Express your ideas and make your voice heard to promote new sports in the FIGHT. Even if you're ill or injured, your opinion counts!"
         },
         "tribune_2": {
-            "name": "Column - Lvl. 2",
+            "name": "Column - Lvl. 2",
             "description": "Step it up with more impactful pieces to introduce level 2 sports in the FIGHT. Your voice carries even further and your arguments are more convincing!"
         },
         "cryotherapy_1": {
-            "name": "Cryotherapy - Lvl. 1",
+            "name": "Cryotherapy - Lvl. 1",
             "description": "A little blast of cold to reduce fatigue. You won't turn into a snowman, but you'll feel better!"
         },
         "cryotherapy_2": {
-            "name": "Cryotherapy - Lvl. 2",
+            "name": "Cryotherapy - Lvl. 2",
             "description": "More cold, more effect. Get ready to freeze a little for a big reduction in fatigue."
         },
         "cryotherapy_3": {
-            "name": "Cryotherapy - Lvl. 3",
+            "name": "Cryotherapy - Lvl. 3",
             "description": "The big chill! Get ready for an icy immersion that wipes out every trace of fatigue. Cold has never been so refreshing."
         },
         "competition_world_1": {
@@ -633,35 +646,35 @@
             "description": "The pinnacle of world competition. Get ready to shine among the greatest!"
         },
         "sports_training_1": {
-            "name": "[SPORT] - Lvl. 1",
+            "name": "[SPORT] - Lvl. 1",
             "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank B."
         },
         "sports_training_2": {
-            "name": "[SPORT] - Lvl. 2",
+            "name": "[SPORT] - Lvl. 2",
             "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "sports_training_3": {
-            "name": "[SPORT] - Lvl. 3",
+            "name": "[SPORT] - Lvl. 3",
             "description": "Turn up the intensity and feel the difference. This is where the results start to show, despite the sore muscles!\n\nThis training has no effect before rank D."
         },
         "sports_training_4": {
-            "name": "[SPORT] - Lvl. 4",
+            "name": "[SPORT] - Lvl. 4",
             "description": "The pinnacle of training in [SPORT_LOWER]! Get ready to push your limits and take on the real challenge, for a large financial investment.\n\nThis training has no effect before rank C."
         },
         "stats_strength_1": {
-            "name": "Strength - Lvl. 1",
+            "name": "Strength - Lvl. 1",
             "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_strength_2": {
-            "name": "Strength - Lvl. 2",
+            "name": "Strength - Lvl. 2",
             "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_strength_3": {
-            "name": "Strength - Lvl. 3",
+            "name": "Strength - Lvl. 3",
             "description": "Maximum strength incoming! Get ready to be the Hercules of your group.\n\nThis training has no effect before rank D."
         },
         "stats_strength_4": {
-            "name": "Strength - Lvl. 4",
+            "name": "Strength - Lvl. 4",
             "description": "Reach the peak of physical strength. You could lift a car if you wanted to!\n\nThis training has no effect before rank C."
         },
         "stats_strength_speed": {
@@ -677,19 +690,19 @@
             "description": "Combine incredible strength with surgical precision. Perfect for those who want to do everything with power and accuracy."
         },
         "stats_speed_1": {
-            "name": "Speed - Lvl. 1",
+            "name": "Speed - Lvl. 1",
             "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_speed_2": {
-            "name": "Speed - Lvl. 2",
+            "name": "Speed - Lvl. 2",
             "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_speed_3": {
-            "name": "Speed - Lvl. 3",
+            "name": "Speed - Lvl. 3",
             "description": "Speed takes on a new dimension. Get ready to break every record!\n\nThis training has no effect before rank D."
         },
         "stats_speed_4": {
-            "name": "Speed - Lvl. 4",
+            "name": "Speed - Lvl. 4",
             "description": "Maximum speed! You'll run faster than lightning. Be ready for top-level competitions!\n\nThis training has no effect before rank C."
         },
         "stats_speed_strength": {
@@ -705,19 +718,19 @@
             "description": "Speed and precision together for formidable efficiency. You'll strike fast and true!"
         },
         "stats_technique_1": {
-            "name": "Technique - Lvl. 1",
+            "name": "Technique - Lvl. 1",
             "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_technique_2": {
-            "name": "Technique - Lvl. 2",
+            "name": "Technique - Lvl. 2",
             "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_technique_3": {
-            "name": "Technique - Lvl. 3",
+            "name": "Technique - Lvl. 3",
             "description": "Reach high levels of technical mastery. You'll be the Picasso of your sport!\n\nThis training has no effect before rank D."
         },
         "stats_technique_4": {
-            "name": "Technique - Lvl. 4",
+            "name": "Technique - Lvl. 4",
             "description": "Technical perfection is yours. You'll have complete and impressive mastery!\n\nThis training has no effect before rank C."
         },
         "stats_technique_strength": {
@@ -733,19 +746,19 @@
             "description": "Perfect technique and first-class precision. You'll be as accurate as a laser!"
         },
         "stats_precision_1": {
-            "name": "Precision - Lvl. 1",
+            "name": "Precision - Lvl. 1",
             "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_precision_2": {
-            "name": "Precision - Lvl. 2",
+            "name": "Precision - Lvl. 2",
             "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_precision_3": {
-            "name": "Precision - Lvl. 3",
+            "name": "Precision - Lvl. 3",
             "description": "Hone your precision until you are close to perfection. Get ready to be the master of details!\n\nThis training has no effect before rank D."
         },
         "stats_precision_4": {
-            "name": "Precision - Lvl. 4",
+            "name": "Precision - Lvl. 4",
             "description": "Reach the pinnacle of precision. Your movements and shots will be flawless!\n\nThis training has no effect before rank C."
         },
         "stats_precision_strength": {
@@ -761,19 +774,19 @@
             "description": "Combine precision and technique for a flawless result. The art of precision with technical know-how!"
         },
         "stats_charm_1": {
-            "name": "Charm - Lvl. 1",
+            "name": "Charm - Lvl. 1",
             "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_charm_2": {
-            "name": "Charm - Lvl. 2",
+            "name": "Charm - Lvl. 2",
             "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_charm_3": {
-            "name": "Charm - Lvl. 3",
+            "name": "Charm - Lvl. 3",
             "description": "Your voice, your gestures and your smiles: here are the new things to polish to increase your already innate charm!\n\nThis training has no effect before rank D."
         },
         "stats_charm_4": {
-            "name": "Charm - Lvl. 4",
+            "name": "Charm - Lvl. 4",
             "description": "It's time to learn the latest practices that will make you the most charming athlete around!\n\nThis training has no effect before rank C."
         },
         "start_new_sport": {
@@ -842,7 +855,7 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
+            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter. During the FIGHT, the athletes who are not entered follow their usual planning.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
         },
         "money": {
             "title": "Earning money",
@@ -878,11 +891,11 @@
         },
         "salary": {
             "title": "Salaries and ageing",
-            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nWith age, athletes gradually lose their physical skills. Remember to prepare the next generation!"
+            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nAfter the age of 30, an athlete's physical potential drops every year, faster and faster. Their strength, speed and level in each sport drop with it, and can no longer exceed it. Think about preparing the next generation!"
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly the podium is rewarded: aim for a level that suits your athlete."
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded.\n\nYour athlete's chances and the name of the rival to beat are displayed before the registration. Each victory motivates the rivals of that competition, who gradually forget if you stop winning it."
         },
         "illness": {
             "title": "Illnesses",
@@ -963,7 +976,7 @@
         },
         "recruit_athlete": {
             "title": "Recruit an athlete",
-            "text": "Are you sure you want to recruit this athlete? The recruitment costs won't be refunded if you change your mind."
+            "text": "Recruit [NAME] for $[PRICE]?\n\nTheir salary will then be $[SALARY] per quarter."
         },
         "validate_planning": {
             "title": "Validate the schedule",
@@ -1005,7 +1018,9 @@
     ],
     "report": {
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
+        "competition_first": "[NAME] beat [FAVOURITE], the favourite, won the competition ([SPORT]) and brings back $[MONEY]!",
         "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",
+        "competitions_summary": "Competitions: [PODIUMS] podiums out of [NUMBER], and $[MONEY] won.\nOn the podium: [NAMES]",
         "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
@@ -1020,7 +1035,9 @@
         "objectives_all_done": "All the missions are accomplished! Olympe adds a bonus of $[MONEY].",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
         "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
-        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY]."
+        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
+        "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
+        "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
     },
     "achievements": {
         "first_medal": {
@@ -1214,7 +1231,7 @@
         "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
     },
     "plannings": {
-        "button": "Schedule templates",
+        "button": "Templates",
         "title": "Schedule templates",
         "group": "For whom?",
         "template": "Which schedule?",
@@ -1222,7 +1239,7 @@
         "save": "Save this schedule",
         "saved": "Saved!",
         "custom": "My template @",
-        "applied": "Planning given to @ athlete(s). € could not follow it and keep their own.",
+        "applied": "Planning given to @ athlete(s). The others (€) keep their own.",
         "applied_all": "New schedule given to @ athletes.",
         "preview": "Athletes concerned: @\nCost: $€",
         "preview_gain": "Athletes concerned: @\nIncome: $€",
@@ -1296,7 +1313,7 @@
         ]
     },
     "dilemmas": {
-        "title": "A choice to make",
+        "title": "Consequences",
         "effects": {
             "nothing": "no consequence",
             "money": "$@",
@@ -1314,214 +1331,157 @@
             "athlete_leaves": "the athlete leaves the team"
         },
         "talent_scout": {
-            "text": "Phil, a young prodigy is training all alone behind the post office! I saw her jump over a van. A whole van! But her parents are asking for a bonus... What do we do?",
             "choices": [
-                {
-                    "label": "Pay the bonus",
-                    "result": "The young recruit signs with Hector's favourite pen. He will never see it again."
-                },
-                {
-                    "label": "Negotiate",
-                    "result": "The parents accept, charmed by your past as a potter.",
-                    "failure": "The parents take offence and close the door. So does the van."
-                },
-                {
-                    "label": "Drop it",
-                    "result": "Hector sighs. \"It's always the same with me.\""
-                }
+                "Pay the bonus",
+                "Negotiate",
+                "Drop it"
             ]
         },
         "midas_poaching": {
-            "text": "Hello. Midas, coach of Hesperia. I am very interested in your [NAME]. At our place, the equipment works and there is heating. What would you say to an arrangement?",
             "choices": [
-                {
-                    "label": "Give the athlete a raise",
-                    "result": "[NAME] stays with you, and the press praises this loyalty."
-                },
-                {
-                    "label": "Ignore him",
-                    "result": "[NAME] laughs in Midas' face and goes back to training.",
-                    "failure": "[NAME] left during the night, attracted by the heating."
-                },
-                {
-                    "label": "Accept his offer",
-                    "result": "Midas pays in cash. [NAME] is already sending you a postcard."
-                }
+                "Give the athlete a raise",
+                "Trust the athlete",
+                "Leave it to Narcisse"
             ]
         },
         "daphne_training": {
-            "text": "I am Daphne, advisor of Hesperia. Our two teams could train together. As friends, of course. You are not afraid of us, are you?",
             "choices": [
-                {
-                    "label": "Take up the challenge",
-                    "result": "Your athletes wrote everything down, including what they should not have seen.",
-                    "failure": "The Hesperians mostly showed your team how to run to exhaustion."
-                },
-                {
-                    "label": "Sell tickets",
-                    "result": "A public training session, without contact and very profitable. Daphne is not delighted."
-                },
-                {
-                    "label": "Politely decline",
-                    "result": "Daphne smiles. \"I knew it.\""
-                }
+                "Take up the challenge",
+                "Send fake athletes",
+                "Decline"
             ]
         },
         "narcisse_photo": {
-            "text": "My dear Phil, a magazine would pay a fortune for pictures of [NAME] waking up. It is art. Very well paid art.",
             "choices": [
-                {
-                    "label": "Sell the pictures",
-                    "result": "The pictures are superb. Even the drool is photogenic.",
-                    "failure": "The pictures go around the island. [NAME] no longer speaks to you."
-                },
-                {
-                    "label": "Offer an official photo shoot",
-                    "result": "[NAME] poses for six hours. The result is very dignified."
-                },
-                {
-                    "label": "Refuse",
-                    "result": "Narcisse rolls his eyes. \"No vision.\""
-                }
+                "Sell the pictures",
+                "Offer an official photo shoot",
+                "Refuse"
             ]
         },
         "ariane_documentary": {
-            "text": "Phil! I would like to shoot a documentary about your team. I would simply have to follow you everywhere with a camera. And a boom. And three spotlights.",
             "choices": [
-                {
-                    "label": "Accept the shoot",
-                    "result": "The documentary moves the whole island. Your athletes spent two weeks under the spotlights."
-                },
-                {
-                    "label": "Pay for a film crew",
-                    "result": "A small, discreet crew does all the work. Your athletes did not notice anything."
-                },
-                {
-                    "label": "Another time",
-                    "result": "Ariane puts her boom away, a little disappointed."
-                }
+                "Accept the shoot",
+                "Pay for a film crew",
+                "Another time"
             ]
         },
         "diana_remedy": {
-            "text": "Phil! I invented a new potion against fatigue! It is pink, it makes bubbles and the laboratory mouse is still running. Since Tuesday. Shall we test it on your team?",
             "choices": [
-                {
-                    "label": "Test the potion",
-                    "result": "The team has never been in such good shape. Everyone smells like strawberries.",
-                    "failure": "The potion had expired. On Tuesday, precisely."
-                },
-                {
-                    "label": "Pay for real vitamins",
-                    "result": "It is less fun, but Diana admits that it works."
-                },
-                {
-                    "label": "No thanks",
-                    "result": "Diana drinks the potion herself. She is fine. Well, she is fast."
-                }
+                "Test the potion",
+                "Pay for real vitamins",
+                "No thanks"
             ]
         },
         "theresa_competition": {
-            "text": "My dear, the contest for the best gratin of the island is on Sunday. Either I cook for your athletes, or I go and crush that pretentious Yolande. It is up to you.",
             "choices": [
-                {
-                    "label": "A great feast for the team",
-                    "result": "Your athletes have never been so motivated, nor so heavy."
-                },
-                {
-                    "label": "Win the contest",
-                    "result": "Theresa wins first prize and shares the reward. Yolande is still crying.",
-                    "failure": "Theresa finishes second. The team eats cold gratin in deathly silence."
-                }
+                "A great feast for the team",
+                "Win the contest"
             ]
         },
         "simon_leak": {
-            "text": "Boss. Roof. Leak.",
             "choices": [
-                {
-                    "label": "Have the roof repaired",
-                    "result": "\"Done.\" Simon leaves. The roof is spotless."
-                },
-                {
-                    "label": "Put out some buckets",
-                    "result": "Your athletes zigzag between the buckets. It almost counts as training."
-                },
-                {
-                    "label": "Wait for good weather",
-                    "result": "The weather was good for three months. Simon said nothing, but he was surprised.",
-                    "failure": "The ceiling collapsed on the buckets that you had not put out."
-                }
+                "Have the roof repaired",
+                "Put out some buckets",
+                "Wait for good weather"
             ]
         },
         "olympe_ceremony": {
-            "text": "Phil! I am inaugurating a roundabout tomorrow. I need the best of the best to form a guard of honour! All day long! With flags! You agree, of course?",
             "choices": [
-                {
-                    "label": "Bring the whole team",
-                    "result": "The ceremony lasts nine hours. Olympe cries with joy and opens the coffers."
-                },
-                {
-                    "label": "Send two volunteers",
-                    "result": "Olympe is satisfied. So is the roundabout."
-                },
-                {
-                    "label": "Give priority to training",
-                    "result": "Olympe admires your dedication and holds you up as an example.",
-                    "failure": "Olympe makes you pay for the unused flags."
-                }
+                "Bring the whole team",
+                "Send two volunteers",
+                "Give priority to training"
             ]
         },
         "athletes_quarrel": {
-            "text": "Phil, it is horrible! [NAME] accused the whole team of finishing the chocolate. Nobody is talking to anyone anymore. It is surely my fault.",
             "choices": [
-                {
-                    "label": "Side with [NAME]",
-                    "result": "[NAME] smiles again. The others talk about it to the press."
-                },
-                {
-                    "label": "Organise a big discussion",
-                    "result": "Everyone cleared the air. The team is closer than ever.",
-                    "failure": "The discussion lasted all night, and the chocolate was never found."
-                },
-                {
-                    "label": "Buy more chocolate",
-                    "result": "The problem melts away at once. Hector confesses: it was him."
-                }
+                "Side with [NAME]",
+                "Organise a big discussion",
+                "Buy more chocolate"
             ]
         },
         "narcisse_spy": {
-            "text": "I happen to have the training notebooks of our rivals. Do not ask me how. We could study them, or lose them. Nobody would know.",
             "choices": [
-                {
-                    "label": "Buy the notebooks",
-                    "result": "The rivals are still looking for their notebooks. You know all their weak points."
-                },
-                {
-                    "label": "Resell them secretly",
-                    "result": "The sale is a success, and the rivals are furious with each other.",
-                    "failure": "Ariane found out everything. The article makes the front page."
-                },
-                {
-                    "label": "Give them back",
-                    "result": "Narcisse is appalled. The rivals thank you publicly."
-                }
+                "Buy the notebooks",
+                "Resell them secretly",
+                "Give them back"
             ]
         },
         "atlas_invitation": {
-            "text": "Dear Phil, the FIGHT committee is holding its annual dinner. New sports are often decided around the cheese. May I count on you?",
             "choices": [
-                {
-                    "label": "Bring a nice gift",
-                    "result": "The committee is delighted. Your sport is mentioned from the starter."
-                },
-                {
-                    "label": "Improvise a speech",
-                    "result": "Your speech makes the whole committee laugh. Your sport is making great progress.",
-                    "failure": "You mistook Atlas for the waiter."
-                },
-                {
-                    "label": "Decline the invitation",
-                    "result": "Atlas understands. The cheese was good, apparently."
-                }
+                "Bring a nice gift",
+                "Improvise a speech",
+                "Decline the invitation"
+            ]
+        },
+        "choose": "What do you decide?",
+        "hector_sock": {
+            "choices": [
+                "Wash the sock",
+                "Keep the sock",
+                "Put it on display"
+            ]
+        },
+        "theresa_vegetables": {
+            "choices": [
+                "Support Diana",
+                "Support Theresa",
+                "Pay for two menus"
+            ]
+        },
+        "simon_sand": {
+            "choices": [
+                "Make a training beach",
+                "Sell the sand",
+                "Hold a sandcastle contest"
+            ]
+        },
+        "olympe_statue": {
+            "choices": [
+                "Order the marble statue",
+                "Sculpt it yourself",
+                "Keep the money for the team"
+            ]
+        },
+        "ariane_rumor": {
+            "choices": [
+                "Publish a denial",
+                "Say nothing",
+                "Sell T-shirts"
+            ]
+        },
+        "midas_bet": {
+            "choices": [
+                "Bet money",
+                "Bet your honour",
+                "Turn down the bet"
+            ]
+        },
+        "diana_students": {
+            "choices": [
+                "Entrust them with the athletes",
+                "Entrust them with Hector",
+                "Make them a clay patient"
+            ]
+        },
+        "hector_fans": {
+            "choices": [
+                "Hold an autograph session",
+                "Open training to the public",
+                "Ask Simon for a fence"
+            ]
+        },
+        "ariane_school": {
+            "choices": [
+                "Send [NAME] to the school",
+                "Invite the whole class",
+                "Write back"
+            ]
+        },
+        "narcisse_auction": {
+            "choices": [
+                "Start the auction",
+                "Give everything to the youth clubs",
+                "Only sell the whistle"
             ]
         }
     },

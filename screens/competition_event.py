@@ -29,6 +29,9 @@ from lupa_libraries import (
     SegmentedControl,
     StackCard
 )
+from tools import (
+    music_mixer
+)
 from tools.constants import (
     SCREEN_CUSTOM_TITLE,
     TEXT,
@@ -37,6 +40,7 @@ from tools.constants import (
 from tools.data_structures import (
     COUNTRY_NAME,
     MIN_FATIGUE_TIRED_PORTRAIT,
+    SPORTS,
     Athlete
 )
 from tools.fight import (
@@ -58,6 +62,7 @@ from tools.path import (
     PATH_MEDALS_IMAGES,
     PATH_TITLE_FONT
 )
+from tools.sounds import play_effect
 
 #################
 ### Constants ###
@@ -86,6 +91,9 @@ class CompetitionEventScreen(OlympeScreen):
     is_finished = BooleanProperty(False)
     has_next_event = BooleanProperty(True)
     sport_id: str | None = None
+    # Place of the event, displayed above the ranking with the pictogram of the sport
+    arena_image = StringProperty(PATH_BACKGROUNDS + "stadium.jpg")
+    pictogram_id = StringProperty()
 
     def __init__(self, **kw):
         super().__init__(
@@ -139,6 +147,8 @@ class CompetitionEventScreen(OlympeScreen):
         my_text = TEXT.competition_event
         self.is_finished = is_event_finished(GAME=self.GAME, sport_id=self.sport_id)
         self.sport_label = TEXT.sports[self.sport_id]["name"]
+        self.arena_image = SPORTS[self.sport_id].arena_image
+        self.pictogram_id = self.sport_id
 
         number_rounds = len(self.GAME.fight_state[self.sport_id]["rounds"])
         self.has_next_event = any(
@@ -322,10 +332,39 @@ class CompetitionEventScreen(OlympeScreen):
                 self.go_to_next_screen(screen_name="competition_results")
                 return
         else:
+            state = self.GAME.fight_state[self.sport_id]
+            number_injured = len(state["injured"])
             play_round(GAME=self.GAME, sport_id=self.sport_id, tactics=self.tactics)
-            self.last_points = self.GAME.fight_state[self.sport_id]["rounds"][-1]
+            self.last_points = state["rounds"][-1]
+            self.play_round_effects(is_injured=len(state["injured"]) > number_injured)
             USER_DATA.save_changes()
         self.refresh()
+
+    def play_round_effects(self, is_injured: bool) -> None:
+        """
+        Play the sounds following a round, and the music of the last one.
+
+        Parameters
+        ----------
+        is_injured : bool
+            Whether an athlete of the user has just been injured.
+        """
+        play_effect("injury" if is_injured else "score")
+        if not is_event_finished(GAME=self.GAME, sport_id=self.sport_id):
+            if len(self.GAME.fight_state[self.sport_id]["rounds"]) == NUMBER_ROUNDS - 1:
+                music_mixer.play("tension", loop=True)
+            return
+
+        music_mixer.play("fight", loop=True)
+        best_position = next(
+            position for position, (athlete, _) in enumerate(
+                get_ranking(GAME=self.GAME, sport_id=self.sport_id))
+            if athlete.nationality == COUNTRY_NAME)
+        if best_position < len(TYPES_MEDALS):
+            play_effect(f"medal_{TYPES_MEDALS[best_position]}")
+            play_effect("crowd")
+        else:
+            play_effect("defeat")
 
     def ask_skip(self) -> None:
         self.create_yes_no_popup(

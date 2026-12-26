@@ -1,0 +1,141 @@
+{
+    "1": {
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+            "ckpt_name": "ace_music_v1_flash_int8_convrot.safetensors"
+        },
+        "_meta": {
+            "title": "Model"
+        }
+    },
+    "2": {
+        "class_type": "AceMusicFlashGenerateABC",
+        "inputs": {
+            "clip": [
+                "1",
+                1
+            ],
+            "caption": "A calm solo piano piece, instrumental, no vocals.",
+            "lyrics": "",
+            "duration": 90,
+            "seed": 1,
+            "max_abc_tokens": 8192,
+            "plan_mode": "generate",
+            "loop_depth": 2
+        },
+        "_meta": {
+            "title": "Score"
+        }
+    },
+    "3": {
+        "class_type": "TextEncodeAceMusicFlash",
+        "inputs": {
+            "clip": [
+                "1",
+                1
+            ],
+            "caption": "A calm solo piano piece, instrumental, no vocals.",
+            "lyrics": "",
+            "duration": 90,
+            "seed": 1,
+            "use_abc": false,
+            "plan_mode": "use supplied plan",
+            "abc": [
+                "2",
+                0
+            ],
+            "loop_depth": 2,
+            "plan_mode.plan": [
+                "2",
+                1
+            ]
+        },
+        "_meta": {
+            "title": "Music"
+        }
+    },
+    "4": {
+        "class_type": "EmptyAceMusicFlashLatentAudio",
+        "inputs": {
+            "seconds": [
+                "3",
+                1
+            ],
+            "batch_size": 1
+        },
+        "_meta": {
+            "title": "Duration"
+        }
+    },
+    "5": {
+        "class_type": "ConditioningZeroOut",
+        "inputs": {
+            "conditioning": [
+                "3",
+                0
+            ]
+        },
+        "_meta": {
+            "title": "No negative prompt"
+        }
+    },
+    "6": {
+        "class_type": "KSampler",
+        "inputs": {
+            "model": [
+                "1",
+                0
+            ],
+            "seed": 1,
+            "steps": 15,
+            "cfg": 1,
+            "sampler_name": "ab3",
+            "scheduler": "simple",
+            "positive": [
+                "3",
+                0
+            ],
+            "negative": [
+                "5",
+                0
+            ],
+            "latent_image": [
+                "4",
+                0
+            ],
+            "denoise": 1
+        },
+        "_meta": {
+            "title": "Sampler"
+        }
+    },
+    "7": {
+        "class_type": "VAEDecodeAudio",
+        "inputs": {
+            "samples": [
+                "6",
+                0
+            ],
+            "vae": [
+                "1",
+                2
+            ]
+        },
+        "_meta": {
+            "title": "Decoder"
+        }
+    },
+    "8": {
+        "class_type": "SaveAudio",
+        "inputs": {
+            "audio": [
+                "7",
+                0
+            ],
+            "filename_prefix": "olympe_music"
+        },
+        "_meta": {
+            "title": "Save"
+        }
+    }
+}

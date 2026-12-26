@@ -18,6 +18,7 @@ from kivy.properties import (
     StringProperty
 )
 from kivy.core.window import Window
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -43,7 +44,8 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
-    convert_ratio_to_percentage
+    convert_ratio_to_percentage,
+    get_potential_text
 )
 
 #################
@@ -83,12 +85,8 @@ class TeamScreen(OlympeScreen):
         self.sort_options = list(my_text["sort"].items())
 
         number_athletes_current = self.GAME.number_athletes
-        if number_athletes_current <= 1:
-            self.team_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athlete"]
-        else:
-            self.team_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athletes"]
+        self.team_title = str(number_athletes_current) + " / " + str(
+            self.GAME.max_athletes) + my_text["athletes"]
 
     def get_sorted_team(self) -> list[Athlete]:
         """
@@ -119,18 +117,26 @@ class TeamScreen(OlympeScreen):
         # The first athlete does not have any trait
         if athlete.trait != "":
             list_information.append(TEXT.traits[athlete.trait]["name"])
+        list_information.append(
+            TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
         elif "fatigue" in self.GAME.unlocked_modes:
             list_information.insert(0, TEXT.team["fatigue"].replace(
                 "@", convert_ratio_to_percentage(athlete.fatigue)))
-        return "  -  ".join(list_information)
+        information = "  -  ".join(list_information)
+
+        # The effects of the age are on their own line
+        if athlete.get_physical_potential() < 1:
+            potential_text = get_potential_text(GAME=self.GAME, athlete=athlete, mode="name")
+            if potential_text != "":
+                information += "\n" + potential_text
+        return information
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
-        athlete: Athlete
-        for athlete in self.get_sorted_team():
+        def create_athlete_button(athlete: Athlete) -> Widget:
 
             # Display the characters in a grid
             if self.grid_view:
@@ -151,15 +157,18 @@ class TeamScreen(OlympeScreen):
             # Display the characters in a list
             else:
                 skills_dict = athlete.get_best_sports()
+                information = self.get_information(athlete=athlete)
+                number_lines = 1 + information.count("\n")
                 height = self.font_ratio * (
-                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
+                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 +
+                    number_lines * INFORMATION_HEIGHT)
 
                 athlete_button = CharacterInfoWithMainSportsLayout(
                     image_source=athlete.image,
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
-                    information=self.get_information(athlete=athlete),
+                    information=information,
                     skills_dict=skills_dict,
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),
@@ -167,7 +176,10 @@ class TeamScreen(OlympeScreen):
                     image_release_function=partial(self.go_to_athlete, athlete)
                 )
             
-            scrollview_layout.add_widget(athlete_button)
+            return athlete_button
+
+        self.fill_progressively(
+            list_items=self.get_sorted_team(), create_widget=create_athlete_button)
 
     def change_view_mode(self):
         self.grid_view = not self.grid_view

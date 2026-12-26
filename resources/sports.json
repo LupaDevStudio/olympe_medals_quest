@@ -1,122 +1,152 @@
 {
     "cheese-rolling": {
         "stats": ["speed"],
-        "requirements": []
+        "requirements": [],
+        "arena": "hill"
     },
     "buoy-racing": {
         "stats": ["speed"],
-        "requirements": []
+        "requirements": [],
+        "arena": "pool"
     },
     "treadmill-choregraphy": {
         "stats": ["charm"],
-        "requirements": []
+        "requirements": [],
+        "arena": "stage"
     },
     "iron-toe": {
         "stats": ["precision"],
-        "requirements": []
+        "requirements": [],
+        "arena": "ring"
     },
     "donuts-throwing": {
         "stats": ["precision"],
-        "requirements": []
+        "requirements": [],
+        "arena": "targets"
     },
     "chess-boxing": {
         "stats": ["strength"],
-        "requirements": []
+        "requirements": [],
+        "arena": "ring"
     },
     "hopscotch": {
         "stats": ["strength"],
-        "requirements": []
+        "requirements": [],
+        "arena": "gymnasium"
     },
     "acrobatic-cup-and-ball": {
         "stats": ["charm"],
-        "requirements": []
+        "requirements": [],
+        "arena": "stage"
     },
     "zipline-bow": {
         "stats": ["technique"],
-        "requirements": []
+        "requirements": [],
+        "arena": "targets"
     },
     "ladder-race": {
         "stats": ["technique"],
-        "requirements": []
+        "requirements": [],
+        "arena": "climbing"
     },
     "aqua-jogging": {
         "stats": ["strength", "speed"],
-        "requirements": ["cheese-rolling", "buoy-racing"]
+        "requirements": ["cheese-rolling", "buoy-racing"],
+        "arena": "pool"
     },
     "mermaid-swimming": {
         "stats": ["speed", "charm"],
-        "requirements": ["buoy-racing", "treadmill-choregraphy"]
+        "requirements": ["buoy-racing", "treadmill-choregraphy"],
+        "arena": "pool"
     },
     "musical-fencing": {
         "stats": ["precision", "charm"],
-        "requirements": ["treadmill-choregraphy", "iron-toe"]
+        "requirements": ["treadmill-choregraphy", "iron-toe"],
+        "arena": "piste"
     },
     "umbrella-fight": {
         "stats": ["speed", "precision"],
-        "requirements": ["iron-toe", "donuts-throwing"]
+        "requirements": ["iron-toe", "donuts-throwing"],
+        "arena": "piste"
     },
     "tree-throwing": {
         "stats": ["strength", "precision"],
-        "requirements": ["donuts-throwing", "chess-boxing"]
+        "requirements": ["donuts-throwing", "chess-boxing"],
+        "arena": "hill"
     },
     "jump-boxing": {
         "stats": ["strength", "technique"],
-        "requirements": ["chess-boxing", "hopscotch"]
+        "requirements": ["chess-boxing", "hopscotch"],
+        "arena": "ring"
     },
     "slackline-gym": {
         "stats": ["strength", "charm"],
-        "requirements": ["hopscotch", "acrobatic-cup-and-ball"]
+        "requirements": ["hopscotch", "acrobatic-cup-and-ball"],
+        "arena": "gymnasium"
     },
     "acrobatic-bow": {
         "stats": ["technique", "charm"],
-        "requirements": ["acrobatic-cup-and-ball", "zipline-bow"]
+        "requirements": ["acrobatic-cup-and-ball", "zipline-bow"],
+        "arena": "targets"
     },
     "arc-escalation": {
         "stats": ["technique", "precision"],
-        "requirements": ["zipline-bow", "ladder-race"]
+        "requirements": ["zipline-bow", "ladder-race"],
+        "arena": "climbing"
     },
     "parkour": {
         "stats": ["speed", "technique"],
-        "requirements": ["ladder-race", "cheese-rolling"]
+        "requirements": ["ladder-race", "cheese-rolling"],
+        "arena": "climbing"
     },
     "swim-100m": {
         "stats": ["strength", "speed", "precision"],
-        "requirements": ["aqua-jogging", "mermaid-swimming"]
+        "requirements": ["aqua-jogging", "mermaid-swimming"],
+        "arena": "pool"
     },
     "dance": {
         "stats": ["speed", "precision", "charm"],
-        "requirements": ["mermaid-swimming", "musical-fencing"]
+        "requirements": ["mermaid-swimming", "musical-fencing"],
+        "arena": "stage"
     },
     "fencing": {
         "stats": ["speed", "technique", "precision"],
-        "requirements": ["musical-fencing", "umbrella-fight"]
+        "requirements": ["musical-fencing", "umbrella-fight"],
+        "arena": "piste"
     },
     "javelin-throwing": {
         "stats": ["strength", "speed", "precision"],
-        "requirements": ["umbrella-fight", "tree-throwing"]
+        "requirements": ["umbrella-fight", "tree-throwing"],
+        "arena": "track"
     },
     "boxing": {
         "stats": ["strength", "technique", "precision"],
-        "requirements": ["tree-throwing", "jump-boxing"]
+        "requirements": ["tree-throwing", "jump-boxing"],
+        "arena": "ring"
     },
     "high-jump": {
         "stats": ["strength", "speed", "technique"],
-        "requirements": ["jump-boxing", "slackline-gym"]
+        "requirements": ["jump-boxing", "slackline-gym"],
+        "arena": "track"
     },
     "gymnastics": {
         "stats": ["strength", "technique", "charm"],
-        "requirements": ["slackline-gym", "acrobatic-bow"]
+        "requirements": ["slackline-gym", "acrobatic-bow"],
+        "arena": "gymnasium"
     },
     "archery": {
         "stats": ["strength", "technique", "precision"],
-        "requirements": ["acrobatic-bow", "arc-escalation"]
+        "requirements": ["acrobatic-bow", "arc-escalation"],
+        "arena": "targets"
     },
     "escalation": {
         "stats": ["speed", "technique", "precision"],
-        "requirements": ["arc-escalation", "parkour"]
+        "requirements": ["arc-escalation", "parkour"],
+        "arena": "climbing"
     },
     "100m": {
         "stats": ["strength", "speed", "technique"],
-        "requirements": ["parkour", "aqua-jogging"]
+        "requirements": ["parkour", "aqua-jogging"],
+        "arena": "track"
     }
 }

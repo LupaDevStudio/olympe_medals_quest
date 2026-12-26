@@ -361,6 +361,15 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         for athlete, medals in list_champions[:MAX_CHAMPIONS_DISPLAYED]:
             card.add_widget(self.create_champion_row(athlete=athlete, medals=medals))
 
+        # The victories of the user attract better rivals
+        prestige = self.GAME.get_prestige_factor(sport_id=sport_id)
+        if prestige > 1:
+            card.add_widget(AutoLabel(
+                text=my_text["prestige"].replace("@", str(round(100 * (prestige - 1)))),
+                font_ratio=self.font_ratio,
+                label_size=FONTS_SIZES.small_label,
+                color=COLORS.gray_text))
+
         # Chances of the athletes, once the rivals have been studied
         is_scouted = sport_id in self.GAME.scouted_sports
         if is_scouted:

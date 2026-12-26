@@ -21,13 +21,10 @@ from kivy.properties import (
 
 from lupa_libraries import (
     AutoLabel,
-    ChoiceCard,
     GoalRow,
     OlympeScreen,
-    RowLayout,
     StackCard,
-    TaskCard,
-    CharacterButtonWithIcon
+    TaskCard
 )
 from tools.path import (
     PATH_CHARACTERS_IMAGES,
@@ -46,12 +43,8 @@ from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT
 )
 from tools.dilemmas import (
-    DILEMMAS_DICT,
-    can_afford_choice,
-    get_choice_consequences,
-    get_choice_label,
-    get_dilemma_text,
-    solve_dilemma
+    get_dilemma_athlete_name,
+    get_dilemma_dialog
 )
 from tools.fight import (
     is_fight_finished
@@ -74,6 +67,7 @@ from tools.olympe import (
     get_events_dict,
     get_report_text
 )
+from tools.sounds import play_report_effect
 from tools import (
     music_mixer
 )
@@ -113,6 +107,8 @@ class GameScreen(OlympeScreen):
     main_action = "plan"  # can be "plan" or "begin_competition_{mode}"
     # "dialog", "dilemma", "plan", "inscriptions", "event" or "results"
     next_step = "plan"
+    # Consequences of the last decision, displayed after its dialog
+    dilemma_effects = ""
 
     our_country_label = StringProperty()
     fight_label = StringProperty()
@@ -128,6 +124,9 @@ class GameScreen(OlympeScreen):
         self.update_next_step()
         self.our_country_label = TEXT.countries["our_country"]
         self.update_situation()
+
+    def reload_kwargs(self, dict_kwargs: dict) -> None:
+        self.dilemma_effects = dict_kwargs.get("dilemma_effects", "")
 
     def update_situation(self) -> None:
         """
@@ -152,7 +151,7 @@ class GameScreen(OlympeScreen):
             athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
             for athlete in self.GAME.team)
         self.team_state_label = "  ".join(
-            self.my_text[key].replace("@", str(number))
+            TEXT.replace_number(self.my_text[key], number=number)
             for key, number in (("hurt", number_hurt), ("tired", number_tired))
             if number > 0)
 
@@ -204,10 +203,19 @@ class GameScreen(OlympeScreen):
 
     def display_pending_popups(self) -> None:
         """
-        Open one after the other the report of the last trimester and the new tutorials.
+        Open one after the other the effects of the last decision, the report of the last
+        trimester and the new tutorials.
         """
+        if self.dilemma_effects != "":
+            text, self.dilemma_effects = self.dilemma_effects, ""
+            self.create_message_popup(
+                title=TEXT.dilemmas["title"],
+                text=text,
+                confirm_function=self.display_pending_popups)
+            return
         if self.GAME.trimester_report != []:
             text = get_report_text(GAME=self.GAME)
+            play_report_effect(report=self.GAME.trimester_report)
             self.GAME.trimester_report = []
             self.create_message_popup(
                 title=TEXT.popup["report"]["title"],
@@ -227,7 +235,7 @@ class GameScreen(OlympeScreen):
         super().on_enter(*args)
 
         # Launch the music of the game
-        if music_mixer.musics["game"].state == "stop":
+        if not music_mixer.is_playing("game"):
             music_mixer.play("game", loop=True)
 
     def go_backwards(self):
@@ -307,71 +315,26 @@ class GameScreen(OlympeScreen):
         subtitle: str = self.my_text["solve_dilemma"] if is_dilemma else self.my_text[text + "_help"]
 
         if is_dilemma:
-            release_function = self.open_dilemma_popup
+            release_function = self.launch_dilemma
             image_source = PATH_CHARACTERS_IMAGES + task["character"] + "/neutral.png"
         else:
             release_function = partial(self.go_to_next_screen, task["screen_name"])
             image_source = PATH_ICONS + TASKS_ICONS[task_id] + ".png"
 
+        def write_number(text: str) -> str:
+            # The dilemmas have the name of a character instead of a number
+            if is_dilemma:
+                return text.replace("@", task["number"])
+            return TEXT.replace_number(text, number=task["number"])
+
         return TaskCard(
             font_ratio=self.font_ratio,
             image_source=image_source,
             portrait_mode=is_dilemma,
-            title=title.replace("@", str(task["number"])),
-            subtitle=subtitle.replace("@", str(task["number"])),
+            title=write_number(title),
+            subtitle=write_number(subtitle),
             accent_color=COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
             release_function=release_function)
-
-    ### Dilemmas ###
-
-    def open_dilemma_popup(self) -> None:
-        """
-        Display the decision to take, with the consequences of each choice.
-        """
-        dilemma = DILEMMAS_DICT[self.GAME.dilemma["id"]]
-        self.selected_choice = None
-
-        # Character with the question
-        introduction = RowLayout(font_ratio=self.font_ratio, spacing=12 * self.font_ratio)
-        introduction.add_widget(CharacterButtonWithIcon(
-            image_source=PATH_CHARACTERS_IMAGES + dilemma["character"] + "/" + dilemma["image"] + ".png",
-            size_hint=(None, None),
-            size=(80 * self.font_ratio, 80 * self.font_ratio),
-            pos_hint={"top": 1},
-            font_ratio=self.font_ratio,
-            disable_button=True))
-        introduction.add_widget(AutoLabel(
-            text=get_dilemma_text(GAME=self.GAME),
-            font_ratio=self.font_ratio,
-            pos_hint={"top": 1}))
-
-        self.choice_cards = [
-            ChoiceCard(
-                font_ratio=self.font_ratio,
-                title=get_choice_label(GAME=self.GAME, choice_index=index),
-                subtitle=get_choice_consequences(GAME=self.GAME, choice=choice),
-                is_disabled=not can_afford_choice(GAME=self.GAME, choice=choice),
-                release_function=partial(self.select_choice, index))
-            for index, choice in enumerate(dilemma["choices"])]
-
-        self.dilemma_popup = self.create_content_popup(
-            title=get_character_name(character_id=dilemma["character"]),
-            list_widgets=[introduction, *self.choice_cards],
-            cancel_button_text=TEXT.general["later"],
-            confirm_button_text=TEXT.general["validate"],
-            confirm_function=self.validate_dilemma,
-            can_confirm=False)
-
-    def select_choice(self, index: int) -> None:
-        self.selected_choice = index
-        for position, choice_card in enumerate(self.choice_cards):
-            choice_card.is_selected = position == index
-        self.dilemma_popup.can_confirm = True
-
-    def validate_dilemma(self) -> None:
-        text = solve_dilemma(GAME=self.GAME, choice_index=self.selected_choice)
-        self.refresh()
-        self.create_message_popup(title=TEXT.dilemmas["title"], text=text)
 
     ### Actions ###
 
@@ -379,11 +342,26 @@ class GameScreen(OlympeScreen):
         if self.next_step == "dialog":
             self.launch_dialog()
         elif self.next_step == "dilemma":
-            self.open_dilemma_popup()
+            self.launch_dilemma()
         elif self.next_step == "plan":
             self.go_to_next_screen(screen_name="planification")
         else:
             self.go_to_next_screen(screen_name="competition_" + self.next_step)
+
+    def launch_dilemma(self) -> None:
+        """
+        Launch the dialog in which the user takes a decision.
+        """
+        self.go_to_next_screen(
+            screen_name="dialog",
+            next_dict_kwargs={
+                "dialog_code": get_dilemma_dialog(dilemma_id=self.GAME.dilemma["id"]),
+                "name_athlete": get_dilemma_athlete_name(GAME=self.GAME),
+                "is_dilemma": True,
+                "next_screen": "game",
+                "next_dict_kwargs": {}
+            }
+        )
 
     def launch_dialog(self):
         dialog_id = self.GAME.notifications_list[0]

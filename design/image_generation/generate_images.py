@@ -18,6 +18,7 @@ Usage, from the root folder of the project, with ComfyUI opened:
 import argparse
 import fnmatch
 import io
+import itertools
 import json
 import shutil
 import time
@@ -32,10 +33,12 @@ from pathlib import Path
 
 from PIL import (
     Image,
+    ImageChops,
     ImageDraw,
     ImageFilter,
     ImageFont,
-    ImageOps
+    ImageOps,
+    ImageStat
 )
 
 #################
@@ -46,9 +49,10 @@ FOLDER = Path(__file__).resolve().parent
 PROJECT_FOLDER = FOLDER.parent.parent
 IMAGES_FOLDER = PROJECT_FOLDER / "resources" / "images"
 FONT_PATH = PROJECT_FOLDER / "resources" / "fonts" / "Oxanium-Bold.ttf"
-REFERENCES_FOLDER = FOLDER / "references"
 WORKFLOWS_FOLDER = FOLDER / "workflows"
 OUTPUT_FOLDER = FOLDER / "output"
+# First portraits of the characters, giving their style and their face to the references
+ORIGINALS_FOLDER = FOLDER / "originals"
 
 DEFAULT_SERVER = "http://127.0.0.1:8188"
 # Maximum time to wait for one image, in seconds
@@ -57,28 +61,34 @@ TIMEOUT = 3600
 # Size of the generation, must be divisible by 16
 GENERATION_SIZE = {
     "background": (864, 1536),
+    "background_edit": (864, 1536),
     "room": (1216, 832),
+    "arena": (1344, 768),
     "icon": (1024, 1024),
     "flag": (1344, 768),
     "cutout": (1024, 1024),
     "square": (1024, 1024),
     "logo_front": (1024, 1024),
     "reference": (1024, 1024),
-    "expression": (1024, 1024),
-    "frame": (1024, 1024),
+    "retouch": (1024, 1024),
+    "expression": (768, 768),
+    "frame": (768, 768),
     "full_body": (832, 1248),
     "ending": (832, 1472)
 }
 # Size of the images in the game
 GAME_SIZE = {
     "background": (1080, 1920),
+    "background_edit": (1080, 1920),
     "room": (1080, 720),
+    "arena": (1080, 617),
     "icon": (512, 512),
     "flag": (512, 296),
     "cutout": (512, 512),
     "square": (512, 512),
     "logo_front": (512, 512),
     "expression": (640, 640),
+    "neutral": (640, 640),
     "frame": (512, 512),
     "full_body": (1024, 1538),
     "ending": (1080, 1920)
@@ -86,26 +96,35 @@ GAME_SIZE = {
 STYLE_OF_KIND = {
     "background": "background",
     "room": "room",
+    "arena": "arena",
     "icon": "icon",
     "flag": "flag",
     "cutout": "object",
     "square": "",
     "logo_front": "object"
 }
-TRANSPARENT_KINDS = ["cutout", "logo_front", "expression", "full_body"]
-# Kinds made by modifying the reference of a character
-EDIT_KINDS = ["reference", "expression", "frame", "full_body", "ending"]
-
-# Steps and guidance of the edit model
-QUALITY_SETTINGS = {
-    "fast": {"steps": 8, "cfg": 1.0, "has_lora": True},
-    "best": {"steps": 20, "cfg": 4.0, "has_lora": False}
-}
+TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "retouch", "expression", "full_body"]
+# Kinds made by modifying an existing image
+EDIT_KINDS = ["background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
+# Kinds made from images already generated, without any model
+DERIVED_KINDS = ["compose", "neutral"]
 
 FRAME_BORDER = 14
 JPG_QUALITY = 88
 # Luminance under which an icon is transparent, and above which it is opaque
 ICON_LEVELS = (50, 190)
+# Intensity of the expressions: 0 is the neutral face, 1 is what the model does by itself
+EXPRESSION_STRENGTH = 0.7
+# Top of the head and height of the face in the references, in proportion of the image
+HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
+BACKGROUND_COLOR = "#D3D3D3"
+# Size of the images compared to align an expression with its reference
+ALIGNMENT_SIZE = 96
+# Part of the image containing the head, starting from the top
+ALIGNMENT_HEAD = 0.6
+ALIGNMENT_ZOOMS = (0.8, 1.35)
+# Difference of zoom ignored when the head is tilted
+POSE_TOLERANCE = 0.03
 # Part of the image filled by the medal of the adaptive logo
 LOGO_FRONT_RATIO = 0.55
 
@@ -119,6 +138,40 @@ def load_json(path: Path) -> dict | list:
         return json.load(file)
 
 
+def describe_expression(prompts: dict[str, str], character: dict, details: dict) -> dict:
+    """
+    Create the prompts of an expression.
+
+    Parameters
+    ----------
+    prompts : dict[str, str]
+        Models of the prompts of the characters.
+    character : dict
+        Description of the character.
+    details : dict
+        Face, and optionally pose, gesture and strength of the expression.
+
+    Returns
+    -------
+    dict
+        Prompts with the expression and with a neutral face, strength and presence of a pose.
+    """
+    # The two prompts only differ by the face, to not reduce the pose and the gesture
+    prompt, neutral_prompt = (
+        prompts["expression"].format(
+            face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
+            # Their colour would open the eyes which must be closed
+            eyes="" if "eyes are gently closed" in details.get("pose", "") else f"{character['eyes']}, ",
+            features=character["features"]).replace("  ", " ").replace("  ", " ")
+        for face in (details["face"], prompts["neutral_face"]))
+    return {
+        "prompt": prompt,
+        "neutral_prompt": neutral_prompt,
+        "has_pose": "pose" in details,
+        "strength": details.get("strength", EXPRESSION_STRENGTH)
+    }
+
+
 def load_images_dict() -> dict[str, dict]:
     """
     Load the description of all the images, in the order in which they must be generated.
@@ -130,39 +183,68 @@ def load_images_dict() -> dict[str, dict]:
         the folder of the images of the game, except for the references of the characters.
     """
     data = load_json(FOLDER / "prompts.json")
-    character_style = " " + data["styles"]["character"]
+    prompts = data["character_prompts"]
     images: dict[str, dict] = {}
 
     for character_id, character in data["characters"].items():
+        template = prompts[
+            "new_character" if character["original"].get("is_new_character", False)
+            else "reference"]
+        changed_hairstyle = character.get("changed_hairstyle", "")
         images[f"references/{character_id}"] = {
             "kind": "reference",
-            "prompt": data["character_prompts"]["reference"].format(**character) + character_style,
-            "files": [REFERENCES_FOLDER / f"{character_id}.png"]
+            "prompt": " ".join([
+                template.format(
+                    description=character["description"],
+                    hairstyle="" if changed_hairstyle else "the same hairstyle, "),
+                changed_hairstyle, prompts["background"]]).replace("  ", " "),
+            "original": character["original"]
         }
 
+    # Corrections of the chosen references, used instead of them for all the other images
     for character_id, character in data["characters"].items():
-        for expression in character["expressions"]:
-            images[f"characters/{character_id}/{expression}.png"] = {
-                "kind": "expression",
-                "prompt": data["character_prompts"]["expression"].format(
-                    expression=data["expressions"][expression]),
+        if "retouch" in character:
+            images[f"retouches/{character_id}"] = {
+                "kind": "retouch",
+                "prompt": prompts["retouch"].format(
+                    eyes=f"{character['eyes']}, ", features=character["features"],
+                    retouch=character["retouch"]),
                 "references": [character_id]
             }
-        images[f"characters/frame_{character_id}.jpg"] = {
-            "kind": "frame",
-            "prompt": data["character_prompts"]["frame"].format(
-                background=character["frame_background"]),
-            "references": [character_id],
-            "color": character["frame_color"]
+
+    for character_id, character in data["characters"].items():
+        images[f"characters/{character_id}/neutral.png"] = {
+            "kind": "neutral",
+            "prompt": f"Cutout of references/{character_id}.",
+            "references": [character_id]
         }
+        for expression, details in character["expressions"].items():
+            # An expression can have several descriptions, to compare them
+            alternatives = [
+                describe_expression(prompts, character, alternative)
+                for alternative in (details if isinstance(details, list) else [details])]
+            images[f"characters/{character_id}/{expression}.png"] = {
+                "kind": "expression",
+                "references": [character_id],
+                "alternatives": alternatives,
+                **alternatives[0]
+            }
+        # The secondary characters are not displayed in the credits
+        if "frame_color" in character:
+            images[f"characters/frame_{character_id}.jpg"] = {
+                "kind": "frame",
+                "prompt": prompts["frame"].format(background=character["frame_background"]),
+                "references": [character_id],
+                "color": character["frame_color"]
+            }
 
     for name, image in data["images"].items():
         kind, prompt = image["kind"], image["prompt"]
         for variable, value in data["variables"].items():
             prompt = prompt.replace("{" + variable + "}", value)
-        if kind in EDIT_KINDS:
-            prompt += character_style
-        elif kind != "compose":
+        if kind in EDIT_KINDS and kind != "background_edit":
+            prompt += " " + data["styles"]["character"]
+        elif kind not in ("background_edit", "compose"):
             prompt = f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
         images[name] = {**image, "prompt": prompt}
 
@@ -220,6 +302,19 @@ def get_chosen_variant(name: str) -> Path | None:
     return variants[0] if variants != [] else None
 
 
+def get_character_name(character_id: str, use_retouch: bool = True) -> str:
+    """
+    Get the name of the image used as a model of a character, retouched if it exists.
+    """
+    # The references of the backgrounds are other backgrounds
+    if "/" in character_id:
+        return character_id
+    name = f"retouches/{character_id}"
+    if use_retouch and get_variants(name) != []:
+        return name
+    return f"references/{character_id}"
+
+
 def get_cutout_path(variant: Path) -> Path:
     return variant.with_name(variant.stem + "_cutout.png")
 
@@ -231,6 +326,18 @@ def choose_variant(name: str, number: int) -> None:
     choices[name] = number
     with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
         json.dump(choices, file, indent=4)
+
+
+def remove_variants(images: dict[str, dict]) -> None:
+    """
+    Remove the variants of the images and their choice, to generate them again.
+    """
+    choices = {name: number for name, number in get_choices().items() if name not in images}
+    for name in images:
+        shutil.rmtree(OUTPUT_FOLDER / "variants" / name, ignore_errors=True)
+    if (OUTPUT_FOLDER / "choices.json").exists():
+        with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
+            json.dump(choices, file, indent=4)
 
 ###############
 ### ComfyUI ###
@@ -275,9 +382,9 @@ class ComfyUI():
             "/upload/image", body, f"multipart/form-data; boundary={boundary}")
         return json.loads(answer)["name"]
 
-    def run(self, workflow: dict) -> Image.Image:
+    def run(self, workflow: dict) -> list[Image.Image]:
         """
-        Execute a workflow and return the image saved by it.
+        Execute a workflow and return the images saved by it.
         """
         body = json.dumps({"prompt": workflow}).encode()
         prompt_id = json.loads(self.request("/prompt", body, "application/json"))["prompt_id"]
@@ -289,11 +396,13 @@ class ComfyUI():
             time.sleep(1)
         raise SystemExit("ComfyUI takes too much time to generate the image.")
 
-    def read_result(self, result: dict) -> Image.Image:
-        for output in result.get("outputs", {}).values():
-            for image in output.get("images", []):
-                content = self.request("/view?" + urllib.parse.urlencode(image))
-                return Image.open(io.BytesIO(content))
+    def read_result(self, result: dict) -> list[Image.Image]:
+        list_images = [
+            Image.open(io.BytesIO(self.request("/view?" + urllib.parse.urlencode(image))))
+            for output in result.get("outputs", {}).values()
+            for image in output.get("images", [])]
+        if list_images != []:
+            return list_images
         for message in result.get("status", {}).get("messages", []):
             if message[0] == "execution_error":
                 raise SystemExit(
@@ -301,13 +410,13 @@ class ComfyUI():
                     f"{message[1].get('exception_message')}")
         raise SystemExit("ComfyUI did not return any image.")
 
-    def get_missing_elements(self) -> list[str]:
+    def get_missing_elements(self, folder: Path = WORKFLOWS_FOLDER) -> list[str]:
         """
         Get the nodes and the models used by the workflows which are not installed.
         """
         nodes = json.loads(self.request("/object_info"))
         missing: list[str] = []
-        for path in sorted(WORKFLOWS_FOLDER.glob("*.json")):
+        for path in sorted(folder.glob("*.json")):
             for node in load_json(path).values():
                 class_type = node["class_type"]
                 if class_type not in nodes:
@@ -345,20 +454,20 @@ def get_seed(name: str, number: int) -> int:
     return zlib.crc32(f"{name}-{number}".encode())
 
 
-def prepare_text_workflow(image: dict, seed: int) -> dict:
+def prepare_text_workflow(image: dict, seed: int, batch_size: int = 1) -> dict:
     """
-    Prepare the workflow creating an image from a text.
+    Prepare the workflow creating one or several images from a text.
     """
     workflow = load_json(WORKFLOWS_FOLDER / "text_to_image.json")
     width, height = GENERATION_SIZE[image["kind"]]
     set_input(workflow, "Prompt", text=image["prompt"])
-    set_input(workflow, "Size", width=width, height=height)
+    set_input(workflow, "Size", width=width, height=height, batch_size=batch_size)
     set_input(workflow, "Sampler", seed=seed)
     return workflow
 
 
 def prepare_edit_workflow(
-        image: dict, seed: int, list_files: list[str], quality: str, negative_prompt: str) -> dict:
+        image: dict, seed: int, list_files: list[str], batch_size: int = 1) -> dict:
     """
     Prepare the workflow modifying one or two images.
 
@@ -370,10 +479,8 @@ def prepare_edit_workflow(
         Seed of the generation.
     list_files : list[str]
         Names in ComfyUI of the images to modify.
-    quality : str
-        "fast" with the Lightning LoRA, "best" without it.
-    negative_prompt : str
-        Elements to avoid, only used with the best quality.
+    batch_size : int, optional (default is 1)
+        Number of images to generate at the same time.
 
     Returns
     -------
@@ -381,26 +488,160 @@ def prepare_edit_workflow(
         Workflow ready to be sent.
     """
     workflow = load_json(WORKFLOWS_FOLDER / "edit_image.json")
-    settings = QUALITY_SETTINGS[quality]
     width, height = GENERATION_SIZE[image["kind"]]
-    set_input(workflow, "Prompt", prompt=image["prompt"])
-    set_input(workflow, "Size", width=width, height=height)
-    set_input(workflow, "Sampler", seed=seed, steps=settings["steps"], cfg=settings["cfg"])
+    set_input(workflow, "Prompt", text=image["prompt"])
+    set_input(workflow, "Size", width=width, height=height, batch_size=batch_size)
+    set_input(workflow, "Steps", width=width, height=height)
+    set_input(workflow, "Seed", noise_seed=seed)
     set_input(workflow, "Reference 1", image=list_files[0])
+    if image.get("strength", 1) != 1:
+        # At each step, the result is mixed with the one of the same prompt with a neutral face
+        prompt = workflow[get_node_id(workflow, "Prompt")]
+        workflow[get_node_id(workflow, "Empty negative prompt")] = {
+            "class_type": "CLIPTextEncode",
+            "_meta": {"title": "Neutral prompt"},
+            "inputs": {**prompt["inputs"], "text": image["neutral_prompt"]}
+        }
+        set_input(workflow, "Guider", cfg=image["strength"])
 
     if len(list_files) > 1:
         set_input(workflow, "Reference 2", image=list_files[1])
     else:
-        for title in ("Prompt", "Negative prompt"):
-            del workflow[get_node_id(workflow, title)]["inputs"]["image2"]
-        for title in ("Reference 2", "Resize reference 2"):
+        set_input(
+            workflow, "Guider",
+            positive=[get_node_id(workflow, "Add reference 1 (prompt)"), 0],
+            negative=[get_node_id(workflow, "Add reference 1 (negative prompt)"), 0])
+        for title in (
+                "Reference 2", "Resize reference 2", "Encode reference 2",
+                "Add reference 2 (prompt)", "Add reference 2 (negative prompt)"):
             del workflow[get_node_id(workflow, title)]
-
-    if not settings["has_lora"]:
-        set_input(workflow, "Negative prompt", prompt=negative_prompt)
-        set_input(workflow, "Shift", model=[get_node_id(workflow, "Diffusion model"), 0])
-        del workflow[get_node_id(workflow, "Lightning LoRA")]
     return workflow
+
+#################
+### Alignment ###
+#################
+
+
+def create_base(original: dict) -> Image.Image:
+    """
+    Place the original portrait of a character with the framing common to all the references.
+
+    Parameters
+    ----------
+    original : dict
+        File of the portrait and position of the head in it, in proportion of its size.
+
+    Returns
+    -------
+    Image.Image
+        Image to redraw, with the bottom of the clothes extended to fill it.
+    """
+    width, height = GENERATION_SIZE["reference"]
+    portrait = Image.open(ORIGINALS_FOLDER / original["file"]).convert("RGBA")
+    head = original["head"]
+    scale = HEAD_HEIGHT * height / ((head["chin"] - head["top"]) * portrait.height)
+    # The last lines are often half transparent
+    portrait = portrait.crop((0, 0, portrait.width, portrait.height - 2))
+    flat = Image.new("RGB", portrait.size, BACKGROUND_COLOR)
+    flat.paste(portrait, (0, 0), portrait)
+    flat = flat.resize(
+        (round(flat.width * scale), round(flat.height * scale)), Image.Resampling.LANCZOS)
+
+    base = Image.new("RGB", (width, height), BACKGROUND_COLOR)
+    left = round(width / 2 - head["center"] * flat.width)
+    top = round(HEAD_TOP * height - head["top"] * flat.height)
+    base.paste(flat, (left, top))
+    return extend_bottom(base, top + flat.height)
+
+
+def extend_bottom(image: Image.Image, bottom: int) -> Image.Image:
+    """
+    Repeat the last line of the content down to the bottom of the image.
+    """
+    if bottom < image.height:
+        line = image.crop((0, bottom - 1, image.width, bottom))
+        image.paste(line.resize((image.width, image.height - bottom)), (0, bottom))
+    return image
+
+
+def transform_image(image: Image.Image, zoom: float, x: float, y: float) -> Image.Image:
+    """
+    Zoom on the head and move the image, in proportion of its size.
+    """
+    width, height = image.size
+    center_x, center_y = width / 2, HEAD_TOP * height + HEAD_HEIGHT * height / 2
+    return image.transform(
+        image.size, Image.Transform.AFFINE, (
+            1 / zoom, 0, center_x - (center_x + x * width) / zoom,
+            0, 1 / zoom, center_y - (center_y + y * height) / zoom),
+        Image.Resampling.BICUBIC, fillcolor=image.getpixel((1, 1)))
+
+
+def find_alignment(reference: Image.Image, image: Image.Image) -> tuple[float, float, float]:
+    """
+    Find how to move an image to put the head at the same place as in the reference.
+
+    The model often moves back a little when the arms are visible, for example if they are crossed.
+
+    Parameters
+    ----------
+    reference : Image.Image
+        Reference of the character, on a plain background.
+    image : Image.Image
+        Expression of the same character.
+
+    Returns
+    -------
+    tuple[float, float, float]
+        Zoom, horizontal and vertical movements.
+    """
+    size = (ALIGNMENT_SIZE, ALIGNMENT_SIZE)
+    small_reference, small_image = (
+        element.convert("RGB").resize(size, Image.Resampling.BOX)
+        for element in (reference, image))
+    # The background counts less than the character, and the body does not count
+    background = Image.new("RGB", size, small_reference.getpixel((1, 1)))
+    mask = ImageChops.difference(small_reference, background).convert("L").point(
+        lambda value: 255 if value > 12 else 40)
+    mask.paste(0, (0, round(ALIGNMENT_HEAD * size[1]), *size))
+
+    def get_difference(alignment: tuple[float, float, float]) -> float:
+        moved = transform_image(small_image, *alignment)
+        return sum(ImageStat.Stat(ImageChops.difference(small_reference, moved), mask).mean)
+
+    best = (1., 0., 0.)
+    best_difference = get_difference(best)
+    for zoom_step, move_step in ((0.04, 0.03), (0.02, 0.015), (0.01, 0.008), (0.005, 0.004)):
+        is_improved = True
+        while is_improved:
+            is_improved = False
+            zoom, x, y = best
+            for i, j, k in itertools.product((-1, 0, 1), repeat=3):
+                candidate = (zoom + i * zoom_step, x + j * move_step, y + k * move_step)
+                if not ALIGNMENT_ZOOMS[0] <= candidate[0] <= ALIGNMENT_ZOOMS[1]:
+                    continue
+                difference = get_difference(candidate)
+                if difference < best_difference - 1e-6:
+                    best, best_difference, is_improved = candidate, difference, True
+    return best
+
+
+def align_image(
+        reference: Image.Image, image: Image.Image, has_pose: bool = False) -> Image.Image:
+    """
+    Put the head at the same place and at the same size as in the reference.
+
+    If the head has a different pose, only the zoom is corrected, to not move the shoulders.
+    """
+    zoom, x, y = find_alignment(reference, image)
+    if has_pose:
+        if abs(zoom - 1) <= POSE_TOLERANCE:
+            return image
+        x = 0
+    result = transform_image(image, zoom, x, y)
+    center_y = (HEAD_TOP + HEAD_HEIGHT / 2) * image.height
+    bottom = int(center_y + y * image.height + (image.height - center_y) * zoom) - 2
+    return extend_bottom(result, bottom)
 
 ##################
 ### Generation ###
@@ -411,20 +652,25 @@ def get_reference_paths(image: dict) -> list[Path]:
     """
     Get the images modified to create the given one.
     """
-    if "files" in image:
-        return image["files"]
+    if image["kind"] == "reference":
+        path = OUTPUT_FOLDER / "bases" / f"{Path(image['original']['file']).stem}.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        create_base(image["original"]).save(path)
+        return [path]
     list_paths = []
     for character_id in image["references"]:
-        path = get_chosen_variant(f"references/{character_id}")
+        path = get_chosen_variant(
+            get_character_name(character_id, use_retouch=image["kind"] != "retouch"))
         if path is None:
             raise SystemExit(
-                f'Generate the reference first: generate "references/{character_id}"')
+                "Generate the reference first: generate "
+                f'"{get_character_name(character_id, use_retouch=False)}"')
         list_paths.append(path)
     return list_paths
 
 
 def generate_images(
-        comfy: ComfyUI, images: dict[str, dict], number_variants: int, quality: str) -> None:
+        comfy: ComfyUI, images: dict[str, dict], number_variants: int, batch_size: int) -> None:
     """
     Generate the missing variants of the images, then remove their background if needed.
 
@@ -436,49 +682,68 @@ def generate_images(
         Images to generate.
     number_variants : int
         Number of variants wanted for each image. Those already generated are kept.
-    quality : str
-        Quality of the edit model.
+    batch_size : int
+        Maximum number of variants generated at the same time.
     """
-    negative_prompt = load_json(FOLDER / "prompts.json")["negative_prompt"]
     # The images made by the same model are generated together, to load it only once
-    ordered = sorted(images.items(), key=lambda item: item[1]["kind"] in EDIT_KINDS)
+    ordered = sorted(
+        ((name, image) for name, image in images.items() if image["kind"] not in DERIVED_KINDS),
+        key=lambda item: item[1]["kind"] in EDIT_KINDS)
     list_cutouts: list[Path] = []
 
     # Check the references before launching a long generation
     for name, image in ordered:
-        if image["kind"] in EDIT_KINDS and (
-                "files" in image or any(
-                    f"references/{character_id}" not in images
-                    for character_id in image["references"])):
+        if any(
+                get_character_name(reference, use_retouch=False) not in images
+                for reference in image.get("references", [])):
             get_reference_paths(image)
 
     for index, (name, image) in enumerate(ordered):
-        if image["kind"] == "compose":
-            continue
         folder = OUTPUT_FOLDER / "variants" / name
         folder.mkdir(parents=True, exist_ok=True)
-        for number in range(1, number_variants + 1):
-            path = folder / f"{number}.png"
-            if not path.exists():
-                start = time.time()
-                seed = get_seed(name, number)
-                if image["kind"] in EDIT_KINDS:
-                    list_files = [comfy.upload(path) for path in get_reference_paths(image)]
-                    workflow = prepare_edit_workflow(
-                        image, seed, list_files, quality, negative_prompt)
-                else:
-                    workflow = prepare_text_workflow(image, seed)
-                comfy.run(workflow).convert("RGB").save(path)
-                print(
-                    f"[{index + 1}/{len(ordered)}] {name} n°{number}: "
-                    f"{time.time() - start:.0f} s", flush=True)
-            if image["kind"] in TRANSPARENT_KINDS and not get_cutout_path(path).exists():
-                list_cutouts.append(path)
+        strengths = image.get("strengths", [])
+        # With several strengths, there is one variant for each, with the same seed
+        is_comparison = len(strengths) > 1
+        list_paths = [
+            folder / f"{number}.png"
+            for number in range(1, (len(strengths) if is_comparison else number_variants) + 1)]
+        missing = [path for path in list_paths if not path.exists()]
+        alternatives = image.get("alternatives", [])
+        step = 1 if is_comparison or len(alternatives) > 1 else batch_size
+        for position in range(0, len(missing), step):
+            batch = missing[position:position + step]
+            start = time.time()
+            number = int(batch[0].stem)
+            # The same variant of all the expressions of a character shares its seed, to look alike
+            seed_name = str(Path(name).parent) if image["kind"] == "expression" else name
+            seed = get_seed(Path(seed_name).as_posix(), 1 if is_comparison else number)
+            if len(alternatives) > 1 and not is_comparison:
+                # The variants use the descriptions in turn
+                image = {**image, **alternatives[(number - 1) % len(alternatives)]}
+            if strengths != []:
+                image = {**image, "strength": strengths[number - 1 if is_comparison else 0]}
+            if image["kind"] in EDIT_KINDS:
+                list_files = [comfy.upload(path) for path in get_reference_paths(image)]
+                workflow = prepare_edit_workflow(image, seed, list_files, len(batch))
+            else:
+                workflow = prepare_text_workflow(image, seed, len(batch))
+            for path, result in zip(batch, comfy.run(workflow)):
+                result = result.convert("RGB")
+                if image["kind"] in ("retouch", "expression"):
+                    with Image.open(get_reference_paths(image)[0]) as reference:
+                        result = align_image(
+                            reference, result, has_pose=image.get("has_pose", False))
+                result.save(path)
+            print(
+                f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "
+                f"{(time.time() - start) / len(batch):.0f} s per image", flush=True)
+        if image["kind"] in TRANSPARENT_KINDS:
+            list_cutouts += [path for path in list_paths if not get_cutout_path(path).exists()]
 
     for path in list_cutouts:
         workflow = load_json(WORKFLOWS_FOLDER / "remove_background.json")
         set_input(workflow, "Image", image=comfy.upload(path))
-        comfy.run(workflow).convert("RGBA").save(get_cutout_path(path))
+        comfy.run(workflow)[0].convert("RGBA").save(get_cutout_path(path))
     print("Done. Look at the variants with the command sheet.")
 
 ##################
@@ -549,7 +814,7 @@ def process_image(variant: Path, description: dict) -> Image.Image:
     """
     kind = description["kind"]
     size = GAME_SIZE[kind]
-    if kind in TRANSPARENT_KINDS:
+    if kind in TRANSPARENT_KINDS or kind == "neutral":
         variant = get_cutout_path(variant)
     image = Image.open(variant)
 
@@ -558,7 +823,7 @@ def process_image(variant: Path, description: dict) -> Image.Image:
     if kind in ("cutout", "logo_front"):
         ratio = LOGO_FRONT_RATIO if kind == "logo_front" else 1
         return center_image(crop_empty_borders(clean_cutout(image)), size, ratio)
-    if kind == "expression":
+    if kind in ("expression", "neutral"):
         # All the expressions keep the same framing, so that the character does not move
         return clean_cutout(image).resize(size, Image.Resampling.LANCZOS)
     if kind == "full_body":
@@ -611,7 +876,7 @@ def compose_image(name: str, folder: Path) -> Image.Image:
             fill="white", anchor="mm")
         return image
 
-    return Image.open(folder / "characters" / "daphne" / "neutral.png")
+    raise ValueError(f"Unknown composed image: {name}")
 
 
 def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> list[str]:
@@ -634,18 +899,19 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
     list_installed: list[str] = []
     needs = {
         "logo.png": ["adaptative_logo_back.png", "adaptative_logo_front.png"],
-        "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"],
-        "characters/daphne/daphne_face_neutral.png": ["characters/daphne/neutral.png"]
+        "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] == "reference":
+        if description["kind"] in ("reference", "retouch"):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):
                 continue
             image = compose_image(name, folder)
         else:
-            variant = get_chosen_variant(name)
+            variant = get_chosen_variant(
+                get_character_name(description["references"][0])
+                if description["kind"] == "neutral" else name)
             if variant is None:
                 continue
             image = process_image(variant, description)
@@ -666,56 +932,67 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
 
 def create_sheet(images: dict[str, dict], path: Path) -> None:
     """
-    Create an image showing all the variants, one line for each image.
+    Create images showing all the variants, one line for each image.
+
+    The lines are put in two columns if possible, and in several files, to keep them readable.
     """
-    cell, legend, max_rows = 260, 24, 60
+    cell, legend, max_rows = 260, 24, 7
     rows = [(name, get_variants(name)) for name in images]
     rows = [(name, variants) for name, variants in rows if variants != []]
     if rows == []:
         raise SystemExit("These images are not generated yet.")
     font = ImageFont.truetype(str(FONT_PATH), 16)
-    for page in range(0, len(rows), max_rows):
-        page_rows = rows[page:page + max_rows]
-        width = cell * max(2, max(len(variants) for _, variants in page_rows))
-        sheet = Image.new("RGB", (width, (cell + legend) * len(page_rows)), "#2B3245")
+    number_cells = max(2, max(len(variants) for _, variants in rows))
+    number_columns = 2 if number_cells <= 4 and len(rows) > max_rows else 1
+    page_size = max_rows * number_columns
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for old_path in path.parent.glob(f"{path.stem}_[0-9]*.png"):
+        old_path.unlink()
+    for page, start in enumerate(range(0, len(rows), page_size)):
+        page_rows = rows[start:start + page_size]
+        sheet = Image.new("RGB", (
+            cell * number_cells * number_columns,
+            (cell + legend) * min(max_rows, len(page_rows))), "#2B3245")
         draw = ImageDraw.Draw(sheet)
         for row, (name, variants) in enumerate(page_rows):
-            y = row * (cell + legend)
+            left = row // max_rows * number_cells * cell
+            y = row % max_rows * (cell + legend)
             chosen = get_chosen_variant(name)
-            draw.text((6, y + 3), name, font=font, fill="white")
+            draw.text((left + 6, y + 3), name, font=font, fill="white")
             for column, variant in enumerate(variants):
+                x = left + column * cell
                 source = get_cutout_path(variant)
                 image = Image.open(source if source.exists() else variant).convert("RGBA")
                 image.thumbnail((cell - 8, cell - 8))
-                sheet.paste(image, (column * cell + 4, y + legend), image)
+                sheet.paste(image, (x + 4, y + legend), image)
                 draw.text(
-                    (column * cell + 10, y + legend + 4), variant.stem, font=font,
+                    (x + 10, y + legend + 4), variant.stem, font=font,
                     fill="#F8C24E" if variant == chosen else "white",
                     stroke_width=2, stroke_fill="black")
-        page_path = path if page == 0 else path.with_name(f"{path.stem}_{page // max_rows + 1}.png")
-        page_path.parent.mkdir(parents=True, exist_ok=True)
+        page_path = path if page == 0 else path.with_name(f"{path.stem}_{page + 1}.png")
         sheet.save(page_path)
         print(f"Sheet saved in {page_path}")
 
 
-def print_models() -> None:
+def print_models(path: Path = FOLDER / "models.json") -> None:
     """
     Print the models to download and their folder in ComfyUI.
     """
-    models = load_json(FOLDER / "models.json")
+    models = load_json(path)
     for model in models:
         print(f"models/{model['file']}  ({model['size_gb']} GB, {model['license']})")
         print(f"    {model['url']}")
     print(f"Total: {sum(model['size_gb'] for model in models):.0f} GB")
 
 
-def download_models(comfy_folder: Path) -> None:
+def download_models(comfy_folder: Path, models_path: Path = FOLDER / "models.json") -> None:
     """
     Download the missing models in the folder of ComfyUI.
     """
     if not (comfy_folder / "models").is_dir():
         raise SystemExit(f"There is no folder models in {comfy_folder}.")
-    for model in load_json(FOLDER / "models.json"):
+    for model in load_json(models_path):
         path = comfy_folder / "models" / model["file"]
         if path.exists():
             print(f"Already there: {model['file']}")
@@ -756,11 +1033,22 @@ def get_arguments() -> argparse.Namespace:
             "--all", action="store_true", help="also use the optional icons and flags")
         if command == "generate":
             command_parser.add_argument("--variants", type=int, default=4)
-            command_parser.add_argument("--quality", choices=QUALITY_SETTINGS, default="fast")
+            command_parser.add_argument(
+                "--batch", type=int, default=4, help="variants generated at the same time")
+            command_parser.add_argument(
+                "--strength", type=float, nargs="+", default=[],
+                help="intensity of the expressions, from 0 (neutral) to 1 (without limit). "
+                "With several values, the variant 1 uses the first one, etc.")
+            command_parser.add_argument(
+                "--redo", action="store_true", help="remove the existing variants before")
+            command_parser.add_argument(
+                "--keep-chosen", action="store_true",
+                help="do not touch the images for which a variant was chosen")
 
-    choose = commands.add_parser("choose", help="choose the variant of an image")
-    choose.add_argument("name")
-    choose.add_argument("number", type=int)
+    choose = commands.add_parser("choose", help="choose the variants of one or several images")
+    choose.add_argument(
+        "choices", nargs="+", metavar="NAME NUMBER",
+        help="for example references/olympe 3 references/phil 1")
     return parser.parse_args()
 
 
@@ -779,7 +1067,11 @@ def main() -> None:
         print("Missing:\n- " + "\n- ".join(missing) if missing else "Everything is ready.")
         return
     if arguments.command == "choose":
-        choose_variant(name=arguments.name, number=arguments.number)
+        names, numbers = arguments.choices[::2], arguments.choices[1::2]
+        if len(names) != len(numbers) or not all(number.isdigit() for number in numbers):
+            raise SystemExit("Give a number after each name.")
+        for name, number in zip(names, numbers):
+            choose_variant(name=name, number=int(number))
         return
 
     images = select_images(patterns=arguments.patterns, use_optional=arguments.all)
@@ -788,9 +1080,22 @@ def main() -> None:
             print(f"{name} [{image['kind']}]\n    {image['prompt']}")
         print(f"{len(images)} images")
     elif arguments.command == "generate":
+        if arguments.strength != []:
+            images = {
+                name: {**image, "strengths": arguments.strength}
+                for name, image in images.items() if image["kind"] == "expression"}
+            if images == {}:
+                raise SystemExit("The option strength is only for the expressions.")
+        if arguments.keep_chosen:
+            choices = get_choices()
+            images = {name: image for name, image in images.items() if name not in choices}
+        if arguments.redo:
+            if arguments.patterns == []:
+                raise SystemExit("Give the names of the images to generate again.")
+            remove_variants(images)
         generate_images(
             comfy=comfy, images=images, number_variants=arguments.variants,
-            quality=arguments.quality)
+            batch_size=arguments.batch)
     elif arguments.command == "sheet":
         create_sheet(images=images, path=OUTPUT_FOLDER / "sheet.png")
     elif arguments.command == "install":

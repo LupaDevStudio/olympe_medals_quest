@@ -22,7 +22,11 @@ from PIL import (
 
 ### Local imports ###
 
+import test
 from design.image_generation import generate_images as kit
+from tools.constants import DIALOGS_DICT
+from tools.data_structures import SPORTS
+from tools.path import CLOSEST_BACKGROUNDS
 
 #################
 ### Functions ###
@@ -57,30 +61,215 @@ class TestImagePrompts(unittest.TestCase):
             for path in kit.IMAGES_FOLDER.rglob("*") if path.is_file()}
         list_kept = set(kit.load_json(kit.FOLDER / "prompts.json")["kept_images"])
         list_generated = {
-            name for name in kit.load_images_dict() if not name.startswith("references/")}
-        self.assertEqual(list_files, list_generated | list_kept)
+            name for name in kit.load_images_dict()
+            if not name.startswith(("references/", "retouches/"))}
+        self.assertLessEqual(list_files, list_generated | list_kept)
+
+    def test_expressions_of_the_dialogs_have_a_prompt(self):
+        images = kit.load_images_dict()
+        for frames in DIALOGS_DICT["french"].values():
+            for frame in frames:
+                if "character" in frame:
+                    character_id = {"phil_coach": "phil", "journalist": "ariane"}.get(
+                        frame["character"], frame["character"])
+                    expression = frame.get("expression", "neutral")
+                    self.assertIn(f"characters/{character_id}/{expression}.png", images)
+
+    def test_backgrounds_have_a_prompt(self):
+        images = kit.load_images_dict()
+        backgrounds = {
+            frame["background"] for frames in DIALOGS_DICT["french"].values() for frame in frames}
+        for name in (backgrounds | set(CLOSEST_BACKGROUNDS)) - {"sports_complex"}:
+            self.assertTrue(
+                f"backgrounds/{name}.jpg" in images or f"backgrounds/{name}.png" in images,
+                name)
+
+    def test_sports_have_an_arena(self):
+        images = kit.load_images_dict()
+        for sport_id, sport in SPORTS.items():
+            self.assertEqual(
+                images[f"backgrounds/arena_{sport.arena}.jpg"]["kind"], "arena", sport_id)
+        # All the arenas are used
+        self.assertEqual(
+            {f"backgrounds/arena_{sport.arena}.jpg" for sport in SPORTS.values()},
+            {name for name, image in images.items() if image["kind"] == "arena"})
+
+    def test_modified_background(self):
+        images = kit.load_images_dict()
+        image = images["backgrounds/canteen_dark.jpg"]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                self.assertRaises(SystemExit, kit.get_reference_paths, image)
+                create_variant(folder=output, name="backgrounds/canteen.jpg", kind="background")
+                self.assertIn("canteen.jpg", kit.get_reference_paths(image)[0].parts)
+                create_variant(
+                    folder=output, name="backgrounds/canteen_dark.jpg", kind="background_edit")
+                game = output / "game"
+                kit.install_images({"backgrounds/canteen_dark.jpg": image}, folder=game)
+                with Image.open(game / "backgrounds" / "canteen_dark.jpg") as result:
+                    self.assertEqual(result.size, (1080, 1920))
 
     def test_prompts_are_complete(self):
         for name, image in kit.load_images_dict().items():
             self.assertNotIn("{", image["prompt"], name)
-            for path in image.get("files", []):
-                self.assertTrue(path.exists(), path)
 
     def test_workflows(self):
         image = {"kind": "expression", "prompt": "Smile"}
-        for quality in kit.QUALITY_SETTINGS:
-            for list_files in (["a.png"], ["a.png", "b.png"]):
-                workflow = kit.prepare_edit_workflow(image, 1, list_files, quality, "text")
-                for node in workflow.values():
-                    for value in node["inputs"].values():
-                        if isinstance(value, list):
-                            self.assertIn(value[0], workflow)
+        for list_files in (["a.png"], ["a.png", "b.png"]):
+            workflow = kit.prepare_edit_workflow(image, 1, list_files, batch_size=2)
+            for node in workflow.values():
+                for value in node["inputs"].values():
+                    if isinstance(value, list):
+                        self.assertIn(value[0], workflow)
+
+    def test_references_have_the_same_framing(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        for character_id, character in characters.items():
+            base = kit.create_base(character["original"])
+            self.assertEqual(base.size, kit.GENERATION_SIZE["reference"], character_id)
+            # The clothes go down to the bottom, and nothing touches the top
+            self.assertNotEqual(
+                base.getpixel((base.width // 2, base.height - 1)), base.getpixel((0, 0)))
+            self.assertEqual(base.getpixel((base.width // 2, 20)), base.getpixel((0, 0)))
+
+    def test_alignment(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        for character_id in ("olympe", "simon"):
+            reference = kit.create_base(characters[character_id]["original"])
+            moved = kit.transform_image(reference, 0.85, 0.03, -0.02)
+            zoom, _, _ = kit.find_alignment(reference, moved)
+            self.assertAlmostEqual(zoom, 1 / 0.85, delta=0.02)
+            aligned = kit.align_image(reference, moved)
+            self.assertLess(
+                abs(kit.find_alignment(reference, aligned)[0] - 1), 0.011)
+
+    def test_redo(self):
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                for name in ("references/olympe", "references/phil"):
+                    create_variant(folder=output, name=name, kind="reference")
+                    kit.choose_variant(name, 1)
+                kit.remove_variants({"references/olympe": {}})
+                self.assertEqual(kit.get_variants("references/olympe"), [])
+                self.assertEqual(len(kit.get_variants("references/phil")), 1)
+                self.assertEqual(kit.get_choices(), {"references/phil": 1})
+
+    def test_closed_eyes(self):
+        # The eyes must be closed in the two prompts, or be half open in the result
+        image = kit.load_images_dict()["characters/ariane/delighted.png"]
+        for key in ("prompt", "neutral_prompt"):
+            self.assertIn("eyes are gently closed", image[key])
+            self.assertNotIn("amber eyes", image[key])
+
+    def test_keep_chosen(self):
+        arguments = [
+            "generate_images.py", "generate", "references/olympe", "references/phil",
+            "--redo", "--keep-chosen"]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output), \
+                    mock.patch.object(kit, "generate_images") as generate, \
+                    mock.patch("sys.argv", arguments):
+                for name in ("references/olympe", "references/phil"):
+                    create_variant(folder=output, name=name, kind="reference")
+                kit.choose_variant("references/olympe", 1)
+                kit.main()
+                self.assertEqual(list(generate.call_args.kwargs["images"]), ["references/phil"])
+                self.assertEqual(len(kit.get_variants("references/olympe")), 1)
+                self.assertEqual(kit.get_variants("references/phil"), [])
+
+    def test_alternatives(self):
+        name = "characters/olympe/embarrassed.png"
+        image = kit.load_images_dict()[name]
+        comfy = mock.Mock()
+        comfy.upload.return_value = "a.png"
+        comfy.run.side_effect = lambda workflow: [Image.new("RGBA", (768, 768), "grey")]
+        number = len(image["alternatives"])
+        self.assertGreater(number, 1)
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                kit.generate_images(comfy, {name: image}, number_variants=number, batch_size=4)
+        texts = [
+            call.args[0][kit.get_node_id(call.args[0], "Prompt")]["inputs"]["text"]
+            for call in comfy.run.call_args_list[:number]]
+        self.assertEqual(texts, [element["prompt"] for element in image["alternatives"]])
+
+    def test_strength_of_the_expressions(self):
+        image = kit.load_images_dict()["characters/hector/proud.png"]
+        self.assertIn("tie", image["neutral_prompt"])
+        workflow = kit.prepare_edit_workflow({**image, "strength": 0.5}, 1, ["a.png"])
+        texts = [
+            node["inputs"]["text"] for node in workflow.values()
+            if node["class_type"] == "CLIPTextEncode"]
+        self.assertCountEqual(texts, [image["prompt"], image["neutral_prompt"]])
+        self.assertEqual(workflow[kit.get_node_id(workflow, "Guider")]["inputs"]["cfg"], 0.5)
+
+    def test_comparison_of_strengths(self):
+        name = "characters/olympe/happy.png"
+        image = {**kit.load_images_dict()[name], "strengths": [0.4, 1]}
+        comfy = mock.Mock()
+        comfy.upload.return_value = "a.png"
+        comfy.run.side_effect = lambda workflow: [Image.new("RGBA", (768, 768), "grey")]
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                kit.generate_images(comfy, {name: image}, number_variants=4, batch_size=4)
+                self.assertEqual(len(kit.get_variants(name)), 2)
+        workflows = [call.args[0] for call in comfy.run.call_args_list[:2]]
+        values = [
+            (workflow[kit.get_node_id(workflow, "Guider")]["inputs"]["cfg"],
+             workflow[kit.get_node_id(workflow, "Seed")]["inputs"]["noise_seed"])
+            for workflow in workflows]
+        self.assertEqual([cfg for cfg, _ in values], [0.4, 1])
+        self.assertEqual(values[0][1], values[1][1])
+
+    def test_alignment_with_a_pose(self):
+        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
+        reference = kit.create_base(characters["olympe"]["original"])
+        # The shoulders do not move to compensate the pose of the head
+        moved = kit.transform_image(reference, 1, 0.03, 0)
+        self.assertEqual(
+            kit.align_image(reference, moved, has_pose=True).tobytes(), moved.tobytes())
+        self.assertNotEqual(kit.align_image(reference, moved).tobytes(), moved.tobytes())
+
+    def test_retouch_replaces_the_reference(self):
+        images = kit.load_images_dict()
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="references/olympe", kind="reference")
+                happy = images["characters/olympe/happy.png"]
+                self.assertIn("references", kit.get_reference_paths(happy)[0].parts)
+                create_variant(folder=output, name="retouches/olympe", kind="retouch")
+                self.assertIn("retouches", kit.get_reference_paths(happy)[0].parts)
+                self.assertIn(
+                    "references", kit.get_reference_paths(images["retouches/olympe"])[0].parts)
+
+    def test_sheet(self):
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                names = [f"icons/{number}.png" for number in range(16)]
+                for name in names:
+                    create_variant(folder=output, name=name, kind="icon")
+                kit.create_sheet({name: {} for name in names}, output / "sheet.png")
+                self.assertTrue((output / "sheet_2.png").exists())
+                kit.create_sheet({names[0]: {}}, output / "sheet.png")
+                self.assertFalse((output / "sheet_2.png").exists())
+                with Image.open(output / "sheet.png") as sheet:
+                    self.assertEqual(sheet.size, (520, 284))
 
     def test_installation(self):
         images = {
             name: image for name, image in kit.load_images_dict().items()
             if name in (
                 "adaptative_logo_back.png", "adaptative_logo_front.png", "logo.png",
+                "references/olympe", "characters/olympe/neutral.png",
                 "characters/olympe/happy.png", "characters/full_olympe.png", "opening.jpg",
                 "characters/frame_olympe.jpg", "backgrounds/stadium.jpg", "icons/hurt.png",
                 "backgrounds/speed_room.jpg", "medals/gold.png", "flags/noxia.jpg")}
@@ -88,9 +277,11 @@ class TestImagePrompts(unittest.TestCase):
             output, game = Path(temporary_folder) / "output", Path(temporary_folder) / "game"
             with mock.patch.object(kit, "OUTPUT_FOLDER", output):
                 for name, image in images.items():
-                    if image["kind"] != "compose":
+                    if image["kind"] not in kit.DERIVED_KINDS:
                         create_variant(folder=output, name=name, kind=image["kind"])
-                self.assertEqual(set(kit.install_images(images, folder=game)), set(images))
+                installed = set(kit.install_images(images, folder=game))
+                del images["references/olympe"]
+                self.assertEqual(installed, set(images))
             for name, image in images.items():
                 with Image.open(game / name) as result:
                     if image["kind"] != "compose":

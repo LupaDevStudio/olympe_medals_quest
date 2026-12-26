@@ -8,17 +8,17 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Personnages et expressions | Qwen-Image-Edit 2511, version GGUF Q4_K_M, avec la LoRA Lightning en 8 étapes | Il modifie une image de référence en gardant le même visage. Il remplace l'ancien script d'expressions faciales |
-| Décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il tient en entier dans la VRAM |
+| Décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
+| Références des personnages, expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
-Tous ont une licence Apache 2.0 ou MIT, qui permet un usage commercial. À éviter pour ce jeu : Qwen-Image 2.1 et FLUX.2 klein 9B ou dev, dont les licences limitent l'usage commercial.
+Le modèle et son encodeur de texte tiennent ensemble dans 16 Go de VRAM. C'est ce qui évite de les recharger à chaque image. Tous ont une licence Apache 2.0 ou MIT, qui permet un usage commercial. À éviter pour ce jeu : Qwen-Image 2.1 et FLUX.2 klein 9B ou dev, dont les licences limitent l'usage commercial.
 
 ## Installation
 
 1. Installez [ComfyUI](https://www.comfy.org/download), dans une version récente : le détourage utilise des nœuds intégrés depuis peu.
-2. Dans ComfyUI, ouvrez le gestionnaire d'extensions et installez **ComfyUI-GGUF** (de city96), puis redémarrez.
-3. Depuis la racine du projet, téléchargez les modèles (36 Go) en indiquant le dossier de ComfyUI qui contient `models` :
+2. Aucune extension n'est nécessaire.
+3. Depuis la racine du projet, téléchargez les modèles (17 Go) en indiquant le dossier de ComfyUI qui contient `models` :
 
 ```bash
 python design/image_generation/generate_images.py models --download "CHEMIN/VERS/ComfyUI"
@@ -36,7 +36,9 @@ L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans c
 
 ### 1. Les références des personnages
 
-Tout le reste des personnages en dépend. Le script redessine les anciens portraits, rangés dans `references/`.
+Tout le reste des personnages en dépend. Le script part des premiers portraits du jeu, rangés dans `originals/` : il place chaque tête au même endroit et à la même taille, puis FLUX.2 klein redessine l'image en haute définition, de face et avec une expression neutre. C'est ce qui garde le style d'origine, alors qu'un prompt seul donne un dessin animé.
+
+La `description` du personnage dans `prompts.json` corrige l'original : âge, vêtements, regard. Pour changer sa coiffure, ajoutez `changed_hairstyle`. Argus, l'agent du guichet, n'a pas de portrait d'origine, il est donc créé à partir de celui de Simon, pour le style.
 
 ```bash
 python design/image_generation/generate_images.py generate "references/*"
@@ -44,7 +46,17 @@ python design/image_generation/generate_images.py sheet "references/*"
 python design/image_generation/generate_images.py choose references/olympe 3
 ```
 
-La planche des variantes est enregistrée dans `output/sheet.png`. Sans choix de votre part, la variante 1 est utilisée.
+La planche des variantes est enregistrée dans `output/sheet.png`, puis `sheet_2.png`, etc. s'il y a plus de quatorze images. La commande `choose` accepte plusieurs images à la suite : `choose references/olympe 2 references/phil 1`. Sans choix de votre part, la variante 1 est utilisée. L'expression neutre du jeu est la référence elle-même, simplement détourée.
+
+Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
+
+Certains personnages ont une correction (`retouch` dans `prompts.json`), par exemple Olympe pour ses joues et ses sourcils. Générez-la et choisissez une variante de la même façon : elle remplace ensuite la référence pour toutes les autres images.
+
+```bash
+python design/image_generation/generate_images.py generate "retouches/*"
+python design/image_generation/generate_images.py sheet "retouches/*"
+python design/image_generation/generate_images.py choose retouches/olympe 2
+```
 
 ### 2. Les expressions, les cadres et les scènes à plusieurs
 
@@ -54,11 +66,23 @@ python design/image_generation/generate_images.py generate "characters/*" "backg
 
 ### 3. Les décors, les icônes et les médailles
 
+Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image dans le jeu :
+
+```bash
+python design/image_generation/generate_images.py generate "backgrounds/*"
+```
+
+L'histoire se lit dans des bulles qui couvrent la moitié basse de l'écran : les prompts placent donc l'essentiel en haut de l'image. `canteen_dark` et `canteen_birthday` modifient la cantine choisie. Si vous changez de cantine, refaites-les avec `--redo`. Tant qu'un décor manque, le jeu utilise le plus proche (`CLOSEST_BACKGROUNDS` dans `tools/path.py`).
+
+Puis, pour tout le reste :
+
 ```bash
 python design/image_generation/generate_images.py generate
 ```
 
 Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée. Les 14 icônes géométriques (flèches, plus, moins…) et les 16 drapeaux sont facultatifs, car les versions actuelles ne vieillissent pas. Ajoutez `--all` pour les refaire aussi.
+
+Les 30 icônes des sports ne viennent pas de ComfyUI : ce sont des poses des pictogrammes animés de `tools/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
 
 ### 4. L'installation dans le jeu
 
@@ -71,16 +95,21 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 ## Réglages
 
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.
-- **Refaire une image** : supprimez son dossier dans `output/variants`, ou demandez plus de variantes avec `--variants 8`. Les variantes existantes sont conservées.
-- **Expression trop timide ou visage abîmé** : essayez `--quality best`. Elle n'utilise pas la LoRA et fait 20 étapes : c'est nettement plus lent.
-- **Mémoire insuffisante** : remplacez Q4_K_M par Q4_K_S dans `workflows/edit_image.json` et `models.json`. Si tout va bien, Q5_K_S est un peu plus fidèle.
+- **Refaire une image** : ajoutez `--redo` à la commande `generate`, qui supprime d'abord les anciennes variantes, ou demandez plus de variantes avec `--variants 8`. Sans `--redo`, les variantes existantes sont conservées. Avec `--keep-chosen` en plus, les images dont vous avez choisi une variante ne sont pas touchées.
+- **Expressions** : dans `characters`, chaque expression a un visage (`face`) et parfois une position de la tête (`pose`) ou un geste (`gesture`). Mettez les yeux fermés dans `pose` (« Her eyes are gently closed ») : l'intensité ne dose alors que le sourire. Pour un clin d'œil, gardez `strength` à 1. Décrivez le visage en quelques mots : plus il y a de détails, plus le modèle grimace. Pour comparer plusieurs descriptions, remplacez-la par une liste : la variante 1 utilise la première, la 2 la deuxième, etc. Le réglage `strength`, à ajouter à une expression ou en option de la commande (`--strength 0.5`), dose l'intensité entre 0 (visage neutre) et 1. Il ne change ni la pose ni le geste. Avec plusieurs valeurs (`--strength 0.4 0.6 0.8 1`), la planche les compare : une variante par valeur, dans l'ordre. Le jeu utilise l'expression la plus proche quand une image manque.
+- **Cadrage des expressions** : le modèle recule souvent un peu quand les bras sont visibles. Le script compare chaque expression à sa référence, puis remet la tête à la même place et à la même taille.
+- **Nouveau personnage** : sans portrait de départ, mettez `"is_new_character": true` dans `original` et indiquez le portrait dont il doit reprendre le style.
+- **Vitesse** : les variantes d'une même image sont calculées en un seul lot (`--batch 4` par défaut), et les expressions en 768 x 768. Pour aller encore plus vite pendant les essais, demandez une seule variante avec `--variants 1`.
+- **Mémoire insuffisante** : essayez `--batch 2` ou `--batch 1`, surtout pour les décors.
 - **Utilisation à la main** : les fichiers de `workflows/` peuvent être glissés dans la fenêtre de ComfyUI.
 
 | Type d'image | Taille générée | Taille dans le jeu |
 | --- | --- | --- |
 | Décors | 864 x 1536 | 1080 x 1920 |
+| Arènes des épreuves | 1344 x 768 | 1080 x 617, en bandeau |
 | Salles du complexe | 1216 x 832 | 1080 x 720 |
-| Expressions | 1024 x 1024 | 640 x 640, transparent |
+| Références et expression neutre | 1024 x 1024 | 640 x 640, transparent |
+| Autres expressions | 768 x 768 | 640 x 640, transparent |
 | Icônes et médailles | 1024 x 1024 | 512 x 512, transparent |
 
 ## À vérifier ensuite

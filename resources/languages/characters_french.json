@@ -2,66 +2,81 @@
     "olympe": {
         "name": "Olympe",
         "title": "Présidente d'Elysia",
-        "voice": "feminine_voice_medium_light"
+        "voice": "olympe"
     },
     "hector": {
         "name": "Hector",
         "title": "Ministre des Sports d'Elysia",
-        "voice": "masculine_voice_heavy"
+        "voice": "hector"
     },
     "phil": {
         "name": "Phil",
         "title": "Potier",
-        "voice": "masculine_voice_medium"
+        "voice": "phil"
     },
     "phil_coach": {
         "name": "Phil",
         "title": "Entraîneur sportif d'Elysia",
-        "voice": "masculine_voice_medium"
+        "voice": "phil"
     },
     "atlas": {
         "name": "Atlas",
         "title": "Président du FIGHT",
-        "voice": "masculine_voice_very_heavy"
+        "voice": "atlas"
     },
     "journalist": {
         "name": "Ariane",
         "title": "Journaliste officielle de la Voix des Champions",
-        "voice": "feminine_voice_light"
+        "voice": "ariane"
     },
     "ariane": {
         "name": "Ariane",
         "title": "Journaliste d'Elysia News",
-        "voice": "feminine_voice_light"
+        "voice": "ariane"
     },
     "theresa": {
         "name": "Thérèse",
         "title": "Cuisinière - Aux bons plats de Gatho",
-        "voice": "feminine_voice_medium"
+        "voice": "theresa"
     },
     "diana": {
         "name": "Diane",
         "title": "Petite sœur de Phil, médecin",
-        "voice": "feminine_voice_very_light"
+        "voice": "diana"
     },
     "simon": {
         "name": "Simon",
         "title": "Maçon officiel d'Elysia",
-        "voice": "masculine_voice_very_heavy"
+        "voice": "simon"
     },
     "narcisse": {
         "name": "Narcisse",
         "title": "Avocat et lobbyiste d'Elysia",
-        "voice": "masculine_voice_medium_heavy"
+        "voice": "narcisse"
     },
     "daphne": {
         "name": "Daphnée",
         "title": "Conseillère d'Hesperia",
-        "voice": "feminine_voice_light"
+        "voice": "daphne"
     },
     "midas": {
         "name": "Midas",
         "title": "Entraîneur sportif d'Hesperia",
-        "voice": "masculine_voice_heavy"
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argus",
+        "title": "Agent du guichet 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspecteur de la Fédération mondiale des haltères",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Icare",
+        "title": "Stagiaire",
+        "voice": "icarus"
     }
 }

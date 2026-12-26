@@ -14,6 +14,7 @@ from tools.constants import (
 )
 from lupa_libraries.sound_manager import (
     MusicMixer,
+    CrossfadeMusicMixer,
     DynamicMusicMixer,
     SoundMixer,
     load_sounds
@@ -30,5 +31,5 @@ SOUND_DICT = load_sounds(
     USER_DATA.settings["sound_volume"])
 
 # Create the mixer
-music_mixer = DynamicMusicMixer(MUSIC_DICT, USER_DATA.settings["music_volume"])
+music_mixer = CrossfadeMusicMixer(MUSIC_DICT, USER_DATA.settings["music_volume"])
 sound_mixer = DynamicMusicMixer(SOUND_DICT, USER_DATA.settings["sound_volume"])

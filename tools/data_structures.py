@@ -10,6 +10,7 @@ Module with the class of the USER_DATA.
 
 import os
 import copy
+from collections.abc import Sequence
 if __name__ == "__main__":
     import sys
     sys.path.append("../")
@@ -35,7 +36,8 @@ from tools.path import (
     PATH_SPORTS_COMPLEX_DICT,
     PATH_ROOMS_DICT,
     PATH_EVENTS,
-    PATH_TRAITS
+    PATH_TRAITS,
+    get_background_path
 )
 from tools.basic_tools import (
     load_json_file,
@@ -87,17 +89,17 @@ REWARD_FIGHT = {
 REWARD_COMPETITION = {
     "national": {
         1: {1: 15000, 2: 10000, 3: 6000},
-        3: {1: 150000, 2: 100000, 3: 70000}
+        3: {1: 120000, 2: 80000, 3: 56000}
     },
     "continental": {
         1: {1: 30000, 2: 20000, 3: 13000},
         2: {1: 90000, 2: 60000, 3: 40000},
-        3: {1: 250000, 2: 170000, 3: 120000}
+        3: {1: 200000, 2: 136000, 3: 96000}
     },
     "world": {
         1: {1: 50000, 2: 35000, 3: 25000},
         2: {1: 150000, 2: 100000, 3: 70000},
-        3: {1: 400000, 2: 280000, 3: 200000}
+        3: {1: 320000, 2: 224000, 3: 160000}
     }
 }
 
@@ -121,21 +123,33 @@ LEVELS_RIVALS_COMPETITION = {
         3: (0.7, 0.95)
     }
 }
+# One of the rivals is better than the other ones, up to this ratio of their maximum level
+RATIO_FAVOURITE = 1.15
+MAX_LEVEL_RIVALS_COMPETITION = 0.95
+# Reinforcement of the rivals for each victory of the user in the same competition
+TITLE_PER_VICTORY = 0.04
+MAX_TITLES = 8
+# Number of trimesters without any victory to forget one of them
+TIME_TITLE_FORGOTTEN = 4
 # Minimum and maximum levels of the rivals during the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
     1: (0.2, 0.62),
     2: (0.35, 0.74),
-    3: (0.45, 0.8)
+    3: (0.45, 0.62)
 }
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
-    "difficult": 1.07
+    # The athletes of the user are already weaker in this mode
+    "difficult": 0.97
 }
 # The other countries discover the first sport during the first edition
 FACTOR_RIVALS_FIRST_EDITION = 0.7
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
+# Reinforcement of the rivals for each gold medal of the user in the same sport
+PRESTIGE_PER_GOLD = 0.04
+MAX_GOLD_PRESTIGE = 5
 # Weakening of the rivals caused by the secret activities
 MAX_RIVALS_MALUS = 0.15
 PROBABILITY_SCANDAL = 0.15
@@ -245,8 +259,10 @@ SPORTS_COMPLEX_EVOLUTION_DICT = load_json_file(PATH_SPORTS_COMPLEX_DICT)
 ROOMS_EVOLUTION_DICT = load_json_file(PATH_ROOMS_DICT)
 
 NB_YEARS_BETWEEN_EDITION = 4
+# Activities performed by Diana in the massage room
+MASSAGES = ["massage", "therapeutic_massage", "reeducation"]
 
-FACTOR_SPONSOR_REPUTATION = 30
+FACTOR_SPONSOR_REPUTATION = 45
 MAX_REPUTATION = 1000
 MIN_GAIN_REPUTATION_INTERVIEW = 2
 MAX_GAIN_REPUTATION_INTERVIEW = 30
@@ -269,15 +285,12 @@ ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
 ### Ages ###
 
 AGE_BEGIN_GROW_OLD = 30
-# Points lost each trimester for each year over the limit
-POINTS_LOST_GROW_OLD = {
-    STRENGTH: 0.05,
-    SPEED: 0.05,
-    TECHNIQUE: 0.025,
-    PRECISION: 0.025,
-    CHARM: 0
-}
-POINTS_LOST_GROW_OLD_SPORT = 0.03
+# The physical potential is the part of the maximum level that the athlete can reach.
+# Each year, it loses this value multiplied by the number of years over the limit.
+POTENTIAL_LOST_GROW_OLD = 0.003
+MIN_PHYSICAL_POTENTIAL = 0.3
+# The other stats never decline, contrary to these ones and to the sports
+PHYSICAL_STATS = [STRENGTH, SPEED]
 AGE_RETIREMENT = 45
 # Probability to retire at the beginning of the year for each year over the limit
 PROBABILITY_RETIREMENT = 0.25
@@ -298,7 +311,8 @@ DIALOGS_UNLOCKING_ROOMS = {
     "hospital": "diana_hospital",
     "massage_room": "diana_massages",
     "cryotherapy_room": "diana_massages",
-    "secret_affairs_room": "narcisse_lobbying"
+    "secret_affairs_room": "narcisse_lobbying",
+    "sports_3_room": "olympe_medal_2_gold"
 }
 
 ##############
@@ -563,8 +577,8 @@ class Activity():
                 activity_pos_in_planning=position
             )
             for stat in gain_stats:
-                stats_dict[stat] = min(
-                    stats_dict[stat] + gain_stats[stat], MAX_XP)
+                stats_dict[stat] += athlete.limit_gain(
+                    stat, points=stats_dict[stat], gain=gain_stats[stat])
 
             gain_sports = previous_activity.get_gain_sports(
                 athlete=athlete,
@@ -572,8 +586,8 @@ class Activity():
             )
             for sport in gain_sports:
                 if sport in sports_dict:
-                    sports_dict[sport] = min(
-                        sports_dict[sport] + gain_sports[sport], MAX_XP)
+                    sports_dict[sport] += athlete.limit_gain(
+                        sport, points=sports_dict[sport], gain=gain_sports[sport])
 
             fatigue = clamp(
                 fatigue + previous_activity.get_gain_fatigue(athlete=athlete))
@@ -849,7 +863,17 @@ class CompetitionActivity(Activity):
         )
         return {self.sport_id: gain_sport}
 
-    def get_result(self, athlete: "Athlete") -> int:
+    def get_rivals_levels(self, game: "Game") -> tuple[float, float]:
+        """
+        Get the minimum and maximum levels of the rivals, without the favourite.
+        """
+        min_level, max_level = LEVELS_RIVALS_COMPETITION[
+            self.type_competition][self.category_sport]
+        factor = FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
+            game.get_title_factor(activity_id=self.id)
+        return min_level * factor, max_level * factor
+
+    def get_result(self, athlete: "Athlete", game: "Game") -> int:
         """
         Simulate the competition.
 
@@ -857,23 +881,24 @@ class CompetitionActivity(Activity):
         ----------
         athlete : Athlete
             Athlete of the user taking part in the competition.
+        game : Game
+            Current game.
 
         Returns
         -------
         int
             Final position of the athlete, starting from 1.
         """
-        min_level, max_level = LEVELS_RIVALS_COMPETITION[
-            self.type_competition][self.category_sport]
+        min_level, max_level = self.get_rivals_levels(game=game)
+        list_levels = [
+            rd.uniform(min_level, max_level) for _ in range(NUMBER_RIVALS - 1)]
+        list_levels.append(rd.uniform(max_level, max_level * RATIO_FAVOURITE))
         performance = athlete.compute_performance(sport_id=self.sport_id)
-        position = 1
-        for _ in range(NUMBER_RIVALS):
-            if rd.uniform(min_level, max_level) > performance:
-                position += 1
-        return position
+        return 1 + sum(
+            min(level, MAX_LEVEL_RIVALS_COMPETITION) > performance for level in list_levels)
 
     def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
-        result = self.get_result(athlete=athlete)
+        result = self.get_result(athlete=athlete, game=game)
         super().apply_activity(athlete, game, activity_pos_in_planning)
 
         reward = REWARD_COMPETITION[self.type_competition][
@@ -886,8 +911,15 @@ class CompetitionActivity(Activity):
         else:
             athlete.add_reputation(-REPUTATION_LOST_DEFEAT)
 
+        code = "competition_won" if reward > 0 else "competition_lost"
+        favourite = game.get_competition(activity_id=self.id).get("favourite", {})
+        if result == 1:
+            game.win_competition(activity_id=self.id)
+            if favourite != {}:
+                code = "competition_first"
         game.add_to_report(
-            "competition_won" if reward > 0 else "competition_lost",
+            code,
+            FAVOURITE=favourite.get("name", ""),
             NAME=athlete.full_name,
             SPORT=self.sport_id,
             POSITION=result,
@@ -1083,6 +1115,14 @@ class Sport():
     stats: list[str]
     requirements: list[str]
     mode_summer_winter: Literal["summer", "winter"]
+    arena: str
+
+    @ property
+    def arena_image(self) -> str:
+        """
+        Path of the image of the place of the event.
+        """
+        return get_background_path(f"arena_{self.arena}")
 
     @ property
     def category(self) -> int:
@@ -1098,6 +1138,7 @@ class Sport():
         self.requirements = list(dict_to_load.get("requirements", ()))
         self.mode_summer_winter = dict_to_load.get(
             "mode_summer_winter", "summer")
+        self.arena = dict_to_load["arena"]
 
 
 class Athlete():
@@ -1329,12 +1370,16 @@ class Athlete():
     ### Skills, reputation and health ###
 
     def add_points_stat(self, stat: str, points: float) -> None:
+        current_points = self.stats[stat]["points"]
         self.stats[stat]["points"] = clamp(
-            self.stats[stat]["points"] + points, max_value=MAX_XP)
+            current_points + self.limit_gain(stat, points=current_points, gain=points),
+            max_value=MAX_XP)
 
     def add_points_sport(self, sport_id: str, points: float) -> None:
+        current_points = self.sports[sport_id]["points"]
         self.sports[sport_id]["points"] = clamp(
-            self.sports[sport_id]["points"] + points, max_value=MAX_XP)
+            current_points + self.limit_gain(sport_id, points=current_points, gain=points),
+            max_value=MAX_XP)
 
     def add_reputation(self, reputation: float) -> None:
         if reputation > 0:
@@ -1472,25 +1517,74 @@ class Athlete():
                 stat_dict=value)
         return tier_rank_dict
 
-    def update_trimester_performance(self, grow_old: bool = False) -> None:
+    def get_physical_potential(self, years: int = 0) -> float:
         """
-        Update the state of the athlete at the end of the trimester.
+        Get the highest level that the athlete can reach because of the age.
 
         Parameters
         ----------
-        grow_old : bool, optional (default is False)
-            Whether the athlete loses points because of its age.
-        """
-        # Lose performance according to the age
-        years_over_limit = self.age - AGE_BEGIN_GROW_OLD
-        if grow_old and years_over_limit > 0:
-            for stat in self.stats:
-                self.add_points_stat(
-                    stat, -POINTS_LOST_GROW_OLD[stat] * years_over_limit)
-            for sport_id in self.sports:
-                self.add_points_sport(
-                    sport_id, -POINTS_LOST_GROW_OLD_SPORT * years_over_limit)
+        years : int, optional (default is 0)
+            Number of years to add to the age, for instance 1 for the next year.
 
+        Returns
+        -------
+        float
+            Part of the maximum level, equal to 1 until the age limit.
+        """
+        years_over_limit = max(self.age + years - AGE_BEGIN_GROW_OLD, 0)
+        lost = POTENTIAL_LOST_GROW_OLD * years_over_limit * (years_over_limit + 1) / 2
+        return max(1 - lost, MIN_PHYSICAL_POTENTIAL)
+
+    def get_max_points(self, skill_id: str) -> float:
+        """
+        Get the maximum number of points in a stat or in a sport.
+        """
+        if skill_id in self.stats and skill_id not in PHYSICAL_STATS:
+            return MAX_XP
+        return MAX_XP * self.get_physical_potential()
+
+    def limit_gain(self, skill_id: str, points: float, gain: float) -> float:
+        """
+        Reduce a gain that would exceed the potential of the athlete.
+
+        Parameters
+        ----------
+        skill_id : str
+            Id of a stat or of a sport.
+        points : float
+            Points before the gain.
+        gain : float
+            Points to add, which can be negative.
+
+        Returns
+        -------
+        float
+            Points really added.
+        """
+        return min(gain, max(self.get_max_points(skill_id=skill_id) - points, 0))
+
+    def limit_to_potential(self) -> None:
+        """
+        Prevent a new athlete from being better than the physical potential of the same age.
+        """
+        for skills in (self.stats, self.sports):
+            for skill_id, skill in skills.items():
+                skill["points"] = min(skill["points"], self.get_max_points(skill_id=skill_id))
+
+    def grow_old(self) -> None:
+        """
+        Reduce the skills as much as the physical potential, compared to the previous year.
+        """
+        ratio = self.get_physical_potential() / self.get_physical_potential(years=-1)
+        for stat in PHYSICAL_STATS:
+            self.stats[stat]["points"] *= ratio
+        for sport_id in self.sports:
+            self.sports[sport_id]["points"] *= ratio
+
+    def update_trimester_performance(self) -> None:
+        """
+        Update the state of the athlete at the end of the trimester.
+        """
         # The public slowly forgets the athlete
         self.add_reputation(-RATIO_REPUTATION_FORGOTTEN * self.reputation)
 
@@ -1561,11 +1655,7 @@ class Room():
 
     @ property
     def image(self) -> str:
-        path_image = PATH_BACKGROUNDS + f"{self.id}.jpg"
-        # Some rooms do not have their own image
-        if not os.path.exists(path_image):
-            path_image = PATH_BACKGROUNDS + "stadium.jpg"
-        return path_image
+        return get_background_path(self.id)
 
     @ property
     def unlocked_activities(self) -> list[str]:
@@ -1765,6 +1855,12 @@ class Game():
     has_cheated: bool
     # Whether the team has already been empty
     has_been_bankrupt: bool
+    # First athlete who has performed each activity
+    first_performers: dict[str, str]
+    # Favourite and victories of the user for each competition
+    competitions: dict[str, dict]
+    # Number of athletes of the user in the last FIGHT
+    number_fight_participants: int
     # Temporary bonus of experience for the current trimester
     experience_bonus: float
     # Events of the last trimester, waiting to be displayed
@@ -1900,6 +1996,9 @@ class Game():
         self.rivals_malus = dict_to_load.get("rivals_malus", 0)
         self.has_cheated = dict_to_load.get("has_cheated", False)
         self.has_been_bankrupt = dict_to_load.get("has_been_bankrupt", False)
+        self.first_performers = dict_to_load.get("first_performers", {})
+        self.competitions = dict_to_load.get("competitions", {})
+        self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
         self.trimester_report = dict_to_load.get("trimester_report", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
@@ -1972,7 +2071,8 @@ class Game():
 
     def is_room_introduced(self, room_id: str) -> bool:
         dialog_id = DIALOGS_UNLOCKING_ROOMS.get(room_id)
-        return dialog_id is None or dialog_id in self.seen_dialogs
+        return dialog_id is None or dialog_id in self.seen_dialogs or \
+            room_id in self.sports_complex.rooms_bought
 
     def get_room_level(self, room_id: str) -> int:
         if room_id not in self.sports_complex.rooms_bought:
@@ -2229,6 +2329,16 @@ class Game():
             return ""
         return best_athlete.image
 
+    def get_prestige_factor(self, sport_id: str) -> float:
+        """
+        Get the multiplier of the level of the rivals in a sport where Elysia often wins.
+
+        The victories of the user attract better and better athletes.
+        """
+        number_gold = sum(
+            medal.type_medal == "gold" for medal in self.get_medals_from_sport(sport_id=sport_id))
+        return 1 + PRESTIGE_PER_GOLD * min(number_gold, MAX_GOLD_PRESTIGE)
+
     def win_medal(self, sport_id: str, athlete_id: str, type: Literal["gold", "silver", "bronze"], edition: int, type_edition: Literal["summer", "winter"] = "summer"):
         new_medal = Medal(
             dict_to_load={
@@ -2241,14 +2351,15 @@ class Game():
         )
         self.medals.append(new_medal)
 
-    def go_to_next_trimester(self, after_fight: bool = False) -> str:
+    def go_to_next_trimester(self, participants_fight: Sequence[str] | None = None) -> str:
         """
         Apply the planning of the athletes and begin the next trimester.
 
         Parameters
         ----------
-        after_fight : bool, optional (default is False)
-            Whether the trimester was dedicated to the FIGHT instead of the planning.
+        participants_fight : Sequence[str] | None, optional (default is None)
+            Ids of the athletes who took part in the FIGHT instead of following their planning,
+            None when there was not any FIGHT.
 
         Returns
         -------
@@ -2258,16 +2369,28 @@ class Game():
         self.trimester_report = []
         self.update_athletes_bonus()
 
-        if after_fight:
-            self.money -= self.total_salaries
-        else:
-            # Update the amount of money due to salaries and activities, before the athletes progress
-            self.money += self.get_trimester_gained_total_money()
+        # The participants of the FIGHT do not have time for anything else
+        active_athletes = [
+            athlete for athlete in self.team if athlete.id not in (participants_fight or [])]
+        if participants_fight is not None:
+            self.money -= sum(
+                athlete.salary for athlete in self.team if athlete.id in participants_fight)
+            # The user has not chosen these expenses, thus they must not create any debt
+            price = sum(athlete.get_trimester_price_activities() for athlete in active_athletes)
+            salaries = sum(athlete.salary for athlete in active_athletes)
+            if price > max(self.money - salaries, 0):
+                for athlete in active_athletes:
+                    if athlete.get_trimester_price_activities() > 0:
+                        athlete.current_planning = athlete.generate_default_planning()
 
-            # Update the stats of the athletes and the game depending on the activities performed
-            for athlete in self.team:
-                for activity in athlete.get_effective_planning():
-                    activity.apply_activity(athlete=athlete, game=self)
+        # Update the amount of money due to salaries and activities, before the athletes progress
+        self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
+
+        # Update the stats of the athletes and the game depending on the activities performed
+        for athlete in active_athletes:
+            for activity in athlete.get_effective_planning():
+                activity.apply_activity(athlete=athlete, game=self)
+                self.first_performers.setdefault(activity.id, athlete.id)
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
@@ -2277,10 +2400,9 @@ class Game():
                 progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) /
                 TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1))
 
-        # Update the stats of the athletes according to their age and health
+        # Update the stats of the athletes according to their health
         for athlete in self.team:
-            athlete.update_trimester_performance(
-                grow_old="grow_old" in self.unlocked_modes)
+            athlete.update_trimester_performance()
         self.update_health_athletes()
         self.experience_bonus = 0
         self.update_athletes_bonus()
@@ -2296,10 +2418,69 @@ class Game():
         self.handle_unpaid_athletes()
 
         # Replace the activities that can not be performed anymore
-        for athlete in self.team:
-            athlete.clean_planning()
+        self.clean_plannings()
 
         return self.get_main_action()
+
+    def clean_plannings(self) -> None:
+        """
+        Replace the activities that can not be performed, or the competitions already taken.
+        """
+        set_competitions = set()
+        for athlete in self.team:
+            athlete.clean_planning()
+            activity_id = athlete.current_planning[0]
+            if activity_id in set_competitions:
+                athlete.current_planning = athlete.generate_default_planning()
+            elif ACTIVITIES[activity_id].category == "competition":
+                set_competitions.add(activity_id)
+
+    def get_competition(self, activity_id: str) -> dict:
+        """
+        Get the data of a competition: its "favourite", and the "titles" and "date" of the user.
+        """
+        return self.competitions.setdefault(activity_id, {})
+
+    def get_number_titles(self, activity_id: str) -> int:
+        """
+        Get the number of victories in a competition that the rivals still remember.
+        """
+        competition = self.competitions.get(activity_id, {})
+        time_since_victory = self.date - competition.get("date", 0)
+        return max(
+            competition.get("titles", 0) - time_since_victory // TIME_TITLE_FORGOTTEN, 0)
+
+    def get_title_factor(self, activity_id: str) -> float:
+        """
+        Get the multiplier of the level of the rivals, who want to beat the title holder.
+        """
+        return 1 + TITLE_PER_VICTORY * self.get_number_titles(activity_id=activity_id)
+
+    def win_competition(self, activity_id: str) -> None:
+        competition = self.get_competition(activity_id=activity_id)
+        competition["titles"] = min(
+            self.get_number_titles(activity_id=activity_id) + 1, MAX_TITLES)
+        competition["date"] = self.date
+
+    def is_competition_taken(self, activity_id: str, athlete: Athlete) -> bool:
+        """
+        Check whether another athlete represents Elysia in a competition.
+
+        Parameters
+        ----------
+        activity_id : str
+            Id of any activity.
+        athlete : Athlete
+            Athlete who would like to take part in it.
+
+        Returns
+        -------
+        bool
+            Always False if the activity is not a competition.
+        """
+        return ACTIVITIES[activity_id].category == "competition" and any(
+            other.current_planning[0] == activity_id for other in self.team
+            if other.id != athlete.id)
 
     def update_health_athletes(self) -> None:
         """
@@ -2402,6 +2583,10 @@ class Game():
     def begin_new_year(self):
         for athlete in self.team:
             athlete.age += 1
+            if "grow_old" in self.unlocked_modes:
+                athlete.grow_old()
+                if athlete.age == AGE_BEGIN_GROW_OLD + 1:
+                    self.add_to_report("decline", NAME=athlete.full_name, AGE=athlete.age)
 
         # Olympe supports the sports complex every year
         if self.year >= YEAR_BEGIN_SUBSIDY:
@@ -2551,6 +2736,9 @@ class Game():
             "rivals_malus": self.rivals_malus,
             "has_cheated": self.has_cheated,
             "has_been_bankrupt": self.has_been_bankrupt,
+            "first_performers": self.first_performers,
+            "competitions": self.competitions,
+            "number_fight_participants": self.number_fight_participants,
             "experience_bonus": self.experience_bonus,
             "trimester_report": self.trimester_report,
             "pending_tutorials": self.pending_tutorials,
@@ -2581,7 +2769,8 @@ class UserData():
 
     def __init__(self) -> None:
         data = load_json_file(PATH_USER_DATA)
-        self.settings = data["settings"]
+        # The volume of the voices does not exist in the old saves
+        self.settings = {"voice_volume": 0.5, **data["settings"]}
         self.tutorial = data.get("tutorial", {})
         self.seen_dialogs = data.get("seen_dialogs", [])
         self.achievements = data.get("achievements", [])
@@ -2685,7 +2874,8 @@ for sport_id in SPORTS:
         dict_to_load={
             "id": sport_id,
             "stats": SPORTS[sport_id]["stats"],
-            "requirements": SPORTS[sport_id]["requirements"]
+            "requirements": SPORTS[sport_id]["requirements"],
+            "arena": SPORTS[sport_id]["arena"]
         }
     )
 SPORTS: dict[str, Sport]

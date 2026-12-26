@@ -40,8 +40,8 @@ The tests use a temporary folder and never modify your save.
 | `resources/languages/french.json`, `english.json` | Texts of the interface |
 | `resources/activities.json`, `rooms.json`, `sports_complex.json`, `sports.json` | Balancing |
 | `tools/data_structures.py` | Rules of the game and constants of balancing |
-| `resources/dilemmas.json`, `sponsors.json`, `traits.json` | Decisions, sponsors and traits of the athletes |
-| `tools/fight.py`, `goals.py`, `dilemmas.py`, `plannings.py` | Rounds of the FIGHT, missions and contracts, decisions, planning templates |
+| `resources/dilemmas.json`, `sponsors.json`, `traits.json` | Choices of the decisions (their dialogs are named `dilemma_...`), sponsors and traits of the athletes |
+| `tools/fight.py`, `competitions.py`, `goals.py`, `dilemmas.py`, `plannings.py` | Rounds of the FIGHT, favourites and chances in the competitions, missions and contracts, decisions, planning templates |
 | `tools/navigation.py` | Menus unlocked and things to do displayed on the main screen |
 | `tools/graphics.py` | Colors and sizes of the interface |
 | `design/face_generator/build_assets.py` | Drawings of the parts of the faces |

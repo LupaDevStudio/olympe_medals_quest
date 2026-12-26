@@ -2,66 +2,81 @@
     "olympe": {
         "name": "Olympe",
         "title": "President of Elysia",
-        "voice": "feminine_voice_medium_light"
+        "voice": "olympe"
     },
     "hector": {
         "name": "Hector",
         "title": "Minister of Sports of Elysia",
-        "voice": "masculine_voice_medium_heavy"
+        "voice": "hector"
     },
     "phil": {
         "name": "Phil",
         "title": "Potter",
-        "voice": "masculine_voice_medium"
+        "voice": "phil"
     },
     "phil_coach": {
         "name": "Phil",
         "title": "Sports coach of Elysia",
-        "voice": "masculine_voice_medium"
+        "voice": "phil"
     },
     "atlas": {
         "name": "Atlas",
         "title": "President of the FIGHT",
-        "voice": "masculine_voice_heavy"
+        "voice": "atlas"
     },
     "journalist": {
         "name": "Ariane",
         "title": "Official journalist of the Voice of Champions",
-        "voice": "feminine_voice_light"
+        "voice": "ariane"
     },
     "ariane": {
         "name": "Ariane",
         "title": "Journalist at Elysia News",
-        "voice": "feminine_voice_light"
+        "voice": "ariane"
     },
     "theresa": {
         "name": "Theresa",
         "title": "Cook - Gatho's Good Food",
-        "voice": "feminine_voice_medium"
+        "voice": "theresa"
     },
     "diana": {
         "name": "Diana",
         "title": "Phil's little sister, doctor",
-        "voice": "feminine_voice_very_light"
+        "voice": "diana"
     },
     "simon": {
         "name": "Simon",
         "title": "Official builder of Elysia",
-        "voice": "masculine_voice_heavy"
+        "voice": "simon"
     },
     "narcisse": {
         "name": "Narcisse",
         "title": "Lawyer and lobbyist of Elysia",
-        "voice": "masculine_voice_medium"
+        "voice": "narcisse"
     },
     "daphne": {
         "name": "Daphne",
         "title": "Adviser of Hesperia",
-        "voice": "feminine_voice_light"
+        "voice": "daphne"
     },
     "midas": {
         "name": "Midas",
         "title": "Sports coach of Hesperia",
-        "voice": "masculine_voice_heavy"
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argus",
+        "title": "Clerk at desk 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspector of the World Dumbbell Federation",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Icarus",
+        "title": "Trainee",
+        "voice": "icarus"
     }
 }

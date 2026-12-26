@@ -31,7 +31,8 @@ from tools.data_structures import (
     UserData
 )
 from tools.language import (
-    Text
+    Text,
+    protect_punctuation
 )
 
 #################
@@ -54,7 +55,8 @@ if not os.path.exists(PATH_USER_DATA):
     default_user_data = {
         "settings": {
             "sound_volume": 0.5,
-            "music_volume": 0.3,
+            "music_volume": 0.6,
+            "voice_volume": 0.5,
             "language": "english"
         }
     }
@@ -109,8 +111,9 @@ TEXT = Text(language=USER_DATA.settings["language"])
 
 DIALOGS_DICT = {}
 for language_code in DICT_LANGUAGE_CODE_TO_NAME:
-    DIALOGS_DICT[language_code] = load_json_file(
-        PATH_LANGUAGE + "dialogs_" + language_code + ".json")
+    DIALOGS_DICT[language_code] = protect_punctuation(
+        load_json_file(PATH_LANGUAGE + "dialogs_" + language_code + ".json"),
+        language=language_code)
 
 CHARACTERS_DICT = {}
 for language_code in DICT_LANGUAGE_CODE_TO_NAME:

@@ -1,173 +1,614 @@
 {
     "styles": {
-        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition with the main subject in the centre. The place is empty, without any people, unless described. No text.",
+        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
-        "character": "Modern anime visual novel illustration, clean thin line art, soft cel shading, detailed shiny eyes, natural proportions, high quality.",
+        "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
+        "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
         "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
-        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground."
+        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground.",
+        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track."
     },
-    "negative_prompt": "blurry, low quality, deformed face, extra fingers, text, watermark",
     "character_prompts": {
-        "reference": "Redraw the person of the image as a high quality character portrait. This is {description}. Keep the same identity, haircut, hair colour, eye colour, clothes and face shape. Bust portrait, facing the viewer, the top of the hair fully visible with a small margin above, the shoulders cut by the bottom edge of the image, calm neutral face. Plain light grey background.",
-        "expression": "Change only the facial expression of the person: {expression}. Keep exactly the same person, haircut, clothes, pose, framing, size, line art and colours. Plain light grey background.",
-        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, haircut, clothes, pose and framing. Match the light of the background."
+        "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
+        "new_character": "Replace the person of this portrait with another character, drawn in exactly the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
+        "background": "Plain uniform light grey background, nothing else.",
+        "retouch": "This character has {eyes}{features}. {retouch} Neutral calm expression, closed mouth. Everything else stays identical: the same person, the same face shape, the same head size, the same hairstyle, the same clothes, the same front view, the same framing, the same drawing style and the same plain light grey background.",
+        "expression": "This character has {eyes}{features}. Change only the facial expression: {face}. {pose} {gesture} Everything else stays identical: the same person, the same head size, the same hairstyle, the same clothes, the shoulders facing the viewer, the same framing, the same drawing style and the same plain light grey background. Keep {features}.",
+        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background.",
+        "neutral_face": "a calm neutral expression, closed mouth"
     },
     "characters": {
         "olympe": {
-            "description": "a young woman with silver grey hair in a chin-length bob with bangs, bright blue eyes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie. Intelligent and authoritative",
+            "description": "an elegant adult woman with a slender anime face, a small delicate nose, silver grey hair in a chin-length bob with side-swept bangs, big bright blue eyes with long eyelashes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "original": {
+                "file": "olympe.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.673,
+                    "center": 0.56
+                }
+            },
+            "eyes": "blue eyes",
+            "features": "thin black rectangular glasses",
+            "retouch": "Remove the blush: her cheeks and her nose have the same even pale skin colour as her forehead. Relax her face: softly arched eyebrows, well apart from each other, without any frown.",
             "frame_color": "#00356B",
             "frame_background": "a slate blue wood-panelled presidential office",
-            "expressions": [
-                "angry",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "thinking"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a small kind smile, lips just parted",
+                    "pose": "Her eyebrows are relaxed and slightly raised. The head is slightly tilted to the side.",
+                    "strength": 0.7
+                },
+                "delighted": {
+                    "face": "a small soft smile, lips closed",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                    "strength": 0.8
+                },
+                "proud": {
+                    "face": "a small confident smile, relaxed eyebrows",
+                    "pose": "The chin is slightly raised.",
+                    "strength": 0.6
+                },
+                "thinking": {
+                    "face": "a calm look, eyes looking up to the side, a hint of a smile",
+                    "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                    "gesture": "One hand holds her chin with the index finger along her cheek. Her other arm stays down, out of the image.",
+                    "strength": 0.8
+                },
+                "surprised": {
+                    "face": "mild surprise, slightly raised eyebrows, lips just parted",
+                    "strength": 0.6
+                },
+                "angry": {
+                    "face": "a serious stern look, closed mouth",
+                    "gesture": "Her arms are crossed.",
+                    "strength": 0.6
+                },
+                "sad": {
+                    "face": "a slightly sad look, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.6
+                },
+                "embarrassed": [
+                    {
+                        "face": "a nervous little smile showing the teeth, inner eyebrows raised",
+                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "strength": 0.7
+                    },
+                    {
+                        "face": "a timid look, lips pressed together, inner eyebrows raised, eyes looking down to the side",
+                        "gesture": "One hand is closed in front of her mouth as if she was coughing. Her other arm stays down, out of the image.",
+                        "strength": 0.8
+                    }
+                ]
+            }
         },
         "phil": {
-            "description": "a man in his thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt. Tired but kind",
+            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt",
+            "original": {
+                "file": "phil.png",
+                "head": {
+                    "top": 0.09,
+                    "chin": 0.74,
+                    "center": 0.533
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "a clean jaw with only a faint shadow of stubble, exactly as in the image",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "thinking"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a gentle smile",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "thinking": {
+                    "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand rubs his chin. The other arm stays down, out of the image."
+                },
+                "surprised": {
+                    "face": "mild surprise, raised eyebrows"
+                },
+                "embarrassed": {
+                    "face": "an awkward little smile, inner eyebrows raised",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 0.7
+                },
+                "disinterested": {
+                    "face": "a deadpan unimpressed look",
+                    "gesture": "His arms are crossed."
+                },
+                "sad": {
+                    "face": "a tired sad look, eyes open",
+                    "pose": "The head is slightly lowered."
+                },
+                "angry": {
+                    "face": "a serious annoyed look, closed mouth"
+                }
+            }
         },
         "hector": {
-            "description": "a man in his thirties with wild bright orange hair, amber eyes, a small goatee, a dark navy suit, a white shirt and a golden yellow tie. Nervous and touching",
+            "description": "a man of about forty with wild bright orange hair, amber eyes, a thin moustache and a small goatee, tired eyes, a dark navy suit, a white shirt and a golden yellow tie",
+            "original": {
+                "file": "hector.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.8,
+                    "center": 0.467
+                }
+            },
+            "eyes": "amber eyes",
+            "features": "the same thin moustache and the same small goatee as in the image",
             "frame_color": "#FF1E00",
             "frame_background": "a blue sky with a few white clouds",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a gentle relieved smile",
+                    "strength": 0.8
+                },
+                "proud": {
+                    "face": "a faint pleased smile under his moustache",
+                    "pose": "The chin is slightly raised.",
+                    "gesture": "One hand holds the knot of his tie. The other arm stays down, out of the image.",
+                    "strength": 0.6
+                },
+                "sad": {
+                    "face": "a discouraged sad look, eyes open and closed mouth"
+                },
+                "angry": {
+                    "face": "an annoyed look, slightly lowered eyebrows, closed mouth",
+                    "strength": 0.7
+                },
+                "surprised": {
+                    "face": "mild surprise, slightly raised eyebrows, lips just parted, eyes of normal size",
+                    "strength": 0.6
+                },
+                "embarrassed": {
+                    "face": "a nervous little smile, inner eyebrows raised",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand holds the knot of his tie. The other arm stays down, out of the image.",
+                    "strength": 0.7
+                },
+                "disinterested": {
+                    "face": "an indifferent look, half-closed eyelids, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
+                }
+            }
         },
         "ariane": {
-            "description": "a young woman with very long golden blond hair, amber eyes, a black shirt with an open collar under a dark coat. Elegant and gentle",
+            "description": "a graceful adult woman with a slender anime face, a small delicate nose, very long golden blond hair parted in the middle, big brown amber eyes, small earrings, a black shirt with an open collar under a camel coat",
+            "original": {
+                "file": "ariane.png",
+                "head": {
+                    "top": 0.083,
+                    "chin": 0.747,
+                    "center": 0.523
+                }
+            },
+            "eyes": "brown amber eyes",
+            "features": "very long blond hair",
             "frame_color": "#FF9A00",
             "frame_background": "a dark city skyline at night with lit windows",
-            "expressions": [
-                "angry",
-                "delighted",
-                "disinterested",
-                "embarrassed",
-                "happy",
-                "neutral",
-                "sad",
-                "surprised",
-                "worry"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a soft warm smile",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "delighted": {
+                    "face": "a radiant smile, lips just parted",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. The head is slightly tilted to the side.",
+                    "strength": 0.7
+                },
+                "embarrassed": {
+                    "face": "a shy smile",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
+                },
+                "surprised": {
+                    "face": "surprise, both eyebrows raised, eyes a little wider, lips parted",
+                    "strength": 0.9
+                },
+                "sad": {
+                    "face": "a melancholic look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
+                },
+                "angry": {
+                    "face": "an indignant look, closed mouth",
+                    "gesture": "Her arms are crossed."
+                },
+                "disinterested": {
+                    "face": "an unimpressed look, closed mouth",
+                    "pose": "The head is slightly turned to the side."
+                },
+                "worry": {
+                    "face": "a worried look, closed mouth"
+                },
+                "happy_clay": {
+                    "face": "a soft amused smile, with one small smudge of wet greyish brown clay on the tip of her nose",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "embarrassed_clay": {
+                    "face": "a shy smile, with one small smudge of wet greyish brown clay on the tip of her nose",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
+                }
+            }
         },
         "narcisse": {
-            "description": "a slim pale man with tousled jet black hair falling over his eyes, cold grey eyes, a black shirt and a black tie. Mysterious and arrogant",
+            "description": "a slim pale man in his late thirties with perfectly combed glossy jet black hair, slicked back with a neat side parting, forehead uncovered, cold grey eyes, a black suit jacket, a black shirt and a black tie",
+            "changed_hairstyle": "Change the hairstyle: all the hair is combed straight back and flat with gel, with a sharp side parting. The forehead and the eyebrows are entirely uncovered, no strand falls on the face.",
+            "original": {
+                "file": "narcisse.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.783,
+                    "center": 0.467
+                }
+            },
+            "eyes": "cold grey eyes",
+            "features": "perfectly combed slicked back black hair, without a single strand out of place",
             "frame_color": "#000000",
             "frame_background": "a cold white misty window",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "happy",
-                "malicious",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a thin satisfied smile, raised mouth corners, one eyebrow slightly raised",
+                    "strength": 0.9
+                },
+                "malicious": {
+                    "face": "a discreet sly smirk",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "He holds his two open hands in front of his chest with only the fingertips touching, fingers straight."
+                },
+                "proud": {
+                    "face": "a self-satisfied closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
+                    "gesture": "His arms are crossed."
+                },
+                "disinterested": {
+                    "face": "a bored look, eyes turned to the side, closed mouth",
+                    "pose": "The head is slightly turned to the side."
+                },
+                "angry": [
+                    {
+                        "face": "cold anger, eyebrows strongly lowered and drawn together, narrowed eyes, tight lips",
+                        "strength": 1
+                    },
+                    {
+                        "face": "contempt and anger, frowning eyebrows, one corner of the mouth raised in disdain",
+                        "pose": "The chin is slightly raised.",
+                        "strength": 0.9
+                    }
+                ],
+                "surprised": [
+                    {
+                        "face": "surprise, one eyebrow raised very high, the other one low, eyes a little wider, closed mouth",
+                        "strength": 1
+                    },
+                    {
+                        "face": "surprise, both eyebrows raised high, eyes wider, lips just parted",
+                        "strength": 0.9
+                    }
+                ],
+                "sad": {
+                    "face": "a melancholic look, inner eyebrows raised, eyes looking down, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.8
+                }
+            }
         },
         "diana": {
-            "description": "a young woman with fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck. Lively and mischievous",
+            "description": "a cheerful young adult woman with a soft anime face, a small nose, fluffy bubblegum pink hair in a short bob, big green eyes, round jade earrings, a white coat over a black turtleneck",
+            "original": {
+                "file": "diana.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.69,
+                    "center": 0.467
+                }
+            },
+            "eyes": "green eyes",
+            "features": "round green earrings",
             "frame_color": "#FF809B",
             "frame_background": "a plain green wall crossed by a sunbeam",
-            "expressions": [
-                "angry",
-                "happy",
-                "happy_wink",
-                "neutral",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a cheerful open smile",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "happy_wink": {
+                    "face": "a playful smile, one eye closed in a wink",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand makes a V sign near her cheek. The other arm stays down, out of the image.",
+                    "strength": 1
+                },
+                "surprised": {
+                    "face": "surprise, both eyebrows raised high, eyes wider, small open mouth",
+                    "strength": 0.9
+                },
+                "sad": {
+                    "face": "a sad look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
+                },
+                "angry": {
+                    "face": "a sulky pout",
+                    "gesture": "Her arms are crossed."
+                },
+                "embarrassed": {
+                    "face": "an apologetic smile",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One finger scratches her cheek. The other arm stays down, out of the image."
+                }
+            }
         },
         "atlas": {
-            "description": "a tall man in his forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie. Charismatic and imposing",
+            "description": "a tall man in his late forties with dark brown swept-back hair, a trimmed full beard, brown eyes, a dark suit, a white shirt and a blue tie",
+            "original": {
+                "file": "atlas.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.817,
+                    "center": 0.483
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "a dark brown full beard with a moustache",
             "frame_color": "#331900",
             "frame_background": "a black art deco wall with thin golden lines",
-            "expressions": [
-                "angry",
-                "embarrassed",
-                "neutral",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a warm dignified smile",
+                    "pose": "The chin is slightly raised."
+                },
+                "surprised": {
+                    "face": "mild surprise, raised eyebrows"
+                },
+                "angry": {
+                    "face": "a stern look, closed mouth"
+                },
+                "embarrassed": {
+                    "face": "a polite tense smile, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
+                }
+            }
         },
         "daphne": {
-            "description": "a young woman with platinum blond hair in a shoulder-length bob with side-swept bangs, grey violet eyes, small golden earrings, a white shirt with a red jacket on her shoulders. Haughty and refined",
+            "description": "a cold and haughty adult woman with a slender anime face, a small nose, platinum blond hair in a sharp shoulder-length bob with side-swept bangs, narrowed grey violet eyes with long eyelashes, a hard piercing look, thin arched eyebrows, a pointed chin, small golden earrings, a white shirt with a red jacket on her shoulders",
+            "original": {
+                "file": "daphne.png",
+                "head": {
+                    "top": 0.08,
+                    "chin": 0.743,
+                    "center": 0.533
+                }
+            },
+            "eyes": "grey violet eyes",
+            "features": "small golden earrings",
             "frame_color": "#9B0000",
             "frame_background": "a chic café with red leather seats",
-            "expressions": [
-                "angry",
-                "disinterested",
-                "happy",
-                "malicious",
-                "neutral",
-                "proud",
-                "sad",
-                "surprised"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a polite cold smile",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "proud": {
+                    "face": "a haughty closed-mouth smile",
+                    "pose": "The chin is slightly raised."
+                },
+                "malicious": {
+                    "face": "a discreet sly smirk",
+                    "pose": "The head is slightly lowered."
+                },
+                "disinterested": {
+                    "face": "a disdainful look, eyes turned to the side",
+                    "pose": "The head is slightly turned to the side."
+                },
+                "surprised": {
+                    "face": "mild surprise, lips slightly parted"
+                },
+                "angry": {
+                    "face": "an icy angry look, closed mouth",
+                    "gesture": "Her arms are crossed."
+                },
+                "sad": {
+                    "face": "a vulnerable sad look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
+                }
+            }
         },
         "midas": {
-            "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie. Confident and scheming",
+            "description": "a man in his thirties with wavy auburn hair down to his jaw, brown eyes, a crimson red blazer with a small golden pin, a white shirt and a blue tie",
+            "original": {
+                "file": "midas.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.75,
+                    "center": 0.5
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "a small golden pin on the blazer",
             "frame_color": "#FF5500",
             "frame_background": "a sunlit school corridor with large windows",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a wide salesman smile"
+                },
+                "malicious": {
+                    "face": "a sly closed-mouth smile",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "He rubs his hands together in front of his chest."
+                },
+                "surprised": {
+                    "face": "surprise, both eyebrows raised high, eyes wider, mouth slightly open",
+                    "strength": 0.9
+                },
+                "angry": {
+                    "face": "an annoyed look, closed mouth"
+                },
+                "embarrassed": {
+                    "face": "a stiff nervous smile showing the teeth, inner eyebrows raised, eyes looking away",
+                    "pose": "The head is slightly tilted to the side.",
+                    "strength": 0.9
+                }
+            }
         },
         "simon": {
-            "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt. Gruff and stern",
+            "description": "a muscular man in his fifties with a completely bald head, a short grey goatee, thick eyebrows, brown eyes, a plain dark brown t-shirt",
+            "original": {
+                "file": "simon.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.5
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "a completely bald head and a short grey beard with a moustache",
             "frame_color": "#8C8C8C",
             "frame_background": "a warm beige wall with a painting of clouds",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": {
+                    "face": "a faint closed-mouth smile"
+                },
+                "thinking": {
+                    "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand holds his chin. The other arm stays down, out of the image."
+                }
+            }
         },
         "theresa": {
-            "description": "a smiling elderly woman with ginger hair tied in a high bun, round thin glasses, wrinkles around the eyes, a black collar and a white cook's apron. Warm and maternal",
+            "description": "a small kind grandmother of about eighty with wrinkles around the eyes and the mouth, faded ginger hair of one uniform colour, thin metal glasses, a soft calm look, a black collar and a white cook's apron over a white blouse",
+            "changed_hairstyle": "Change the hairstyle: all the hair is tied in one single round bun on the top of the head.",
+            "original": {
+                "file": "theresa.png",
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.517
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "wrinkles, thin metal glasses and a high bun",
             "frame_color": "#FFBF7F",
             "frame_background": "a cosy old kitchen with wooden cupboards and pans",
-            "expressions": [
-                "neutral"
-            ]
+            "expressions": {
+                "happy": [
+                    {
+                        "face": "a warm tender smile, raised relaxed eyebrows, eyes open and kind",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.8
+                    },
+                    {
+                        "face": "a warm cheerful smile, raised cheeks",
+                        "pose": "Her eyes are gently closed and her eyebrows are raised and relaxed. The head is slightly tilted to the side.",
+                        "strength": 0.9
+                    }
+                ],
+                "proud": {
+                    "face": "a satisfied closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
+                    "gesture": "Her arms are crossed."
+                },
+                "angry": {
+                    "face": "a severe look, closed mouth",
+                    "gesture": "One index finger is raised. The other arm stays down, out of the image."
+                }
+            }
+        },
+        "clerk": {
+            "description": "an office clerk in his sixties with thin grey hair combed over his bald head, half-moon glasses at the tip of his nose, a thick grey moustache, a dull green cardigan over a white shirt and a brown bow tie",
+            "original": {
+                "file": "simon.png",
+                "is_new_character": true,
+                "head": {
+                    "top": 0.093,
+                    "chin": 0.717,
+                    "center": 0.5
+                }
+            },
+            "eyes": "brown eyes",
+            "features": "half-moon glasses and a thick grey moustache",
+            "expressions": {
+                "surprised": [
+                    {
+                        "face": "surprise, both eyebrows raised very high above his glasses, wide open eyes, closed mouth",
+                        "strength": 1
+                    },
+                    {
+                        "face": "astonishment, both eyebrows raised high, wide open eyes, mouth slightly open under his moustache",
+                        "strength": 0.9
+                    }
+                ],
+                "thinking": {
+                    "face": "a thoughtful look, eyes turned to the side",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand touches his moustache. The other arm stays down, out of the image."
+                }
+            }
+        },
+        "inspector": {
+            "description": "a man in his thirties in a clumsy disguise: a brown felt hat pulled down on dark wavy hair, round black sunglasses hiding his eyes, a thick fake dark moustache slightly crooked, a grey raincoat, a white shirt and a brown tie",
+            "original": {
+                "file": "midas.png",
+                "head": {
+                    "top": 0.073,
+                    "chin": 0.75,
+                    "center": 0.5
+                },
+                "is_new_character": true
+            },
+            "eyes": "round black sunglasses",
+            "features": "a brown felt hat and a thick crooked fake moustache",
+            "expressions": {
+                "happy": {
+                    "face": "a satisfied smile under the moustache",
+                    "strength": 0.7
+                },
+                "surprised": {
+                    "face": "mild surprise, raised eyebrows, lips just parted",
+                    "strength": 0.7
+                }
+            }
+        },
+        "icarus": {
+            "description": "a lanky young man of about twenty with messy curly light brown hair, big bright green eyes, freckles, a naive and friendly face, a crumpled white shirt with the collar askew, a crooked orange tie and a blank visitor badge",
+            "original": {
+                "file": "phil.png",
+                "head": {
+                    "top": 0.09,
+                    "chin": 0.74,
+                    "center": 0.533
+                },
+                "is_new_character": true
+            },
+            "eyes": "bright green eyes",
+            "features": "messy curly light brown hair and freckles",
+            "expressions": {
+                "happy": {
+                    "face": "a big enthusiastic smile"
+                },
+                "proud": {
+                    "face": "a confident smile, eyes closed",
+                    "pose": "The chin is slightly raised."
+                },
+                "embarrassed": {
+                    "face": "an awkward smile",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand scratches the back of his head. The other arm stays down, out of the image."
+                },
+                "sad": {
+                    "face": "a dejected look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
+                }
+            }
         }
-    },
-    "expressions": {
-        "neutral": "calm neutral face, closed mouth, relaxed eyebrows, looking at the viewer",
-        "happy": "sincere happy smile, slightly open mouth, raised cheeks, bright eyes",
-        "happy_wink": "playful smile while winking with one eye",
-        "delighted": "overjoyed, closed smiling eyes, wide open smile, blushing cheeks",
-        "sad": "sad, lowered head, inner eyebrows raised, watery eyes, corners of the mouth turned down",
-        "angry": "angry, frowning eyebrows drawn together, hard stare, clenched teeth",
-        "surprised": "very surprised, eyes wide open, raised eyebrows, small round open mouth",
-        "embarrassed": "embarrassed, eyes looking away to the side, awkward small smile, blushing cheeks, one drop of sweat on the temple",
-        "disinterested": "bored and unimpressed, half-closed eyelids, flat mouth, eyes looking to the side",
-        "thinking": "thinking, eyes looking up to the side, one eyebrow raised, lips pressed together",
-        "malicious": "malicious smirk on one side of the mouth, narrowed eyes, one eyebrow raised",
-        "proud": "proud, chin slightly raised, confident closed-mouth smile, half-closed eyes",
-        "worry": "worried, tense raised eyebrows, uneasy eyes, slightly open mouth"
     },
     "images": {
         "characters/full_olympe.png": {
@@ -185,6 +626,14 @@
             ],
             "prompt": "The woman of image 1 and the man of image 2 hug each other tenderly, standing, eyes closed, smiling. She wears a white dress and he wears a brown suit. Both are adults and fully dressed. Keep their faces and their hair. Dark background with soft golden bokeh lights and a few falling petals, the couple in the centre."
         },
+        "backgrounds/olympe_ending.png": {
+            "kind": "ending",
+            "references": [
+                "olympe",
+                "phil"
+            ],
+            "prompt": "The woman of image 1 and the man of image 2 stand side by side on a terrace at night, close to each other, smiling tenderly, his arm around her shoulders. Together they hold a large unrolled architect's plan of a house, without any readable text. She keeps her glasses and her navy blue suit, he wears his beige trench coat. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the couple in the centre."
+        },
         "adaptative_logo_back.png": {
             "kind": "square",
             "prompt": "Flat vector illustration for a mobile app icon: a small green volcanic island with a brown rocky peak in the middle of a calm blue sea, light blue sky with a few white clouds, simple shapes, clean vivid colours."
@@ -200,10 +649,6 @@
         "opening.jpg": {
             "kind": "compose",
             "prompt": "Made of backgrounds/stadium.jpg and characters/full_olympe.png."
-        },
-        "characters/daphne/daphne_face_neutral.png": {
-            "kind": "compose",
-            "prompt": "Copy of characters/daphne/neutral.png."
         },
         "backgrounds/office.jpg": {
             "kind": "background",
@@ -269,6 +714,63 @@
             "kind": "background",
             "prompt": "A spectacular state-of-the-art sports centre. {gym} Glass roof, polished light wood, an indoor running track, a balcony, blue and gold accents, trees behind the glass walls, golden sunlight."
         },
+        "backgrounds/fight_desk.jpg": {
+            "kind": "background",
+            "prompt": "A registration desk in the entrance hall of a stadium, seen from the front of the queue. An old-fashioned wooden counter with a glass window, a big rubber stamp, a tall pile of forms and a steaming coffee mug. On the wall behind it, a large old map of the world with a round brown coffee stain in the middle of the ocean. A tall green potted plant on the right, red queue ropes, rows of colourful pennants on the ceiling, dull neon light."
+        },
+        "backgrounds/fight_podium.jpg": {
+            "kind": "background",
+            "prompt": "{stadium} In the centre of the field, an empty white winners' podium with three steps in front of three tall flagpoles, golden confetti falling, spotlights crossing in a deep blue evening sky, a huge blurred cheering crowd in the stands."
+        },
+        "backgrounds/fight_banquet.jpg": {
+            "kind": "background",
+            "prompt": "An outdoor banquet at night in the gardens of a stadium. Long tables with white tablecloths, dishes, glasses and a huge tiered cake decorated with a golden medal, strings of warm light bulbs hanging between the trees, paper lanterns, the illuminated stadium in the background, festive atmosphere."
+        },
+        "backgrounds/fight_night.jpg": {
+            "kind": "background",
+            "prompt": "A quiet empty terrace at the top of a stadium at night, with a stone balustrade. Below, far away, the warm lights of a party and strings of light bulbs. Above, a wide deep blue starry sky with a few golden fireworks, a large moon, romantic and peaceful mood."
+        },
+        "backgrounds/canteen_dark.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen at night with all the lamps switched off. The room is plunged into darkness, only a faint blue moonlight comes from the window and draws the outlines of the tables. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/canteen_candles.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen at night during a power cut, all the lamps switched off, lit only by dozens of small candles on the tables and a wood stove glowing in the back. Soft warm golden light, long gentle shadows, a cosy and intimate mood. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/pottery_studio.jpg": {
+            "kind": "background",
+            "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
+        },
+        "backgrounds/stygia_letter.jpg": {
+            "kind": "background",
+            "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."
+        },
+        "backgrounds/canteen_birthday.jpg": {
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/canteen.jpg"
+            ],
+            "prompt": "The same canteen decorated for a surprise birthday party: colourful paper garlands and balloons hanging from the ceiling, confetti, a four-tier cake with lit candles on the main table, wrapped presents, many extra mismatched chairs around the table, warm golden light. No text. Keep exactly the same room, the same furniture, the same framing and the same drawing style."
+        },
+        "backgrounds/gala_dinner.jpg": {
+            "kind": "background",
+            "prompt": "A solemn gala dinner in a very chic dining room. A long table with a white tablecloth, silver cutlery, crystal glasses, a monumental cheese platter in the centre, tall candelabras, red velvet curtains, a big golden chandelier, empty red chairs, five golden trophies on a marble fireplace."
+        },
+        "backgrounds/roundabout.jpg": {
+            "kind": "background",
+            "prompt": "The tiny brand new roundabout of a small island village on its inauguration day. One small round lawn with a disproportionately large golden statue of a medal in the middle, a cut red ribbon, dozens of small blue and gold flags, one single old bakery van driving around it, white houses with blue shutters, the sea in the background, bright sunshine, funny atmosphere."
+        },
+        "backgrounds/elysia_island.jpg": {
+            "kind": "background",
+            "prompt": "A panoramic aerial view of a tiny charming island republic in the middle of a turquoise sea. White houses with blue shutters around a small harbour with one old ferry, a small slate blue presidential palace on the hill, an old wooden hangar, green meadows with a few goats, golden morning light, a feeling of adventure."
+        },
         "backgrounds/hospital.jpg": {
             "kind": "room",
             "prompt": "A clean infirmary room in a sports centre with one adjustable bed, mint green blanket, a drip stand, a pair of crutches, a skeleton model wearing a sports headband, soft daylight."
@@ -316,6 +818,46 @@
         "backgrounds/secret_affairs_room.jpg": {
             "kind": "room",
             "prompt": "A shady secret meeting room with a long dark table, black leather chairs, one hanging lamp, a closed briefcase, wooden walls, a switched-off screen, thick shadows, film noir mood."
+        },
+        "backgrounds/sports_3_room.jpg": {
+            "kind": "room",
+            "prompt": "A grand hall of champions for official sports, all in one vast luxurious building: a boxing ring in the centre, a tall climbing wall on the left, a wall of ballroom mirrors with a dance barre on the right, a blue swimming pool behind a glass wall in the background, golden columns, white marble, championship atmosphere."
+        },
+        "backgrounds/arena_pool.jpg": {
+            "kind": "arena",
+            "prompt": "An Olympic swimming pool in a huge glass hall, turquoise water with coloured lane ropes, starting blocks, a few giant yellow duck buoys floating at the side, light reflections on the ceiling."
+        },
+        "backgrounds/arena_ring.jpg": {
+            "kind": "arena",
+            "prompt": "A boxing ring with red, white and blue ropes in the centre of a dark arena, powerful white spotlights, light smoke. In a corner of the ring, a small table with a chessboard and a clock."
+        },
+        "backgrounds/arena_stage.jpg": {
+            "kind": "arena",
+            "prompt": "A large show stage with a shiny floor, purple and pink spotlights, red velvet curtains, a big glittering disco ball, a row of treadmills at the back of the stage, a long empty jury table in front of it."
+        },
+        "backgrounds/arena_piste.jpg": {
+            "kind": "arena",
+            "prompt": "A long narrow illuminated fencing piste on an elevated platform in an elegant dark hall, blue light along the edges, two empty weapon racks with foils and colourful umbrellas, the instruments of an orchestra in the background."
+        },
+        "backgrounds/arena_gymnasium.jpg": {
+            "kind": "arena",
+            "prompt": "A bright gymnastics arena, blue mats, a balance beam, uneven bars, hanging rings, a stretched slackline between two posts, a colourful hopscotch drawn on the floor."
+        },
+        "backgrounds/arena_climbing.jpg": {
+            "kind": "arena",
+            "prompt": "A monumental indoor climbing wall with colourful holds, tall wooden ladders, urban parkour blocks and gaps in front of it, small round archery targets fixed on the wall, thick orange mats."
+        },
+        "backgrounds/arena_targets.jpg": {
+            "kind": "arena",
+            "prompt": "An outdoor shooting range on a green lawn, a row of big colourful archery targets, a zipline crossing the sky from a wooden tower, a stand with giant pink donuts hanging on hooks, forest edge, sunny day."
+        },
+        "backgrounds/arena_hill.jpg": {
+            "kind": "arena",
+            "prompt": "A very steep green hill set up for a competition, seen from the bottom, a big round yellow cheese wheel at the top next to a finish arch, straw bales on the sides, enormous tree trunks lying on the grass, small flags, countryside sky."
+        },
+        "backgrounds/arena_track.jpg": {
+            "kind": "arena",
+            "prompt": "A red athletics track with white lanes seen at ground level, starting blocks in the foreground, a high jump bar with a blue landing mat and a javelin field on the grass behind it, a large stadium, late afternoon sun."
         },
         "medals/gold.png": {
             "kind": "cutout",
@@ -485,126 +1027,6 @@
             "kind": "icon",
             "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a heart with a heartbeat line and a dumbbell in front of it."
         },
-        "icons/sports/100m.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a running shoe with speed lines."
-        },
-        "icons/sports/swim-100m.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming pool ladder above two waves."
-        },
-        "icons/sports/dance.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a disco ball with a music note and a sparkle."
-        },
-        "icons/sports/fencing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed fencing foils."
-        },
-        "icons/sports/javelin-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a javelin planted in the ground."
-        },
-        "icons/sports/boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove."
-        },
-        "icons/sports/high-jump.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a high jump bar between two posts with a mattress."
-        },
-        "icons/sports/gymnastics.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two gymnastic rings hanging above a pommel horse."
-        },
-        "icons/sports/archery.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow."
-        },
-        "icons/sports/escalation.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds."
-        },
-        "icons/sports/parkour.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person jumping over a block."
-        },
-        "icons/sports/cheese-rolling.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a whole round wheel of cheese with a few holes, rolling down a steep slope, with two speed lines behind it."
-        },
-        "icons/sports/buoy-racing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a swimming ring with the head of a duck."
-        },
-        "icons/sports/treadmill-choregraphy.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a treadmill seen from the side, with a music note above it."
-        },
-        "icons/sports/iron-toe.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a foot seen from the front with a big toe and two impact marks."
-        },
-        "icons/sports/donuts-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a ring doughnut with icing and motion lines."
-        },
-        "icons/sports/chess-boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a chess rook on the left and a boxing glove on the right, side by side."
-        },
-        "icons/sports/hopscotch.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a hopscotch court with the numbers 1, 2, 3 and 4."
-        },
-        "icons/sports/acrobatic-cup-and-ball.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a cup-and-ball toy with the ball flying on its string."
-        },
-        "icons/sports/zipline-bow.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow hanging from a pulley on an inclined cable."
-        },
-        "icons/sports/ladder-race.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a leaning ladder with speed lines."
-        },
-        "icons/sports/aqua-jogging.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two legs jogging under a water line."
-        },
-        "icons/sports/mermaid-swimming.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a mermaid tail coming out of the waves."
-        },
-        "icons/sports/musical-fencing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a sword with two music notes."
-        },
-        "icons/sports/umbrella-fight.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two crossed closed umbrellas."
-        },
-        "icons/sports/tree-throwing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a flying tree log with motion lines."
-        },
-        "icons/sports/jump-boxing.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a boxing glove with a large arrow pointing up under it."
-        },
-        "icons/sports/slackline-gym.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a person balancing on a slack line between two posts."
-        },
-        "icons/sports/acrobatic-bow.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a bow with an arrow, surrounded by one circular arrow."
-        },
-        "icons/sports/arc-escalation.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a climbing wall with holds and two round targets."
-        },
         "flags/acheron.jpg": {
             "kind": "flag",
             "prompt": "The flag of a fictional country: navy blue with one thin white vertical stripe near each side and a white sailing junk on small waves in the centre.",
@@ -688,6 +1110,36 @@
     },
     "kept_images": {
         "loading.png": "Logo of the studio",
-        "lupa_logo.png": "Logo of the studio"
+        "lupa_logo.png": "Logo of the studio",
+        "icons/sports/100m.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/swim-100m.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/dance.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/fencing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/javelin-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/high-jump.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/gymnastics.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/archery.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/escalation.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/parkour.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/cheese-rolling.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/buoy-racing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/treadmill-choregraphy.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/iron-toe.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/donuts-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/chess-boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/hopscotch.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/acrobatic-cup-and-ball.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/zipline-bow.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/ladder-race.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/aqua-jogging.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/mermaid-swimming.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/musical-fencing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/umbrella-fight.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/tree-throwing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/jump-boxing.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/slackline-gym.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/acrobatic-bow.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/sports/arc-escalation.png": "Drawn by design/pictograms/generate_icons.py"
     }
 }

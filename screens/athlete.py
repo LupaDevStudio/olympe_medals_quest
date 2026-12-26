@@ -20,6 +20,7 @@ from lupa_libraries import (
     OlympeScreen,
     StackCard,
     CharacterWithMainInfoFireLayout,
+    LabelWithTutorial,
     SkillsCard,
     MedalsCard,
     create_button_row
@@ -38,6 +39,7 @@ from tools.graphics import (
     MARGIN,
     CHARACTER_HEIGHT,
     BUTTON_HEIGHT,
+    LABEL_HEIGHT,
     MEDAL_HEIGHT,
     SKILL_HEIGHT,
     COLORS,
@@ -51,6 +53,7 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
+    get_potential_text,
     get_health_string
 )
 
@@ -133,6 +136,15 @@ class AthleteScreen(OlympeScreen):
         self.medals_card.is_folded = self.medals_folded
         self.medals_card.medals_list = athlete_medals
 
+    def show_potential_details(self) -> None:
+        """
+        Explain the physical potential in a popup.
+        """
+        self.create_message_popup(
+            title=get_potential_text(GAME=self.GAME, athlete=self.athlete, mode="name"),
+            text=get_potential_text(
+                GAME=self.GAME, athlete=self.athlete, mode="description"))
+
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
@@ -197,6 +209,24 @@ class AthleteScreen(OlympeScreen):
                 font_ratio=self.font_ratio,
                 color=COLORS.gray_text))
             scrollview_layout.add_widget(trait_card)
+
+        ### Physical potential ###
+
+        potential_text = get_potential_text(
+            GAME=self.GAME, athlete=self.athlete, mode="name")
+        if potential_text != "":
+            potential_card = StackCard(
+                font_ratio=self.font_ratio,
+                background_color=COLORS.card_in_card)
+            potential_card.add_widget(LabelWithTutorial(
+                text=potential_text,
+                font_ratio=self.font_ratio,
+                font_size=FONTS_SIZES.button,
+                text_font_name=PATH_TITLE_FONT,
+                size_hint=(1, None),
+                height=LABEL_HEIGHT * self.font_ratio,
+                release_function=self.show_potential_details))
+            scrollview_layout.add_widget(potential_card)
 
         ### Skills ###
 

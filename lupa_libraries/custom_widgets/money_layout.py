@@ -8,7 +8,6 @@ Module to create the money layout, with the amount and the unit icon.
 
 ### Python imports ###
 
-import math
 
 ### Kivy imports ###
 
@@ -92,33 +91,7 @@ class MoneyLayout(RelativeLayout):
         elif self.recruit_mode:
             self.coins_count_text += TEXT.general["recruit"]
 
+        text = TEXT.format_short_money(self.coins_count)
         if self.spend_mode:
-            previous_count = self.coins_count
-            if previous_count >= 1000:
-                round_thousands = math.floor(self.coins_count / 1000)
-                previous_text = str(round_thousands) + " k"
-            else:
-                round_number = math.floor(previous_count)
-                previous_text = str(round_number)
-
-            next_count = self.coins_count - self.spent_coins_count
-            if next_count >= 1000:
-                round_thousands = math.floor(next_count / 1000)
-                next_text = str(round_thousands) + " k"
-            else:
-                round_number = math.floor(next_count)
-                next_text = str(round_number)
-
-            self.coins_count_text += previous_text + " -> " + next_text
-        else:
-            if self.coins_count >= 1000000:
-                round_thousands = math.floor(self.coins_count / 1000)
-                self.coins_count_text += str(round_thousands) + " k"
-            elif self.coins_count >= 1000:
-                round_thousands = str(round(self.coins_count / 1000, ndigits=1))
-                if round_thousands[-1] == "0" and len(round_thousands) > 3:
-                    round_thousands = round_thousands[:-2]
-                self.coins_count_text += str(round_thousands) + " k"
-            else:
-                round_number = math.floor(self.coins_count)
-                self.coins_count_text += str(round_number)
+            text += " -> " + TEXT.format_short_money(self.coins_count - self.spent_coins_count)
+        self.coins_count_text += text

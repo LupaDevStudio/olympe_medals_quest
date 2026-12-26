@@ -9,7 +9,7 @@
         pos_hint: {"center_x":0.5, "top": root.content_y + root.content_height}
         size_hint: (SCROLLVIEW_WIDTH, None)
         font_ratio: root.font_ratio
-        height: root.font_ratio*(HEADER_HEIGHT+3*MARGIN) + 2*(root.width*SCROLLVIEW_WIDTH-6*MARGIN*root.font_ratio)/5
+        height: root.font_ratio*(HEADER_HEIGHT+3*MARGIN) + 2*root.category_size
 
         GridLayout:
             id: categories_layout

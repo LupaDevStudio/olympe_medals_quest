@@ -1,0 +1,37 @@
+{
+    "emotion": {
+        "use": "Lettre de Stygia, retour sans médaille, déception d'Ariane",
+        "duration": 110,
+        "prompt": "A tender and melancholic orchestral piece for an emotional scene of a light-hearted story game, 68 BPM, 4/4, D major. A felt piano plays a simple, fragile melody alone, then a solo cello answers it, joined by a warm string quartet and a distant harp. The mood is wistful but hopeful, never tragic. Intimate, close recording, soft dynamics, the arrangement stays sparse so that a dialogue can be read over it. Instrumental only, no vocals, no choir."
+    },
+    "panic": {
+        "use": "Paniques d'Hector, potions ratées",
+        "duration": 80,
+        "prompt": "A mischievous comedy cue for a cartoonish story game, 132 BPM, 4/4, G minor. Tiptoeing pizzicato strings, a clumsy bassoon and a muted trumpet that argues with it, xylophone runs, brushed snare and a tuba on the beat. It sounds like a very anxious man trying to hide a small disaster. Playful stops and starts, light orchestration, dry close recording, constant energy without any big climax. Instrumental only, no vocals, no choir."
+    },
+    "intrigue": {
+        "use": "Narcisse, la salle secrète, les carnets volés",
+        "duration": 90,
+        "prompt": "A sly and elegant spy jazz cue, 104 BPM, 4/4 with swing, C minor. Walking upright bass, finger snaps, brushed drums, vibraphone, a smoky clarinet playing a sneaky chromatic melody, and short stabs of muted brass. It describes a vain and charming lawyer with dubious plans, more amusing than dangerous. Film noir atmosphere, small club sound, steady groove without any big climax. Instrumental only, no vocals, no choir."
+    },
+    "diana": {
+        "use": "Thème de Diane",
+        "duration": 100,
+        "prompt": "A bright, affectionate theme for a cheerful little sister who is a young doctor, 112 BPM, 4/4, F major. A bouncy ukulele and a glockenspiel carry a catchy whistled-like melody played by a flute, with light hand claps, a soft kick, a warm electric bass and a few pizzicato strings. The middle section becomes more tender with an acoustic guitar and a piano. Sunny, sincere and a little clumsy, clean acoustic production. Instrumental only, no vocals, no choir."
+    },
+    "tension": {
+        "use": "Dernière manche des épreuves du FIGHT",
+        "duration": 75,
+        "prompt": "A suspenseful sport final cue, 140 BPM, 4/4, E minor. Driving staccato strings, ticking percussion like a stopwatch, deep taiko drums, a pulsing synth bass and rising brass swells that never fully resolve. It keeps the listener on the edge of the seat from the first second until the last one. Epic but clear and modern hybrid orchestral production, constant intensity, no slow introduction. Instrumental only, no vocals, no choir."
+    },
+    "olympe_ending": {
+        "use": "Fin d'Olympe",
+        "duration": 130,
+        "prompt": "The grand romantic finale of a light-hearted story game, 96 BPM, 4/4, B flat major. It starts with a shy piano and a solo clarinet, then a full orchestra opens with soaring strings, noble French horns, timpani and sparkling glockenspiel, like fireworks over a stadium at night. The theme is proud, enthusiastic and generous, for a president who has finally reached her childhood dream. It finishes softly with the piano and a harp. Lush cinematic recording. Instrumental only, no vocals, no choir."
+    },
+    "ariane_ending": {
+        "use": "Fin d'Ariane",
+        "duration": 130,
+        "prompt": "An intimate romantic finale for a love confession under the stars, 72 BPM, 3/4 waltz, A major. A nylon-string guitar and a soft piano share a delicate melody, joined by a warm viola, a gentle upright bass, brushes and a small string section that blooms in the middle before becoming quiet again. The mood is sincere, a little shy and luminous. Warm analog recording, plenty of space, no big climax. Instrumental only, no vocals, no choir."
+    }
+}

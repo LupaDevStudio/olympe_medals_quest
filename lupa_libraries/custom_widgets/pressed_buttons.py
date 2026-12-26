@@ -35,6 +35,7 @@ from tools.graphics import (
 from tools.path import (
     PATH_TITLE_FONT
 )
+from tools.sounds import play_effect
 
 #############
 ### Class ###
@@ -83,6 +84,8 @@ class PressedButton(ButtonBehavior, RelativeLayout):
     ### Button behavior ###
 
     release_function = ObjectProperty(lambda: 1 + 1)
+    # Sound played when the button is released, empty to be silent
+    effect = StringProperty("click")
     disable_button = BooleanProperty(False)
     press_button = BooleanProperty(False)
 
@@ -96,9 +99,12 @@ class PressedButton(ButtonBehavior, RelativeLayout):
     def on_press(self):
         if not self.disable_button:
             self.press_button = True
+        elif self.effect != "" and self.opacity > 0:
+            play_effect("refused")
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect(self.effect)
             self.release_function()
         if not self.disable_button:
             self.press_button = False
@@ -126,6 +132,8 @@ class IconPressedButton(ButtonBehavior, RelativeLayout):
     ### Button behavior ###
 
     release_function = ObjectProperty(lambda: 1 + 1)
+    # Sound played when the button is released, empty to be silent
+    effect = StringProperty("click")
     disable_button = BooleanProperty(False)
     press_button = BooleanProperty(False)
 
@@ -139,9 +147,12 @@ class IconPressedButton(ButtonBehavior, RelativeLayout):
     def on_press(self):
         if not self.disable_button:
             self.press_button = True
+        elif self.effect != "" and self.opacity > 0:
+            play_effect("refused")
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect(self.effect)
             self.release_function()
         if not self.disable_button:
             self.press_button = False
@@ -177,6 +188,8 @@ class PressedWithIconButton(ButtonBehavior, RelativeLayout):
     ### Button behavior ###
 
     release_function = ObjectProperty(lambda: 1 + 1)
+    # Sound played when the button is released, empty to be silent
+    effect = StringProperty("click")
     disable_button = BooleanProperty(False)
     press_button = BooleanProperty(False)
 
@@ -190,9 +203,12 @@ class PressedWithIconButton(ButtonBehavior, RelativeLayout):
     def on_press(self):
         if not self.disable_button:
             self.press_button = True
+        elif self.effect != "" and self.opacity > 0:
+            play_effect("refused")
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect(self.effect)
             self.release_function()
         if not self.disable_button:
             self.press_button = False
@@ -221,6 +237,8 @@ class TextMoneyLayoutPressedButton(ButtonBehavior, RelativeLayout):
     ### Button behavior ###
 
     release_function = ObjectProperty(lambda: 1 + 1)
+    # Sound played when the button is released, empty to be silent
+    effect = StringProperty("click")
     disable_button = BooleanProperty(False)
     press_button = BooleanProperty(False)
 
@@ -234,9 +252,12 @@ class TextMoneyLayoutPressedButton(ButtonBehavior, RelativeLayout):
     def on_press(self):
         if not self.disable_button:
             self.press_button = True
+        elif self.effect != "" and self.opacity > 0:
+            play_effect("refused")
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect(self.effect)
             self.release_function()
         if not self.disable_button:
             self.press_button = False
@@ -271,6 +292,8 @@ class TextMoneyLayoutUnderPressedButton(ButtonBehavior, RelativeLayout):
     ### Button behavior ###
 
     release_function = ObjectProperty(lambda: 1 + 1)
+    # Sound played when the button is released, empty to be silent
+    effect = StringProperty("click")
     disable_button = BooleanProperty(False)
     press_button = BooleanProperty(False)
 
@@ -284,9 +307,12 @@ class TextMoneyLayoutUnderPressedButton(ButtonBehavior, RelativeLayout):
     def on_press(self):
         if not self.disable_button:
             self.press_button = True
+        elif self.effect != "" and self.opacity > 0:
+            play_effect("refused")
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+            play_effect(self.effect)
             self.release_function()
         if not self.disable_button:
             self.press_button = False
@@ -304,7 +330,7 @@ class PressedSpinnerOption(ButtonBehavior, Label):
 
     def on_press(self):
         self.color = self.background_color
-        # sound_mixer.play("click")
+        play_effect("click")
         return super().on_press()
 
     def on_release(self):

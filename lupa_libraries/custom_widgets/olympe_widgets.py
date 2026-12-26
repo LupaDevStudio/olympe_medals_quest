@@ -16,6 +16,7 @@ from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.floatlayout import FloatLayout
 from kivy.core.window import Window
 from kivy.properties import (
+    AliasProperty,
     BooleanProperty,
     StringProperty,
     NumericProperty,
@@ -63,6 +64,7 @@ from tools.path import (
     PATH_ICONS,
     PATH_CHARACTERS_IMAGES
 )
+from tools.sounds import play_effect
 
 #################
 ### Constants ###
@@ -183,6 +185,7 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
             self.stop_icon_flashing()
+            play_effect("click")
             self.release_function()
 
 
@@ -303,6 +306,7 @@ class SportLabelButton(ButtonBehavior, RelativeLayout):
 
     def on_release(self):
         if self.collide_point(self.last_touch.x, self.last_touch.y):
+            play_effect("click")
             self.release_function()
 
 
@@ -518,6 +522,13 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
     title_card = StringProperty()
     # Line at the bottom of the card, for the trait or the fatigue
     information = StringProperty()
+    
+    def get_information_height(self) -> float:
+        if self.information == "":
+            return 0
+        return INFORMATION_HEIGHT * (1 + self.information.count("\n"))
+
+    information_height = AliasProperty(get_information_height, None, bind=["information"])
     foldable_mode = BooleanProperty(False)
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
@@ -549,7 +560,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             skills_dict=self.skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=(MARGIN + (INFORMATION_HEIGHT if self.information != "" else 0)) * self.font_ratio,
+            y=(MARGIN + self.information_height) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )
@@ -710,6 +721,8 @@ class RecruitCard(RelativeLayout):
     reputation_unlocked = BooleanProperty(True)
     can_recruit_athlete = BooleanProperty(True)
     recruit_release_function = ObjectProperty(lambda: 1 + 1)
+    # Only displayed for the athletes who begin to decline
+    potential_text = StringProperty()
 
     is_folded = BooleanProperty(True)
     font_ratio = NumericProperty(1)
@@ -733,14 +746,20 @@ class RecruitCard(RelativeLayout):
             
             athlete_skills = self.athlete.get_best_sports()
             height = self.font_ratio * (
-                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
+                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 +
+                2*INFORMATION_HEIGHT)
             self.reduced_recruit_card = CharacterInfoWithMainSportsLayout(
                     image_source=self.athlete.image,
                     is_hurt=self.athlete.is_hurt,
                     title_card=self.athlete.first_name + "\n" + self.athlete.name,
-                    salary=self.athlete.salary,
+                    # The money needed now, the salary being written below
+                    salary=self.athlete.recruit_price,
                     information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
-                    "  -  " + TEXT.traits[self.athlete.trait]["name"],
+                    "  -  " + TEXT.traits[self.athlete.trait]["name"] +
+                    ("  -  " + self.potential_text if self.potential_text != "" else "") + "\n" +
+                    TEXT.recruit["costs"].replace(
+                        "[PRICE]", TEXT.format_number(self.athlete.recruit_price)).replace(
+                        "[SALARY]", TEXT.format_number(self.athlete.salary)),
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
                     size_hint=(1, None),
@@ -1338,7 +1357,8 @@ class SaveCard(FloatLayout):
         self.fill_unlocked_characters()
 
     def fill_unlocked_characters(self):
-        max_characters = 8
+        # The portraits become narrower to display all the characters
+        max_characters = max(8, len(self.characters_list))
         margin_between_char = 3
         character_height = self.ids.number_athletes_label.height
         character_width = (self.width - self.ids.button.x * 3 - margin_between_char *

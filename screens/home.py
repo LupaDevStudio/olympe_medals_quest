@@ -18,7 +18,7 @@ from lupa_libraries import (
     OlympeScreen
 )
 from tools.path import (
-    PATH_BACKGROUNDS
+    get_background_path
 )
 from tools.constants import (
     TEXT,
@@ -44,7 +44,7 @@ class HomeScreen(OlympeScreen):
 
     def __init__(self, **kw):
         super().__init__(
-            back_image_path=PATH_BACKGROUNDS + "office.jpg",
+            back_image_path=get_background_path("elysia_island"),
             **kw)
         
     def on_pre_enter(self, *args):
@@ -60,7 +60,7 @@ class HomeScreen(OlympeScreen):
                 confirm_function=self.change_language_and_go_to_save)
 
         # Launch the music of the game title
-        elif music_mixer.musics["game_title"].state == "stop":
+        elif not music_mixer.is_playing("game_title"):
             music_mixer.play("game_title", loop=True)
 
     def reload_language(self):

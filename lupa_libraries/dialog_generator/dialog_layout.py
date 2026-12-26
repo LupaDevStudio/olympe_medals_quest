@@ -17,6 +17,7 @@ from math import pi, sin, cos
 ### Kivy imports ###
 
 from kivy.properties import (
+    BooleanProperty,
     NumericProperty,
     StringProperty,
     ColorProperty
@@ -24,8 +25,6 @@ from kivy.properties import (
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.animation import Animation, AnimationTransition
 from kivy.uix.widget import Widget
-from kivy.clock import Clock
-from kivy.core.audio import Sound, SoundLoader
 
 ### Local imports ###
 
@@ -33,13 +32,14 @@ from tools.path import (
     PATH_TEXT_FONT,
     PATH_TITLE_FONT,
     PATH_BACKGROUNDS,
-    PATH_MUSICS
+    CLOSEST_MUSICS
 )
 from tools.graphics import (
     COLORS,
     FONTS_SIZES,
     BUTTON_LINE_WIDTH
 )
+from lupa_libraries.dialog_generator.voices import TalkingText
 from lupa_libraries.sound_manager import MusicMixer, load_sounds, DynamicMusicMixer
 
 #################
@@ -57,11 +57,9 @@ SOUNDS_EFFECT_FOLDER = os.path.join(RESOURCES_FOLDER, "sound_effects")
 ### Sounds ###
 
 # Note : the volume will be updated at each reload
-voice_dict = load_sounds(os.listdir(RESOURCES_FOLDER), RESOURCES_FOLDER, 0.3)
 shake_sound_dict = load_sounds(os.listdir(
     SOUNDS_EFFECT_FOLDER), SOUNDS_EFFECT_FOLDER, 1)
 
-VOICE_MIXER = MusicMixer(voice_dict)
 SHAKE_SOUND_MIXER = MusicMixer(shake_sound_dict)
 
 SHAKE_SOUND_EFFECTS = {
@@ -70,6 +68,16 @@ SHAKE_SOUND_EFFECTS = {
     "weak": "pat"
 }
 
+# Expression used when a character does not have the image of the first one
+CLOSEST_EXPRESSIONS = {
+    "embarrassed": "thinking",
+    "proud": "happy",
+    "malicious": "happy",
+    "delighted": "happy",
+    "worry": "sad",
+    "happy_clay": "happy",
+    "embarrassed_clay": "embarrassed"
+}
 
 #################
 ### Functions ###
@@ -101,6 +109,17 @@ def get_flash_animation(animation: Animation | None = None, number_blinks: int =
         animation += new_animation
 
     return animation
+
+
+def get_expression_image(path_folder: str, expression: str) -> str:
+    """
+    Get the image of an expression, or of the closest one if it does not exist.
+    """
+    for possible_expression in (expression, CLOSEST_EXPRESSIONS.get(expression, "")):
+        path_image = f"{path_folder}{possible_expression}.png"
+        if os.path.exists(path_image):
+            return path_image
+    return path_folder + "neutral.png"
 
 
 def get_shake_animation(widget: Widget, shake_type: str) -> Animation:
@@ -177,6 +196,8 @@ class DialogLayout(RelativeLayout):
     character_title = StringProperty()
     character_image = StringProperty()
     text = StringProperty()
+    # Whether the background is displayed alone
+    is_image_mode = BooleanProperty(False)
 
     ### Fonts ###
 
@@ -203,7 +224,7 @@ class DialogLayout(RelativeLayout):
             self,
             **kwargs):
         super().__init__(**kwargs)
-        self.is_thinking = False
+        self.talking_text = TalkingText(on_update=self.update_label)
 
     def reload(
             self,
@@ -215,7 +236,8 @@ class DialogLayout(RelativeLayout):
             talking_speed_dict: dict,
             sound_mixer: DynamicMusicMixer,
             music_mixer: DynamicMusicMixer,
-            dialog_content_list: list[dict]):
+            dialog_content_list: list[dict],
+            voice_volume: float = 0.5):
         """
         Reload all the necessary variables to play the dialog.
 
@@ -235,6 +257,8 @@ class DialogLayout(RelativeLayout):
             Class to play the sound effect of the dialog.
         dialog_content_list : list[dict]
             Content of the dialog.
+        voice_volume : float, optional (default is 0.5)
+            Volume of the voices.
         """
 
         self.dialog_frame_counter = -1
@@ -247,105 +271,39 @@ class DialogLayout(RelativeLayout):
         self.color_thought = color_thought
         self.sound_mixer = sound_mixer
         self.music_mixer = music_mixer
+        self.voice_volume = voice_volume
 
-        # Load the required musics for the dialog
-        for dialog_dict in dialog_content_list:
-            if "music" in dialog_dict:
-                if dialog_dict["music"] not in music_mixer.musics:
-                    sound_to_add = SoundLoader.load(os.path.join(
-                        PATH_MUSICS, dialog_dict["music"] + ".mp3"))
-                    music_mixer.add_sound(sound_to_add, dialog_dict["music"])
-
-        # Update the volume of the mixers
-        VOICE_MIXER.change_volume(self.sound_mixer.volume * 0.3)
+        # Update the volume of the mixer
         SHAKE_SOUND_MIXER.change_volume(self.sound_mixer.volume)
 
         self.go_to_next_frame()
 
     def format_text(self):
-        # Insert thoughts in a different color
-        self.dialog_text = self.dialog_text.replace(
-            "(", f"[color={self.color_thought}](")
-        self.dialog_text = self.dialog_text.replace(")", ")[/color]")
-
-    def update_voice(self, *_):
         """
-        Play the sound of the voice of the talking character.
+        Display the thoughts in a different color, and find where to cut the text to scroll it.
         """
+        plain_text = self.dialog_text
+        self.dialog_text = ""
+        # Length of the text with the tags, for each number of letters displayed
+        self.list_lengths = [0]
+        for letter in plain_text:
+            if letter == "(":
+                self.dialog_text += f"[color={self.color_thought}]"
+            self.dialog_text += letter
+            if letter == ")":
+                self.dialog_text += "[/color]"
+            self.list_lengths.append(len(self.dialog_text))
 
-        # Extract the info
-        current_dialog_dict: dict = self.dialog_content_list[self.dialog_frame_counter]
-        if self.index_scrolling_label < len(self.dialog_text):
-            current_letter = self.dialog_text[self.index_scrolling_label - 1]
-        else:
-            return
-        character_id: str = current_dialog_dict["character"]
-        voice_id = self.character_dict[character_id]["voice"]
-
-        # Change voice if the character is thinking
-        if self.is_thinking:
-            voice_id = voice_id.replace("voice", "thoughts")
-
-        # Extract the sound
-        sound = VOICE_MIXER.musics[voice_id]
-
-        # Play the sound
-        if current_letter not in [" ", "."]:
-            if current_letter in ["a", "e", "i", "o", "u", "y"]:
-                sound.pitch = 1.
-            else:
-                sound.pitch = 0.8
-            sound.play()
-
-        if current_letter in [".", ",", "!"]:
-            next_delay = self.voice_delay * 4
-        else:
-            next_delay = self.voice_delay
-
-        if self.index_scrolling_label < len(self.dialog_text):
-            Clock.schedule_once(
-                self.update_voice, next_delay)
-
-    def update_label(self, *args):
+    def update_label(self, number_letters: int):
         """
         Update the content of the dialog to make it scroll.
 
         Parameters
         ----------
-        *args : optional
-
-        Returns
-        -------
-        None
+        number_letters : int
+            Number of letters to display.
         """
-        # Update the display of the label
-        opening_tag = f"[color={self.color_thought}]"
-        closing_tag = "[/color]"
-        if self.dialog_text.startswith(opening_tag, self.index_scrolling_label):
-            self.index_scrolling_label += len(opening_tag) + 1
-            self.is_thinking = True
-        elif self.dialog_text.startswith(closing_tag, self.index_scrolling_label):
-            self.index_scrolling_label += len(closing_tag) + 1
-            self.is_thinking = False
-        else:
-            self.index_scrolling_label += 1
-
-        # Update the content of the label
-        self.text = self.dialog_text[0:self.index_scrolling_label]
-
-        if self.index_scrolling_label < len(self.dialog_text):
-            current_letter = self.dialog_text[self.index_scrolling_label - 1]
-        else:
-            return
-        if current_letter in [".", ",", "!"]:
-            next_delay = self.text_delay * 4
-        else:
-            next_delay = self.text_delay
-
-        # End condition
-        if self.index_scrolling_label < len(self.dialog_text):
-            Clock.schedule_once(
-                self.update_label, next_delay)
+        self.text = self.dialog_text[:self.list_lengths[number_letters]]
 
     def go_to_next_frame(self):
         """
@@ -373,8 +331,12 @@ class DialogLayout(RelativeLayout):
         background: str = current_dialog_dict["background"]
         self.parent.set_background(background)
 
-        # Get the mode of the current frame (card or simple dialog)
+        # Get the mode of the current frame (card, image alone or simple dialog)
         mode = current_dialog_dict.get("mode", "")
+        self.is_image_mode = mode == "image"
+        if self.is_image_mode:
+            return
+
         if mode == "card":
 
             card_type = current_dialog_dict["card_type"]
@@ -393,10 +355,8 @@ class DialogLayout(RelativeLayout):
                 character_id_for_image = "phil"
             expression: str = current_dialog_dict.get("expression", "neutral")
             path_folder = self.path_character_images + f"{character_id_for_image}/"
-            self.character_image = path_folder + f"{expression}.png"
-            # Some characters do not have all the expressions
-            if not os.path.exists(self.character_image):
-                self.character_image = path_folder + "neutral.png"
+            self.character_image = get_expression_image(
+                path_folder=path_folder, expression=expression)
 
             # Hide the name and the title of the character if necessary
             mystery: bool = current_dialog_dict.get("mystery", [False, False])
@@ -410,18 +370,18 @@ class DialogLayout(RelativeLayout):
                 self.character_title = self.character_dict[character_id]["title"]
 
             # Set the content of the scrolling dialog
-            self.dialog_text = current_dialog_dict["text"]
+            plain_text: str = current_dialog_dict["text"]
+            self.dialog_text = plain_text
             self.format_text()
             self.text = ""
-            self.index_scrolling_label = 0
-            self.text_delay = 1 / self.talking_speed_base / \
-                self.talking_speed_dict["characters"].get(character_id, 1) / \
-                self.talking_speed_dict["emotions"].get(expression, 1)
-            self.voice_delay = self.text_delay * 2
-            Clock.schedule_once(
-                self.update_label, self.text_delay)
-            Clock.schedule_once(
-                self.update_voice, self.text_delay)
+            self.talking_text.start(
+                text=plain_text,
+                voice_id=self.character_dict[character_id]["voice"],
+                expression=expression,
+                delay=1 / self.talking_speed_base /
+                self.talking_speed_dict["characters"].get(character_id, 1) /
+                self.talking_speed_dict["emotions"].get(expression, 1),
+                volume=self.voice_volume)
 
             # Apply the animation if needed
             if "shake" in current_dialog_dict:
@@ -443,6 +403,8 @@ class DialogLayout(RelativeLayout):
             # Play the music if needed
             if "music" in current_dialog_dict:
                 music_id = current_dialog_dict["music"]
+                if music_id not in self.music_mixer.musics:
+                    music_id = CLOSEST_MUSICS.get(music_id, music_id)
                 self.music_mixer.play(music_id, loop=True)
 
             if "volume" in current_dialog_dict:
@@ -453,9 +415,7 @@ class DialogLayout(RelativeLayout):
         """
         Stop the text and the voice of the current frame.
         """
-        Clock.unschedule(self.update_label)
-        Clock.unschedule(self.update_voice)
-        self.is_thinking = False
+        self.talking_text.stop()
 
     def enable_next_button_when_completed(self, *args):
         self.ids.next_button.disable_button = False
@@ -473,15 +433,12 @@ class DialogLayout(RelativeLayout):
         None
         """
 
-        # Reset variables
         self.sound_mixer.stop()
-        self.is_thinking = False
 
         # Finish the display of the current frame if not finished
-        if self.index_scrolling_label < len(self.dialog_text):
-            # Clock.unschedule(self.update_label)
+        if self.talking_text.is_talking:
+            self.stop_scrolling()
             self.text = self.dialog_text
-            self.index_scrolling_label = len(self.dialog_text) + 1
 
         # Go to the next frame if finished
         else:

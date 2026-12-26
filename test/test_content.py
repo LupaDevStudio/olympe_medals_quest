@@ -15,6 +15,12 @@ import unittest
 ### Local imports ###
 
 import test
+from lupa_libraries.dialog_generator.voices import (
+    SAMPLE_RATE,
+    create_speech,
+    get_letter_times,
+    has_voice
+)
 from tools.basic_tools import (
     load_json_file
 )
@@ -30,10 +36,11 @@ from tools.olympe import (
     EVENTS_DICT
 )
 from tools.path import (
+    CLOSEST_BACKGROUNDS,
     PATH_BACKGROUNDS,
     PATH_CHARACTERS_IMAGES,
     PATH_LANGUAGE,
-    PATH_MUSICS
+    get_background_path
 )
 
 #################
@@ -98,18 +105,49 @@ class TestContent(unittest.TestCase):
                 with self.subTest(dialog_id=dialog_id, text=frame.get("text")):
                     background = frame["background"]
                     if background != "sports_complex":
-                        self.assertTrue(any(
-                            os.path.exists(PATH_BACKGROUNDS + background + extension)
-                            for extension in [".jpg", ".png"]))
-                    if "music" in frame:
-                        self.assertTrue(os.path.exists(
-                            os.path.join(PATH_MUSICS, frame["music"] + ".mp3")))
+                        name = CLOSEST_BACKGROUNDS.get(background, background)
+                        self.assertTrue(
+                            os.path.exists(PATH_BACKGROUNDS + name + ".jpg"), background)
+                        self.assertTrue(os.path.exists(get_background_path(background)))
                     if "character" in frame:
                         character = frame["character"]
                         self.assertIn(character, CHARACTERS_DICT["french"])
                         folder = DICT_IMAGES.get(character, character)
                         self.assertTrue(os.path.exists(
                             f"{PATH_CHARACTERS_IMAGES}{folder}/neutral.png"))
+
+    def test_voices_of_all_characters(self):
+        for characters in CHARACTERS_DICT.values():
+            for character_id, character in characters.items():
+                self.assertTrue(has_voice(character["voice"]), character_id)
+                self.assertEqual(
+                    character["voice"], CHARACTERS_DICT["french"][character_id]["voice"])
+
+    def test_only_phil_is_thinking(self):
+        for language, dialogs in DIALOGS_DICT.items():
+            for dialog_id, list_frames in dialogs.items():
+                for frame in list_frames:
+                    if "(" in frame.get("text", ""):
+                        with self.subTest(language=language, dialog_id=dialog_id):
+                            self.assertIn(frame["character"], ["phil", "phil_coach"])
+                            self.assertEqual(
+                                frame["text"].count("("), frame["text"].count(")"))
+
+    def test_speeches(self):
+        # All the dialogs can be said, and the voice does not last longer than the text
+        for dialogs in DIALOGS_DICT.values():
+            for list_frames in list(dialogs.values())[::8]:
+                for frame in list_frames:
+                    if "text" not in frame:
+                        continue
+                    text, delay = frame["text"], 0.03
+                    speech = create_speech(
+                        text=text, voice_id="phil", expression=frame.get("expression", ""),
+                        delay=delay)
+                    self.assertEqual(
+                        len(speech) > 0, any(letter.isalnum() for letter in text), text)
+                    self.assertLess(
+                        len(speech) / SAMPLE_RATE, get_letter_times(text, delay)[-1] + 0.4, text)
 
     def test_sports_and_activities(self):
         texts = load_json_file(PATH_LANGUAGE + "french.json")

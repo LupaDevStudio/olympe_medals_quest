@@ -17,6 +17,7 @@ from kivy.properties import (
     StringProperty,
     NumericProperty,
     BooleanProperty,
+    AliasProperty,
     ColorProperty
 )
 
@@ -29,8 +30,10 @@ from tools.graphics import (
     FONTS_SIZES,
     COLORS,
     RADIUS,
-    BUTTON_LINE_WIDTH
+    BUTTON_LINE_WIDTH,
+    SMALL_MARGIN
 )
+from ._common import fit_text
 
 #############
 ### Class ###
@@ -55,3 +58,14 @@ class SurroundedLabel(RelativeLayout):
     radius = NumericProperty(RADIUS)
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
+
+    def get_fitted_text(self) -> tuple[float, bool]:
+        return fit_text(
+            text=self.text, font_name=self.text_font_name,
+            font_size=self.font_size * self.font_ratio,
+            width=self.width - SMALL_MARGIN * self.font_ratio, height=self.height)
+
+    # Size of the font, and whether the text must be shortened
+    fitted_text = AliasProperty(
+        get_fitted_text, None,
+        bind=["text", "text_font_name", "font_size", "font_ratio", "width", "height"])

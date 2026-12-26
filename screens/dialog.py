@@ -9,7 +9,6 @@ Module to create the dialog screen.
 ### Python imports ###
 
 import copy
-import os
 from functools import partial
 
 ### Kivy imports ###
@@ -21,6 +20,7 @@ from kivy.properties import (
 ### Local imports ###
 
 from lupa_libraries import (
+    ChoiceCard,
     OlympeScreen,
     OlympeAthletePopup
 )
@@ -34,8 +34,8 @@ from tools.constants import (
     TALKING_SPEED
 )
 from tools.path import (
-    PATH_BACKGROUNDS,
-    PATH_CHARACTERS_IMAGES
+    PATH_CHARACTERS_IMAGES,
+    get_background_path
 )
 from tools.graphics import (
     COLOR_THOUGHT
@@ -51,6 +51,13 @@ from tools.data_structures import (
     Athlete,
     Sport,
     SPORTS
+)
+from tools.dilemmas import (
+    DILEMMAS_DICT,
+    can_afford_choice,
+    get_choice_consequences,
+    get_choice_label,
+    solve_dilemma
 )
 from tools.olympe import (
     finish_dialog,
@@ -70,22 +77,34 @@ class DialogScreen(OlympeScreen):
     dialog_code = ""
     name_athlete = ""
     can_skip = BooleanProperty(False)
+    # Whether the user has to take a decision at the end of the dialog
+    is_dilemma = False
 
     def reload_kwargs(self, dict_kwargs):
         self.dialog_code = dict_kwargs["dialog_code"]
         next_screen = dict_kwargs["next_screen"]
         next_dict_kwargs = dict_kwargs["next_dict_kwargs"]
         self.name_athlete = dict_kwargs.get("name_athlete", "")
+        self.is_dilemma = dict_kwargs.get("is_dilemma", False)
 
-        self.on_dialog_end = partial(
-            self.dialog_end_function,
-            self.dialog_code,
-            next_screen,
-            next_dict_kwargs
-        )
+        if self.is_dilemma:
+            self.on_dialog_end = self.open_dilemma_popup
+        else:
+            self.on_dialog_end = partial(
+                self.dialog_end_function,
+                self.dialog_code,
+                next_screen,
+                next_dict_kwargs
+            )
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
+        self.start_dialog()
+
+    def start_dialog(self) -> None:
+        """
+        Load the current dialog and display its first frame.
+        """
         # The dialogs already seen during another game can be skipped
         self.can_skip = SHARED_DATA.dev_mode or \
             self.dialog_code in USER_DATA.seen_dialogs
@@ -93,8 +112,10 @@ class DialogScreen(OlympeScreen):
         # Reset the variables and start the dialog
         self.dialog_frame_counter = -1
         # The original content must not be modified, since it depends on the game
-        self.dialog_content_list = copy.deepcopy(
-            DIALOGS_DICT[TEXT.language][self.dialog_code])
+        # Some characters only take part in the dialog if they have already been met
+        self.dialog_content_list = [
+            copy.deepcopy(frame) for frame in DIALOGS_DICT[TEXT.language][self.dialog_code]
+            if frame.get("needs_character") in [None, *self.GAME.unlocked_characters]]
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout
@@ -107,7 +128,8 @@ class DialogScreen(OlympeScreen):
             dialog_content_list=self.dialog_content_list,
             talking_speed_dict=TALKING_SPEED_DICT,
             sound_mixer=sound_mixer,
-            music_mixer=music_mixer
+            music_mixer=music_mixer,
+            voice_volume=USER_DATA.settings["voice_volume"]
         )
 
     def post_treat_dialog_text(self):
@@ -150,6 +172,52 @@ class DialogScreen(OlympeScreen):
             next_dict_kwargs=next_dict_kwargs
         )
 
+    ### Dilemmas ###
+
+    def open_dilemma_popup(self) -> None:
+        """
+        Display the choices of the dilemma, with their consequences.
+        """
+        self.selected_choice = None
+        self.choice_cards = [
+            ChoiceCard(
+                font_ratio=self.font_ratio,
+                title=get_choice_label(GAME=self.GAME, choice_index=index),
+                subtitle=get_choice_consequences(GAME=self.GAME, choice=choice),
+                is_disabled=not can_afford_choice(GAME=self.GAME, choice=choice),
+                release_function=partial(self.select_choice, index))
+            for index, choice in enumerate(DILEMMAS_DICT[self.GAME.dilemma["id"]]["choices"])]
+
+        self.dilemma_popup = self.create_content_popup(
+            title=TEXT.dilemmas["choose"],
+            list_widgets=self.choice_cards,
+            popup_height=0.6,
+            cancel_button_text=TEXT.general["later"],
+            cancel_function=partial(self.go_to_next_screen, "game"),
+            confirm_button_text=TEXT.general["validate"],
+            confirm_function=self.validate_dilemma,
+            can_confirm=False)
+
+    def select_choice(self, index: int) -> None:
+        self.selected_choice = index
+        for position, choice_card in enumerate(self.choice_cards):
+            choice_card.is_selected = position == index
+        self.dilemma_popup.can_confirm = True
+
+    def validate_dilemma(self) -> None:
+        """
+        Apply the choice and play the dialog telling its consequences.
+        """
+        self.dialog_code, effects_text = solve_dilemma(
+            GAME=self.GAME, choice_index=self.selected_choice)
+        self.is_dilemma = False
+        self.on_dialog_end = partial(self.finish_dilemma, effects_text)
+        self.start_dialog()
+
+    def finish_dilemma(self, effects_text: str) -> None:
+        self.go_to_next_screen(
+            screen_name="game", next_dict_kwargs={"dilemma_effects": effects_text})
+
     def set_background(self, background: str):
         """
         Set the background of the screen to the given image.
@@ -166,9 +234,7 @@ class DialogScreen(OlympeScreen):
         if background == "sports_complex":
             path_background = self.GAME.get_background_image()
         else:
-            path_background = PATH_BACKGROUNDS + f"{background}.jpg"
-            if not os.path.exists(path_background):
-                path_background = PATH_BACKGROUNDS + f"{background}.png"
+            path_background = get_background_path(background)
 
         self.set_back_image_path(path_background)
 

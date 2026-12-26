@@ -190,3 +190,4 @@ cython_debug/
 .~lock*
 # Ignore the images being generated
 design/image_generation/output
+design/sounds/output

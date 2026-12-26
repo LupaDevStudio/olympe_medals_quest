@@ -278,7 +278,7 @@
             x: root.x + MARGIN*root.font_ratio if root.confirm_button_text != "" else root.x + 0.25*root.width
             y: root.y + MARGIN*root.font_ratio
             font_ratio: root.font_ratio
-            release_function: root.dismiss
+            release_function: root.cancel
             opacity: 1 if self.text != "" else 0
             disable_button: self.text == ""
 

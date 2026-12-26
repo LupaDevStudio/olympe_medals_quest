@@ -25,7 +25,8 @@ from lupa_libraries import (
     OlympeScreen
 )
 from tools.path import (
-    PATH_BACKGROUNDS
+    PATH_BACKGROUNDS,
+    get_background_path
 )
 from tools.constants import (
     TEXT,
@@ -87,7 +88,7 @@ class CreditsScreen(OlympeScreen):
         elif self.mode == "ariane":
             background_image = PATH_BACKGROUNDS + "ariane_ending.png"
         else:
-            background_image = PATH_BACKGROUNDS + "medals.jpg"
+            background_image = get_background_path("olympe_ending")
         self.set_back_image_path(back_image_path=background_image)
 
     def reload_language(self):
