@@ -245,11 +245,11 @@ class GuideManager:
         popup = next(
             (widget for widget in Window.children
              if isinstance(widget, OlympePlanificationPopup)), None)
-        if guide is None or popup is None:
+        if guide is None or guide["category"] is None or popup is None:
             return [], ""
         # The ids only contain weak references
         category_spinner = popup.ids.category_spinner.__self__
-        if dropdown.attach_to is category_spinner and guide["category"] is not None:
+        if dropdown.attach_to is category_spinner:
             name = TEXT.activity_categories[guide["category"]]["name"]
             return [
                 option for option in dropdown.container.children if option.text == name
