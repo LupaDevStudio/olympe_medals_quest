@@ -33,7 +33,8 @@ from tools.sounds import play_effect
 MONTH_DURATION = 0.6
 PAGE_DURATION = 0.35
 LAST_PAGE_DURATION = 0.45
-DAYS_PER_MONTH = 30
+# From January to December
+DAYS_PER_MONTH = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
 
 ###############
 ### Classes ###
@@ -59,12 +60,15 @@ class CalendarAnimation(ModalView):
     font_ratio = NumericProperty(1)
     title = StringProperty()
 
-    def __init__(self, months: list[str], on_finish: Callable, **kwargs) -> None:
+    def __init__(
+            self, months: list[str], first_month: int, on_finish: Callable, **kwargs) -> None:
         """
         Parameters
         ----------
         months : list[str]
             Names of the months which go by, then of the one displayed at the end.
+        first_month : int
+            Position of the first month in the year, from 0 to 11.
         on_finish : Callable
             Function called once, at the end of the animation or when it is skipped.
         """
@@ -72,6 +76,7 @@ class CalendarAnimation(ModalView):
         self.on_finish = on_finish
         self.is_finished = False
         self.months = months
+        self.first_month = first_month
         self.index_month = 0
         self.time_month = 0.
 
@@ -96,8 +101,9 @@ class CalendarAnimation(ModalView):
             return
 
         page = self.pages[self.index_month]
+        number_days = DAYS_PER_MONTH[(self.first_month + self.index_month) % 12]
         page.day = min(
-            1 + int(DAYS_PER_MONTH * self.time_month / MONTH_DURATION), DAYS_PER_MONTH)
+            1 + int(number_days * self.time_month / MONTH_DURATION), number_days)
         if self.time_month >= MONTH_DURATION:
             play_effect("page")
             Animation(

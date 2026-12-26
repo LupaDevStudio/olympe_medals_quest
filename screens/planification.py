@@ -310,12 +310,14 @@ class PlanificationScreen(OlympeScreen):
         title = f"{TEXT.general['year']} {self.GAME.year} - " \
             f"{TEXT.general['trimester']} {self.GAME.trimester}"
         months = TEXT.get_months(trimester=self.GAME.trimester)
+        first_month = 3 * (self.GAME.trimester - 1)
         launch_new_phase(GAME=self.GAME)
 
         # Show that the time goes by, before the news of the next trimester
         CalendarAnimation(
             title=title,
             months=months + TEXT.get_months(trimester=self.GAME.trimester)[:1],
+            first_month=first_month,
             on_finish=partial(self.go_to_next_screen, screen_name="game"),
             font_ratio=self.font_ratio
         ).open()

@@ -109,18 +109,23 @@ class TestWidgets(unittest.TestCase):
                         {previous[index], previous[(index + 1) % len(previous)]})
 
     def test_calendar_shows_all_the_months_and_finishes_once(self):
+        for trimester, days in enumerate(((31, 28, 31), (30, 31, 30), (31, 31, 30), (31, 30, 31))):
+            with self.subTest(trimester=trimester + 1):
+                self.check_calendar(first_month=3 * trimester, days=days)
+
+    def check_calendar(self, first_month: int, days: tuple[int, int, int]) -> None:
         on_finish = mock.Mock()
-        months = ["Janvier", "Février", "Mars", "Avril"]
+        months = ["first", "second", "third", "next"]
         pages = [mock.Mock(x=0, y=0, width=1, height=1, day=1) for _ in months]
         calendar = mock.Mock(
-            months=months, pages=pages, index_month=0, time_month=0, is_finished=False,
+            months=months, first_month=first_month, pages=pages, index_month=0, time_month=0, is_finished=False,
             on_finish=on_finish)
         calendar.finish = lambda: calendar_animation.CalendarAnimation.finish(calendar)
         with mock.patch.object(calendar_animation, "Animation"), \
                 mock.patch.object(calendar_animation, "play_effect"):
             for _ in range(60):
                 calendar_animation.CalendarAnimation.update(calendar, 0.05)
-        self.assertEqual([page.day for page in pages], [30, 30, 30, 1])
+        self.assertEqual([page.day for page in pages], [*days, 1])
         on_finish.assert_called_once_with()
 
 
