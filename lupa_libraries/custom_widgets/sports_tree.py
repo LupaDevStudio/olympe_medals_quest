@@ -180,7 +180,7 @@ class SportCard(RelativeLayout):
         if SPORTS[self.sport_id].category == 3:
             if GAME.can_unlock_official_sports():
                 unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
-                self.parent.update_all_sports_cards()
+                self.refresh_screen()
             else:
                 self.get_current_screen().create_message_popup(
                     title=TEXT.sports[self.sport_id]["name"],
@@ -205,8 +205,15 @@ class SportCard(RelativeLayout):
         if sport_in_research is not None:
             del SHARED_DATA.GAME.sports_unlocking_progress[sport_in_research]
         SHARED_DATA.GAME.sports_unlocking_progress[self.sport_id] = 0.001
-        self.parent.update_all_sports_cards()
+        self.refresh_screen()
         USER_DATA.save_changes()
+
+    def refresh_screen(self) -> None:
+        """
+        Update the cards, and the number of things to do in the navigation bar.
+        """
+        self.parent.update_all_sports_cards()
+        self.get_current_screen().update_navigation()
 
     def update_display(self):
         self.update_state()
