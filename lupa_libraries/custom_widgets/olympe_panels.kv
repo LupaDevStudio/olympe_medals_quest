@@ -1,4 +1,5 @@
 #:kivy 2.2.1
+#:import fit_text lupa_libraries.custom_widgets._common.fit_text
 
 ### Generic widgets ###
 
@@ -179,8 +180,40 @@
 <SegmentedControl>:
     orientation: "horizontal"
     size_hint: (1, None)
-    height: 36*self.font_ratio
-    spacing: 6*self.font_ratio
+    height: 38*self.font_ratio
+    padding: 3*self.font_ratio
+    spacing: 3*self.font_ratio
+
+    # Groove containing all the options
+    canvas.before:
+        Color:
+            rgba: COLORS.segments
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+        Color:
+            rgba: COLORS.border
+        Line:
+            rounded_rectangle: (*self.pos, *self.size, RADIUS*self.font_ratio)
+            width: LARGE_LINE_WIDTH
+
+<SegmentOption>:
+    font_name: PATH_TITLE_FONT
+    font_size: fit_text(self.text, self.font_name, self.option_font_size*self.font_ratio, 0.92*self.width, 0.95*self.height)[0]
+    text_size: (0.96*self.width, None)
+    halign: "center"
+    valign: "middle"
+    color: self.font_color
+    disabled_color: (*self.font_color[:3], 0.5)
+
+    canvas.before:
+        Color:
+            rgba: (*self.selected_color[:3], 0.5 if self.disabled else 1) if self.is_selected else COLORS.border if self.state == "down" else COLORS.transparent
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [(RADIUS - 3)*self.font_ratio]
 
 ### Navigation ###
 

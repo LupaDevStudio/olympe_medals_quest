@@ -79,6 +79,9 @@ class Colors():
         self.dialog = (8 / 255, 20 / 255, 33 / 255, 0.93)
         self.dialog_header = (24 / 255, 52 / 255, 76 / 255, 1)
 
+        # Background of the options to choose
+        self.segments = (6 / 255, 16 / 255, 27 / 255, 0.85)
+
         # Lists of choices
         self.spinner = (28 / 255, 58 / 255, 82 / 255, 1)
         self.spinner_pressed = (20 / 255, 44 / 255, 64 / 255, 1)

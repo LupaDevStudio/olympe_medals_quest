@@ -145,6 +145,24 @@ class ChoiceCard(StackCard):
             super().on_release()
 
 
+class SegmentOption(ButtonBehavior, Label):
+    """
+    Option of a segmented control. It is flat, unlike the buttons launching an action.
+    """
+
+    font_ratio = NumericProperty(1)
+    option_font_size = NumericProperty(FONTS_SIZES.label)
+    is_selected = BooleanProperty(False)
+    selected_color = ColorProperty(COLORS.light_blue_olympe)
+    font_color = ColorProperty(COLORS.white)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.is_selected:
+            play_effect("click")
+        self.release_function()
+
+
 class SegmentedControl(BoxLayout):
     """
     Row of buttons with only one of them selected.
@@ -175,16 +193,15 @@ class SegmentedControl(BoxLayout):
         self.clear_widgets()
         for option_id, text in self.options:
             is_selected = option_id == self.selected_id
-            self.add_widget(PressedButton(
+            self.add_widget(SegmentOption(
                 text=text,
                 font_ratio=self.font_ratio,
-                font_size=self.font_size_buttons,
-                text_filling_ratio=0.96,
-                background_color=self.selected_color if is_selected else COLORS.pill,
-                pressed_color=COLORS.blue_pressed_olympe,
-                font_color=COLORS.dark_blue if is_selected and
-                self.selected_color == COLORS.gold else COLORS.white,
-                disable_button=self.is_disabled,
+                option_font_size=self.font_size_buttons,
+                is_selected=is_selected,
+                selected_color=self.selected_color,
+                font_color=COLORS.gray_text if not is_selected else
+                COLORS.dark_blue if self.selected_color == COLORS.gold else COLORS.white,
+                disabled=self.is_disabled,
                 release_function=partial(self.select, option_id)))
 
     def select(self, option_id: str) -> None:
