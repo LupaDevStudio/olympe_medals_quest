@@ -200,8 +200,8 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_title_with_several_references(self):
         image = kit.load_images_dict()["title/illustration.jpg"]
-        self.assertEqual(len(image["alternatives"]), 3)
-        self.assertEqual(image["references"], ["olympe", "phil", "diana"])
+        self.assertEqual(len(image["alternatives"]), 6)
+        self.assertEqual(image["references"], ["olympe", "phil", "diana", "hector"])
         description = image
         for alternative in image["alternatives"]:
             # Same succession as during the generation

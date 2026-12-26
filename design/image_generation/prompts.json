@@ -748,29 +748,65 @@
             "kind": "background",
             "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
         },
-            "title/illustration.jpg": {
-                "kind": "ending",
-                "references": [
-                    "olympe",
-                    "phil",
-                    "diana"
-                ],
-                "prompt": "Poster of the title screen.",
-                "alternatives": [
-                    {
-                        "references": [
-                            "olympe"
-                        ],
-                        "prompt": "Low angle view of the woman of image 1, standing alone at the top of a white winners' podium, seen from the knees up. She proudly raises a large shining gold medal on a red ribbon with one arm towards the viewer, with a confident smile, her hair and her jacket blown by the wind. Behind her, a gigantic stadium at night with crossing spotlights, thousands of camera flashes in the crowd and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                    },
-                    {
-                        "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, chin raised, arms crossed, with a confident smile. Just behind her on the left, the man of image 2, with a whistle around his neck, gives a slightly embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                    },
-                    {
-                        "prompt": "The woman of image 1 stands on the highest step of a white winners' podium, seen full length, one foot forward, pointing at the sky with a triumphant smile. On the lower left step, the man of image 2 carefully holds a big leaning handmade clay vase overflowing with gold medals, with a worried look. On the lower right step, the young woman of image 3 jumps with joy, arms in the air. Exactly three people. Behind them, a gigantic stadium at night, fireworks and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                    }
-                ]
-            },
+        "title/illustration.jpg": {
+            "kind": "ending",
+            "references": [
+                "olympe",
+                "phil",
+                "diana",
+                "hector"
+            ],
+            "prompt": "Poster of the title screen.",
+            "alternatives": [
+                {
+                    "references": [
+                        "olympe"
+                    ],
+                    "prompt": "Low angle view of the woman of image 1, standing alone at the top of a white winners' podium, seen from the knees up. She proudly raises a large shining gold medal on a red ribbon with one arm towards the viewer, with a confident smile, her hair and her jacket blown by the wind. Behind her, a gigantic stadium at night with crossing spotlights, thousands of camera flashes in the crowd and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                },
+                {
+                    "references": [
+                        "olympe",
+                        "phil",
+                        "diana"
+                    ],
+                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, chin raised, arms crossed, with a confident smile. Just behind her on the left, the man of image 2, with a whistle around his neck, gives a slightly embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                },
+                {
+                    "references": [
+                        "olympe",
+                        "phil",
+                        "diana"
+                    ],
+                    "prompt": "The woman of image 1 stands on the highest step of a white winners' podium, seen full length, one foot forward, pointing at the sky with a triumphant smile. On the lower left step, the man of image 2 carefully holds a big leaning handmade clay vase overflowing with gold medals, with a worried look. On the lower right step, the young woman of image 3 jumps with joy, arms in the air. Exactly three people. Behind them, a gigantic stadium at night, fireworks and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                },
+                {
+                    "references": [
+                        "olympe",
+                        "phil",
+                        "diana"
+                    ],
+                    "prompt": "Three people climb a gigantic steep staircase made of white winners' podiums, high above a tiny stadium at night. At the top, the woman of image 1 stretches her arm towards an enormous shining gold medal floating in the sky, her fingers almost touching it, with a determined smile. In the middle, she pulls by the hand the man of image 2, out of breath, who holds a small clay vase under his arm. At the bottom, the young woman of image 3 pushes him in the back, laughing. Exactly three people, one above the other along a diagonal. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                },
+                {
+                    "references": [
+                        "olympe",
+                        "phil",
+                        "diana"
+                    ],
+                    "prompt": "An enormous shining gold medal hangs in the night sky like a sun, and its long red ribbon falls down to the ground like a rope. Three people climb this giant ribbon, one above the other. The highest one, the woman of image 1, climbs with energy and looks up at the medal with a confident smile. Below her, the man of image 2 clings to the ribbon with both arms and looks down, worried. The lowest one, the young woman of image 3, hangs by one hand and waves joyfully at the viewer. Far below them, a tiny lit stadium. Exactly three people. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                },
+                {
+                    "references": [
+                        "olympe",
+                        "phil",
+                        "diana",
+                        "hector"
+                    ],
+                    "prompt": "Giant medals float in the night sky like steps rising towards the light: a bronze one at the bottom, a silver one in the middle, a gold one at the top. The woman of image 1 leaps towards the gold medal, one arm stretched upwards, with a triumphant smile. On the silver medal, the man of image 2 runs to follow her, and the young woman of image 3 jumps beside him with joy. On the bronze medal, at the bottom, the man of image 4 kneels and clings to the edge, terrified. Exactly four people. Far below, a tiny lit stadium. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                }
+            ]
+        },
         "backgrounds/stygia_letter.jpg": {
             "kind": "background",
             "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."

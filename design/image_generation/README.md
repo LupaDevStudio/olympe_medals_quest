@@ -94,10 +94,21 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 
 ### 5. L'écran titre
 
-L'affiche `title/illustration.jpg` a trois compositions, une par variante : Olympe seule sur le podium (1), Olympe, Phil et Diane en gros plan (2), et les trois sur le podium, avec un vase plein de médailles (3). Les variantes suivantes les reprennent dans le même ordre. Il faut d'abord les références d'Olympe, de Phil et de Diane.
+L'affiche `title/illustration.jpg` a six compositions, une par variante. Les variantes suivantes les reprennent dans le même ordre : 7 pour la première, 8 pour la deuxième, etc.
+
+| Variante | Composition |
+| --- | --- |
+| 1 | Olympe seule sur le podium, une médaille à la main |
+| 2 | Olympe, Phil et Diane en plan rapproché |
+| 3 | Les trois sur le podium, avec un vase plein de médailles |
+| 4 | Couverture de comics : les trois gravissent un escalier de podiums vers une médaille géante |
+| 5 | Couverture de comics : les trois grimpent au ruban d'une médaille suspendue dans le ciel |
+| 6 | Couverture de comics : les trois et Hector sautent d'une médaille à l'autre, du bronze à l'or |
+
+Il faut d'abord les références d'Olympe, de Phil, de Diane et d'Hector.
 
 ```bash
-python design/image_generation/generate_images.py generate "title/*" --variants 9
+python design/image_generation/generate_images.py generate "title/*" --variants 12
 ```
 
 ```bash
@@ -105,7 +116,7 @@ python design/image_generation/generate_images.py sheet "title/*"
 ```
 
 ```bash
-python design/image_generation/generate_images.py choose title/illustration.jpg 2
+python design/image_generation/generate_images.py choose title/illustration.jpg 4
 ```
 
 ```bash
