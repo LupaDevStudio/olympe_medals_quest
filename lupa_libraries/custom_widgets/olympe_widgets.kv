@@ -687,6 +687,7 @@
         height: root.character_height*root.font_ratio
         width: self.height
         pos_hint: {"x": 0.05}
+        icon_source: PATH_ICONS + "hurt.png"
         icon_mode: root.is_hurt
         y: root.font_ratio * (MARGIN * 2 + SKILL_HEIGHT)
         font_ratio: root.font_ratio
@@ -756,7 +757,7 @@
         pos: planning_button.pos
         text_size: self.size
         font_name: PATH_TEXT_FONT
-        font_size: FONTS_SIZES.small_label*root.font_ratio
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.small_label*root.font_ratio, self.width, self.height)[0]
         color: COLORS.gray_text
         halign: "left"
         valign: "middle"

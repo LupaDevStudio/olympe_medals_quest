@@ -159,7 +159,7 @@
         "warning_injury": "@: €% risk of injury",
         "warning_debt": "You will end the quarter with $@.",
         "warning_question": "Confirm this quarter anyway?",
-        "locked": "You will be able to change the schedule from the next quarter."
+        "locked": "Can be changed from the next quarter."
     },
     "schedule": {
         "progression": "Progress",

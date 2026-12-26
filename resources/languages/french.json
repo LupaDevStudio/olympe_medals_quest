@@ -159,7 +159,7 @@
         "warning_injury": "@ : risque de blessure de € %",
         "warning_debt": "Vous finirez le trimestre avec @ $.",
         "warning_question": "Valider quand même ce trimestre ?",
-        "locked": "Le planning pourra être modifié dès le prochain trimestre."
+        "locked": "Modifiable à partir du prochain trimestre."
     },
     "schedule": {
         "progression": "Progression",

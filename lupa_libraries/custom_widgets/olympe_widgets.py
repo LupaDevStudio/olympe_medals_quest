@@ -215,7 +215,7 @@ class OlympeCard(RelativeLayout):
 
     image_source = StringProperty()
     has_icon_in_image = BooleanProperty(False)
-    icon_in_image_source = StringProperty()
+    icon_in_image_source = StringProperty(PATH_ICONS + "hurt.png")
     icon_in_image_position = ObjectProperty({"x": 0.05, "top": 0.95})
     image_release_function = ObjectProperty(lambda: 1 + 1)
 
