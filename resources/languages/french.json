@@ -201,6 +201,7 @@
     "athlete": {
         "fire": "Licencier",
         "fatigue": "Fatigue : @ %",
+        "health": "Santé : @",
         "trait": "Trait de caractère",
         "plan": "Emploi du temps"
     },

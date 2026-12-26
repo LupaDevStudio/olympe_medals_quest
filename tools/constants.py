@@ -106,6 +106,8 @@ DICT_LANGUAGE_NAME_TO_CODE = {
 }
 LANGUAGES_LIST = tuple(DICT_LANGUAGE_CODE_TO_NAME.values())
 TEXT = Text(language=USER_DATA.settings["language"])
+# Displayed instead of the information which is not unlocked yet
+UNKNOWN_VALUE = "???"
 
 ### Game data ###
 

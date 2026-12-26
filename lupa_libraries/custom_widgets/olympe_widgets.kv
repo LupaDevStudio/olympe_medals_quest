@@ -330,7 +330,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.fatigue if root.fatigue_unlocked else "???"
+        text: root.fatigue
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -340,7 +340,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.reputation if root.reputation_unlocked else "???"
+        text: root.reputation
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -350,7 +350,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.health if root.health_unlocked else "???"
+        text: root.health
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -535,7 +535,7 @@
         y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.character_height/3 + 4)
 
     SurroundedLabel:
-        text: root.reputation if root.reputation_unlocked else "???"
+        text: root.reputation
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio

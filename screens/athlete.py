@@ -27,6 +27,7 @@ from lupa_libraries import (
 )
 from tools.constants import (
     TEXT,
+    UNKNOWN_VALUE,
     SCREEN_BACK_ARROW,
     SCREEN_MONEY_RIGHT,
     SCREEN_TITLE_ICON,
@@ -165,20 +166,19 @@ class AthleteScreen(OlympeScreen):
             salary=self.athlete.salary,
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
-                "@", str(int(self.athlete.reputation))),
+                "@", str(int(self.athlete.reputation)) if reputation_unlocked else UNKNOWN_VALUE),
             fatigue=self.my_text["fatigue"].replace(
-                "@", convert_ratio_to_percentage(self.athlete.fatigue)),
-            health=get_health_string(athlete=self.athlete),
+                "@", convert_ratio_to_percentage(self.athlete.fatigue)
+                if fatigue_unlocked else UNKNOWN_VALUE),
+            health=get_health_string(athlete=self.athlete) if health_unlocked else
+            self.my_text["health"].replace("@", UNKNOWN_VALUE),
             font_ratio=self.font_ratio,
             fire_text=self.my_text["fire"],
             is_hurt=self.athlete.is_hurt,
             fire_athlete_function=self.ask_fire_athlete,
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=(MARGIN*3+BUTTON_HEIGHT+CHARACTER_HEIGHT) * self.font_ratio,
-            fire_unlocked=fire_unlocked,
-            reputation_unlocked=reputation_unlocked,
-            health_unlocked=health_unlocked,
-            fatigue_unlocked=fatigue_unlocked
+            fire_unlocked=fire_unlocked
         )
         scrollview_layout.add_widget(self.main_info_card)
 

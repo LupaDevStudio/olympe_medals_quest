@@ -201,6 +201,7 @@
     "athlete": {
         "fire": "Fire",
         "fatigue": "Fatigue: @%",
+        "health": "Health: @",
         "trait": "Personality trait",
         "plan": "Schedule"
     },

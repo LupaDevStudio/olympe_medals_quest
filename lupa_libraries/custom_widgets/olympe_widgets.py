@@ -29,7 +29,8 @@ from kivy.properties import (
 
 from tools.constants import (
     FPS,
-    TEXT
+    TEXT,
+    UNKNOWN_VALUE
 )
 from tools.data_structures import (
     Medal,
@@ -379,9 +380,6 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
     health = StringProperty()
 
     fire_unlocked = BooleanProperty(True)
-    reputation_unlocked = BooleanProperty(True)
-    health_unlocked = BooleanProperty(True)
-    fatigue_unlocked = BooleanProperty(True)
 
     ### Colors ###
 
@@ -794,9 +792,9 @@ class RecruitCard(RelativeLayout):
                 trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
                 TEXT.traits[self.athlete.trait]["description"],
                 reputation=TEXT.general["reputation"].replace(
-                    "@", str(int(self.athlete.reputation))),
+                    "@", str(int(self.athlete.reputation))
+                    if self.reputation_unlocked else UNKNOWN_VALUE),
                 recruit_price=self.athlete.recruit_price,
-                reputation_unlocked=self.reputation_unlocked,
                 disable_button=not(self.can_recruit_athlete),
                 recruit_release_function=self.recruit_release_function,
                 ask_redraw_function=self.ask_redraw
@@ -819,7 +817,6 @@ class CompleteRecruitCard(RelativeLayout):
     age = StringProperty()
     trait = StringProperty()
     reputation = StringProperty()
-    reputation_unlocked = BooleanProperty(True)
     salary = NumericProperty()
     recruit_price = NumericProperty()
 
