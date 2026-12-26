@@ -34,6 +34,7 @@ from tools.dilemmas import (
     get_choice_consequences,
     get_choice_label,
     get_dilemma_dialog,
+    get_probability_dilemma,
     solve_dilemma
 )
 from tools.fight import (
@@ -76,6 +77,7 @@ from tools.olympe import (
 from tools.plannings import (
     TEMPLATES_DICT,
     apply_template,
+    get_available_activities,
     get_planning_from_template,
     save_template
 )
@@ -139,6 +141,44 @@ class TestFight(unittest.TestCase):
         finish_fight(GAME=game)
         self.assertEqual((game.fight_state, game.fight_results, game.countries), ({}, {}, {}))
         self.assertEqual((game.year, game.trimester), (8, 4))
+
+    def test_other_athletes_follow_their_planning(self):
+        rd.seed(2)
+        game = prepare_game(year=8)
+        game.trimester = 3
+        for athlete in game.team:
+            athlete.current_planning = ["basic_job"] * 3
+        list_fatigue = [athlete.fatigue for athlete in game.team]
+        participant = game.team[0]
+        game.go_to_next_trimester(participants_fight=[participant.id])
+        self.assertEqual((game.year, game.trimester), (8, 4))
+        self.assertNotIn("basic_job", [
+            activity_id for activity_id, athlete_id in game.first_performers.items()
+            if athlete_id == participant.id])
+        self.assertIn("basic_job", game.first_performers)
+        self.assertGreater(game.team[1].fatigue, list_fatigue[1])
+
+    def test_expensive_plannings_are_cancelled_during_the_fight(self):
+        rd.seed(2)
+        game = prepare_game(year=8)
+        game.trimester = 3
+        for athlete in game.team:
+            athlete.current_planning = ["massage"] * 3
+        game.money = game.total_salaries + 1
+        game.go_to_next_trimester(participants_fight=[game.team[0].id])
+        self.assertGreaterEqual(game.money, 0)
+
+    def test_victories_attract_better_rivals(self):
+        game = prepare_game(year=8)
+        sport_id = game.first_sport
+        self.assertEqual(game.get_prestige_factor(sport_id=sport_id), 1)
+        factors = []
+        for edition in range(1, 9):
+            game.win_medal(
+                sport_id=sport_id, edition=edition, type="gold", athlete_id="")
+            factors.append(game.get_prestige_factor(sport_id=sport_id))
+        self.assertGreater(factors[1], factors[0])
+        self.assertEqual(factors[-1], factors[-2])
 
     def test_champions_come_back(self):
         rd.seed(2)
@@ -275,12 +315,19 @@ class TestDilemmas(unittest.TestCase):
                     self.assertNotIn("@", text)
                     self.assertEqual(game.dilemma, {})
 
+    def test_no_long_silence(self):
+        game = prepare_game(year=20)
+        game.dilemmas_dates = {"talent_scout": game.date - 1}
+        self.assertLess(get_probability_dilemma(GAME=game), 0.5)
+        game.dilemmas_dates = {"talent_scout": game.date - 4}
+        self.assertGreaterEqual(get_probability_dilemma(GAME=game), 1)
+
     def test_characters_are_already_met(self):
         for dilemma_id, dilemma in DILEMMAS_DICT.items():
             conditions = dilemma["conditions"]
             list_met = ["phil_coach", "olympe", "hector", "atlas"]
             list_met += conditions.get("unlocked_characters", [])
-            if conditions.get("seen_dialog") == "hector_hesperia":
+            if conditions.get("seen_dialog") in ("hector_hesperia", "narcisse_offer"):
                 list_met += ["midas", "daphne"]
             for dialog_code, frames in DIALOGS_DICT["french"].items():
                 if dialog_code.startswith(f"dilemma_{dilemma_id}"):
@@ -295,7 +342,7 @@ class TestStory(unittest.TestCase):
         game = prepare_game(year=8)
         game.unlocked_characters += ["simon", "theresa"]
         list_seen = []
-        for year in range(8, 14):
+        for year in range(8, 18):
             for trimester in range(1, 5):
                 game.year, game.trimester = year, trimester
                 update_notifications(GAME=game)
@@ -303,9 +350,9 @@ class TestStory(unittest.TestCase):
                     list_seen.append((dialog_code, year, trimester))
                     finish_dialog(GAME=game, dialog_code=dialog_code)
         for expected in [
-                ("hector_hesperia", 8, 3), ("olympe_contract", 9, 4), ("hector_inspector", 10, 4),
-                ("diana_birthday", 11, 2),
-                ("midas_hotel", 12, 3), ("narcisse_offer", 13, 2)]:
+                ("hector_hesperia", 8, 3), ("olympe_contract", 11, 2),
+                ("diana_birthday", 13, 2), ("hector_inspector", 14, 4),
+                ("midas_hotel", 16, 3), ("narcisse_offer", 17, 2)]:
             self.assertIn(expected, list_seen)
         # The desk is only discovered during the first FIGHT
         self.assertNotIn("clerk_inscription", game.seen_dialogs)
@@ -456,6 +503,26 @@ class TestPlannings(unittest.TestCase):
         apply_template(GAME=game, list_athletes=game.team, template="sport")
         self.assertEqual(
             sum(athlete.get_trimester_price_activities() for athlete in game.team), 0)
+
+    def test_one_athlete_per_competition(self):
+        rd.seed(10)
+        game = prepare_game()
+        competition_id = next(
+            activity.id for activity in get_available_activities(GAME=game, athlete=game.team[0])
+            if activity.category == "competition")
+        game.team[0].current_planning = [competition_id] * 3
+        self.assertFalse(
+            game.is_competition_taken(activity_id=competition_id, athlete=game.team[0]))
+        self.assertTrue(
+            game.is_competition_taken(activity_id=competition_id, athlete=game.team[1]))
+        self.assertNotIn(competition_id, [
+            activity.id for activity in get_available_activities(
+                GAME=game, athlete=game.team[1])])
+        # The duplicates, for instance those of an old save, are removed
+        game.team[1].current_planning = [competition_id] * 3
+        game.clean_plannings()
+        self.assertEqual(game.team[0].current_planning, [competition_id] * 3)
+        self.assertNotIn(competition_id, game.team[1].current_planning)
 
     def test_personal_template(self):
         game = prepare_game()

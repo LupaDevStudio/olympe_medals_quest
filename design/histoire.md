@@ -53,17 +53,17 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée.
 - **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas.
 
-## Les rivaux d'Hesperia (années 8 à 13)
+## Les rivaux d'Hesperia (années 8 à 17)
 
 Midas et Daphnée tentent un mauvais coup à chaque rencontre, et l'équipe le retourne contre eux.
 
 - **Le formulaire (année 8, au FIGHT)** : tout en compliments, Daphnée propose de déposer l'inscription d'Elysia. Narcisse découvre qu'elle a inscrit l'équipe comme simples spectateurs, en places debout. Ces deux-là se connaissent, mais aucun n'explique comment, et Phil n'insiste pas.
-- **Le traité d'amitié (année 9)** : Olympe est prête à signer 212 pages qui prêtent tous ses athlètes à Hesperia. Narcisse fait signer à Daphnée une version corrigée : un don de 15 000 $. Cette fois, Phil insiste, et Narcisse raconte le mémoire de fin d'études que Daphnée a rendu sous son propre nom.
-- **L'inspecteur Dimas (année 10)** : un inspecteur à moustache interroge Phil sur ses entraînements. Narcisse l'interrompt et livre une « méthode secrète » : sauter à reculons en chantant, une casserole sur la tête. Il suffit ensuite de mélanger les lettres de « Dimas ».
-- **L'hôtel (année 12, au FIGHT)** : Hesperia a réservé à l'équipe un hôtel bruyant. Pour une fois alliés, Ariane et Narcisse ont annulé et trouvé une pension au bord du lac. Puis toute l'équipe d'Hesperia entre en piste avec des casseroles.
-- **L'offre (année 13)** : Daphnée propose à Narcisse de changer de camp. Il refuse, à cause du gâteau qu'on lui garde. « Uniquement du gâteau. »
+- **Le traité d'amitié (année 11)** : Olympe est prête à signer 212 pages qui prêtent tous ses athlètes à Hesperia. Narcisse fait signer à Daphnée une version corrigée : un don de 15 000 $. Cette fois, Phil insiste, et Narcisse raconte le mémoire de fin d'études que Daphnée a rendu sous son propre nom.
+- **L'inspecteur Dimas (année 14)** : un inspecteur à moustache interroge Phil sur ses entraînements. Narcisse l'interrompt et livre une « méthode secrète » : sauter à reculons en chantant, une casserole sur la tête. Il suffit ensuite de mélanger les lettres de « Dimas ».
+- **L'hôtel (année 16, au FIGHT)** : Hesperia a réservé à l'équipe un hôtel bruyant. Pour une fois alliés, Ariane et Narcisse ont annulé et trouvé une pension au bord du lac. Puis toute l'équipe d'Hesperia entre en piste avec des casseroles.
+- **L'offre (année 17)** : Daphnée propose à Narcisse de changer de camp. Il refuse, à cause du gâteau qu'on lui garde. « Uniquement du gâteau. »
 
-## L'anniversaire de Phil (année 11)
+## L'anniversaire de Phil (année 13)
 
 Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 $, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « le patient le plus patient que j'aie jamais eu ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
 
@@ -99,7 +99,7 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 - **Le banquet de Thérèse** : il motive les athlètes.
 - **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 $.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
-- **Les décisions** : douze scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe.
+- **Les décisions** : vingt-quatre scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector au cheval en chocolat de Daphnée.
 - **L'équipe vide** : Hector s'effondre, Olympe est déçue, et Narcisse avance de quoi recruter à nouveau, sans dire d'où vient l'argent.
 
 ## Les thèmes

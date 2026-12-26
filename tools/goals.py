@@ -58,6 +58,19 @@ NUMBER_SPONSOR_OFFERS = 3
 ADVANCE_CONTRACT = (15000, 30000)
 RATIO_BONUS_CONTRACT = 1
 RATIO_PENALTY_CONTRACT = 1.25
+# Part of the advance given for each type of goal, some of them being much easier than others
+FACTORS_GOALS = {
+    "medals": 1.2,
+    "gold": 1.5,
+    "podiums": 0.8,
+    "interviews": 0.5,
+    "rooms": 0.8,
+    "sports": 1,
+    "team_size": 0.4,
+    "money": 0.7,
+    "reputation": 0.8,
+    "skill_rank": 0.8
+}
 # Minimum and maximum durations in trimesters
 DURATION_CONTRACT = (5, 8)
 
@@ -162,7 +175,7 @@ def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
     elif type_goal == "gold":
         target = 1
     elif type_goal == "podiums":
-        target = math.ceil(max(1, GAME.number_athletes // 3) * difficulty)
+        target = math.ceil(max(2, GAME.number_athletes // 3) * difficulty)
     elif type_goal == "interviews":
         target = math.ceil(max(3, GAME.number_athletes) * difficulty)
     elif type_goal == "rooms":
@@ -170,7 +183,7 @@ def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
     elif type_goal == "sports":
         target = 1
     elif type_goal == "team_size":
-        target = min(value + max(1, round(difficulty)), GAME.max_athletes)
+        target = min(value + 1 + math.ceil(difficulty), GAME.max_athletes)
     elif type_goal == "money":
         # Round to the upper 50 000 $
         target = 50000 * (1 + max(GAME.money, 50000) * 1.5 // 50000)
@@ -311,7 +324,8 @@ def generate_sponsor_offers(GAME: Game) -> None:
         offer = generate_goal(
             GAME=GAME, type_goal=type_goal, difficulty=rd.choice([1, 1.5]))
         advance = 1000 * round(
-            rd.uniform(*ADVANCE_CONTRACT) * GAME.sports_complex.current_level / 1000)
+            rd.uniform(*ADVANCE_CONTRACT) * GAME.sports_complex.current_level *
+            FACTORS_GOALS[type_goal] / 1000)
         # The medals can only be won during the FIGHT
         if type_goal == "medals":
             duration = GAME.get_number_trimesters_before_fight() + 1

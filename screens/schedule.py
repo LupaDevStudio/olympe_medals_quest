@@ -187,6 +187,11 @@ class ScheduleScreen(OlympeScreen):
             athlete=self.athlete,
             unlocked_sports=self.GAME.unlocked_sports
         )
+        # Only one athlete represents Elysia in each competition
+        list_full_ids_activities = [
+            activity_id for activity_id in list_full_ids_activities
+            if not self.GAME.is_competition_taken(
+                activity_id=activity_id, athlete=self.athlete)]
         if current_activity_id not in list_full_ids_activities:
             list_full_ids_activities.append(current_activity_id)
 

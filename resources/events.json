@@ -371,8 +371,8 @@
             }
         },
         "olympe_contract": {
-            "year": 9,
-            "trimester": 4,
+            "year": 11,
+            "trimester": 2,
             "order": 2,
             "conditions": {
                 "years_since_dialog": [
@@ -398,7 +398,7 @@
             }
         },
         "hector_inspector": {
-            "year": 10,
+            "year": 14,
             "trimester": 4,
             "order": 2,
             "conditions": {
@@ -415,7 +415,7 @@
             }
         },
         "diana_birthday": {
-            "year": 11,
+            "year": 13,
             "trimester": 2,
             "order": 2,
             "conditions": {
@@ -444,7 +444,7 @@
             "effects": {}
         },
         "midas_hotel": {
-            "year": 12,
+            "year": 16,
             "trimester": 3,
             "order": 2,
             "conditions": {
@@ -460,7 +460,7 @@
             "effects": {}
         },
         "narcisse_offer": {
-            "year": 13,
+            "year": 17,
             "trimester": 2,
             "order": 2,
             "conditions": {
@@ -824,6 +824,7 @@
         },
         "theresa_banquet": {
             "conditions": {
+                "min_trimesters_before_fight": 1,
                 "unlocked_characters": [
                     "diana",
                     "theresa"

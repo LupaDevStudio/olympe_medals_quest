@@ -40,7 +40,8 @@ from tools.path import (
 
 DILEMMAS_DICT: dict[str, dict] = load_json_file(PATH_DILEMMAS)
 YEAR_BEGIN_DILEMMAS = 5
-PROBABILITY_DILEMMA = 0.3
+# The probability increases with each trimester since the last dilemma
+PROBABILITY_DILEMMA = 0.35
 # Number of trimesters before the same dilemma can occur again
 TIME_BETWEEN_SAME_DILEMMA = 16
 # Effects displayed as percentages
@@ -75,6 +76,14 @@ def check_dilemma_conditions(GAME: Game, dilemma_id: str) -> bool:
         GAME=GAME, conditions=DILEMMAS_DICT[dilemma_id]["conditions"])
 
 
+def get_probability_dilemma(GAME: Game) -> float:
+    """
+    Compute the probability that a dilemma occurs, to avoid both long silences and repetitions.
+    """
+    last_date = max(GAME.dilemmas_dates.values(), default=GAME.date - 2)
+    return PROBABILITY_DILEMMA * max(GAME.date - last_date, 1)
+
+
 def choose_dilemma(GAME: Game) -> None:
     """
     Choose randomly a dilemma, only when the story is quiet.
@@ -86,7 +95,7 @@ def choose_dilemma(GAME: Game) -> None:
     """
     GAME.dilemma = {}
     if GAME.year < YEAR_BEGIN_DILEMMAS or GAME.notifications_list != [] or \
-            GAME.get_main_action() != "plan" or rd.random() > PROBABILITY_DILEMMA:
+            GAME.get_main_action() != "plan" or rd.random() > get_probability_dilemma(GAME=GAME):
         return
     possible_dilemmas = [
         dilemma_id for dilemma_id in DILEMMAS_DICT

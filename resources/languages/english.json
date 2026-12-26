@@ -246,6 +246,7 @@
         "scout": "Study the rivals\n($@)",
         "champions": "Favourites",
         "no_champion": "No known champion in this sport.",
+        "prestige": "Your gold medals attract better rivals: + @% in level.",
         "rivals_level": "Level of the rivals",
         "our_chances": "Your estimated chances",
         "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
@@ -531,11 +532,11 @@
             "description": "The perfect time to rest and gather memories far away from any training!"
         },
         "convalescence_1": {
-            "name": "Convalescence - Lvl. 1",
+            "name": "Convalescence - Lvl. 1",
             "description": "When you need a break to recover faster. A little rest at a reasonable price!"
         },
         "convalescence_2": {
-            "name": "Convalescence - Lvl. 2",
+            "name": "Convalescence - Lvl. 2",
             "description": "Complete rest that cures any illness. Perfect when you need to be back on your feet quickly."
         },
         "massage": {
@@ -591,23 +592,23 @@
             "description": "The dream job where organisational skills meet professional brilliance. Get paid like a superstar while tidying up files with elegance. The top of the career ladder is within your reach! But wait, weren't you an athlete before?"
         },
         "tribune_1": {
-            "name": "Column - Lvl. 1",
+            "name": "Column - Lvl. 1",
             "description": "Express your ideas and make your voice heard to promote new sports in the FIGHT. Even if you're ill or injured, your opinion counts!"
         },
         "tribune_2": {
-            "name": "Column - Lvl. 2",
+            "name": "Column - Lvl. 2",
             "description": "Step it up with more impactful pieces to introduce level 2 sports in the FIGHT. Your voice carries even further and your arguments are more convincing!"
         },
         "cryotherapy_1": {
-            "name": "Cryotherapy - Lvl. 1",
+            "name": "Cryotherapy - Lvl. 1",
             "description": "A little blast of cold to reduce fatigue. You won't turn into a snowman, but you'll feel better!"
         },
         "cryotherapy_2": {
-            "name": "Cryotherapy - Lvl. 2",
+            "name": "Cryotherapy - Lvl. 2",
             "description": "More cold, more effect. Get ready to freeze a little for a big reduction in fatigue."
         },
         "cryotherapy_3": {
-            "name": "Cryotherapy - Lvl. 3",
+            "name": "Cryotherapy - Lvl. 3",
             "description": "The big chill! Get ready for an icy immersion that wipes out every trace of fatigue. Cold has never been so refreshing."
         },
         "competition_world_1": {
@@ -635,35 +636,35 @@
             "description": "The pinnacle of world competition. Get ready to shine among the greatest!"
         },
         "sports_training_1": {
-            "name": "[SPORT] - Lvl. 1",
+            "name": "[SPORT] - Lvl. 1",
             "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank B."
         },
         "sports_training_2": {
-            "name": "[SPORT] - Lvl. 2",
+            "name": "[SPORT] - Lvl. 2",
             "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "sports_training_3": {
-            "name": "[SPORT] - Lvl. 3",
+            "name": "[SPORT] - Lvl. 3",
             "description": "Turn up the intensity and feel the difference. This is where the results start to show, despite the sore muscles!\n\nThis training has no effect before rank D."
         },
         "sports_training_4": {
-            "name": "[SPORT] - Lvl. 4",
+            "name": "[SPORT] - Lvl. 4",
             "description": "The pinnacle of training in [SPORT_LOWER]! Get ready to push your limits and take on the real challenge, for a large financial investment.\n\nThis training has no effect before rank C."
         },
         "stats_strength_1": {
-            "name": "Strength - Lvl. 1",
+            "name": "Strength - Lvl. 1",
             "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_strength_2": {
-            "name": "Strength - Lvl. 2",
+            "name": "Strength - Lvl. 2",
             "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_strength_3": {
-            "name": "Strength - Lvl. 3",
+            "name": "Strength - Lvl. 3",
             "description": "Maximum strength incoming! Get ready to be the Hercules of your group.\n\nThis training has no effect before rank D."
         },
         "stats_strength_4": {
-            "name": "Strength - Lvl. 4",
+            "name": "Strength - Lvl. 4",
             "description": "Reach the peak of physical strength. You could lift a car if you wanted to!\n\nThis training has no effect before rank C."
         },
         "stats_strength_speed": {
@@ -679,19 +680,19 @@
             "description": "Combine incredible strength with surgical precision. Perfect for those who want to do everything with power and accuracy."
         },
         "stats_speed_1": {
-            "name": "Speed - Lvl. 1",
+            "name": "Speed - Lvl. 1",
             "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_speed_2": {
-            "name": "Speed - Lvl. 2",
+            "name": "Speed - Lvl. 2",
             "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_speed_3": {
-            "name": "Speed - Lvl. 3",
+            "name": "Speed - Lvl. 3",
             "description": "Speed takes on a new dimension. Get ready to break every record!\n\nThis training has no effect before rank D."
         },
         "stats_speed_4": {
-            "name": "Speed - Lvl. 4",
+            "name": "Speed - Lvl. 4",
             "description": "Maximum speed! You'll run faster than lightning. Be ready for top-level competitions!\n\nThis training has no effect before rank C."
         },
         "stats_speed_strength": {
@@ -707,19 +708,19 @@
             "description": "Speed and precision together for formidable efficiency. You'll strike fast and true!"
         },
         "stats_technique_1": {
-            "name": "Technique - Lvl. 1",
+            "name": "Technique - Lvl. 1",
             "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_technique_2": {
-            "name": "Technique - Lvl. 2",
+            "name": "Technique - Lvl. 2",
             "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_technique_3": {
-            "name": "Technique - Lvl. 3",
+            "name": "Technique - Lvl. 3",
             "description": "Reach high levels of technical mastery. You'll be the Picasso of your sport!\n\nThis training has no effect before rank D."
         },
         "stats_technique_4": {
-            "name": "Technique - Lvl. 4",
+            "name": "Technique - Lvl. 4",
             "description": "Technical perfection is yours. You'll have complete and impressive mastery!\n\nThis training has no effect before rank C."
         },
         "stats_technique_strength": {
@@ -735,19 +736,19 @@
             "description": "Perfect technique and first-class precision. You'll be as accurate as a laser!"
         },
         "stats_precision_1": {
-            "name": "Precision - Lvl. 1",
+            "name": "Precision - Lvl. 1",
             "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_precision_2": {
-            "name": "Precision - Lvl. 2",
+            "name": "Precision - Lvl. 2",
             "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_precision_3": {
-            "name": "Precision - Lvl. 3",
+            "name": "Precision - Lvl. 3",
             "description": "Hone your precision until you are close to perfection. Get ready to be the master of details!\n\nThis training has no effect before rank D."
         },
         "stats_precision_4": {
-            "name": "Precision - Lvl. 4",
+            "name": "Precision - Lvl. 4",
             "description": "Reach the pinnacle of precision. Your movements and shots will be flawless!\n\nThis training has no effect before rank C."
         },
         "stats_precision_strength": {
@@ -763,19 +764,19 @@
             "description": "Combine precision and technique for a flawless result. The art of precision with technical know-how!"
         },
         "stats_charm_1": {
-            "name": "Charm - Lvl. 1",
+            "name": "Charm - Lvl. 1",
             "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank B."
         },
         "stats_charm_2": {
-            "name": "Charm - Lvl. 2",
+            "name": "Charm - Lvl. 2",
             "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank A."
         },
         "stats_charm_3": {
-            "name": "Charm - Lvl. 3",
+            "name": "Charm - Lvl. 3",
             "description": "Your voice, your gestures and your smiles: here are the new things to polish to increase your already innate charm!\n\nThis training has no effect before rank D."
         },
         "stats_charm_4": {
-            "name": "Charm - Lvl. 4",
+            "name": "Charm - Lvl. 4",
             "description": "It's time to learn the latest practices that will make you the most charming athlete around!\n\nThis training has no effect before rank C."
         },
         "start_new_sport": {
@@ -844,7 +845,7 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
+            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter. During the FIGHT, the athletes who are not entered follow their usual planning.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
         },
         "money": {
             "title": "Earning money",
@@ -884,7 +885,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly the podium is rewarded: aim for a level that suits your athlete."
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded: aim for a level that suits your athlete."
         },
         "illness": {
             "title": "Illnesses",
@@ -1218,7 +1219,7 @@
         "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
     },
     "plannings": {
-        "button": "Schedule templates",
+        "button": "Templates",
         "title": "Schedule templates",
         "group": "For whom?",
         "template": "Which schedule?",
@@ -1400,7 +1401,91 @@
                 "Decline the invitation"
             ]
         },
-        "choose": "What do you decide?"
+        "choose": "What do you decide?",
+        "hector_sock": {
+            "choices": [
+                "Wash the sock",
+                "Keep the sock",
+                "Put it on display"
+            ]
+        },
+        "theresa_vegetables": {
+            "choices": [
+                "Support Diana",
+                "Support Theresa",
+                "Pay for two menus"
+            ]
+        },
+        "simon_sand": {
+            "choices": [
+                "Make a training beach",
+                "Sell the sand",
+                "Hold a sandcastle contest"
+            ]
+        },
+        "olympe_statue": {
+            "choices": [
+                "Order the marble statue",
+                "Sculpt it yourself",
+                "Keep the money for the team"
+            ]
+        },
+        "ariane_rumor": {
+            "choices": [
+                "Publish a denial",
+                "Say nothing",
+                "Sell T-shirts"
+            ]
+        },
+        "midas_bet": {
+            "choices": [
+                "Bet money",
+                "Bet your honour",
+                "Turn down the bet"
+            ]
+        },
+        "diana_students": {
+            "choices": [
+                "Entrust them with the athletes",
+                "Entrust them with Hector",
+                "Bring in a professor"
+            ]
+        },
+        "hector_fans": {
+            "choices": [
+                "Hold an autograph session",
+                "Open training to the public",
+                "Ask Simon for a fence"
+            ]
+        },
+        "ariane_school": {
+            "choices": [
+                "Send [NAME] to the school",
+                "Invite the whole class",
+                "Write back"
+            ]
+        },
+        "narcisse_auction": {
+            "choices": [
+                "Start the auction",
+                "Give everything to the youth clubs",
+                "Only sell the whistle"
+            ]
+        },
+        "hector_veteran": {
+            "choices": [
+                "Hire her for the quarter",
+                "Offer her a trial",
+                "Invite her for tea"
+            ]
+        },
+        "daphne_horse": {
+            "choices": [
+                "Eat the horse",
+                "Send it back with a surprise",
+                "Leave it to Theresa"
+            ]
+        }
     },
     "navigation": {
         "game": "Home",

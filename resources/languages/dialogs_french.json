@@ -8003,5 +8003,1528 @@
             "text": "Le fromage, Phil. Tu viens de dire non au fromage.",
             "background": "conference_room"
         }
+    ],
+    "dilemma_hector_sock": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil ! J'ai trouvé pourquoi nous gagnons ! J'ai fait des calculs toute la nuit !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Le travail ? Le talent de nos athlètes ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Ma chaussette.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Votre chaussette ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "La gauche. Je la portais le jour de notre première victoire. Je ne l'ai plus jamais lavée.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Alors c'était ça, l'odeur du bureau. Moi qui accusais la plomberie...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Moi aussi, j'croyais qu'c'était les tuyaux. J'les ai changés trois fois.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Les athlètes se plaignent un peu. Mais la chance, Phil ! LA CHANCE ! Que fait-on ?",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_sock_1": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "À la machine, Hector. À quatre-vingt-dix degrés.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Elle est ressortie toute petite, Phil. On dirait une chaussette de poupée.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Vous sentez cela ? Il n'y a plus rien à sentir ! Tout le monde respire !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Je pourrais la porter au pouce. Pour la chance.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_sock_2": [
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Record battu à l'entraînement ! Deux fois ! Tu vois, Phil ? La chaussette !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "C'est vrai qu'ils courent plus vite, aujourd'hui.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Normal. Il est derrière eux.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_sock_2_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Que s'est-il passé dans le vestiaire ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Quelqu'un a ouvert mon casier. Sans prévenir. Sans se protéger.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'ai aéré. J'ai aussi mis un p'tit panneau, avec une tête de mort.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_sock_3": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Une relique pareille ne se porte pas, Hector. Elle s'expose. Sous un verre très épais.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Avec une petite lumière ! Et une plaque ! Les visiteurs font déjà la queue !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'ai fait du triple vitrage. Avec un joint. Deux joints.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_theresa_vegetables": [
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "Phil, dis-lui ! Nos athlètes ont besoin de légumes ! De légumes VERTS !",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "angry",
+            "text": "Il y a du persil sur le gratin ! C'est vert, le persil !",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Il y a une feuille, Thérèse. Pour quarante assiettes.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "On la fait tourner.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous avez sûrement toutes les deux un peu raison...",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "À mon époque, mon petit, on courait dix kilomètres pour aller chercher le beurre. Et dix pour en reprendre.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Elles tiennent chacune un bout de la même louche. Et elles me regardent.)",
+            "background": "canteen"
+        }
+    ],
+    "dilemma_theresa_vegetables_1": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Semaine des légumes ! Brocolis, épinards, et surprise de choux de Bruxelles !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et ils ont tous fini leur assiette ?",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Bien sûr. J'ai seulement ajouté une noisette de beurre. De la taille d'une noix de coco.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "THÉRÈSE !",
+            "background": "canteen"
+        }
+    ],
+    "dilemma_theresa_vegetables_2": [
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Regardez-les courir, mon petit ! C'est le beurre ! Ils glissent !",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "sad",
+            "text": "Leurs résultats sont excellents. Je ne comprends pas. Ça n'est dans aucun de mes livres.",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "Je t'apprendrai, ma petite. Prends une cuillère. Non, plus grande.",
+            "background": "canteen"
+        }
+    ],
+    "dilemma_theresa_vegetables_2_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Pourquoi tout le monde est-il allongé dans le couloir ?",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Ils digèrent. C'est un sport.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "Elle a mis du fromage dans la SOUPE, Phil ! Et dans la CARAFE !",
+            "background": "canteen"
+        }
+    ],
+    "dilemma_theresa_vegetables_3": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Deux menus ! Chacun choisira ce qui lui convient !",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Très bien. Le menu avec beurre, et le menu triste.",
+            "background": "canteen"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "J'ai compté, Phil : la moitié de l'équipe a pris le menu triste ! Et l'autre moitié a goûté en cachette !",
+            "background": "canteen"
+        }
+    ],
+    "dilemma_simon_sand": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Phil. J'me suis trompé dans une commande. Trois fois rien.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Ça arrive à tout le monde, Simon. De combien ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "J'voulais trois sacs d'sable. J'ai écrit trois camions.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "TROIS CAMIONS ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Phil ! Phil ! Il y a une dune sur le parking ! On a une DUNE !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Il y avait aussi ma voiture, sur le parking...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Elle y est toujours, m'sieur. Faut juste savoir où creuser.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_simon_sand_1": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Courir dans le sable, c'est parfait pour les jambes ! Et regardez, personne ne se plaint !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Normal, ils croient qu'ils sont en vacances !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Phil ! J'ai retrouvé mon rétroviseur !",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_simon_sand_1_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "J'ai du sable dans les chaussures. Dans les poches. Dans le café.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "Et moi, j'ai soigné onze coups de soleil. En intérieur, Phil. Je ne sais pas comment ils font.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "J'ai p't-être trop poussé l'chauffage. Pour l'ambiance.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_simon_sand_2": [
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "Vendu ! À un gars qui f'sait un désert. J'ai pas posé d'questions.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Bravo, Simon ! Et la voiture d'Hector ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ah. J'me disais bien qu'le deuxième camion était lourd.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_simon_sand_3": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "J'ai construit mon propre palais ! Avec un balcon ! Et une petite moi qui salue la foule !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Toute l'île est venue... Et qui a gagné ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Moi. Mais l'mien avait l'eau courante.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_olympe_statue": [
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "Phil, ferme les yeux ! J'ai décidé de faire ériger une statue de toi !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Une statue ? De moi ?! Mais je suis vivant !",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "C'est bien ce qui m'embête : les autres pays attendent. Nous, nous serons en avance !",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Huit mètres de haut, Phil. Tu tiendras un sifflet et une colombe.",
+            "background": "office"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Je peux choisir la coiffure ?! S'il te plaît, grand frère !",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "J'ai déjà le budget ! Il ne manque que ton avis. Enfin, ton accord. Enfin, ton nez, pour les mesures.",
+            "background": "office"
+        }
+    ],
+    "dilemma_olympe_statue_1": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Citoyens d'Elysia, voici PHIL ! En marbre ! Pour l'éternité !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "C'est très... grand. Pourquoi ai-je autant de muscles ?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Il restait du marbre.",
+            "background": "office"
+        }
+    ],
+    "dilemma_olympe_statue_2": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Terminée ! J'ai représenté toute l'équipe, main dans la main. C'est elle qui mérite une statue.",
+            "background": "office"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Elle est magnifique, Phil ! Regarde, on reconnaît même les lacets !",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Je pleure, et ce n'est même pas pendant un discours !",
+            "background": "office"
+        }
+    ],
+    "dilemma_olympe_statue_2_failure": [
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "C'est... une pomme de terre ?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "C'est mon visage. La cuisson a été un peu longue.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Un touriste a demandé où était la recette.",
+            "background": "office"
+        }
+    ],
+    "dilemma_olympe_statue_3": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Olympe, je suis très touché. Mais cet argent serait plus utile à nos athlètes.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "Quelle modestie ! Voilà pourquoi tu mérites une statue !",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Il a dit non, Madame la Présidente.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Une petite, alors. Pour mon bureau. En massepain.",
+            "background": "office"
+        }
+    ],
+    "dilemma_ariane_rumor": [
+        {
+            "character": "ariane",
+            "expression": "worry",
+            "text": "Phil, nous avons un problème. Une rumeur court sur [NAME_ATHLETE].",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Une rumeur ? Laquelle ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Il paraîtrait que ce sont des jumeaux. Et qu'ils se relaient pendant les épreuves.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "C'est ridicule.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "C'est ce que j'ai dit. Mais une dame affirme avoir vu [NAME_ATHLETE] à la boulangerie ET à la poste. Le même jour.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Le même jour ! Voilà qui est accablant. J'ai déjà un imprimeur au téléphone.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Un imprimeur ? Pourquoi un imprimeur ?)",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_rumor_1": [
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Démenti publié ! Trois sources, deux témoins, et l'acte de naissance !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Merci, Ariane. Avec vous, au moins, on sait ce qui est vrai.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Je... C'est mon métier. Vous avez de la craie sur la joue. Je veux dire : bonne journée, Phil.",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_rumor_2": [
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "La rumeur a enflé, Phil. On parle maintenant de triplés. Il y a un fan-club pour chacun !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et [NAME_ATHLETE] en pense quoi ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Trois fois plus d'autographes à signer. Et trois écritures différentes. Quel talent !",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_rumor_2_failure": [
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Un concurrent a déposé une réclamation ! Il exige que les « deux jumeaux » se présentent ensemble !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et comment prouver que quelqu'un n'existe pas ?!",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Quatorze formulaires. Dont un signé par l'inexistant.",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_rumor_3": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "« Moi, c'est l'autre » : épuisé en une matinée ! Même la dame de la poste en a pris un !",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "disinterested",
+            "text": "Vous vendez des mensonges en coton, Narcisse.",
+            "background": "conference_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "En trois tailles, ma chère Ariane. Vous êtes un M, il me semble ?",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_midas_bet": [
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Phil ! Une petite course amicale, vos champions contre les miens ! Avec un pari, pour le piquant !",
+            "background": "sports_complex",
+            "music": "catch_it"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je ne parie pas, Midas.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "Oh, je comprends. La peur. C'est humain. C'est petit, mais c'est humain.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Phil n'a pas peur ! C'est moi qui ai peur ! Ce n'est pas pareil !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "De l'argent ? Ou l'honneur, si vos caisses sont vides : le perdant nettoiera les chaussures du gagnant. En public.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Il a amené son meilleur coureur, Phil. Mais il lui a mis des chaussures neuves ce matin. Je dis cela sans rien dire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Des ampoules contre mes scrupules. Que faire ?)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_midas_bet_1": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "ON A GAGNÉ ! De trois mètres ! J'ai ouvert les yeux à la fin !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "angry",
+            "text": "Ce sont les chaussures ! Elles étaient trop neuves !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "En liquide, Midas. Et merci d'être passé.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_midas_bet_1_failure": [
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Et voilà ! Quel plaisir de faire des affaires avec vous, Phil ! Même heure l'année prochaine ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "J'avais dit que j'avais peur, moi. On ne m'écoute jamais.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Une course, dix-sept secondes. C'est très cher la seconde.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_midas_bet_2": [
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Il reste une petite tache, Midas. Là. Sur le talon.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "angry",
+            "text": "C'est humiliant ! Il y a un orchestre !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Souriez, mon cher. Je prends la photo pour vos archives.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_midas_bet_2_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Vous chaussez du combien, Midas ? Cela n'en finit pas.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "Frottez, frottez ! Et appliquez-vous, le journal d'Hesperia veut voir son reflet dedans !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'lui ai mis un peu d'colle dans la gauche. Juste comme ça.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_midas_bet_3": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Non merci. Mes athlètes courent quand c'est utile. Pas quand c'est piquant.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Mais... tout le monde accepte, d'habitude !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Tu apprends, Phil. Refuser un contrat verbal, c'est déjà du droit.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_diana_students": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Grand frère ! Devine qui va avoir des élèves ? C'est MOI !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Des élèves ? Mais tu viens à peine de... Non, c'est vrai, cela fait déjà quelques années.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Douze étudiants en médecine ! Pendant une semaine ! Ils sont si mignons, ils ont tous un carnet !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Ma petite sœur, professeure...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "Le problème, c'est qu'ils ont besoin de patients. De vrais patients. Pour s'exercer.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Pourquoi est-ce que tout le monde me regarde ?",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_diana_students_1": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Douze massages en même temps, Phil ! On aurait dit un orchestre !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Les athlètes dorment tous ! Ils sourient !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Chut ! Mes élèves aussi !",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_diana_students_1_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Pourquoi toute l'équipe a-t-elle le bras droit en écharpe ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "C'était la leçon sur les écharpes. Mais ils les ont très bien serrées. Très, très bien.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Il a fallu des ciseaux. Et Simon.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_diana_students_2": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "On m'a pris la tension quarante-huit fois, Phil. Elle montait à chaque fois.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Tu es un cas magnifique, Hector ! Ils ont écrit un article sur toi !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Un article ? Avec mon nom ? Ils peuvent revenir demain ?",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_diana_students_3": [
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Le professeur a tout expliqué, étape par étape. Mes élèves n'ont fait aucune erreur.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Tu as l'air déçue.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Il a dit que j'avais « de bonnes mains », Phil. J'ai tout de suite cassé son stylo.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_fans": [
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Phil ! On nous assiège ! Il y a des tentes devant le complexe !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Des tentes ?! Qui sont ces gens ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Des fans de [NAME_ATHLETE] ! Ils ont des drapeaux, des sifflets, et une chanson !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Une chanson avec un seul mot, Phil. Le nom de [NAME_ATHLETE]. Depuis cinq heures du matin.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "C'est plutôt gentil, non ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Ils m'ont pris pour le portier. J'ai signé trois autographes en tant que portier.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Il faut s'en occuper avant qu'ils n'apprennent un deuxième mot.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_fans_1": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Quatre cents autographes ! Sur des photos, des chaussures, et un bébé !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Un bébé ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Au feutre lavable. J'ai vérifié. Le portier pense à tout.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_fans_2": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Complet tous les jours ! Et ils achètent des gaufres !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Oui, mais nos athlètes saluent la foule à chaque pompe...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Ils font deux pompes, et trois rappels.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_fans_3": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "V'là. Deux mètres de haut. Avec un p'tit banc d'leur côté, faut pas être vache.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Quel silence... Tu es un artiste, Simon.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "Y veulent un autographe d'la barrière, maint'nant.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_ariane_school": [
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Phil, vous avez une minute ? Il y a une lettre que je voudrais vous lire.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Une réclamation ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "« Cher [NAME_ATHLETE], je cours moins vite que tout le monde dans ma classe. Est-ce que toi aussi, avant ? Signé : Léo, huit ans et demi. »",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Il y a un dessin. C'est toute l'équipe. Vous, vous êtes le monsieur avec le vase.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Il est très bien, ce vase. Les proportions sont justes.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Il faut lui répondre, Phil. Mais comment ?",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_school_1": [
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Vous auriez dû voir la classe ! [NAME_ATHLETE] a fait la course avec Léo dans la cour !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et qui a gagné ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "Léo. D'un cheveu. Toute l'école a crié. J'ai rarement vu quelqu'un perdre aussi bien.",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_school_2": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Vingt-huit enfants, et pas un seul bobo ! Ils ont couru avec tout le monde !",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Léo a demandé à Hector s'il était un champion. Hector a répondu « oui ». Puis il a pleuré.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Je crois que nos athlètes n'ont jamais aussi bien travaillé.)",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_school_2_failure": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Il y a un enfant dans mon tiroir, Phil !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "La maîtresse en a compté vingt-sept. Il en manquait justement un !",
+            "background": "conference_room"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "Ils ont joué à cache-cache avec les athlètes. Pendant quatre heures. Ce sont les athlètes qui ont demandé grâce.",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_ariane_school_3": [
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "« Cher Léo, oui, moi aussi. Le plus dur, ce n'est pas de courir vite. C'est de revenir le lendemain. »",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "C'est très beau. C'est [NAME_ATHLETE] qui l'a écrit ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Oui. Et Léo a répondu : « D'accord. À demain, alors. »",
+            "background": "conference_room"
+        }
+    ],
+    "dilemma_narcisse_auction": [
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Phil, j'ai fait le tri dans la réserve. Nous sommes assis sur une fortune.",
+            "background": "office",
+            "music": "intrigue"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Dans la réserve ? Il n'y a que de vieilles baskets !",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "De vieilles baskets de médaillés, Phil. Des reliques. J'organise une vente aux enchères samedi.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Et ce seau ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Lot 14. « Récipient ayant recueilli la pluie du premier hangar. » Estimé à deux mille.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "angry",
+            "text": "Des enfants s'entraînent pieds nus à l'autre bout de l'île, et vous vendez des baskets à des collectionneurs ?!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Il y a aussi ton premier sifflet, Phil. J'ai déjà une offre. Anonyme, avec un accent d'Hesperia.",
+            "background": "office"
+        }
+    ],
+    "dilemma_narcisse_auction_1": [
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Adjugé ! Le seau est parti à onze mille ! Onze mille, Phil ! Il était percé !",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "J'en ai vingt-six autres, des seaux.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Simon, mon ami. Asseyez-vous. Parlons.",
+            "background": "office"
+        }
+    ],
+    "dilemma_narcisse_auction_1_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Il n'y avait que trois personnes dans la salle ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Deux. La troisième était venue rendre un râteau.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "J'ai fait un article. « Ils vendent leurs souvenirs ». Il est très lu.",
+            "background": "office"
+        }
+    ],
+    "dilemma_narcisse_auction_2": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Ariane a raison. Donnons tout aux jeunes clubs.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "Soixante paires de baskets, Phil ! Vous auriez dû voir leurs yeux !",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "J'ai glissé une notice sur l'entretien des semelles. Par pure rigueur.",
+            "background": "office"
+        }
+    ],
+    "dilemma_narcisse_auction_3": [
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Neuf mille pour un sifflet ! L'acheteur portait un blazer rouge et une fausse barbe.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Midas a acheté mon sifflet ?!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Il espère y trouver ton secret. Je ne lui ai pas dit que la bille était coincée depuis dix ans.",
+            "background": "office"
+        }
+    ],
+    "dilemma_hector_veteran": [
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Phil, il y a une dame à l'accueil. Elle dit qu'elle vient « remettre de l'ordre ».",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "De l'ordre dans quoi ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Dans tout, je crois. Elle a redressé ma cravate sans me demander.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "C'est Odette ! L'ancienne championne de l'île ! Elle a couru autour d'Elysia en 1961. Deux fois. Elle avait oublié son sac.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "surprised",
+            "text": "Elle a soixante-dix-huit ans, et elle a un meilleur pouls que toi, Phil.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Elle veut entraîner l'équipe. Elle a un sifflet. Il fait très, très mal.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(J'entends déjà nos athlètes courir. D'habitude, à cette heure-ci, ils déjeunent.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_veteran_1": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Ils arrivent à l'heure. Ils rangent les ballons. Ils disent « bonjour ». Comment a-t-elle fait ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Elle les regarde, Phil. C'est tout. Elle les regarde.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Moi aussi, j'ai repris le vélo.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_veteran_2": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Elle a refusé d'être payée, Phil ! Elle a dit que cela la gardait jeune !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et l'équipe a fait des progrès incroyables !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Elle m'a dit que je me tenais droit. MOI ! Je n'ai plus bougé depuis.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_veteran_2_failure": [
+        {
+            "character": "diana",
+            "expression": "angry",
+            "text": "Trente tours de l'île ! Avant le petit déjeuner !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Où sont les athlètes ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Un peu partout, Phil. Si on suit les gourdes, on doit pouvoir les retrouver.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_hector_veteran_3": [
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "Elle a raconté 1961 pendant tout l'après-midi. Toute l'équipe était assise par terre, comme des enfants.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Personne n'a bougé pendant trois heures ! C'est la meilleure récupération de l'année !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Elle avait gardé sa médaille dans une boîte à biscuits. Il restait un biscuit.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil ! Un cadeau de Daphnée ! Un cheval en chocolat ! De quatre mètres de haut !",
+            "background": "sports_complex",
+            "music": "catch_it"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Un cheval. Géant. Offert par nos ennemis.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Il y a des roulettes !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Cela ne rappelle vraiment rien à personne ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Si ! Pâques !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "J'ai toqué d'ssus. Ça sonne creux. Et ça a dit « aïe ».",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Le chocolat fait « aïe », maintenant.)",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse_1": [
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Il était vide, Phil ! Il y avait seulement un petit mot : « Bon appétit, et sans rancune » !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et le « aïe » ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "C'était moi. J'avais déjà commencé par l'autre côté.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse_1_failure": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Il y avait trois Hespériens dans le ventre du cheval ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Avec des appareils photo, des carnets, et une facture de chocolat à notre nom.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Ils étaient tout collants, les pauvres ! Je leur ai prêté des serviettes !",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse_2": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Le cheval est reparti pour Hesperia. Avec quatre oies à l'intérieur.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Des oies ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "daphne",
+            "expression": "angry",
+            "text": "PHIL ! Toute mon équipe est perchée sur les lampadaires ! Rappelez vos bêtes !",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse_2_failure": [
+        {
+            "character": "daphne",
+            "expression": "malicious",
+            "text": "Merci pour le retour, Phil ! Les oies sont adorables. Elles posent très bien, en photo, avec leur collier « Elysia ».",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Qui leur a laissé leur collier ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ben, pour pas qu'elles s'perdent.",
+            "background": "sports_complex"
+        }
+    ],
+    "dilemma_daphne_horse_3": [
+        {
+            "character": "theresa",
+            "expression": "proud",
+            "text": "Deux cents gâteaux, quatre-vingts tablettes et une fontaine ! Tout est vendu !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et à l'intérieur, il y avait quelqu'un ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Trois garçons tout maigres. Je les ai nourris, et je leur ai fait faire la vaisselle. Ils reviennent mardi.",
+            "background": "sports_complex"
+        }
     ]
 }

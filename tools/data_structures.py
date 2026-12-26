@@ -10,6 +10,7 @@ Module with the class of the USER_DATA.
 
 import os
 import copy
+from collections.abc import Sequence
 if __name__ == "__main__":
     import sys
     sys.path.append("../")
@@ -88,17 +89,17 @@ REWARD_FIGHT = {
 REWARD_COMPETITION = {
     "national": {
         1: {1: 15000, 2: 10000, 3: 6000},
-        3: {1: 150000, 2: 100000, 3: 70000}
+        3: {1: 120000, 2: 80000, 3: 56000}
     },
     "continental": {
         1: {1: 30000, 2: 20000, 3: 13000},
         2: {1: 90000, 2: 60000, 3: 40000},
-        3: {1: 250000, 2: 170000, 3: 120000}
+        3: {1: 200000, 2: 136000, 3: 96000}
     },
     "world": {
         1: {1: 50000, 2: 35000, 3: 25000},
         2: {1: 150000, 2: 100000, 3: 70000},
-        3: {1: 400000, 2: 280000, 3: 200000}
+        3: {1: 320000, 2: 224000, 3: 160000}
     }
 }
 
@@ -126,17 +127,20 @@ LEVELS_RIVALS_COMPETITION = {
 LEVELS_RIVALS_FIGHT = {
     1: (0.2, 0.62),
     2: (0.35, 0.74),
-    3: (0.45, 0.8)
+    3: (0.45, 0.74)
 }
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
-    "difficult": 1.07
+    "difficult": 1.01
 }
 # The other countries discover the first sport during the first edition
 FACTOR_RIVALS_FIRST_EDITION = 0.7
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
+# Reinforcement of the rivals for each gold medal of the user in the same sport
+PRESTIGE_PER_GOLD = 0.04
+MAX_GOLD_PRESTIGE = 5
 # Weakening of the rivals caused by the secret activities
 MAX_RIVALS_MALUS = 0.15
 PROBABILITY_SCANDAL = 0.15
@@ -249,7 +253,7 @@ NB_YEARS_BETWEEN_EDITION = 4
 # Activities performed by Diana in the massage room
 MASSAGES = ["massage", "therapeutic_massage", "reeducation"]
 
-FACTOR_SPONSOR_REPUTATION = 30
+FACTOR_SPONSOR_REPUTATION = 45
 MAX_REPUTATION = 1000
 MIN_GAIN_REPUTATION_INTERVIEW = 2
 MAX_GAIN_REPUTATION_INTERVIEW = 30
@@ -2245,6 +2249,16 @@ class Game():
             return ""
         return best_athlete.image
 
+    def get_prestige_factor(self, sport_id: str) -> float:
+        """
+        Get the multiplier of the level of the rivals in a sport where Elysia often wins.
+
+        The victories of the user attract better and better athletes.
+        """
+        number_gold = sum(
+            medal.type_medal == "gold" for medal in self.get_medals_from_sport(sport_id=sport_id))
+        return 1 + PRESTIGE_PER_GOLD * min(number_gold, MAX_GOLD_PRESTIGE)
+
     def win_medal(self, sport_id: str, athlete_id: str, type: Literal["gold", "silver", "bronze"], edition: int, type_edition: Literal["summer", "winter"] = "summer"):
         new_medal = Medal(
             dict_to_load={
@@ -2257,14 +2271,15 @@ class Game():
         )
         self.medals.append(new_medal)
 
-    def go_to_next_trimester(self, after_fight: bool = False) -> str:
+    def go_to_next_trimester(self, participants_fight: Sequence[str] | None = None) -> str:
         """
         Apply the planning of the athletes and begin the next trimester.
 
         Parameters
         ----------
-        after_fight : bool, optional (default is False)
-            Whether the trimester was dedicated to the FIGHT instead of the planning.
+        participants_fight : Sequence[str] | None, optional (default is None)
+            Ids of the athletes who took part in the FIGHT instead of following their planning,
+            None when there was not any FIGHT.
 
         Returns
         -------
@@ -2274,17 +2289,28 @@ class Game():
         self.trimester_report = []
         self.update_athletes_bonus()
 
-        if after_fight:
-            self.money -= self.total_salaries
-        else:
-            # Update the amount of money due to salaries and activities, before the athletes progress
-            self.money += self.get_trimester_gained_total_money()
+        # The participants of the FIGHT do not have time for anything else
+        active_athletes = [
+            athlete for athlete in self.team if athlete.id not in (participants_fight or [])]
+        if participants_fight is not None:
+            self.money -= sum(
+                athlete.salary for athlete in self.team if athlete.id in participants_fight)
+            # The user has not chosen these expenses, thus they must not create any debt
+            price = sum(athlete.get_trimester_price_activities() for athlete in active_athletes)
+            salaries = sum(athlete.salary for athlete in active_athletes)
+            if price > max(self.money - salaries, 0):
+                for athlete in active_athletes:
+                    if athlete.get_trimester_price_activities() > 0:
+                        athlete.current_planning = athlete.generate_default_planning()
 
-            # Update the stats of the athletes and the game depending on the activities performed
-            for athlete in self.team:
-                for activity in athlete.get_effective_planning():
-                    activity.apply_activity(athlete=athlete, game=self)
-                    self.first_performers.setdefault(activity.id, athlete.id)
+        # Update the amount of money due to salaries and activities, before the athletes progress
+        self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
+
+        # Update the stats of the athletes and the game depending on the activities performed
+        for athlete in active_athletes:
+            for activity in athlete.get_effective_planning():
+                activity.apply_activity(athlete=athlete, game=self)
+                self.first_performers.setdefault(activity.id, athlete.id)
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
@@ -2313,10 +2339,42 @@ class Game():
         self.handle_unpaid_athletes()
 
         # Replace the activities that can not be performed anymore
-        for athlete in self.team:
-            athlete.clean_planning()
+        self.clean_plannings()
 
         return self.get_main_action()
+
+    def clean_plannings(self) -> None:
+        """
+        Replace the activities that can not be performed, or the competitions already taken.
+        """
+        set_competitions = set()
+        for athlete in self.team:
+            athlete.clean_planning()
+            activity_id = athlete.current_planning[0]
+            if activity_id in set_competitions:
+                athlete.current_planning = athlete.generate_default_planning()
+            elif ACTIVITIES[activity_id].category == "competition":
+                set_competitions.add(activity_id)
+
+    def is_competition_taken(self, activity_id: str, athlete: Athlete) -> bool:
+        """
+        Check whether another athlete represents Elysia in a competition.
+
+        Parameters
+        ----------
+        activity_id : str
+            Id of any activity.
+        athlete : Athlete
+            Athlete who would like to take part in it.
+
+        Returns
+        -------
+        bool
+            Always False if the activity is not a competition.
+        """
+        return ACTIVITIES[activity_id].category == "competition" and any(
+            other.current_planning[0] == activity_id for other in self.team
+            if other.id != athlete.id)
 
     def update_health_athletes(self) -> None:
         """

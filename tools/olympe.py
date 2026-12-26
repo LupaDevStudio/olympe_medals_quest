@@ -10,6 +10,7 @@ Module to handle all the backend of the game.
 
 import random as rd
 import os
+from collections.abc import Sequence
 from typing import Literal
 import copy
 if __name__ == "__main__":
@@ -757,6 +758,7 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     sport: Sport = SPORTS[sport_id]
     level = rd.uniform(*LEVELS_RIVALS_FIGHT[sport.category])
     level *= COUNTRIES_STRENGTH[country] * FACTOR_RIVALS_DIFFICULTY[GAME.difficulty]
+    level *= GAME.get_prestige_factor(sport_id=sport_id)
     if GAME.ending != "":
         level *= 1 + FACTOR_RIVALS_ENDLESS * (GAME.current_edition - GAME.ending_edition)
     if GAME.current_edition == 1:
@@ -880,6 +882,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = dialog_date is not None and GAME.date - dialog_date >= 4 * value[1]
         elif key == "max_trimesters_before_fight":
             is_satisfied = GAME.get_number_trimesters_before_fight() <= value
+        elif key == "min_trimesters_before_fight":
+            is_satisfied = GAME.get_number_trimesters_before_fight() >= value
         elif key == "place_in_team":
             is_satisfied = (GAME.number_athletes < GAME.max_athletes) == value
         elif key == "min_medals":
@@ -1229,7 +1233,7 @@ def get_number_new_recruits(GAME: Game) -> int:
         return rd.randint(6, 10)
     return rd.randint(8, 12)
 
-def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
+def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None) -> str:
     """
     Go to the next trimester and prepare everything that happens at its beginning.
 
@@ -1237,8 +1241,8 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
     ----------
     GAME : Game
         Current game.
-    after_fight : bool, optional (default is False)
-        Whether the trimester that ends was dedicated to the FIGHT.
+    participants_fight : Sequence[str] | None, optional (default is None)
+        Ids of the athletes who have just taken part in the FIGHT, None if there was not any.
 
     Returns
     -------
@@ -1251,7 +1255,7 @@ def launch_new_phase(GAME: Game, after_fight: bool = False) -> str:
     previous_sports = GAME.unlocked_sports
 
     # Go to next trimester
-    main_action = GAME.go_to_next_trimester(after_fight=after_fight)
+    main_action = GAME.go_to_next_trimester(participants_fight=participants_fight)
 
     # Handle recrutements
     if "recruit" in GAME.unlocked_menus:
