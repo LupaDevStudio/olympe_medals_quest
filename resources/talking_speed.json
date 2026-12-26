@@ -24,6 +24,8 @@
         "surprised": 1.5,
         "sad": 0.75,
         "embarrassed": 0.7,
+        "happy_clay": 1.1,
+        "embarrassed_clay": 0.7,
         "fear": 0.85,
         "disinterested": 0.9,
         "happy_wink": 1.15,

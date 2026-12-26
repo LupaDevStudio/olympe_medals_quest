@@ -228,6 +228,15 @@
                 },
                 "worry": {
                     "face": "a worried look, closed mouth"
+                },
+                "happy_clay": {
+                    "face": "a soft amused smile, with one small smudge of wet greyish brown clay on the tip of her nose",
+                    "pose": "The head is slightly tilted to the side."
+                },
+                "embarrassed_clay": {
+                    "face": "a shy smile, with one small smudge of wet greyish brown clay on the tip of her nose",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
                 }
             }
         },
@@ -706,6 +715,10 @@
         "backgrounds/pottery_studio.jpg": {
             "kind": "background",
             "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
+        },
+        "backgrounds/stygia_letter.jpg": {
+            "kind": "background",
+            "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."
         },
         "backgrounds/canteen_birthday.jpg": {
             "kind": "background_edit",

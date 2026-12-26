@@ -500,6 +500,20 @@
             },
             "effects": {}
         },
+        "narcisse_first_bribe": {
+            "year": 14,
+            "trimester": 1,
+            "order": 2,
+            "pass_athlete_name": "first_briber",
+            "conditions": {
+                "seen_dialog": "ariane_secret_room_built",
+                "performed_activities": [
+                    "secret_bribe"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
         "olympe_stygia": {
             "year": 19,
             "trimester": 2,

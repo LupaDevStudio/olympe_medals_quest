@@ -17,6 +17,7 @@ from math import pi, sin, cos
 ### Kivy imports ###
 
 from kivy.properties import (
+    BooleanProperty,
     NumericProperty,
     StringProperty,
     ColorProperty
@@ -73,7 +74,9 @@ CLOSEST_EXPRESSIONS = {
     "proud": "happy",
     "malicious": "happy",
     "delighted": "happy",
-    "worry": "sad"
+    "worry": "sad",
+    "happy_clay": "happy",
+    "embarrassed_clay": "embarrassed"
 }
 
 #################
@@ -193,6 +196,8 @@ class DialogLayout(RelativeLayout):
     character_title = StringProperty()
     character_image = StringProperty()
     text = StringProperty()
+    # Whether the background is displayed alone
+    is_image_mode = BooleanProperty(False)
 
     ### Fonts ###
 
@@ -326,8 +331,12 @@ class DialogLayout(RelativeLayout):
         background: str = current_dialog_dict["background"]
         self.parent.set_background(background)
 
-        # Get the mode of the current frame (card or simple dialog)
+        # Get the mode of the current frame (card, image alone or simple dialog)
         mode = current_dialog_dict.get("mode", "")
+        self.is_image_mode = mode == "image"
+        if self.is_image_mode:
+            return
+
         if mode == "card":
 
             card_type = current_dialog_dict["card_type"]

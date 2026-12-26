@@ -692,9 +692,15 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Never mind that, we have no money left! Olympe will kill us... Then she'll fire me... I'll end up lower than dirt, and my cousin will come and look down at me...",
+            "text": "And how are you going to pay her now? An athlete without a salary is an athlete who leaves! You want [NAME_ATHLETE] to resign, is that it?!",
             "background": "sports_complex",
             "shake": "medium"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "No money, no athlete, no team! Olympe will kill us... Then she'll fire me... I'll end up lower than dirt, and my cousin will come and look down at me...",
+            "background": "sports_complex"
         },
         {
             "character": "phil_coach",
@@ -1244,13 +1250,13 @@
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "\"WELL DONE ENYWAY!\" There's a mistake, and it's the most beautiful headline I've ever read.",
+            "text": "\"WELL DONE ENYWAY!\" Oh, that's adorable! What year is the child who wrote that in?",
             "background": "elysia_island"
         },
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Hi! I hung it up. But I'm not the one who wrote it.",
+            "text": "Hi! I'm the one who hung it up. And it ain't a child who wrote it. It's the schoolteacher.",
             "background": "elysia_island"
         },
         {
@@ -3465,7 +3471,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "And who can guarantee he'll understand them?",
+            "text": "And who can guarantee she'll understand them?",
             "background": "corridor_office"
         },
         {
@@ -3483,7 +3489,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "You're right. This team is a disaster. The coffee is lukewarm, the chairs creak, and nobody here grasps the extent of my genius.",
+            "text": "You're right. This team is a disaster. The coffee tastes like socks, the chairs creak, and nobody here grasps the extent of my genius.",
             "background": "corridor_office"
         },
         {
@@ -3501,7 +3507,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "And when we win, they save me a slice of cake. Even if I was odious that morning. In five years of studies, who ever saved you a slice of cake?",
+            "text": "And when we win, they save me a slice of cake. Even if I was odious that morning. In all these years working for Hesperia, who has ever saved you a slice of cake?",
             "background": "corridor_office"
         },
         {
@@ -3767,6 +3773,136 @@
             "background": "secret_affairs_room"
         }
     ],
+    "narcisse_first_bribe": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Come in, Phil, and close the door behind you. [NAME_ATHLETE] has just come back from the committee. Mission accomplished.",
+            "background": "secret_affairs_room",
+            "music": "intrigue"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "And... how did it go?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "A handshake, a banknote, a smile. In two seconds, our arguments became \"brilliant\". I've been repeating the same ones for years!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(I signed the authorisation between two schedules. Quickly enough not to have to read it.)",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Twenty thousand dollars.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Ariane!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "So that's the price of a smile from the committee. I had been wondering for a long time.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "You have no proof, my dear.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "I didn't look for any. [NAME_ATHLETE] told me everything, with only one question at the end: \"Did I do the right thing?\"",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "And... what did you answer?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "That you were the one to ask.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Hesperia pays twice as much, and sleeps very well at night.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "I know, Narcisse. That's why I don't work for Hesperia.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "Here, Phil. It's the portrait I was writing about you. It begins with \"This is the story of an honest man\". I'm going to need another first sentence.",
+            "background": "secret_affairs_room",
+            "music": "emotion"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Ariane, I...",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Don't say anything. I haven't found it yet. Good evening.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(She left the sheet on the desk. There's my name, and a single line, crossed out.)",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "We've saved months of negotiation, Phil. That is all that matters.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Do you really believe that?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "I'm a lawyer. Nobody ever asks me what I think.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(As I was leaving, he smoothed the sheet with his hand and put it away in a file. The only one in the room that doesn't compromise anyone.)",
+            "background": "secret_affairs_room"
+        }
+    ],
     "olympe_stygia": [
         {
             "character": "phil_coach",
@@ -3796,19 +3932,47 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Oh, there's a letter under your cup. With a golden seal... \"Republic of Stygia, Ministry of Sports\"?",
+            "text": "Oh, there's a letter under your cup. With a golden seal...",
             "background": "office"
         },
         {
-            "character": "olympe",
-            "expression": "surprised",
-            "text": "Don't read it! ... Right. You've read it.",
-            "background": "office"
+            "mode": "image",
+            "background": "stygia_letter"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(\"Republic of Stygia, Ministry of Sports. Madam President, for several years now, we have been following your team's journey with admiration.\")",
+            "background": "stygia_letter"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "\"In view of your remarkable results, we have the honour of offering you the leadership of the national team of Stygia.\" Olympe... THE great Stygia?",
+            "text": "(\"In view of your remarkable results, we have the honour of offering you the leadership of the national team of Stygia.\")",
+            "background": "stygia_letter"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(\"A stadium with sixty thousand seats, two hundred coaches and an office with a sea view await you. Your country would be proud to see you again.\")",
+            "background": "stygia_letter"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "...",
+            "background": "stygia_letter"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "It's rude to read my mail, you know?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Oh! I'm sorry, Olympe! I only wanted to move the cup, and... THE great Stygia?",
             "background": "office"
         },
         {
@@ -3826,7 +3990,7 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "It's a long story. I'll tell you the day we get the gold.",
+            "text": "It's a long story. I'll tell you one day.",
             "background": "office"
         },
         {
@@ -3912,7 +4076,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Oh, that's beautiful. Can we make a copy for my cousin?",
+            "text": "Oh, that's beautiful! Can I have a copy? The day Hesperia offers me my cousin's job, I want to be ready.",
             "background": "office"
         },
         {
@@ -4005,13 +4169,13 @@
         {
             "character": "theresa",
             "expression": "happy",
-            "text": "I came for one winter, when I was young. I missed the boat home, and someone asked me if there was any soup left. There always is.",
+            "text": "I was only meant to spend one winter here, when I was young. On the day I was leaving, I made a big farewell soup. The whole harbour had three helpings, and so did I, and the boat left without me. I never ran after it.",
             "background": "canteen_candles"
         },
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "I came for one article. I've written six hundred, and I still haven't found the ending.",
+            "text": "I left everything behind after your first FIGHT. My colleagues asked me why, and I promised to explain it in my next article. I've written six hundred since. I'm still looking for the answer.",
             "background": "canteen_candles"
         },
         {
@@ -4077,7 +4241,7 @@
         {
             "character": "narcisse",
             "expression": "disinterested",
-            "text": "The soup is decent. I have nothing else to declare.",
+            "text": "I stayed, that is a fact. But one more evening like this one, with candles and confessions, and I may well reconsider the matter.",
             "background": "canteen_candles"
         },
         {
@@ -4089,7 +4253,7 @@
         {
             "character": "narcisse",
             "expression": "angry",
-            "text": "It's wax!",
+            "text": "It's wax! Blasted candles!",
             "background": "canteen_candles"
         },
         {
@@ -4107,7 +4271,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "I'm still waiting for the answer, by the way.",
+            "text": "For my shop. With everything that happened next, I never dared to ask again.",
             "background": "canteen_candles"
         },
         {
@@ -4218,7 +4382,7 @@
         },
         {
             "character": "ariane",
-            "expression": "happy",
+            "expression": "happy_clay",
             "text": "Look, it's rising! It's rising! It's... Oh. It sat down.",
             "background": "pottery_studio",
             "shake": "weak"
@@ -4231,7 +4395,7 @@
         },
         {
             "character": "ariane",
-            "expression": "happy",
+            "expression": "happy_clay",
             "text": "It looks like Hector on a Monday morning.",
             "background": "pottery_studio"
         },
@@ -4243,7 +4407,7 @@
         },
         {
             "character": "ariane",
-            "expression": "happy",
+            "expression": "happy_clay",
             "text": "And that interview, Phil? \"The man who watched vases dry\". I already have the headline.",
             "background": "pottery_studio"
         },
@@ -4255,7 +4419,7 @@
         },
         {
             "character": "ariane",
-            "expression": "embarrassed",
+            "expression": "embarrassed_clay",
             "text": "In that case, I'll have to come back on Sunday. For the vase, of course.",
             "background": "pottery_studio"
         },

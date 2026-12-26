@@ -6,6 +6,8 @@
 <DialogLayout>:
 
     RelativeLayout:
+        # Only the background is displayed when the dialog stops on an image
+        opacity: 0 if root.is_image_mode else 1
         size_hint: (1, 1-0.14)
         pos_hint: {"center_x": 0.5}
         y: next_button.height + OFFSET * root.font_ratio

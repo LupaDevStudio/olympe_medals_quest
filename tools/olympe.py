@@ -103,6 +103,11 @@ for key in first_names_dict:
         for name in names_dict[key]:
             names_dict[COUNTRY_NAME].append(name)
 
+# Activities whose first performer is mentioned by a dialog
+FIRST_PERFORMERS = {
+    "first_massaged_athlete": MASSAGES,
+    "first_briber": ["secret_bribe"]
+}
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
@@ -936,7 +941,8 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
     GAME : Game
         Current game.
     mode : str
-        "first_athlete", "first_massaged_athlete", "most_tired_athlete" or "oldest_athlete".
+        "first_athlete", "first_massaged_athlete", "first_briber", "most_tired_athlete" or
+        "oldest_athlete".
 
     Returns
     -------
@@ -947,9 +953,10 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
         return None
     if mode == "oldest_athlete":
         return max(GAME.team, key=lambda athlete: athlete.age)
-    if mode == "first_massaged_athlete":
+    if mode in FIRST_PERFORMERS:
+        list_ids = [GAME.first_performers.get(activity) for activity in FIRST_PERFORMERS[mode]]
         for athlete in GAME.team:
-            if athlete.id in [GAME.first_performers.get(activity) for activity in MASSAGES]:
+            if athlete.id in list_ids:
                 return athlete
     if mode == "most_tired_athlete":
         return max(

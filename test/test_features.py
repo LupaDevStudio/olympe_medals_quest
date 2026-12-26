@@ -439,6 +439,17 @@ class TestStory(unittest.TestCase):
         # The first massage is saved with the game
         self.assertEqual(Game(game.export_dict()).first_performers["massage"], athlete.id)
 
+    def test_first_bribe(self):
+        game = prepare_game(year=15)
+        game.seen_dialogs.append("ariane_secret_room_built")
+        athlete = game.team[1]
+        athlete.current_planning = ["secret_bribe", "vacation", "vacation"]
+        launch_new_phase(GAME=game)
+        self.assertIn("narcisse_first_bribe", game.notifications_list)
+        self.assertEqual(
+            game.notifications_data["narcisse_first_bribe"]["athlete_id"], athlete.id)
+        self.assertTrue(game.has_cheated)
+
     def test_empty_team_before_the_arrival_of_diana(self):
         game = prepare_game(number_athletes=0, year=6)
         game.unlocked_characters.remove("diana")

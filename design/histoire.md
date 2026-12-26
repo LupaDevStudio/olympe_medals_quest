@@ -51,7 +51,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Hector explique comment licencier un athlète, tout en suppliant Phil de ne pas le faire.
 - Une fois un premier sport « mélangé » à portée, Narcisse vise des disciplines plus prestigieuses.
 - Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée.
-- **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas.
+- **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas. Au premier « petit billet » glissé au comité, Ariane lui rend le portrait qu'elle écrivait sur lui, « l'histoire d'un homme honnête » : il lui faut une autre première phrase. Narcisse le range dans un dossier, sans rien dire.
 
 ## Les rivaux d'Hesperia (années 8 à 17)
 
@@ -69,7 +69,7 @@ Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surp
 
 ## Les années de maturité (années 19 à 22)
 
-- **La lettre de Stygia (année 19)** : le pays natal d'Olympe, qui l'a refusée deux fois, lui propose de diriger son équipe nationale. Phil trouve la lettre sous une tasse et n'ose pas lui dire de rester. Hector, qui écoutait à la porte, panique : « Qui va ne pas me licencier, si vous n'êtes plus là ?! » Olympe répond à Stygia avec les mots de leur ancien refus.
+- **La lettre de Stygia (année 19)** : le pays natal d'Olympe, qui l'a refusée deux fois, lui propose de diriger son équipe nationale. Phil lit la lettre, posée sous une tasse (« C'est impoli de lire mon courrier, tu sais ? »), et n'ose pas lui dire de rester. Hector, qui écoutait à la porte, panique : « Qui va ne pas me licencier, si vous n'êtes plus là ?! » Olympe répond à Stygia avec les mots de leur ancien refus.
 - **La panne générale (année 20, veille du FIGHT)** : Olympe a branché un deuxième projecteur au pavillon des médailles, et l'île est dans le noir. À la cantine, à la bougie, chacun raconte pourquoi il est resté. Quand la lumière revient, ils l'éteignent exprès. La scène demande que la cantine soit ouverte.
 - **Le dimanche à l'atelier (année 22)** : Ariane découvre la remise où Phil fait ses vases, et rate le sien. Elle reviendra dimanche. « Pour le vase, bien entendu. » La scène n'arrive pas si le joueur a triché.
 

@@ -83,6 +83,7 @@ END_DURATION = 0.09
 EXPRESSIONS = {
     "happy": (1.04, 1.2),
     "happy_wink": (1.05, 1.3),
+    "happy_clay": (1.04, 1.2),
     "delighted": (1.08, 1.5),
     "proud": (1., 1.1),
     "surprised": (1.10, 1.4),
@@ -90,6 +91,7 @@ EXPRESSIONS = {
     "sad": (0.94, 0.6),
     "worry": (1.02, 0.8),
     "embarrassed": (1.02, 0.8),
+    "embarrassed_clay": (1.02, 0.8),
     "thinking": (0.98, 0.8),
     "malicious": (0.95, 0.9),
     "disinterested": (0.96, 0.4)
