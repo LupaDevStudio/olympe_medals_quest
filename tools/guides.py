@@ -1,0 +1,114 @@
+"""
+Module to guide the user during the first uses of each feature.
+
+A guide only depends on the state of the game, so that it can be resumed after having closed the
+application. The display is managed by `lupa_libraries/guide`.
+"""
+
+###############
+### Imports ###
+###############
+
+### Local imports ###
+
+from tools.data_structures import (
+    ACTIVITIES,
+    Athlete,
+    Game
+)
+from tools.navigation import must_choose_sport
+
+#################
+### Constants ###
+#################
+
+# Plannings asked at the beginning of the story: dialog and date, category of the activity to
+# choose (nothing to change if it is None) and position in the planning. The activity must be
+# chosen for the three months if the position is None.
+PLANNING_GUIDES = {
+    "training": {"dialog": "hector_sports_activities", "date": (3, 1), "category": None},
+    "skills": {
+        "dialog": "hector_skills_activities", "date": (3, 2), "category": "stats", "position": 1},
+    "job": {
+        "dialog": "hector_jobs_activities", "date": (3, 3), "category": "job", "position": 0},
+    "vacation": {
+        "dialog": "hector_fatigue", "date": (4, 1), "category": "break", "position": None}
+}
+# Menus to discover, once the dialog introducing them has been seen
+MENU_GUIDES = {
+    "recruit": {"dialog": "hector_recruit", "date": (5, 1), "menu": "team", "tab": "recruit"},
+    "templates": {"dialog": "simon_planning_board", "date": (5, 2)},
+    "sports_complex": {
+        "dialog": "ariane_interviews", "date": (5, 3), "menu": "sports_complex"}
+}
+# Guides finished when the state of the game changes, and not when a screen is displayed
+STATE_GUIDES = ["talk", *PLANNING_GUIDES, "inscription", "sport"]
+
+#################
+### Functions ###
+#################
+
+
+def get_guided_athlete(GAME: Game) -> Athlete | None:
+    """
+    Get the athlete whose planning is explained, if the athlete is able to follow it.
+    """
+    if len(GAME.team) != 1 or GAME.team[0].is_hurt:
+        return None
+    return GAME.team[0]
+
+
+def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
+    """
+    Check whether the planning of an athlete follows the instructions of a guide.
+    """
+    category = PLANNING_GUIDES[guide_id]["category"]
+    if category is None:
+        return True
+    list_matches = [
+        ACTIVITIES[activity_id].category == category for activity_id in athlete.current_planning]
+    return all(list_matches) if PLANNING_GUIDES[guide_id]["position"] is None else \
+        any(list_matches)
+
+
+def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
+    """
+    Find the guide to display, according to the state of the game.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    finished_guides : list[str]
+        Ids of the guides that the user has already followed, even during another game.
+
+    Returns
+    -------
+    str | None
+        Id of the guide, None if the user is free.
+    """
+    date = (GAME.year, GAME.trimester)
+    candidates = []
+
+    # The first characters to meet
+    if date == (3, 1) and GAME.notifications_list != []:
+        candidates.append("talk")
+
+    # The characters and the decisions come first
+    if GAME.notifications_list == [] and GAME.dilemma == {}:
+        is_fight = GAME.get_main_action() != "plan"
+        for guide_id, guide in PLANNING_GUIDES.items():
+            if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and \
+                    get_guided_athlete(GAME=GAME) is not None:
+                candidates.append(guide_id)
+        if is_fight and GAME.current_edition == 1 and GAME.fight_state == {} and \
+                GAME.fight_results == {}:
+            candidates.append("inscription")
+        if must_choose_sport(GAME=GAME):
+            candidates.append("sport")
+        for guide_id, guide in MENU_GUIDES.items():
+            if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and not is_fight:
+                candidates.append(guide_id)
+
+    return next(
+        (guide_id for guide_id in candidates if guide_id not in finished_guides), None)

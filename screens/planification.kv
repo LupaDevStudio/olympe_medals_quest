@@ -25,6 +25,7 @@
                 padding: (10*root.font_ratio, 5*root.font_ratio, 20*root.font_ratio, SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio)
 
     PressedWithIconButton:
+        id: templates_button
         text: root.templates_label
         icon_source: PATH_ICONS + "calendar.png"
         font_size: FONTS_SIZES.label
@@ -36,6 +37,7 @@
         release_function: root.open_templates_popup
 
     PressedButton:
+        id: validate_button
         text: root.validate_label
         background_color: COLORS.gold
         pressed_color: COLORS.gold_pressed

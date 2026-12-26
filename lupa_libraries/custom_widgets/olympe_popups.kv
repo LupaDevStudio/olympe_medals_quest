@@ -288,6 +288,7 @@
 
         # Same activity for the whole trimester
         PressedButton:
+            id: confirm_all_button
             text: root.confirm_all_button_text
             size_hint: (None, None)
             width: cancel_button.width
@@ -298,6 +299,7 @@
             release_function: root.confirm_all
 
         PressedButton:
+            id: confirm_button
             text: root.confirm_button_text
             background_color: COLORS.gold
             pressed_color: COLORS.gold_pressed

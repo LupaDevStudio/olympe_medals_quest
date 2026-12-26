@@ -115,6 +115,7 @@
             y: 3*MARGIN*root.font_ratio + self.height
 
         PressedButton:
+            id: second_activity_button
             text: root.change_text
             size_hint: first_activity_button.size_hint
             font_ratio: root.font_ratio
@@ -133,6 +134,7 @@
             y: 2*MARGIN*root.font_ratio
 
         PressedButton:
+            id: third_activity_button
             text: root.change_text
             size_hint: first_activity_button.size_hint
             font_ratio: root.font_ratio
@@ -171,6 +173,7 @@
         release_function: root.save_planning
 
     PressedButton:
+        id: validate_button
         text: root.validate_label
         background_color: COLORS.gold
         pressed_color: COLORS.gold_pressed

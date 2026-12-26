@@ -121,6 +121,7 @@ class Text():
         self.goals = data["goals"]
         self.dilemmas = data["dilemmas"]
         self.plannings = data["plannings"]
+        self.guides = data["guides"]
         self.objectives = data["objectives"]
         self.competition_event = data["competition_event"]
 
