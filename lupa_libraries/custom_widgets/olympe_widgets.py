@@ -197,6 +197,8 @@ class OlympeCard(RelativeLayout):
     foldable_mode = BooleanProperty(False)
     image_mode = BooleanProperty(False)
     money_mode = BooleanProperty(False)
+    # Arrow on the right, for the cards that can be pressed
+    arrow_mode = BooleanProperty(False)
     button_mode = BooleanProperty(False)
     left_surrounded_label_mode = BooleanProperty(False)
     first_icon_mode = BooleanProperty(False)
@@ -528,6 +530,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
     information_height = AliasProperty(get_information_height, None, bind=["information"])
     foldable_mode = BooleanProperty(False)
+    arrow_mode = BooleanProperty(False)
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
     image_source = StringProperty()
@@ -572,6 +575,55 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             screen = self.get_root_window().children[0].get_screen(
                 current_screen_name)
             screen.ask_redraw(self)
+
+
+class CardButtonBehavior(ButtonBehavior):
+    """
+    Make a whole card behave as a single button, whatever the widgets inside it.
+    """
+
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        play_effect("click")
+        self.release_function()
+
+
+class IgnoreChildrenTouch:
+    """
+    Do not transmit the touches to the widgets inside the card, some of them being buttons.
+    """
+
+    def on_touch_down(self, touch) -> bool:
+        return False
+
+    def on_touch_move(self, touch) -> bool:
+        return False
+
+    def on_touch_up(self, touch) -> bool:
+        return False
+
+
+class CharacterNameButton(CardButtonBehavior, IgnoreChildrenTouch, CharacterWithNameLayout):
+    """
+    Portrait with a name, which can be pressed anywhere.
+    """
+
+    def on_state(self, _, state: str) -> None:
+        self.background_color = \
+            COLORS.blue_pressed_olympe if state == "down" else COLORS.card_in_card
+
+
+class CharacterInfoButton(
+        CardButtonBehavior, IgnoreChildrenTouch, CharacterInfoWithMainSportsLayout):
+    """
+    Card with the main sports of an athlete, which can be pressed anywhere.
+    """
+
+    def on_state(self, _, state: str) -> None:
+        self.ids.card.background_color = \
+            COLORS.blue_pressed_olympe if state == "down" else COLORS.card_in_card
+
 
 class MedalsCard(RelativeLayout):
 

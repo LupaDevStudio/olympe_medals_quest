@@ -149,6 +149,14 @@
         minus_mode: root.money_minus_mode
         plus_mode: root.money_plus_mode
 
+    Image:
+        source: PATH_ICONS + "right_arrow.png"
+        size_hint: (None, None)
+        size: 14*root.font_ratio, 14*root.font_ratio
+        pos_hint: {"right": 0.97}
+        y: root.height - root.header_height//2*root.font_ratio - self.height//2
+        opacity: 1 if root.arrow_mode else 0
+
     PressedButton:
         id: button
         text: root.button_text
@@ -439,6 +447,8 @@
 
     # Background with title
     OlympeCard:
+        id: card
+        arrow_mode: root.arrow_mode
         header_mode: True
         header_text: root.title_card
         header_height: root.header_height
@@ -447,7 +457,8 @@
         has_icon_in_image: root.is_hurt
         image_source: root.image_source
         image_release_function: root.image_release_function
-        money_mode: True
+        # Leave the space to the name, the salary being written in the information too
+        money_mode: not root.arrow_mode
         money_amount: root.salary
         money_size_hint: (0.35, 0.5)
         foldable_mode: root.foldable_mode

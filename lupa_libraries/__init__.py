@@ -25,6 +25,8 @@ from lupa_libraries.custom_widgets import (
     CharacterWithNameLayout,
     CharacterWithMainInfoFireLayout,
     CharacterInfoWithMainSportsLayout,
+    CharacterInfoButton,
+    CharacterNameButton,
     CharacterSkillsLayout,
     SurroundedLabel,
     OlympeCard,

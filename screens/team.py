@@ -24,8 +24,8 @@ from kivy.uix.widget import Widget
 
 from lupa_libraries import (
     OlympeScreen,
-    CharacterWithNameLayout,
-    CharacterInfoWithMainSportsLayout
+    CharacterInfoButton,
+    CharacterNameButton
 )
 from tools.constants import (
     TEXT,
@@ -143,7 +143,7 @@ class TeamScreen(OlympeScreen):
                 width = (Window.size[0]*SCROLLVIEW_WIDTH - \
                     2*scrollview_layout.spacing[0] - \
                     2*scrollview_layout.padding[0]) / 3
-                athlete_button = CharacterWithNameLayout(
+                athlete_button = CharacterNameButton(
                     image_source=athlete.image,
                     icon_mode=athlete.is_hurt,
                     character_name=athlete.first_name,
@@ -163,7 +163,7 @@ class TeamScreen(OlympeScreen):
                     BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 +
                     number_lines * INFORMATION_HEIGHT)
 
-                athlete_button = CharacterInfoWithMainSportsLayout(
+                athlete_button = CharacterInfoButton(
                     image_source=athlete.image,
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
@@ -173,7 +173,8 @@ class TeamScreen(OlympeScreen):
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),
                     height=height,
-                    image_release_function=partial(self.go_to_athlete, athlete)
+                    arrow_mode=True,
+                    release_function=partial(self.go_to_athlete, athlete)
                 )
             
             return athlete_button
