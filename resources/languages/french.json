@@ -903,7 +903,7 @@
         },
         "research": {
             "title": "Rechercher de nouveaux sports",
-            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Ces négociations durent environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être recherché à la fois, et changer de sport fait perdre l'avancement en cours."
+            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Le premier sera accepté dès le prochain trimestre. Les suivants demanderont environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être recherché à la fois, et changer de sport fait perdre l'avancement en cours."
         },
         "transfer": {
             "title": "Sports de niveau 2",

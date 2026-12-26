@@ -2397,9 +2397,11 @@ class Game():
         researching_sport_id = self.get_current_unlocking_sport()
         if researching_sport_id is not None:
             category = SPORTS[researching_sport_id].category
+            # After the first medal, the committee immediately accepts a second sport
+            time_lobbying = 1 if len(self.unlocked_sports) == 1 else \
+                TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1)
             self.progress_in_research(
-                progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) /
-                TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1))
+                progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) / time_lobbying)
 
         # Update the stats of the athletes according to their health
         for athlete in self.team:

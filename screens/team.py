@@ -65,7 +65,7 @@ class TeamScreen(OlympeScreen):
     """
 
     navigation_id = "team"
-    list_tabs = ["team", "recruit"]
+    list_tabs = ["team", "recruit", "activities_menu"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "team",
         SCREEN_BACK_ARROW : "game",

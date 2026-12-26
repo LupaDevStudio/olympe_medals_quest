@@ -160,49 +160,8 @@
             bezier: [self.x, self.y, self.x, self.top, self.right, self.y, self.right, self.top] if self.mode == "right" else [self.x, self.top, self.x, self.y, self.right, self.top, self.right, self.y]
             cap: "none"
 
-<SportsTreeContent>:
-
-
 <SportsScrollView>:
-    bar_margin: 0
-    bar_width: 8
-    scroll_type:['bars', 'content']
+    bar_width: 0
+    scroll_type: ["content"]
     do_scroll_x: True
-    do_scroll_y: False
-
-
-<SportsTree>:
-
-    canvas.before:
-        # Background
-        Color:
-            rgba: COLORS.transparent_black
-        Rectangle:
-            pos: self.pos
-            size: self.size
-
-        # Séparation
-        Color:
-            rgba: COLORS.white
-        Line:
-            points: [self.pos[0],self.pos[1]+ self.size[1]*0.8,self.pos[0] + self.size[0],self.pos[1]+ self.size[1]*0.8]
-
-    Label:
-        id: label
-        text: "Sports"
-        font_size: root.font_ratio * root.font_size
-        font_name: root.text_font_name
-        pos_hint: {"center_x":0.5,"top":0.9}
-        shorten: False
-        size_hint: (None, None)
-        text_size: (None, None)
-        size: self.texture_size
-        halign: "left"
-        valign: "middle"
-        color: root.font_color
-    
-    SportsScrollView:
-        font_ratio: root.font_ratio
-        size_hint: (1,0.8)
-        pos_hint: {"x":0,"y":0}
-
+    do_scroll_y: True

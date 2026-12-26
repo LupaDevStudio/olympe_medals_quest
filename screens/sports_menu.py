@@ -8,6 +8,7 @@ Module to create the team screen.
 
 ### Kivy imports ###
 
+from kivy.clock import Clock
 from kivy.properties import (
     StringProperty
 )
@@ -37,7 +38,7 @@ class SportsMenuScreen(OlympeScreen):
     """
 
     navigation_id = "sports_menu"
-    list_tabs = ["sports_menu", "activities_menu", "medals"]
+    list_tabs = ["sports_menu", "medals"]
     dict_type_screen = {
         SCREEN_TITLE_ICON: "sports_menu",
         SCREEN_BACK_ARROW: "game",
@@ -64,7 +65,15 @@ class SportsMenuScreen(OlympeScreen):
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
 
-        self.sports_tree_content.build_tree(self.GAME.sports_unlocking_progress)
+        # Wait for the size of the card
+        Clock.schedule_once(self.show_main_sport)
+
+    def show_main_sport(self, *_) -> None:
+        """
+        Begin with the sport in negotiation, or with the first sport of the team.
+        """
+        self.sports_tree_content.show_sport(
+            sport_id=self.GAME.get_current_unlocking_sport() or self.GAME.first_sport)
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
@@ -77,4 +86,5 @@ class SportsMenuScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             unlock_sport_mode=unlock_sport_mode
         )
+        self.sports_tree_content.build_tree()
         scrollview_layout.add_widget(self.sports_tree_content)

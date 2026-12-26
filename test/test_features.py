@@ -694,6 +694,33 @@ class TestPlannings(unittest.TestCase):
             self.assertEqual(len(text.split("\n")), 3)
             self.assertNotIn("[", text)
 
+    def test_second_sport_before_the_first_recruits(self):
+        rd.seed(4)
+        game = prepare_game(number_athletes=1, year=4)
+        game.trimester = 4
+        game.unlocked_modes.append("unlock_sports")
+        game.seen_dialogs.append("olympe_sports_research")
+        launch_new_phase(GAME=game)
+        self.assertEqual((game.year, game.trimester), (5, 1))
+        # The recruits wait for the choice of a second sport
+        self.assertNotIn("hector_recruit", game.notifications_list)
+        sport_id = next(
+            sport_id for sport_id in SPORTS if sport_id not in game.unlocked_sports)
+        game.sports_unlocking_progress[sport_id] = 0.001
+        launch_new_phase(GAME=game)
+        self.assertEqual(game.unlocked_sports, [game.first_sport, sport_id])
+        self.assertIn("hector_recruit", game.notifications_list)
+        finish_dialog(GAME=game, dialog_code="hector_recruit")
+        recruits = game.recrutable_athletes[-3:]
+        self.assertEqual(sum(sport_id in athlete.sports for athlete in recruits[1:]), 2)
+
+        # The next negotiations are longer
+        third_sport_id = next(
+            sport_id for sport_id in SPORTS if sport_id not in game.unlocked_sports)
+        game.sports_unlocking_progress[third_sport_id] = 0.001
+        launch_new_phase(GAME=game)
+        self.assertNotIn(third_sport_id, game.unlocked_sports)
+
     def test_templates_are_introduced_by_simon(self):
         game = prepare_game(number_athletes=1, year=5)
         game.unlocked_characters.append("simon")

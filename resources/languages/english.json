@@ -903,7 +903,7 @@
         },
         "research": {
             "title": "Researching new sports",
-            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
+            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. The first one will be accepted from the next quarter. The next ones will take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
         },
         "transfer": {
             "title": "Level 2 sports",

@@ -17,11 +17,13 @@ import test
 from lupa_libraries.custom_widgets import calendar_animation
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
+from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
 from test.test_features import prepare_game
 from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
+from tools.data_structures import SPORTS
 from tools.olympe import get_report_text
 from tools.path import PATH_TEXT_FONT
 
@@ -91,6 +93,20 @@ class TestWidgets(unittest.TestCase):
         spinner.select_value(spinner.dropdown, "b")
         confirm.assert_called_once_with("b")
         self.assertEqual(spinner.text, "b")
+
+    def test_tree_of_sports_is_a_loop(self):
+        levels = get_sports_by_level()
+        for level, list_sports in enumerate(levels):
+            # The levels have the same length, to come back together
+            self.assertEqual(len(list_sports), len(levels[0]))
+            for index, sport_id in enumerate(list_sports):
+                requirements = SPORTS[sport_id].requirements
+                if level > 0:
+                    # Each sport is linked to the two closest ones below it
+                    previous = levels[level - 1]
+                    self.assertEqual(
+                        set(requirements),
+                        {previous[index], previous[(index + 1) % len(previous)]})
 
     def test_calendar_shows_all_the_months_and_finishes_once(self):
         on_finish = mock.Mock()

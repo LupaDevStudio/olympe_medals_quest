@@ -1246,49 +1246,11 @@
             "background": "elysia_island"
         }
     ],
-    "hector_recruit": [
-        {
-            "character": "hector",
-            "expression": "happy",
-            "text": "Phil, viens par ici, s'il te plaît, il faut que je te montre quelque chose !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "Hector, vous avez l'air de bonne humeur ! Ça fait plaisir à voir.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "sad",
-            "text": "Merci de l'avoir fait remarquer. C'est passé.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "neutral",
-            "text": "Bref, des athlètes se sont présentés ce matin. Ils veulent rejoindre notre équipe ! De leur plein gré ! J'ai vérifié deux fois. Notre médaille les a impressionnés.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Mais c'est une excellente nouvelle !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "embarrassed",
-            "text": "Oui, sauf que nous n'avons pas assez d'argent pour les embaucher tous. L'un d'entre eux, ça devrait passer. Je te laisse choisir. Comme ça, si c'est une erreur, ce sera la tienne.",
-            "background": "sports_complex"
-        }
-    ],
     "olympe_sports_research": [
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Bonjour, Phil ! J'ai quelqu'un à te présenter. Veux-tu bien me suivre dans mon bureau ?",
+            "text": "Phil, une dernière chose ! J'ai quelqu'un à te présenter. Veux-tu bien me suivre dans mon bureau ?",
             "background": "corridor_office"
         },
         {
@@ -1337,13 +1299,13 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Narcisse fera pression sur la presse et sur le comité, et toi, tu choisiras le sport à défendre ! Puisque tu recrutes, pense à la spécialité de tes futurs athlètes. Narcisse, y arriveras-tu avant la prochaine édition ?",
+            "text": "Narcisse fera pression sur la presse et sur le comité, et toi, tu choisiras le sport à défendre ! Choisis bien : tes prochains athlètes devront s'y spécialiser. Narcisse, combien de temps te faudra-t-il ?",
             "background": "office"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Avec un budget illimité, sans aucun doute, Madame la Présidente.",
+            "text": "Pour le premier, trois mois. Le comité pleure encore d'émotion devant votre médaille. Pour les suivants, comptez trois ans. Et un budget illimité.",
             "background": "office"
         },
         {
@@ -1357,6 +1319,44 @@
             "expression": "neutral",
             "text": "Nous en reparlerons, Narcisse ! Je te laisse avec Phil, je cours annoncer la bonne nouvelle à Hector. Il va être si heureux !",
             "background": "office"
+        }
+    ],
+    "hector_recruit": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil, viens par ici, s'il te plaît, il faut que je te montre quelque chose !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Hector, vous avez l'air de bonne humeur ! Ça fait plaisir à voir.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Merci de l'avoir fait remarquer. C'est passé.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Bref, des athlètes se sont présentés ce matin. Ils veulent rejoindre notre équipe ! De leur plein gré ! J'ai vérifié deux fois. Notre médaille les a impressionnés, et certains pratiquent même [THE_LAST_SPORT] !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Pile le sport que Narcisse vient de faire accepter ? Mais c'est une excellente nouvelle !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Oui, sauf que nous n'avons pas assez d'argent pour les embaucher tous. L'un d'entre eux, ça devrait passer. Je te laisse choisir. Comme ça, si c'est une erreur, ce sera la tienne.",
+            "background": "sports_complex"
         }
     ],
     "simon_planning_board": [

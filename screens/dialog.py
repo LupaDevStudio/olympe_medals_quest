@@ -142,6 +142,7 @@ class DialogScreen(OlympeScreen):
             "[THE_NEW_SPORT_CAPITALIZE]": the_name[0].upper() + the_name[1:],
             "[A_NEW_SPORT]": first_sport_text["a_name"],
             "[SKILL_NEW_SPORT]": TEXT.stats[first_sport.stats[0]].lower(),
+            "[THE_LAST_SPORT]": TEXT.sports[self.GAME.unlocked_sports[-1]]["the_name"],
             "[NAME_ATHLETE]": self.name_athlete
         }
 

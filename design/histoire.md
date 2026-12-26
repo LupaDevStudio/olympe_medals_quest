@@ -36,12 +36,13 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Épuisée, l'athlète s'endort au feu rouge. Phil découvre la fatigue et les congés.
 - **La traversée (année 4)** : l'équipe part pour le FIGHT à bord du « Majestueux », un bateau de pêche dont Simon a bouché la coque avec un vase de Phil. À l'arrivée, le stade est plus grand que leur île.
 - **L'inscription (année 4)** : au guichet 12, l'agent Argus ne trouve pas Elysia sur sa carte. L'île est cachée sous une tache de café.
-- **Premier FIGHT (année 4)** : Elysia remporte une médaille. Olympe exulte, embauche Phil « définitivement » et fait construire un pavillon des médailles pour une seule médaille. De nouveaux athlètes veulent rejoindre l'équipe.
+- **Premier FIGHT (année 4)** : Elysia remporte une médaille. Olympe exulte, embauche Phil « définitivement » et fait construire un pavillon des médailles pour une seule médaille.
 
 ## Acte II : l'équipe se construit (années 5 à 9)
 
 - Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
-- **Narcisse** rejoint l'équipe. Il fera pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances.
+- **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Le comité, encore ému, en accepte un deuxième en trois mois.
+- Les premières recrues se présentent alors, et certaines pratiquent déjà ce nouveau sport.
 - **Ariane** a démissionné de son poste prestigieux, impressionnée par la performance de l'île. Elle veut une tour de presse et explique l'importance de la réputation.
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
 - Les athlètes réclament des augmentations, vieillissent, et participent à des compétitions nationales, continentales et mondiales.

@@ -8,6 +8,7 @@ Module to create the team screen.
 
 ### Python imports ###
 
+import math
 from functools import partial
 
 ### Kivy imports ###
@@ -64,6 +65,7 @@ from tools.path import (
 #################
 
 MAX_CATEGORY_SIZE = 64
+NUMBER_COLUMNS = 5
 
 #############
 ### Class ###
@@ -75,8 +77,8 @@ class ActivitiesMenuScreen(OlympeScreen):
     Class to manage the team screen of the game.
     """
 
-    navigation_id = "sports_menu"
-    list_tabs = ["sports_menu", "activities_menu", "medals"]
+    navigation_id = "team"
+    list_tabs = ["team", "recruit", "activities_menu"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "activities_menu",
         SCREEN_BACK_ARROW : "game",
@@ -86,6 +88,7 @@ class ActivitiesMenuScreen(OlympeScreen):
     activities_unlocked_title = StringProperty()
     current_activity_title = StringProperty()
     category_size = NumericProperty(0)
+    number_rows = NumericProperty(1)
 
     activities_card = None
 
@@ -117,7 +120,7 @@ class ActivitiesMenuScreen(OlympeScreen):
         self.category_buttons = {}
         # The buttons do not become huge on the tablets
         width_button = min(
-            (Window.size[0]*SCROLLVIEW_WIDTH-6*MARGIN*self.font_ratio)/5,
+            (Window.size[0]*SCROLLVIEW_WIDTH-6*MARGIN*self.font_ratio)/NUMBER_COLUMNS,
             MAX_CATEGORY_SIZE*self.font_ratio)
         self.category_size = width_button
 
@@ -127,6 +130,7 @@ class ActivitiesMenuScreen(OlympeScreen):
                 "sports", "stats", "press", "job",
                 "secrets", "break", "competition", "others"
             ]
+        self.number_rows = max(1, math.ceil(len(unlocked_activity_categories) / NUMBER_COLUMNS))
         for category in unlocked_activity_categories:
             category_button = IconPressedButton(
                 font_ratio=self.font_ratio,

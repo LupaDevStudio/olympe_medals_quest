@@ -10,32 +10,10 @@
         size_hint: (SCROLLVIEW_WIDTH, root.content_height-LEGEND_HEIGHT)
         font_ratio: root.font_ratio
 
-        CustomScrollview:
-            id: scrollview
-            bar_width: 5*root.font_ratio
-            bar_color: COLORS.blue_olympe
-            bar_inactive_color: COLORS.light_blue_olympe
+        SportsScrollView:
+            id: scrollview_layout
             size_hint: (1, None)
             height: self.parent.height - HEADER_HEIGHT*root.font_ratio - SCROLL_VIEW_SPACING_VERTICAL*root.font_ratio
-            bar_margin: 8*root.font_ratio
-
-            SportsScrollView:
-                id: scrollview_layout
-
-    # The tree continues on both sides
-    Image:
-        source: PATH_ICONS + "left_arrow.png"
-        size_hint: (None, None)
-        size: (22*root.font_ratio, 22*root.font_ratio)
-        pos_hint: {"x": (1-SCROLLVIEW_WIDTH)/2 + 0.01, "center_y": 0.45}
-        opacity: 0.8 if scrollview.scroll_x > 0.02 else 0
-
-    Image:
-        source: PATH_ICONS + "right_arrow.png"
-        size_hint: (None, None)
-        size: (22*root.font_ratio, 22*root.font_ratio)
-        pos_hint: {"right": (1+SCROLLVIEW_WIDTH)/2 - 0.01, "center_y": 0.45}
-        opacity: 0.8 if scrollview.scroll_x < 0.98 else 0
 
     RelativeLayout:
         id: bottom_bar

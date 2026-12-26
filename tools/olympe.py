@@ -726,9 +726,11 @@ def generate_athlete(
 
     return athlete
 
-def add_basic_recruits(GAME: Game, number: int, max_price: int | None = None) -> None:
+def add_basic_recruits(
+        GAME: Game, number: int, max_price: int | None = None,
+        with_last_sport: bool = False) -> None:
     """
-    Add recrutable athletes with a basic level, practicing the first sport.
+    Add recrutable athletes with a basic level, practicing the first sport by default.
 
     Parameters
     ----------
@@ -738,12 +740,15 @@ def add_basic_recruits(GAME: Game, number: int, max_price: int | None = None) ->
         Number of athletes to add.
     max_price : int | None, optional (default is None)
         Highest recruit price accepted by the athletes.
+    with_last_sport : bool, optional (default is False)
+        Whether all the athletes except one practice the last sport accepted at the FIGHT.
     """
     new_athletes_list = []
-    for _ in range(number):
+    for index in range(number):
         athlete = generate_athlete(
             GAME=GAME,
-            main_sport=GAME.first_sport,
+            main_sport=GAME.unlocked_sports[-1] if with_last_sport and index > 0 else
+            GAME.first_sport,
             max_level=MIN_LEVEL_SPECIALIST,
             age=rd.randint(16, 28),
             time_for_recruit=4)
@@ -932,6 +937,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = len(GAME.medals) >= value
         elif key == "researching_sport":
             is_satisfied = (GAME.get_current_unlocking_sport() is not None) == value
+        elif key == "min_number_sports":
+            is_satisfied = len(GAME.unlocked_sports) >= value
         elif key == "min_age":
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":

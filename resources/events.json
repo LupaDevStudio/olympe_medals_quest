@@ -178,27 +178,10 @@
                 "experience_bonus": 0.2
             }
         },
-        "hector_recruit": {
+        "olympe_sports_research": {
             "year": 4,
             "trimester": 4,
             "order": 3,
-            "effects": {
-                "unlocked_menus": [
-                    "recruit"
-                ],
-                "recruits": {
-                    "number": 3
-                },
-                "tutorials": [
-                    "recruit",
-                    "traits"
-                ]
-            }
-        },
-        "olympe_sports_research": {
-            "year": 5,
-            "trimester": 1,
-            "order": 1,
             "effects": {
                 "unlocked_characters": [
                     "narcisse"
@@ -212,6 +195,27 @@
                 ],
                 "tutorials": [
                     "research"
+                ]
+            }
+        },
+        "hector_recruit": {
+            "year": 5,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "min_number_sports": 2
+            },
+            "effects": {
+                "unlocked_menus": [
+                    "recruit"
+                ],
+                "recruits": {
+                    "number": 3,
+                    "with_last_sport": true
+                },
+                "tutorials": [
+                    "recruit",
+                    "traits"
                 ]
             }
         },
