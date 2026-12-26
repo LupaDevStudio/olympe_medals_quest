@@ -1946,6 +1946,93 @@
             "background": "sports_complex"
         }
     ],
+    "diana_decline": [
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Phil, do you have a minute? It's about [NAME_ATHLETE].",
+            "background": "sports_complex",
+            "music": "diana"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "An injury?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "No, no, everything's fine! Well... almost everything.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "I ran the tests three times. Those legs are going just a tiny bit slower than before.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "A lack of sleep?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "A lack of youth. After thirty, you lose a little bit every year. Strength and speed first, technique next.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Thirty?! But I passed that a very long time ago! What do I have left?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Charm, Hector! Charm never gets old!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "It's true that potted plants have always been very fond of me.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "And what can we do, Diana?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "At first, good training makes up for it. But one day, it won't be enough. We need to start preparing the next generation, big brother.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "And how do you tell someone that?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "With kind words. And a cake, just in case.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(I brought the cake. [NAME_ATHLETE] had already understood, and had been training the younger ones for a week.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_hesperia": [
         {
             "character": "hector",

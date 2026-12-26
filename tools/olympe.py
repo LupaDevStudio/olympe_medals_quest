@@ -57,6 +57,8 @@ from tools.data_structures import (
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
     MAX_REPUTATION,
+    STRENGTH,
+    TECHNIQUE,
     COUNTRY_NAME
 )
 from tools.goals import (
@@ -183,6 +185,37 @@ def format_money(money: int) -> str:
     Separate the thousands of an amount of money according to the language.
     """
     return TEXT.format_number(money)
+
+def get_decline_text(GAME: Game, athlete: Athlete, mode: Literal["name", "description"]) -> str:
+    """
+    Describe the effects of the age on an athlete.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    athlete : Athlete
+        Athlete concerned.
+    mode : Literal["name", "description"]
+        Short text for the lists, or details for the page of the athlete.
+
+    Returns
+    -------
+    str
+        Text to display, empty if the athlete does not lose any level.
+    """
+    if "grow_old" not in GAME.unlocked_modes or not athlete.is_declining:
+        return ""
+    text: str = TEXT.decline[mode]
+    decline = athlete.get_yearly_decline()
+    for key, value in (
+            ("[PHYSICAL]", decline[STRENGTH]), ("[TECHNICAL]", decline[TECHNIQUE]),
+            ("[SPORTS]", decline["sports"])):
+        number = f"{100 * value:.1f}"
+        text = text.replace(
+            key, number.replace(".", ",") if TEXT.language == "french" else number)
+    return text
+
 
 def get_report_text(GAME: Game) -> str:
     """

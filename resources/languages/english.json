@@ -241,6 +241,11 @@
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals +@%"
     },
+    "decline": {
+        "title": "Declining",
+        "name": "Declining: up to -[PHYSICAL]% per year",
+        "description": "Each year, age takes away [PHYSICAL]% in strength and speed, [TECHNICAL]% in technique and precision, and [SPORTS]% in their sports. Charm never gets old.\n\nTraining can make up for this loss, which increases with age."
+    },
     "competition_inscriptions": {
         "select": "Enter",
         "unselect": "Withdraw",
@@ -886,7 +891,7 @@
         },
         "salary": {
             "title": "Salaries and ageing",
-            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nWith age, athletes gradually lose their physical skills. Remember to prepare the next generation!"
+            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nFrom the age of 31, athletes lose a little of their level every year, and more and more as they get older. The word \"Declining\" then appears on their page. Think about preparing the next generation!"
         },
         "competitions": {
             "title": "Competitions",
@@ -1031,7 +1036,8 @@
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
         "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
         "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
-        "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT."
+        "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
+        "decline": "[NAME] is [AGE] years old and is starting to lose a little of their level every year. Training can make up for it, but think about preparing the next generation."
     },
     "achievements": {
         "first_medal": {

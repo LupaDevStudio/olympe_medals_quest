@@ -1946,6 +1946,93 @@
             "background": "sports_complex"
         }
     ],
+    "diana_decline": [
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Phil, tu as une minute ? C'est à propos de [NAME_ATHLETE].",
+            "background": "sports_complex",
+            "music": "diana"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Une blessure ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Non, non, tout va bien ! Enfin... presque tout.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "J'ai refait ses tests trois fois. Ses jambes vont un tout petit peu moins vite qu'avant.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Un manque de sommeil ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "embarrassed",
+            "text": "Un manque de jeunesse. Passé trente ans, on perd un petit peu chaque année. La force et la vitesse d'abord, la technique ensuite.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Trente ans ?! Mais je les ai depuis très longtemps, moi ! Qu'est-ce qu'il me reste ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy_wink",
+            "text": "Le charme, Hector ! Le charme ne vieillit jamais !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "C'est vrai que les plantes vertes m'ont toujours beaucoup apprécié.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et qu'est-ce qu'on peut faire, Diane ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "neutral",
+            "text": "Au début, un bon entraînement compense. Mais un jour, ça ne suffira plus. Il faut commencer à préparer la relève, grand frère.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "Et comment annonce-t-on cela à quelqu'un ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Avec des mots gentils. Et un gâteau, au cas où.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(J'ai apporté le gâteau. [NAME_ATHLETE] avait déjà compris, et entraînait les plus jeunes depuis une semaine.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_hesperia": [
         {
             "character": "hector",

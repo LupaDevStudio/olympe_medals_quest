@@ -27,6 +27,7 @@ from tools.constants import (
 )
 from tools.data_structures import (
     MAX_TITLES,
+    MAX_XP,
     Athlete,
     CompetitionActivity,
     Game,
@@ -77,6 +78,7 @@ from tools.navigation import (
 from tools.olympe import (
     finish_dialog,
     generate_athlete,
+    get_decline_text,
     get_report_text,
     launch_new_phase,
     update_notifications
@@ -521,6 +523,33 @@ class TestPlannings(unittest.TestCase):
         apply_template(GAME=game, list_athletes=game.team, template="sport")
         self.assertEqual(
             sum(athlete.get_trimester_price_activities() for athlete in game.team), 0)
+
+    def test_decline_is_displayed(self):
+        game = prepare_game()
+        game.trimester = 4
+        game.unlocked_modes.append("grow_old")
+        athlete, young_athlete = game.team[:2]
+        athlete.age, young_athlete.age = 30, 20
+        self.assertEqual(get_decline_text(GAME=game, athlete=athlete, mode="name"), "")
+        game.go_to_next_trimester()
+        self.assertEqual(
+            [event["parameters"]["AGE"] for event in game.trimester_report
+             if event["code"] == "decline" and
+             event["parameters"]["NAME"] == athlete.full_name], [31])
+        self.assertEqual(get_decline_text(GAME=game, athlete=young_athlete, mode="name"), "")
+        for mode in ("name", "description"):
+            text = get_decline_text(GAME=game, athlete=athlete, mode=mode)
+            self.assertNotIn("[", text)
+            self.assertNotEqual(text, "")
+
+        # The loss displayed is the real one
+        athlete.age = 40
+        athlete.stats["strength"]["points"] = 50
+        for _ in range(4):
+            athlete.update_trimester_performance(grow_old=True)
+        self.assertAlmostEqual(
+            (50 - athlete.stats["strength"]["points"]) / MAX_XP,
+            athlete.get_yearly_decline()["strength"])
 
     def test_one_athlete_per_competition(self):
         rd.seed(10)

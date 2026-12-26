@@ -44,6 +44,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
 - Les athlètes réclament des augmentations, vieillissent, et participent à des compétitions nationales, continentales et mondiales.
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
+- Dès qu'un athlète dépasse trente ans, Diane explique à Phil que l'âge fait perdre un peu de niveau chaque année. Hector, vexé, se console : le charme ne vieillit jamais.
 - Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage. Le jour de son premier massage, terrifiée par un genou, elle demande à Phil d'attendre derrière la porte. Le genou fait « crac », mais un bon « crac » : elle n'a plus peur.
 
 ## Acte III : l'ambition et ses compromis (années 10 à 16)

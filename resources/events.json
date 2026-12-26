@@ -301,6 +301,24 @@
                 ]
             }
         },
+        "diana_decline": {
+            "year": 7,
+            "trimester": 3,
+            "order": 3,
+            "pass_athlete_name": "oldest_athlete",
+            "conditions": {
+                "min_age": 31,
+                "min_number_athletes": 2,
+                "unlocked_modes": [
+                    "grow_old"
+                ],
+                "unlocked_characters": [
+                    "diana"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
         "hector_hesperia": {
             "year": 8,
             "trimester": 3,

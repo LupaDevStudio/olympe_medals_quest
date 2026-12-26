@@ -44,7 +44,8 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
-    convert_ratio_to_percentage
+    convert_ratio_to_percentage,
+    get_decline_text
 )
 
 #################
@@ -123,7 +124,11 @@ class TeamScreen(OlympeScreen):
         elif "fatigue" in self.GAME.unlocked_modes:
             list_information.insert(0, TEXT.team["fatigue"].replace(
                 "@", convert_ratio_to_percentage(athlete.fatigue)))
-        return "  -  ".join(list_information)
+        information = "  -  ".join(list_information)
+
+        # The effects of the age are on their own line
+        decline_text = get_decline_text(GAME=self.GAME, athlete=athlete, mode="name")
+        return information if decline_text == "" else information + "\n" + decline_text
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
@@ -149,15 +154,18 @@ class TeamScreen(OlympeScreen):
             # Display the characters in a list
             else:
                 skills_dict = athlete.get_best_sports()
+                information = self.get_information(athlete=athlete)
+                number_lines = 1 + information.count("\n")
                 height = self.font_ratio * (
-                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
+                    BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 +
+                    number_lines * INFORMATION_HEIGHT)
 
                 athlete_button = CharacterInfoWithMainSportsLayout(
                     image_source=athlete.image,
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
-                    information=self.get_information(athlete=athlete),
+                    information=information,
                     skills_dict=skills_dict,
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),

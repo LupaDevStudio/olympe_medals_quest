@@ -285,6 +285,7 @@ ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
 ### Ages ###
 
 AGE_BEGIN_GROW_OLD = 30
+NUMBER_TRIMESTERS_PER_YEAR = 4
 # Points lost each trimester for each year over the limit
 POINTS_LOST_GROW_OLD = {
     STRENGTH: 0.05,
@@ -1516,6 +1517,25 @@ class Athlete():
                 stat_dict=value)
         return tier_rank_dict
 
+    @property
+    def is_declining(self) -> bool:
+        return self.age > AGE_BEGIN_GROW_OLD
+
+    def get_yearly_decline(self) -> dict[str, float]:
+        """
+        Get the part of the maximum level lost each year because of the age, between 0 and 1.
+
+        Returns
+        -------
+        dict[str, float]
+            Losses for each stat, and for "sports".
+        """
+        years_over_limit = max(self.age - AGE_BEGIN_GROW_OLD, 0)
+        factor = NUMBER_TRIMESTERS_PER_YEAR * years_over_limit / MAX_XP
+        return {
+            **{stat: factor * points for stat, points in POINTS_LOST_GROW_OLD.items()},
+            "sports": factor * POINTS_LOST_GROW_OLD_SPORT}
+
     def update_trimester_performance(self, grow_old: bool = False) -> None:
         """
         Update the state of the athlete at the end of the trimester.
@@ -2534,6 +2554,8 @@ class Game():
     def begin_new_year(self):
         for athlete in self.team:
             athlete.age += 1
+            if athlete.age == AGE_BEGIN_GROW_OLD + 1 and "grow_old" in self.unlocked_modes:
+                self.add_to_report("decline", NAME=athlete.full_name, AGE=athlete.age)
 
         # Olympe supports the sports complex every year
         if self.year >= YEAR_BEGIN_SUBSIDY:
