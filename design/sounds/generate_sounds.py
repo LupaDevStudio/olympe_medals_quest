@@ -200,6 +200,12 @@ def create_popup() -> np.ndarray:
         + 0.12 * shape(filter_noise(0.12, 800, 3500), 0.03, 0.08)
 
 
+def create_page() -> np.ndarray:
+    # The page is lifted, then it flies away
+    return shape(filter_noise(0.2, 900, 3200), 0.05, 0.13) \
+        + 0.5 * shape(filter_noise(0.2, 2500, 6000), 0.1, 0.08)
+
+
 def create_refused() -> np.ndarray:
     times = get_times(0.09)
     note = shape(np.sin(2 * np.pi * 175 * times) + 0.4 * np.sin(2 * np.pi * 525 * times), 0.005, 0.03)
@@ -310,7 +316,8 @@ SOUNDS = {
     "medal_silver": (lambda: create_medal(["E5", "G5", "C6"], 0.12, 3), -20),
     "medal_gold": (lambda: create_medal(["C5", "E5", "G5", "C6", "E6"], 0.1, 6), -19),
     "achievement": (create_achievement, -20),
-    "objective": (create_objective, -21)
+    "objective": (create_objective, -21),
+    "page": (create_page, -29)
 }
 
 #################

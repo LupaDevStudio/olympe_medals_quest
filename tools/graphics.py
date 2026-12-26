@@ -72,6 +72,10 @@ class Colors():
         self.transparent_black = (12 / 255, 28 / 255, 44 / 255, 0.8)
         self.card_in_card = (150 / 255, 195 / 255, 225 / 255, 0.1)
         self.popup = (14 / 255, 32 / 255, 50 / 255, 0.98)
+        # Lists of choices
+        self.spinner = (28 / 255, 58 / 255, 82 / 255, 1)
+        self.spinner_pressed = (20 / 255, 44 / 255, 64 / 255, 1)
+        self.spinner_border = (1, 1, 1, 0.35)
         self.overlay = (4 / 255, 10 / 255, 18 / 255, 0.72)
 
         self.navigation = (8 / 255, 20 / 255, 33 / 255, 0.96)
@@ -143,6 +147,8 @@ BUTTON_HEIGHT = 40
 BIG_BUTTON_HEIGHT = 65
 ROOM_HEIGHT = 150
 SUBTITLE_HEIGHT = 25
+# Ratio of the height of the screen
+MAX_POPUP_HEIGHT = 0.85
 LABEL_HEIGHT = 25
 
 # Radius

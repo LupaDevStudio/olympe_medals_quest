@@ -14,7 +14,7 @@
         },
         {
             "character": "atlas",
-            "text": "En tant que président du Festival International de Glorieux et Héroïques Tournois, plus simplement dénommé FIGHT, c'est un immense honneur pour moi de prendre la parole aujourd'hui. Je tiens à remercier les participants, les organisateurs et les fans, sans qui je parlerais tout seul dans une très grande salle.",
+            "text": "En tant que président du Festival International de Glorieux et Héroïques Tournois, plus simplement dénommé FIGHT, je tiens à remercier les participants, les organisateurs et les fans, sans qui je parlerais tout seul dans une très grande salle.",
             "background": "president_speech"
         },
         {
@@ -26,22 +26,7 @@
         },
         {
             "character": "atlas",
-            "text": "Il est maintenant temps de dévoiler le programme de cette vingt-et-unième édition du FIGHT ! Vous allez être témoins de performances incroyables, d'exploits inoubliables, d'un suspense insoutenable, d'échecs cuisants aussi, et de blessures atroces, comme à chaque édition !",
-            "background": "president_speech"
-        },
-        {
-            "character": "atlas",
-            "text": "D'abord, auront lieu les traditionnels concours d'athlétisme, où les plus rapides et les plus forts se mesureront dans les épreuves depuis si longtemps connues du 100 mètres, du saut en hauteur et du lancer de javelot.",
-            "background": "president_speech"
-        },
-        {
-            "character": "atlas",
-            "text": "Ensuite, nous passerons à la gymnastique et à la danse, où les participants mettront en valeur leur charme et leur agilité à travers des chorégraphies hors du commun !",
-            "background": "president_speech"
-        },
-        {
-            "character": "atlas",
-            "text": "Cela ne s'arrêtera pas là ! Les athlètes pourront démontrer leur force, leur précision et leur vigueur à travers les épreuves de tir à l'arc, escalade, boxe, escrime, natation et [THE_NEW_SPORT]...",
+            "text": "Au programme de cette vingt-et-unième édition : des exploits inoubliables, des échecs cuisants, et des blessures atroces, comme à chaque fois ! Et bien sûr, vos épreuves préférées : athlétisme, gymnastique, escrime, natation et [THE_NEW_SPORT]...",
             "background": "president_speech"
         },
         {
@@ -66,12 +51,6 @@
             "background": "president_speech_sheet",
             "shake": "weak_no_sound",
             "sound": "journalists_camera"
-        },
-        {
-            "character": "atlas",
-            "expression": "embarrassed",
-            "text": "Non, hum, c'est...",
-            "background": "president_speech_sheet"
         },
         {
             "character": "journalist",
@@ -101,16 +80,6 @@
             "text": "...",
             "background": "olympe_tv",
             "volume": 0
-        },
-        {
-            "character": "olympe",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "...",
-            "background": "olympe_phone",
-            "sound": "phone_composing"
         },
         {
             "character": "hector",
@@ -147,41 +116,9 @@
                 true,
                 true
             ],
-            "text": "Madame la Présidente ? Euh, comment... ?",
-            "background": "hector_phone"
-        },
-        {
-            "character": "olympe",
-            "expression": "angry",
-            "mystery": [
-                true,
-                false
-            ],
-            "text": "Tout de suite.",
-            "background": "olympe_phone",
-            "shake": "weak"
-        },
-        {
-            "character": "hector",
-            "expression": "surprised",
-            "mystery": [
-                true,
-                true
-            ],
             "text": "... ?",
             "background": "hector_phone",
             "sound": "end_call"
-        },
-        {
-            "character": "hector",
-            "mystery": [
-                true,
-                true
-            ],
-            "text": "Madame la Présidente ?",
-            "background": "office",
-            "music": "olympe",
-            "volume": 1
         },
         {
             "character": "olympe",
@@ -190,7 +127,9 @@
                 false
             ],
             "text": "Hector, tu en as mis du temps ! Sept minutes ! Tu as écouté le discours du président du FIGHT ?",
-            "background": "office"
+            "background": "office",
+            "music": "olympe",
+            "volume": 1
         },
         {
             "character": "hector",
@@ -209,11 +148,6 @@
                 false
             ],
             "text": "Quel piètre ministre des Sports tu fais ! Heureusement que je suis là pour prendre la situation en main. Je l'ai regardé, moi, et c'est notre chance ! Nous allons remporter une médaille !",
-            "background": "office"
-        },
-        {
-            "character": "hector",
-            "text": "Comment vous...",
             "background": "office"
         },
         {
@@ -237,39 +171,8 @@
                 true,
                 false
             ],
-            "text": "Je te charge de trouver un entraîneur sportif qui constituera une incroyable équipe d'athlètes, et qui nous rapportera cette belle médaille !",
+            "text": "Je te charge de trouver un entraîneur sportif, qui nous rapportera cette belle médaille ! Et pas n'importe lequel : le meilleur des meilleurs ! Ramène-le ici, et vite !",
             "background": "office"
-        },
-        {
-            "character": "hector",
-            "text": "Mais je...",
-            "background": "office"
-        },
-        {
-            "character": "olympe",
-            "mystery": [
-                true,
-                false
-            ],
-            "text": "File, trouve-moi cet entraîneur et ramène-le ici !",
-            "background": "office"
-        },
-        {
-            "character": "hector",
-            "expression": "embarrassed",
-            "text": "Nous n'avons pas de...",
-            "background": "office"
-        },
-        {
-            "character": "olympe",
-            "expression": "angry",
-            "mystery": [
-                true,
-                false
-            ],
-            "text": "Un entraîneur sportif, je veux. Et pas n'importe lequel : le meilleur des meilleurs ! Ramène-le ici et vite !",
-            "background": "office",
-            "shake": "weak"
         },
         {
             "character": "hector",
@@ -290,15 +193,6 @@
         {
             "character": "phil",
             "text": "(Ah, si seulement j'étais aussi doué que toi, Diane...)",
-            "mystery": [
-                true,
-                true
-            ],
-            "background": "corridor_office"
-        },
-        {
-            "character": "phil",
-            "text": "(Allez, encore une fois pour être sûr. Bonjour, Madame la Présidente, je viens solliciter...)",
             "mystery": [
                 true,
                 true
@@ -357,27 +251,9 @@
             "background": "corridor_office"
         },
         {
-            "character": "phil",
-            "expression": "surprised",
-            "text": "Mais...",
-            "background": "corridor_office",
-            "shake": "weak"
-        },
-        {
             "character": "hector",
             "text": "Viens avec moi, je vais te présenter à Madame la Présidente. Elle t'attend depuis longtemps, tu sais ! Au moins dix minutes.",
             "background": "corridor_office"
-        },
-        {
-            "character": "phil",
-            "text": "(La Présidente ! Il faut que je me reconcentre ! Je viens demander la subvention aux boutiques... Mais non, ce n'est pas ça ! Aux commerces traditionnels, plutôt !)",
-            "background": "corridor_office"
-        },
-        {
-            "character": "hector",
-            "text": "Madame la Présidente.",
-            "background": "office",
-            "volume": 1
         },
         {
             "character": "olympe",
@@ -386,12 +262,8 @@
                 false
             ],
             "text": "Hector, déjà de retour ? Quelle agréable surprise ! Qui est ce jeune homme qui t'accompagne ?",
-            "background": "office"
-        },
-        {
-            "character": "phil",
-            "text": "Je m'appelle...",
-            "background": "office"
+            "background": "office",
+            "volume": 1
         },
         {
             "character": "hector",
@@ -410,22 +282,8 @@
         },
         {
             "character": "phil",
-            "expression": "surprised",
-            "text": "Euh... Je ne suis pas entraîneur sportif... Je venais ici pour les droits de...",
-            "background": "office"
-        },
-        {
-            "character": "olympe",
-            "text": "Pas encore entraîneur sportif, tu veux dire. Quel est ton nom ?",
-            "mystery": [
-                true,
-                false
-            ],
-            "background": "office"
-        },
-        {
-            "character": "phil",
-            "text": "Phil... mais je ne veux pas être entraîneur sportif, je voulais vous parler des subventions...",
+            "expression": "embarrassed",
+            "text": "Euh... Phil. Mais je ne suis pas entraîneur sportif ! Je voulais vous parler des subventions...",
             "background": "office"
         },
         {
@@ -449,19 +307,6 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Je te pardonne. Après tout, tu es notre meilleur élément ! Bienvenue dans l'équipe ! Voici Hector, mon ministre des Sports, que tu connais déjà, et moi-même, Olympe, présidente d'Elysia ! À nous trois, nous allons remporter la première médaille d'Elysia au FIGHT !",
-            "background": "office"
-        },
-        {
-            "character": "phil",
-            "expression": "embarrassed",
-            "text": "Madame, il y a...",
-            "background": "office",
-            "shake": "weak"
-        },
-        {
-            "character": "olympe",
-            "expression": "happy",
-            "text": "Tu peux m'appeler Olympe, nous formons une équipe à présent !",
             "background": "office"
         },
         {
@@ -496,20 +341,8 @@
         },
         {
             "character": "olympe",
-            "text": "Oh, tu as une sœur... Ne t'inquiète pas, je m'en occupe.",
-            "background": "office"
-        },
-        {
-            "character": "phil",
-            "expression": "surprised",
-            "text": "Comment cela ?",
-            "background": "office",
-            "shake": "weak"
-        },
-        {
-            "character": "olympe",
             "expression": "delighted",
-            "text": "Elle ne manquera de rien pour finir ses études, j'y veillerai personnellement. C'est acté ! Je reviendrai vers vous deux dans trois mois, le temps de compléter notre équipe de choc ! Annonce la bonne nouvelle à ta sœur, Phil, et fais tes valises !",
+            "text": "Oh, tu as une sœur... Elle ne manquera de rien pour finir ses études, j'y veillerai personnellement. C'est acté ! Je reviendrai vers vous deux dans trois mois, le temps de compléter notre équipe de choc ! Annonce la bonne nouvelle à ta sœur, Phil, et fais tes valises !",
             "background": "office"
         }
     ],
@@ -902,7 +735,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Phil, Hector ! C'est le grand jour ! J'en rêve depuis plus d'un an et demi, et je n'ai pas dormi depuis mardi ! Voici 10 000 dollars pour inscrire [NAME_ATHLETE], au cas où vous auriez encore vidé les caisses. Je compte sur vous !",
+            "text": "Phil, Hector ! C'est le grand départ ! J'en rêve depuis plus d'un an et demi, et je n'ai pas dormi depuis mardi ! Voici 10 000 dollars pour inscrire [NAME_ATHLETE], au cas où vous auriez encore vidé les caisses. Je compte sur vous !",
             "background": "sports_complex",
             "shake": "weak_no_sound"
         },
@@ -921,7 +754,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Ça ne te regarde pas ! Qu'est-ce que tu fais encore là ?! File au guichet inscrire [NAME_ATHLETE] ! On se retrouve dans les tribunes.",
+            "text": "Ça ne te regarde pas ! Qu'est-ce que tu fais encore là ?! File préparer les valises ! Le bateau part dans une heure, et il n'y en a qu'un !",
             "background": "sports_complex",
             "shake": "medium"
         },
@@ -930,6 +763,99 @@
             "expression": "disinterested",
             "text": "(Je ferais mieux de le laisser tranquille...)",
             "background": "sports_complex"
+        }
+    ],
+    "olympe_first_trip": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... C'est ça, le navire présidentiel ?",
+            "background": "boat"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "« Le Majestueux » ! Le fleuron de la marine élysienne ! Un moteur, quatre places, et une canne à pêche !",
+            "background": "boat"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Quatre places ? Mais nous sommes cinq.",
+            "background": "boat"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Et Hector s'est proposé pour ramer debout !",
+            "background": "boat"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Je n'ai rien proposé du tout.",
+            "background": "boat"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Attention où qu'vous mettez les pieds. Y avait un trou dans la coque. J'l'ai bouché avec un vase.",
+            "background": "boat"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Un vase ? Un de MES vases ?!",
+            "background": "boat"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ouais. Y tient bien. C'est d'la bonne qualité.",
+            "background": "boat"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(C'est le plus beau compliment que j'aie reçu depuis que je suis entraîneur.)",
+            "background": "boat"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Et... c'est encore loin, le FIGHT ?",
+            "background": "boat"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Neuf heures de traversée ! J'en profite pour composer notre hymne ! « Ô Elysia, toi qui flottes... »",
+            "background": "boat"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Neuf heures...",
+            "background": "boat"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Terre ! Terre ! Regardez-moi ce stade ! Il est plus grand que notre île !",
+            "background": "fight_harbour",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... Il est VRAIMENT plus grand que notre île.",
+            "background": "fight_harbour"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Cent mille places. Même en invitant tout Elysia, les chèvres comprises, on ne remplirait pas une tribune.)",
+            "background": "fight_harbour"
         }
     ],
     "clerk_inscription": [

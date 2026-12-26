@@ -714,6 +714,14 @@
             "kind": "background",
             "prompt": "A spectacular state-of-the-art sports centre. {gym} Glass roof, polished light wood, an indoor running track, a balcony, blue and gold accents, trees behind the glass walls, golden sunlight."
         },
+        "backgrounds/boat.jpg": {
+            "kind": "background",
+            "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls."
+        },
+        "backgrounds/fight_harbour.jpg": {
+            "kind": "background",
+            "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. A gigantic futuristic stadium with white arches and spotlights dominates the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."
+        },
         "backgrounds/fight_desk.jpg": {
             "kind": "background",
             "prompt": "A registration desk in the entrance hall of a stadium, seen from the front of the queue. An old-fashioned wooden counter with a glass window, a big rubber stamp, a tall pile of forms and a steaming coffee mug. On the wall behind it, a large old map of the world with a round brown coffee stain in the middle of the ocean. A tall green potted plant on the right, red queue ropes, rows of colourful pennants on the ceiling, dull neon light."

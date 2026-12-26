@@ -8,6 +8,7 @@ Module to create widgets with the pressed style.
 
 ### Kivy imports ###
 
+from kivy.animation import Animation
 from kivy.uix.widget import Widget
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.label import Label
@@ -22,8 +23,6 @@ from kivy.properties import (
     BooleanProperty,
     ListProperty
 )
-from kivy.compat import string_types
-from kivy.factory import Factory
 
 ### Local imports ###
 
@@ -36,6 +35,13 @@ from tools.path import (
     PATH_TITLE_FONT
 )
 from tools.sounds import play_effect
+
+#################
+### Constants ###
+#################
+
+# Space between a spinner and its list
+SPINNER_GAP = 5
 
 #############
 ### Class ###
@@ -319,40 +325,52 @@ class TextMoneyLayoutUnderPressedButton(ButtonBehavior, RelativeLayout):
 
 
 class PressedSpinnerOption(ButtonBehavior, Label):
+    """
+    Choice in the list of a spinner.
+    """
 
     font_ratio = NumericProperty(1)
-    background_color = ColorProperty((0.5, 0.5, 0.5, 1))
-    radius = NumericProperty(RADIUS)
+    option_font_size = NumericProperty(FONTS_SIZES.button)
+    is_selected = BooleanProperty(False)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.always_release = True
+        self.always_release = False
 
     def on_press(self):
-        self.color = self.background_color
         play_effect("click")
         return super().on_press()
 
-    def on_release(self):
-        self.color = self.parent.parent.text_color
-        return super().on_release()
-
 
 class PressedDropDown(DropDown):
+    """
+    List of the choices of a spinner, displayed below it or above it.
+    """
 
     font_ratio = NumericProperty(1)
-    radius = NumericProperty(RADIUS)
-    background_color = ColorProperty((0, 0, 0, 1))
-    background_disabled_color = ColorProperty((1, 1, 1, 1))
-    pressed_color = ColorProperty((1, 1, 1, 1))
-    pressed_disabled_color = ColorProperty((1, 1, 1, 1))
-    text_color = ColorProperty((0, 0, 0, 1))
-    disable_button = BooleanProperty(False)
-    press_button = BooleanProperty(False)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.container.spacing = 2
+        self.bind(font_ratio=self.update_spacing)
+        self.update_spacing()
+
+    def update_spacing(self, *_) -> None:
+        self.container.padding = 5*self.font_ratio
+        self.container.spacing = 3*self.font_ratio
+
+    def _reposition(self, *largs):
+        # The list is scrolled if there is not enough space on the best side of the spinner
+        spinner, window = self.attach_to, self._win
+        if spinner is not None and window and spinner.get_parent_window():
+            gap = SPINNER_GAP*self.font_ratio
+            _, bottom = spinner.to_window(*spinner.pos)
+            _, top = spinner.to_window(spinner.x, spinner.top)
+            self.max_height = max(bottom, window.height - top) - 3*gap
+            super()._reposition(*largs)
+            if self.top <= bottom + 1:
+                self.top = bottom - gap
+            else:
+                self.y = top + gap
 
     def on_dismiss(self):
         self.scroll_y = 1
@@ -360,117 +378,51 @@ class PressedDropDown(DropDown):
 
 
 class PressedSpinner(ButtonBehavior, RelativeLayout):
+    """
+    Field opening a list of choices.
+
+    The function is only called when the choice has changed.
+    """
 
     font_ratio = NumericProperty(1)
-    text_color = ColorProperty((1, 1, 1, 1))
-    radius = NumericProperty(RADIUS)
     font_size = NumericProperty(FONTS_SIZES.button)
     text = StringProperty()
-
-    ### Colors ###
-
-    background_color = ColorProperty(COLORS.blue_olympe)
-    pressed_color = ColorProperty(COLORS.blue_pressed_olympe)
-    background_disabled_color = ColorProperty(COLORS.gray_disable)
-    pressed_disabled_color = ColorProperty(COLORS.gray_pressed_disable)
-    dropdown_color = ColorProperty(COLORS.light_blue_olympe)
-
-    ### Button behavior ###
-
-    press_button = BooleanProperty(False)
-    disable_button = BooleanProperty(False)
-    confirm_function = ObjectProperty(lambda x: 1 + 1)
-
-    ### Spinner variables ###
-
     values = ListProperty()
-    text_autoupdate = BooleanProperty(False)
-    option_cls = ObjectProperty(PressedSpinnerOption)
-    dropdown_cls = ObjectProperty(PressedDropDown)
+    confirm_function = ObjectProperty(lambda value: None)
     is_open = BooleanProperty(False)
-    sync_height = BooleanProperty(False)
+    # Half of the height of the arrow, negative when it goes up
+    arrow_height = NumericProperty(3)
 
     def __init__(self, **kwargs):
-        self._dropdown = None
+        self.dropdown = PressedDropDown()
         super().__init__(**kwargs)
-        fbind = self.fbind
-        build_dropdown = self._build_dropdown
-        fbind('on_release', self._toggle_dropdown)
-        fbind('dropdown_cls', build_dropdown)
-        fbind('option_cls', build_dropdown)
-        fbind('values', self._update_dropdown)
-        fbind('size', self._update_dropdown_size)
-        fbind('text_autoupdate', self._update_dropdown)
-        fbind('font_ratio', self._update_dropdown)
-        build_dropdown()
+        self.dropdown.bind(
+            on_select=self.select_value, on_dismiss=self.close_dropdown)
 
-    def _build_dropdown(self, *largs):
-        if self._dropdown:
-            self._dropdown.unbind(on_select=self._on_dropdown_select)
-            self._dropdown.unbind(on_dismiss=self._close_dropdown)
-            self._dropdown.dismiss()
-            self._dropdown = None
-        cls = self.dropdown_cls
-        if isinstance(cls, string_types):
-            cls = Factory.get(cls)
-        self._dropdown = cls()
-        self._dropdown.bind(on_select=self._on_dropdown_select)
-        self._dropdown.bind(on_dismiss=self._close_dropdown)
-        self._update_dropdown()
+    def on_release(self) -> None:
+        if self.values and not self.is_open:
+            play_effect("click")
+            self.open_dropdown()
 
-    def _update_dropdown_size(self, *largs):
-        if not self.sync_height:
-            return
-        dp = self._dropdown
-        if not dp:
-            return
+    def open_dropdown(self) -> None:
+        self.dropdown.clear_widgets()
+        self.dropdown.font_ratio = self.font_ratio
+        for value in self.values:
+            option = PressedSpinnerOption(
+                text=value, font_ratio=self.font_ratio, option_font_size=self.font_size,
+                is_selected=value == self.text)
+            option.bind(on_release=lambda option: self.dropdown.select(option.text))
+            self.dropdown.add_widget(option)
+        self.dropdown.open(self)
+        self.is_open = True
+        Animation(arrow_height=-3, duration=0.12).start(self)
 
-        container = dp.container
-        if not container:
-            return
-        h = self.height
-        for item in container.children[:]:
-            item.height = h
-
-    def _update_dropdown(self, *largs):
-        dp = self._dropdown
-        cls = self.option_cls
-        values = self.values
-        text_autoupdate = self.text_autoupdate
-        if isinstance(cls, string_types):
-            cls = Factory.get(cls)
-        dp.clear_widgets()
-        for value in values:
-            item = cls(text=value, font_ratio=self.font_ratio)
-            item.height = self.height if self.sync_height else item.height
-            item.bind(on_release=lambda option: dp.select(option.text))
-            dp.add_widget(item)
-        if text_autoupdate:
-            if values:
-                if not self.text or self.text not in values:
-                    self.text = values[0]
-            else:
-                self.text = ''
-
-    def _toggle_dropdown(self, *largs):
-        if self.values:
-            self.is_open = not self.is_open
-
-    def _close_dropdown(self, *largs):
+    def close_dropdown(self, *_) -> None:
         self.is_open = False
-        self.confirm_function(self.text)
+        Animation(arrow_height=3, duration=0.12).start(self)
 
-    def _on_dropdown_select(self, instance, data, *largs):
-        self.text = data
-        self.is_open = False
+    def select_value(self, _dropdown: DropDown, value: str) -> None:
+        if value != self.text:
+            self.text = value
+            self.confirm_function(value)
 
-    def on_is_open(self, instance, value):
-
-        if value:
-            self._dropdown.open(self)
-            self.press_button = True
-
-        else:
-            if self._dropdown.attach_to:
-                self._dropdown.dismiss()
-            self.press_button = False

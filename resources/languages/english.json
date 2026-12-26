@@ -27,7 +27,35 @@
         "later": "Later",
         "all": "All",
         "continue": "Continue",
-        "apply": "Apply"
+        "apply": "Apply",
+        "months": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+        ],
+        "short_months": [
+            "Jan.",
+            "Feb.",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "Aug.",
+            "Sept.",
+            "Oct.",
+            "Nov.",
+            "Dec."
+        ]
     },
     "home": {
         "play": "Play"
@@ -89,7 +117,6 @@
         "talk_number": "@ conversations are waiting for you",
         "solve_dilemma": "Make a decision",
         "todo": "To do",
-        "all_good": "Everything is in order, you can plan the quarter.",
         "resume_fight": "Resume the FIGHT",
         "todo_dilemma": "@ is waiting for your answer",
         "todo_hurt": "@ unavailable",
@@ -130,7 +157,8 @@
         "warning_tired": "@: too tired at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
         "warning_debt": "You will end the quarter with $@.",
-        "warning_question": "Confirm this quarter anyway?"
+        "warning_question": "Confirm this quarter anyway?",
+        "locked": "You will be able to change the schedule from the next quarter."
     },
     "schedule": {
         "progression": "Progress",
@@ -855,7 +883,7 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter. During the FIGHT, the athletes who are not entered follow their usual planning.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
+            "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank F to rank S."
         },
         "templates": {
             "title": "Schedule templates",

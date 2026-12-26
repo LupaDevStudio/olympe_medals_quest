@@ -1,4 +1,5 @@
 #:kivy 2.2.1
+#:set MONTH_WIDTH 44
 #:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set CHARACTER_LINE_OFFSET_HORIZONTAL 5
 #:set CHARACTER_NAME_HEIGHT_HINT 0.3
@@ -707,9 +708,9 @@
         text: root.list_activities[0]
         font_ratio: root.font_ratio
         size_hint: (None, None)
-        width: root.width*0.85 - character.width
+        width: root.width*0.85 - character.width - MONTH_WIDTH*root.font_ratio
         height: (character.height - 2*MARGIN*root.font_ratio)/3
-        x: 0.1*root.width + character.width
+        x: 0.1*root.width + character.width + MONTH_WIDTH*root.font_ratio
         y: second_activity.y + second_activity.height + MARGIN*root.font_ratio
 
     SurroundedLabel:
@@ -719,7 +720,7 @@
         size_hint: (None, None)
         width: first_activity.width
         height: first_activity.height
-        x: 0.1*root.width + character.width
+        x: first_activity.x
         y: third_activity.y + third_activity.height + MARGIN*root.font_ratio
 
     SurroundedLabel:
@@ -729,21 +730,72 @@
         size_hint: (None, None)
         width: first_activity.width
         height: first_activity.height
-        x: 0.1*root.width + character.width
+        x: first_activity.x
         y: MARGIN*root.font_ratio + planning_button.height + planning_button.y
 
     # Planning button
     PressedButton:
         id: planning_button
-        text: root.planning_text if root.planification_unlocked else "???"
+        text: root.planning_text
         size_hint: (None, None)
-        width: first_activity.width
+        width: root.width*0.85 - character.width
         height: SKILL_HEIGHT * root.font_ratio
+        opacity: 1 if root.planification_unlocked else 0
         font_ratio: root.font_ratio
         x: 0.1*root.width + character.width
         y: MARGIN*root.font_ratio
         release_function: root.release_function
         disable_button: not root.planification_unlocked
+
+    # The planning cannot be changed at the very beginning of the game
+    Label:
+        text: root.locked_text
+        opacity: 0 if root.planification_unlocked else 1
+        size_hint: (None, None)
+        size: planning_button.size
+        pos: planning_button.pos
+        text_size: self.size
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.small_label*root.font_ratio
+        color: COLORS.gray_text
+        halign: "left"
+        valign: "middle"
+
+    ### Months ###
+
+    MonthLabel:
+        text: root.list_months[0]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: first_activity.y
+        height: first_activity.height
+
+    MonthLabel:
+        text: root.list_months[1]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: second_activity.y
+        height: first_activity.height
+
+    MonthLabel:
+        text: root.list_months[2]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: third_activity.y
+        height: first_activity.height
+
+# Month of an activity
+<MonthLabel@Label>:
+
+    font_ratio: 1
+    size_hint: (None, None)
+    width: MONTH_WIDTH*self.font_ratio
+    text_size: self.size
+    font_name: PATH_TITLE_FONT
+    font_size: FONTS_SIZES.small_label*self.font_ratio
+    color: COLORS.gold
+    halign: "left"
+    valign: "middle"
 
 <SmallPlanificationCard>:
 

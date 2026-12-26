@@ -51,7 +51,9 @@ FORMANTS = {
 VOICES = {
     "olympe": {"pitch": 290, "tract": 1.15, "breath": 0.03},
     "phil": {"pitch": 172, "tract": 1.02, "breath": 0.03},
-    "phil_thoughts": {"pitch": 160, "tract": 1.0, "breath": 0.35, "softness": 0.55},
+    # Same voice, quieter and muffled, since it is only heard by Phil
+    "phil_thoughts": {
+        "pitch": 164, "tract": 1.0, "breath": 0.01, "softness": 0.6, "loudness": 0.5},
     "hector": {"pitch": 138, "tract": 0.97, "breath": 0.06},
     "ariane": {"pitch": 262, "tract": 1.12, "breath": 0.07},
     "narcisse": {"pitch": 148, "tract": 0.99, "breath": 0.02},
@@ -92,7 +94,7 @@ def soften(signal: np.ndarray, size: int) -> np.ndarray:
 
 def create_syllable(
         consonant: str, vowel: str, pitch: float, tract: float, breath: float,
-        softness: float, generator: np.random.Generator) -> np.ndarray:
+        softness: float, loudness: float, generator: np.random.Generator) -> np.ndarray:
     """
     Create one syllable, whose vowel is constant to be linked to the next one.
 
@@ -102,7 +104,7 @@ def create_syllable(
         Type of consonant: p (short), s (blown), m (hummed) or an empty string.
     vowel : str
         Vowel of the syllable.
-    pitch, tract, breath, softness : float
+    pitch, tract, breath, softness, loudness : float
         Characteristics of the voice.
     generator : np.random.Generator
         Generator of the noise.
@@ -126,19 +128,21 @@ def create_syllable(
         + 0.45 * np.sin(2 * pi * pitch * times)
     signal /= np.sqrt((signal**2).mean())
 
-    # The consonants are soft, otherwise the speech is jerky
+    # The consonants are soft, otherwise the speech is jerky. The highest and the loudest parts of
+    # the noise are removed, since they sound like crackles
+    soft_noise = np.clip(soften(np.diff(noise, prepend=0), 5), -0.6, 0.6) * (1 - 0.6 * softness)
     if consonant == "m":
         hum = 1.1 * np.sin(2 * pi * pitch * times) + 0.3 * np.sin(4 * pi * pitch * times)
         opening = np.clip((times - 0.018) / 0.035, 0, 1)
         signal = signal * opening + hum * (1 - opening)
     elif consonant == "p":
         closing = 1 - 0.75 * np.exp(-((times - 0.012) / 0.012)**2)
-        signal = signal * closing + 0.35 * soften(noise, 9) * np.exp(-times / 0.006)
+        signal = signal * closing + 0.3 * soft_noise * np.exp(-times / 0.006)
     elif consonant == "s":
         blow = np.exp(-((times - 0.022) / 0.014)**2)
-        signal = signal * (1 - 0.6 * blow) + 0.22 * np.diff(noise, prepend=0) * blow
+        signal = signal * (1 - 0.6 * blow) + 0.3 * soft_noise * blow
     # Each syllable becomes slightly quieter, to be distinguished from the next one
-    return 0.12 * signal * (0.6 + 0.4 * np.exp(-np.maximum(times - 0.04, 0) / 0.07))
+    return 0.12 * loudness * signal * (0.6 + 0.4 * np.exp(-np.maximum(times - 0.04, 0) / 0.07))
 
 
 def save_voice(voice_id: str, voice: dict) -> None:
@@ -149,7 +153,7 @@ def save_voice(voice_id: str, voice: dict) -> None:
     signal = np.concatenate([
         create_syllable(
             consonant=consonant, vowel=vowel, generator=generator,
-            **{"softness": 0, **voice})
+            **{"softness": 0, "loudness": 1, **voice})
         for consonant in CONSONANTS for vowel in VOWELS])
     samples = (np.clip(signal, -0.98, 0.98) * 32767).astype("<i2")
     Path(VOICES_FOLDER).mkdir(exist_ok=True)

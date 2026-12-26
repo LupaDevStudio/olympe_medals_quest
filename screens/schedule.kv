@@ -65,13 +65,34 @@
 
         ### Activities ###
 
+        MonthLabel:
+            text: root.list_months[0]
+            font_ratio: root.font_ratio
+            pos_hint: {"x": 0.05}
+            y: first_activity.y
+            height: first_activity.height
+
+        MonthLabel:
+            text: root.list_months[1]
+            font_ratio: root.font_ratio
+            pos_hint: {"x": 0.05}
+            y: second_activity.y
+            height: first_activity.height
+
+        MonthLabel:
+            text: root.list_months[2]
+            font_ratio: root.font_ratio
+            pos_hint: {"x": 0.05}
+            y: third_activity.y
+            height: first_activity.height
+
         SurroundedLabel:
             id: first_activity
             text: ""
             font_ratio: root.font_ratio
-            size_hint: (0.55, None)
+            size_hint: (0.43, None)
             height: BUTTON_HEIGHT*root.font_ratio
-            pos_hint: {"x": 0.05}
+            pos_hint: {"x": 0.19}
             y: 4*MARGIN*root.font_ratio + 2*self.height
 
         PressedButton:

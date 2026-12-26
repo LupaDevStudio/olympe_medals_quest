@@ -22,6 +22,7 @@ from kivy.properties import (
 
 from lupa_libraries import (
     AutoLabel,
+    CalendarAnimation,
     ChoiceCard,
     OlympeScreen,
     PlanificationCard,
@@ -130,6 +131,7 @@ class PlanificationScreen(OlympeScreen):
                 is_folded=self.folded_dict[athlete.id][0],
                 athlete=athlete,
                 planification_unlocked="planification" in self.GAME.unlocked_modes,
+                trimester=self.GAME.trimester,
                 planification_release_function=partial(self.open_schedule_screen, athlete)
             )
 
@@ -297,7 +299,15 @@ class PlanificationScreen(OlympeScreen):
         )
 
     def validate_planning(self):
+        title = f"{TEXT.general['year']} {self.GAME.year} - " \
+            f"{TEXT.general['trimester']} {self.GAME.trimester}"
+        months = TEXT.get_months(trimester=self.GAME.trimester)
         launch_new_phase(GAME=self.GAME)
-        self.go_to_next_screen(
-            screen_name="game"
-        )
+
+        # Show that the time goes by, before the news of the next trimester
+        CalendarAnimation(
+            title=title,
+            months=months + TEXT.get_months(trimester=self.GAME.trimester)[:1],
+            on_finish=partial(self.go_to_next_screen, screen_name="game"),
+            font_ratio=self.font_ratio
+        ).open()

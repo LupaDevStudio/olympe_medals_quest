@@ -71,11 +71,13 @@ DICT_VOWELS = {
 
 # Duration of a syllable, in number of letters displayed
 LETTERS_PER_SYLLABLE = 5
-SYLLABLE_DURATIONS = (0.125, 0.19)
+SYLLABLE_DURATIONS = (0.125, 0.17)
 # Time during which two syllables are mixed, to link them
 LINK_DURATION = 0.045
 START_DURATION = 0.012
 END_DURATION = 0.09
+# Number of frames to stop a voice which has not finished
+FADE_OUT_FRAMES = 4
 
 ### Intonation ###
 
@@ -326,6 +328,23 @@ def add_syllable(
         speech[start + index] = max(-32768, min(32767, value))
     speech.extend(samples[number_common:])
 
+
+def fade_out(sound: Sound) -> None:
+    """
+    Stop a sound in a few frames, since a sudden stop is heard as a crackle.
+    """
+    step = sound.volume / FADE_OUT_FRAMES
+
+    def reduce_volume(*_) -> bool:
+        if sound.state == "play" and sound.volume > 1.5 * step:
+            sound.volume -= step
+            return True
+        sound.stop()
+        sound.unload()
+        return False
+
+    Clock.schedule_interval(reduce_volume, 0)
+
 #############
 ### Class ###
 #############
@@ -336,8 +355,8 @@ class TalkingText():
     Class to display a text letter by letter while a character says it.
     """
 
-    # Two files are used in turn, since the previous one can still be read
-    number_files = 2
+    # Several files are used in turn, since the previous one can still be read
+    number_files = 3
 
     def __init__(self, on_update: Callable[[int], None], on_end: Callable | None = None) -> None:
         """
@@ -421,6 +440,5 @@ class TalkingText():
         self.is_talking = False
         Clock.unschedule(self.update)
         if self.sound is not None:
-            self.sound.stop()
-            self.sound.unload()
+            fade_out(self.sound)
             self.sound = None

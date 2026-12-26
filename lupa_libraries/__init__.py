@@ -12,6 +12,7 @@ from lupa_libraries.screen_manager import (
 ### Custom widgets ###
 
 from lupa_libraries.custom_widgets import (
+    CalendarAnimation,
     LoadingPopup,
     PressedButton,
     IconPressedButton,

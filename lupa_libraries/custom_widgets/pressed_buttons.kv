@@ -1,8 +1,7 @@
 #:kivy 2.2.1
 #:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set OFFSET_PRESSED 0.09
-#:set TRIANGLE_REL_WIDTH 0.07
-#:set TRIANGLE_REL_OFFSET 0.85
+#:set SPINNER_OPTION_HEIGHT 38
 #:set OUTLINE_RECTANGLE 6
 #:set BUTTON_OUTLINE_WIDTH 6
 
@@ -185,95 +184,90 @@
 
 <PressedSpinnerOption>:
 
-    font_size: self.parent.parent.font_size*self.font_ratio if self.parent is not None else 12
-    color: self.parent.parent.text_color if self.parent is not None else (0,0,0,1)
-    pressed_color: self.parent.parent.pressed_color if self.parent is not None else (0.5,0.5,0.5,1)
-    background_color: self.parent.parent.background_disabled_color if self.parent is not None else (0, 0, 0, 1)
-
     size_hint_y: None
-    # height: "48dp"
-    height: self.texture_size[1] + self.font_size*1.5
+    height: max(self.texture_size[1] + 16*self.font_ratio, SPINNER_OPTION_HEIGHT*self.font_ratio)
+    font_size: self.option_font_size*self.font_ratio
     font_name: PATH_TEXT_FONT
-    shorten: False
-    text_size: (root.width*0.8,None)
-    halign: "center"
+    color: COLORS.white
+    text_size: (self.width - 44*self.font_ratio, None)
+    padding: (0, 0)
+    halign: "left"
+    valign: "middle"
 
     canvas.before:
         Color:
-            rgba: self.background_color
+            rgba: COLORS.blue_pressed_olympe if self.state == "down" else (COLORS.blue_olympe if self.is_selected else COLORS.transparent)
         RoundedRectangle:
-            pos:self.pos
-            size:self.size
-            radius: [self.radius * self.font_ratio]*4
+            pos: self.pos
+            size: self.size
+            radius: [RADIUS_SMALL*self.font_ratio]
+        # Mark of the current choice
+        Color:
+            rgba: COLORS.gold if self.is_selected else COLORS.transparent
+        RoundedRectangle:
+            pos: (self.x + 5*self.font_ratio, self.center_y - 9*self.font_ratio)
+            size: (3*self.font_ratio, 18*self.font_ratio)
+            radius: [1.5*self.font_ratio]
 
 <PressedDropDown>:
 
-    font_size: self.attach_to.font_size if self.attach_to is not None else 12
-    background_color: self.attach_to.background_color if self.attach_to is not None else (0, 0, 0, 1)
-    background_disabled_color: self.attach_to.dropdown_color if self.attach_to is not None else (1,1,1,1)
-    pressed_color: self.attach_to.pressed_color if self.attach_to is not None else (1,1,1,1)
-    pressed_disabled_color: self.attach_to.pressed_disabled_color if self.attach_to is not None else (1,1,1,1)
-    text_color: self.attach_to.text_color if self.attach_to is not None else (0, 0, 0, 1)
-    disable_button: self.attach_to.disable_button if self.attach_to is not None else False
-    press_button: self.attach_to.press_button if self.attach_to is not None else False
+    bar_width: 3*self.font_ratio
+    bar_color: COLORS.gray_text
+    bar_inactive_color: COLORS.border
 
-    max_height: self.attach_to.pos[1]*0.9 if self.attach_to is not None else None
-
-    # Background
-    # PressedThemeBackground:
-    #     pos: (0,0)
-    #     size: root.size
-    #     background_color: root.background_color
-    #     background_disabled_color: root.background_disabled_color
-    #     pressed_color: root.pressed_color
-    #     pressed_disabled_color: root.pressed_disabled_color
-    #     radius: root.radius
-    #     font_ratio: root.font_ratio
-    #     disable_button: root.disable_button
-    #     press_button: root.press_button
-    
     canvas.before:
         Color:
-            rgba: self.background_color
+            rgba: (0, 0, 0, 0.35)
         RoundedRectangle:
-            pos:self.pos
-            size:self.size
-            radius: [self.radius * self.font_ratio]*4
+            pos: (self.x, self.y - 4*self.font_ratio)
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+        Color:
+            rgba: COLORS.spinner
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+    canvas.after:
+        Color:
+            rgba: COLORS.gold
+        Line:
+            rounded_rectangle: (*self.pos, *self.size, RADIUS*self.font_ratio)
+            width: LARGE_LINE_WIDTH
 
 <PressedSpinner>:
 
-    canvas.after:
-        # Triangle
+    canvas:
         Color:
-            rgba: (1,1,1,1)
-        Triangle:
-            points: [self.x + self.width*TRIANGLE_REL_OFFSET,self.y + self.height*0.5 + self.width*TRIANGLE_REL_WIDTH/2+self.size[1]*OFFSET_PRESSED//2, self.x + self.width*(TRIANGLE_REL_OFFSET+TRIANGLE_REL_WIDTH),self.y + self.height*0.5 + self.width*TRIANGLE_REL_WIDTH/2+self.size[1]*OFFSET_PRESSED//2, self.x + self.width*(TRIANGLE_REL_OFFSET+TRIANGLE_REL_WIDTH/2),self.y + self.height*0.5 - self.width*TRIANGLE_REL_WIDTH/2+self.size[1]*OFFSET_PRESSED//2] if not self.press_button else [self.x + self.width*TRIANGLE_REL_OFFSET,self.y + self.height*0.5 + self.width*TRIANGLE_REL_WIDTH/2-self.size[1]*OFFSET_PRESSED//2, self.x + self.width*(TRIANGLE_REL_OFFSET+TRIANGLE_REL_WIDTH),self.y + self.height*0.5 + self.width*TRIANGLE_REL_WIDTH/2-self.size[1]*OFFSET_PRESSED//2, self.x + self.width*(TRIANGLE_REL_OFFSET+TRIANGLE_REL_WIDTH/2),self.y + self.height*0.5 - self.width*TRIANGLE_REL_WIDTH/2-self.size[1]*OFFSET_PRESSED//2]
+            rgba: COLORS.spinner_pressed if self.state == "down" else COLORS.spinner
+        RoundedRectangle:
+            pos: (0, 0)
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+        Color:
+            rgba: COLORS.gold if self.is_open else COLORS.spinner_border
+        Line:
+            rounded_rectangle: (0, 0, self.width, self.height, RADIUS*self.font_ratio)
+            width: LARGE_LINE_WIDTH
+        # Arrow, which goes up when the list is open
+        Color:
+            rgba: COLORS.gold if self.is_open else COLORS.white
+        Line:
+            points: [self.width - 25*self.font_ratio, self.height/2 + self.arrow_height*self.font_ratio, self.width - 19*self.font_ratio, self.height/2 - self.arrow_height*self.font_ratio, self.width - 13*self.font_ratio, self.height/2 + self.arrow_height*self.font_ratio]
+            width: 1.4*self.font_ratio
+            cap: "round"
+            joint: "round"
 
-    # Background
-    PressedThemeBackground:
-        id: background
-        pos_hint: {"center_x":0.5,"top":1}
-        size: (root.size[0],root.size[1])
-        size_hint: (None,None)
-        background_color: root.background_color
-        background_disabled_color: root.background_disabled_color
-        pressed_color: root.pressed_color
-        pressed_disabled_color: root.pressed_disabled_color
-        radius: root.radius
-        font_ratio: root.font_ratio
-        disable_button: root.disable_button
-        press_button: root.press_button
-    
     Label:
-        pos: (0, root.size[1]*OFFSET_PRESSED//2) if not root.press_button else (0, -root.size[1]*OFFSET_PRESSED//2)
-        size: root.size[0] - 2*root.width*TRIANGLE_REL_WIDTH, root.size[1]
-        font_size: fit_text(self.text, self.font_name, root.font_ratio * root.font_size, 0.7 * root.width, 0.9 * root.height)[0]
-        shorten: False
         text: root.text
-        text_size: (root.size[0]*0.7,root.size[1])
+        size_hint: (None, None)
+        size: (root.width - 48*root.font_ratio, root.height)
+        x: 14*root.font_ratio
+        font_size: fit_text(self.text, self.font_name, root.font_ratio * root.font_size, self.width, 0.9 * root.height)[0]
+        text_size: self.size
         font_name: PATH_TEXT_FONT
         halign: "left"
         valign: "middle"
         line_height: 1
-        color: root.text_color
+        color: COLORS.white
 

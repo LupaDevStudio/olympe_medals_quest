@@ -277,11 +277,6 @@ class GameScreen(OlympeScreen):
         tasks = get_tasks(GAME=self.GAME)
         for task in tasks:
             scrollview_layout.add_widget(self.create_task_card(task=task))
-        if tasks == [] and number_dialogs == 0 and self.next_step == "plan":
-            information_card = StackCard(font_ratio=self.font_ratio)
-            information_card.add_widget(AutoLabel(
-                text=self.my_text["all_good"], font_ratio=self.font_ratio))
-            scrollview_layout.add_widget(information_card)
 
         # Progress of the missions and of the contracts
         list_goals = self.GAME.objectives + self.GAME.contracts

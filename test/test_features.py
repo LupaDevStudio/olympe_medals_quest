@@ -189,6 +189,33 @@ class TestFight(unittest.TestCase):
         self.assertGreater(factors[1], factors[0])
         self.assertEqual(factors[-1], factors[-2])
 
+    def test_first_fight_is_believable(self):
+        """
+        The first FIGHT always gives a medal, without any sudden change in the ranking.
+        """
+        for seed in range(40):
+            rd.seed(seed)
+            game = prepare_game(number_athletes=1, year=4)
+            game.trimester = 3
+            sport_id = game.first_sport
+            athlete = game.team[0]
+            # Even an athlete who has almost never been trained
+            if seed % 2 == 0:
+                athlete.sports[sport_id]["points"] = 5
+            if game.selected_athletes_summer[sport_id] == []:
+                game.select_unselect_athlete(athlete_id=athlete.id, sport_id=sport_id)
+            start_fight(GAME=game)
+            positions = []
+            for _ in range(3):
+                play_round(
+                    GAME=game, sport_id=sport_id,
+                    tactics={athlete.id: rd.choice(["careful", "balanced", "risky"])})
+                ranking = get_ranking(GAME=game, sport_id=sport_id)
+                positions.append(1 + [rival.id for rival, _ in ranking].index(athlete.id))
+            self.assertLessEqual(positions[0], 5)
+            self.assertLessEqual(positions[1], 4)
+            self.assertLessEqual(positions[2], 3)
+
     def test_champions_come_back(self):
         rd.seed(2)
         game = prepare_game(year=8)

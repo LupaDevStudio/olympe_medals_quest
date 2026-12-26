@@ -126,6 +126,13 @@ class Text():
         self.objectives = data["objectives"]
         self.competition_event = data["competition_event"]
 
+    def get_months(self, trimester: int, is_short: bool = False) -> list[str]:
+        """
+        Get the names of the three months of a trimester.
+        """
+        months = self.general["short_months" if is_short else "months"]
+        return months[3 * (trimester - 1):3 * trimester]
+
     def format_number(self, number: int) -> str:
         """
         Separate the thousands of a number according to the language.

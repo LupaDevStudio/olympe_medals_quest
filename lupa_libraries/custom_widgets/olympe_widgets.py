@@ -972,6 +972,7 @@ class PlanificationCard(RelativeLayout):
 
     athlete: Athlete = ObjectProperty(None)
     planification_unlocked = BooleanProperty(False)
+    trimester = NumericProperty(1)
     planification_release_function = ObjectProperty(lambda: 1 + 1)
 
     is_folded = BooleanProperty(True)
@@ -1027,6 +1028,8 @@ class PlanificationCard(RelativeLayout):
                 minus_mode=trimester_gain < 0,
                 planning_text=TEXT.planification["planning"],
                 list_activities=list_activities_label,
+                list_months=TEXT.get_months(is_short=True, trimester=self.trimester),
+                locked_text=TEXT.planification["locked"],
                 release_function=self.planification_release_function,
                 planification_unlocked=self.planification_unlocked,
                 ask_redraw_function=self.ask_redraw
@@ -1050,7 +1053,10 @@ class CompletePlanificationCard(RelativeLayout):
     minus_mode = BooleanProperty()
     planning_text = StringProperty()
     planification_unlocked = BooleanProperty(True)
+    # Explanation displayed instead of the button
+    locked_text = StringProperty()
     list_activities = ListProperty([])
+    list_months = ListProperty(["", "", ""])
 
     font_size = NumericProperty(FONTS_SIZES.label)
     text_font_name = StringProperty(PATH_TEXT_FONT)

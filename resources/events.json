@@ -104,6 +104,16 @@
                 "money": 10000
             }
         },
+        "olympe_first_trip": {
+            "year": 4,
+            "trimester": 3,
+            "order": 1,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "max_year": 4
+            },
+            "effects": {}
+        },
         "clerk_inscription": {
             "year": 4,
             "trimester": 3,

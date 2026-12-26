@@ -27,7 +27,35 @@
         "later": "Plus tard",
         "all": "Tout",
         "continue": "Continuer",
-        "apply": "Appliquer"
+        "apply": "Appliquer",
+        "months": [
+            "Janvier",
+            "Février",
+            "Mars",
+            "Avril",
+            "Mai",
+            "Juin",
+            "Juillet",
+            "Août",
+            "Septembre",
+            "Octobre",
+            "Novembre",
+            "Décembre"
+        ],
+        "short_months": [
+            "Janv.",
+            "Févr.",
+            "Mars",
+            "Avril",
+            "Mai",
+            "Juin",
+            "Juil.",
+            "Août",
+            "Sept.",
+            "Oct.",
+            "Nov.",
+            "Déc."
+        ]
     },
     "home": {
         "play": "Jouer"
@@ -89,7 +117,6 @@
         "talk_number": "@ conversations vous attendent",
         "solve_dilemma": "Prendre une décision",
         "todo": "À faire",
-        "all_good": "Tout est en ordre, vous pouvez planifier le trimestre.",
         "resume_fight": "Reprendre le FIGHT",
         "todo_dilemma": "@ attend votre réponse",
         "todo_hurt": "@ indisponible(s)",
@@ -130,7 +157,8 @@
         "warning_tired": "@ : trop fatigué(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",
         "warning_debt": "Vous finirez le trimestre avec @ $.",
-        "warning_question": "Valider quand même ce trimestre ?"
+        "warning_question": "Valider quand même ce trimestre ?",
+        "locked": "Le planning pourra être modifié dès le prochain trimestre."
     },
     "schedule": {
         "progression": "Progression",
@@ -855,7 +883,7 @@
     "tutorial": {
         "planning": {
             "title": "Planifier les activités",
-            "text": "Chaque trimestre, vous choisissez trois activités pour chacun de vos athlètes. Les salaires sont versés à la fin du trimestre. Pendant le FIGHT, les athlètes qui n'y participent pas suivent leur planning habituel.\n\nLes entraînements sportifs font progresser dans un sport, les entraînements des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
+            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
         },
         "templates": {
             "title": "Plannings types",

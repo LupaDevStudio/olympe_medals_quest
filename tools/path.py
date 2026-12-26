@@ -57,6 +57,7 @@ PATH_TITLE_ILLUSTRATION = PATH_TITLE_IMAGES + "illustration.jpg"
 PATH_MEDALS_IMAGES = PATH_IMAGES + "medals/"
 # Images used while those of some places do not exist
 CLOSEST_BACKGROUNDS = {
+    "fight_harbour": "stadium",
     "fight_desk": "stadium",
     "fight_podium": "stadium",
     "fight_banquet": "stadium",

@@ -9,11 +9,14 @@ Check the texts and the tools of the interface.
 ### Python imports ###
 
 import unittest
+from unittest import mock
 
 ### Local imports ###
 
 import test
+from lupa_libraries.custom_widgets import calendar_animation
 from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from test.test_features import prepare_game
 from tools.constants import (
     DIALOGS_DICT,
@@ -72,6 +75,37 @@ class TestTexts(unittest.TestCase):
         self.assertIn("N1 (1), N2 (2), N3 (3)", text)
         self.assertEqual(len(text.split("\n\n")), 2)
         self.assertNotIn("[", text)
+
+    def test_months_of_the_trimesters(self):
+        self.assertEqual(TEXT.get_months(trimester=3), ["Juillet", "Août", "Septembre"])
+        self.assertEqual(TEXT.get_months(trimester=4, is_short=True), ["Oct.", "Nov.", "Déc."])
+
+
+class TestWidgets(unittest.TestCase):
+
+    def test_spinner_only_confirms_the_changes(self):
+        confirm = mock.Mock()
+        spinner = PressedSpinner(text="a", values=["a", "b"], confirm_function=confirm)
+        spinner.select_value(spinner.dropdown, "a")
+        confirm.assert_not_called()
+        spinner.select_value(spinner.dropdown, "b")
+        confirm.assert_called_once_with("b")
+        self.assertEqual(spinner.text, "b")
+
+    def test_calendar_shows_all_the_months_and_finishes_once(self):
+        on_finish = mock.Mock()
+        months = ["Janvier", "Février", "Mars", "Avril"]
+        pages = [mock.Mock(x=0, y=0, width=1, height=1, day=1) for _ in months]
+        calendar = mock.Mock(
+            months=months, pages=pages, index_month=0, time_month=0, is_finished=False,
+            on_finish=on_finish)
+        calendar.finish = lambda: calendar_animation.CalendarAnimation.finish(calendar)
+        with mock.patch.object(calendar_animation, "Animation"), \
+                mock.patch.object(calendar_animation, "play_effect"):
+            for _ in range(60):
+                calendar_animation.CalendarAnimation.update(calendar, 0.05)
+        self.assertEqual([page.day for page in pages], [30, 30, 30, 1])
+        on_finish.assert_called_once_with()
 
 
 if __name__ == "__main__":

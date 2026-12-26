@@ -14,6 +14,8 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.clock import Clock
+from kivy.core.text import Label as CoreLabel
+from kivy.core.window import Window
 from kivy.properties import (
     StringProperty,
     NumericProperty,
@@ -45,13 +47,19 @@ from tools.constants import (
     SHARED_DATA
 )
 from tools.graphics import (
+    BUTTON_HEIGHT,
+    FONTS_SIZES,
+    HEADER_HEIGHT,
+    MARGIN,
+    MAX_POPUP_HEIGHT,
     NAVIGATION_BAR_HEIGHT,
     SCROLLVIEW_WIDTH,
     TABS_HEIGHT,
     TOP_BAR_HEIGHT
 )
 from tools.path import (
-    PATH_ICONS
+    PATH_ICONS,
+    PATH_TEXT_FONT
 )
 from tools.data_structures import (
     Game
@@ -292,17 +300,16 @@ class OlympeScreen(ImprovedScreen):
 
     def get_popup_size_hint(self, text: str) -> tuple[float, float]:
         """
-        Choose the size of a popup depending on the length of its text.
+        Choose the size of a popup, to have just enough space for its text.
         """
-        # Each paragraph takes at least one line
-        length = sum(max(len(line), 45) for line in text.split("\n"))
-        if length > 450:
-            return (SCROLLVIEW_WIDTH, 0.8)
-        if length > 300:
-            return (SCROLLVIEW_WIDTH, 0.6)
-        if length > 135:
-            return (SCROLLVIEW_WIDTH, 0.4)
-        return (SCROLLVIEW_WIDTH, 0.3)
+        text_width = 0.98 * SCROLLVIEW_WIDTH * Window.width - 8 * self.font_ratio
+        label = CoreLabel(
+            text=text, font_size=FONTS_SIZES.label * self.font_ratio, font_name=PATH_TEXT_FONT,
+            text_size=(text_width, None))
+        label.refresh()
+        height = label.texture.height + self.font_ratio * (
+            HEADER_HEIGHT + BUTTON_HEIGHT + 5 * MARGIN)
+        return (SCROLLVIEW_WIDTH, min(height / Window.height, MAX_POPUP_HEIGHT))
 
     def create_message_popup(self, code: str | None = None, confirm_function = lambda: 1 + 1, title: str | None = None, text: str | None = None):
         if text is None:

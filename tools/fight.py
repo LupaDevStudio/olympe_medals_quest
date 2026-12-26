@@ -70,6 +70,11 @@ MAX_EFFORT = 2
 # Performance lost for each level of effort during the next rounds
 EFFORT_PERFORMANCE_FACTOR = 0.04
 INJURY_PERFORMANCE_FACTOR = 0.2
+# Worst position of our best athlete after each round of the first FIGHT
+MAX_POSITIONS_FIRST_FIGHT = (5, 4, 3)
+NUMBER_DRAWS_FIRST_FIGHT = 50
+# Performance of our athlete compared to the third rival during the first FIGHT, at least
+MIN_LEVEL_FIRST_FIGHT = 1.05
 # Points displayed for a perfect round
 MAX_POINTS_ROUND = 1000
 
@@ -214,6 +219,40 @@ def get_rivals_factor(GAME: Game) -> float:
     return FACTOR_RIVALS_DIFFICULTY[GAME.difficulty] * (
         1 + FACTOR_RIVALS_ENDLESS * number_editions)
 
+
+
+def get_first_fight_factor(GAME: Game, sport_id: str, list_athletes: list[Athlete]) -> float:
+    """
+    Get the multiplier of the performances of the rivals during the first FIGHT.
+
+    Elysia chooses a sport unknown to the great nations, so our athlete is always at the level of
+    the podium, whatever the first plannings of the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    sport_id : str
+        Id of the sport.
+    list_athletes : list[Athlete]
+        Athletes of the user taking part in the event.
+
+    Returns
+    -------
+    float
+        Multiplier, equal to 1 if the athletes are strong enough and for the other editions.
+    """
+    if GAME.current_edition != 1 or list_athletes == []:
+        return 1
+    best_performance = max(
+        athlete.compute_performance(sport_id=sport_id, with_random=False)
+        for athlete in list_athletes)
+    rivals_performances = sorted((
+        rival.compute_performance(sport_id=sport_id, with_random=False)
+        for rival in get_rivals(GAME=GAME, sport_id=sport_id)), reverse=True)
+    third_performance = rivals_performances[len(TYPES_MEDALS) - 1]
+    return min(1, best_performance / (MIN_LEVEL_FIRST_FIGHT * third_performance))
+
 ### Scouting ###
 
 
@@ -250,7 +289,8 @@ def estimate_probabilities(GAME: Game, sport_id: str, athlete: Athlete) -> tuple
     tuple[float, float]
         Probabilities to win any medal and to win the gold one.
     """
-    malus = 1 - GAME.rivals_malus
+    malus = (1 - GAME.rivals_malus) * get_first_fight_factor(
+        GAME=GAME, sport_id=sport_id, list_athletes=[athlete])
     rivals = get_rivals(GAME=GAME, sport_id=sport_id)
     number_medals, number_gold = 0, 0
     for _ in range(NUMBER_SIMULATIONS):
@@ -322,7 +362,11 @@ def start_fight(GAME: Game) -> None:
             # Points of each athlete for each round
             "rounds": [],
             "efforts": {athlete_id: 0 for athlete_id in participants},
-            "injured": []
+            "injured": [],
+            "rivals_factor": get_first_fight_factor(
+                GAME=GAME, sport_id=sport_id, list_athletes=[
+                    GAME.get_athlete_from_id(athlete_id=athlete_id)
+                    for athlete_id in GAME.selected_athletes_summer[sport_id]])
         }
         # The other events take place without the user
         if GAME.selected_athletes_summer[sport_id] == []:
@@ -400,10 +444,70 @@ def compute_score_round(GAME: Game, sport_id: str, athlete: Athlete, tactic: str
     if athlete.id in state["injured"]:
         performance *= 1 - INJURY_PERFORMANCE_FACTOR
     if athlete.nationality != COUNTRY_NAME:
-        performance *= 1 - GAME.rivals_malus
+        performance *= (1 - GAME.rivals_malus) * state.get("rivals_factor", 1)
     performance *= rd.gauss(
         1, TACTICS[tactic]["deviation"] * athlete.get_trait_factor("deviation"))
     return max(round(performance * MAX_POINTS_ROUND), 0)
+
+
+def draw_round(
+        GAME: Game, sport_id: str, tactics: dict[str, str]) -> tuple[dict[str, int], dict[str, str]]:
+    """
+    Draw the points of all the athletes for the next round, without modifying the event.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    sport_id : str
+        Id of the sport.
+    tactics : dict[str, str]
+        Tactic of each athlete of the user, balanced if it is not specified.
+
+    Returns
+    -------
+    tuple[dict[str, int], dict[str, str]]
+        Points and tactic of each athlete.
+    """
+    scores, all_tactics = {}, {}
+    for athlete_id in GAME.fight_state[sport_id]["efforts"]:
+        athlete = GAME.get_athlete_from_id(athlete_id=athlete_id)
+        if athlete.nationality == COUNTRY_NAME:
+            tactic = tactics.get(athlete_id, BALANCED)
+        else:
+            tactic = rd.choices(list(TACTICS), weights=WEIGHTS_TACTICS_RIVALS)[0]
+        all_tactics[athlete_id] = tactic
+        scores[athlete_id] = compute_score_round(
+            GAME=GAME, sport_id=sport_id, athlete=athlete, tactic=tactic)
+    return scores, all_tactics
+
+
+def draw_first_fight_round(
+        GAME: Game, sport_id: str, tactics: dict[str, str]) -> tuple[dict[str, int], dict[str, str]]:
+    """
+    Draw a round of the first FIGHT, during which the story needs a medal.
+
+    The points are never modified: the round is drawn again until our best athlete is close enough
+    to the podium, so that the ranking stays believable from the first round to the last one.
+    """
+    state = GAME.fight_state[sport_id]
+    totals = {
+        athlete_id: sum(scores[athlete_id] for scores in state["rounds"])
+        for athlete_id in state["efforts"]}
+    max_position = MAX_POSITIONS_FIRST_FIGHT[len(state["rounds"])]
+    while True:
+        for _ in range(NUMBER_DRAWS_FIRST_FIGHT):
+            scores, all_tactics = draw_round(GAME=GAME, sport_id=sport_id, tactics=tactics)
+            best_total = max(
+                totals[athlete_id] + scores[athlete_id]
+                for athlete_id in GAME.selected_athletes_summer[sport_id])
+            position = 1 + sum(
+                total + scores[athlete_id] > best_total
+                for athlete_id, total in totals.items())
+            if position <= max_position:
+                return scores, all_tactics
+        # The rivals become slightly weaker if there is almost no chance
+        state["rivals_factor"] = 0.97 * state.get("rivals_factor", 1)
 
 
 def play_round(GAME: Game, sport_id: str, tactics: dict[str, str]) -> None:
@@ -423,15 +527,11 @@ def play_round(GAME: Game, sport_id: str, tactics: dict[str, str]) -> None:
         return
 
     state = GAME.fight_state[sport_id]
-    scores = {}
-    for athlete_id in state["efforts"]:
+    is_first_fight = GAME.current_edition == 1 and GAME.selected_athletes_summer[sport_id] != []
+    draw = draw_first_fight_round if is_first_fight else draw_round
+    scores, all_tactics = draw(GAME=GAME, sport_id=sport_id, tactics=tactics)
+    for athlete_id, tactic in all_tactics.items():
         athlete = GAME.get_athlete_from_id(athlete_id=athlete_id)
-        if athlete.nationality == COUNTRY_NAME:
-            tactic = tactics.get(athlete_id, BALANCED)
-        else:
-            tactic = rd.choices(list(TACTICS), weights=WEIGHTS_TACTICS_RIVALS)[0]
-        scores[athlete_id] = compute_score_round(
-            GAME=GAME, sport_id=sport_id, athlete=athlete, tactic=tactic)
         state["efforts"][athlete_id] = int(clamp(
             state["efforts"][athlete_id] + TACTICS[tactic]["effort"], max_value=MAX_EFFORT))
         if athlete.nationality == COUNTRY_NAME and INJURY in GAME.unlocked_modes and \
@@ -441,26 +541,8 @@ def play_round(GAME: Game, sport_id: str, tactics: dict[str, str]) -> None:
     state["rounds"].append(scores)
 
     if len(state["rounds"]) >= NUMBER_ROUNDS:
-        guarantee_first_medal(GAME=GAME, sport_id=sport_id)
         GAME.fight_results[sport_id] = [
             athlete.id for athlete, _ in get_ranking(GAME=GAME, sport_id=sport_id)]
-
-
-def guarantee_first_medal(GAME: Game, sport_id: str) -> None:
-    """
-    Give enough points to win at least a bronze medal during the first FIGHT.
-    """
-    if GAME.current_edition != 1 or GAME.selected_athletes_summer[sport_id] == []:
-        return
-    ranking = get_ranking(GAME=GAME, sport_id=sport_id)
-    list_positions = [
-        position for position, (athlete, _) in enumerate(ranking)
-        if athlete.nationality == COUNTRY_NAME]
-    best_position = list_positions[0]
-    if best_position >= len(TYPES_MEDALS):
-        athlete, total = ranking[best_position]
-        _, total_bronze = ranking[len(TYPES_MEDALS) - 1]
-        GAME.fight_state[sport_id]["rounds"][-1][athlete.id] += total_bronze - total + 1
 
 
 def finish_event(GAME: Game, sport_id: str) -> None:
