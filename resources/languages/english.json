@@ -55,7 +55,8 @@
             "Oct.",
             "Nov.",
             "Dec."
-        ]
+        ],
+        "touch_to_continue": "Touch the screen to continue"
     },
     "home": {
         "play": "Play"

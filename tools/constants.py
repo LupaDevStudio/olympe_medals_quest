@@ -55,8 +55,8 @@ if not os.path.exists(PATH_USER_DATA):
     default_user_data = {
         "settings": {
             "sound_volume": 0.5,
-            "music_volume": 0.6,
-            "voice_volume": 0.5,
+            "music_volume": 0.4,
+            "voice_volume": 0.7,
             "language": "english"
         }
     }

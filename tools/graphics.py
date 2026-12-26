@@ -38,6 +38,9 @@ class FontSize():
 
         self.coins_count = 13
 
+        self.dialog = 18
+        self.dialog_name = 19
+
 
 FONTS_SIZES = FontSize()
 
@@ -72,6 +75,10 @@ class Colors():
         self.transparent_black = (12 / 255, 28 / 255, 44 / 255, 0.8)
         self.card_in_card = (150 / 255, 195 / 255, 225 / 255, 0.1)
         self.popup = (14 / 255, 32 / 255, 50 / 255, 0.98)
+        # Dialogs
+        self.dialog = (8 / 255, 20 / 255, 33 / 255, 0.93)
+        self.dialog_header = (24 / 255, 52 / 255, 76 / 255, 1)
+
         # Lists of choices
         self.spinner = (28 / 255, 58 / 255, 82 / 255, 1)
         self.spinner_pressed = (20 / 255, 44 / 255, 64 / 255, 1)
@@ -121,7 +128,7 @@ class Colors():
 
 
 COLORS = Colors()
-COLOR_THOUGHT = "999999"
+COLOR_THOUGHT = "b4c3d1"
 
 ### Sizes ###
 

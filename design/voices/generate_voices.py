@@ -142,7 +142,7 @@ def create_syllable(
         blow = np.exp(-((times - 0.022) / 0.014)**2)
         signal = signal * (1 - 0.6 * blow) + 0.3 * soft_noise * blow
     # Each syllable becomes slightly quieter, to be distinguished from the next one
-    return 0.12 * loudness * signal * (0.6 + 0.4 * np.exp(-np.maximum(times - 0.04, 0) / 0.07))
+    return 0.3 * loudness * signal * (0.6 + 0.4 * np.exp(-np.maximum(times - 0.04, 0) / 0.07))
 
 
 def save_voice(voice_id: str, voice: dict) -> None:

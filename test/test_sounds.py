@@ -104,6 +104,16 @@ class TestMusics(unittest.TestCase):
         self.mixer.stop()
         self.assertFalse(self.mixer.is_playing("game"))
 
+    def test_fade_of_the_volume(self):
+        self.mixer.play("game")
+        self.mixer.fade_volume(0.2)
+        self.mixer.update_transition(0.1)
+        self.assertAlmostEqual(self.musics["game"].volume, 0.4)
+        for _ in range(5):
+            self.mixer.update_transition(0.1)
+        self.assertAlmostEqual(self.musics["game"].volume, 0.2)
+        self.assertFalse(self.mixer.update_transition(0.1))
+
     def test_musics_of_the_dialogs(self):
         existing = {name.split(".")[0] for name in os.listdir(PATH_MUSICS)}
         new_musics = load_json_file(PATH_NEW_MUSICS)

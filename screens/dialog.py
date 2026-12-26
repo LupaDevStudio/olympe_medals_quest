@@ -64,6 +64,13 @@ from tools.olympe import (
     get_events_dict
 )
 
+#################
+### Constants ###
+#################
+
+# The instructions are only displayed during this dialog
+FIRST_DIALOG = "introduction"
+
 #############
 ### Class ###
 #############
@@ -127,8 +134,26 @@ class DialogScreen(OlympeScreen):
             talking_speed_dict=TALKING_SPEED_DICT,
             sound_mixer=sound_mixer,
             music_mixer=music_mixer,
-            voice_volume=USER_DATA.settings["voice_volume"]
+            voice_volume=USER_DATA.settings["voice_volume"],
+            hint_text=TEXT.general["touch_to_continue"]
+            if self.dialog_code == FIRST_DIALOG else ""
         )
+
+    def on_touch_down(self, touch) -> bool:
+        """
+        Continue the dialog with a touch anywhere on the screen.
+        """
+        if self.can_skip and self.ids.skip_dialog_button.collide_point(*touch.pos):
+            return super().on_touch_down(touch)
+        if not touch.is_mouse_scrolling:
+            self.ids.dialog_layout.pass_current_frame()
+        return True
+
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        self.ids.dialog_layout.stop_scrolling()
+        self.ids.dialog_layout.hide_hint()
+        music_mixer.fade_volume(music_mixer.default_volume)
 
     def post_treat_dialog_text(self):
         """
@@ -240,7 +265,6 @@ class DialogScreen(OlympeScreen):
     def skip_dialog(self):
         self.ids.dialog_layout.stop_scrolling()
         sound_mixer.stop()
-        music_mixer.change_volume(music_mixer.default_volume)
         self.ids.dialog_layout.on_dialog_end()
 
     def create_first_athlete_popup(self):

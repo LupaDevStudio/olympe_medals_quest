@@ -37,8 +37,7 @@ from tools.path import (
 )
 from tools.graphics import (
     COLORS,
-    FONTS_SIZES,
-    BUTTON_LINE_WIDTH
+    FONTS_SIZES
 )
 from lupa_libraries.dialog_generator.voices import TalkingText
 from lupa_libraries.sound_manager import MusicMixer, load_sounds, DynamicMusicMixer
@@ -64,8 +63,15 @@ shake_sound_dict = load_sounds(os.listdir(
 SHAKE_SOUND_MIXER = MusicMixer(shake_sound_dict)
 
 # Smallest number of lines in the bubble, and space around its text
-MIN_LINES_BUBBLE = 4
-BUBBLE_PADDING = 10
+MIN_LINES_BUBBLE = 3
+BUBBLE_PADDING = 12
+
+# Only the main character is on the left
+LEFT_CHARACTER = "phil"
+# Distance covered by a new character, in pixels
+PORTRAIT_SLIDE = 25
+# Volume of the music during the dialogs, compared to the one chosen by the user
+RATIO_MUSIC_VOLUME = 0.5
 
 SHAKE_SOUND_EFFECTS = {
     "medium": "tchak",
@@ -193,7 +199,8 @@ def get_shake_animation(widget: Widget, shake_type: str) -> Animation:
 
 class DialogLayout(RelativeLayout):
 
-    mode = StringProperty("left")  # can be "left" or "right"
+    # Side of the character on the screen
+    is_left = BooleanProperty(True)
 
     ### Content ###
 
@@ -205,12 +212,18 @@ class DialogLayout(RelativeLayout):
     is_image_mode = BooleanProperty(False)
     # Height of the rectangle containing the text
     bubble_height = NumericProperty(0)
+    # Arrival of a new character
+    portrait_opacity = NumericProperty(1)
+    portrait_offset = NumericProperty(0)
+    # Instructions displayed when the text is finished
+    hint_text = StringProperty()
+    hint_opacity = NumericProperty(0)
 
     ### Fonts ###
 
-    font_size_character_name = NumericProperty(FONTS_SIZES.subtitle)
-    font_size_character_title = NumericProperty(FONTS_SIZES.small_label)
-    font_size_text = NumericProperty(FONTS_SIZES.label)
+    font_size_character_name = NumericProperty(FONTS_SIZES.dialog_name)
+    font_size_character_title = NumericProperty(FONTS_SIZES.label)
+    font_size_text = NumericProperty(FONTS_SIZES.dialog)
     font_ratio = NumericProperty(1)
     font_name_title = StringProperty(PATH_TITLE_FONT)
     font_name_text = StringProperty(PATH_TEXT_FONT)
@@ -218,21 +231,22 @@ class DialogLayout(RelativeLayout):
     ### Colors ###
 
     font_color = ColorProperty(COLORS.white)
-    background_color = ColorProperty(COLORS.dark_transparent_black)
-    frame_color = ColorProperty(COLORS.white)
-
-    frame_width = NumericProperty(BUTTON_LINE_WIDTH)
+    background_color = ColorProperty(COLORS.dialog)
 
     ### Internal variables ###
 
     dialog_content_list: list[dict]
     dialog_text = ""
+    # The user cannot continue during some animations
+    is_shaking = False
+    character_id = ""
 
     def __init__(
             self,
             **kwargs):
         super().__init__(**kwargs)
-        self.talking_text = TalkingText(on_update=self.update_label)
+        self.talking_text = TalkingText(
+            on_update=self.update_label, on_end=self.show_hint)
         self.bind(width=self.update_bubble_height, font_ratio=self.update_bubble_height)
 
     def reload(
@@ -246,7 +260,8 @@ class DialogLayout(RelativeLayout):
             sound_mixer: DynamicMusicMixer,
             music_mixer: DynamicMusicMixer,
             dialog_content_list: list[dict],
-            voice_volume: float = 0.5):
+            voice_volume: float = 0.5,
+            hint_text: str = ""):
         """
         Reload all the necessary variables to play the dialog.
 
@@ -268,6 +283,8 @@ class DialogLayout(RelativeLayout):
             Content of the dialog.
         voice_volume : float, optional (default is 0.5)
             Volume of the voices.
+        hint_text : str, optional (default is "")
+            Instructions to display when the text is finished.
         """
 
         self.dialog_frame_counter = -1
@@ -281,6 +298,12 @@ class DialogLayout(RelativeLayout):
         self.sound_mixer = sound_mixer
         self.music_mixer = music_mixer
         self.voice_volume = voice_volume
+        self.hint_text = hint_text
+        self.is_shaking = False
+        self.character_id = ""
+
+        # The voices must be clearly heard above the music
+        self.music_mixer.fade_volume(self.music_mixer.default_volume * RATIO_MUSIC_VOLUME)
 
         # Update the volume of the mixer
         SHAKE_SOUND_MIXER.change_volume(self.sound_mixer.volume)
@@ -344,6 +367,7 @@ class DialogLayout(RelativeLayout):
         None
         """
         self.stop_scrolling()
+        self.hide_hint()
         self.dialog_frame_counter += 1
 
         # Change screen if the dialog is finished
@@ -384,6 +408,11 @@ class DialogLayout(RelativeLayout):
             self.character_image = get_expression_image(
                 path_folder=path_folder, expression=expression)
 
+            if character_id_for_image != self.character_id:
+                self.is_left = character_id_for_image == LEFT_CHARACTER
+                self.animate_portrait()
+            self.character_id = character_id_for_image
+
             # Hide the name and the title of the character if necessary
             mystery: bool = current_dialog_dict.get("mystery", [False, False])
             if mystery[0]:
@@ -418,9 +447,8 @@ class DialogLayout(RelativeLayout):
                 shake_animation.start(self.parent)
                 if shake_type in SHAKE_SOUND_EFFECTS:
                     SHAKE_SOUND_MIXER.play(SHAKE_SOUND_EFFECTS[shake_type])
-                self.ids.next_button.press_button = False
-                self.ids.next_button.disable_button = True
-                shake_animation.on_complete = self.enable_next_button_when_completed
+                self.is_shaking = True
+                shake_animation.on_complete = self.finish_shaking
 
             # Play the sound effect if needed
             if "sound" in current_dialog_dict:
@@ -435,8 +463,9 @@ class DialogLayout(RelativeLayout):
                 self.music_mixer.play(music_id, loop=True)
 
             if "volume" in current_dialog_dict:
-                self.music_mixer.change_volume(
-                    self.music_mixer.default_volume * current_dialog_dict["volume"])
+                self.music_mixer.fade_volume(
+                    self.music_mixer.default_volume * RATIO_MUSIC_VOLUME *
+                    current_dialog_dict["volume"])
 
     def stop_scrolling(self):
         """
@@ -444,8 +473,29 @@ class DialogLayout(RelativeLayout):
         """
         self.talking_text.stop()
 
-    def enable_next_button_when_completed(self, *args):
-        self.ids.next_button.disable_button = False
+    def finish_shaking(self, *args):
+        self.is_shaking = False
+
+    def animate_portrait(self) -> None:
+        """
+        Make a new character arrive from its side of the screen.
+        """
+        Animation.cancel_all(self, "portrait_opacity", "portrait_offset")
+        self.portrait_opacity = 0
+        self.portrait_offset = (-1 if self.is_left else 1) * PORTRAIT_SLIDE * self.font_ratio
+        Animation(
+            portrait_opacity=1, portrait_offset=0, duration=0.18, transition="out_quad").start(self)
+
+    def show_hint(self) -> None:
+        if self.hint_text != "":
+            animation = Animation(hint_opacity=1, duration=0.6) + \
+                Animation(hint_opacity=0.35, duration=0.6)
+            animation.repeat = True
+            animation.start(self)
+
+    def hide_hint(self) -> None:
+        Animation.cancel_all(self, "hint_opacity")
+        self.hint_opacity = 0
 
     def pass_current_frame(self):
         """
@@ -460,12 +510,15 @@ class DialogLayout(RelativeLayout):
         None
         """
 
+        if self.is_shaking:
+            return
         self.sound_mixer.stop()
 
         # Finish the display of the current frame if not finished
         if self.talking_text.is_talking:
             self.stop_scrolling()
             self.text = self.dialog_text
+            self.show_hint()
 
         # Go to the next frame if finished
         else:
