@@ -256,9 +256,16 @@ def get_first_fight_factor(GAME: Game, sport_id: str, list_athletes: list[Athlet
 ### Scouting ###
 
 
+def is_scouting_unlocked(GAME: Game) -> bool:
+    """
+    Check that Narcisse is in the team, since he studies the rivals.
+    """
+    return "narcisse" in GAME.unlocked_characters
+
+
 def can_scout(GAME: Game, sport_id: str) -> bool:
     price = PRICE_SCOUTING[SPORTS[sport_id].category]
-    return sport_id not in GAME.scouted_sports and \
+    return is_scouting_unlocked(GAME=GAME) and sport_id not in GAME.scouted_sports and \
         GAME.money - GAME.compute_total_spent_money_selection() >= price
 
 

@@ -237,6 +237,11 @@ class TestFight(unittest.TestCase):
         game = prepare_game(year=8)
         game.trimester = 3
         prepare_rivals(GAME=game)
+        # Narcisse studies the rivals
+        game.unlocked_characters.remove("narcisse")
+        scout_sport(GAME=game, sport_id=game.first_sport)
+        self.assertEqual(game.scouted_sports, [])
+        game.unlocked_characters.append("narcisse")
         scout_sport(GAME=game, sport_id=game.first_sport)
         scout_sport(GAME=game, sport_id=game.first_sport)
         self.assertEqual(game.money, 197000)

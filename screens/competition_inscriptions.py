@@ -77,6 +77,7 @@ from tools.fight import (
     estimate_probabilities,
     get_champion_medals,
     get_rivals,
+    is_scouting_unlocked,
     prepare_rivals,
     scout_sport,
     select_best_athletes,
@@ -207,7 +208,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
         scrollview_layout = self.ids["scrollview_layout"]
 
-        scrollview_layout.add_widget(self.create_rivals_card(sport_id=selected_sport_id))
+        # The first FIGHT is as simple as possible
+        if self.GAME.current_edition > 1:
+            scrollview_layout.add_widget(self.create_rivals_card(sport_id=selected_sport_id))
 
         # Nobody can take part in this sport
         if not any(selected_sport_id in athlete.sports for athlete in self.GAME.team):
@@ -391,7 +394,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             "text": my_text["auto"],
             "font_size": FONTS_SIZES.small_label,
             "release_function": self.select_automatically}]
-        if not is_scouted:
+        if not is_scouted and is_scouting_unlocked(GAME=self.GAME):
             price = PRICE_SCOUTING[SPORTS[sport_id].category]
             list_buttons.append({
                 "text": my_text["scout"].replace("@", TEXT.format_number(price)),

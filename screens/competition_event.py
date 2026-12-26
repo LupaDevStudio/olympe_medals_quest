@@ -88,6 +88,8 @@ class CompetitionEventScreen(OlympeScreen):
     round_label = StringProperty()
     main_label = StringProperty()
     skip_label = StringProperty()
+    # The user has to play the first FIGHT
+    can_skip = BooleanProperty(False)
     is_finished = BooleanProperty(False)
     has_next_event = BooleanProperty(True)
     sport_id: str | None = None
@@ -121,6 +123,7 @@ class CompetitionEventScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         self.skip_label = TEXT.competition_event["skip"]
+        self.can_skip = self.GAME.current_edition > 1
         if self.sport_id is not None:
             self.update_labels()
 
