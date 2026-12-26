@@ -42,14 +42,17 @@ from tools.graphics import (
     CHARACTER_HEIGHT,
     HEADER_HEIGHT,
     SKILL_HEIGHT,
+    STATE_ROW_HEIGHT,
     MARGIN
 )
 from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
+    MIN_INJURY_RISK_WARNING,
     Athlete
 )
 from tools.navigation import must_choose_sport
 from tools.olympe import (
+    convert_ratio_to_percentage,
     launch_new_phase
 )
 from tools.plannings import (
@@ -66,7 +69,6 @@ from tools.plannings import (
 #################
 
 # Problems displayed before the validation
-MIN_INJURY_RISK_WARNING = 0.5
 MAX_WARNINGS = 5
 
 #############
@@ -100,12 +102,14 @@ class PlanificationScreen(OlympeScreen):
 
     def get_information_planification_card(self, athlete: Athlete):
 
+        # The fatigue and the injury risk are displayed once the user knows them
+        state_height = STATE_ROW_HEIGHT if "fatigue" in self.GAME.unlocked_modes else 0
         if self.folded_dict[athlete.id][0]:
-            height = self.font_ratio * BIG_HEADER_HEIGHT
+            height = self.font_ratio * (BIG_HEADER_HEIGHT + state_height)
 
         else:
             height = self.font_ratio * (
-                HEADER_HEIGHT + CHARACTER_HEIGHT + SKILL_HEIGHT + 3*MARGIN)
+                HEADER_HEIGHT + CHARACTER_HEIGHT + SKILL_HEIGHT + 3*MARGIN + state_height)
 
         return height
 
@@ -133,6 +137,8 @@ class PlanificationScreen(OlympeScreen):
                 is_folded=self.folded_dict[athlete.id][0],
                 athlete=athlete,
                 planification_unlocked="planification" in self.GAME.unlocked_modes,
+                fatigue_unlocked="fatigue" in self.GAME.unlocked_modes,
+                injury_unlocked="injury" in self.GAME.unlocked_modes,
                 trimester=self.GAME.trimester,
                 planification_release_function=partial(self.open_schedule_screen, athlete)
             )
@@ -269,7 +275,9 @@ class PlanificationScreen(OlympeScreen):
                     virtual_state["injury_risk"] >= MIN_INJURY_RISK_WARNING:
                 list_warnings.append(my_text["warning_injury"].replace(
                     "@", athlete.full_name).replace(
-                    "€", str(round(100 * virtual_state["injury_risk"]))))
+                    "€", convert_ratio_to_percentage(athlete.get_probability_injury(
+                        injury_risk=virtual_state["injury_risk"],
+                        fatigue=virtual_state["fatigue"]))))
             elif "fatigue" in self.GAME.unlocked_modes and \
                     virtual_state["fatigue"] >= MIN_FATIGUE_TIRED_PORTRAIT:
                 list_warnings.append(my_text["warning_tired"].replace("@", athlete.full_name))

@@ -61,6 +61,8 @@ TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
 
 # Fatigue from which the athletes look tired on their portrait
 MIN_FATIGUE_TIRED_PORTRAIT = 0.7
+# Injury risk from which the user is warned
+MIN_INJURY_RISK_WARNING = 0.5
 
 MAX_ATHLETES_TO_SELECT = 3
 PRICE_FIGHT_SELECTION = {

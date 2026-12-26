@@ -155,6 +155,7 @@
     "planification": {
         "planification": "Planification",
         "planning": "Emploi du temps",
+        "injury": "Blessure : @%",
         "warning_title": "Avant de valider",
         "warning_tired": "@ : trop fatigué(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",

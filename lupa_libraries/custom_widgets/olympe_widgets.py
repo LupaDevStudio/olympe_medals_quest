@@ -10,6 +10,7 @@ Module to create a custom scrollview with appropriate colors and size.
 
 from kivy.clock import Clock
 from kivy.uix.behaviors import ButtonBehavior
+from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.image import Image
 from kivy.uix.relativelayout import RelativeLayout
@@ -35,9 +36,12 @@ from tools.constants import (
 from tools.data_structures import (
     Medal,
     Athlete,
+    MIN_FATIGUE_TIRED_PORTRAIT,
+    MIN_INJURY_RISK_WARNING,
     convert_points_to_tier_rank
 )
 from tools.olympe import (
+    convert_ratio_to_percentage,
     get_activity_name_or_description
 )
 from tools.graphics import (
@@ -1017,10 +1021,24 @@ class SmallInscriptionCard(RelativeLayout):
 #############################
 
 
+class AthleteStateRow(BoxLayout):
+    """
+    Fatigue and injury risk of an athlete, in red when they are too high.
+    """
+
+    fatigue_text = StringProperty()
+    injury_text = StringProperty()
+    is_tired = BooleanProperty(False)
+    is_at_risk = BooleanProperty(False)
+    font_ratio = NumericProperty(1)
+
+
 class PlanificationCard(RelativeLayout):
 
     athlete: Athlete = ObjectProperty(None)
     planification_unlocked = BooleanProperty(False)
+    fatigue_unlocked = BooleanProperty(False)
+    injury_unlocked = BooleanProperty(False)
     trimester = NumericProperty(1)
     planification_release_function = ObjectProperty(lambda: 1 + 1)
 
@@ -1036,6 +1054,27 @@ class PlanificationCard(RelativeLayout):
         self.bind(is_folded=self.update_card)
         self.bind(athlete=self.update_card)
         self.update_card()
+
+    def get_state(self) -> dict[str, str | bool]:
+        """
+        Get the properties of the row with the state of the athlete after the planning.
+        """
+        if not self.fatigue_unlocked:
+            return {}
+        virtual_state = self.athlete.get_virtual_state_after_planning()
+        fatigue, injury_risk = virtual_state["fatigue"], virtual_state["injury_risk"]
+        state = {
+            "fatigue_text": TEXT.general["fatigue_evolution"].replace(
+                "@", convert_ratio_to_percentage(self.athlete.fatigue)).replace(
+                "€", convert_ratio_to_percentage(fatigue)),
+            "is_tired": fatigue >= MIN_FATIGUE_TIRED_PORTRAIT
+        }
+        if self.injury_unlocked:
+            state["injury_text"] = TEXT.planification["injury"].replace(
+                "@", convert_ratio_to_percentage(self.athlete.get_probability_injury(
+                    injury_risk=injury_risk, fatigue=fatigue)))
+            state["is_at_risk"] = injury_risk >= MIN_INJURY_RISK_WARNING
+        return state
 
     def update_card(self, *args):
         trimester_gain = self.athlete.get_trimester_gained_money()
@@ -1054,7 +1093,8 @@ class PlanificationCard(RelativeLayout):
                 is_hurt=self.athlete.is_hurt,
                 total_price=abs(trimester_gain),
                 minus_mode=trimester_gain < 0,
-                ask_redraw_function=self.ask_redraw
+                ask_redraw_function=self.ask_redraw,
+                state=self.get_state()
             )
             self.add_widget(self.small_planification_card)
         
@@ -1081,7 +1121,8 @@ class PlanificationCard(RelativeLayout):
                 locked_text=TEXT.planification["locked"],
                 release_function=self.planification_release_function,
                 planification_unlocked=self.planification_unlocked,
-                ask_redraw_function=self.ask_redraw
+                ask_redraw_function=self.ask_redraw,
+                state=self.get_state()
             )
             self.add_widget(self.complete_planification_card)
 
@@ -1095,6 +1136,8 @@ class CompletePlanificationCard(RelativeLayout):
 
     ### Information on the athlete ###
 
+    # Properties of the row with the fatigue and the injury risk, empty before their introduction
+    state = ObjectProperty({})
     title_card = StringProperty()
     image_source = StringProperty()
     is_hurt = BooleanProperty()
@@ -1139,6 +1182,8 @@ class SmallPlanificationCard(RelativeLayout):
 
     ### Information on the athlete ###
 
+    # Properties of the row with the fatigue and the injury risk, empty before their introduction
+    state = ObjectProperty({})
     title_card = StringProperty()
     image_source = StringProperty()
     is_hurt = BooleanProperty()

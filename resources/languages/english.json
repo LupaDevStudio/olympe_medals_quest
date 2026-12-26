@@ -155,6 +155,7 @@
     "planification": {
         "planification": "Planning",
         "planning": "Schedule",
+        "injury": "Injury: @%",
         "warning_title": "Before you confirm",
         "warning_tired": "@: too tired at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
