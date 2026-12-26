@@ -55,7 +55,7 @@
         {
             "character": "journalist",
             "expression": "happy",
-            "text": "[THE_NEW_SPORT_CAPITALIZE] sera présent pour la vingt-et-unième édition du FIGHT ! C'est incroyable, quelle annonce inattendue !",
+            "text": "[THE_NEW_SPORT_CAPITALIZE] fait son entrée à la vingt-et-unième édition du FIGHT ! C'est incroyable, quelle annonce inattendue !",
             "background": "president_speech",
             "shake": "weak_no_sound"
         },
@@ -1275,7 +1275,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "[THE_NEW_SPORT_CAPITALIZE] a été accepté au FIGHT par miracle, et cela ne se reproduira pas tout seul. Alors Narcisse m'a proposé une stratégie : convaincre le comité d'ajouter d'autres sports, plus... accessibles pour nous !",
+            "text": "Le FIGHT a accepté [THE_NEW_SPORT] par miracle, et cela ne se reproduira pas tout seul. Alors Narcisse m'a proposé une stratégie : convaincre le comité d'ajouter d'autres sports, plus... accessibles pour nous !",
             "background": "office"
         },
         {
