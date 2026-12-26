@@ -94,17 +94,25 @@ Le script détoure, recadre et redimensionne les images, ajoute les cadres de co
 
 ### 5. L'écran titre
 
-L'affiche de l'écran titre est assemblée à partir des portraits installés dans le jeu. Une fois les nouveaux portraits en place, relancez :
+L'affiche `title/illustration.jpg` a trois compositions, une par variante : Olympe seule sur le podium (1), Olympe, Phil et Diane en gros plan (2), et les trois sur le podium, avec un vase plein de médailles (3). Les variantes suivantes les reprennent dans le même ordre. Il faut d'abord les références d'Olympe, de Phil et de Diane.
 
 ```bash
-python design/title_screen/generate_title.py
+python design/image_generation/generate_images.py generate "title/*" --variants 9
 ```
-
-Pour garder un décor `title/background.jpg` créé avec ComfyUI, ne régénérez que l'équipe :
 
 ```bash
-python design/title_screen/generate_title.py team
+python design/image_generation/generate_images.py sheet "title/*"
 ```
+
+```bash
+python design/image_generation/generate_images.py choose title/illustration.jpg 2
+```
+
+```bash
+python design/image_generation/generate_images.py install "title/*"
+```
+
+Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/generate_logo.py`. Tant que l'affiche n'existe pas, le jeu montre Olympe devant son bureau.
 
 ## Réglages
 

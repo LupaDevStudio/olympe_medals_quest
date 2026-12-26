@@ -45,7 +45,7 @@ The tests use a temporary folder and never modify your save.
 | `tools/navigation.py` | Menus unlocked and things to do displayed on the main screen |
 | `tools/graphics.py` | Colors and sizes of the interface |
 | `design/face_generator/build_assets.py` | Drawings of the parts of the faces |
-| `design/title_screen/generate_title.py` | Layers of the title screen, assembled from the portraits |
+| `design/title_screen/generate_logo.py` | Logo of the title screen |
 | `tools/olympe.py` | Story, generation of the athletes |
 
 To have access to all the menus and to skip the dialogs while developing, set `dev_mode` to `True` in `tools/constants.py`.

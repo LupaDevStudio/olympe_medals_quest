@@ -172,6 +172,19 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
     }
 
 
+def complete_prompt(data: dict, kind: str, prompt: str) -> str:
+    """
+    Replace the variables of a prompt and add the style of its kind of image.
+    """
+    for variable, value in data["variables"].items():
+        prompt = prompt.replace("{" + variable + "}", value)
+    if kind in EDIT_KINDS and kind != "background_edit":
+        return prompt + " " + data["styles"]["character"]
+    if kind in ("background_edit", "compose"):
+        return prompt
+    return f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
+
+
 def load_images_dict() -> dict[str, dict]:
     """
     Load the description of all the images, in the order in which they must be generated.
@@ -239,14 +252,17 @@ def load_images_dict() -> dict[str, dict]:
             }
 
     for name, image in data["images"].items():
-        kind, prompt = image["kind"], image["prompt"]
-        for variable, value in data["variables"].items():
-            prompt = prompt.replace("{" + variable + "}", value)
-        if kind in EDIT_KINDS and kind != "background_edit":
-            prompt += " " + data["styles"]["character"]
-        elif kind not in ("background_edit", "compose"):
-            prompt = f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
-        images[name] = {**image, "prompt": prompt}
+        images[name] = {
+            **image, "prompt": complete_prompt(data, kind=image["kind"], prompt=image["prompt"])}
+        # An image can have several compositions, to compare them
+        if "alternatives" in image:
+            images[name]["alternatives"] = [
+                {"references": image["references"], **alternative, "prompt": complete_prompt(
+                    data, kind=image["kind"], prompt=alternative["prompt"])}
+                for alternative in image["alternatives"]]
+            images[name].update(images[name]["alternatives"][0])
+            # All the characters must be ready before the generation
+            images[name]["references"] = image["references"]
 
     # The composed images need the others
     return dict(sorted(images.items(), key=lambda item: item[1]["kind"] == "compose"))
@@ -466,10 +482,48 @@ def prepare_text_workflow(image: dict, seed: int, batch_size: int = 1) -> dict:
     return workflow
 
 
+def add_reference(workflow: dict, number: int, file_name: str) -> None:
+    """
+    Add a reference at the end of a workflow modifying at least two images.
+
+    Parameters
+    ----------
+    workflow : dict
+        Workflow to complete.
+    number : int
+        Number of the reference, starting from 3.
+    file_name : str
+        Name in ComfyUI of the image.
+    """
+    titles = [
+        "Reference {}", "Resize reference {}", "Encode reference {}",
+        "Add reference {} (prompt)", "Add reference {} (negative prompt)"]
+    first_id = max(int(node_id) for node_id in workflow) + 1
+    new_ids = {
+        get_node_id(workflow, title.format(2)): str(first_id + index)
+        for index, title in enumerate(titles)}
+    for title in titles:
+        old_id = get_node_id(workflow, title.format(2))
+        node = json.loads(json.dumps(workflow[old_id]))
+        node["_meta"]["title"] = title.format(number)
+        # The nodes are linked to the copies, instead of those of the second reference
+        node["inputs"] = {
+            key: [new_ids.get(value[0], value[0]), value[1]] if isinstance(value, list) else value
+            for key, value in node["inputs"].items()}
+        workflow[new_ids[old_id]] = node
+
+    set_input(workflow, f"Reference {number}", image=file_name)
+    for kind, name in (("prompt", "positive"), ("negative prompt", "negative")):
+        previous_id = get_node_id(workflow, f"Add reference {number - 1} ({kind})")
+        new_id = get_node_id(workflow, f"Add reference {number} ({kind})")
+        set_input(workflow, f"Add reference {number} ({kind})", conditioning=[previous_id, 0])
+        set_input(workflow, "Guider", **{name: [new_id, 0]})
+
+
 def prepare_edit_workflow(
         image: dict, seed: int, list_files: list[str], batch_size: int = 1) -> dict:
     """
-    Prepare the workflow modifying one or two images.
+    Prepare the workflow modifying one or several images.
 
     Parameters
     ----------
@@ -515,6 +569,10 @@ def prepare_edit_workflow(
                 "Reference 2", "Resize reference 2", "Encode reference 2",
                 "Add reference 2 (prompt)", "Add reference 2 (negative prompt)"):
             del workflow[get_node_id(workflow, title)]
+
+    # Each additional reference has a copy of the nodes of the second one
+    for number, file_name in enumerate(list_files[2:], start=3):
+        add_reference(workflow, number=number, file_name=file_name)
     return workflow
 
 #################

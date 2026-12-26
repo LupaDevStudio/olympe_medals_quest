@@ -36,7 +36,6 @@ from tools.olympe import (
     EVENTS_DICT
 )
 from tools.path import (
-    PATH_TITLE_IMAGES,
     CLOSEST_BACKGROUNDS,
     PATH_BACKGROUNDS,
     PATH_CHARACTERS_IMAGES,
@@ -93,10 +92,6 @@ class TestContent(unittest.TestCase):
                     for text in [frame_fr.get("text", ""), frame_en.get("text", "")]:
                         self.assertLessEqual(
                             set(re.findall(r"\[\w+\]", text)), SET_CODES)
-
-    def test_layers_of_the_title_screen_exist(self):
-        for name in ("background.jpg", "rays.png", "medal.png", "team.png", "logo.png"):
-            self.assertTrue(os.path.exists(PATH_TITLE_IMAGES + name), name)
 
     def test_all_events_have_a_dialog(self):
         for category, events in EVENTS_DICT.items():

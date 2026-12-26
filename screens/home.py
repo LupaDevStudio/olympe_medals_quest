@@ -6,6 +6,10 @@ Module to create the home screen.
 ### Imports ###
 ###############
 
+### Python imports ###
+
+import os
+
 ### Kivy imports ###
 
 from kivy.animation import Animation
@@ -20,7 +24,8 @@ from lupa_libraries import (
     OlympeScreen
 )
 from tools.path import (
-    PATH_TITLE_IMAGES
+    PATH_TITLE_ILLUSTRATION,
+    get_background_path
 )
 from tools.constants import (
     TEXT,
@@ -42,20 +47,22 @@ class HomeScreen(OlympeScreen):
     Class to manage the home screen of the game.
     """
 
+    # The illustration is generated with ComfyUI, see design/image_generation
+    has_illustration = False
     play_label = StringProperty()
     logo_scale = NumericProperty(1)
 
     def __init__(self, **kw):
+        self.has_illustration = os.path.exists(PATH_TITLE_ILLUSTRATION)
         super().__init__(
-            back_image_path=PATH_TITLE_IMAGES + "background.jpg",
+            back_image_path=PATH_TITLE_ILLUSTRATION if self.has_illustration else
+            get_background_path("elysia_island"),
             **kw)
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
 
-        # Animate the title screen
-        self.ids.rays.start()
-        self.ids.confetti.start()
+        # The logo appears with a small bounce
         Animation.cancel_all(self, "logo_scale")
         self.logo_scale = 0.6
         Animation(logo_scale=1, duration=0.7, transition="out_back").start(self)
@@ -72,11 +79,6 @@ class HomeScreen(OlympeScreen):
         # Launch the music of the game title
         elif not music_mixer.is_playing("game_title"):
             music_mixer.play("game_title", loop=True)
-
-    def on_leave(self, *args):
-        super().on_leave(*args)
-        self.ids.rays.stop()
-        self.ids.confetti.stop()
 
     def reload_language(self):
         super().reload_language()

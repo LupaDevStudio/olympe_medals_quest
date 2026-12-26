@@ -198,6 +198,36 @@ class TestImagePrompts(unittest.TestCase):
             for call in comfy.run.call_args_list[:number]]
         self.assertEqual(texts, [element["prompt"] for element in image["alternatives"]])
 
+    def test_title_with_several_references(self):
+        image = kit.load_images_dict()["title/illustration.jpg"]
+        self.assertEqual(len(image["alternatives"]), 3)
+        self.assertEqual(image["references"], ["olympe", "phil", "diana"])
+        description = image
+        for alternative in image["alternatives"]:
+            # Same succession as during the generation
+            description = {**description, **alternative}
+            number = len(description["references"])
+            # The prompt mentions all the references, and only them
+            for index in range(1, 5):
+                self.assertEqual(f"image {index}" in description["prompt"], index <= number)
+            files = [f"{character_id}.png" for character_id in description["references"]]
+            workflow = kit.prepare_edit_workflow(description, seed=1, list_files=files)
+
+            # All the nodes are linked, and the guider uses all the references in order
+            for node in workflow.values():
+                for value in node["inputs"].values():
+                    if isinstance(value, list):
+                        self.assertIn(value[0], workflow)
+            guider = workflow[kit.get_node_id(workflow, "Guider")]["inputs"]
+            for name in ("positive", "negative"):
+                node, found = workflow[guider[name][0]], []
+                while node["class_type"] == "ReferenceLatent":
+                    encoder = workflow[node["inputs"]["latent"][0]]
+                    resizer = workflow[encoder["inputs"]["pixels"][0]]
+                    found.append(workflow[resizer["inputs"]["image"][0]]["inputs"]["image"])
+                    node = workflow[node["inputs"]["conditioning"][0]]
+                self.assertEqual(found[::-1], files)
+
     def test_strength_of_the_expressions(self):
         image = kit.load_images_dict()["characters/hector/proud.png"]
         self.assertIn("tie", image["neutral_prompt"])

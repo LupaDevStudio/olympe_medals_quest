@@ -77,10 +77,6 @@ from lupa_libraries.custom_widgets.olympe_panels import (
     TaskCard,
     create_button_row
 )
-from .title_effects import (
-    TitleConfetti,
-    TitleRays
-)
 from .sports_tree import (
     SportsScrollView,
     SportsTreeContent,

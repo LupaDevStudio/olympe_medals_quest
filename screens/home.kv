@@ -1,51 +1,16 @@
 #:kivy 2.2.1
 #:set WIDTH_LOGO_MAX 0.5
 
-<TitleRays>:
-    canvas.before:
-        PushMatrix
-        Rotate:
-            angle: root.angle
-            origin: root.center
-
-    canvas.after:
-        PopMatrix
-
 <HomeScreen>:
 
-    # Light turning behind the medal
-    TitleRays:
-        id: rays
-        size_hint: (None, None)
-        source: PATH_TITLE_IMAGES + "rays.png"
-        size: (3*medal.width, 3*medal.width)
-        x: medal.x - medal.width
-        y: medal.y - medal.height
-
+    # Only displayed while the illustration does not exist
     Image:
-        id: medal
-        source: PATH_TITLE_IMAGES + "medal.png"
-        size_hint: (None, None)
-        size: (0.68*team.width, 0.68*team.width)
-        x: (root.width - self.width) / 2
-        y: team.y + 0.99*team.height - self.height
-
-    # Falling confetti, behind the team
-    TitleConfetti:
-        id: confetti
-        size_hint: (1, 1)
-        font_ratio: root.font_ratio
-
-    Image:
-        id: team
-        source: PATH_TITLE_IMAGES + "team.png"
-        size_hint: (None, None)
-        # The sides are slightly hidden on the phones
-        width: min(1.13*root.width, 0.76*root.height)
-        height: self.width
-        x: (root.width - self.width) / 2
-        # The team is higher on the elongated screens, to be closer to the logo
-        y: 0.045*root.height + 0.4*max(0.76*root.height - 1.13*root.width, 0)
+        source: PATH_CHARACTERS_IMAGES + "full_olympe.png"
+        size_hint: (None, 0.66)
+        width: root.height*self.size_hint[1]*333/500
+        pos_hint: {"center_x": 0.5, "y": 0}
+        fit_mode: "cover"
+        opacity: 0 if root.has_illustration else 1
 
     Image:
         id: logo

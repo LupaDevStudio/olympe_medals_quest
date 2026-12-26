@@ -748,10 +748,29 @@
             "kind": "background",
             "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
         },
-        "title/background.jpg": {
-            "kind": "background",
-            "prompt": "{stadium} View from the field at night, wide low angle: a curved wall of stands full of a sparkling blurred crowd with camera flashes, two tall floodlight towers on the left and right edges with strong beams crossing the sky, deep blue and violet starry sky, warm golden glow in the centre behind the stands. The top third is only a dark sky and the bottom quarter is very dark."
-        },
+            "title/illustration.jpg": {
+                "kind": "ending",
+                "references": [
+                    "olympe",
+                    "phil",
+                    "diana"
+                ],
+                "prompt": "Poster of the title screen.",
+                "alternatives": [
+                    {
+                        "references": [
+                            "olympe"
+                        ],
+                        "prompt": "Low angle view of the woman of image 1, standing alone at the top of a white winners' podium, seen from the knees up. She proudly raises a large shining gold medal on a red ribbon with one arm towards the viewer, with a confident smile, her hair and her jacket blown by the wind. Behind her, a gigantic stadium at night with crossing spotlights, thousands of camera flashes in the crowd and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                    },
+                    {
+                        "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, chin raised, arms crossed, with a confident smile. Just behind her on the left, the man of image 2, with a whistle around his neck, gives a slightly embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                    },
+                    {
+                        "prompt": "The woman of image 1 stands on the highest step of a white winners' podium, seen full length, one foot forward, pointing at the sky with a triumphant smile. On the lower left step, the man of image 2 carefully holds a big leaning handmade clay vase overflowing with gold medals, with a worried look. On the lower right step, the young woman of image 3 jumps with joy, arms in the air. Exactly three people. Behind them, a gigantic stadium at night, fireworks and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                    }
+                ]
+            },
         "backgrounds/stygia_letter.jpg": {
             "kind": "background",
             "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."
@@ -1113,10 +1132,7 @@
         }
     },
     "kept_images": {
-        "title/rays.png": "Created by design/title_screen/generate_title.py.",
-        "title/medal.png": "Created by design/title_screen/generate_title.py.",
-        "title/team.png": "Created by design/title_screen/generate_title.py.",
-        "title/logo.png": "Created by design/title_screen/generate_title.py.",
+        "title/logo.png": "Created by design/title_screen/generate_logo.py",
         "loading.png": "Logo of the studio",
         "lupa_logo.png": "Logo of the studio",
         "icons/sports/100m.png": "Drawn by design/pictograms/generate_icons.py",
