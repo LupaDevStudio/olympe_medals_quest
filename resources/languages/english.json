@@ -162,6 +162,7 @@
         "available_in": "Unavailable"
     },
     "recruit": {
+        "costs": "Recruitment: $[PRICE]  -  Salary: $[SALARY]",
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
@@ -964,7 +965,7 @@
         },
         "recruit_athlete": {
             "title": "Recruit an athlete",
-            "text": "Are you sure you want to recruit this athlete? The recruitment costs won't be refunded if you change your mind."
+            "text": "Recruit [NAME] for $[PRICE]?\n\nTheir salary will then be $[SALARY] per quarter."
         },
         "validate_planning": {
             "title": "Validate the schedule",
@@ -1007,6 +1008,7 @@
     "report": {
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
         "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",
+        "competitions_summary": "Competitions: [PODIUMS] podiums out of [NUMBER], and $[MONEY] won.\nOn the podium: [NAMES]",
         "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
@@ -1224,7 +1226,7 @@
         "save": "Save this schedule",
         "saved": "Saved!",
         "custom": "My template @",
-        "applied": "Planning given to @ athlete(s). € could not follow it and keep their own.",
+        "applied": "Planning given to @ athlete(s). The others (€) keep their own.",
         "applied_all": "New schedule given to @ athletes.",
         "preview": "Athletes concerned: @\nCost: $€",
         "preview_gain": "Athletes concerned: @\nIncome: $€",

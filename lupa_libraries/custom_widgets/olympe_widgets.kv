@@ -1,4 +1,5 @@
 #:kivy 2.2.1
+#:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set CHARACTER_LINE_OFFSET_HORIZONTAL 5
 #:set CHARACTER_NAME_HEIGHT_HINT 0.3
 
@@ -459,12 +460,12 @@
     Label:
         text: root.information
         size_hint: (0.9, None)
-        height: INFORMATION_HEIGHT*root.font_ratio
+        height: root.information_height*root.font_ratio
         pos_hint: {"center_x": 0.5}
         y: 0.7*MARGIN*root.font_ratio
         opacity: 1 if root.information != "" else 0
         text_size: self.size
-        shorten: True
+        shorten: root.information_height <= INFORMATION_HEIGHT
         font_name: PATH_TEXT_FONT
         font_size: FONTS_SIZES.small_label*root.font_ratio
         color: COLORS.gray_text
@@ -1024,7 +1025,7 @@
     
     Label:
         text: root.text
-        font_size: root.font_ratio * root.font_size
+        font_size: fit_text(self.text, self.font_name, root.font_ratio * root.font_size, root.width, root.height / 2)[0]
         font_name: root.text_font_name
         size_hint: (1, 0.5)
         pos_hint: {"center_x": 0.5}

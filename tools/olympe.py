@@ -102,6 +102,10 @@ for key in first_names_dict:
         for name in names_dict[key]:
             names_dict[COUNTRY_NAME].append(name)
 
+# Events of the report about the competitions
+REPORT_COMPETITIONS = ["competition_won", "competition_lost"]
+MAX_COMPETITIONS_REPORT = 3
+
 #################
 ### Functions ###
 #################
@@ -189,7 +193,24 @@ def get_report_text(GAME: Game) -> str:
         Text to display, empty if nothing happened.
     """
     list_lines = []
-    for event in GAME.trimester_report:
+    report = GAME.trimester_report
+
+    # The results of the competitions are summarized when there are too many of them
+    competitions = [
+        event["parameters"] for event in report if event["code"] in REPORT_COMPETITIONS]
+    if len(competitions) > MAX_COMPETITIONS_REPORT:
+        podiums = [result for result in competitions if result["MONEY"] > 0]
+        report = [event for event in report if event["code"] not in REPORT_COMPETITIONS]
+        report.insert(0, {"code": "competitions_summary", "parameters": {
+            "PODIUMS": len(podiums),
+            "NUMBER": len(competitions),
+            "MONEY": sum(result["MONEY"] for result in podiums),
+            "NAMES": ", ".join(
+                f"{result['NAME']} ({result['POSITION']})" for result in sorted(
+                    podiums, key=lambda result: (result["POSITION"], -result["MONEY"]))
+            ) or "-"}})
+
+    for event in report:
         text: str = TEXT.report[event["code"]]
         for key, value in event["parameters"].items():
             if key == "SPORT":

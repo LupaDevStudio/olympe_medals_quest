@@ -283,7 +283,8 @@ class SportsScrollView(ScrollView):
 
         super().__init__(**kwargs)
         self.bar_color = COLORS.blue_olympe
-        self.bar_inactive_color = COLORS.blue_pressed_olympe
+        # The bar is always clearly visible, to show that the tree continues
+        self.bar_inactive_color = COLORS.light_blue_olympe
 
     def reset_scrollview(self):
         list_widgets = self.children[:]

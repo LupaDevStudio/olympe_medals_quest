@@ -18,6 +18,7 @@ from kivy.properties import (
     StringProperty
 )
 from kivy.core.window import Window
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -83,12 +84,8 @@ class TeamScreen(OlympeScreen):
         self.sort_options = list(my_text["sort"].items())
 
         number_athletes_current = self.GAME.number_athletes
-        if number_athletes_current <= 1:
-            self.team_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athlete"]
-        else:
-            self.team_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athletes"]
+        self.team_title = str(number_athletes_current) + " / " + str(
+            self.GAME.max_athletes) + my_text["athletes"]
 
     def get_sorted_team(self) -> list[Athlete]:
         """
@@ -119,6 +116,8 @@ class TeamScreen(OlympeScreen):
         # The first athlete does not have any trait
         if athlete.trait != "":
             list_information.append(TEXT.traits[athlete.trait]["name"])
+        list_information.append(
+            TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
         elif "fatigue" in self.GAME.unlocked_modes:
@@ -129,8 +128,7 @@ class TeamScreen(OlympeScreen):
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
-        athlete: Athlete
-        for athlete in self.get_sorted_team():
+        def create_athlete_button(athlete: Athlete) -> Widget:
 
             # Display the characters in a grid
             if self.grid_view:
@@ -167,7 +165,10 @@ class TeamScreen(OlympeScreen):
                     image_release_function=partial(self.go_to_athlete, athlete)
                 )
             
-            scrollview_layout.add_widget(athlete_button)
+            return athlete_button
+
+        self.fill_progressively(
+            list_items=self.get_sorted_team(), create_widget=create_athlete_button)
 
     def change_view_mode(self):
         self.grid_view = not self.grid_view

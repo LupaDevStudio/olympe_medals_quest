@@ -115,10 +115,8 @@ class PlanificationScreen(OlympeScreen):
 
     def fill_scrollview(self):
         self.spent_coins = - self.GAME.get_trimester_gained_total_money()
-        scrollview_layout = self.ids["scrollview_layout"]
 
-        athlete: Athlete
-        for athlete in self.GAME.team:
+        def create_athlete_card(athlete: Athlete) -> PlanificationCard:
 
             if athlete.id not in self.folded_dict:
                 self.folded_dict[athlete.id] = [False, None]
@@ -136,7 +134,10 @@ class PlanificationScreen(OlympeScreen):
             )
 
             self.folded_dict[athlete.id][1] = athlete_card
-            scrollview_layout.add_widget(athlete_card)
+            return athlete_card
+
+        self.fill_progressively(
+            list_items=list(self.GAME.team), create_widget=create_athlete_card)
 
     def ask_redraw(self, widget):
         for athlete_id in self.folded_dict:
@@ -243,7 +244,8 @@ class PlanificationScreen(OlympeScreen):
         if number_athletes < len(list_athletes):
             self.create_message_popup(
                 title=TEXT.plannings["title"],
-                text=TEXT.plannings["applied"].replace("@", str(number_athletes)).replace(
+                text=TEXT.replace_number(
+                    TEXT.plannings["applied"], number=number_athletes).replace(
                     "€", str(len(list_athletes) - number_athletes)))
 
     ### Validation ###

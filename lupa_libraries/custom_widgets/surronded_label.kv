@@ -14,13 +14,13 @@
     # Text
     Label:
         text: root.text
-        font_size: root.font_ratio * root.font_size
+        font_size: root.fitted_text[0]
         font_name: root.text_font_name
         pos_hint: {"center_y":0.5}
         size_hint: (1, 1)
         text_size: (self.width - SMALL_MARGIN*root.font_ratio, self.height)
         line_height: 1
         color: root.color
-        shorten: True
+        shorten: root.fitted_text[1]
         halign: "center"
         valign: "middle"

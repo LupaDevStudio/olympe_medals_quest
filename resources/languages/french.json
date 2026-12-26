@@ -162,6 +162,7 @@
         "available_in": "Indisponible"
     },
     "recruit": {
+        "costs": "Recrutement : [PRICE] $  -  Salaire : [SALARY] $",
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",
@@ -964,7 +965,7 @@
         },
         "recruit_athlete": {
             "title": "Recrutement d'un athlète",
-            "text": "Êtes-vous sûr de vouloir recruter cet athlète ? Les coûts de recrutement ne seront pas remboursés si vous changez d'avis."
+            "text": "Recruter [NAME] pour [PRICE] $ ?\n\nSon salaire sera ensuite de [SALARY] $ par trimestre."
         },
         "validate_planning": {
             "title": "Validation de l'emploi du temps",
@@ -1007,6 +1008,7 @@
     "report": {
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
         "competition_won": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rapporte [MONEY] $ !",
+        "competitions_summary": "Compétitions : [PODIUMS] podiums sur [NUMBER], et [MONEY] $ gagnés.\nSur le podium : [NAMES]",
         "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",
         "new_sport_learned": "[NAME] maîtrise désormais les bases d'un nouveau sport : [SPORT].",
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
@@ -1224,7 +1226,7 @@
         "save": "Enregistrer ce planning",
         "saved": "Enregistré !",
         "custom": "Mon modèle @",
-        "applied": "Planning donné à @ athlète(s). € n'ont pas pu le suivre et gardent le leur.",
+        "applied": "Planning donné à @ athlète(s). Les autres (€) gardent le leur.",
         "applied_all": "Nouveau planning donné à @ athlètes.",
         "preview": "Athlètes concernés : @\nCoût : € $",
         "preview_gain": "Athlètes concernés : @\nGain : € $",

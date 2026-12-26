@@ -151,7 +151,7 @@ class GameScreen(OlympeScreen):
             athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
             for athlete in self.GAME.team)
         self.team_state_label = "  ".join(
-            self.my_text[key].replace("@", str(number))
+            TEXT.replace_number(self.my_text[key], number=number)
             for key, number in (("hurt", number_hurt), ("tired", number_tired))
             if number > 0)
 
@@ -321,12 +321,18 @@ class GameScreen(OlympeScreen):
             release_function = partial(self.go_to_next_screen, task["screen_name"])
             image_source = PATH_ICONS + TASKS_ICONS[task_id] + ".png"
 
+        def write_number(text: str) -> str:
+            # The dilemmas have the name of a character instead of a number
+            if is_dilemma:
+                return text.replace("@", task["number"])
+            return TEXT.replace_number(text, number=task["number"])
+
         return TaskCard(
             font_ratio=self.font_ratio,
             image_source=image_source,
             portrait_mode=is_dilemma,
-            title=title.replace("@", str(task["number"])),
-            subtitle=subtitle.replace("@", str(task["number"])),
+            title=write_number(title),
+            subtitle=write_number(subtitle),
             accent_color=COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
             release_function=release_function)
 

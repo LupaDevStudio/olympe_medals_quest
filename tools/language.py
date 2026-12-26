@@ -6,6 +6,11 @@ Module with the class of the TEXT.
 ### Imports ###
 ###############
 
+### Python imports ###
+
+import math
+import re
+
 ### Local imports ###
 
 from tools.basic_tools import (
@@ -14,6 +19,37 @@ from tools.basic_tools import (
 from tools.path import (
     PATH_LANGUAGE
 )
+
+#################
+### Functions ###
+#################
+
+
+def protect_punctuation(content: dict | list | str, language: str) -> dict | list | str:
+    """
+    Keep the French punctuation on the same line as the previous word.
+
+    Parameters
+    ----------
+    content : dict | list | str
+        Texts, in any structure.
+    language : str
+        Language of the texts.
+
+    Returns
+    -------
+    dict | list | str
+        Same structure, with non-breaking spaces.
+    """
+    if language != "french":
+        return content
+    if isinstance(content, dict):
+        return {key: protect_punctuation(value, language) for key, value in content.items()}
+    if isinstance(content, list):
+        return [protect_punctuation(value, language) for value in content]
+    if isinstance(content, str):
+        return re.sub(r" (?=[!?:;»%$])|(?<=«) ", "\u00a0", content)
+    return content
 
 #############
 ### Class ###
@@ -42,7 +78,8 @@ class Text():
         self.language = language
 
         # Load the json file
-        data = load_json_file(PATH_LANGUAGE + language + ".json")
+        data = protect_punctuation(
+            load_json_file(PATH_LANGUAGE + language + ".json"), language=language)
 
         # Split the text contained in the screens
         self.home = data["home"]
@@ -104,3 +141,45 @@ class Text():
         text = f"{number:,}"
         # Non-breaking space, to keep the number on one line
         return text.replace(",", "\u00a0") if self.language == "french" else text
+
+    def format_short_money(self, money: float) -> str:
+        """
+        Convert an amount of money into a short text, such as "9.4 k" or "15.92 M".
+
+        Parameters
+        ----------
+        money : float
+            Amount of money, which can be negative.
+
+        Returns
+        -------
+        str
+            Text always rounded down, to never display more money than the user has.
+        """
+        for limit, unit, factor in ((10**6, " M", 100), (10**3, " k", 10)):
+            if abs(money) >= limit:
+                value = math.floor(factor * money / limit) / factor
+                # The decimals are useless for the big numbers
+                text = str(math.floor(value)) if abs(value) >= 100 or value == int(value) \
+                    else str(value)
+                return (text.replace(".", ",") if self.language == "french" else text) + unit
+        return str(math.floor(money))
+
+    def replace_number(self, text: str, number: int) -> str:
+        """
+        Write a number in a sentence, whose optional plurals are written "(s)".
+
+        Parameters
+        ----------
+        text : str
+            Sentence with a "@" to replace.
+        number : int
+            Number to write.
+
+        Returns
+        -------
+        str
+            Sentence with the right plurals.
+        """
+        is_plural = number > 1 if self.language == "french" else number != 1
+        return text.replace("@", str(number)).replace("(s)", "s" if is_plural else "")

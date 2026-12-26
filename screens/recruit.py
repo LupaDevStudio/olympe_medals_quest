@@ -77,12 +77,8 @@ class RecruitScreen(OlympeScreen):
         my_text = TEXT.recruit
 
         number_athletes_current = self.GAME.number_athletes
-        if number_athletes_current <= 1:
-            self.recruit_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athlete"]
-        else:
-            self.recruit_title = str(number_athletes_current) + " / " + str(
-                self.GAME.max_athletes) + my_text["athletes"]
+        self.recruit_title = str(number_athletes_current) + " / " + str(
+            self.GAME.max_athletes) + my_text["athletes"]
 
     def add_no_athlete_to_recruit_label(self, scrollview_layout):
 
@@ -104,7 +100,8 @@ class RecruitScreen(OlympeScreen):
         if self.folded_dict[athlete.id][0]:
             athlete_skills = athlete.get_best_sports()
             height = self.font_ratio * (
-                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 + INFORMATION_HEIGHT)
+                BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 +
+                2*INFORMATION_HEIGHT)
 
         else:
             athlete_skills = athlete.get_skills()
@@ -131,8 +128,7 @@ class RecruitScreen(OlympeScreen):
         if len(self.GAME.recrutable_athletes) == 0:
             self.add_no_athlete_to_recruit_label(scrollview_layout=scrollview_layout)
 
-        athlete: Athlete
-        for athlete in self.GAME.recrutable_athletes:
+        def create_recruit_card(athlete: Athlete) -> RecruitCard:
 
             if athlete.id not in self.folded_dict:
                 self.folded_dict[athlete.id] = [True, None]
@@ -157,7 +153,10 @@ class RecruitScreen(OlympeScreen):
             )
 
             self.folded_dict[athlete.id][1] = character_card
-            scrollview_layout.add_widget(character_card)
+            return character_card
+
+        self.fill_progressively(
+            list_items=list(self.GAME.recrutable_athletes), create_widget=create_recruit_card)
 
     def ask_redraw(self, widget):
         for athlete_id in self.folded_dict:
@@ -169,7 +168,11 @@ class RecruitScreen(OlympeScreen):
 
     def ask_recruit_athlete(self, athlete: Athlete):
         self.create_yes_no_popup(
-            code="recruit_athlete",
+            title=TEXT.popup["recruit_athlete"]["title"],
+            text=TEXT.popup["recruit_athlete"]["text"].replace(
+                "[NAME]", athlete.full_name).replace(
+                "[PRICE]", TEXT.format_number(athlete.recruit_price)).replace(
+                "[SALARY]", TEXT.format_number(athlete.salary)),
             confirm_function=partial(self.recruit_athlete, athlete)
         )
 

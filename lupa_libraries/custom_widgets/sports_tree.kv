@@ -1,4 +1,5 @@
 #:kivy 2.2.1
+#:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set SKILL_RECT_HEIGHT_HINT 0.12
 
 <SportCard>:
@@ -82,7 +83,7 @@
     Label:
         id: label
         text: root.sport_name_text
-        font_size: root.font_ratio * root.font_size
+        font_size: fit_text(self.text, self.font_name, root.font_ratio * root.font_size, self.width, 0.4 * root.height)[0]
         font_name: root.text_font_name
         pos_hint: {"center_x":0.5,"center_y":0.8}
         size_hint: (None,None)
@@ -164,7 +165,7 @@
 
 <SportsScrollView>:
     bar_margin: 0
-    bar_width: 6
+    bar_width: 8
     scroll_type:['bars', 'content']
     do_scroll_x: True
     do_scroll_y: False

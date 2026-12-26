@@ -31,7 +31,8 @@ from tools.data_structures import (
     UserData
 )
 from tools.language import (
-    Text
+    Text,
+    protect_punctuation
 )
 
 #################
@@ -110,8 +111,9 @@ TEXT = Text(language=USER_DATA.settings["language"])
 
 DIALOGS_DICT = {}
 for language_code in DICT_LANGUAGE_CODE_TO_NAME:
-    DIALOGS_DICT[language_code] = load_json_file(
-        PATH_LANGUAGE + "dialogs_" + language_code + ".json")
+    DIALOGS_DICT[language_code] = protect_punctuation(
+        load_json_file(PATH_LANGUAGE + "dialogs_" + language_code + ".json"),
+        language=language_code)
 
 CHARACTERS_DICT = {}
 for language_code in DICT_LANGUAGE_CODE_TO_NAME:
