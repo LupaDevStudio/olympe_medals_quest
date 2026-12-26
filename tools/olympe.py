@@ -108,6 +108,8 @@ FIRST_PERFORMERS = {
     "first_massaged_athlete": MASSAGES,
     "first_briber": ["secret_bribe"]
 }
+# The first donations of Olympe depend on it: the coffers must be empty after two trimesters
+SALARY_FIRST_ATHLETE = 1200
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
@@ -850,7 +852,7 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
         GAME=GAME,
         age=rd.randint(16, 22),
         recruit_price=0,
-        salary=3500,
+        salary=SALARY_FIRST_ATHLETE,
         main_sport=main_sport,
         second_sport=None,
         gender=gender,

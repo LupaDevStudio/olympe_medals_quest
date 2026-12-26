@@ -425,7 +425,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Il n'y a pas de mais, Hector ! Voici 10 000 dollars, que j'ai réunis ces dernières semaines pour vous aider à démarrer sereinement et à payer décemment notre merveilleuse athlète ! Sur ce, je vous laisse, j'ai un pays à diriger !",
+            "text": "Il n'y a pas de mais, Hector ! Voici 3 000 dollars, que j'ai réunis ces dernières semaines pour vous aider à démarrer sereinement et à payer décemment notre merveilleuse athlète ! Sur ce, je vous laisse, j'ai un pays à diriger !",
             "background": "sports_complex",
             "shake": "weak"
         },
@@ -673,7 +673,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Phil, j'ai une merveilleuse nouvelle ! J'ai débloqué 30 000 dollars pour que [NAME_ATHLETE] s'entraîne l'esprit tranquille jusqu'au FIGHT, où nous remporterons une belle médaille ! Et de nouveaux fonds, bien sûr !",
+            "text": "Phil, j'ai une merveilleuse nouvelle ! J'ai débloqué 20 000 dollars pour que [NAME_ATHLETE] s'entraîne l'esprit tranquille jusqu'au FIGHT, où nous remporterons une belle médaille ! Et de nouveaux fonds, bien sûr !",
             "background": "sports_complex"
         },
         {

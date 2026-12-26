@@ -15,7 +15,7 @@
             "order": 1,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "money": 10000,
+                "money": 3000,
                 "unlocked_menus": [
                     "team"
                 ],
@@ -77,7 +77,7 @@
             "trimester": 4,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "money": 30000
+                "money": 20000
             }
         },
         "hector_fatigue": {

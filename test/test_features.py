@@ -28,6 +28,7 @@ from tools.constants import (
 from tools.data_structures import (
     MAX_TITLES,
     MAX_XP,
+    PRICE_FIGHT_SELECTION,
     Athlete,
     CompetitionActivity,
     Game,
@@ -78,6 +79,7 @@ from tools.navigation import (
 )
 from tools.olympe import (
     finish_dialog,
+    generate_and_add_first_athlete,
     generate_athlete,
     get_potential_text,
     get_report_text,
@@ -699,6 +701,30 @@ class TestPlannings(unittest.TestCase):
             text = get_competition_text(GAME=game, activity_id=activity.id, athlete=athlete)
             self.assertEqual(len(text.split("\n")), 3)
             self.assertNotIn("[", text)
+
+    def test_budget_of_the_beginning_follows_the_story(self):
+        for difficulty in ["easy", "medium", "difficult"]:
+            game = start_game(difficulty=difficulty)
+            finish_dialog(GAME=game, dialog_code="olympe_first_donation")
+            if game.team == []:
+                generate_and_add_first_athlete(GAME=game, main_sport=game.first_sport)
+            for _ in range(2):
+                self.assertGreaterEqual(game.money, game.total_salaries)
+                launch_new_phase(GAME=game)
+            # Hector announces that the salary can not be paid anymore, but without any debt
+            self.assertEqual((game.year, game.trimester), (3, 3))
+            self.assertGreaterEqual(game.money, 0)
+            self.assertLess(game.money, game.total_salaries)
+
+            # One month of work pays the salary, then the new funds last until the FIGHT
+            game.team[0].current_planning[0] = "basic_job"
+            launch_new_phase(GAME=game)
+            self.assertGreaterEqual(game.money, game.total_salaries)
+            finish_dialog(GAME=game, dialog_code="olympe_new_funds")
+            for _ in range(3):
+                launch_new_phase(GAME=game)
+            self.assertEqual((game.year, game.trimester), (4, 3))
+            self.assertGreaterEqual(game.money, PRICE_FIGHT_SELECTION[1])
 
     def test_second_sport_before_the_first_recruits(self):
         rd.seed(4)

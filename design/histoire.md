@@ -32,7 +32,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 ## Acte I : une athlète, un hangar, une médaille (années 3 et 4)
 
 - Le « complexe sportif » est un vieux hangar rénové par Simon, avec un ballon dégonflé et un vélo hors d'usage. L'équipe compte une seule athlète.
-- Hector apprend à Phil à planifier les entraînements, puis panique : les caisses sont vides. Pour payer l'athlète, Olympe propose de l'envoyer travailler chez McDuck, puis débloque 30 000 $.
+- Hector apprend à Phil à planifier les entraînements, puis panique : les caisses sont vides. Pour payer l'athlète, Olympe propose de l'envoyer travailler chez McDuck, puis débloque 20 000 $.
 - Épuisée, l'athlète s'endort au feu rouge. Phil découvre la fatigue et les congés.
 - **La traversée (année 4)** : l'équipe part pour le FIGHT à bord du « Majestueux », un bateau de pêche dont Simon a bouché la coque avec un vase de Phil. À l'arrivée, le stade est plus grand que leur île.
 - **L'inscription (année 4)** : au guichet 12, l'agent Argus ne trouve pas Elysia sur sa carte. L'île est cachée sous une tache de café.
