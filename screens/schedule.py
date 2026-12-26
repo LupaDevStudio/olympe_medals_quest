@@ -86,6 +86,7 @@ class ScheduleScreen(OlympeScreen):
     activities_ids_list = ListProperty([])
 
     fatigue_unlocked = BooleanProperty(False)
+    templates_unlocked = BooleanProperty(False)
     injury_risk_unlocked = BooleanProperty(False)
 
     def reload_kwargs(self, dict_kwargs):
@@ -98,6 +99,7 @@ class ScheduleScreen(OlympeScreen):
         self.validate_label = TEXT.general["validate"]
         self.save_label = my_text["save_template"]
         self.has_other_athletes = self.GAME.number_athletes > 1
+        self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes
         self.progression_label = my_text["progression"]
         self.change_text = my_text["change"]
 

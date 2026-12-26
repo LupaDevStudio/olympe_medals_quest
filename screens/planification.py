@@ -82,7 +82,7 @@ class PlanificationScreen(OlympeScreen):
     }
     validate_label = StringProperty()
     templates_label = StringProperty()
-    planification_unlocked = BooleanProperty(False)
+    templates_unlocked = BooleanProperty(False)
     spent_coins = NumericProperty()
     header_text = StringProperty()
     folded_dict = {}
@@ -92,7 +92,7 @@ class PlanificationScreen(OlympeScreen):
         my_text = TEXT.planification
         self.validate_label = TEXT.general["validate"]
         self.templates_label = TEXT.plannings["button"]
-        self.planification_unlocked = "planification" in self.GAME.unlocked_modes
+        self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes
         self.header_text = my_text["planification"]
 
     def get_information_planification_card(self, athlete: Athlete):

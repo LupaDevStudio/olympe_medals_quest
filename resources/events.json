@@ -205,6 +205,25 @@
                 ]
             }
         },
+        "simon_planning_board": {
+            "year": 5,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "min_number_athletes": 2,
+                "unlocked_characters": [
+                    "simon"
+                ]
+            },
+            "effects": {
+                "unlocked_modes": [
+                    "planning_templates"
+                ],
+                "tutorials": [
+                    "templates"
+                ]
+            }
+        },
         "ariane_interviews": {
             "year": 5,
             "trimester": 3,
@@ -761,7 +780,7 @@
             "effects": {}
         },
         "icarus_lawyer": {
-            "year": 6,
+            "year": 9,
             "trimester": 4,
             "order": 2,
             "conditions": {
@@ -773,7 +792,7 @@
             "effects": {}
         },
         "icarus_cook": {
-            "year": 9,
+            "year": 12,
             "trimester": 4,
             "order": 2,
             "conditions": {
@@ -786,8 +805,8 @@
             "effects": {}
         },
         "icarus_journalist": {
-            "year": 12,
-            "trimester": 4,
+            "year": 15,
+            "trimester": 3,
             "order": 2,
             "conditions": {
                 "unlocked_characters": [
@@ -799,8 +818,8 @@
             "effects": {}
         },
         "icarus_carpenter": {
-            "year": 15,
-            "trimester": 3,
+            "year": 18,
+            "trimester": 2,
             "order": 2,
             "conditions": {
                 "seen_dialog": "icarus_lawyer",

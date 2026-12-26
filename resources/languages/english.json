@@ -857,6 +857,10 @@
             "title": "Planning activities",
             "text": "Every quarter, you choose three activities for each of your athletes. Salaries are paid at the end of the quarter. During the FIGHT, the athletes who are not entered follow their usual planning.\n\nSports training improves a sport, skills training improves strength, speed, technique, precision or charm. Levels go from rank F to rank S."
         },
+        "templates": {
+            "title": "Schedule templates",
+            "text": "From the planning screen, the \"Templates\" button gives the same kind of schedule to several athletes at once: training, rest, odd jobs... It adapts to each athlete's sport.\n\nYou can also save your own schedules from an athlete's schedule."
+        },
         "money": {
             "title": "Earning money",
             "text": "Send your athletes to work when the coffers run dry! Later on, competitions, sponsors and medals will bring in much more.\n\nIf your debt exceeds one quarter of salaries, your athletes will eventually leave the team. Every year, Olympe also grants you a subsidy, which grows with the size of the sports complex."

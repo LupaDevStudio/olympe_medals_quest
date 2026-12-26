@@ -857,6 +857,10 @@
             "title": "Planifier les activités",
             "text": "Chaque trimestre, vous choisissez trois activités pour chacun de vos athlètes. Les salaires sont versés à la fin du trimestre. Pendant le FIGHT, les athlètes qui n'y participent pas suivent leur planning habituel.\n\nLes entraînements sportifs font progresser dans un sport, les entraînements des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
         },
+        "templates": {
+            "title": "Plannings types",
+            "text": "Depuis la planification, le bouton « Plannings types » donne le même genre de planning à plusieurs athlètes à la fois : entraînement, repos, petits boulots... Il s'adapte au sport de chacun.\n\nVous pouvez aussi enregistrer vos propres plannings depuis l'emploi du temps d'un athlète."
+        },
         "money": {
             "title": "Gagner de l'argent",
             "text": "Envoyez vos athlètes travailler lorsque les caisses se vident ! Plus tard, les compétitions, les sponsors et les médailles vous rapporteront bien davantage.\n\nSi votre dette dépasse un trimestre de salaires, vos athlètes finiront par quitter l'équipe. Chaque année, Olympe vous verse aussi une subvention, qui augmente avec la taille du complexe sportif."

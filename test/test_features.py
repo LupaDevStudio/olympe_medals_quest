@@ -383,8 +383,8 @@ class TestStory(unittest.TestCase):
         list_seen = self.play_story(game=game, first_year=6, last_year=21)
         self.assertEqual(
             [event for event in list_seen if event[0].startswith("icarus_")], [
-                ("icarus_lawyer", 6, 4), ("icarus_cook", 9, 4), ("icarus_journalist", 12, 4),
-                ("icarus_carpenter", 15, 3), ("icarus_coach", 21, 2)])
+                ("icarus_lawyer", 9, 4), ("icarus_cook", 12, 4), ("icarus_journalist", 15, 3),
+                ("icarus_carpenter", 18, 2), ("icarus_coach", 21, 2)])
         # He does not become a cook without any canteen
         game = prepare_game(year=6)
         game.unlocked_characters.remove("theresa")
@@ -666,6 +666,19 @@ class TestPlannings(unittest.TestCase):
             text = get_competition_text(GAME=game, activity_id=activity.id, athlete=athlete)
             self.assertEqual(len(text.split("\n")), 3)
             self.assertNotIn("[", text)
+
+    def test_templates_are_introduced_by_simon(self):
+        game = prepare_game(number_athletes=1, year=5)
+        game.unlocked_characters.append("simon")
+        self.assertNotIn("planning_templates", game.unlocked_modes)
+        update_notifications(GAME=game)
+        self.assertNotIn("simon_planning_board", game.notifications_list)
+        game.team.append(generate_athlete(GAME=game))
+        update_notifications(GAME=game)
+        self.assertIn("simon_planning_board", game.notifications_list)
+        finish_dialog(GAME=game, dialog_code="simon_planning_board")
+        self.assertIn("planning_templates", game.unlocked_modes)
+        self.assertIn("templates", game.pending_tutorials)
 
     def test_personal_template(self):
         game = prepare_game()

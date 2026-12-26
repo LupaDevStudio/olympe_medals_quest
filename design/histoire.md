@@ -39,6 +39,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 
 ## Acte II : l'équipe se construit (années 5 à 9)
 
+- Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
 - **Narcisse** rejoint l'équipe. Il fera pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances.
 - **Ariane** a démissionné de son poste prestigieux, impressionnée par la performance de l'île. Elle veut une tour de presse et explique l'importance de la réputation.
 - Si Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.
@@ -101,7 +102,7 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 - **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 $.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
 - **Les décisions** : vingt-deux scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
-- **Icare, l'éternel stagiaire** : tous les trois ans environ (années 6, 9, 12, 15 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, charpentier et entraîneur. Il rate tout avec le sourire, conclut que « ce n'est pas pour lui », et finit par trouver sa voie : conseiller d'orientation.
+- **Icare, l'éternel stagiaire** : tous les trois ans (années 9, 12, 15, 18 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, charpentier et entraîneur. Il rate tout avec le sourire, et personne n'explique ses changements de métier. À la fin, il avoue à Phil qu'il a tout essayé, puis trouve sa voie : conseiller d'orientation.
 - **L'équipe vide** : Hector s'effondre, Olympe est déçue, et Narcisse avance de quoi recruter à nouveau, sans dire d'où vient l'argent.
 
 ## Les thèmes

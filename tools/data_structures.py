@@ -1824,7 +1824,8 @@ class Game():
     notifications_list: list[str]
     # "team", "recruit", "sports_complex", "sports_menu", "activities_menu", "medals", "shop"
     unlocked_menus: list[str]
-    # "retirement", "grow_old", "fire", "reputation", "injury", "illness", "fatigue", "salary_augmentation", "unlock_sports", "planification"
+    # "retirement", "grow_old", "fire", "reputation", "injury", "illness", "fatigue", "salary_augmentation", "unlock_sports", "planification",
+    # "planning_templates"
     unlocked_modes: list[str]
     unlocked_activities: list[str]
     money: int
