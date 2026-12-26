@@ -286,7 +286,8 @@
         icon_position: {"right": 0.95, "y": 0.05}
         size_hint: (None, None)
         x: MARGIN*root.font_ratio
-        y: (2*MARGIN+BUTTON_HEIGHT)*root.font_ratio
+        # Centered as long as there is no button below
+        y: (2*MARGIN+BUTTON_HEIGHT)*root.font_ratio if root.fire_unlocked else (root.height - self.height) / 2
         height: CHARACTER_HEIGHT * root.font_ratio
         width: self.height
         font_ratio: root.font_ratio
@@ -294,7 +295,8 @@
         disable_button: True
 
     PressedButton:
-        text: root.fire_text if root.fire_unlocked else "???"
+        text: root.fire_text
+        opacity: 1 if root.fire_unlocked else 0
         size_hint: (None, None)
         height: BUTTON_HEIGHT * root.font_ratio
         width: character.width
