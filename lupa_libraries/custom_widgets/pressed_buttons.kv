@@ -196,18 +196,11 @@
 
     canvas.before:
         Color:
-            rgba: COLORS.blue_pressed_olympe if self.state == "down" else (COLORS.blue_olympe if self.is_selected else COLORS.transparent)
+            rgba: COLORS.blue_pressed_olympe if self.state == "down" else (COLORS.selected if self.is_selected else COLORS.transparent)
         RoundedRectangle:
             pos: self.pos
             size: self.size
             radius: [RADIUS_SMALL*self.font_ratio]
-        # Mark of the current choice
-        Color:
-            rgba: COLORS.gold if self.is_selected else COLORS.transparent
-        RoundedRectangle:
-            pos: (self.x + 5*self.font_ratio, self.center_y - 9*self.font_ratio)
-            size: (3*self.font_ratio, 18*self.font_ratio)
-            radius: [1.5*self.font_ratio]
 
 <PressedDropDown>:
 

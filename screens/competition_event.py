@@ -257,7 +257,6 @@ class CompetitionEventScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             options=[(tactic, TEXT.competition_event["tactics"][tactic]) for tactic in TACTICS],
             selected_id=self.tactics[athlete.id],
-            selected_color=COLORS.gold,
             is_disabled=is_injured,
             select_function=partial(self.choose_tactic, athlete.id)))
         return card

@@ -160,8 +160,8 @@
         color: COLORS.green_gain if root.is_done else COLORS.gold
 
 <ChoiceCard>:
-    background_color: COLORS.blue_olympe if self.is_selected else COLORS.card_in_card
-    border_color: COLORS.gold if self.is_selected else COLORS.border
+    background_color: COLORS.selected if self.is_selected else COLORS.card_in_card
+    border_color: COLORS.border
     opacity: 0.45 if self.is_disabled else 1
     spacing: 3*self.font_ratio
 
@@ -204,16 +204,37 @@
     text_size: (0.96*self.width, None)
     halign: "center"
     valign: "middle"
-    color: self.font_color
-    disabled_color: (*self.font_color[:3], 0.5)
+    color: COLORS.white if self.is_selected else COLORS.gray_text
+    disabled_color: (*self.color[:3], 0.5)
 
     canvas.before:
         Color:
-            rgba: (*self.selected_color[:3], 0.5 if self.disabled else 1) if self.is_selected else COLORS.border if self.state == "down" else COLORS.transparent
+            rgba: (*COLORS.selected[:3], 0.5 if self.disabled else 1) if self.is_selected else COLORS.border if self.state == "down" else COLORS.transparent
         RoundedRectangle:
             pos: self.pos
             size: self.size
             radius: [(RADIUS - 3)*self.font_ratio]
+
+<IconOption>:
+
+    canvas.before:
+        Color:
+            rgba: COLORS.selected if self.is_selected else COLORS.border if self.state == "down" else COLORS.segments
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+        Color:
+            rgba: COLORS.border
+        Line:
+            rounded_rectangle: 0, 0, self.width, self.height, RADIUS*self.font_ratio
+            width: LARGE_LINE_WIDTH
+
+    Image:
+        source: root.icon_source
+        size_hint: (0.62, 0.62)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        color: COLORS.white if root.is_selected else COLORS.gray_text
 
 ### Navigation ###
 

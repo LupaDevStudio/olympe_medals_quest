@@ -24,7 +24,7 @@ from kivy.core.window import Window
 
 from lupa_libraries import (
     OlympeScreen,
-    IconPressedButton,
+    IconOption,
     OlympeCard,
     LabelWithTutorial,
     create_information_label
@@ -132,7 +132,7 @@ class ActivitiesMenuScreen(OlympeScreen):
             ]
         self.number_rows = max(1, math.ceil(len(unlocked_activity_categories) / NUMBER_COLUMNS))
         for category in unlocked_activity_categories:
-            category_button = IconPressedButton(
+            category_button = IconOption(
                 font_ratio=self.font_ratio,
                 size_hint=(None, None),
                 width=width_button,
@@ -149,10 +149,7 @@ class ActivitiesMenuScreen(OlympeScreen):
 
         # Highlight the category selected
         for name, button in self.category_buttons.items():
-            is_selected = name == category
-            button.background_color = COLORS.gold if is_selected else COLORS.blue_olympe
-            button.pressed_color = COLORS.gold_pressed if is_selected else COLORS.blue_pressed_olympe
-            button.icon_color = COLORS.dark_blue if is_selected else COLORS.white
+            button.is_selected = name == category
 
         # Build the olympe card with the scrollview
         pos_y = self.content_y * Window.size[1]

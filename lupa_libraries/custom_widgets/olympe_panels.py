@@ -153,8 +153,22 @@ class SegmentOption(ButtonBehavior, Label):
     font_ratio = NumericProperty(1)
     option_font_size = NumericProperty(FONTS_SIZES.label)
     is_selected = BooleanProperty(False)
-    selected_color = ColorProperty(COLORS.light_blue_olympe)
-    font_color = ColorProperty(COLORS.white)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.is_selected:
+            play_effect("click")
+        self.release_function()
+
+
+class IconOption(ButtonBehavior, RelativeLayout):
+    """
+    Option with an icon, which looks like the ones of a segmented control.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    is_selected = BooleanProperty(False)
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
@@ -173,7 +187,6 @@ class SegmentedControl(BoxLayout):
     # Ids and texts of the options
     options = ListProperty([])
     selected_id = StringProperty()
-    selected_color = ColorProperty(COLORS.light_blue_olympe)
     is_disabled = BooleanProperty(False)
     # Function called with the id of the option
     select_function = ObjectProperty(lambda option_id: 1 + 1)
@@ -198,9 +211,6 @@ class SegmentedControl(BoxLayout):
                 font_ratio=self.font_ratio,
                 option_font_size=self.font_size_buttons,
                 is_selected=is_selected,
-                selected_color=self.selected_color,
-                font_color=COLORS.gray_text if not is_selected else
-                COLORS.dark_blue if self.selected_color == COLORS.gold else COLORS.white,
                 disabled=self.is_disabled,
                 release_function=partial(self.select, option_id)))
 
