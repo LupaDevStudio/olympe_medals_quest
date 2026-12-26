@@ -19,7 +19,7 @@
         },
         {
             "character": "atlas",
-            "text": "Sans oublier tous nos extraordinaires sponsors : Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck et Poopsy ! Merci à eux, et merci à ceux qui ont trouvé ces noms.",
+            "text": "Sans oublier tous nos extraordinaires sponsors : Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck et Poopsy ! Merci à eux !",
             "background": "president_speech",
             "shake": "flash",
             "sound": "journalists_camera"
@@ -356,7 +356,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "...",
+            "text": "S'lut.",
             "background": "office"
         },
         {
@@ -452,7 +452,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Honnêtement ? Rien, parce que je ne suis pas entraîneur sportif. Je suis potier. Je sais planifier une cuisson, à la rigueur.",
+            "text": "Honnêtement ? Rien, parce que je ne suis pas entraîneur sportif. Je suis potier. Je sais planifier une cuisson, centrer une motte d'argile et recoller une anse cassée.",
             "background": "sports_complex"
         },
         {

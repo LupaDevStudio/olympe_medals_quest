@@ -19,7 +19,7 @@
         },
         {
             "character": "atlas",
-            "text": "Not forgetting all our extraordinary sponsors: Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck and Poopsy! Thanks to them, and thanks to whoever came up with those names.",
+            "text": "Not forgetting all our extraordinary sponsors: Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck and Poopsy! Thanks to them!",
             "background": "president_speech",
             "shake": "flash",
             "sound": "journalists_camera"
@@ -356,7 +356,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "...",
+            "text": "'Lo.",
             "background": "office"
         },
         {
@@ -452,7 +452,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Honestly? Nothing, because I'm not a sports coach. I'm a potter. I can plan a firing, at a push.",
+            "text": "Honestly? Nothing, because I'm not a sports coach. I'm a potter. I can plan a firing, centre a lump of clay and glue a broken handle back on.",
             "background": "sports_complex"
         },
         {
