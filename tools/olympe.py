@@ -109,7 +109,7 @@ FIRST_PERFORMERS = {
     "first_briber": ["secret_bribe"]
 }
 # Events of the report about the competitions
-REPORT_COMPETITIONS = ["competition_won", "competition_lost"]
+REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
 
 #################

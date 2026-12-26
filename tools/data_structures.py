@@ -123,16 +123,25 @@ LEVELS_RIVALS_COMPETITION = {
         3: (0.7, 0.95)
     }
 }
+# One of the rivals is better than the other ones, up to this ratio of their maximum level
+RATIO_FAVOURITE = 1.15
+MAX_LEVEL_RIVALS_COMPETITION = 0.95
+# Reinforcement of the rivals for each victory of the user in the same competition
+TITLE_PER_VICTORY = 0.04
+MAX_TITLES = 8
+# Number of trimesters without any victory to forget one of them
+TIME_TITLE_FORGOTTEN = 4
 # Minimum and maximum levels of the rivals during the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
     1: (0.2, 0.62),
     2: (0.35, 0.74),
-    3: (0.45, 0.74)
+    3: (0.45, 0.62)
 }
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
-    "difficult": 1.01
+    # The athletes of the user are already weaker in this mode
+    "difficult": 0.97
 }
 # The other countries discover the first sport during the first edition
 FACTOR_RIVALS_FIRST_EDITION = 0.7
@@ -857,7 +866,17 @@ class CompetitionActivity(Activity):
         )
         return {self.sport_id: gain_sport}
 
-    def get_result(self, athlete: "Athlete") -> int:
+    def get_rivals_levels(self, game: "Game") -> tuple[float, float]:
+        """
+        Get the minimum and maximum levels of the rivals, without the favourite.
+        """
+        min_level, max_level = LEVELS_RIVALS_COMPETITION[
+            self.type_competition][self.category_sport]
+        factor = FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
+            game.get_title_factor(activity_id=self.id)
+        return min_level * factor, max_level * factor
+
+    def get_result(self, athlete: "Athlete", game: "Game") -> int:
         """
         Simulate the competition.
 
@@ -865,23 +884,24 @@ class CompetitionActivity(Activity):
         ----------
         athlete : Athlete
             Athlete of the user taking part in the competition.
+        game : Game
+            Current game.
 
         Returns
         -------
         int
             Final position of the athlete, starting from 1.
         """
-        min_level, max_level = LEVELS_RIVALS_COMPETITION[
-            self.type_competition][self.category_sport]
+        min_level, max_level = self.get_rivals_levels(game=game)
+        list_levels = [
+            rd.uniform(min_level, max_level) for _ in range(NUMBER_RIVALS - 1)]
+        list_levels.append(rd.uniform(max_level, max_level * RATIO_FAVOURITE))
         performance = athlete.compute_performance(sport_id=self.sport_id)
-        position = 1
-        for _ in range(NUMBER_RIVALS):
-            if rd.uniform(min_level, max_level) > performance:
-                position += 1
-        return position
+        return 1 + sum(
+            min(level, MAX_LEVEL_RIVALS_COMPETITION) > performance for level in list_levels)
 
     def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
-        result = self.get_result(athlete=athlete)
+        result = self.get_result(athlete=athlete, game=game)
         super().apply_activity(athlete, game, activity_pos_in_planning)
 
         reward = REWARD_COMPETITION[self.type_competition][
@@ -894,8 +914,15 @@ class CompetitionActivity(Activity):
         else:
             athlete.add_reputation(-REPUTATION_LOST_DEFEAT)
 
+        code = "competition_won" if reward > 0 else "competition_lost"
+        favourite = game.get_competition(activity_id=self.id).get("favourite", {})
+        if result == 1:
+            game.win_competition(activity_id=self.id)
+            if favourite != {}:
+                code = "competition_first"
         game.add_to_report(
-            "competition_won" if reward > 0 else "competition_lost",
+            code,
+            FAVOURITE=favourite.get("name", ""),
             NAME=athlete.full_name,
             SPORT=self.sport_id,
             POSITION=result,
@@ -1780,6 +1807,8 @@ class Game():
     has_been_bankrupt: bool
     # First athlete who has performed each activity
     first_performers: dict[str, str]
+    # Favourite and victories of the user for each competition
+    competitions: dict[str, dict]
     # Number of athletes of the user in the last FIGHT
     number_fight_participants: int
     # Temporary bonus of experience for the current trimester
@@ -1918,6 +1947,7 @@ class Game():
         self.has_cheated = dict_to_load.get("has_cheated", False)
         self.has_been_bankrupt = dict_to_load.get("has_been_bankrupt", False)
         self.first_performers = dict_to_load.get("first_performers", {})
+        self.competitions = dict_to_load.get("competitions", {})
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
         self.trimester_report = dict_to_load.get("trimester_report", [])
@@ -2356,6 +2386,33 @@ class Game():
             elif ACTIVITIES[activity_id].category == "competition":
                 set_competitions.add(activity_id)
 
+    def get_competition(self, activity_id: str) -> dict:
+        """
+        Get the data of a competition: its "favourite", and the "titles" and "date" of the user.
+        """
+        return self.competitions.setdefault(activity_id, {})
+
+    def get_number_titles(self, activity_id: str) -> int:
+        """
+        Get the number of victories in a competition that the rivals still remember.
+        """
+        competition = self.competitions.get(activity_id, {})
+        time_since_victory = self.date - competition.get("date", 0)
+        return max(
+            competition.get("titles", 0) - time_since_victory // TIME_TITLE_FORGOTTEN, 0)
+
+    def get_title_factor(self, activity_id: str) -> float:
+        """
+        Get the multiplier of the level of the rivals, who want to beat the title holder.
+        """
+        return 1 + TITLE_PER_VICTORY * self.get_number_titles(activity_id=activity_id)
+
+    def win_competition(self, activity_id: str) -> None:
+        competition = self.get_competition(activity_id=activity_id)
+        competition["titles"] = min(
+            self.get_number_titles(activity_id=activity_id) + 1, MAX_TITLES)
+        competition["date"] = self.date
+
     def is_competition_taken(self, activity_id: str, athlete: Athlete) -> bool:
         """
         Check whether another athlete represents Elysia in a competition.
@@ -2627,6 +2684,7 @@ class Game():
             "has_cheated": self.has_cheated,
             "has_been_bankrupt": self.has_been_bankrupt,
             "first_performers": self.first_performers,
+            "competitions": self.competitions,
             "number_fight_participants": self.number_fight_participants,
             "experience_bonus": self.experience_bonus,
             "trimester_report": self.trimester_report,

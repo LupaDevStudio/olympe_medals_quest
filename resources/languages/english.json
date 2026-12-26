@@ -236,6 +236,11 @@
     "competition_results": {
         "no_result": "You did not enter any athlete in this edition of the FIGHT."
     },
+    "competitions": {
+        "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
+        "favourite": "To beat: [NAME] ([COUNTRY])",
+        "title": "Title to defend: rivals +@%"
+    },
     "competition_inscriptions": {
         "select": "Enter",
         "unselect": "Withdraw",
@@ -885,7 +890,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded: aim for a level that suits your athlete."
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded.\n\nYour athlete's chances and the name of the rival to beat are displayed before the registration. Each victory motivates the rivals of that competition, who gradually forget if you stop winning it."
         },
         "illness": {
             "title": "Illnesses",
@@ -1008,6 +1013,7 @@
     ],
     "report": {
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
+        "competition_first": "[NAME] beat [FAVOURITE], the favourite, won the competition ([SPORT]) and brings back $[MONEY]!",
         "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",
         "competitions_summary": "Competitions: [PODIUMS] podiums out of [NUMBER], and $[MONEY] won.\nOn the podium: [NAMES]",
         "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",

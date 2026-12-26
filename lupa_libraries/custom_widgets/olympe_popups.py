@@ -55,6 +55,9 @@ from tools.olympe import (
     get_activity_effects_text,
     get_activity_name_or_description
 )
+from tools.competitions import (
+    get_competition_text
+)
 from tools.sounds import play_effect
 from lupa_libraries.custom_widgets import (
     OlympeCard,
@@ -345,6 +348,11 @@ class OlympePlanificationPopup(OlympePopup):
             athlete=self.athlete,
             activity=activity,
             activity_pos_in_planning=self.number_activity) or TEXT.schedule["no_effect"]
+        # The user knows the risks before the registration
+        if activity.category == "competition":
+            self.effects_text = get_competition_text(
+                GAME=self.GAME, activity_id=activity.id, athlete=self.athlete) + \
+                "\n\n" + self.effects_text
 
     def get_activity_chosen(self) -> str:
         activity_index = self.values_activity.index(self.ids.activity_spinner.text)

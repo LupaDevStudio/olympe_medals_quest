@@ -236,6 +236,11 @@
     "competition_results": {
         "no_result": "Vous n'avez inscrit aucun athlète à cette édition du FIGHT."
     },
+    "competitions": {
+        "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
+        "favourite": "À battre : [NAME] ([COUNTRY])",
+        "title": "Titre à défendre : rivaux + @ %"
+    },
     "competition_inscriptions": {
         "select": "Inscrire",
         "unselect": "Désinscrire",
@@ -885,7 +890,7 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé : visez un niveau adapté à votre athlète."
+            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nLes chances de votre athlète et le nom du rival à battre sont affichés avant l'inscription. Chaque victoire motive les rivaux de cette compétition, qui oublient peu à peu si vous ne la gagnez plus."
         },
         "illness": {
             "title": "Maladies",
@@ -1008,6 +1013,7 @@
     ],
     "report": {
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
+        "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
         "competition_won": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rapporte [MONEY] $ !",
         "competitions_summary": "Compétitions : [PODIUMS] podiums sur [NUMBER], et [MONEY] $ gagnés.\nSur le podium : [NAMES]",
         "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",

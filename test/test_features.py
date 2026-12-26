@@ -15,13 +15,20 @@ import unittest
 ### Local imports ###
 
 import test
+from tools.competitions import (
+    estimate_competition,
+    get_competition_text,
+    get_favourite
+)
 from tools.constants import (
     DIALOGS_DICT,
     TEXT,
     USER_DATA
 )
 from tools.data_structures import (
+    MAX_TITLES,
     Athlete,
+    CompetitionActivity,
     Game,
     Medal,
     Room,
@@ -534,6 +541,65 @@ class TestPlannings(unittest.TestCase):
         game.clean_plannings()
         self.assertEqual(game.team[0].current_planning, [competition_id] * 3)
         self.assertNotIn(competition_id, game.team[1].current_planning)
+
+    def prepare_competition(self) -> tuple[Game, Athlete, CompetitionActivity]:
+        rd.seed(11)
+        game = prepare_game()
+        athlete = game.team[0]
+        activity = next(
+            activity for activity in get_available_activities(GAME=game, athlete=athlete)
+            if activity.category == "competition")
+        return game, athlete, activity
+
+    def test_chances_in_a_competition(self):
+        game, athlete, activity = self.prepare_competition()
+        list_podiums = []
+        for points in (15, 25, 32, 40, 80):
+            athlete.sports[activity.sport_id]["points"] = points
+            for stat in athlete.stats:
+                athlete.stats[stat]["points"] = points
+            podium, victory = estimate_competition(
+                GAME=game, activity=activity, athlete=athlete)
+            results = [activity.get_result(athlete=athlete, game=game) for _ in range(3000)]
+            self.assertAlmostEqual(
+                podium, sum(result <= 3 for result in results) / 3000, delta=0.04)
+            self.assertAlmostEqual(
+                victory, sum(result == 1 for result in results) / 3000, delta=0.04)
+            list_podiums.append(podium)
+        self.assertEqual(list_podiums, sorted(list_podiums))
+
+    def test_titles_are_defended_then_forgotten(self):
+        game, athlete, activity = self.prepare_competition()
+        athlete.sports[activity.sport_id]["points"] = 40
+        for stat in athlete.stats:
+            athlete.stats[stat]["points"] = 40
+        chances = estimate_competition(GAME=game, activity=activity, athlete=athlete)
+        self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
+        for _ in range(12):
+            game.win_competition(activity_id=activity.id)
+        self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES)
+        self.assertLess(
+            estimate_competition(GAME=game, activity=activity, athlete=athlete)[1], chances[1])
+        game.year += 1
+        self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES - 1)
+        game.year += 20
+        self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
+
+    def test_favourite_comes_back(self):
+        game, athlete, activity = self.prepare_competition()
+        favourite = dict(get_favourite(GAME=game, activity=activity))
+        game = Game(json.loads(json.dumps(game.export_dict())))
+        game.year += 1
+        self.assertEqual(get_favourite(GAME=game, activity=activity), favourite)
+        game.year += 10
+        self.assertGreater(
+            get_favourite(GAME=game, activity=activity)["end_date"], favourite["end_date"])
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            game.win_competition(activity_id=activity.id)
+            text = get_competition_text(GAME=game, activity_id=activity.id, athlete=athlete)
+            self.assertEqual(len(text.split("\n")), 3)
+            self.assertNotIn("[", text)
 
     def test_personal_template(self):
         game = prepare_game()
