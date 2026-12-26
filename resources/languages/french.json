@@ -1045,14 +1045,6 @@
         "injury_muscle_tear": "Déchirure musculaire",
         "injury_fracture": "Fracture"
     },
-    "fight": [
-        "Les athlètes se tiennent prêts, muscles tendus, le regard acéré comme celui d'un aigle fixant sa proie.",
-        "Le souffle court, ils sentent l'adrénaline monter, chaque battement de cœur résonnant comme un tambour de guerre.",
-        "Les supporters retiennent leur respiration, l'atmosphère est électrique, chargée d'une tension palpable.",
-        "Quand le moment décisif arrive, chaque athlète se lance avec une puissance et une conviction inébranlables, conscient que l'heure de faire ses preuves est venue.",
-        "Les épreuves s'enchaînent, chacune apportant son lot de drames et de triomphes, les spectateurs captivés par ce défilé ininterrompu de prouesses.",
-        "Puis vient le verdict final. La cérémonie de clôture de cette extraordinaire édition du FIGHT."
-    ],
     "report": {
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
         "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
@@ -1061,6 +1053,7 @@
         "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",
         "new_sport_learned": "[NAME] maîtrise désormais les bases d'un nouveau sport : [SPORT].",
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
+        "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",
         "illness": "[NAME] est malade ([HEALTH]). Durée prévue, en trimestres : [TIME].",
         "injury": "[NAME] s'est fait mal ([HEALTH]) et perd quelques compétences. Durée prévue, en trimestres : [TIME].",
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",

@@ -18,7 +18,6 @@ from screens.athlete import AthleteScreen
 from screens.competition_inscriptions import CompetitionInscriptionsScreen
 from screens.competition_event import CompetitionEventScreen
 from screens.competition_results import CompetitionResultsScreen
-from screens.competition_presentation import CompetitionPresentationScreen
 from screens.objectives import ObjectivesScreen
 from screens.planification import PlanificationScreen
 from screens.sports_complex import SportsComplexScreen
@@ -44,7 +43,6 @@ SCREENS_DICT = {
     "competition_inscriptions": CompetitionInscriptionsScreen,
     "competition_event": CompetitionEventScreen,
     "competition_results": CompetitionResultsScreen,
-    "competition_presentation": CompetitionPresentationScreen,
     "objectives": ObjectivesScreen,
     "planification": PlanificationScreen,
     "sports_complex": SportsComplexScreen,

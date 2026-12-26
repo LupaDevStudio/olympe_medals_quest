@@ -107,6 +107,7 @@ class CompetitionEventScreen(OlympeScreen):
 
     def on_enter(self, *args):
         super().on_enter(*args)
+        music_mixer.play("fight", loop=True)
 
         # Explain the tactics the first time
         if "event" not in self.GAME.counters:

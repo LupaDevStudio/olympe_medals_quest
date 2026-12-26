@@ -79,8 +79,11 @@ from tools.fight import (
     get_rivals,
     prepare_rivals,
     scout_sport,
-    select_best_athletes
+    select_best_athletes,
+    simulate_fight,
+    start_fight
 )
+from tools.sounds import play_effect
 
 #################
 ### Constants ###
@@ -492,6 +495,13 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             confirm_function=self.launch_fight)
 
     def launch_fight(self):
+        """
+        Pay the inscriptions, and go directly to the first event.
+        """
+        play_effect("fight_start")
+        start_fight(GAME=self.GAME)
+        has_athletes = any(self.GAME.selected_athletes_summer.values())
+        if not has_athletes:
+            simulate_fight(GAME=self.GAME)
         self.go_to_next_screen(
-            screen_name="competition_presentation"
-        )
+            screen_name="competition_event" if has_athletes else "competition_results")

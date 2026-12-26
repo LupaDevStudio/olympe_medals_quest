@@ -209,7 +209,12 @@ class GameScreen(OlympeScreen):
         """
         Open one after the other the effects of the last decision, the report of the last
         trimester and the new tutorials.
+
+        The report waits for the dialogs which would lose their surprise.
         """
+        is_report_delayed = any(
+            get_events_dict(dialog_code=dialog_id).get("before_report", False)
+            for dialog_id in self.GAME.notifications_list)
         if self.dilemma_effects != "":
             text, self.dilemma_effects = self.dilemma_effects, ""
             self.create_message_popup(
@@ -217,7 +222,7 @@ class GameScreen(OlympeScreen):
                 text=text,
                 confirm_function=self.display_pending_popups)
             return
-        if self.GAME.trimester_report != []:
+        if self.GAME.trimester_report != [] and not is_report_delayed:
             text = get_report_text(GAME=self.GAME)
             play_report_effect(report=self.GAME.trimester_report)
             self.GAME.trimester_report = []

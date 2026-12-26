@@ -2182,7 +2182,10 @@ class Game():
             self.sports_unlocking_progress[sport_id] + progress, 4)
         if new_progress >= 1:
             self.unlock_new_sport(sport_id=sport_id)
-            self.add_to_report("sport_unlocked", SPORT=sport_id)
+            # The recruits have not been introduced yet for the first negotiation
+            self.add_to_report(
+                "sport_unlocked" if "recruit" in self.unlocked_menus else "first_sport_unlocked",
+                SPORT=sport_id)
         else:
             self.sports_unlocking_progress[sport_id] = new_progress
 

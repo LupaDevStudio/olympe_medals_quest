@@ -1045,14 +1045,6 @@
         "injury_muscle_tear": "Muscle tear",
         "injury_fracture": "Fracture"
     },
-    "fight": [
-        "The athletes stand ready, muscles tensed, their gaze as sharp as an eagle's eyeing its prey.",
-        "Short of breath, they feel the adrenaline rising, each heartbeat echoing like a war drum.",
-        "The fans hold their breath, the atmosphere is electric, charged with palpable tension.",
-        "When the decisive moment comes, each athlete surges forward with unshakeable power and conviction, aware that the time has come to prove their worth.",
-        "The events follow one another, each bringing its share of drama and triumph, the spectators captivated by this unbroken parade of feats.",
-        "Then comes the final verdict. The closing ceremony of this extraordinary edition of the FIGHT."
-    ],
     "report": {
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
         "competition_first": "[NAME] beat [FAVOURITE], the favourite, won the competition ([SPORT]) and brings back $[MONEY]!",
@@ -1061,6 +1053,7 @@
         "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
+        "first_sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]!",
         "illness": "[NAME] is ill ([HEALTH]). Expected duration, in quarters: [TIME].",
         "injury": "[NAME] got injured ([HEALTH]) and loses some skills. Expected duration, in quarters: [TIME].",
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",

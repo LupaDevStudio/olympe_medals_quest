@@ -699,6 +699,7 @@ class TestPlannings(unittest.TestCase):
         rd.seed(4)
         game = prepare_game(number_athletes=1, year=4)
         game.trimester = 4
+        game.unlocked_menus.remove("recruit")
         game.unlocked_modes.append("unlock_sports")
         game.seen_dialogs.append("olympe_sports_research")
         launch_new_phase(GAME=game)
@@ -713,6 +714,9 @@ class TestPlannings(unittest.TestCase):
         self.assertFalse(must_choose_sport(GAME=game))
         launch_new_phase(GAME=game)
         self.assertEqual(game.unlocked_sports, [game.first_sport, sport_id])
+        codes = [event["code"] for event in game.trimester_report]
+        self.assertIn("first_sport_unlocked", codes)
+        self.assertNotIn("sport_unlocked", codes)
         self.assertFalse(must_choose_sport(GAME=game))
         self.assertLess(
             game.notifications_list.index("narcisse_first_sport"),

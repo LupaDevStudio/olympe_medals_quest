@@ -112,8 +112,6 @@ class Text():
         self.activity_categories = data["activity_categories"]
         self.difficulty = data["difficulty"]
 
-        self.fight = data["fight"]
-
         self.report = data["report"]
         self.achievements = data["achievements"]
         self.tutorial = data["tutorial"]

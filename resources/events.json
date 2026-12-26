@@ -207,7 +207,8 @@
                 "max_year": 5,
                 "seen_dialog": "olympe_sports_research"
             },
-            "effects": {}
+            "effects": {},
+            "before_report": true
         },
         "hector_recruit": {
             "year": 5,
