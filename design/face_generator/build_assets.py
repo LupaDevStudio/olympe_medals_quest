@@ -28,9 +28,9 @@ from PIL import Image
 ### Constants ###
 #################
 
-# Size of the drawings, area kept around the face and size of the layers in pixels
+# Size of the drawings, area kept around the head and the shoulders, and size of the layers in pixels
 SIZE = 400
-VIEW_BOX = "40 16 320 320"
+VIEW_BOX = "8 18 384 384"
 EXPORT_SIZE = 400
 PATH_EXPORT = "lupa_libraries/face_generator/resources/"
 

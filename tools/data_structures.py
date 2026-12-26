@@ -263,6 +263,8 @@ NB_YEARS_BETWEEN_EDITION = 4
 MASSAGES = ["massage", "therapeutic_massage", "reeducation"]
 
 FACTOR_SPONSOR_REPUTATION = 45
+# To increase when the drawings change, since the portraits are saved on the phones
+VERSION_PORTRAITS = 2
 MAX_REPUTATION = 1000
 MIN_GAIN_REPUTATION_INTERVIEW = 2
 MAX_GAIN_REPUTATION_INTERVIEW = 30
@@ -1193,7 +1195,7 @@ class Athlete():
         from lupa_libraries.face_generator import Portrait, get_age_stage
 
         path = PATH_ATHLETES_IMAGES + \
-            f"portrait_{self.id}_{get_age_stage(self.age)}_{self.mood}.png"
+            f"portrait_{self.id}_{get_age_stage(self.age)}_{self.mood}_v{VERSION_PORTRAITS}.png"
         if not os.path.exists(path):
             Portrait(gender=self.gender, seed=self.id, age=self.age).export_as_png(
                 export_path=path, mood=self.mood)
