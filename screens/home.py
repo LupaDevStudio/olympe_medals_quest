@@ -8,7 +8,9 @@ Module to create the home screen.
 
 ### Kivy imports ###
 
+from kivy.animation import Animation
 from kivy.properties import (
+    NumericProperty,
     StringProperty
 )
 
@@ -18,7 +20,7 @@ from lupa_libraries import (
     OlympeScreen
 )
 from tools.path import (
-    get_background_path
+    PATH_TITLE_IMAGES
 )
 from tools.constants import (
     TEXT,
@@ -41,14 +43,22 @@ class HomeScreen(OlympeScreen):
     """
 
     play_label = StringProperty()
+    logo_scale = NumericProperty(1)
 
     def __init__(self, **kw):
         super().__init__(
-            back_image_path=get_background_path("elysia_island"),
+            back_image_path=PATH_TITLE_IMAGES + "background.jpg",
             **kw)
-        
+
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)
+
+        # Animate the title screen
+        self.ids.rays.start()
+        self.ids.confetti.start()
+        Animation.cancel_all(self, "logo_scale")
+        self.logo_scale = 0.6
+        Animation(logo_scale=1, duration=0.7, transition="out_back").start(self)
 
         # Launch automatically the game the first time
         if USER_DATA.game_1 is None and USER_DATA.game_2 is None and USER_DATA.game_3 is None:
@@ -62,6 +72,11 @@ class HomeScreen(OlympeScreen):
         # Launch the music of the game title
         elif not music_mixer.is_playing("game_title"):
             music_mixer.play("game_title", loop=True)
+
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        self.ids.rays.stop()
+        self.ids.confetti.stop()
 
     def reload_language(self):
         super().reload_language()

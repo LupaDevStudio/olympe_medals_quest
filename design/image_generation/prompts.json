@@ -748,6 +748,10 @@
             "kind": "background",
             "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
         },
+        "title/background.jpg": {
+            "kind": "background",
+            "prompt": "{stadium} View from the field at night, wide low angle: a curved wall of stands full of a sparkling blurred crowd with camera flashes, two tall floodlight towers on the left and right edges with strong beams crossing the sky, deep blue and violet starry sky, warm golden glow in the centre behind the stands. The top third is only a dark sky and the bottom quarter is very dark."
+        },
         "backgrounds/stygia_letter.jpg": {
             "kind": "background",
             "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."
@@ -1109,6 +1113,10 @@
         }
     },
     "kept_images": {
+        "title/rays.png": "Created by design/title_screen/generate_title.py.",
+        "title/medal.png": "Created by design/title_screen/generate_title.py.",
+        "title/team.png": "Created by design/title_screen/generate_title.py.",
+        "title/logo.png": "Created by design/title_screen/generate_title.py.",
         "loading.png": "Logo of the studio",
         "lupa_logo.png": "Logo of the studio",
         "icons/sports/100m.png": "Drawn by design/pictograms/generate_icons.py",

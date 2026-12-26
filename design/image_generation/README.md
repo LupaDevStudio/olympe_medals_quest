@@ -92,6 +92,20 @@ python design/image_generation/generate_images.py install
 
 Le script détoure, recadre et redimensionne les images, ajoute les cadres de couleur, puis compose le logo et l'écran de chargement. Les anciennes images sont copiées dans `output/backup`.
 
+### 5. L'écran titre
+
+L'affiche de l'écran titre est assemblée à partir des portraits installés dans le jeu. Une fois les nouveaux portraits en place, relancez :
+
+```bash
+python design/title_screen/generate_title.py
+```
+
+Pour garder un décor `title/background.jpg` créé avec ComfyUI, ne régénérez que l'équipe :
+
+```bash
+python design/title_screen/generate_title.py team
+```
+
 ## Réglages
 
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.

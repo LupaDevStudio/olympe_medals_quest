@@ -1,49 +1,81 @@
 #:kivy 2.2.1
+#:set WIDTH_LOGO_MAX 0.5
+
+<TitleRays>:
+    canvas.before:
+        PushMatrix
+        Rotate:
+            angle: root.angle
+            origin: root.center
+
+    canvas.after:
+        PopMatrix
 
 <HomeScreen>:
 
-    Image:
-        source: PATH_CHARACTERS_IMAGES + "full_olympe.png"
-        size_hint: (None, 0.6)
-        width: root.height*self.size_hint[1]*333/500
-        pos_hint: {"y": 0}
-        x: -0.12*self.width
-        fit_mode: "cover"
+    # Light turning behind the medal
+    TitleRays:
+        id: rays
+        size_hint: (None, None)
+        source: PATH_TITLE_IMAGES + "rays.png"
+        size: (3*medal.width, 3*medal.width)
+        x: medal.x - medal.width
+        y: medal.y - medal.height
 
     Image:
-        source: PATH_IMAGES + "adaptative_logo_front.png"
-        size_hint: (None, 0.3)
-        width: self.height
-        pos_hint: {"center_x": 0.5, "top": 1.02}
+        id: medal
+        source: PATH_TITLE_IMAGES + "medal.png"
+        size_hint: (None, None)
+        size: (0.68*team.width, 0.68*team.width)
+        x: (root.width - self.width) / 2
+        y: team.y + 0.99*team.height - self.height
 
-    Label:
-        text: "Olympe's\nMedals Quest"
-        font_name: PATH_TITLE_FONT
-        font_size: 1.9 * FONTS_SIZES.title * root.font_ratio
-        color: COLORS.white
-        outline_color: COLORS.dark_blue
-        outline_width: 2.5*root.font_ratio
-        halign: "center"
-        size_hint: (1, None)
-        height: self.texture_size[1]
-        pos_hint: {"center_x": 0.5, "center_y": 0.75}
+    # Falling confetti, behind the team
+    TitleConfetti:
+        id: confetti
+        size_hint: (1, 1)
+        font_ratio: root.font_ratio
+
+    Image:
+        id: team
+        source: PATH_TITLE_IMAGES + "team.png"
+        size_hint: (None, None)
+        # The sides are slightly hidden on the phones
+        width: min(1.13*root.width, 0.76*root.height)
+        height: self.width
+        x: (root.width - self.width) / 2
+        # The team is higher on the elongated screens, to be closer to the logo
+        y: 0.045*root.height + 0.4*max(0.76*root.height - 1.13*root.width, 0)
+
+    Image:
+        id: logo
+        source: PATH_TITLE_IMAGES + "logo.png"
+        size_hint: (None, None)
+        width: min(0.95*root.width, WIDTH_LOGO_MAX*root.height) * root.logo_scale
+        height: self.width / self.image_ratio
+        x: (root.width - self.width) / 2
+        # The logo grows around its center
+        y: 0.985*root.height - 0.5*min(0.95*root.width, WIDTH_LOGO_MAX*root.height)/self.image_ratio - self.height/2
 
     PressedButton:
+        id: play_button
         text: root.play_label
         background_color: COLORS.gold
         pressed_color: COLORS.gold_pressed
         font_color: COLORS.dark_blue
-        size_hint: (0.5, 0.085)
-        font_size: FONTS_SIZES.title
-        pos_hint: {"center_x": 0.5, "center_y": 0.6}
+        size_hint: (None, 0.085)
+        width: min(0.6*root.width, 0.36*root.height)
+        font_size: 1.25 * FONTS_SIZES.title
+        pos_hint: {"center_x": 0.5, "y": 0.06}
         font_ratio: root.font_ratio
         release_function: root.go_to_save
 
     IconPressedButton:
         icon_source: PATH_ICONS + "settings.png"
-        size_hint: (None, ICON_BUTTON_SIZE)
+        size_hint: (None, 0.07)
         width: self.height
-        pos_hint: POS_HINT_RIGHT_BOTTOM_BUTTON
+        pos_hint: {"right": 0.96}
+        y: play_button.y + (play_button.height - self.height) / 2
         font_ratio: root.font_ratio
         size_hint_y_icon: 0.6
         release_function: root.go_to_settings
