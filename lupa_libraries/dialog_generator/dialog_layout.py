@@ -22,6 +22,7 @@ from kivy.properties import (
     StringProperty,
     ColorProperty
 )
+from kivy.core.text.markup import MarkupLabel as CoreLabel
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.animation import Animation, AnimationTransition
 from kivy.uix.widget import Widget
@@ -61,6 +62,10 @@ shake_sound_dict = load_sounds(os.listdir(
     SOUNDS_EFFECT_FOLDER), SOUNDS_EFFECT_FOLDER, 1)
 
 SHAKE_SOUND_MIXER = MusicMixer(shake_sound_dict)
+
+# Smallest number of lines in the bubble, and space around its text
+MIN_LINES_BUBBLE = 4
+BUBBLE_PADDING = 10
 
 SHAKE_SOUND_EFFECTS = {
     "medium": "tchak",
@@ -198,6 +203,8 @@ class DialogLayout(RelativeLayout):
     text = StringProperty()
     # Whether the background is displayed alone
     is_image_mode = BooleanProperty(False)
+    # Height of the rectangle containing the text
+    bubble_height = NumericProperty(0)
 
     ### Fonts ###
 
@@ -219,12 +226,14 @@ class DialogLayout(RelativeLayout):
     ### Internal variables ###
 
     dialog_content_list: list[dict]
+    dialog_text = ""
 
     def __init__(
             self,
             **kwargs):
         super().__init__(**kwargs)
         self.talking_text = TalkingText(on_update=self.update_label)
+        self.bind(width=self.update_bubble_height, font_ratio=self.update_bubble_height)
 
     def reload(
             self,
@@ -293,6 +302,23 @@ class DialogLayout(RelativeLayout):
             if letter == ")":
                 self.dialog_text += "[/color]"
             self.list_lengths.append(len(self.dialog_text))
+
+    def update_bubble_height(self, *_) -> None:
+        """
+        Adapt the bubble to the whole text, before it is progressively displayed.
+
+        Its size only changes for the long texts, to stay stable during most of the dialogs.
+        """
+        label = CoreLabel(
+            font_size=self.font_size_text * self.font_ratio,
+            font_name=self.font_name_text,
+            text_size=(max(self.width - 2 * BUBBLE_PADDING * self.font_ratio, 1), None))
+        heights = []
+        for text in ("\n".join(["A"] * MIN_LINES_BUBBLE), self.dialog_text):
+            label.text = text
+            label.refresh()
+            heights.append(label.texture.height if label.texture is not None else 0)
+        self.bubble_height = max(heights) + 2 * BUBBLE_PADDING * self.font_ratio
 
     def update_label(self, number_letters: int):
         """
@@ -373,6 +399,7 @@ class DialogLayout(RelativeLayout):
             plain_text: str = current_dialog_dict["text"]
             self.dialog_text = plain_text
             self.format_text()
+            self.update_bubble_height()
             self.text = ""
             self.talking_text.start(
                 text=plain_text,
