@@ -1011,7 +1011,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Only pleased?! A bit of enthusiasm, Phil! Follow your sister's example: she screamed so loud that the stadium next door applauded!",
+            "text": "Only pleased?! A bit of enthusiasm, Phil! Follow my example: I screamed so loud that the stadium next door applauded!",
             "background": "fight_podium"
         },
         {
@@ -1083,7 +1083,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "The Medals... (Plural? But we only have one! And our athletes train in a warehouse!)",
+            "text": "The Medals... (Plural? But we only have one! And our athlete trains in a warehouse!)",
             "background": "corridor_office"
         },
         {

@@ -1011,7 +1011,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Seulement content ?! Un peu d'enthousiasme, Phil ! Prends exemple sur ta sœur : elle a tellement crié que le stade d'à côté a applaudi !",
+            "text": "Seulement content ?! Un peu d'enthousiasme, Phil ! Prends exemple sur moi : j'ai tellement crié que le stade d'à côté a applaudi !",
             "background": "fight_podium"
         },
         {
@@ -1083,7 +1083,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Le pavillon des... (Au pluriel ? Mais nous n'en avons qu'une ! Et nos athlètes s'entraînent dans un hangar !)",
+            "text": "Le pavillon des... (Au pluriel ? Mais nous n'en avons qu'une ! Et notre athlète s'entraîne dans un hangar !)",
             "background": "corridor_office"
         },
         {
