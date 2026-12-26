@@ -73,5 +73,10 @@
         "name": "Dimas",
         "title": "Inspecteur de la Fédération mondiale des haltères",
         "voice": "midas"
+    },
+    "icarus": {
+        "name": "Icare",
+        "title": "Stagiaire",
+        "voice": "icarus"
     }
 }

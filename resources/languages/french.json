@@ -1460,7 +1460,7 @@
             "choices": [
                 "Leur confier les athlètes",
                 "Leur confier Hector",
-                "Faire venir un professeur"
+                "Leur modeler un patient en argile"
             ]
         },
         "hector_fans": {
@@ -1482,20 +1482,6 @@
                 "Lancer les enchères",
                 "Offrir les affaires aux jeunes clubs",
                 "Vendre seulement le sifflet"
-            ]
-        },
-        "hector_veteran": {
-            "choices": [
-                "L'engager pour le trimestre",
-                "Lui proposer un essai",
-                "L'inviter à prendre le thé"
-            ]
-        },
-        "daphne_horse": {
-            "choices": [
-                "Manger le cheval",
-                "Le renvoyer avec une surprise",
-                "Le confier à Thérèse"
             ]
         }
     },

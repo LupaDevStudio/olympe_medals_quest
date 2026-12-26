@@ -759,6 +759,64 @@
                 ]
             },
             "effects": {}
+        },
+        "icarus_lawyer": {
+            "year": 6,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "narcisse"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_cook": {
+            "year": 9,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "theresa"
+                ],
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_journalist": {
+            "year": 12,
+            "trimester": 4,
+            "order": 2,
+            "conditions": {
+                "unlocked_characters": [
+                    "ariane"
+                ],
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_carpenter": {
+            "year": 15,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_lawyer",
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "icarus_coach": {
+            "year": 21,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_carpenter",
+                "before_ending": true
+            },
+            "effects": {}
         }
     },
     "repeatable_events": {

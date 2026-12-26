@@ -336,7 +336,7 @@ class TestDilemmas(unittest.TestCase):
             conditions = dilemma["conditions"]
             list_met = ["phil_coach", "olympe", "hector", "atlas"]
             list_met += conditions.get("unlocked_characters", [])
-            if conditions.get("seen_dialog") in ("hector_hesperia", "narcisse_offer"):
+            if conditions.get("seen_dialog") == "hector_hesperia":
                 list_met += ["midas", "daphne"]
             for dialog_code, frames in DIALOGS_DICT["french"].items():
                 if dialog_code.startswith(f"dilemma_{dilemma_id}"):
@@ -376,6 +376,22 @@ class TestStory(unittest.TestCase):
                     list_seen.append((dialog_code, year, trimester))
                     finish_dialog(GAME=game, dialog_code=dialog_code)
         return list_seen
+
+    def test_trainee_comes_back(self):
+        game = prepare_game(year=6)
+        game.unlocked_characters += ["simon"]
+        list_seen = self.play_story(game=game, first_year=6, last_year=21)
+        self.assertEqual(
+            [event for event in list_seen if event[0].startswith("icarus_")], [
+                ("icarus_lawyer", 6, 4), ("icarus_cook", 9, 4), ("icarus_journalist", 12, 4),
+                ("icarus_carpenter", 15, 3), ("icarus_coach", 21, 2)])
+        # He does not become a cook without any canteen
+        game = prepare_game(year=6)
+        game.unlocked_characters.remove("theresa")
+        list_seen = self.play_story(game=game, first_year=6, last_year=21)
+        list_ids = [event[0] for event in list_seen]
+        self.assertNotIn("icarus_cook", list_ids)
+        self.assertIn("icarus_coach", list_ids)
 
     def test_late_scenes(self):
         game = prepare_game(year=14)

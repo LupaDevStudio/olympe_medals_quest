@@ -73,5 +73,10 @@
         "name": "Dimas",
         "title": "Inspector of the World Dumbbell Federation",
         "voice": "midas"
+    },
+    "icarus": {
+        "name": "Icarus",
+        "title": "Trainee",
+        "voice": "icarus"
     }
 }

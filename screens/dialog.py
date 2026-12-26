@@ -112,8 +112,10 @@ class DialogScreen(OlympeScreen):
         # Reset the variables and start the dialog
         self.dialog_frame_counter = -1
         # The original content must not be modified, since it depends on the game
-        self.dialog_content_list = copy.deepcopy(
-            DIALOGS_DICT[TEXT.language][self.dialog_code])
+        # Some characters only take part in the dialog if they have already been met
+        self.dialog_content_list = [
+            copy.deepcopy(frame) for frame in DIALOGS_DICT[TEXT.language][self.dialog_code]
+            if frame.get("needs_character") in [None, *self.GAME.unlocked_characters]]
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout

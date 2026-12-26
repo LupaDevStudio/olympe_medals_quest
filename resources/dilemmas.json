@@ -155,7 +155,7 @@
         "character": "midas",
         "conditions": {"min_year": 10, "seen_dialog": "hector_hesperia", "unlocked_characters": ["narcisse", "simon"], "min_number_athletes": 3},
         "choices": [
-            {"probability": 0.55, "effects": {"money": 25000}, "failure": {"money": -18000}},
+            {"probability": 0.55, "effects": {"money": 20000}, "failure": {"money": -20000}},
             {"probability": 0.5, "effects": {"reputation": 40}, "failure": {"reputation": -25}},
             {"effects": {"fatigue": -0.03}}
         ]
@@ -166,7 +166,7 @@
         "choices": [
             {"probability": 0.7, "effects": {"fatigue": -0.25}, "failure": {"fatigue": 0.12}},
             {"effects": {"fatigue": -0.05, "reputation": 15}},
-            {"effects": {"money": -8000, "fatigue": -0.2}}
+            {"effects": {"money": -4000, "fatigue": -0.15}}
         ]
     },
     "hector_fans": {
@@ -194,24 +194,6 @@
             {"probability": 0.6, "effects": {"money": 28000}, "failure": {"money": 4000, "reputation": -20}},
             {"effects": {"reputation": 35}},
             {"effects": {"money": 9000}}
-        ]
-    },
-    "hector_veteran": {
-        "character": "hector",
-        "conditions": {"min_year": 15, "unlocked_menus": ["recruit"], "unlocked_characters": ["diana", "theresa"], "min_number_athletes": 3},
-        "choices": [
-            {"effects": {"money": -12000, "experience_bonus": 0.25}},
-            {"probability": 0.5, "effects": {"experience_bonus": 0.25}, "failure": {"fatigue": 0.15}},
-            {"effects": {"fatigue": -0.08}}
-        ]
-    },
-    "daphne_horse": {
-        "character": "daphne",
-        "conditions": {"min_year": 17, "seen_dialog": "narcisse_offer", "unlocked_characters": ["narcisse", "simon", "theresa", "diana"], "min_number_athletes": 3},
-        "choices": [
-            {"probability": 0.5, "effects": {"fatigue": -0.2}, "failure": {"money": -10000}},
-            {"probability": 0.6, "effects": {"rivals_malus": 0.05}, "failure": {"reputation": -25}},
-            {"effects": {"money": 10000}}
         ]
     }
 }

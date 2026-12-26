@@ -6096,6 +6096,20 @@
             "background": "fight_banquet"
         },
         {
+            "character": "theresa",
+            "expression": "angry",
+            "text": "Empoisonné ?! MON gâteau ?! J'ai traversé la mer avec quatre étages sur les genoux ! Asseyez-vous, ma petite, et mangez.",
+            "background": "fight_banquet",
+            "needs_character": "theresa"
+        },
+        {
+            "character": "daphne",
+            "expression": "surprised",
+            "text": "... Oui, Madame.",
+            "background": "fight_banquet",
+            "needs_character": "theresa"
+        },
+        {
             "character": "daphne",
             "expression": "sad",
             "text": "... Il est très bon. Je te déteste.",
@@ -6118,6 +6132,13 @@
             "expression": "neutral",
             "text": "... De vingt-quatre centimètres ?",
             "background": "fight_banquet"
+        },
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Vous commencerez par le plat à gratin, mon petit. Il trempe depuis mardi.",
+            "background": "fight_banquet",
+            "needs_character": "theresa"
         },
         {
             "character": "hector",
@@ -6442,6 +6463,449 @@
             "expression": "embarrassed",
             "text": "Moi aussi. Enfin... Je vous aime aussi, Ariane.",
             "background": "fight_night"
+        }
+    ],
+    "icarus_lawyer": [
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Phil, je te présente mon stagiaire. Il est là pour six mois. J'ai demandé s'il existait en version plus courte.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Icare, enchanté ! Je serai bientôt un grand avocat !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Bienvenue, Icare ! Et comment se passe ce stage ?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Très bien ! J'ai déjà classé toutes les archives de Maître Narcisse !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Voilà qui est utile ! Par ordre alphabétique ?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Par couleur ! C'est beaucoup plus gai !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Vingt ans de procès. Il en a fait un arc-en-ciel.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "J'ai aussi corrigé une facture. Il y avait beaucoup trop de zéros, alors j'en ai enlevé deux.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "sad",
+            "text": "C'était ce qu'on nous devait, Phil.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "neutral",
+            "text": "J'ai bien réfléchi, Monsieur Phil. Le droit, ce n'est pas pour moi. Il y a trop de mots.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Oh. Et qu'allez-vous faire ?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Je me réoriente ! Je ne sais pas encore dans quoi, mais je serai excellent !",
+            "background": "corridor_office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Excellente idée. Prenez votre temps. Et le bateau.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Il est parti avec la clé du coffre. Je n'avais jamais vu Narcisse courir.)",
+            "background": "corridor_office"
+        }
+    ],
+    "icarus_cook": [
+        {
+            "character": "theresa",
+            "expression": "neutral",
+            "text": "Goûtez-moi cette soupe, mon petit. Et soyez franc.",
+            "background": "canteen",
+            "music": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Elle est... croustillante.",
+            "background": "canteen"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "C'est moi qui l'ai faite, Monsieur Phil ! Vous vous souvenez de moi ?",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Icare ?! Mais... vous ne vouliez pas devenir avocat ?",
+            "background": "canteen"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "C'était il y a longtemps ! J'ai trouvé ma vraie vocation : la gastronomie !",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "angry",
+            "text": "Hier, il a fait brûler une salade. En soixante ans de cuisine, je n'avais jamais vu ça.",
+            "background": "canteen"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "Et la recette disait de faire revenir les oignons. Je les ai attendus toute la matinée.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Il n'a pas l'air de plaisanter.)",
+            "background": "canteen"
+        },
+        {
+            "character": "theresa",
+            "expression": "happy",
+            "text": "Il a bon cœur, ce petit. Je le laisse mettre la table. Les assiettes en bois.",
+            "background": "canteen"
+        },
+        {
+            "character": "icarus",
+            "expression": "neutral",
+            "text": "Justement, Madame Thérèse, j'ai bien réfléchi. La cuisine, ce n'est pas pour moi. Il y fait trop chaud.",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Vous changez encore d'études ?!",
+            "background": "canteen"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Je recommence à zéro en septembre ! J'ai tellement hâte de réussir !",
+            "background": "canteen"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Gatho, le chat de Thérèse, a refusé de goûter la soupe. Puis il a essayé de l'enterrer.)",
+            "background": "canteen"
+        }
+    ],
+    "icarus_journalist": [
+        {
+            "character": "ariane",
+            "expression": "worry",
+            "text": "Phil, vous n'avez pas encore lu le journal, ce matin ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Pas encore. Que dit-il ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "« L'entraîneur d'Elysia est décédé. » En première page.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "DÉCÉDÉ ?!",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "sad",
+            "text": "« Décidé ». Il voulait écrire « décidé ». Nous avons déjà reçu onze couronnes de fleurs.",
+            "background": "conference_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Bonjour, Monsieur Phil ! Vous avez l'air en pleine forme !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Icare. J'aurais dû m'en douter.",
+            "background": "conference_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "J'ai enfin trouvé ma voie : le journalisme ! Hier, j'ai interviewé Monsieur Hector pendant trois heures !",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "disinterested",
+            "text": "Il tenait le micro à l'envers. Nous avons trois heures d'Icare qui dit « hum hum ».",
+            "background": "conference_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "Et puis, il faut tout vérifier avant d'écrire. C'est épuisant. Je crois que le journalisme, ce n'est pas pour moi.",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Quel dommage ! Tenez, votre lettre de recommandation. Je l'ai écrite le premier jour.",
+            "background": "conference_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Merci, Madame ! Cette fois, je vais choisir un métier où l'on ne peut pas se tromper !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et lequel est-ce ?",
+            "background": "conference_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Ce sera une surprise !",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Olympe a tenu à garder les couronnes de fleurs. Elle dit que cela peut toujours servir.)",
+            "background": "conference_room"
+        }
+    ],
+    "icarus_carpenter": [
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Simon ? Pourquoi y a-t-il une porte à trois mètres du sol ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ça, c'est pas moi. C'est l'stagiaire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Ne me dis pas que c'est...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Bonjour, Monsieur Phil ! Je suis en haut !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Icare ! Descendez, c'est dangereux ! Où est l'échelle ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "Je l'ai sciée. J'avais besoin de bois pour fabriquer une échelle.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "J'lui ai d'mandé d'me tenir un clou. Y m'l'a perdu. Il l'avait dans la main.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Mais j'ai retenu la leçon, Monsieur Simon ! Mesurer deux fois, couper une fois !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "T'as mesuré une fois, et coupé sept fois. C'est pour ça qu'la table, c't'un tabouret.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "neutral",
+            "text": "J'ai bien réfléchi. La charpente, ce n'est pas pour moi. J'ai le vertige.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et vous vous en rendez compte maintenant ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "À l'instant, oui. J'ai regardé en bas.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "Bouge pas, p'tit. J'vais t'chercher une échelle. Une entière.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Simon a laissé la porte où elle est. Il dit qu'elle est très bien posée. C'est le mur qui n'est pas au bon endroit.)",
+            "background": "sports_complex"
+        }
+    ],
+    "icarus_coach": [
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Monsieur Phil ! Devinez qui est votre nouveau stagiaire !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Icare ! Quelle... surprise.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Après quinze ans d'études, j'ai trouvé : je serai entraîneur sportif ! Comme vous !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Quinze ans. Ma formation à moi a duré le temps de traverser un couloir.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Phil ! Pourquoi toute l'équipe est-elle au milieu du port, avec des bouées ?!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "J'avais dit « tout droit ». Je n'ai pas pensé à dire « stop ».",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "sad",
+            "text": "Le sport, ce n'est pas pour moi non plus, Monsieur Phil. J'ai tout essayé. Je ne suis bon à rien.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Vous savez, je faisais des vases, avant. Je suis devenu entraîneur par erreur. On peut mettre longtemps à trouver sa place.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et vous avez un talent que je n'ai vu chez personne : vous recommencez toujours. Avec le sourire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "neutral",
+            "text": "... C'est vrai que je connais beaucoup de métiers, maintenant. Et tout ce qu'il ne faut pas y faire.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Monsieur Phil ! J'ai trouvé ! Je sais ce que je vais devenir !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Pas ministre. Par pitié, pas ministre.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "Conseiller d'orientation !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "... Mais c'est une excellente idée !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Merci pour tout, Monsieur Phil ! La sortie, c'est par ici ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(C'était le placard. Mais pour une fois, je crois qu'il sait où il va.)",
+            "background": "sports_complex"
         }
     ],
     "dilemma_talent_scout": [
@@ -8289,13 +8753,13 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Alors c'était ça, l'odeur du bureau. Moi qui accusais la plomberie...)",
+            "text": "(Alors c'était ça, l'odeur du bureau. J'ai fait laver les rideaux quatre fois...)",
             "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Moi aussi, j'croyais qu'c'était les tuyaux. J'les ai changés trois fois.",
+            "text": "C'est ta chaussette, c't'odeur ?! J'croyais qu'c'était les tuyaux, moi ! J'les ai changés trois fois.",
             "background": "sports_complex"
         },
         {
@@ -8679,7 +9143,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "J'ai déjà le budget ! Il ne manque que ton avis. Enfin, ton accord. Enfin, ton nez, pour les mesures.",
+            "text": "J'ai déjà le budget ! Il ne me manque que ton accord. Et la longueur de ton nez : le sculpteur veut qu'il soit ressemblant.",
             "background": "office"
         }
     ],
@@ -8803,13 +9267,13 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Le même jour ! Voilà qui est accablant. J'ai déjà un imprimeur au téléphone.",
+            "text": "Le même jour ! C'est merveilleux ! J'ai déjà fait dessiner les tee-shirts : « Moi, c'est l'autre » !",
             "background": "conference_room"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Un imprimeur ? Pourquoi un imprimeur ?)",
+            "text": "(La rumeur a commencé ce matin. Il a dû les faire dessiner pendant le petit déjeuner.)",
             "background": "conference_room"
         }
     ],
@@ -8829,7 +9293,7 @@
         {
             "character": "ariane",
             "expression": "embarrassed",
-            "text": "Je... C'est mon métier. Vous avez de la craie sur la joue. Je veux dire : bonne journée, Phil.",
+            "text": "Je... C'est mon métier. Vous avez de l'encre sur la joue. Le journal est tout frais. Je veux dire : bonne journée, Phil.",
             "background": "conference_room"
         }
     ],
@@ -8877,7 +9341,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "« Moi, c'est l'autre » : épuisé en une matinée ! Même la dame de la poste en a pris un !",
+            "text": "Épuisés en une matinée ! Même la dame de la poste a pris un tee-shirt !",
             "background": "conference_room"
         },
         {
@@ -9138,21 +9602,27 @@
     ],
     "dilemma_diana_students_3": [
         {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Et voilà ! Un patient en argile, grandeur nature ! Il ne se plaint jamais, et s'il se casse, on le recolle !",
+            "background": "sports_complex"
+        },
+        {
             "character": "diana",
-            "expression": "neutral",
-            "text": "Le professeur a tout expliqué, étape par étape. Mes élèves n'ont fait aucune erreur.",
+            "expression": "happy",
+            "text": "Mes élèves l'adorent ! Ils l'ont appelé Gustave ! Ils l'ont massé pendant trois jours, et maintenant, ils savent y faire avec les vrais athlètes !",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
-            "expression": "happy",
-            "text": "Tu as l'air déçue.",
+            "expression": "surprised",
+            "text": "Et pourquoi Gustave a-t-il la jambe dans le plâtre ?",
             "background": "sports_complex"
         },
         {
             "character": "diana",
-            "expression": "happy",
-            "text": "Il a dit que j'avais « de bonnes mains », Phil. J'ai tout de suite cassé son stylo.",
+            "expression": "embarrassed",
+            "text": "Il est tombé du lit. Mais il est très courageux.",
             "background": "sports_complex"
         }
     ],
@@ -9204,13 +9674,13 @@
         {
             "character": "diana",
             "expression": "happy",
-            "text": "Quatre cents autographes ! Sur des photos, des chaussures, et un bébé !",
+            "text": "Quatre cents autographes ! Sur des photos, des chaussures, et une chèvre !",
             "background": "sports_complex"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Un bébé ?!",
+            "text": "Une chèvre ?!",
             "background": "sports_complex"
         },
         {
@@ -9507,275 +9977,6 @@
             "expression": "malicious",
             "text": "Il espère y trouver ton secret. Je ne lui ai pas dit que la bille était coincée depuis dix ans.",
             "background": "office"
-        }
-    ],
-    "dilemma_hector_veteran": [
-        {
-            "character": "hector",
-            "expression": "embarrassed",
-            "text": "Phil, il y a une dame à l'accueil. Elle dit qu'elle vient « remettre de l'ordre ».",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "neutral",
-            "text": "De l'ordre dans quoi ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "surprised",
-            "text": "Dans tout, je crois. Elle a redressé ma cravate sans me demander.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "theresa",
-            "expression": "happy",
-            "text": "C'est Odette ! L'ancienne championne de l'île ! Elle a couru autour d'Elysia en 1961. Deux fois. Elle avait oublié son sac.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "surprised",
-            "text": "Elle a soixante-dix-huit ans, et elle a un meilleur pouls que toi, Phil.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "sad",
-            "text": "Elle veut entraîner l'équipe. Elle a un sifflet. Il fait très, très mal.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(J'entends déjà nos athlètes courir. D'habitude, à cette heure-ci, ils déjeunent.)",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_hector_veteran_1": [
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Ils arrivent à l'heure. Ils rangent les ballons. Ils disent « bonjour ». Comment a-t-elle fait ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "neutral",
-            "text": "Elle les regarde, Phil. C'est tout. Elle les regarde.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "theresa",
-            "expression": "proud",
-            "text": "Moi aussi, j'ai repris le vélo.",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_hector_veteran_2": [
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Elle a refusé d'être payée, Phil ! Elle a dit que cela la gardait jeune !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Et l'équipe a fait des progrès incroyables !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "proud",
-            "text": "Elle m'a dit que je me tenais droit. MOI ! Je n'ai plus bougé depuis.",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_hector_veteran_2_failure": [
-        {
-            "character": "diana",
-            "expression": "angry",
-            "text": "Trente tours de l'île ! Avant le petit déjeuner !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Où sont les athlètes ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "sad",
-            "text": "Un peu partout, Phil. Si on suit les gourdes, on doit pouvoir les retrouver.",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_hector_veteran_3": [
-        {
-            "character": "theresa",
-            "expression": "happy",
-            "text": "Elle a raconté 1961 pendant tout l'après-midi. Toute l'équipe était assise par terre, comme des enfants.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Personne n'a bougé pendant trois heures ! C'est la meilleure récupération de l'année !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Elle avait gardé sa médaille dans une boîte à biscuits. Il restait un biscuit.)",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse": [
-        {
-            "character": "hector",
-            "expression": "happy",
-            "text": "Phil ! Un cadeau de Daphnée ! Un cheval en chocolat ! De quatre mètres de haut !",
-            "background": "sports_complex",
-            "music": "catch_it"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "disinterested",
-            "text": "Un cheval. Géant. Offert par nos ennemis.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "happy",
-            "text": "Il y a des roulettes !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "narcisse",
-            "expression": "neutral",
-            "text": "Cela ne rappelle vraiment rien à personne ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Si ! Pâques !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "simon",
-            "expression": "thinking",
-            "text": "J'ai toqué d'ssus. Ça sonne creux. Et ça a dit « aïe ».",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Le chocolat fait « aïe », maintenant.)",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse_1": [
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Il était vide, Phil ! Il y avait seulement un petit mot : « Bon appétit, et sans rancune » !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Et le « aïe » ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "hector",
-            "expression": "embarrassed",
-            "text": "C'était moi. J'avais déjà commencé par l'autre côté.",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse_1_failure": [
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Il y avait trois Hespériens dans le ventre du cheval ?!",
-            "background": "sports_complex"
-        },
-        {
-            "character": "narcisse",
-            "expression": "disinterested",
-            "text": "Avec des appareils photo, des carnets, et une facture de chocolat à notre nom.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Ils étaient tout collants, les pauvres ! Je leur ai prêté des serviettes !",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse_2": [
-        {
-            "character": "narcisse",
-            "expression": "proud",
-            "text": "Le cheval est reparti pour Hesperia. Avec quatre oies à l'intérieur.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Des oies ?!",
-            "background": "sports_complex"
-        },
-        {
-            "character": "daphne",
-            "expression": "angry",
-            "text": "PHIL ! Toute mon équipe est perchée sur les lampadaires ! Rappelez vos bêtes !",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse_2_failure": [
-        {
-            "character": "daphne",
-            "expression": "malicious",
-            "text": "Merci pour le retour, Phil ! Les oies sont adorables. Elles posent très bien, en photo, avec leur collier « Elysia ».",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Qui leur a laissé leur collier ?!",
-            "background": "sports_complex"
-        },
-        {
-            "character": "simon",
-            "expression": "neutral",
-            "text": "Ben, pour pas qu'elles s'perdent.",
-            "background": "sports_complex"
-        }
-    ],
-    "dilemma_daphne_horse_3": [
-        {
-            "character": "theresa",
-            "expression": "proud",
-            "text": "Deux cents gâteaux, quatre-vingts tablettes et une fontaine ! Tout est vendu !",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Et à l'intérieur, il y avait quelqu'un ?",
-            "background": "sports_complex"
-        },
-        {
-            "character": "theresa",
-            "expression": "neutral",
-            "text": "Trois garçons tout maigres. Je les ai nourris, et je leur ai fait faire la vaisselle. Ils reviennent mardi.",
-            "background": "sports_complex"
         }
     ]
 }

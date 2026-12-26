@@ -61,7 +61,8 @@ VOICES = {
     "atlas": {"pitch": 112, "tract": 0.91, "breath": 0.02},
     "midas": {"pitch": 160, "tract": 0.95, "breath": 0.02},
     "daphne": {"pitch": 280, "tract": 1.10, "breath": 0.05},
-    "clerk": {"pitch": 126, "tract": 0.94, "breath": 0.05}
+    "clerk": {"pitch": 126, "tract": 0.94, "breath": 0.05},
+    "icarus": {"pitch": 210, "tract": 1.07, "breath": 0.04}
 }
 
 #################

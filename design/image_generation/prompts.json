@@ -576,6 +576,38 @@
                     "strength": 0.7
                 }
             }
+        },
+        "icarus": {
+            "description": "a lanky young man of about twenty with messy curly light brown hair, big bright green eyes, freckles, a naive and friendly face, a crumpled white shirt with the collar askew, a crooked orange tie and a blank visitor badge",
+            "original": {
+                "file": "phil.png",
+                "head": {
+                    "top": 0.09,
+                    "chin": 0.74,
+                    "center": 0.533
+                },
+                "is_new_character": true
+            },
+            "eyes": "bright green eyes",
+            "features": "messy curly light brown hair and freckles",
+            "expressions": {
+                "happy": {
+                    "face": "a big enthusiastic smile"
+                },
+                "proud": {
+                    "face": "a confident smile, eyes closed",
+                    "pose": "The chin is slightly raised."
+                },
+                "embarrassed": {
+                    "face": "an awkward smile",
+                    "pose": "The head is slightly lowered.",
+                    "gesture": "One hand scratches the back of his head. The other arm stays down, out of the image."
+                },
+                "sad": {
+                    "face": "a dejected look, eyes open and closed mouth",
+                    "pose": "The head is slightly lowered."
+                }
+            }
         }
     },
     "images": {

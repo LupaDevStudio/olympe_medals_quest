@@ -100,7 +100,8 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 - **Le banquet de Thérèse** : il motive les athlètes.
 - **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 $.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
-- **Les décisions** : vingt-quatre scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector au cheval en chocolat de Daphnée.
+- **Les décisions** : vingt-deux scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
+- **Icare, l'éternel stagiaire** : tous les trois ans environ (années 6, 9, 12, 15 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, charpentier et entraîneur. Il rate tout avec le sourire, conclut que « ce n'est pas pour lui », et finit par trouver sa voie : conseiller d'orientation.
 - **L'équipe vide** : Hector s'effondre, Olympe est déçue, et Narcisse avance de quoi recruter à nouveau, sans dire d'où vient l'argent.
 
 ## Les thèmes

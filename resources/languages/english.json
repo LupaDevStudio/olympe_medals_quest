@@ -1460,7 +1460,7 @@
             "choices": [
                 "Entrust them with the athletes",
                 "Entrust them with Hector",
-                "Bring in a professor"
+                "Make them a clay patient"
             ]
         },
         "hector_fans": {
@@ -1482,20 +1482,6 @@
                 "Start the auction",
                 "Give everything to the youth clubs",
                 "Only sell the whistle"
-            ]
-        },
-        "hector_veteran": {
-            "choices": [
-                "Hire her for the quarter",
-                "Offer her a trial",
-                "Invite her for tea"
-            ]
-        },
-        "daphne_horse": {
-            "choices": [
-                "Eat the horse",
-                "Send it back with a surprise",
-                "Leave it to Theresa"
             ]
         }
     },

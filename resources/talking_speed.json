@@ -14,7 +14,8 @@
         "daphne": 1.1,
         "midas": 1,
         "clerk": 0.7,
-        "inspector": 0.9
+        "inspector": 0.9,
+        "icarus": 1.25
     },
     "emotions": {
         "neutral": 1,
