@@ -78,7 +78,7 @@ from tools.navigation import (
 from tools.olympe import (
     finish_dialog,
     generate_athlete,
-    get_decline_text,
+    get_potential_text,
     get_report_text,
     launch_new_phase,
     update_notifications
@@ -524,32 +524,53 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(
             sum(athlete.get_trimester_price_activities() for athlete in game.team), 0)
 
-    def test_decline_is_displayed(self):
+    def test_physical_potential(self):
         game = prepare_game()
         game.trimester = 4
-        game.unlocked_modes.append("grow_old")
         athlete, young_athlete = game.team[:2]
+        sport_id = game.first_sport
+        self.assertEqual(get_potential_text(GAME=game, athlete=athlete, mode="name"), "")
+        game.unlocked_modes.append("grow_old")
         athlete.age, young_athlete.age = 30, 20
-        self.assertEqual(get_decline_text(GAME=game, athlete=athlete, mode="name"), "")
+        for member in (athlete, young_athlete):
+            member.current_planning = ["vacation"] * 3
+            member.stats["strength"]["points"] = MAX_XP
+            member.stats["charm"]["points"] = MAX_XP
+            member.sports[sport_id]["points"] = MAX_XP
+        self.assertEqual(athlete.get_physical_potential(), 1)
+
+        # The skills decline with the potential
         game.go_to_next_trimester()
         self.assertEqual(
             [event["parameters"]["AGE"] for event in game.trimester_report
              if event["code"] == "decline" and
              event["parameters"]["NAME"] == athlete.full_name], [31])
-        self.assertEqual(get_decline_text(GAME=game, athlete=young_athlete, mode="name"), "")
+        potential = athlete.get_physical_potential()
+        self.assertLess(potential, 1)
+        self.assertAlmostEqual(athlete.stats["strength"]["points"], MAX_XP * potential)
+        self.assertAlmostEqual(athlete.sports[sport_id]["points"], MAX_XP * potential)
+        self.assertEqual(athlete.stats["charm"]["points"], MAX_XP)
+        self.assertEqual(young_athlete.stats["strength"]["points"], MAX_XP)
+
+        # The training can not exceed the potential, even if the athlete is already over it
+        athlete.add_points_stat("strength", 5)
+        self.assertAlmostEqual(athlete.stats["strength"]["points"], MAX_XP * potential)
+        athlete.stats["strength"]["points"] = MAX_XP
+        athlete.add_points_stat("strength", 5)
+        self.assertEqual(athlete.stats["strength"]["points"], MAX_XP)
+        athlete.add_points_stat("strength", -5)
+        self.assertEqual(athlete.stats["strength"]["points"], MAX_XP - 5)
+
+        # The potential always decreases, faster and faster
+        list_potentials = []
+        for athlete.age in range(30, 46):
+            list_potentials.append(athlete.get_physical_potential())
+        losses = [a - b for a, b in zip(list_potentials, list_potentials[1:])]
+        self.assertEqual(losses, sorted(losses))
         for mode in ("name", "description"):
-            text = get_decline_text(GAME=game, athlete=athlete, mode=mode)
+            text = get_potential_text(GAME=game, athlete=athlete, mode=mode)
             self.assertNotIn("[", text)
             self.assertNotEqual(text, "")
-
-        # The loss displayed is the real one
-        athlete.age = 40
-        athlete.stats["strength"]["points"] = 50
-        for _ in range(4):
-            athlete.update_trimester_performance(grow_old=True)
-        self.assertAlmostEqual(
-            (50 - athlete.stats["strength"]["points"]) / MAX_XP,
-            athlete.get_yearly_decline()["strength"])
 
     def test_one_athlete_per_competition(self):
         rd.seed(10)

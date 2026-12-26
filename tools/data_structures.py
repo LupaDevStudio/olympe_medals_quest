@@ -285,16 +285,12 @@ ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
 ### Ages ###
 
 AGE_BEGIN_GROW_OLD = 30
-NUMBER_TRIMESTERS_PER_YEAR = 4
-# Points lost each trimester for each year over the limit
-POINTS_LOST_GROW_OLD = {
-    STRENGTH: 0.05,
-    SPEED: 0.05,
-    TECHNIQUE: 0.025,
-    PRECISION: 0.025,
-    CHARM: 0
-}
-POINTS_LOST_GROW_OLD_SPORT = 0.03
+# The physical potential is the part of the maximum level that the athlete can reach.
+# Each year, it loses this value multiplied by the number of years over the limit.
+POTENTIAL_LOST_GROW_OLD = 0.003
+MIN_PHYSICAL_POTENTIAL = 0.3
+# The other stats never decline, contrary to these ones and to the sports
+PHYSICAL_STATS = [STRENGTH, SPEED]
 AGE_RETIREMENT = 45
 # Probability to retire at the beginning of the year for each year over the limit
 PROBABILITY_RETIREMENT = 0.25
@@ -581,8 +577,8 @@ class Activity():
                 activity_pos_in_planning=position
             )
             for stat in gain_stats:
-                stats_dict[stat] = min(
-                    stats_dict[stat] + gain_stats[stat], MAX_XP)
+                stats_dict[stat] += athlete.limit_gain(
+                    stat, points=stats_dict[stat], gain=gain_stats[stat])
 
             gain_sports = previous_activity.get_gain_sports(
                 athlete=athlete,
@@ -590,8 +586,8 @@ class Activity():
             )
             for sport in gain_sports:
                 if sport in sports_dict:
-                    sports_dict[sport] = min(
-                        sports_dict[sport] + gain_sports[sport], MAX_XP)
+                    sports_dict[sport] += athlete.limit_gain(
+                        sport, points=sports_dict[sport], gain=gain_sports[sport])
 
             fatigue = clamp(
                 fatigue + previous_activity.get_gain_fatigue(athlete=athlete))
@@ -1374,12 +1370,16 @@ class Athlete():
     ### Skills, reputation and health ###
 
     def add_points_stat(self, stat: str, points: float) -> None:
+        current_points = self.stats[stat]["points"]
         self.stats[stat]["points"] = clamp(
-            self.stats[stat]["points"] + points, max_value=MAX_XP)
+            current_points + self.limit_gain(stat, points=current_points, gain=points),
+            max_value=MAX_XP)
 
     def add_points_sport(self, sport_id: str, points: float) -> None:
+        current_points = self.sports[sport_id]["points"]
         self.sports[sport_id]["points"] = clamp(
-            self.sports[sport_id]["points"] + points, max_value=MAX_XP)
+            current_points + self.limit_gain(sport_id, points=current_points, gain=points),
+            max_value=MAX_XP)
 
     def add_reputation(self, reputation: float) -> None:
         if reputation > 0:
@@ -1517,44 +1517,74 @@ class Athlete():
                 stat_dict=value)
         return tier_rank_dict
 
-    @property
-    def is_declining(self) -> bool:
-        return self.age > AGE_BEGIN_GROW_OLD
-
-    def get_yearly_decline(self) -> dict[str, float]:
+    def get_physical_potential(self, years: int = 0) -> float:
         """
-        Get the part of the maximum level lost each year because of the age, between 0 and 1.
-
-        Returns
-        -------
-        dict[str, float]
-            Losses for each stat, and for "sports".
-        """
-        years_over_limit = max(self.age - AGE_BEGIN_GROW_OLD, 0)
-        factor = NUMBER_TRIMESTERS_PER_YEAR * years_over_limit / MAX_XP
-        return {
-            **{stat: factor * points for stat, points in POINTS_LOST_GROW_OLD.items()},
-            "sports": factor * POINTS_LOST_GROW_OLD_SPORT}
-
-    def update_trimester_performance(self, grow_old: bool = False) -> None:
-        """
-        Update the state of the athlete at the end of the trimester.
+        Get the highest level that the athlete can reach because of the age.
 
         Parameters
         ----------
-        grow_old : bool, optional (default is False)
-            Whether the athlete loses points because of its age.
-        """
-        # Lose performance according to the age
-        years_over_limit = self.age - AGE_BEGIN_GROW_OLD
-        if grow_old and years_over_limit > 0:
-            for stat in self.stats:
-                self.add_points_stat(
-                    stat, -POINTS_LOST_GROW_OLD[stat] * years_over_limit)
-            for sport_id in self.sports:
-                self.add_points_sport(
-                    sport_id, -POINTS_LOST_GROW_OLD_SPORT * years_over_limit)
+        years : int, optional (default is 0)
+            Number of years to add to the age, for instance 1 for the next year.
 
+        Returns
+        -------
+        float
+            Part of the maximum level, equal to 1 until the age limit.
+        """
+        years_over_limit = max(self.age + years - AGE_BEGIN_GROW_OLD, 0)
+        lost = POTENTIAL_LOST_GROW_OLD * years_over_limit * (years_over_limit + 1) / 2
+        return max(1 - lost, MIN_PHYSICAL_POTENTIAL)
+
+    def get_max_points(self, skill_id: str) -> float:
+        """
+        Get the maximum number of points in a stat or in a sport.
+        """
+        if skill_id in self.stats and skill_id not in PHYSICAL_STATS:
+            return MAX_XP
+        return MAX_XP * self.get_physical_potential()
+
+    def limit_gain(self, skill_id: str, points: float, gain: float) -> float:
+        """
+        Reduce a gain that would exceed the potential of the athlete.
+
+        Parameters
+        ----------
+        skill_id : str
+            Id of a stat or of a sport.
+        points : float
+            Points before the gain.
+        gain : float
+            Points to add, which can be negative.
+
+        Returns
+        -------
+        float
+            Points really added.
+        """
+        return min(gain, max(self.get_max_points(skill_id=skill_id) - points, 0))
+
+    def limit_to_potential(self) -> None:
+        """
+        Prevent a new athlete from being better than the physical potential of the same age.
+        """
+        for skills in (self.stats, self.sports):
+            for skill_id, skill in skills.items():
+                skill["points"] = min(skill["points"], self.get_max_points(skill_id=skill_id))
+
+    def grow_old(self) -> None:
+        """
+        Reduce the skills as much as the physical potential, compared to the previous year.
+        """
+        ratio = self.get_physical_potential() / self.get_physical_potential(years=-1)
+        for stat in PHYSICAL_STATS:
+            self.stats[stat]["points"] *= ratio
+        for sport_id in self.sports:
+            self.sports[sport_id]["points"] *= ratio
+
+    def update_trimester_performance(self) -> None:
+        """
+        Update the state of the athlete at the end of the trimester.
+        """
         # The public slowly forgets the athlete
         self.add_reputation(-RATIO_REPUTATION_FORGOTTEN * self.reputation)
 
@@ -2370,10 +2400,9 @@ class Game():
                 progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) /
                 TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1))
 
-        # Update the stats of the athletes according to their age and health
+        # Update the stats of the athletes according to their health
         for athlete in self.team:
-            athlete.update_trimester_performance(
-                grow_old="grow_old" in self.unlocked_modes)
+            athlete.update_trimester_performance()
         self.update_health_athletes()
         self.experience_bonus = 0
         self.update_athletes_bonus()
@@ -2554,8 +2583,10 @@ class Game():
     def begin_new_year(self):
         for athlete in self.team:
             athlete.age += 1
-            if athlete.age == AGE_BEGIN_GROW_OLD + 1 and "grow_old" in self.unlocked_modes:
-                self.add_to_report("decline", NAME=athlete.full_name, AGE=athlete.age)
+            if "grow_old" in self.unlocked_modes:
+                athlete.grow_old()
+                if athlete.age == AGE_BEGIN_GROW_OLD + 1:
+                    self.add_to_report("decline", NAME=athlete.full_name, AGE=athlete.age)
 
         # Olympe supports the sports complex every year
         if self.year >= YEAR_BEGIN_SUBSIDY:

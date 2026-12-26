@@ -51,7 +51,7 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
-    get_decline_text,
+    get_potential_text,
     get_health_string
 )
 
@@ -199,25 +199,26 @@ class AthleteScreen(OlympeScreen):
                 color=COLORS.gray_text))
             scrollview_layout.add_widget(trait_card)
 
-        ### Effects of the age ###
+        ### Physical potential ###
 
-        decline_text = get_decline_text(
+        potential_text = get_potential_text(
             GAME=self.GAME, athlete=self.athlete, mode="description")
-        if decline_text != "":
-            decline_card = StackCard(
+        if potential_text != "":
+            potential_card = StackCard(
                 font_ratio=self.font_ratio,
                 background_color=COLORS.card_in_card,
                 spacing=3*self.font_ratio)
-            decline_card.add_widget(AutoLabel(
-                text=TEXT.decline["title"],
+            potential_card.add_widget(AutoLabel(
+                text=get_potential_text(
+                    GAME=self.GAME, athlete=self.athlete, mode="name"),
                 font_ratio=self.font_ratio,
                 label_font=PATH_TITLE_FONT,
                 label_size=FONTS_SIZES.button))
-            decline_card.add_widget(AutoLabel(
-                text=decline_text,
+            potential_card.add_widget(AutoLabel(
+                text=potential_text,
                 font_ratio=self.font_ratio,
                 color=COLORS.gray_text))
-            scrollview_layout.add_widget(decline_card)
+            scrollview_layout.add_widget(potential_card)
 
         ### Skills ###
 

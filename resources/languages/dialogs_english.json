@@ -1981,7 +1981,7 @@
         {
             "character": "diana",
             "expression": "embarrassed",
-            "text": "A lack of youth. After thirty, you lose a little bit every year. Strength and speed first, technique next.",
+            "text": "A lack of youth. After thirty, physical potential drops a little bit every year. Strength, speed, and sports along with them.",
             "background": "sports_complex"
         },
         {
@@ -2011,7 +2011,7 @@
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "At first, good training makes up for it. But one day, it won't be enough. We need to start preparing the next generation, big brother.",
+            "text": "Good training lets you stay at the top of your potential. But never above it. We need to start preparing the next generation, big brother.",
             "background": "sports_complex"
         },
         {

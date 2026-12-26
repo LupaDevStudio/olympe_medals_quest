@@ -94,7 +94,7 @@ class Text():
         self.activities_menu = data["activities_menu"]
         self.competition_results = data["competition_results"]
         self.competitions = data["competitions"]
-        self.decline = data["decline"]
+        self.potential = data["potential"]
         self.competition_inscriptions = data["competition_inscriptions"]
         self.recruit = data["recruit"]
         self.medals = data["medals"]

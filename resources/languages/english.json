@@ -241,10 +241,10 @@
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals +@%"
     },
-    "decline": {
-        "title": "Declining",
-        "name": "Declining: up to -[PHYSICAL]% per year",
-        "description": "Each year, age takes away [PHYSICAL]% in strength and speed, [TECHNICAL]% in technique and precision, and [SPORTS]% in their sports. Charm never gets old.\n\nTraining can make up for this loss, which increases with age."
+    "potential": {
+        "name": "Physical potential: [POTENTIAL]%",
+        "short": "Potential: [POTENTIAL]%",
+        "description": "This is the highest level that can be reached in strength, in speed and in each sport. It drops every year after the age of 30, and so do these skills.\n\nNext year: [NEXT]%"
     },
     "competition_inscriptions": {
         "select": "Enter",
@@ -891,7 +891,7 @@
         },
         "salary": {
             "title": "Salaries and ageing",
-            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nFrom the age of 31, athletes lose a little of their level every year, and more and more as they get older. The word \"Declining\" then appears on their page. Think about preparing the next generation!"
+            "text": "Salaries are renegotiated every year according to the level and reputation of each athlete.\n\nAfter the age of 30, an athlete's physical potential drops every year, faster and faster. Their strength, speed and level in each sport drop with it, and can no longer exceed it. Think about preparing the next generation!"
         },
         "competitions": {
             "title": "Competitions",
@@ -1037,7 +1037,7 @@
         "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
         "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
         "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
-        "decline": "[NAME] is [AGE] years old and is starting to lose a little of their level every year. Training can make up for it, but think about preparing the next generation."
+        "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
     },
     "achievements": {
         "first_medal": {

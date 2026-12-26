@@ -721,6 +721,8 @@ class RecruitCard(RelativeLayout):
     reputation_unlocked = BooleanProperty(True)
     can_recruit_athlete = BooleanProperty(True)
     recruit_release_function = ObjectProperty(lambda: 1 + 1)
+    # Only displayed for the athletes who begin to decline
+    potential_text = StringProperty()
 
     is_folded = BooleanProperty(True)
     font_ratio = NumericProperty(1)
@@ -753,7 +755,8 @@ class RecruitCard(RelativeLayout):
                     # The money needed now, the salary being written below
                     salary=self.athlete.recruit_price,
                     information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
-                    "  -  " + TEXT.traits[self.athlete.trait]["name"] + "\n" +
+                    "  -  " + TEXT.traits[self.athlete.trait]["name"] +
+                    ("  -  " + self.potential_text if self.potential_text != "" else "") + "\n" +
                     TEXT.recruit["costs"].replace(
                         "[PRICE]", TEXT.format_number(self.athlete.recruit_price)).replace(
                         "[SALARY]", TEXT.format_number(self.athlete.salary)),

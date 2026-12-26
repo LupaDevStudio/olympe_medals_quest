@@ -57,8 +57,6 @@ from tools.data_structures import (
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
     MAX_REPUTATION,
-    STRENGTH,
-    TECHNIQUE,
     COUNTRY_NAME
 )
 from tools.goals import (
@@ -186,9 +184,10 @@ def format_money(money: int) -> str:
     """
     return TEXT.format_number(money)
 
-def get_decline_text(GAME: Game, athlete: Athlete, mode: Literal["name", "description"]) -> str:
+def get_potential_text(
+        GAME: Game, athlete: Athlete, mode: Literal["name", "short", "description"]) -> str:
     """
-    Describe the effects of the age on an athlete.
+    Describe the physical potential of an athlete.
 
     Parameters
     ----------
@@ -196,25 +195,19 @@ def get_decline_text(GAME: Game, athlete: Athlete, mode: Literal["name", "descri
         Current game.
     athlete : Athlete
         Athlete concerned.
-    mode : Literal["name", "description"]
-        Short text for the lists, or details for the page of the athlete.
+    mode : Literal["name", "short", "description"]
+        Potential alone, its shorter version, or explanations for the page of the athlete.
 
     Returns
     -------
     str
-        Text to display, empty if the athlete does not lose any level.
+        Text to display, empty if the effects of the age are not known yet.
     """
-    if "grow_old" not in GAME.unlocked_modes or not athlete.is_declining:
+    if "grow_old" not in GAME.unlocked_modes:
         return ""
-    text: str = TEXT.decline[mode]
-    decline = athlete.get_yearly_decline()
-    for key, value in (
-            ("[PHYSICAL]", decline[STRENGTH]), ("[TECHNICAL]", decline[TECHNIQUE]),
-            ("[SPORTS]", decline["sports"])):
-        number = f"{100 * value:.1f}"
-        text = text.replace(
-            key, number.replace(".", ",") if TEXT.language == "french" else number)
-    return text
+    return TEXT.potential[mode].replace(
+        "[POTENTIAL]", str(round(100 * athlete.get_physical_potential()))).replace(
+        "[NEXT]", str(round(100 * athlete.get_physical_potential(years=1))))
 
 
 def get_report_text(GAME: Game) -> str:
@@ -419,6 +412,16 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         "stats": activity.get_gain_stats(
             athlete=athlete, activity_pos_in_planning=activity_pos_in_planning)
     }
+
+    # The gains stop once the potential of the athlete is reached
+    current_skills = activity.compute_virtual_progress_previous_activities(
+        athlete=athlete, activity_pos_in_planning=activity_pos_in_planning)
+    for type_skill, gains in gain_skills.items():
+        for skill_id, gain in gains.items():
+            if skill_id in current_skills[type_skill]:
+                gains[skill_id] = athlete.limit_gain(
+                    skill_id, points=current_skills[type_skill][skill_id], gain=gain)
+
     for sport_id in gain_skills["sports"]:
         add_effect(TEXT.sports[sport_id]["name"], round(gain_skills["sports"][sport_id], 2))
     for stat in gain_skills["stats"]:
@@ -704,6 +707,7 @@ def generate_athlete(
     }
 
     athlete = Athlete(dict_to_load=dict_to_load)
+    athlete.limit_to_potential()
 
     ### Costs ###
 

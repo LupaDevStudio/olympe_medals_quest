@@ -1981,7 +1981,7 @@
         {
             "character": "diana",
             "expression": "embarrassed",
-            "text": "Un manque de jeunesse. Passé trente ans, on perd un petit peu chaque année. La force et la vitesse d'abord, la technique ensuite.",
+            "text": "Un manque de jeunesse. Passé trente ans, le potentiel physique baisse un petit peu chaque année. La force, la vitesse, et les sports avec.",
             "background": "sports_complex"
         },
         {
@@ -2011,7 +2011,7 @@
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "Au début, un bon entraînement compense. Mais un jour, ça ne suffira plus. Il faut commencer à préparer la relève, grand frère.",
+            "text": "Un bon entraînement permet de rester au maximum de son potentiel. Mais jamais au-dessus. Il faut commencer à préparer la relève, grand frère.",
             "background": "sports_complex"
         },
         {

@@ -241,10 +241,10 @@
         "favourite": "À battre : [NAME] ([COUNTRY])",
         "title": "Titre à défendre : rivaux + @ %"
     },
-    "decline": {
-        "title": "En déclin",
-        "name": "En déclin : jusqu'à - [PHYSICAL] % par an",
-        "description": "Chaque année, l'âge lui retire [PHYSICAL] % en force et en vitesse, [TECHNICAL] % en technique et en précision, et [SPORTS] % dans ses sports. Le charme ne vieillit pas.\n\nL'entraînement peut compenser cette perte, qui augmente avec l'âge."
+    "potential": {
+        "name": "Potentiel physique : [POTENTIAL] %",
+        "short": "Potentiel : [POTENTIAL] %",
+        "description": "C'est le niveau maximal qu'il est possible d'atteindre en force, en vitesse et dans chaque sport. Il baisse chaque année après 30 ans, et ces compétences avec lui.\n\nL'année prochaine : [NEXT] %"
     },
     "competition_inscriptions": {
         "select": "Inscrire",
@@ -891,7 +891,7 @@
         },
         "salary": {
             "title": "Salaires et vieillissement",
-            "text": "Les salaires sont renégociés chaque année selon le niveau et la réputation de chaque athlète.\n\nÀ partir de 31 ans, les athlètes perdent un peu de niveau chaque année, et de plus en plus avec l'âge. La mention « En déclin » apparaît alors sur leur fiche. Pensez à préparer la relève !"
+            "text": "Les salaires sont renégociés chaque année selon le niveau et la réputation de chaque athlète.\n\nAprès 30 ans, le potentiel physique d'un athlète baisse chaque année, de plus en plus vite. Sa force, sa vitesse et son niveau dans chaque sport baissent avec lui, et ne peuvent plus le dépasser. Pensez à préparer la relève !"
         },
         "competitions": {
             "title": "Compétitions",
@@ -1037,7 +1037,7 @@
         "contract_done": "Contrat rempli avec [SPONSOR] : vous recevez une prime de [MONEY] $ !",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
         "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT.",
-        "decline": "[NAME] a [AGE] ans et commence à perdre un peu de niveau chaque année. L'entraînement peut compenser, mais pensez à préparer la relève."
+        "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
     },
     "achievements": {
         "first_medal": {

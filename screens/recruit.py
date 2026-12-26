@@ -31,6 +31,9 @@ from tools.constants import (
     USER_DATA,
     SHARED_DATA
 )
+from tools.olympe import (
+    get_potential_text
+)
 from tools.path import (
     PATH_TEXT_FONT
 )
@@ -146,6 +149,8 @@ class RecruitScreen(OlympeScreen):
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=height,
                 reputation_unlocked=reputation_unlocked,
+                potential_text="" if athlete.get_physical_potential() == 1 else
+                get_potential_text(GAME=self.GAME, athlete=athlete, mode="short"),
                 is_folded=self.folded_dict[athlete.id][0],
                 font_ratio=self.font_ratio,
                 recruit_release_function=partial(self.ask_recruit_athlete, athlete),

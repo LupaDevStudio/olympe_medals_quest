@@ -45,7 +45,7 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
-    get_decline_text
+    get_potential_text
 )
 
 #################
@@ -127,8 +127,11 @@ class TeamScreen(OlympeScreen):
         information = "  -  ".join(list_information)
 
         # The effects of the age are on their own line
-        decline_text = get_decline_text(GAME=self.GAME, athlete=athlete, mode="name")
-        return information if decline_text == "" else information + "\n" + decline_text
+        if athlete.get_physical_potential() < 1:
+            potential_text = get_potential_text(GAME=self.GAME, athlete=athlete, mode="name")
+            if potential_text != "":
+                information += "\n" + potential_text
+        return information
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
