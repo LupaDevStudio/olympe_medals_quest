@@ -25,7 +25,6 @@ from tools.data_structures import (
     SportsActivity,
     StatsActivity,
     ACTIVITIES,
-    MIN_FATIGUE_TIRED_PORTRAIT,
     NUMBER_ACTIVITIES_PER_TRIMESTER,
     SPORTS
 )
@@ -40,7 +39,6 @@ from tools.olympe import (
 
 # Content of the plannings proposed to the user
 TEMPLATES_DICT: dict[str, list[str]] = {
-    "auto": [],
     "sport": ["sport", "sport", "sport"],
     "skills": ["skill", "skill", "skill"],
     "balanced": ["sport", "skill", "vacation"],
@@ -48,9 +46,9 @@ TEMPLATES_DICT: dict[str, list[str]] = {
     "interview": ["interview", "interview", "vacation"],
     "rest": ["vacation", "vacation", "vacation"]
 }
+# The other elements of the templates are the ids of activities
+GENERIC_ACTIVITIES = ["sport", "skill", "job"]
 MAX_PLANNING_TEMPLATES = 3
-# Fatigue from which the automatic planning is lighter
-FATIGUE_BALANCED_PLANNING = 0.4
 # Part of the money that the team can spend for the activities chosen automatically
 RATIO_MONEY_ACTIVITIES = 0.25
 
@@ -146,15 +144,14 @@ def choose_activity(GAME: Game, athlete: Athlete, type_activity: str, position: 
     return max(gains, key=gains.get)
 
 
-def get_automatic_template(athlete: Athlete) -> str:
+def get_unlocked_templates(GAME: Game) -> list[str]:
     """
-    Choose the most suitable template for an athlete according to its fatigue.
+    Get the ids of the templates whose activities have already been introduced.
     """
-    if athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT:
-        return "rest"
-    if athlete.fatigue >= FATIGUE_BALANCED_PLANNING:
-        return "balanced"
-    return "sport"
+    return [
+        template_id for template_id, list_types in TEMPLATES_DICT.items()
+        if all(type_activity in GENERIC_ACTIVITIES or type_activity in GAME.unlocked_activities
+               for type_activity in list_types)]
 
 
 def get_planning_from_template(GAME: Game, athlete: Athlete, template: str | list[str]) -> list[str] | None:
@@ -175,10 +172,6 @@ def get_planning_from_template(GAME: Game, athlete: Athlete, template: str | lis
     list[str] | None
         Planning, None if the athlete can not follow it.
     """
-    if template == "auto":
-        if athlete.is_hurt:
-            return None
-        template = get_automatic_template(athlete=athlete)
     if isinstance(template, str):
         planning = [
             choose_activity(

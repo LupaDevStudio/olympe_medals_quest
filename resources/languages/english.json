@@ -1283,10 +1283,6 @@
             "tired": "Tired athletes"
         },
         "templates": {
-            "auto": {
-                "name": "Automatic",
-                "description": "Training for the athletes in good shape, rest for the others"
-            },
             "sport": {
                 "name": "Main sport",
                 "description": "Three trainings in the best sport"

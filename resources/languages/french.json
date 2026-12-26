@@ -1283,10 +1283,6 @@
             "tired": "Athlètes fatigués"
         },
         "templates": {
-            "auto": {
-                "name": "Automatique",
-                "description": "Entraînement pour les athlètes en forme, repos pour les autres"
-            },
             "sport": {
                 "name": "Sport principal",
                 "description": "Trois entraînements dans le meilleur sport"

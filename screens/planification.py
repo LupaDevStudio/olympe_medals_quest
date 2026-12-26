@@ -57,7 +57,8 @@ from tools.plannings import (
     get_athletes_from_group,
     get_gain_from_planning,
     get_planning_from_template,
-    get_template_text
+    get_template_text,
+    get_unlocked_templates
 )
 
 #################
@@ -167,17 +168,18 @@ class PlanificationScreen(OlympeScreen):
         Give the same type of planning to several athletes in one time.
         """
         self.selected_group = "all"
-        self.selected_template = "auto"
 
-        # Templates of the game, then the ones saved by the user
+        # Templates saved by the user, then the ones of the game
         self.templates_dict = {
-            template: (template, texts["name"], texts["description"])
-            for template, texts in TEXT.plannings["templates"].items()}
-        for index, template in enumerate(self.GAME.planning_templates):
-            self.templates_dict[f"custom_{index}"] = (
+            f"custom_{index}": (
                 template,
                 TEXT.plannings["custom"].replace("@", str(index + 1)),
                 get_template_text(template=template))
+            for index, template in enumerate(self.GAME.planning_templates)}
+        for template_id in get_unlocked_templates(GAME=self.GAME):
+            texts = TEXT.plannings["templates"][template_id]
+            self.templates_dict[template_id] = (template_id, texts["name"], texts["description"])
+        self.selected_template = next(iter(self.templates_dict))
 
         self.template_cards = {
             template_id: ChoiceCard(

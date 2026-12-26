@@ -91,6 +91,7 @@ from tools.plannings import (
     apply_template,
     get_available_activities,
     get_planning_from_template,
+    get_unlocked_templates,
     save_template
 )
 from test.test_game import (
@@ -802,6 +803,14 @@ class TestPlannings(unittest.TestCase):
         finish_dialog(GAME=game, dialog_code="simon_planning_board")
         self.assertIn("planning_templates", game.unlocked_modes)
         self.assertIn("templates", game.pending_tutorials)
+
+    def test_templates_wait_for_their_activities(self):
+        game = prepare_game()
+        self.assertIn("interview", get_unlocked_templates(GAME=game))
+        game.unlocked_activities.remove("interview")
+        self.assertEqual(
+            get_unlocked_templates(GAME=game),
+            [template for template in TEMPLATES_DICT if template != "interview"])
 
     def test_personal_template(self):
         game = prepare_game()
