@@ -58,11 +58,11 @@
         "effects": [
             [
                 "fatigue",
-                -0.3
+                -0.25
             ],
             [
                 "injury_risk",
-                -0.15
+                -0.2
             ]
         ],
         "category": "break",
@@ -72,7 +72,25 @@
         "effects": [
             [
                 "fatigue",
-                -0.35
+                -0.3
+            ],
+            [
+                "injury_risk",
+                -0.4
+            ]
+        ],
+        "category": "break",
+        "price": 5000
+    },
+    "reeducation_1": {
+        "effects": [
+            [
+                "injury",
+                "heal_one_trimester"
+            ],
+            [
+                "fatigue",
+                -0.45
             ],
             [
                 "injury_risk",
@@ -80,9 +98,11 @@
             ]
         ],
         "category": "break",
-        "price": 5000
+        "all_trimester": true,
+        "can_be_done_when_hurt": true,
+        "price": 3000
     },
-    "reeducation": {
+    "reeducation_2": {
         "effects": [
             [
                 "injury",
@@ -216,7 +236,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.35
+                -0.45
             ]
         ],
         "category": "break",
@@ -226,7 +246,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.6
+                -0.7
             ]
         ],
         "category": "break",

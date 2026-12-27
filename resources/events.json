@@ -454,7 +454,8 @@
                 "performed_activities": [
                     "massage",
                     "therapeutic_massage",
-                    "reeducation"
+                    "reeducation_1",
+                    "reeducation_2"
                 ],
                 "before_ending": true
             },

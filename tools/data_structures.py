@@ -257,7 +257,7 @@ ROOMS_EVOLUTION_DICT = load_json_file(PATH_ROOMS_DICT)
 
 NB_YEARS_BETWEEN_EDITION = 4
 # Activities performed by Diana in the massage room
-MASSAGES = ["massage", "therapeutic_massage", "reeducation"]
+MASSAGES = ["massage", "therapeutic_massage", "reeducation_1", "reeducation_2"]
 
 FACTOR_SPONSOR_REPUTATION = 45
 # To increase when the drawings change, since the portraits are saved on the phones
@@ -1288,7 +1288,9 @@ class Athlete():
         self.experience_factor = 1
 
         self.previous_planning = dict_to_load.get("previous_planning", [])
-        self.current_planning = dict_to_load.get("current_planning", [])
+        self.current_planning = [
+            "reeducation_2" if activity_id == "reeducation" else activity_id
+            for activity_id in dict_to_load.get("current_planning", [])]
         if len(self.current_planning) != NUMBER_ACTIVITIES_PER_TRIMESTER or any(
                 activity_id not in ACTIVITIES for activity_id in self.current_planning):
             self.current_planning = self.generate_default_planning()
@@ -2059,6 +2061,7 @@ class Game():
         self.first_sport = dict_to_load.get("first_sport", "")
         if self.first_sport == "":
             self.first_sport = self.generate_first_sport()
+        self.update_activities_rooms()
         if "hector_recruit" in self.seen_dialogs:
             # The first athlete of the old saves does not have any trait
             self.reveal_traits()
@@ -2156,6 +2159,19 @@ class Game():
                 if effect[0] == effect_id:
                     total_effect += effect[1]
         return total_effect
+
+    def update_activities_rooms(self) -> None:
+        """
+        Unlock the activities added to the rooms bought in the old saves, and forget the former ones.
+        """
+        for room_id, room in self.sports_complex.rooms_bought.items():
+            for level in range(1, room.current_level + 1):
+                for activity_id in ROOMS_EVOLUTION_DICT[room_id][str(level)].get(
+                        "unlocked_activities", []):
+                    if activity_id not in self.unlocked_activities:
+                        self.unlocked_activities.append(activity_id)
+        if "reeducation" in self.unlocked_activities:
+            self.unlocked_activities.remove("reeducation")
 
     def reveal_traits(self) -> list[Athlete]:
         """

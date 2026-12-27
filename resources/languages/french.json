@@ -180,7 +180,7 @@
         "fatigue": "Fatigue",
         "injury_evolution": "Risque de blessure : @% -> €%",
         "healing": "Accélère la guérison",
-        "healing_injury": "Guérit la blessure et arrête la perte de compétences",
+        "healing_injury": "Raccourcit l'absence et la perte de compétences",
         "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
         "research": "Recherche en cours",
         "rivals": "Niveau des rivaux",
@@ -600,9 +600,13 @@
             "name": "Massage Thérapeutique",
             "description": "Un massage qui fait plus que vous détendre : il vous aide à récupérer. C'est comme un petit miracle en plus d'un massage."
         },
-        "reeducation": {
-            "name": "Rééducation",
-            "description": "Quand la blessure ne veut pas partir, il est temps de faire appel à la rééducation. L'athlète guérit en un trimestre, et cesse de perdre des compétences. Un retour à la normale, pour un prix démesuré néanmoins ; la santé à tout prix, n'est-ce-pas ?"
+        "reeducation_1": {
+            "name": "Rééducation - Niv. 1",
+            "description": "Quelques exercices pour remettre le corps en route. L'absence dure un trimestre de moins, et l'athlète perd donc moins de compétences."
+        },
+        "reeducation_2": {
+            "name": "Rééducation - Niv. 2",
+            "description": "Quand la blessure ne veut pas partir, un programme complet s'impose. L'athlète guérit en un trimestre, et cesse de perdre des compétences. Un prix démesuré, mais la santé n'a pas de prix, n'est-ce pas ?"
         },
         "interview": {
             "name": "Interview",
@@ -954,7 +958,7 @@
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation guérit la blessure en un trimestre et arrête cette perte."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages bien davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. La cryothérapie, elle, enlève surtout la fatigue.\n\nLa rééducation raccourcit l'absence, et donc la perte de points."
         },
         "expansion": {
             "title": "Agrandissement",

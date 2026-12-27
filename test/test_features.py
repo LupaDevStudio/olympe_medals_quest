@@ -1067,7 +1067,7 @@ class TestPlannings(unittest.TestCase):
 
     def test_templates_of_the_hurt_athletes(self):
         game = prepare_game()
-        game.unlocked_activities += ["convalescence_1", "convalescence_2", "reeducation"]
+        game.unlocked_activities += ["convalescence_1", "convalescence_2", "reeducation_1", "reeducation_2"]
         fit, ill, long_ill, injured = game.team
         game.hurt_athlete(athlete=ill, health_type="illness", time_absent=1)
         game.hurt_athlete(athlete=long_ill, health_type="illness", time_absent=3)
@@ -1083,7 +1083,7 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(apply_template(GAME=game, list_athletes=list_athletes, template="care"), 3)
         self.assertEqual(ill.current_planning, ["vacation"] * 3)
         self.assertEqual(long_ill.current_planning, ["convalescence_2"] * 3)
-        self.assertEqual(injured.current_planning, ["reeducation"] * 3)
+        self.assertEqual(injured.current_planning, ["reeducation_2"] * 3)
 
         # The treatments are too expensive
         game.money = 100
@@ -1104,12 +1104,10 @@ class TestPlannings(unittest.TestCase):
         for previous, current in zip(list_gains, list_gains[1:]):
             self.assertLess(current[0], previous[0])
             self.assertLess(current[1], previous[1])
-        # The massage of one month is as restful as two months of holidays
-        self.assertLessEqual(list_gains[1][0], 2 * list_gains[0][0])
-        # The cryotherapy only treats the fatigue, but better than the massage of the same price
+        # The cryotherapy only treats the fatigue, but much better than the massage of the same price
         for massage, cryotherapy in (
                 ("massage", "cryotherapy_1"), ("therapeutic_massage", "cryotherapy_2")):
-            self.assertLess(get_gains(cryotherapy)[0], get_gains(massage)[0])
+            self.assertLess(get_gains(cryotherapy)[0], 1.5 * get_gains(massage)[0])
 
         # The user is warned when a part of the rest is lost
         athlete.current_planning = ["vacation"] * 3
@@ -1139,7 +1137,7 @@ class TestPlannings(unittest.TestCase):
         self.assertTrue(get_line("cryotherapy_1").endswith("11% -> 7%"), get_line("cryotherapy_1"))
         # The previous months of the planning are taken into account
         line = get_line("massage", position=2)
-        self.assertTrue(line.endswith("-> 1%") and "11%" not in line, line)
+        self.assertTrue(line.endswith("-> 0%") and "11%" not in line, line)
         # A decimal is displayed for the small variations, and nothing if the risk does not change
         athlete.fatigue, athlete.injury_risk = 0, 0.01
         self.assertIn("->", get_line("vacation"))
@@ -1164,7 +1162,23 @@ class TestPlannings(unittest.TestCase):
                 athlete.stats["charm"]["points"]))
 
         self.assertEqual(get_lost_points(treatment="vacation"), (9, 9, 0))
-        self.assertEqual(get_lost_points(treatment="reeducation"), (3, 3, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_1"), (6, 6, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_2"), (3, 3, 0))
+
+    def test_physiotherapy_of_the_old_saves(self):
+        data = prepare_game(year=12).export_dict()
+        for level, expected in ((1, []), (2, [1]), (3, [1, 2])):
+            data["unlocked_activities"] = ["massage"] + ["reeducation"] * (level == 3)
+            data["team"][0]["current_planning"] = ["reeducation"] * 3
+            game = Game(json.loads(json.dumps(data)))
+            game.sports_complex.rooms_bought["massage_room"] = Room(
+                {"id": "massage_room", "current_level": level})
+            game = Game(json.loads(json.dumps(game.export_dict())))
+            self.assertNotIn("reeducation", game.unlocked_activities)
+            self.assertEqual(
+                [index for index in (1, 2) if f"reeducation_{index}" in game.unlocked_activities],
+                expected)
+            self.assertEqual(game.team[0].current_planning, ["reeducation_2"] * 3)
 
     def test_hospital_is_often_useful(self):
         rd.seed(12)
@@ -1192,7 +1206,8 @@ class TestPlannings(unittest.TestCase):
 
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]
-        for activity_id in ["convalescence_1", "convalescence_2", "reeducation"]:
+        for activity_id in [
+                "convalescence_1", "convalescence_2", "reeducation_1", "reeducation_2"]:
             with self.subTest(activity_id=activity_id):
                 game = prepare_game()
                 athlete = game.team[0]

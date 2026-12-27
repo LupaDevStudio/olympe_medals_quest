@@ -527,8 +527,9 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         list_effects.append(TEXT.schedule[
             "healing_injury" if activity.healed_health_type == "injury" else "healing"])
 
-    # The fatigue can not be negative, so a better rest is sometimes useless
-    if "fatigue" in GAME.unlocked_modes and \
+    # The fatigue can not be negative, so a better rest is sometimes useless. The rest is not the
+    # purpose of the treatments
+    elif "fatigue" in GAME.unlocked_modes and \
             current_skills["fatigue"] + activity.get_gain_fatigue(athlete=athlete) < -MIN_REST_LOST:
         list_effects.append(TEXT.schedule["rest_lost"])
 
