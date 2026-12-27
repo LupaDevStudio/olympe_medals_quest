@@ -6616,6 +6616,176 @@
             "background": "fight_night"
         }
     ],
+    "olympe_all_gold": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil ! Ferme les yeux ! Avance ! Plus vite ! Et attention à la marche !",
+            "background": "corridor_office",
+            "music": "olympe"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Quelle mar... Aïe !",
+            "background": "corridor_office",
+            "shake": "medium"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "Voilà, tu peux regarder ! Le grand mur du pavillon !",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(De l'or en haut. De l'or en bas. Je cherche l'emplacement vide. Il y en a toujours eu un.)",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Il... il n'y en a plus.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Plus un seul ! La médaille d'or dans tous les sports du FIGHT ! Aucun pays n'avait jamais réussi cela ! Atlas a vérifié deux fois. Il a même retrouvé ses lunettes !",
+            "background": "medals",
+            "shake": "flash",
+            "sound": "journalists_camera"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "J'ai réécrit mon article trois fois. À chaque relecture, je croyais à une faute de frappe !",
+            "background": "medals"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "J'ai relu tout le règlement. Il ne prévoit absolument rien après cela. Nous avons terminé le FIGHT, Phil. Comme on termine un gâteau.",
+            "background": "medals"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Et moi, j'ai pus d'mur. Va falloir en gagner des plus p'tites.",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Mon cousin a téléphoné. Il voulait savoir si, par hasard, nous cherchions un nouveau ministre des Sports.",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Et qu'avez-vous répondu ?",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Que la place était prise. Et j'ai raccroché le premier.",
+            "background": "medals"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Et regarde, Phil ! Au milieu de tout cet or, il y a toujours ton vase qui penche ! C'est lui que les visiteurs prennent en photo !",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Justement, Phil. Pour gagner de la place, Simon a déplacé mon bureau. Et derrière, il y avait ceci.",
+            "background": "medals",
+            "music": "emotion"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "« Demande de subvention. Motif : boutique de poterie inondée. » C'est... c'est la mienne !",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "Tu l'as laissée tomber le jour de notre rencontre. Tu étais venu pour cela, et je ne t'ai pas laissé finir ta phrase.",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Aucune de mes phrases, Olympe. J'ai fini par m'y habituer.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Alors je l'ai tamponnée ! « ACCEPTÉE » ! Avec un tout petit peu de retard. Que vas-tu en faire ?",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Ma boutique est devenue une piscine. Ma sœur est devenue médecin. Et moi, je suis devenu entraîneur.)",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Gardez-la, Olympe. Pour la prochaine personne qui frappera à votre porte.",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Justement, Madame la Présidente, il y a quelqu'un ! Une fleuriste. Le vent a emporté le toit de sa serre, et elle voudrait savoir si...",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Une fleuriste ! Des bras solides ! Le grand air ! Mais c'est la meilleure des meill...",
+            "background": "medals",
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Olympe.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "... Hum. Approchez, Madame. Et finissez votre phrase, je vous écoute.",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Elle a écouté jusqu'au bout. Sans l'interrompre une seule fois. De toutes nos médailles, c'est peut-être celle dont je suis le plus fier.)",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil ! La fleuriste a son toit ! Et elle demande si, par hasard, nous ne chercherions pas une entraîneuse...",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Courez, Madame. Courez... Ou plutôt, non. Restez. Vous verrez.)",
+            "background": "medals"
+        }
+    ],
     "icarus_lawyer": [
         {
             "character": "icarus",

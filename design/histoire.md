@@ -98,6 +98,10 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 
 **Fin d'Olympe, « Rêver à deux »**. C'est la fin obtenue dans tous les autres cas. Olympe raconte son enfance à Stygia : refusée comme entraîneuse à treize puis à seize ans, elle est partie pour Elysia et en est devenue présidente. Elle demande à Phil s'il souhaite partager « d'autres rêves » avec elle. Il met un moment à comprendre, puis accepte. Elle a déjà les plans de leur maison : un atelier pour ses vases, et aucun escalier.
 
+## La vitrine complète
+
+Après la fin de l'histoire, si Elysia a gagné l'or dans **tous les sports**, Olympe emmène Phil devant le mur du pavillon : il n'y a plus un seul emplacement vide. Hector annonce à son cousin que la place de ministre est prise, et raccroche le premier. En déplaçant le bureau d'Olympe, Simon a retrouvé la demande de subvention que Phil avait laissée tomber le jour de leur rencontre. Elle est enfin acceptée, mais Phil la garde pour la prochaine personne qui frappera à la porte. C'est une fleuriste au toit envolé. Olympe manque de l'embaucher, puis la laisse finir sa phrase.
+
 ## Les scènes facultatives
 
 - **Les potions de Diane** : revigorantes, insipides ou toxiques pour toute l'équipe.

@@ -983,6 +983,10 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = any(
                 SPORTS[medal.sport_id].category == value[0] and medal.type_medal in value[1]
                 for medal in GAME.medals)
+        elif key == "gold_all_sports":
+            gold_sports = {
+                medal.sport_id for medal in GAME.medals if medal.type_medal == "gold"}
+            is_satisfied = (gold_sports >= set(SPORTS)) == value
         elif key == "min_number_sports_category":
             is_satisfied = sum(
                 SPORTS[sport_id].category == value[0]

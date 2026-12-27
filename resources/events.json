@@ -807,6 +807,16 @@
             },
             "effects": {}
         },
+        "olympe_all_gold": {
+            "year": 8,
+            "trimester": 4,
+            "order": 1,
+            "conditions": {
+                "gold_all_sports": true,
+                "before_ending": false
+            },
+            "effects": {}
+        },
         "midas_defeat": {
             "year": 8,
             "trimester": 4,
