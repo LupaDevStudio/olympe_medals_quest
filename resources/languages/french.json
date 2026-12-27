@@ -199,7 +199,7 @@
         "available_in": "Indisponible"
     },
     "recruit": {
-        "costs": "Recrutement : [PRICE] $  -  Salaire : [SALARY] $",
+        "salary": "Salaire : [SALARY] $ par trimestre",
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",

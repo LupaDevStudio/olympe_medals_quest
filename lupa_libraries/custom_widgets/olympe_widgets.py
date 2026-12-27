@@ -923,8 +923,7 @@ class RecruitCard(RelativeLayout):
                     information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
                     "  -  " + TEXT.traits[self.athlete.trait]["name"] +
                     ("  -  " + self.potential_text if self.potential_text != "" else "") + "\n" +
-                    TEXT.recruit["costs"].replace(
-                        "[PRICE]", TEXT.format_number(self.athlete.recruit_price)).replace(
+                    TEXT.recruit["salary"].replace(
                         "[SALARY]", TEXT.format_number(self.athlete.salary)),
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
