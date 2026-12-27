@@ -297,6 +297,9 @@ class SportsComplexScreen(OlympeScreen):
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
 
+        # Someone may be waiting in the new room
+        self.launch_immediate_dialog()
+
     def open_expansion_popup(self) -> None:
         self.create_message_popup(
             title=TEXT.sports_complex["sports_complex"],

@@ -78,6 +78,7 @@ from tools.navigation import (
     get_tasks
 )
 from tools.olympe import (
+    add_immediate_notifications,
     finish_dialog,
     generate_and_add_first_athlete,
     generate_athlete,
@@ -485,6 +486,27 @@ class TestStory(unittest.TestCase):
             {"id": "secret_affairs_room", "current_level": 1})
         update_notifications(GAME=game)
         self.assertIn("ariane_secret_room_built", game.notifications_list)
+
+    def test_dialog_of_a_room_begins_when_it_is_bought(self):
+        game = prepare_game(year=8)
+        game.notifications_list = ["hector_fire"]
+        self.assertNotIn("theresa_canteen", add_immediate_notifications(GAME=game))
+        game.sports_complex.rooms_bought["canteen"] = Room({"id": "canteen", "current_level": 1})
+        self.assertIn("theresa_canteen", add_immediate_notifications(GAME=game))
+        # The other dialogs are kept, and the new one is only added once
+        self.assertEqual(game.notifications_list[0], "hector_fire")
+        self.assertEqual(add_immediate_notifications(GAME=game), [])
+        finish_dialog(GAME=game, dialog_code="theresa_canteen")
+        self.assertEqual(add_immediate_notifications(GAME=game), [])
+        self.assertIn("theresa", game.unlocked_characters)
+
+    def test_immediate_dialogs_respect_the_dates_of_the_story(self):
+        game = prepare_game(year=11)
+        game.sports_complex.rooms_bought["conference_room"] = Room(
+            {"id": "conference_room", "current_level": 1})
+        self.assertNotIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
+        game.year = 13
+        self.assertIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
 
     def test_first_massage(self):
         game = prepare_game(year=11)

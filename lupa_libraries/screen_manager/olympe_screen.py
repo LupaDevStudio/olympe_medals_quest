@@ -69,6 +69,7 @@ from tools.navigation import (
     get_navigation_menus,
     is_menu_unlocked
 )
+from tools.olympe import add_immediate_notifications
 
 #################
 ### Constants ###
@@ -253,6 +254,27 @@ class OlympeScreen(ImprovedScreen):
     def go_to_menu(self, screen_name: str) -> None:
         if screen_name != self.name:
             self.go_to_next_screen(screen_name=screen_name)
+
+    def launch_immediate_dialog(self) -> None:
+        """
+        Launch the dialog caused by the last action of the user, before coming back here.
+
+        If there are several ones, the others are available on the main screen.
+        """
+        list_dialogs = add_immediate_notifications(GAME=self.GAME)
+        if list_dialogs == []:
+            return
+        USER_DATA.save_changes()
+        dialog_id = list_dialogs[0]
+        self.go_to_next_screen(
+            screen_name="dialog",
+            next_dict_kwargs={
+                "dialog_code": dialog_id,
+                "name_athlete": self.GAME.notifications_data.get(
+                    dialog_id, {}).get("name_athlete", ""),
+                "next_screen": self.name,
+                "next_dict_kwargs": {}
+            })
 
     def press_back(self) -> bool:
         """

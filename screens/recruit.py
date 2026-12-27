@@ -189,3 +189,5 @@ class RecruitScreen(OlympeScreen):
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
         self.reload_language()
+
+        self.launch_immediate_dialog()

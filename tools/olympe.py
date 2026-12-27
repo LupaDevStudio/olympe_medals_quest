@@ -1008,6 +1008,14 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
             GAME.team, key=lambda athlete: (not athlete.is_hurt, athlete.fatigue))
     return GAME.get_first_athlete()
 
+def is_story_event_possible(GAME: Game, event_id: str) -> bool:
+    """
+    Check that an event of the story has not been seen yet, and that its date is reached.
+    """
+    event_dict = EVENTS_DICT["story"][event_id]
+    return event_id not in GAME.seen_dialogs and "year" in event_dict and \
+        (GAME.year, GAME.trimester) >= (event_dict["year"], event_dict["trimester"])
+
 def update_notifications(GAME: Game) -> None:
     """
     Choose the events that occur during the current trimester.
@@ -1022,9 +1030,7 @@ def update_notifications(GAME: Game) -> None:
     ### For story events ###
 
     for event_id, event_dict in EVENTS_DICT["story"].items():
-        if event_id in GAME.seen_dialogs or "year" not in event_dict:
-            continue
-        if (GAME.year, GAME.trimester) < (event_dict["year"], event_dict["trimester"]):
+        if not is_story_event_possible(GAME=GAME, event_id=event_id):
             continue
         # Some events are the direct continuation of another one of the same trimester
         conditions = event_dict.get("conditions", {}).copy()
@@ -1071,13 +1077,44 @@ def update_notifications(GAME: Game) -> None:
     GAME.notifications_list = [event_id for _, event_id in list_events]
     GAME.notifications_data = {}
     for event_id in GAME.notifications_list:
-        mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
-        athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
-        if athlete is not None:
-            GAME.notifications_data[event_id] = {
-                "athlete_id": athlete.id,
-                "name_athlete": athlete.full_name
-            }
+        choose_notification_data(GAME=GAME, event_id=event_id)
+
+def choose_notification_data(GAME: Game, event_id: str) -> None:
+    """
+    Save the athlete concerned by an event, if there is one.
+    """
+    mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
+    athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
+    if athlete is not None:
+        GAME.notifications_data[event_id] = {
+            "athlete_id": athlete.id,
+            "name_athlete": athlete.full_name
+        }
+
+def add_immediate_notifications(GAME: Game) -> list[str]:
+    """
+    Add the events caused by a decision of the user, without waiting for the next trimester.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    list[str]
+        Ids of the new events.
+    """
+    list_events = [
+        event_id for event_id, event_dict in EVENTS_DICT["story"].items()
+        if event_dict.get("immediate", False) and
+        event_id not in GAME.notifications_list and
+        is_story_event_possible(GAME=GAME, event_id=event_id) and
+        check_event_conditions(GAME=GAME, conditions=event_dict.get("conditions", {}))]
+    GAME.notifications_list += list_events
+    for event_id in list_events:
+        choose_notification_data(GAME=GAME, event_id=event_id)
+    return list_events
 
 def add_new_elements(list_to_update: list, new_elements: list) -> None:
     for element in new_elements:
