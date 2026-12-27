@@ -180,6 +180,7 @@
         "fatigue": "Fatigue",
         "injury_risk": "Injury risk",
         "healing": "Speeds up recovery",
+        "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
         "research": "Current research",
         "rivals": "Level of the rivals",
         "three_times": "All 3 months",
@@ -948,7 +949,7 @@
         },
         "injury": {
             "title": "Injuries",
-            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field and makes them lose skills.\n\nMassages reduce this risk, and physiotherapy speeds up recovery."
+            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field and makes them lose skills.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy speeds up recovery."
         },
         "expansion": {
             "title": "Expansion",

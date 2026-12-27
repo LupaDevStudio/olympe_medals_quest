@@ -58,7 +58,11 @@
         "effects": [
             [
                 "fatigue",
-                -0.2
+                -0.3
+            ],
+            [
+                "injury_risk",
+                -0.15
             ]
         ],
         "category": "break",
@@ -68,11 +72,11 @@
         "effects": [
             [
                 "fatigue",
-                -0.2
+                -0.35
             ],
             [
                 "injury_risk",
-                -0.2
+                -0.3
             ]
         ],
         "category": "break",
@@ -212,7 +216,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.2
+                -0.35
             ]
         ],
         "category": "break",
@@ -222,7 +226,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.4
+                -0.6
             ]
         ],
         "category": "break",
@@ -232,7 +236,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.8
+                -1
             ]
         ],
         "category": "break",

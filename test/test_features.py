@@ -88,6 +88,7 @@ from tools.olympe import (
     add_immediate_notifications,
     finish_dialog,
     generate_and_add_first_athlete,
+    get_activity_effects_text,
     generate_rival,
     generate_athlete,
     get_potential_text,
@@ -1036,6 +1037,36 @@ class TestPlannings(unittest.TestCase):
         game.money = 100
         apply_template(GAME=game, list_athletes=list_athletes, template="care")
         self.assertEqual(injured.current_planning, ["vacation"] * 3)
+
+    def test_massages_are_more_efficient_than_holidays(self):
+        game = prepare_game()
+        game.unlocked_modes = list({*game.unlocked_modes, "fatigue", "injury"})
+        athlete = game.team[0]
+        athlete.trait = ""
+
+        def get_gains(activity_id: str) -> tuple[float, float]:
+            activity = ACTIVITIES[activity_id]
+            return activity.get_gain_fatigue(athlete), activity.get_gain_injury_risk(athlete)
+
+        list_gains = [get_gains(key) for key in ("vacation", "massage", "therapeutic_massage")]
+        for previous, current in zip(list_gains, list_gains[1:]):
+            self.assertLess(current[0], previous[0])
+            self.assertLess(current[1], previous[1])
+        # The massage of one month is as restful as two months of holidays
+        self.assertLessEqual(list_gains[1][0], 2 * list_gains[0][0])
+        # The cryotherapy only treats the fatigue, but better than the massage of the same price
+        for massage, cryotherapy in (
+                ("massage", "cryotherapy_1"), ("therapeutic_massage", "cryotherapy_2")):
+            self.assertLess(get_gains(cryotherapy)[0], get_gains(massage)[0])
+
+        # The user is warned when a part of the rest is lost
+        athlete.current_planning = ["vacation"] * 3
+        for fatigue, is_lost in ((0.5, False), (0.1, True)):
+            athlete.fatigue = fatigue
+            text = get_activity_effects_text(
+                GAME=game, athlete=athlete, activity=ACTIVITIES["massage"],
+                activity_pos_in_planning=0)
+            self.assertEqual(TEXT.schedule["rest_lost"] in text, is_lost)
 
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]

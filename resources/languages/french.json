@@ -180,6 +180,7 @@
         "fatigue": "Fatigue",
         "injury_risk": "Risque de blessure",
         "healing": "Accélère la guérison",
+        "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
         "research": "Recherche en cours",
         "rivals": "Niveau des rivaux",
         "three_times": "Les 3 mois",
@@ -948,7 +949,7 @@
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains et lui fait perdre des compétences.\n\nLes massages diminuent ce risque, et la rééducation accélère la guérison."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains et lui fait perdre des compétences.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation accélère la guérison."
         },
         "expansion": {
             "title": "Agrandissement",

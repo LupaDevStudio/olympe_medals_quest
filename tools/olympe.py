@@ -110,6 +110,8 @@ FIRST_PERFORMERS = {
 }
 # The first donations of Olympe depend on it: the coffers must be empty after two trimesters
 SALARY_FIRST_ATHLETE = 1200
+# Part of the reduction of the fatigue which is useless, from which the user is warned
+MIN_REST_LOST = 0.005
 # Limit of the raise of an athlete each year, the rest being asked the next year
 MAX_YEARLY_RAISE = 0.5
 # Events of the report about the competitions
@@ -486,6 +488,11 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
 
     if activity.healed_health_type is not None:
         list_effects.append(TEXT.schedule["healing"])
+
+    # The fatigue can not be negative, so a better rest is sometimes useless
+    if "fatigue" in GAME.unlocked_modes and \
+            current_skills["fatigue"] + activity.get_gain_fatigue(athlete=athlete) < -MIN_REST_LOST:
+        list_effects.append(TEXT.schedule["rest_lost"])
 
     return "\n".join(list_effects)
 
