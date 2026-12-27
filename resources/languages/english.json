@@ -946,7 +946,7 @@
         },
         "illness": {
             "title": "Illnesses",
-            "text": "An ill athlete can no longer train for one or more quarters. Holidays give them rest, and convalescence in hospital speeds up their recovery."
+            "text": "An ill athlete can no longer train for one or more quarters. Holidays give them rest. Convalescence in hospital is just as restful, and speeds up their recovery."
         },
         "injury": {
             "title": "Injuries",

@@ -19,6 +19,14 @@
             [
                 "illness",
                 "heal_one_trimester"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",
@@ -31,6 +39,14 @@
             [
                 "illness",
                 "heal_all"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",
@@ -67,6 +83,14 @@
             [
                 "injury",
                 "heal_all"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",

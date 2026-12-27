@@ -35,6 +35,7 @@ from tools.data_structures import (
     Game,
     Medal,
     Room,
+    ACTIVITIES,
     SPORTS,
     TRAITS
 )
@@ -954,6 +955,25 @@ class TestPlannings(unittest.TestCase):
         game.money = 100
         apply_template(GAME=game, list_athletes=list_athletes, template="care")
         self.assertEqual(injured.current_planning, ["vacation"] * 3)
+
+    def test_treatments_are_as_restful_as_holidays(self):
+        holidays = ACTIVITIES["vacation"]
+        for activity_id in ["convalescence_1", "convalescence_2", "reeducation"]:
+            with self.subTest(activity_id=activity_id):
+                game = prepare_game()
+                athlete = game.team[0]
+                activity = ACTIVITIES[activity_id]
+                game.hurt_athlete(
+                    athlete=athlete, health_type=activity.healed_health_type, time_absent=3)
+                self.assertLessEqual(
+                    activity.get_gain_fatigue(athlete),
+                    3 * holidays.get_gain_fatigue(athlete) + 1e-9)
+                self.assertLessEqual(
+                    activity.get_gain_injury_risk(athlete),
+                    3 * holidays.get_gain_injury_risk(athlete) + 1e-9)
+                athlete.fatigue = 0.8
+                activity.apply_activity(athlete=athlete, game=game)
+                self.assertAlmostEqual(athlete.fatigue, 0.35)
 
     def test_personal_template(self):
         game = prepare_game()

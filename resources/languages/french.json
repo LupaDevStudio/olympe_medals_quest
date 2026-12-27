@@ -946,7 +946,7 @@
         },
         "illness": {
             "title": "Maladies",
-            "text": "Un athlète malade ne peut plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent, et la convalescence à l'hôpital accélère sa guérison."
+            "text": "Un athlète malade ne peut plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent. La convalescence à l'hôpital le repose tout autant, et accélère sa guérison."
         },
         "injury": {
             "title": "Blessures",
