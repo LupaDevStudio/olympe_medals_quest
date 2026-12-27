@@ -180,6 +180,7 @@
         "fatigue": "Fatigue",
         "injury_risk": "Injury risk",
         "healing": "Speeds up recovery",
+        "healing_injury": "Heals the injury and stops the loss of skills",
         "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
         "research": "Current research",
         "rivals": "Level of the rivals",
@@ -601,7 +602,7 @@
         },
         "reeducation": {
             "name": "Physiotherapy",
-            "description": "When the injury won't go away, it's time to call in the physiotherapist. A return to normal, albeit at an outrageous price; health at all costs, right?"
+            "description": "When the injury won't go away, it's time to call in the physiotherapist. The athlete heals in one quarter, and stops losing skills. A return to normal, albeit at an outrageous price; health at all costs, right?"
         },
         "interview": {
             "name": "Interview",
@@ -953,7 +954,7 @@
         },
         "injury": {
             "title": "Injuries",
-            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field, and makes them lose a little strength, speed, technique and precision.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy speeds up recovery."
+            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field. For each quarter of absence, they lose 3 points in all their sports and in all their skills, except charm.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy heals the injury in one quarter and stops this loss."
         },
         "expansion": {
             "title": "Expansion",
@@ -1073,7 +1074,8 @@
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
         "first_sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]!",
         "illness": "[NAME] is ill ([HEALTH]). Expected duration, in quarters: [TIME].",
-        "injury": "[NAME] got injured ([HEALTH]) and loses a little strength, speed, technique and precision. Expected duration, in quarters: [TIME].",
+        "injury": "[NAME] got injured ([HEALTH]) and loses [POINTS] points in their sports and skills, except charm. Expected duration, in quarters: [TIME].",
+        "injury_goes_on": "The injury of [NAME] makes them lose [POINTS] more points in their sports and skills.",
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",

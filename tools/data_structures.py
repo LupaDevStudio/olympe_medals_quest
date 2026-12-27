@@ -206,8 +206,8 @@ INJURIES_DICT = {
 BASE_PROBABILITY_ILLNESS = 0.025
 FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
-# Points lost in the physical stats for each trimester of absence
-POINTS_LOST_INJURY = 1
+# Points lost in all the skills except the charm, for each trimester of absence
+POINTS_LOST_INJURY = 3
 
 DEFAULT_HEALTH_DICT = {
     "is_hurt": False,
@@ -1441,6 +1441,16 @@ class Athlete():
             self.current_planning = self.previous_planning
         self.previous_planning = []
 
+    def lose_points_injury(self) -> None:
+        """
+        Reduce the stats and the sports of the athlete, for one trimester of absence.
+        """
+        for stat in self.stats:
+            if stat != CHARM:
+                self.add_points_stat(stat, -POINTS_LOST_INJURY)
+        for sport_id in self.sports:
+            self.add_points_sport(sport_id, -POINTS_LOST_INJURY)
+
     def reduce_time_absent(self) -> None:
         if self.is_hurt:
             self.health["time_absent"] -= 1
@@ -2498,6 +2508,10 @@ class Game():
         # Update the stats of the athletes according to their health
         for athlete in self.team:
             athlete.update_trimester_performance()
+            if athlete.is_injured:
+                athlete.lose_points_injury()
+                self.add_to_report(
+                    "injury_goes_on", NAME=athlete.full_name, POINTS=POINTS_LOST_INJURY)
         self.update_health_athletes()
         self.experience_bonus = 0
         self.update_athletes_bonus()
@@ -2614,18 +2628,17 @@ class Game():
 
         athlete.make_unavailable(
             type_injury=type_injury, time_absent=time_absent)
-        # The injuries reduce the physical abilities, contrary to the illnesses
+        # The injuries reduce the skills, contrary to the illnesses. The points of the next trimesters
+        # are lost later, only if the athlete is not healed
         if health_type == INJURY:
-            for stat in athlete.stats:
-                if stat != CHARM:
-                    athlete.add_points_stat(
-                        stat, -POINTS_LOST_INJURY * time_absent)
+            athlete.lose_points_injury()
 
         self.add_to_report(
             health_type,
             NAME=athlete.full_name,
             HEALTH=type_injury,
-            TIME=time_absent)
+            TIME=time_absent,
+            POINTS=POINTS_LOST_INJURY)
 
     def handle_unpaid_athletes(self) -> None:
         """

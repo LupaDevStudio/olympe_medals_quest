@@ -1120,6 +1120,26 @@ class TestPlannings(unittest.TestCase):
                 activity_pos_in_planning=0)
             self.assertEqual(TEXT.schedule["rest_lost"] in text, is_lost)
 
+    def test_physiotherapy_saves_points(self):
+        def get_lost_points(treatment: str) -> tuple[float, float, float]:
+            game = prepare_game(number_athletes=1, year=12)
+            game.unlocked_modes = []
+            athlete = game.team[0]
+            sport_id = next(iter(athlete.sports))
+            athlete.sports[sport_id]["points"] = 40
+            for stat in athlete.stats:
+                athlete.stats[stat]["points"] = 40
+            game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=3)
+            while athlete.is_hurt:
+                athlete.current_planning = [treatment] * 3
+                game.go_to_next_trimester()
+            return tuple(round(40 - points) for points in (
+                athlete.sports[sport_id]["points"], athlete.stats["strength"]["points"],
+                athlete.stats["charm"]["points"]))
+
+        self.assertEqual(get_lost_points(treatment="vacation"), (9, 9, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation"), (3, 3, 0))
+
     def test_hospital_is_often_useful(self):
         rd.seed(12)
         game = prepare_game()

@@ -487,7 +487,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     add_effect(TEXT.schedule["research"], round(100*research_progress), "%")
 
     if activity.healed_health_type is not None:
-        list_effects.append(TEXT.schedule["healing"])
+        list_effects.append(TEXT.schedule[
+            "healing_injury" if activity.healed_health_type == "injury" else "healing"])
 
     # The fatigue can not be negative, so a better rest is sometimes useless
     if "fatigue" in GAME.unlocked_modes and \
