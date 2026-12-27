@@ -56,12 +56,13 @@ from tools.olympe import (
     launch_new_phase
 )
 from tools.plannings import (
+    GROUPS,
     apply_template,
     get_athletes_from_group,
+    get_group_templates,
     get_gain_from_planning,
     get_planning_from_template,
     get_template_text,
-    get_unlocked_templates
 )
 
 #################
@@ -183,51 +184,64 @@ class PlanificationScreen(OlympeScreen):
         """
         Give the same type of planning to several athletes in one time.
         """
-        self.selected_group = "all"
-
-        # Templates saved by the user, then the ones of the game
-        self.templates_dict = {
-            f"custom_{index}": (
-                template,
-                TEXT.plannings["custom"].replace("@", str(index + 1)),
-                get_template_text(template=template))
-            for index, template in enumerate(self.GAME.planning_templates)}
-        for template_id in get_unlocked_templates(GAME=self.GAME):
-            texts = TEXT.plannings["templates"][template_id]
-            self.templates_dict[template_id] = (template_id, texts["name"], texts["description"])
-        self.selected_template = next(iter(self.templates_dict))
-
-        self.template_cards = {
-            template_id: ChoiceCard(
-                font_ratio=self.font_ratio,
-                title=name,
-                subtitle=description,
-                is_selected=template_id == self.selected_template,
-                release_function=partial(self.select_template, template_id))
-            for template_id, (_, name, description) in self.templates_dict.items()}
+        # Begin with a group which contains athletes
+        self.selected_group = next(
+            (group for group in GROUPS if get_athletes_from_group(GAME=self.GAME, group=group)),
+            GROUPS[0])
+        self.template_cards = {}
         self.preview_label = AutoLabel(font_ratio=self.font_ratio, color=COLORS.gold)
 
-        self.create_content_popup(
+        self.templates_popup = self.create_content_popup(
             title=TEXT.plannings["title"],
             list_widgets=[
                 AutoLabel(text=TEXT.plannings["group"], font_ratio=self.font_ratio),
                 SegmentedControl(
                     font_ratio=self.font_ratio,
                     font_size_buttons=FONTS_SIZES.small_label,
-                    options=list(TEXT.plannings["groups"].items()),
+                    options=[(group, TEXT.plannings["groups"][group]) for group in GROUPS],
                     selected_id=self.selected_group,
                     select_function=self.select_group),
                 self.preview_label,
-                AutoLabel(text=TEXT.plannings["template"], font_ratio=self.font_ratio),
-                *self.template_cards.values()],
+                AutoLabel(text=TEXT.plannings["template"], font_ratio=self.font_ratio)],
             cancel_button_text=TEXT.general["cancel"],
             confirm_button_text=TEXT.plannings["apply"],
             confirm_function=self.apply_selected_template)
-        self.update_preview()
+        self.select_group(self.selected_group)
+
+    def fill_template_cards(self) -> None:
+        """
+        Display the templates that the selected group can follow.
+        """
+        content_layout = self.templates_popup.ids.content_layout
+        for template_card in self.template_cards.values():
+            content_layout.remove_widget(template_card)
+
+        self.templates_dict = {}
+        for template in get_group_templates(GAME=self.GAME, group=self.selected_group):
+            if isinstance(template, str):
+                texts = TEXT.plannings["templates"][template]
+                self.templates_dict[template] = (template, texts["name"], texts["description"])
+            else:
+                index = self.GAME.planning_templates.index(template)
+                self.templates_dict[f"custom_{index}"] = (
+                    template,
+                    TEXT.plannings["custom"].replace("@", str(index + 1)),
+                    get_template_text(template=template))
+
+        self.template_cards = {
+            template_id: ChoiceCard(
+                font_ratio=self.font_ratio,
+                title=name,
+                subtitle=description,
+                release_function=partial(self.select_template, template_id))
+            for template_id, (_, name, description) in self.templates_dict.items()}
+        for template_card in self.template_cards.values():
+            content_layout.add_widget(template_card)
 
     def select_group(self, group: str) -> None:
         self.selected_group = group
-        self.update_preview()
+        self.fill_template_cards()
+        self.select_template(next(iter(self.templates_dict)))
 
     def select_template(self, template_id: str) -> None:
         self.selected_template = template_id
@@ -246,6 +260,8 @@ class PlanificationScreen(OlympeScreen):
             for athlete in get_athletes_from_group(GAME=self.GAME, group=self.selected_group)]
         list_plannings = [
             (athlete, planning) for athlete, planning in list_plannings if planning is not None]
+        # Nothing to do for an empty group
+        self.templates_popup.can_confirm = list_plannings != []
         gain = sum(
             get_gain_from_planning(athlete=athlete, planning=planning)
             for athlete, planning in list_plannings)

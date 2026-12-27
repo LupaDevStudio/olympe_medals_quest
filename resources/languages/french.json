@@ -1288,9 +1288,9 @@
         "save_text": "Ce planning est enregistré : vous pourrez le donner à d'autres athlètes depuis la planification. Les entraînements s'adapteront au sport de chacun.",
         "already_saved": "Ce planning est déjà enregistré, ou ne peut pas convenir à d'autres athlètes.",
         "groups": {
-            "all": "Toute l'équipe",
-            "fit": "Athlètes en forme",
-            "tired": "Athlètes fatigués"
+            "fit": "En forme",
+            "tired": "Fatigués",
+            "hurt": "Malades ou blessés"
         },
         "templates": {
             "sport": {
@@ -1316,6 +1316,10 @@
             "rest": {
                 "name": "Repos",
                 "description": "Trois périodes de congés"
+            },
+            "care": {
+                "name": "Soins",
+                "description": "Le traitement adapté à chacun, ou des congés s'il est inutile ou trop cher"
             }
         },
         "main_sport": "Sport principal"

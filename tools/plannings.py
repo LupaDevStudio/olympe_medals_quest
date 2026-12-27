@@ -46,11 +46,18 @@ TEMPLATES_DICT: dict[str, list[str]] = {
     "interview": ["interview", "interview", "vacation"],
     "rest": ["vacation", "vacation", "vacation"]
 }
+# Template choosing the best treatment for the ill and injured athletes, and the ones they can follow
+CARE_TEMPLATE = "care"
+TEMPLATES_HURT = [CARE_TEMPLATE, "rest"]
+# Order of the groups in the popup
+GROUPS = ["fit", "tired", "hurt"]
 # The other elements of the templates are the ids of activities
 GENERIC_ACTIVITIES = ["sport", "skill", "job"]
 MAX_PLANNING_TEMPLATES = 3
 # Part of the money that the team can spend for the activities chosen automatically
 RATIO_MONEY_ACTIVITIES = 0.25
+# Part of the money that can be spent for the treatment of each athlete
+RATIO_MONEY_CARE = 0.25
 
 #################
 ### Functions ###
@@ -154,6 +161,57 @@ def get_unlocked_templates(GAME: Game) -> list[str]:
                for type_activity in list_types)]
 
 
+def get_group_templates(GAME: Game, group: Literal["fit", "tired", "hurt"]) -> list[str | list[str]]:
+    """
+    Get the templates that can be given to a group, beginning with the ones saved by the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    group : Literal["fit", "tired", "hurt"]
+        Group of athletes.
+
+    Returns
+    -------
+    list[str | list[str]]
+        Generic activities saved by the user, and ids of the templates of the game.
+    """
+    if group != "hurt":
+        return GAME.planning_templates + get_unlocked_templates(GAME=GAME)
+    # The trainings saved by the user are impossible for these athletes
+    list_athletes = get_athletes_from_group(GAME=GAME, group=group)
+    custom_templates = [
+        template for template in GAME.planning_templates
+        if any(get_planning_from_template(GAME=GAME, athlete=athlete, template=template)
+               for athlete in list_athletes)]
+    return custom_templates + [
+        template_id for template_id in TEMPLATES_HURT
+        if (template_id in get_unlocked_templates(GAME=GAME) if template_id != CARE_TEMPLATE
+            else any(ACTIVITIES[activity_id].healed_health_type is not None
+                     for activity_id in GAME.unlocked_activities if activity_id in ACTIVITIES))]
+
+
+def get_care_planning(GAME: Game, athlete: Athlete) -> list[str] | None:
+    """
+    Choose the best treatment that the team can afford, or some rest if nothing is useful.
+    """
+    time_absent = athlete.health["time_absent"]
+    max_price = max(GAME.money, 0) * RATIO_MONEY_CARE
+    treatments = [
+        activity for activity in get_available_activities(GAME=GAME, athlete=athlete)
+        if activity.healed_health_type is not None and activity.price <= max_price]
+
+    # The athlete is already available next trimester without any treatment
+    if time_absent <= 1 or treatments == []:
+        return get_planning_from_template(GAME=GAME, athlete=athlete, template="rest")
+
+    # The cheapest treatment is enough for the short absences
+    choose = min if time_absent == 2 else max
+    treatment = choose(treatments, key=lambda activity: activity.price)
+    return [treatment.id] * NUMBER_ACTIVITIES_PER_TRIMESTER
+
+
 def get_planning_from_template(GAME: Game, athlete: Athlete, template: str | list[str]) -> list[str] | None:
     """
     Adapt a template to an athlete.
@@ -172,6 +230,9 @@ def get_planning_from_template(GAME: Game, athlete: Athlete, template: str | lis
     list[str] | None
         Planning, None if the athlete can not follow it.
     """
+    if template == CARE_TEMPLATE:
+        return get_care_planning(GAME=GAME, athlete=athlete)
+
     if isinstance(template, str):
         planning = [
             choose_activity(
@@ -221,14 +282,12 @@ def apply_template(GAME: Game, list_athletes: list[Athlete], template: str | lis
     return number_athletes
 
 
-def get_athletes_from_group(GAME: Game, group: Literal["all", "fit", "tired"]) -> list[Athlete]:
+def get_athletes_from_group(GAME: Game, group: Literal["fit", "tired", "hurt"]) -> list[Athlete]:
     """
-    Get the athletes concerned by a group of the planning popup, without the unavailable ones.
+    Get the athletes concerned by a group of the planning popup.
     """
-    return [
-        athlete for athlete in GAME.team
-        if not athlete.is_hurt and (
-            group == "all" or (athlete.mood == "tired") == (group == "tired"))]
+    mood = "normal" if group == "fit" else group
+    return [athlete for athlete in GAME.team if athlete.mood == mood]
 
 
 def get_gain_from_planning(athlete: Athlete, planning: list[str]) -> int:

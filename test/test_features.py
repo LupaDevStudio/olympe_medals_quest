@@ -91,7 +91,9 @@ from tools.olympe import (
 from tools.plannings import (
     TEMPLATES_DICT,
     apply_template,
+    get_athletes_from_group,
     get_available_activities,
+    get_group_templates,
     get_planning_from_template,
     get_unlocked_templates,
     save_template
@@ -868,6 +870,31 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(
             get_unlocked_templates(GAME=game),
             [template for template in TEMPLATES_DICT if template != "interview"])
+
+    def test_templates_of_the_hurt_athletes(self):
+        game = prepare_game()
+        game.unlocked_activities += ["convalescence_1", "convalescence_2", "reeducation"]
+        fit, ill, long_ill, injured = game.team
+        game.hurt_athlete(athlete=ill, health_type="illness", time_absent=1)
+        game.hurt_athlete(athlete=long_ill, health_type="illness", time_absent=3)
+        game.hurt_athlete(athlete=injured, health_type="injury", time_absent=3)
+        game.planning_templates = [["basic_job"] * 3, ["vacation"] * 3]
+        self.assertEqual(get_athletes_from_group(GAME=game, group="fit"), [fit])
+
+        list_athletes = get_athletes_from_group(GAME=game, group="hurt")
+        self.assertEqual(list_athletes, [ill, long_ill, injured])
+        # Only the activities that they are able to do
+        self.assertEqual(
+            get_group_templates(GAME=game, group="hurt"), [["vacation"] * 3, "care", "rest"])
+        self.assertEqual(apply_template(GAME=game, list_athletes=list_athletes, template="care"), 3)
+        self.assertEqual(ill.current_planning, ["vacation"] * 3)
+        self.assertEqual(long_ill.current_planning, ["convalescence_2"] * 3)
+        self.assertEqual(injured.current_planning, ["reeducation"] * 3)
+
+        # The treatments are too expensive
+        game.money = 100
+        apply_template(GAME=game, list_athletes=list_athletes, template="care")
+        self.assertEqual(injured.current_planning, ["vacation"] * 3)
 
     def test_personal_template(self):
         game = prepare_game()

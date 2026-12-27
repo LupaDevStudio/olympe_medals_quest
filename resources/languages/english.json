@@ -1288,9 +1288,9 @@
         "save_text": "This schedule is saved: you can give it to other athletes from the planning screen. The trainings will adapt to the sport of each athlete.",
         "already_saved": "This schedule is already saved, or cannot suit other athletes.",
         "groups": {
-            "all": "Whole team",
-            "fit": "Fit athletes",
-            "tired": "Tired athletes"
+            "fit": "Fit",
+            "tired": "Tired",
+            "hurt": "Ill or injured"
         },
         "templates": {
             "sport": {
@@ -1316,6 +1316,10 @@
             "rest": {
                 "name": "Rest",
                 "description": "Three periods of holidays"
+            },
+            "care": {
+                "name": "Care",
+                "description": "The right treatment for each one, or holidays if it is useless or too expensive"
             }
         },
         "main_sport": "Main sport"
