@@ -171,6 +171,12 @@ class RecruitScreen(OlympeScreen):
                 self.update_recruit_card(athlete=athlete)
                 break
 
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        # Only remember which cards are folded
+        for value in self.folded_dict.values():
+            value[1] = None
+
     def ask_recruit_athlete(self, athlete: Athlete):
         self.create_yes_no_popup(
             title=TEXT.popup["recruit_athlete"]["title"],

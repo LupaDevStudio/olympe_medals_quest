@@ -64,6 +64,10 @@ from tools.path import (
 from tools.data_structures import (
     Game
 )
+from tools.memory import (
+    TIME_BEFORE_CHECK,
+    delete_old_objects
+)
 from tools.navigation import (
     NAVIGATION_ICONS,
     get_navigation_menus,
@@ -76,7 +80,7 @@ from tools.olympe import add_immediate_notifications
 #################
 
 # Widgets of the long lists created before the screen is displayed
-NUMBER_FIRST_WIDGETS = 5
+NUMBER_FIRST_WIDGETS = 3
 
 #############
 ### Class ###
@@ -104,6 +108,8 @@ class OlympeScreen(ImprovedScreen):
     # Space available for the content, between the bars
     # Widgets of a long list which are still to create
     filling_event = None
+    # Deletion of the widgets of the previous menus
+    memory_event = None
     content_y = NumericProperty(0.025)
     content_height = NumericProperty(0.95 - TOP_BAR_HEIGHT)
     GAME = Game()
@@ -446,8 +452,17 @@ class OlympeScreen(ImprovedScreen):
             self.filling_event.cancel()
             self.filling_event = None
 
+    def on_enter(self, *args):
+        super().on_enter(*args)
+        # The text of the dialogs is moving
+        if self.name != "dialog":
+            self.memory_event = Clock.schedule_once(delete_old_objects, TIME_BEFORE_CHECK)
+
     def on_leave(self, *args):
         super().on_leave(*args)
+        if self.memory_event is not None:
+            self.memory_event.cancel()
+            self.memory_event = None
         self.cancel_filling()
 
         # Reset scrollview if it exists

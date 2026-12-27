@@ -9,6 +9,10 @@ Module to create a custom scrollview with appropriate colors and size.
 ### Kivy imports ###
 
 from kivy.clock import Clock
+from kivy.graphics import (
+    Color,
+    RoundedRectangle
+)
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
@@ -70,12 +74,19 @@ from tools.path import (
     PATH_CHARACTERS_IMAGES
 )
 from tools.sounds import play_effect
+from .money_layout import MoneyLayout
+from .pressed_buttons import (
+    IconPressedButton,
+    PressedButton
+)
+from .surronded_label import SurroundedLabel
 
 #################
 ### Constants ###
 #################
 
 MAX_LENGTH_SKILL_LABEL = 18
+RADIUS_STAT_BAR = 2
 
 #################
 ### Functions ###
@@ -200,7 +211,63 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
             self.release_function()
 
 
+class HeaderPart:
+    """
+    Optional part of the header of a card, whose properties come from the card.
+    """
+
+    card = ObjectProperty()
+
+
+class HeaderPortrait(HeaderPart, CharacterButtonWithIcon):
+    pass
+
+
+class HeaderImage(HeaderPart, Image):
+    pass
+
+
+class HeaderLeftLabel(HeaderPart, SurroundedLabel):
+    pass
+
+
+class HeaderMoney(HeaderPart, MoneyLayout):
+    pass
+
+
+class HeaderArrow(HeaderPart, Image):
+    pass
+
+
+class HeaderButton(HeaderPart, PressedButton):
+    pass
+
+
+class HeaderRightLabel(HeaderPart, SurroundedLabel):
+    pass
+
+
+class HeaderIconButton(HeaderPart, IconPressedButton):
+    pass
+
+
 class OlympeCard(RelativeLayout):
+    """
+    Card with a header, whose optional parts are only created when they are needed.
+    """
+
+    # Property displaying each part of the header
+    HEADER_PARTS = {
+        "image_mode": HeaderPortrait,
+        "first_icon_mode": HeaderImage,
+        "left_surrounded_label_mode": HeaderLeftLabel,
+        "money_mode": HeaderMoney,
+        "arrow_mode": HeaderArrow,
+        "button_mode": HeaderButton,
+        "right_surrounded_label_mode": HeaderRightLabel,
+        "icon_mode": HeaderIconButton
+    }
+
 
     header_mode = BooleanProperty(False)
     icon_mode = BooleanProperty(False)
@@ -222,6 +289,7 @@ class OlympeCard(RelativeLayout):
     icon_button_color = ColorProperty(COLORS.blue_olympe)
     icon_button_color_pressed = ColorProperty(COLORS.blue_pressed_olympe)
     size_hint_y_icon = NumericProperty(0.6)
+    icon_width = NumericProperty()
 
     is_folded = BooleanProperty(False)
     keep_line_folded = BooleanProperty(False)
@@ -262,13 +330,27 @@ class OlympeCard(RelativeLayout):
     font_color = ColorProperty(COLORS.white)
 
     def __init__(self, **kw):
+        self.header_parts = {}
         super().__init__(**kw)
-
+        for mode in self.HEADER_PARTS:
+            self.fbind(mode, self.update_header_part, mode)
+            self.update_header_part(mode)
         self.bind(foldable_mode=self.apply_foldable_mode)
         self.bind(is_folded=self.apply_foldable_mode)
 
         # The parents are only known just before the next frame
         Clock.schedule_once(self.lighten_if_inside_card, -1)
+
+    def update_header_part(self, mode: str, *_) -> None:
+        """
+        Create or remove a part of the header, below the content of the card.
+        """
+        is_displayed = getattr(self, mode)
+        if is_displayed and mode not in self.header_parts:
+            self.header_parts[mode] = self.HEADER_PARTS[mode](card=self)
+            self.add_widget(self.header_parts[mode], index=len(self.children))
+        elif not is_displayed and mode in self.header_parts:
+            self.remove_widget(self.header_parts.pop(mode))
 
     def lighten_if_inside_card(self, *args) -> None:
         """
@@ -340,9 +422,10 @@ class LabelWithTutorial(RelativeLayout):
 
 
 class StatBar(RelativeLayout):
+
     color = ColorProperty((0, 0, 0, 1))
     font_ratio = NumericProperty(1)
-    radius = NumericProperty(2)
+    radius = NumericProperty(RADIUS_STAT_BAR)
 
 
 #########################
@@ -442,20 +525,42 @@ class CharacterStats(RelativeLayout):
         self.rank_letter = self.expected_rank
         self.rank_color = COLORS.tier_ranks[self.expected_rank]
 
-        for i in range(1, 11):
-            if i <= self.current_level and not self.will_level_up:
-                color = COLORS.white
-            elif i <= self.expected_level:
-                color = COLORS.gold
-            else:
-                color = COLORS.track
-            current_bar = StatBar(
-                pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
-                size_hint=(0.1, 1),
-                color=color,
-                font_ratio=self.font_ratio
-            )
-            self.add_widget(current_bar)
+        ### Images, only if they are needed ###
+
+        if self.learning_rate == 2:
+            self.add_icon(name="flame", x=0, width=0.09)
+        if self.learning_rate >= 1.5:
+            self.add_icon(name="flame", x=0.09, width=0.09)
+        if self.will_level_up:
+            self.add_icon(name="level_up", x=0.9, width=0.1)
+
+        ### Bars of the level, drawn directly because there are many of them ###
+
+        self.list_bars = []
+        with self.canvas:
+            for i in range(1, 11):
+                if i <= self.current_level and not self.will_level_up:
+                    Color(rgba=COLORS.white)
+                elif i <= self.expected_level:
+                    Color(rgba=COLORS.gold)
+                else:
+                    Color(rgba=COLORS.track)
+                self.list_bars.append(RoundedRectangle(
+                    radius=[RADIUS_STAT_BAR * self.font_ratio], segments=4))
+        self.bind(size=self.update_bars)
+        self.update_bars()
+
+    def add_icon(self, name: str, x: float, width: float) -> None:
+        self.add_widget(Image(
+            source=PATH_ICONS + name + ".png",
+            pos_hint={"x": x, "center_y": 0.5},
+            size_hint=(width, 1),
+            fit_mode="contain"))
+
+    def update_bars(self, *_) -> None:
+        for index, bar in enumerate(self.list_bars):
+            bar.pos = ((0.35 + 0.05 * index) * self.width, 0.15 * self.height)
+            bar.size = (0.032 * self.width, 0.7 * self.height)
 
 
 class CharacterSkillsLayout(RelativeLayout):

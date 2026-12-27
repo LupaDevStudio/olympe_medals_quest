@@ -45,6 +45,8 @@ class SportsMenuScreen(OlympeScreen):
         SCREEN_MONEY_RIGHT: True
     }
     sports_menu_title = StringProperty()
+    # Parameters of the tree already created
+    tree_configuration: tuple | None = None
 
     strength_label = StringProperty()
     speed_label = StringProperty()
@@ -82,9 +84,15 @@ class SportsMenuScreen(OlympeScreen):
         if SHARED_DATA.god_mode:
             unlock_sport_mode = True
 
-        self.sports_tree_content = SportsTreeContent(
-            font_ratio=self.font_ratio,
-            unlock_sport_mode=unlock_sport_mode
-        )
-        self.sports_tree_content.build_tree()
+        # The tree is long to create, so it is kept as long as only the states of the sports change
+        configuration = (self.font_ratio, unlock_sport_mode, TEXT.language)
+        if configuration == self.tree_configuration:
+            self.sports_tree_content.update_all_sports_cards()
+        else:
+            self.tree_configuration = configuration
+            self.sports_tree_content = SportsTreeContent(
+                font_ratio=self.font_ratio,
+                unlock_sport_mode=unlock_sport_mode
+            )
+            self.sports_tree_content.build_tree()
         scrollview_layout.add_widget(self.sports_tree_content)

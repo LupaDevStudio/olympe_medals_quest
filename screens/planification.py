@@ -167,6 +167,12 @@ class PlanificationScreen(OlympeScreen):
     def go_to_athlete(self, athlete: Athlete) -> None:
         self.go_to_next_screen(screen_name="athlete", next_dict_kwargs={"athlete": athlete})
 
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        # Only remember which cards are folded
+        for value in self.folded_dict.values():
+            value[1] = None
+
     def rebuild_cards(self) -> None:
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()

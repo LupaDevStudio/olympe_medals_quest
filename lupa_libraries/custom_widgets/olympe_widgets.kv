@@ -60,6 +60,7 @@
         opacity: 1 if root.icon_mode else 0
 
 <OlympeCard>:
+    icon_width: 0.65*min(root.header_height, HEADER_HEIGHT)*root.font_ratio
 
     canvas.before:
         # Background
@@ -82,53 +83,12 @@
             points: [self.line_offset_vertical*self.font_ratio, self.height - self.header_height*self.font_ratio, self.width - self.line_offset_vertical*self.font_ratio, self.height - self.font_ratio * self.header_height]
             width: LARGE_LINE_WIDTH*root.font_ratio
 
-    CharacterButtonWithIcon:
-        id: character_image
-        image_source: root.image_source
-        pos_hint: {"x": 0.025}
-        size_hint: (None, None)
-        height: 0.8*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        width: self.height
-        opacity: 1 if root.image_mode else 0
-        icon_mode: root.has_icon_in_image
-        icon_source: root.icon_in_image_source
-        icon_position: root.icon_in_image_position
-        release_function: root.image_release_function
-        disable_button: not root.image_mode
-        font_ratio: root.font_ratio
-        line_width: root.line_width
-
-    Image:
-        id: first_icon
-        source: root.first_icon_source
-        pos_hint: {"x": 0.025}
-        size_hint: (None, None)
-        height: 0.6*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        width: self.height
-        color: root.first_icon_color
-        opacity: 1 if root.first_icon_source else 0
-
-    SurroundedLabel:
-        text: root.left_label
-        font_ratio: root.font_ratio
-        size_hint: (0.4, None)
-        height: root.header_height*0.65*root.font_ratio
-        pos_hint: {"x": 0.025}
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        line_width: root.line_width
-        font_size: root.font_size
-        text_font_name: root.text_font_name
-        opacity: 1 if root.left_surrounded_label_mode else 0
-
     Label:
         id: label
         text: root.header_text
         font_size: root.font_ratio * root.font_size
         font_name: root.text_font_name
-        # pos_hint: {"x": 0.025} if not root.image_mode and not root.first_icon_mode else {"x": 0.025*2 + character_image.width/(root.width+1)} if not root.first_icon_mode else {"x": 0.025*2 + first_icon.width/(root.width+1)}
-        x: MARGIN*root.font_ratio if not root.image_mode and not root.first_icon_mode else 2*MARGIN*root.font_ratio + character_image.width if not root.first_icon_mode else 2*MARGIN*root.font_ratio + first_icon.width
+        x: MARGIN*root.font_ratio if not root.image_mode and not root.first_icon_mode else 2*MARGIN*root.font_ratio + (0.6 if root.first_icon_mode else 0.8)*root.header_height*root.font_ratio
         y: root.height - root.header_height//2*root.font_ratio - self.height//2
         shorten: False if not root.right_surrounded_label_mode else True
         size_hint: (None, None)
@@ -138,69 +98,96 @@
         valign: "middle"
         color: root.font_color
 
-    MoneyLayout:
-        id: money_frame
-        coins_count: root.money_amount
-        font_ratio: root.font_ratio
-        size_hint: (root.money_size_hint[0], None)
-        height: root.money_size_hint[1]*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        pos_hint: {"right": 0.95 - icon.width/(root.width+1)} if root.icon_mode else {"right": 0.95}
-        opacity: 1 if root.money_mode else 0
-        line_width: root.line_width
-        minus_mode: root.money_minus_mode
-        plus_mode: root.money_plus_mode
+### Optional parts of the header of a card, only created when they are displayed ###
 
-    Image:
-        source: PATH_ICONS + "right_arrow.png"
-        size_hint: (None, None)
-        size: 14*root.font_ratio, 14*root.font_ratio
-        pos_hint: {"right": 0.97}
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        opacity: 1 if root.arrow_mode else 0
+<HeaderPortrait>:
+    image_source: root.card.image_source
+    pos_hint: {"x": 0.025}
+    size_hint: (None, None)
+    height: 0.8*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    width: self.height
+    icon_mode: root.card.has_icon_in_image
+    icon_source: root.card.icon_in_image_source
+    icon_position: root.card.icon_in_image_position
+    release_function: root.card.image_release_function
+    font_ratio: root.card.font_ratio
+    line_width: root.card.line_width
 
-    PressedButton:
-        id: button
-        text: root.button_text
-        size_hint: (0.35, None)
-        font_ratio: root.font_ratio
-        height: 0.5*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        pos_hint: {"right": 0.95 - icon.width/(root.width+1)}
-        disable_button: root.button_disable_button or not root.button_mode
-        release_function: root.button_release_function
-        opacity: 1 if root.button_mode else 0
-        background_color: root.button_color
-        pressed_color: root.button_pressed_color
+<HeaderImage>:
+    source: root.card.first_icon_source
+    pos_hint: {"x": 0.025}
+    size_hint: (None, None)
+    height: 0.6*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    width: self.height
+    color: root.card.first_icon_color
 
-    SurroundedLabel:
-        text: root.right_label
-        font_ratio: root.font_ratio
-        size_hint: (0.3, None)
-        height: root.header_height * 0.65*root.font_ratio
-        x: root.width*0.95 - icon.width - self.width
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        line_width: root.line_width
-        font_size: FONTS_SIZES.label
-        text_font_name: root.text_font_name
-        opacity: 1 if root.right_surrounded_label_mode else 0
+<HeaderLeftLabel>:
+    text: root.card.left_label
+    font_ratio: root.card.font_ratio
+    size_hint: (0.4, None)
+    height: root.card.header_height*0.65*root.card.font_ratio
+    pos_hint: {"x": 0.025}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    line_width: root.card.line_width
+    font_size: root.card.font_size
+    text_font_name: root.card.text_font_name
 
-    IconPressedButton:
-        id: icon
-        icon_source: root.icon_source
-        size_hint_y_icon: root.size_hint_y_icon
-        size_hint: (None, None)
-        height: HEADER_HEIGHT*0.65*root.font_ratio if root.header_height > HEADER_HEIGHT else root.header_height*0.65*root.font_ratio
-        width: self.height
-        pos_hint: {"right": 0.975}
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        font_ratio: root.font_ratio
-        release_function: root.icon_function
-        disable_button: not root.icon_mode
-        opacity: 1 if root.icon_mode else 0
-        radius: RADIUS_SMALL
-        background_color: root.icon_button_color
-        pressed_color: root.icon_button_color_pressed
+<HeaderMoney>:
+    coins_count: root.card.money_amount
+    font_ratio: root.card.font_ratio
+    size_hint: (root.card.money_size_hint[0], None)
+    height: root.card.money_size_hint[1]*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    pos_hint: {"right": 0.95 - root.card.icon_width/(root.card.width+1)} if root.card.icon_mode else {"right": 0.95}
+    line_width: root.card.line_width
+    minus_mode: root.card.money_minus_mode
+    plus_mode: root.card.money_plus_mode
+
+<HeaderArrow>:
+    source: PATH_ICONS + "right_arrow.png"
+    size_hint: (None, None)
+    size: 14*root.card.font_ratio, 14*root.card.font_ratio
+    pos_hint: {"right": 0.97}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+
+<HeaderButton>:
+    text: root.card.button_text
+    size_hint: (0.35, None)
+    font_ratio: root.card.font_ratio
+    height: 0.5*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    pos_hint: {"right": 0.95 - root.card.icon_width/(root.card.width+1)}
+    disable_button: root.card.button_disable_button
+    release_function: root.card.button_release_function
+    background_color: root.card.button_color
+    pressed_color: root.card.button_pressed_color
+
+<HeaderRightLabel>:
+    text: root.card.right_label
+    font_ratio: root.card.font_ratio
+    size_hint: (0.3, None)
+    height: root.card.header_height*0.65*root.card.font_ratio
+    x: root.card.width*0.95 - root.card.icon_width - self.width
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    line_width: root.card.line_width
+    font_size: FONTS_SIZES.label
+    text_font_name: root.card.text_font_name
+
+<HeaderIconButton>:
+    icon_source: root.card.icon_source
+    size_hint_y_icon: root.card.size_hint_y_icon
+    size_hint: (None, None)
+    height: root.card.icon_width
+    width: self.height
+    pos_hint: {"right": 0.975}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    font_ratio: root.card.font_ratio
+    release_function: root.card.icon_function
+    radius: RADIUS_SMALL
+    background_color: root.card.icon_button_color
+    pressed_color: root.card.icon_button_color_pressed
 
 <SeparationLine>:
 
@@ -386,24 +373,6 @@
 
     height: self.width / 7.9 # Set the ratio of the bar
 
-    # Learning flame 1
-    Image:
-        id: learning_flame_1
-        source: PATH_ICONS + "flame.png"
-        pos_hint: {"x":0,"center_y":0.5}
-        size_hint: (0.09, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.learning_rate == 2 else 0
-    
-    # Learning flame 2
-    Image:
-        id: learning_flame_2
-        source: PATH_ICONS + "flame.png"
-        pos_hint: {"x":0.09,"center_y":0.5}
-        size_hint: (0.09, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.learning_rate >= 1.5 else 0
-    
     # Rank indicator
     Label:
         id: rank_indicator
@@ -421,15 +390,6 @@
                 pos: self.pos
                 size: self.size
                 radius: [root.radius*root.font_ratio]
-    
-    # Level up image
-    Image:
-        id: level_up
-        source: PATH_ICONS + "level_up.png"
-        pos_hint: {"x":0.9,"center_y":0.5}
-        size_hint: (0.1, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.will_level_up else 0
 
 <CharacterSkillsLayout>:
 

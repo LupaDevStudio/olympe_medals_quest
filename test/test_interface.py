@@ -15,6 +15,7 @@ from unittest import mock
 ### Kivy imports ###
 
 from kivy.lang import Builder
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -149,14 +150,19 @@ class TestWidgets(unittest.TestCase):
             Builder.load_file(path)
             self.addCleanup(Builder.unload_file, path)
 
-    def test_hidden_buttons_of_the_cards_are_disabled(self):
+    def test_hidden_parts_of_the_cards_are_not_created(self):
         self.load_graphics()
         card = OlympeCard(header_mode=True, header_text="title")
-        for widget_id in ("character_image", "button", "icon"):
-            self.assertTrue(card.ids[widget_id].disable_button, msg=widget_id)
-        card = OlympeCard(image_mode=True, button_mode=True, icon_mode=True)
-        for widget_id in ("character_image", "button", "icon"):
-            self.assertFalse(card.ids[widget_id].disable_button, msg=widget_id)
+        self.assertEqual(card.header_parts, {})
+        # The parts follow the properties of the card, below its content
+        card.icon_mode = True
+        content = Widget()
+        card.add_widget(content)
+        card.button_mode = True
+        self.assertEqual(set(card.header_parts), {"icon_mode", "button_mode"})
+        self.assertIs(card.children[0], content)
+        card.icon_mode = False
+        self.assertEqual(set(card.header_parts), {"button_mode"})
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):

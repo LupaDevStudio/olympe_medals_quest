@@ -6,12 +6,15 @@ Module to create the tree of sports.
 ### Imports ###
 ###############
 
-# Python imports #
-
-from typing import Literal
-
 # Kivy imports #
 
+from kivy.graphics import (
+    Color,
+    Line,
+    Rectangle
+)
+from kivy.uix.image import Image
+from kivy.uix.label import Label
 from kivy.uix.widget import Widget
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.scrollview import ScrollView
@@ -19,7 +22,8 @@ from kivy.properties import (
     StringProperty,
     NumericProperty,
     ColorProperty,
-    BooleanProperty
+    BooleanProperty,
+    ObjectProperty
 )
 
 # Local imports #
@@ -48,9 +52,13 @@ from tools.olympe import (
     format_money,
     unlock_official_sport
 )
-from ._common import hide_widget
+from .custom_progress_bar import CustomProgressBar
 from .olympe_panels import AutoLabel
 from .pictogram import Pictogram
+from .pressed_buttons import (
+    IconPressedButton,
+    PressedButton
+)
 
 #################
 ### Constants ###
@@ -61,6 +69,8 @@ Y_SPACING_SPORT_CARDS = 30
 X_SIZE_SPORT_CARD = 200
 Y_SIZE_SPORT_CARD = 120
 PICTOGRAM_HEIGHT = 200
+# Height of the colors of the skills, compared to the card
+SKILLS_HEIGHT_HINT = 0.12
 # The user begins in the middle, and never reaches the ends
 NUMBER_LOOPS = 41
 
@@ -105,6 +115,42 @@ def get_sport_state(sport_id):
 ###############
 
 
+class SportCardPart:
+    """
+    Part of a sport card, whose properties come from the card.
+    """
+
+    card = ObjectProperty()
+
+
+class SportIcon(SportCardPart, Image):
+    pass
+
+
+class SportInfoButton(SportCardPart, IconPressedButton):
+    pass
+
+
+class SportUnlockButton(SportCardPart, PressedButton):
+    pass
+
+
+class SportStateLabel(SportCardPart, Label):
+    pass
+
+
+class SportProgressBar(SportCardPart, CustomProgressBar):
+    pass
+
+
+# Widgets displayed for each state of a sport
+PARTS_STATES = {
+    "locked": [SportIcon, SportInfoButton, SportUnlockButton],
+    "unlocked": [SportIcon, SportInfoButton, SportStateLabel],
+    "in_research": [SportIcon, SportInfoButton, SportStateLabel, SportProgressBar]
+}
+
+
 class SportCard(RelativeLayout):
     """
     Sport card for the sport tree.
@@ -113,10 +159,8 @@ class SportCard(RelativeLayout):
     sport_id: str
     state = StringProperty()
     sport_skills: list
-    sport_class = NumericProperty()
-    first_skill_color = ColorProperty(COLORS.blue_olympe)
-    second_skill_color = ColorProperty(COLORS.blue_olympe)
-    third_skill_color = ColorProperty(COLORS.blue_olympe)
+    # The name of the most advanced sports is hidden
+    is_known = BooleanProperty(False)
     sport_icon_source = StringProperty()
     research_progress = NumericProperty()
     unlock_sport_mode = BooleanProperty(True)
@@ -147,17 +191,8 @@ class SportCard(RelativeLayout):
         # Store the parameters
         self.sport_id = sport_id
         self.sport_skills = sport_skills
-        self.sport_class: Literal[1, 2, 3] = len(sport_skills)
-
-        # Set the colors for the skill rectangles
-        self.first_skill_color = COLORS.__getattribute__(
-            f"stats_{sport_skills[0]}")
-        if self.sport_class >= 2:
-            self.second_skill_color = COLORS.__getattribute__(
-                f"stats_{sport_skills[1]}")
-        if self.sport_class == 3:
-            self.third_skill_color = COLORS.__getattribute__(
-                f"stats_{sport_skills[2]}")
+        self.parts: list[Widget] = []
+        self.draw_skills()
 
         # The official sports do not need any negotiation
         self.unlock_button_text = TEXT.general["unlock"] if SPORTS[sport_id].category == 3 \
@@ -167,6 +202,21 @@ class SportCard(RelativeLayout):
         self.sport_icon_source = PATH_SPORTS_ICONS + sport_id + ".png"
 
         self.update_display()
+
+    def draw_skills(self) -> None:
+        """
+        Draw the colors of the skills at the bottom of the card.
+        """
+        width = self.width / len(self.sport_skills)
+        height = self.height * SKILLS_HEIGHT_HINT
+        with self.canvas:
+            for index, skill in enumerate(self.sport_skills):
+                Color(rgba=COLORS.stats[skill])
+                Rectangle(pos=(index * width, 0), size=(width, height))
+                Color(rgba=COLORS.dark_blue)
+                Line(
+                    rectangle=(index * width, 0, width, height),
+                    width=self.line_width * self.font_ratio)
 
     def get_current_screen(self):
         screen_manager = self.get_root_window().children[0]
@@ -212,14 +262,8 @@ class SportCard(RelativeLayout):
     def update_display(self):
         self.update_state()
         self.update_research_progress()
-        self.update_sport_name_text()
-        self.update_display_buttons()
-
-    def update_sport_name_text(self):
-        if self.state == "unknown" or (not self.unlock_sport_mode and self.state != "unlocked"):
-            self.sport_name_text = "???"
-        else:
-            self.sport_name_text = TEXT.sports[self.sport_id]["name"]
+        self.sport_name_text = TEXT.sports[self.sport_id]["name"] if self.is_known else "???"
+        self.update_parts()
 
     def update_research_progress(self):
         if self.sport_id in SHARED_DATA.GAME.sports_unlocking_progress:
@@ -231,19 +275,21 @@ class SportCard(RelativeLayout):
         self.state = get_sport_state(self.sport_id)
         self.can_be_unlocked = SPORTS[self.sport_id].category != 3 or \
             SHARED_DATA.GAME.can_unlock_official_sports()
+        self.is_known = self.state == "unlocked" or \
+            (self.state != "unknown" and self.unlock_sport_mode)
 
-    def update_display_buttons(self):
-        if self.state == "unknown" or (not self.unlock_sport_mode and self.state != "unlocked"):
-            hide_widget(self.ids.unlock_button, do_hide=True)
-            hide_widget(self.ids.info_button, do_hide=True)
-            hide_widget(self.ids.sport_icon, do_hide=True)
-        else:
-            if self.state == "unlocked" or self.state == "in_research":
-                hide_widget(self.ids.unlock_button, do_hide=True)
-            else:
-                hide_widget(self.ids.unlock_button, do_hide=False)
-            hide_widget(self.ids.info_button, do_hide=False)
-            hide_widget(self.ids.sport_icon, do_hide=False)
+    def update_parts(self) -> None:
+        """
+        Replace the widgets if the state of the sport has changed.
+        """
+        list_classes = PARTS_STATES[self.state] if self.is_known else []
+        if [type(part) for part in self.parts] == list_classes:
+            return
+        for part in self.parts:
+            self.remove_widget(part)
+        self.parts = [part_class(card=self) for part_class in list_classes]
+        for part in self.parts:
+            self.add_widget(part)
 
     def open_info(self):
         sport: Sport = SPORTS[self.sport_id]
