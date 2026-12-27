@@ -53,6 +53,7 @@ from tools.olympe import (
     unlock_official_sport
 )
 from .custom_progress_bar import CustomProgressBar
+from .custom_scrollview import ExactScrollEffect
 from .olympe_panels import AutoLabel
 from .pictogram import Pictogram
 from .pressed_buttons import (
@@ -339,6 +340,10 @@ class SportsScrollView(ScrollView):
     """
     Class to scroll over the tree of sports in both directions.
     """
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("effect_cls", ExactScrollEffect)
+        super().__init__(**kwargs)
 
     def reset_scrollview(self):
         self.clear_widgets()

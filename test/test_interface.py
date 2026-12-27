@@ -22,6 +22,7 @@ from kivy.uix.widget import Widget
 import test
 from lupa_libraries.custom_widgets import calendar_animation
 from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
 from lupa_libraries.custom_widgets.olympe_widgets import (
@@ -103,6 +104,16 @@ class TestTexts(unittest.TestCase):
 
 
 class TestWidgets(unittest.TestCase):
+
+    def test_lists_stop_exactly_at_their_ends(self):
+        for velocity, end in ((3000, 0), (-3000, -900)):
+            for fps in (20, 60):
+                with self.subTest(end=end, fps=fps):
+                    # The limits of the vertical lists are in this order
+                    effect = ExactScrollEffect(min=0, max=-900, value=-450, velocity=velocity)
+                    for _ in range(10 * fps):
+                        effect.update_velocity(1 / fps)
+                    self.assertEqual(effect.value, end)
 
     def test_spinner_only_confirms_the_changes(self):
         confirm = mock.Mock()
