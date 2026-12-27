@@ -54,6 +54,7 @@ from tools.dilemmas import (
     solve_dilemma
 )
 from tools.fight import (
+    PRICE_SCOUTING,
     NUMBER_ROUNDS,
     RISKY,
     estimate_probabilities,
@@ -269,10 +270,13 @@ class TestFight(unittest.TestCase):
         game.trimester = 3
         prepare_rivals(GAME=game)
         # Narcisse studies the rivals
-        game.unlocked_characters.remove("narcisse")
+        game.seen_dialogs = []
         scout_sport(GAME=game, sport_id=game.first_sport)
         self.assertEqual(game.scouted_sports, [])
-        game.unlocked_characters.append("narcisse")
+        finish_dialog(GAME=game, dialog_code="narcisse_scouting")
+        self.assertIn("scouting", game.pending_tutorials)
+        for price in PRICE_SCOUTING.values():
+            self.assertIn(TEXT.format_number(price), TEXT.tutorial["scouting"]["text"])
         scout_sport(GAME=game, sport_id=game.first_sport)
         scout_sport(GAME=game, sport_id=game.first_sport)
         self.assertEqual(game.money, 197000)
@@ -610,6 +614,18 @@ class TestStory(unittest.TestCase):
         self.assertAlmostEqual(activity.get_dict_new_sport(athlete=athlete)["points"], 30)
         athlete.sports[second_origin] = {"points": 20, "learning_rate": 1}
         self.assertAlmostEqual(activity.get_dict_new_sport(athlete=athlete)["points"], 34)
+
+    def test_narcisse_introduces_the_study_of_the_rivals(self):
+        game = prepare_game(year=8)
+        game.seen_dialogs = []
+        for trimester, is_expected in ((2, False), (3, True)):
+            game.trimester = trimester
+            update_notifications(GAME=game)
+            self.assertEqual("narcisse_scouting" in game.notifications_list, is_expected)
+        # Just after the scene with Hesperia
+        self.assertLess(
+            game.notifications_list.index("hector_hesperia"),
+            game.notifications_list.index("narcisse_scouting"))
 
     def test_secret_room_disappoints_ariane(self):
         game = prepare_game(year=15)

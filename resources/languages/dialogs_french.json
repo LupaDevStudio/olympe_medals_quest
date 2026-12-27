@@ -2359,6 +2359,118 @@
             "background": "fight_desk"
         }
     ],
+    "narcisse_scouting": [
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil. Un mot, à l'écart. Et ne te retourne pas.",
+            "background": "fight_desk",
+            "music": "intrigue"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Pourquoi ? Qui nous observe ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Personne. Et nous n'observons personne non plus, c'est bien le problème. Tu allais inscrire nos athlètes au hasard, n'est-ce pas ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Pas au hasard ! À l'instinct.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "L'instinct est le hasard des gens fiers.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Heureusement, je travaille, moi. Voici mes fiches sur nos adversaires. Points forts, points faibles, petit déjeuner.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Le petit déjeuner ?!",
+            "background": "fight_desk",
+            "shake": "weak"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Un champion qui ne finit pas ses œufs est un champion inquiet.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Je ne veux pas savoir comment il l'a appris.) Narcisse... Tout cela est bien légal ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Tout est public, pour qui sait où regarder. Sous les tables, principalement.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Et moi ? Quelqu'un a une fiche sur moi ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Naturellement. Toutes les nations ont la même. Un seul mot : « Inoffensif ».",
+            "background": "fight_desk"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "... Ils ont pris le temps de l'écrire ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Donc, vous pourriez me dire si nos athlètes ont une chance ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Pour chaque sport, au pourcentage près : une médaille, ou l'or. Contre une modeste participation à mes frais, cela va de soi.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Vos frais de dessous de table ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "De pressing, Phil. As-tu déjà vu le dessous d'une table ?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(C'est toujours moins cher que d'inscrire quelqu'un pour rien. Et désormais, je finirai mes œufs.)",
+            "background": "fight_desk"
+        }
+    ],
     "simon_sports_complex": [
         {
             "character": "simon",

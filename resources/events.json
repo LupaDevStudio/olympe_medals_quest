@@ -410,6 +410,22 @@
                 ]
             }
         },
+        "narcisse_scouting": {
+            "year": 8,
+            "trimester": 3,
+            "order": 3,
+            "conditions": {
+                "max_trimesters_before_fight": 0,
+                "unlocked_characters": [
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "tutorials": [
+                    "scouting"
+                ]
+            }
+        },
         "simon_sports_complex": {
             "year": 8,
             "trimester": 4,

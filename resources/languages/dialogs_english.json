@@ -2359,6 +2359,118 @@
             "background": "fight_desk"
         }
     ],
+    "narcisse_scouting": [
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil. A word, in private. And don't turn around.",
+            "background": "fight_desk",
+            "music": "intrigue"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Why? Who's watching us?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Nobody. And we're not watching anybody either, that's precisely the problem. You were about to register our athletes at random, weren't you?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Not at random! By instinct.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Instinct is what proud people call chance.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Fortunately, I do my work. Here are my files on our opponents. Strengths, weaknesses, breakfast.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Breakfast?!",
+            "background": "fight_desk",
+            "shake": "weak"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "A champion who doesn't finish his eggs is a worried champion.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(I don't want to know how he found out.) Narcisse... Is all of this legal?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Everything is public, for those who know where to look. Under the tables, mostly.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "What about me? Does anyone have a file on me?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Naturally. Every nation has the same one. A single word: \"Harmless\".",
+            "background": "fight_desk"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "... They took the time to write it?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "So, you could tell me whether our athletes stand a chance?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "For each sport, down to the percentage: a medal, or the gold. For a modest contribution to my expenses, it goes without saying.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Your under-the-table expenses?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "My dry-cleaning expenses, Phil. Have you ever seen the underside of a table?",
+            "background": "fight_desk"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(It's still cheaper than registering someone for nothing. And from now on, I'll finish my eggs.)",
+            "background": "fight_desk"
+        }
+    ],
     "simon_sports_complex": [
         {
             "character": "simon",

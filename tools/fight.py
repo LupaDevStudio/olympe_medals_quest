@@ -84,6 +84,7 @@ NUMBER_CHAMPIONS = 2
 AGE_CHAMPION_PROGRESS = 28
 AGE_CHAMPION_DECLINE = 32
 AGE_CHAMPION_RETIREMENT = 38
+DIALOG_SCOUTING = "narcisse_scouting"
 PRICE_SCOUTING = {1: 3000, 2: 10000, 3: 25000}
 NUMBER_SIMULATIONS = 300
 
@@ -258,9 +259,9 @@ def get_first_fight_factor(GAME: Game, sport_id: str, list_athletes: list[Athlet
 
 def is_scouting_unlocked(GAME: Game) -> bool:
     """
-    Check that Narcisse is in the team, since he studies the rivals.
+    Check that Narcisse has introduced his files on the rivals.
     """
-    return "narcisse" in GAME.unlocked_characters
+    return DIALOG_SCOUTING in GAME.seen_dialogs
 
 
 def can_scout(GAME: Game, sport_id: str) -> bool:
