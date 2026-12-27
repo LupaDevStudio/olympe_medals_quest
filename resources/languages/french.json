@@ -1246,6 +1246,9 @@
             "text": "Faire @ interviews ou tribunes",
             "one": "Faire une interview ou une tribune"
         },
+        "complex_level": {
+            "text": "Agrandir le complexe sportif au niveau @"
+        },
         "rooms": {
             "text": "Améliorer @ fois les locaux",
             "one": "Acheter ou améliorer une salle"

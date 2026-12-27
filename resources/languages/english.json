@@ -1246,6 +1246,9 @@
             "text": "Give @ interviews or public statements",
             "one": "Give an interview or a public statement"
         },
+        "complex_level": {
+            "text": "Expand the sports complex to level @"
+        },
         "rooms": {
             "text": "Improve the facilities @ times",
             "one": "Buy or improve a room"

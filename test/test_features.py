@@ -77,7 +77,8 @@ from tools.goals import (
     generate_sponsor_offers,
     sign_contract,
     update_contracts,
-    update_objectives
+    update_objectives,
+    is_goal_available
 )
 from tools.navigation import (
     get_navigation_menus,
@@ -355,6 +356,32 @@ class TestGoals(unittest.TestCase):
                 self.assertLess(
                     get_goal_value(GAME=game, type_goal=goal["type"]) - goal["baseline"],
                     goal["target"], goal)
+
+    def test_goal_of_the_sports_complex(self):
+        game = prepare_game(year=12)
+        game.seen_dialogs = []
+        self.assertFalse(is_goal_available(GAME=game, type_goal="complex_level"))
+        game.seen_dialogs = ["simon_sports_complex"]
+        game.sports_complex.current_level = 2
+        self.assertTrue(is_goal_available(GAME=game, type_goal="complex_level"))
+
+        # The missions of the old saves, which could be impossible, are replaced
+        game.objectives = [{"type": "rooms", "target": 6, "baseline": 3, "done": False}]
+        game.objectives_edition = game.current_edition
+        update_objectives(GAME=game)
+        objective = game.objectives[0]
+        self.assertEqual((objective["type"], objective["target"]), ("complex_level", 3))
+        self.assertIn("3", get_goal_text(goal=objective))
+        game.sports_complex.current_level = 3
+        update_objectives(GAME=game)
+        self.assertTrue(objective["done"])
+
+        # Nothing is asked once the complex or the reputation is at its maximum
+        game.sports_complex.current_level = 5
+        self.assertFalse(is_goal_available(GAME=game, type_goal="complex_level"))
+        game.unlocked_activities.append("interview")
+        game.team[0].reputation = 940
+        self.assertFalse(is_goal_available(GAME=game, type_goal="reputation"))
 
     def test_texts_of_goals(self):
         for sponsor in SPONSORS_DICT.values():
