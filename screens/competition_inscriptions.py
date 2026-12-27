@@ -297,7 +297,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         size_hint=(1, None),
                         height=height,
                         fatigue_evolution=fatigue_label,
-                        wound_risk=injury_label,
+                        # Hidden before the introduction of the injuries
+                        wound_risk=injury_label if "injury" in self.GAME.unlocked_modes else "",
                         button_text=button_text,
                         button_color=button_color,
                         button_pressed_color=button_pressed_color,

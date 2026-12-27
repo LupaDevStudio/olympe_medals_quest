@@ -1051,6 +1051,7 @@ class CompleteInscriptionCard(RelativeLayout):
     fatigue_evolution = StringProperty()
     health = StringProperty()
     wound_risk = StringProperty()
+    offset_labels = NumericProperty(0)
 
     font_size = NumericProperty(FONTS_SIZES.label)
     text_font_name = StringProperty(PATH_TEXT_FONT)

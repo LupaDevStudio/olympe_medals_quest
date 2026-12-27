@@ -547,6 +547,8 @@
 
 
 <CompleteInscriptionCard>:
+    # Center the two other labels when the injury risk is hidden
+    offset_labels: 0 if self.wound_risk != "" else -self.character_height/6
 
     # Background with title
     OlympeCard:
@@ -584,7 +586,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: root.width * (1 - 0.05*3) - character.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + 2*root.character_height/3 + 6)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.offset_labels + 2*root.character_height/3 + 6)
 
     SurroundedLabel:
         text: root.fatigue_evolution
@@ -593,10 +595,11 @@
         height: health_label.height
         width: health_label.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.character_height/3 + 4)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.offset_labels + root.character_height/3 + 4)
 
     SurroundedLabel:
         text: root.wound_risk
+        opacity: 1 if root.wound_risk != "" else 0
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: health_label.height
