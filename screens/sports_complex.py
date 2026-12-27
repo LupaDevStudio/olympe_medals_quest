@@ -75,8 +75,22 @@ class SportsComplexScreen(OlympeScreen):
         my_text = TEXT.sports_complex
         self.sports_complex_title = my_text["title"]
 
-    def get_info_from_sport_complex_level(self, sports_complex_level: int):
+    def get_info_from_sport_complex_level(self, sports_complex_level: int) -> list[dict]:
+        """
+        List the number of athletes and the rooms given by a level of the sports complex.
 
+        The rooms that no character has introduced yet are hidden.
+
+        Parameters
+        ----------
+        sports_complex_level : int
+            Level of the sports complex.
+
+        Returns
+        -------
+        list[dict]
+            Texts to display, with the function to call to have more details if there is one.
+        """
         level_details = []
         max_number_athletes = TEXT.sports_complex["max_number_athletes"].replace(
             "[NB_ATHLETES]", str(SPORTS_COMPLEX_EVOLUTION_DICT[
@@ -89,6 +103,8 @@ class SportsComplexScreen(OlympeScreen):
         for element in SPORTS_COMPLEX_EVOLUTION_DICT[str(sports_complex_level)]["rooms_unlocked"]:
             room_id = element[0]
             room_level = element[1]
+            if not self.GAME.is_room_introduced(room_id=room_id):
+                continue
             text = TEXT.sports_complex["room"].replace(
                 "[ROOM]", TEXT.rooms[room_id]["name"])
             text = text.replace("[LEVEL]", str(room_level))

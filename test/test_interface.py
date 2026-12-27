@@ -32,6 +32,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
 )
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
+from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
     DIALOGS_DICT,
@@ -71,6 +72,25 @@ class TestTexts(unittest.TestCase):
         self.assertEqual(TEXT.replace_number(sentence, number=0), "0 place libre")
         TEXT.change_language("english")
         self.assertEqual(TEXT.replace_number("@ place(s)", number=0), "0 places")
+
+    def test_rooms_are_hidden_before_their_introduction(self):
+        game = prepare_game(year=8)
+        screen = mock.Mock(GAME=game)
+
+        def get_text() -> str:
+            return "\n".join(
+                detail["text"] for detail in
+                SportsComplexScreen.get_info_from_sport_complex_level(screen, 2))
+
+        game.seen_dialogs = ["simon_first_rooms", "ariane_interviews"]
+        for room_id, dialog_id in (
+                ("massage_room", "diana_massages"), ("secret_affairs_room", "narcisse_lobbying")):
+            with self.subTest(room_id=room_id):
+                name = TEXT.rooms[room_id]["name"]
+                self.assertNotIn(name, get_text())
+                game.seen_dialogs.append(dialog_id)
+                self.assertIn(name, get_text())
+        self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
 
     def test_punctuation_stays_with_the_word(self):
         for frames in DIALOGS_DICT["french"].values():
