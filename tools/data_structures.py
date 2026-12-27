@@ -195,6 +195,8 @@ FATIGUE_FIGHT = 0.15
 
 ILLNESS = "illness"
 INJURY = "injury"
+# From the best one to the worst one
+ORDER_MEDALS = ["gold", "silver", "bronze"]
 
 # Possible duration in trimesters for each health issue
 ILLNESSES_DICT = {
@@ -2318,11 +2320,19 @@ class Game():
             if medal.sport_id == sport_id:
                 list_medals.append(medal)
 
-        # Sort the list of medals first by edition and then by athlete_id
+        # Begin with the last edition, and with the best medal of each edition
         list_medals.sort(key=lambda medal: (
-            medal.edition, medal.athlete_id), reverse=True)
+            -medal.edition, ORDER_MEDALS.index(medal.type_medal), medal.athlete_id))
 
         return list_medals
+
+    def get_best_medal_from_sport(self, sport_id: str) -> Medal | None:
+        """
+        Get the most valuable medal won in a sport, the last one if there are several of them.
+        """
+        return min(
+            self.get_medals_from_sport(sport_id=sport_id),
+            key=lambda medal: ORDER_MEDALS.index(medal.type_medal), default=None)
 
     def get_best_medal_source_from_athlete_in_sport(self, athlete_id: str, sport_id: str) -> str:
         order_medals = ["", "bronze", "silver", "gold"]

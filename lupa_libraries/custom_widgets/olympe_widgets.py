@@ -1475,76 +1475,25 @@ class CompleteRoomCard(FloatLayout):
 ######################
 
 
-class CompleteMedalsCard(FloatLayout):
+class MedalSlot(ButtonBehavior, RelativeLayout):
+    """
+    Slot of a sport with its best medal, or empty if nothing has been won yet.
 
-    title_card = StringProperty()
-    icon_mode = BooleanProperty(False)
-    icon_source = StringProperty()
+    Only the slots with a medal have a background and can be pressed.
+    """
 
-    medals_list = ListProperty([])
-
-    font_size = NumericProperty(FONTS_SIZES.subtitle)
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-
-    card_width = NumericProperty(1)
-    card_height = NumericProperty(1)
-
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
+    sport_name = StringProperty()
+    medal_source = StringProperty()
+    # Number of medals won in this sport
+    number_medals = NumericProperty(0)
     font_ratio = NumericProperty(1)
+    release_function = ObjectProperty(None, allownone=True)
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def on_release(self):
+        if self.number_medals > 0 and self.release_function is not None:
+            play_effect("click")
+            self.release_function()
 
-        self.fill_card()
-
-    def fill_card(self):
-        grid_layout = self.ids.grid_layout
-
-        for medal_dict in self.medals_list:
-            medal_card = CharacterWithNameLayout(
-                font_ratio=self.font_ratio,
-                subtitle_mode=True,
-                # No tile, contrary to the athletes of the team which can be pressed
-                background_color=COLORS.transparent,
-                icon_mode=True,
-                icon_source=medal_dict["icon"],
-                image_source=medal_dict["image"],
-                character_name=medal_dict["title"],
-                subtitle_text=medal_dict["label"],
-                size_hint=(None, None),
-                height=self.card_height,
-                width=self.card_width
-            )
-            grid_layout.add_widget(medal_card)
-
-    def ask_redraw(self):
-        current_screen_name = self.get_root_window().children[0].current
-        screen = self.get_root_window().children[0].get_screen(
-            current_screen_name)
-        screen.ask_redraw(self)
-
-
-class SmallMedalsCard(FloatLayout):
-
-    title_card = StringProperty()
-    icon_mode = BooleanProperty(False)
-    icon_source = StringProperty()
-
-    label = StringProperty()
-
-    font_size = NumericProperty(FONTS_SIZES.subtitle)
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
-    font_ratio = NumericProperty(1)
-
-    def ask_redraw(self):
-        current_screen_name = self.get_root_window().children[0].current
-        screen = self.get_root_window().children[0].get_screen(
-            current_screen_name)
-        screen.ask_redraw(self)
 
 ####################
 ### Save widgets ###

@@ -263,10 +263,13 @@
         "no_activity": "No activity of this category has been unlocked yet."
     },
     "medals": {
-        "title": "Medals",
-        "medal": "@ medal",
-        "medals": "@ medals",
-        "no_medal": "No medal has been won during this edition yet."
+        "title": "Sports with a medal: @ / €",
+        "levels": [
+            "Level 1",
+            "Level 2",
+            "Official sports"
+        ],
+        "date": "Edition @ - Year €"
     },
     "shop": {
         "title": "Shop"

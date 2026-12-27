@@ -263,10 +263,13 @@
         "no_activity": "Aucune activité de cette catégorie n'est débloquée pour le moment."
     },
     "medals": {
-        "title": "Médailles",
-        "medal": "@ médaille",
-        "medals": "@ médailles",
-        "no_medal": "Aucune médaille n'a encore été gagnée durant cette édition."
+        "title": "Sports médaillés : @ / €",
+        "levels": [
+            "Niveau 1",
+            "Niveau 2",
+            "Sports officiels"
+        ],
+        "date": "Édition @ - Année €"
     },
     "shop": {
         "title": "Boutique"

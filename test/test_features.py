@@ -482,6 +482,19 @@ class TestStory(unittest.TestCase):
         update_notifications(GAME=game)
         self.assertNotIn("olympe_no_medal", game.notifications_list)
 
+    def test_medals_of_a_sport(self):
+        game = prepare_game()
+        sport_id = game.first_sport
+        self.assertIsNone(game.get_best_medal_from_sport(sport_id=sport_id))
+        for type_medal, edition in (("bronze", 1), ("gold", 1), ("silver", 2), ("gold", 2)):
+            game.win_medal(sport_id=sport_id, athlete_id="", type=type_medal, edition=edition)
+        self.assertEqual(
+            [(medal.edition, medal.type_medal)
+             for medal in game.get_medals_from_sport(sport_id=sport_id)],
+            [(2, "gold"), (2, "silver"), (1, "gold"), (1, "bronze")])
+        best_medal = game.get_best_medal_from_sport(sport_id=sport_id)
+        self.assertEqual((best_medal.type_medal, best_medal.edition), ("gold", 2))
+
     def test_secret_room_disappoints_ariane(self):
         game = prepare_game(year=15)
         game.seen_dialogs.append("narcisse_lobbying")

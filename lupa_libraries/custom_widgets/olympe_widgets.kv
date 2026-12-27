@@ -961,48 +961,48 @@
                 spacing: (10*root.font_ratio, 10*root.font_ratio)
                 padding: (10*root.font_ratio, 0, 20*root.font_ratio, 5*root.font_ratio)
 
-<CompleteMedalsCard>:
+<MedalSlot>:
 
-    # Background with title
-    OlympeCard:
-        header_mode: True
-        header_text: root.title_card
-        first_icon_mode: root.icon_mode
-        first_icon_source: root.icon_source
-        font_size: root.font_size
-        foldable_mode: True
-        is_folded: False
-        pos: root.pos
-        size_hint: (1, 1)
-        line_width: root.line_width
-        font_ratio: root.font_ratio
+    canvas.before:
+        Color:
+            rgba: COLORS.transparent if self.number_medals == 0 else COLORS.blue_pressed_olympe if self.state == "down" else COLORS.card_in_card
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS_PORTRAIT*self.font_ratio]
+        Color:
+            rgba: COLORS.border
+        Line:
+            rounded_rectangle: (0, 0, self.width, self.height, RADIUS_PORTRAIT*self.font_ratio)
+            width: BUTTON_LINE_WIDTH*self.font_ratio
 
-    GridLayout:
-        id: grid_layout
-        size_hint: (1, None)
-        pos: root.pos
-        height: root.height-HEADER_HEIGHT*root.font_ratio
-        cols: 3
-        spacing: MARGIN*root.font_ratio
-        padding: MARGIN*root.font_ratio
+    # The empty slots contain the shape of a medal
+    Image:
+        source: root.medal_source if root.number_medals > 0 else PATH_ICONS + "medals.png"
+        color: COLORS.white if root.number_medals > 0 else COLORS.track
+        size_hint: (None, 0.56)
+        width: self.height
+        pos_hint: {"center_x": 0.5, "top": 0.95}
 
-<SmallMedalsCard>:
+    Label:
+        text: "x" + str(int(root.number_medals))
+        opacity: 1 if root.number_medals > 1 else 0
+        size_hint: (0.3, 0.2)
+        pos_hint: {"right": 0.97, "top": 0.97}
+        font_name: PATH_TITLE_FONT
+        font_size: FONTS_SIZES.label*root.font_ratio
+        color: COLORS.gold
 
-    # Background with title
-    OlympeCard:
-        header_mode: True
-        header_text: root.title_card
-        first_icon_mode: root.icon_mode
-        first_icon_source: root.icon_source
-        right_surrounded_label_mode: True
-        right_label: root.label
-        font_size: root.font_size
-        foldable_mode: True
-        is_folded: True
-        pos: root.pos
-        size_hint: (1, 1)
-        line_width: root.line_width
-        font_ratio: root.font_ratio
+    Label:
+        text: root.sport_name
+        size_hint: (0.92, 0.34)
+        pos_hint: {"center_x": 0.5, "y": 0.02}
+        font_name: PATH_TEXT_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.small_label*root.font_ratio, self.width, self.height)[0]
+        text_size: self.size
+        halign: "center"
+        valign: "middle"
+        color: COLORS.white if root.number_medals > 0 else COLORS.gray_text
 
 <SaveCard>:
 
