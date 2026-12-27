@@ -218,12 +218,10 @@
         "music": "Music volume",
         "sound_effects": "Sound effects volume",
         "voices": "Voices volume",
-        "achievements": "Achievements",
         "tutorial": "Tutorial",
         "see_tutorial": "Read the tutorial",
         "credits": "Credits",
-        "see_credits": "See the credits",
-        "see_achievements": "See the list"
+        "see_credits": "See the credits"
     },
     "credits": {
         "title": "Olympe's Medals Quest",
@@ -1084,6 +1082,18 @@
         "salary_raises": "New salaries, per quarter:\n[RAISES]",
         "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
         "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
+    },
+    "achievements_menu": {
+        "title": "Achievements",
+        "unlocked": "Unlocked",
+        "percentage": "@%",
+        "secret": "Secret: to be discovered during the story.",
+        "categories": {
+            "fight": "The FIGHT",
+            "team": "The team",
+            "island": "The island",
+            "story": "The story"
+        }
     },
     "achievements": {
         "first_medal": {

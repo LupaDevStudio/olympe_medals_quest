@@ -114,6 +114,7 @@ class Text():
 
         self.report = data["report"]
         self.achievements = data["achievements"]
+        self.achievements_menu = data["achievements_menu"]
         self.tutorial = data["tutorial"]
         self.popup = data["popup"]
 

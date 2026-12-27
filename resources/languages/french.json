@@ -218,12 +218,10 @@
         "music": "Volume de la musique",
         "sound_effects": "Volume des bruitages",
         "voices": "Volume des voix",
-        "achievements": "Accomplissements",
         "tutorial": "Tutoriel",
         "see_tutorial": "Lire le tutoriel",
         "credits": "Crédits",
-        "see_credits": "Voir le générique",
-        "see_achievements": "Voir la liste"
+        "see_credits": "Voir le générique"
     },
     "credits": {
         "title": "Olympe's Medals Quest",
@@ -1084,6 +1082,18 @@
         "salary_raises": "Nouveaux salaires, par trimestre :\n[RAISES]",
         "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT.",
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
+    },
+    "achievements_menu": {
+        "title": "Accomplissements",
+        "unlocked": "Débloqués",
+        "percentage": "@ %",
+        "secret": "Secret : à découvrir au fil de l'histoire.",
+        "categories": {
+            "fight": "Le FIGHT",
+            "team": "L'équipe",
+            "island": "L'île",
+            "story": "L'histoire"
+        }
     },
     "achievements": {
         "first_medal": {

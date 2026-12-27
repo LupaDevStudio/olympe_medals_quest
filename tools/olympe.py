@@ -1299,9 +1299,9 @@ def finish_dialog(GAME: Game, dialog_code: str) -> None:
 ### Achievements ###
 ####################
 
-def get_unlocked_achievements(GAME: Game) -> list[str]:
+def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     """
-    Compute the achievements satisfied by the current state of the game.
+    Compute the progress of all the achievements in a game.
 
     Parameters
     ----------
@@ -1310,35 +1310,46 @@ def get_unlocked_achievements(GAME: Game) -> list[str]:
 
     Returns
     -------
-    list[str]
-        Ids of the achievements.
+    dict[str, tuple[float, float]]
+        Current value and value to reach, for each id of achievement.
     """
     gold_categories = [
         SPORTS[medal.sport_id].category for medal in GAME.medals if medal.type_medal == "gold"]
-    list_skills = [
-        skill for athlete in GAME.team for skill in athlete.get_skills().values()]
+    list_points = [
+        skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
+    max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
 
-    conditions = {
-        "first_medal": len(GAME.medals) >= 1,
-        "gold_1": 1 in gold_categories,
-        "gold_2": 2 in gold_categories,
-        "gold_3": 3 in gold_categories,
-        "medals_10": len(GAME.medals) >= 10,
-        "medals_50": len(GAME.medals) >= 50,
-        "team_5": GAME.number_athletes >= 5,
-        "team_20": GAME.number_athletes >= 20,
-        "money": GAME.money >= 1000000,
-        "sports_10": len(GAME.unlocked_sports) >= 10,
-        "sports_all": len(GAME.unlocked_sports) == len(SPORTS),
-        "sports_complex": GAME.sports_complex.current_level == len(SPORTS_COMPLEX_EVOLUTION_DICT),
-        "reputation": any(athlete.reputation >= 900 for athlete in GAME.team),
-        "rank_s": any(skill["points"] >= 60 for skill in list_skills),
-        "secrets": GAME.has_cheated,
-        "olympe_ending": GAME.ending == "olympe",
-        "ariane_ending": GAME.ending == "ariane",
-        "difficult": GAME.ending != "" and GAME.difficulty == "difficult"
+    return {
+        "first_medal": (len(GAME.medals), 1),
+        "gold_1": (gold_categories.count(1), 1),
+        "gold_2": (gold_categories.count(2), 1),
+        "gold_3": (gold_categories.count(3), 1),
+        "medals_10": (len(GAME.medals), 10),
+        "medals_50": (len(GAME.medals), 50),
+        "team_5": (GAME.number_athletes, 5),
+        "team_20": (GAME.number_athletes, 20),
+        "money": (max(GAME.money, 0), 1000000),
+        "sports_10": (len(GAME.unlocked_sports), 10),
+        "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),
+        "sports_complex": (
+            GAME.sports_complex.current_level, len(SPORTS_COMPLEX_EVOLUTION_DICT)),
+        "reputation": (max_reputation, 900),
+        "rank_s": (max(list_points, default=0), 60),
+        "secrets": (int(GAME.has_cheated), 1),
+        "olympe_ending": (int(GAME.ending == "olympe"), 1),
+        "ariane_ending": (int(GAME.ending == "ariane"), 1),
+        "difficult": (int(GAME.ending != "" and GAME.difficulty == "difficult"), 1)
     }
-    return [achievement_id for achievement_id in conditions if conditions[achievement_id]]
+
+
+def get_unlocked_achievements(GAME: Game) -> list[str]:
+    """
+    Get the ids of the achievements satisfied by the current state of the game.
+    """
+    return [
+        achievement_id for achievement_id, (value, target)
+        in get_achievements_progress(GAME=GAME).items() if value >= target]
+
 
 def update_achievements(GAME: Game) -> None:
     """

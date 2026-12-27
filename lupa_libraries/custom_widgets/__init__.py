@@ -71,6 +71,7 @@ from lupa_libraries.custom_widgets.olympe_panels import (
     AutoLabel,
     ChoiceCard,
     FlatIconButton,
+    AchievementCard,
     GoalRow,
     IconOption,
     NavigationBar,

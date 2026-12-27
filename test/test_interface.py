@@ -33,6 +33,11 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
 from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
+from screens.achievements import (
+    CATEGORIES_ACHIEVEMENTS,
+    get_best_progress,
+    get_progress_text
+)
 from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
@@ -41,7 +46,7 @@ from tools.constants import (
 )
 from tools.data_structures import SPORTS
 from tools.olympe import get_report_text
-from tools.path import PATH_TEXT_FONT
+from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
 #################
 ### Constants ###
@@ -73,6 +78,29 @@ class TestTexts(unittest.TestCase):
         self.assertEqual(TEXT.replace_number(sentence, number=0), "0 place libre")
         TEXT.change_language("english")
         self.assertEqual(TEXT.replace_number("@ place(s)", number=0), "0 places")
+
+    def test_achievements_screen(self):
+        list_ids = [
+            achievement_id for icons in CATEGORIES_ACHIEVEMENTS.values() for achievement_id in icons]
+        self.assertEqual(sorted(list_ids), sorted(TEXT.achievements))
+        for icons in CATEGORIES_ACHIEVEMENTS.values():
+            for icon in icons.values():
+                self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
+
+        # The best progress of all the games is displayed
+        first_game, second_game = prepare_game(year=8), prepare_game(year=8)
+        first_game.money, second_game.money = 250000, 1000
+        first_game.medals = []
+        for edition in range(1, 4):
+            second_game.win_medal(
+                sport_id=second_game.first_sport, athlete_id="", type="silver", edition=edition)
+        with mock.patch("screens.achievements.USER_DATA", mock.Mock(
+                game_1=first_game, game_2=None, game_3=second_game)):
+            progress = get_best_progress()
+        self.assertEqual(progress["money"], (250000, 1000000))
+        self.assertEqual(progress["medals_10"][0], len(second_game.medals))
+        self.assertEqual(get_progress_text("first_medal", 0, 1), "")
+        self.assertEqual(get_progress_text("medals_10", 3, 10), "3 / 10")
 
     def test_arrow_at_the_end_of_the_text(self):
         layout = DialogLayout()

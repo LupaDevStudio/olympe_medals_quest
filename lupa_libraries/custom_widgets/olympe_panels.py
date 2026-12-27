@@ -130,6 +130,21 @@ class GoalRow(BoxLayout):
     is_done = BooleanProperty(False)
 
 
+class AchievementCard(BoxLayout):
+    """
+    Achievement with its icon, on a golden disc once it is unlocked. It can not be pressed.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    title = StringProperty()
+    subtitle = StringProperty()
+    is_unlocked = BooleanProperty(False)
+    # Hidden if there is no text
+    progress_text = StringProperty()
+    progress = NumericProperty(0)
+
+
 class ChoiceCard(StackCard):
     """
     Possible answer to a question, with its consequences.

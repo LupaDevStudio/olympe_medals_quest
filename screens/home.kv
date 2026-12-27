@@ -29,15 +29,29 @@
         pressed_color: COLORS.gold_pressed
         font_color: COLORS.dark_blue
         size_hint: (None, 0.085)
-        width: min(0.6*root.width, 0.36*root.height)
+        width: min(0.55*root.width, 0.36*root.height)
         font_size: 1.25 * FONTS_SIZES.title
         pos_hint: {"center_x": 0.5, "y": 0.06}
         font_ratio: root.font_ratio
         release_function: root.go_to_save
 
+    # Same margin and same size on both sides of the main button
     IconPressedButton:
+        id: achievements_button
+        icon_source: PATH_ICONS + "achievements.png"
+        size_hint: (None, None)
+        size: (settings_button.width, settings_button.height)
+        pos_hint: {"x": 0.04}
+        y: settings_button.y
+        font_ratio: root.font_ratio
+        size_hint_y_icon: 0.6
+        release_function: root.go_to_achievements
+
+    IconPressedButton:
+        id: settings_button
         icon_source: PATH_ICONS + "settings.png"
-        size_hint: (None, 0.07)
+        size_hint: (None, None)
+        height: min(0.07*root.height, 0.145*root.width)
         width: self.height
         pos_hint: {"right": 0.96}
         y: play_button.y + (play_button.height - self.height) / 2

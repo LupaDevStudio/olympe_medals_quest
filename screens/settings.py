@@ -78,11 +78,6 @@ class SettingsScreen(OlympeScreen):
     version_label = StringProperty(f"Version {__version__}")
     dev_mode = BooleanProperty(False)
 
-    ### Achievements ###
-
-    achievements_label = StringProperty()
-    see_achievements_label = StringProperty()
-
     ### Tutorial ###
 
     tutorial_label = StringProperty()
@@ -111,8 +106,6 @@ class SettingsScreen(OlympeScreen):
         self.music_label = my_text["music"]
         self.sound_effects_label = my_text["sound_effects"]
         self.voices_label = my_text["voices"]
-        self.achievements_label = my_text["achievements"]
-        self.see_achievements_label = my_text["see_achievements"]
         self.tutorial_label = my_text["tutorial"]
         self.see_tutorial_label = my_text["see_tutorial"]
         self.credits_label = my_text["credits"]
@@ -213,9 +206,6 @@ class SettingsScreen(OlympeScreen):
         USER_DATA.settings["sound_volume"] = self.sound_effects_level/10
         USER_DATA.save_changes()
         self.rebuild_configuration_bars()
-
-    def go_to_achievements(self):
-        self.go_to_next_screen(screen_name="achievements")
 
     def launch_credits(self):
         self.go_to_next_screen(screen_name="credits", next_dict_kwargs={"mode": "normal"})

@@ -56,6 +56,7 @@ from lupa_libraries.custom_widgets import (
     AutoLabel,
     ChoiceCard,
     CustomScrollview,
+    AchievementCard,
     GoalRow,
     OlympeContentPopup,
     RowLayout,

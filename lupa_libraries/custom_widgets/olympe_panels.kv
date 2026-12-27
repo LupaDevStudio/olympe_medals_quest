@@ -159,6 +159,88 @@
         progress: root.progress
         color: COLORS.green_gain if root.is_done else COLORS.gold
 
+<AchievementCard>:
+    orientation: "horizontal"
+    size_hint: (1, None)
+    height: max(texts.minimum_height + 20*self.font_ratio, 62*self.font_ratio)
+    padding: (12*self.font_ratio, 0, 12*self.font_ratio, 0)
+    spacing: 12*self.font_ratio
+
+    canvas.before:
+        Color:
+            rgba: COLORS.card_in_card if self.is_unlocked else COLORS.transparent_black
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [RADIUS_CARD*self.font_ratio]
+        Color:
+            rgba: COLORS.gold if self.is_unlocked else COLORS.border
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, RADIUS_CARD*self.font_ratio)
+            width: BUTTON_LINE_WIDTH*self.font_ratio
+
+    AnchorLayout:
+        size_hint: (None, 1)
+        width: 42*root.font_ratio
+
+        RelativeLayout:
+            size_hint: (None, None)
+            size: (42*root.font_ratio, 42*root.font_ratio)
+
+            canvas.before:
+                Color:
+                    rgba: COLORS.gold if root.is_unlocked else COLORS.track
+                SmoothEllipse:
+                    pos: 0, 0
+                    size: self.size
+
+            Image:
+                source: root.icon_source
+                size_hint: (0.58, 0.58)
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                color: COLORS.dark_blue if root.is_unlocked else COLORS.gray_text
+
+    BoxLayout:
+        id: texts
+        orientation: "vertical"
+        size_hint: (1, None)
+        height: self.minimum_height
+        pos_hint: {"center_y": 0.5}
+        spacing: 3*root.font_ratio
+
+        AutoLabel:
+            text: root.title
+            font_ratio: root.font_ratio
+            label_font: PATH_TITLE_FONT
+            label_size: FONTS_SIZES.button
+            color: COLORS.gold if root.is_unlocked else COLORS.white
+
+        AutoLabel:
+            text: root.subtitle
+            font_ratio: root.font_ratio
+            label_size: FONTS_SIZES.small_label
+            color: COLORS.gray_text
+
+        # Progress towards the achievement
+        BoxLayout:
+            size_hint: (1, None)
+            height: 16*root.font_ratio if root.progress_text != "" else 0
+            opacity: 1 if root.progress_text != "" else 0
+            spacing: 8*root.font_ratio
+
+            ProgressLine:
+                font_ratio: root.font_ratio
+                progress: root.progress
+                pos_hint: {"center_y": 0.5}
+
+            Label:
+                text: root.progress_text
+                size_hint: (None, 1)
+                width: self.texture_size[0]
+                font_name: PATH_TEXT_FONT
+                font_size: FONTS_SIZES.small_label*root.font_ratio
+                color: COLORS.gold
+
 <ChoiceCard>:
     background_color: COLORS.selected if self.is_selected else COLORS.card_in_card
     border_color: COLORS.border
