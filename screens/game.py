@@ -52,9 +52,11 @@ from tools.fight import (
     is_fight_finished
 )
 from tools.goals import (
+    SPONSORS_DICT,
     get_goal_progress,
     get_goal_progress_text,
-    get_goal_text
+    get_goal_text,
+    get_time_left_text
 )
 from tools.graphics import (
     COLORS,
@@ -289,34 +291,64 @@ class GameScreen(OlympeScreen):
         for task in tasks:
             scrollview_layout.add_widget(self.create_task_card(task=task))
 
-        # Progress of the missions and of the contracts
-        list_goals = self.GAME.objectives + self.GAME.contracts
-        if list_goals != []:
-            goals_card = StackCard(
-                font_ratio=self.font_ratio,
-                release_function=partial(self.go_to_menu, "objectives"))
-            header = RowLayout(font_ratio=self.font_ratio)
-            header.add_widget(AutoLabel(
-                text=TEXT.objectives["title"],
-                font_ratio=self.font_ratio,
-                label_font=PATH_TITLE_FONT,
-                label_size=FONTS_SIZES.subtitle))
-            # Same arrow as the other cards which can be pressed
-            header.add_widget(Image(
-                source=PATH_ICONS + "right_arrow.png",
-                size_hint=(None, None),
-                size=(14 * self.font_ratio, 14 * self.font_ratio),
-                pos_hint={"center_y": 0.5}))
-            goals_card.add_widget(header)
-            for goal in list_goals:
-                progress = get_goal_progress(GAME=self.GAME, goal=goal)
-                goals_card.add_widget(GoalRow(
+        # Progress of the missions of Olympe, then of the contracts of the sponsors
+        for title, list_goals in (
+                (TEXT.objectives["missions"], self.GAME.objectives),
+                (TEXT.objectives["sponsors"], self.GAME.contracts)):
+            if list_goals != []:
+                scrollview_layout.add_widget(
+                    self.create_goals_card(title=title, list_goals=list_goals))
+
+    def create_goals_card(self, title: str, list_goals: list[dict]) -> StackCard:
+        """
+        Create the card with the progress of several goals, which opens the menu of the goals.
+
+        Parameters
+        ----------
+        title : str
+            Title of the card.
+        list_goals : list[dict]
+            Missions of Olympe or contracts of the sponsors.
+
+        Returns
+        -------
+        StackCard
+            Card to add in the scrollview.
+        """
+        goals_card = StackCard(
+            font_ratio=self.font_ratio,
+            release_function=partial(self.go_to_menu, "objectives"))
+        header = RowLayout(font_ratio=self.font_ratio)
+        header.add_widget(AutoLabel(
+            text=title,
+            font_ratio=self.font_ratio,
+            label_font=PATH_TITLE_FONT,
+            label_size=FONTS_SIZES.subtitle))
+        # Same arrow as the other cards which can be pressed
+        header.add_widget(Image(
+            source=PATH_ICONS + "right_arrow.png",
+            size_hint=(None, None),
+            size=(14 * self.font_ratio, 14 * self.font_ratio),
+            pos_hint={"center_y": 0.5}))
+        goals_card.add_widget(header)
+
+        for goal in list_goals:
+            # Name of the sponsor and time left
+            if "sponsor" in goal:
+                goals_card.add_widget(AutoLabel(
+                    text=SPONSORS_DICT[goal["sponsor"]]["name"] + "  -  " +
+                    get_time_left_text(GAME=self.GAME, contract=goal),
                     font_ratio=self.font_ratio,
-                    text=get_goal_text(goal=goal),
-                    progress_text=get_goal_progress_text(GAME=self.GAME, goal=goal),
-                    progress=progress / goal["target"],
-                    is_done=progress >= goal["target"]))
-            scrollview_layout.add_widget(goals_card)
+                    label_size=FONTS_SIZES.small_label,
+                    color=COLORS.gray_text))
+            progress = get_goal_progress(GAME=self.GAME, goal=goal)
+            goals_card.add_widget(GoalRow(
+                font_ratio=self.font_ratio,
+                text=get_goal_text(goal=goal),
+                progress_text=get_goal_progress_text(GAME=self.GAME, goal=goal),
+                progress=progress / goal["target"],
+                is_done=progress >= goal["target"]))
+        return goals_card
 
     def create_task_card(self, task: dict) -> TaskCard:
         """

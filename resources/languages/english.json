@@ -1274,6 +1274,7 @@
     "objectives": {
         "title": "Goals",
         "missions": "Olympe's missions",
+        "sponsors": "Sponsor contracts",
         "reward": "Reward: $@ per mission",
         "reward_all": "plus $@ for all three",
         "no_mission": "Olympe will give you her first missions after your first FIGHT.",

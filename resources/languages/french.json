@@ -1274,6 +1274,7 @@
     "objectives": {
         "title": "Objectifs",
         "missions": "Missions d'Olympe",
+        "sponsors": "Contrats des sponsors",
         "reward": "Récompense : @ $ par mission",
         "reward_all": "et @ $ de plus pour les trois",
         "no_mission": "Olympe vous confiera ses premières missions après votre premier FIGHT.",

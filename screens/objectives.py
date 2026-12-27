@@ -41,6 +41,7 @@ from tools.goals import (
     get_goal_progress_text,
     get_goal_text,
     get_reward_all_objectives,
+    get_time_left_text,
     get_reward_objective,
     sign_contract
 )
@@ -167,11 +168,9 @@ class ObjectivesScreen(OlympeScreen):
             title=SPONSORS_DICT[contract["sponsor"]]["name"],
             accent_color=COLORS.light_blue_olympe)
         card.add_widget(self.create_goal_row(goal=contract))
-        time_left = contract["deadline"] - self.GAME.date
-        is_urgent = time_left <= 1
+        is_urgent = contract["deadline"] - self.GAME.date <= 1
         card.add_widget(self.create_text(
-            text=self.my_text["time_left_one" if is_urgent else "time_left"].replace(
-                "@", str(time_left)),
+            text=get_time_left_text(GAME=self.GAME, contract=contract),
             color=COLORS.red_expense if is_urgent else COLORS.gray_text))
         card.add_widget(self.create_text(text="  -  ".join(
             self.my_text[key].replace("@", TEXT.format_number(contract[key]))

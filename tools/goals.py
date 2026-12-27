@@ -420,6 +420,15 @@ def update_contracts(GAME: Game) -> None:
         generate_sponsor_offers(GAME=GAME)
 
 
+def get_time_left_text(GAME: Game, contract: dict) -> str:
+    """
+    Describe the number of trimesters left to fulfil a contract.
+    """
+    time_left = contract["deadline"] - GAME.date
+    return TEXT.objectives["time_left_one" if time_left <= 1 else "time_left"].replace(
+        "@", str(time_left))
+
+
 def begin_sponsors(GAME: Game) -> None:
     """
     Create the first offers, for the games where the sponsors have just been introduced.
