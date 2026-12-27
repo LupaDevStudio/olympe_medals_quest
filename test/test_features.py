@@ -99,6 +99,7 @@ from tools.olympe import (
     update_notifications
 )
 from tools.plannings import (
+    get_care_planning,
     TEMPLATES_DICT,
     apply_template,
     get_athletes_from_group,
@@ -1118,6 +1119,30 @@ class TestPlannings(unittest.TestCase):
                 GAME=game, athlete=athlete, activity=ACTIVITIES["massage"],
                 activity_pos_in_planning=0)
             self.assertEqual(TEXT.schedule["rest_lost"] in text, is_lost)
+
+    def test_hospital_is_often_useful(self):
+        rd.seed(12)
+        game = prepare_game()
+        game.unlocked_activities += ["convalescence_1", "convalescence_2"]
+        game.money = 10**6
+        athlete = game.team[0]
+        number_treatments = 0
+        for _ in range(300):
+            athlete.heal()
+            game.hurt_athlete(athlete=athlete, health_type="illness")
+            self.assertIn(athlete.health["type_injury"], TEXT.injuries)
+            number_treatments += get_care_planning(
+                GAME=game, athlete=athlete)[0].startswith("convalescence")
+        self.assertGreater(number_treatments, 90)
+
+        # The tired athletes are more often ill, but never most of the time
+        athlete.trait = ""
+        list_probabilities = []
+        for fatigue in (0, 0.5, 1):
+            athlete.fatigue = fatigue
+            list_probabilities.append(athlete.get_probability_illness())
+        self.assertEqual(list_probabilities, sorted(list_probabilities))
+        self.assertLess(list_probabilities[-1], 0.2)
 
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]

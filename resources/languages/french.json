@@ -949,11 +949,11 @@
         },
         "illness": {
             "title": "Maladies",
-            "text": "Un athlète malade ne peut plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent. La convalescence à l'hôpital le repose tout autant, et accélère sa guérison."
+            "text": "Plus un athlète est fatigué, plus il risque de tomber malade. Il ne peut alors plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent. La convalescence à l'hôpital le repose tout autant, et accélère sa guérison."
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains et lui fait perdre des compétences.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation accélère la guérison."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains, et lui fait perdre un peu de force, de vitesse, de technique et de précision.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation accélère la guérison."
         },
         "expansion": {
             "title": "Agrandissement",
@@ -1056,6 +1056,7 @@
         "": "En forme",
         "illness_flu": "Grippe",
         "illness_gastroenteritis": "Gastro-entérite",
+        "illness_bronchitis": "Bronchite",
         "illness_mononucleosis": "Mononucléose",
         "injury_sprain": "Entorse",
         "injury_tendinitis": "Tendinite",
@@ -1072,7 +1073,7 @@
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
         "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",
         "illness": "[NAME] est malade ([HEALTH]). Durée prévue, en trimestres : [TIME].",
-        "injury": "[NAME] s'est fait mal ([HEALTH]) et perd quelques compétences. Durée prévue, en trimestres : [TIME].",
+        "injury": "[NAME] s'est fait mal ([HEALTH]) et perd un peu de force, de vitesse, de technique et de précision. Durée prévue, en trimestres : [TIME].",
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",
         "retirement": "À [AGE] ans, [NAME] prend une retraite bien méritée.",
         "experience_bonus": "Vos athlètes sont motivés : ils ont gagné [BONUS] % d'expérience supplémentaire ce trimestre.",

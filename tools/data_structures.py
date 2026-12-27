@@ -192,9 +192,10 @@ ORDER_MEDALS = ["gold", "silver", "bronze"]
 
 # Possible duration in trimesters for each health issue
 ILLNESSES_DICT = {
-    "illness_flu": (1, 1),
     "illness_gastroenteritis": (1, 1),
-    "illness_mononucleosis": (2, 3)
+    "illness_flu": (1, 2),
+    "illness_bronchitis": (2, 3),
+    "illness_mononucleosis": (2, 4)
 }
 INJURIES_DICT = {
     "injury_sprain": (1, 1),
@@ -202,8 +203,8 @@ INJURIES_DICT = {
     "injury_muscle_tear": (2, 3),
     "injury_fracture": (3, 4)
 }
-BASE_PROBABILITY_ILLNESS = 0.01
-FATIGUE_PROBABILITY_ILLNESS = 0.04
+BASE_PROBABILITY_ILLNESS = 0.025
+FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
 # Points lost in the physical stats for each trimester of absence
 POINTS_LOST_INJURY = 1

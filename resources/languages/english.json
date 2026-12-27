@@ -949,11 +949,11 @@
         },
         "illness": {
             "title": "Illnesses",
-            "text": "An ill athlete can no longer train for one or more quarters. Holidays give them rest. Convalescence in hospital is just as restful, and speeds up their recovery."
+            "text": "The more tired an athlete is, the more likely they are to fall ill. They can then no longer train for one or more quarters. Holidays give them rest. Convalescence in hospital is just as restful, and speeds up their recovery."
         },
         "injury": {
             "title": "Injuries",
-            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field and makes them lose skills.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy speeds up recovery."
+            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field, and makes them lose a little strength, speed, technique and precision.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy speeds up recovery."
         },
         "expansion": {
             "title": "Expansion",
@@ -1056,6 +1056,7 @@
         "": "Healthy",
         "illness_flu": "Flu",
         "illness_gastroenteritis": "Gastroenteritis",
+        "illness_bronchitis": "Bronchitis",
         "illness_mononucleosis": "Mononucleosis",
         "injury_sprain": "Sprain",
         "injury_tendinitis": "Tendinitis",
@@ -1072,7 +1073,7 @@
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
         "first_sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]!",
         "illness": "[NAME] is ill ([HEALTH]). Expected duration, in quarters: [TIME].",
-        "injury": "[NAME] got injured ([HEALTH]) and loses some skills. Expected duration, in quarters: [TIME].",
+        "injury": "[NAME] got injured ([HEALTH]) and loses a little strength, speed, technique and precision. Expected duration, in quarters: [TIME].",
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
