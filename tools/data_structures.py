@@ -324,6 +324,10 @@ DIALOGS_UNLOCKING_ROOMS = {
     "secret_affairs_room": "narcisse_lobbying",
     "sports_3_room": "olympe_medal_2_gold"
 }
+# Dialogs introducing the next levels of a room, with the first level concerned
+DIALOGS_UNLOCKING_ROOM_LEVELS = {
+    "conference_room": (2, "narcisse_sponsors")
+}
 
 ##############
 ### Events ###
@@ -1977,7 +1981,7 @@ class Game():
         """
         return {
             room_id: room for room_id, room in self.sports_complex.rooms_unlocked.items()
-            if self.is_room_introduced(room_id=room_id)}
+            if self.is_room_introduced(room_id=room_id, level=room.current_level)}
 
     def __init__(self, dict_to_load: dict = {}) -> None:
 
@@ -2099,10 +2103,30 @@ class Game():
     def increase_counter(self, counter_id: str) -> None:
         self.counters[counter_id] = self.counters.get(counter_id, 0) + 1
 
-    def is_room_introduced(self, room_id: str) -> bool:
-        dialog_id = DIALOGS_UNLOCKING_ROOMS.get(room_id)
-        return dialog_id is None or dialog_id in self.seen_dialogs or \
-            room_id in self.sports_complex.rooms_bought
+    def is_room_introduced(self, room_id: str, level: int = 1) -> bool:
+        """
+        Check that a character has already presented a level of a room.
+
+        Parameters
+        ----------
+        room_id : str
+            Id of the room.
+        level : int, optional (default is 1)
+            Level of the room.
+
+        Returns
+        -------
+        bool
+            Always True for the levels already bought.
+        """
+        if self.get_room_level(room_id=room_id) >= level:
+            return True
+        list_dialogs = [DIALOGS_UNLOCKING_ROOMS.get(room_id)]
+        first_level, dialog_id = DIALOGS_UNLOCKING_ROOM_LEVELS.get(room_id, (1, None))
+        if level >= first_level:
+            list_dialogs.append(dialog_id)
+        return all(
+            dialog_id is None or dialog_id in self.seen_dialogs for dialog_id in list_dialogs)
 
     def get_room_level(self, room_id: str) -> int:
         if room_id not in self.sports_complex.rooms_bought:

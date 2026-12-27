@@ -103,7 +103,7 @@ class SportsComplexScreen(OlympeScreen):
         for element in SPORTS_COMPLEX_EVOLUTION_DICT[str(sports_complex_level)]["rooms_unlocked"]:
             room_id = element[0]
             room_level = element[1]
-            if not self.GAME.is_room_introduced(room_id=room_id):
+            if not self.GAME.is_room_introduced(room_id=room_id, level=room_level):
                 continue
             text = TEXT.sports_complex["room"].replace(
                 "[ROOM]", TEXT.rooms[room_id]["name"])

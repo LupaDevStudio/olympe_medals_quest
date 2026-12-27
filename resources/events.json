@@ -508,10 +508,11 @@
         },
         "narcisse_sponsors": {
             "immediate": true,
-            "year": 12,
+            "year": 9,
             "trimester": 2,
             "order": 1,
             "conditions": {
+                "min_sports_complex_level": 2,
                 "min_room_level": [
                     "conference_room",
                     1

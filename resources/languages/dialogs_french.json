@@ -3440,7 +3440,7 @@
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "Pour abréger cette ambiance : nous voudrions faire venir des sponsors. Je vous en avais parlé le premier jour, Phil.",
+            "text": "Pour abréger cette ambiance : nous voudrions faire venir des sponsors.",
             "background": "conference_room"
         },
         {
@@ -3550,6 +3550,18 @@
             "character": "ariane",
             "expression": "sad",
             "text": "Elles sont très bien, mes chaises pliantes...",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "... Mais il faut bien l'admettre : avec un étage de plus, Elysia News pourrait recevoir des sponsors dignement. Et le nouveau complexe a la place. À vous d'en décider, Phil.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Un étage de plus, des sponsors, et peut-être même des chaises qui ne se plient pas. On n'arrête plus le progrès.)",
             "background": "conference_room"
         }
     ],

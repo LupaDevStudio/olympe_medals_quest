@@ -952,6 +952,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = set(value) <= set(GAME.unlocked_modes)
         elif key == "min_room_level":
             is_satisfied = GAME.get_room_level(room_id=value[0]) >= value[1]
+        elif key == "min_sports_complex_level":
+            is_satisfied = GAME.sports_complex.current_level >= value
         elif key == "max_room_level":
             is_satisfied = GAME.get_room_level(room_id=value[0]) <= value[1]
         elif key == "seen_dialog":

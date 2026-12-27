@@ -50,12 +50,12 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
 - Dès qu'un athlète dépasse trente ans, Diane explique à Phil que le potentiel physique baisse un peu chaque année. Hector, vexé, se console : le charme ne vieillit jamais.
 - Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage. Le jour de son premier massage, terrifiée par un genou, elle demande à Phil d'attendre derrière la porte. Le genou fait « crac », mais un bon « crac » : elle n'a plus peur.
+- **Les sponsors** : à partir de l'année 9, une fois le complexe agrandi, Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée. Il leur faut un étage de plus à la salle de presse : c'est ce qui ouvre le niveau 2 d'Elysia News.
 
 ## Acte III : l'ambition et ses compromis (années 10 à 16)
 
 - Hector explique comment licencier un athlète, tout en suppliant Phil de ne pas le faire.
 - Une fois un premier sport « mélangé » à portée, Narcisse vise des disciplines plus prestigieuses.
-- Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée.
 - **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas. Au premier « petit billet » glissé au comité, Ariane lui rend le portrait qu'elle écrivait sur lui, « l'histoire d'un homme honnête » : il lui faut une autre première phrase. Narcisse le range dans un dossier, sans rien dire.
 
 ## Les rivaux d'Hesperia (années 8 à 17)

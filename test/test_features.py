@@ -564,12 +564,32 @@ class TestStory(unittest.TestCase):
         self.assertIn("theresa", game.unlocked_characters)
 
     def test_immediate_dialogs_respect_the_dates_of_the_story(self):
-        game = prepare_game(year=11)
+        game = prepare_game(year=8)
+        game.sports_complex.current_level = 2
         game.sports_complex.rooms_bought["conference_room"] = Room(
             {"id": "conference_room", "current_level": 1})
         self.assertNotIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
-        game.year = 13
+        game.year = 10
         self.assertIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
+
+    def test_sponsors_introduce_the_second_level_of_the_press_room(self):
+        game = prepare_game(year=10)
+        game.sports_complex.rooms_bought["conference_room"] = Room(
+            {"id": "conference_room", "current_level": 1})
+        # The scene waits for a sports complex which is big enough
+        game.sports_complex.current_level = 1
+        self.assertNotIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
+        game.sports_complex.current_level = 2
+        self.assertIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
+
+        self.assertNotIn("conference_room", game.available_rooms)
+        finish_dialog(GAME=game, dialog_code="narcisse_sponsors")
+        self.assertEqual(game.available_rooms["conference_room"].current_level, 2)
+        # The levels already bought in the old saves are kept
+        game.seen_dialogs.remove("narcisse_sponsors")
+        game.sports_complex.rooms_bought["conference_room"].current_level = 2
+        self.assertTrue(game.is_room_introduced(room_id="conference_room", level=2))
+        self.assertFalse(game.is_room_introduced(room_id="conference_room", level=3))
 
     def test_salaries_are_raised_as_soon_as_they_are_asked(self):
         game = prepare_game(year=6)

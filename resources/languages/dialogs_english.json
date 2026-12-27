@@ -3440,7 +3440,7 @@
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "To cut this mood short: we would like to bring in sponsors. I mentioned it to you on the first day, Phil.",
+            "text": "To cut this mood short: we would like to bring in sponsors.",
             "background": "conference_room"
         },
         {
@@ -3550,6 +3550,18 @@
             "character": "ariane",
             "expression": "sad",
             "text": "There's nothing wrong with my folding chairs...",
+            "background": "conference_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "... But I have to admit it: with one more floor, Elysia News could welcome sponsors properly. And the new complex has the space. It's up to you, Phil.",
+            "background": "conference_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(One more floor, some sponsors, and maybe even chairs that don't fold. There's no stopping progress.)",
             "background": "conference_room"
         }
     ],
