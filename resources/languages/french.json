@@ -1077,6 +1077,7 @@
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
         "contract_done": "Contrat rempli avec [SPONSOR] : vous recevez une prime de [MONEY] $ !",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
+        "salary_raises": "Nouveaux salaires, par trimestre :\n[RAISES]",
         "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT.",
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
     },

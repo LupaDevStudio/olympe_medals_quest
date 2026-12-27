@@ -85,6 +85,7 @@ from tools.olympe import (
     get_potential_text,
     get_report_text,
     launch_new_phase,
+    raise_salaries,
     update_notifications
 )
 from tools.plannings import (
@@ -507,6 +508,26 @@ class TestStory(unittest.TestCase):
         self.assertNotIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
         game.year = 13
         self.assertIn("narcisse_sponsors", add_immediate_notifications(GAME=game))
+
+    def test_salaries_are_raised_as_soon_as_they_are_asked(self):
+        game = prepare_game(year=6)
+        previous_salaries = [athlete.salary for athlete in game.team]
+        finish_dialog(GAME=game, dialog_code="hector_salary_augmentation")
+        for athlete, previous_salary in zip(game.team, previous_salaries):
+            self.assertGreaterEqual(athlete.salary, round(1.1 * previous_salary))
+            self.assertLessEqual(athlete.salary, round(1.5 * previous_salary))
+        # The user sees the new salaries, and they are saved with the game
+        text = get_report_text(GAME=Game(game.export_dict()))
+        for athlete in game.team:
+            self.assertIn(athlete.full_name, text)
+
+    def test_salaries_never_decrease(self):
+        game = prepare_game(year=7)
+        game.team[0].set_salary(100000)
+        game.team[1].set_salary(100)
+        raise_salaries(GAME=game)
+        self.assertEqual(game.team[0].salary, 100000)
+        self.assertEqual(game.team[1].salary, 150)
 
     def test_first_massage(self):
         game = prepare_game(year=11)

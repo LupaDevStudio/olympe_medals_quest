@@ -296,6 +296,7 @@
             "order": 1,
             "pass_athlete_name": "first_athlete",
             "effects": {
+                "min_raise": 0.1,
                 "unlocked_modes": [
                     "salary_augmentation",
                     "grow_old"

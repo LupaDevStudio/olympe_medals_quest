@@ -110,6 +110,8 @@ FIRST_PERFORMERS = {
 }
 # The first donations of Olympe depend on it: the coffers must be empty after two trimesters
 SALARY_FIRST_ATHLETE = 1200
+# Limit of the raise of an athlete each year, the rest being asked the next year
+MAX_YEARLY_RAISE = 0.5
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
@@ -138,6 +140,31 @@ def compute_salary(athlete: Athlete, game_difficulty: Literal["easy", "medium", 
     salary = base_salary + ((arithmetic_factor_salary * score_athlete) ** geometric_factor_salary)*1000
 
     return int(salary * athlete.get_trait_factor("salary"))
+
+def raise_salaries(GAME: Game, min_raise: float = 0) -> None:
+    """
+    Raise the salaries of the team according to the level of the athletes, and tell it to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    min_raise : float, optional (default is 0)
+        Smallest raise of all the athletes, compared to their current salary.
+    """
+    list_raises = []
+    for athlete in GAME.team:
+        previous_salary = athlete.salary
+        new_salary = compute_salary(athlete=athlete, game_difficulty=GAME.difficulty)
+        # The athletes never accept a lower salary
+        new_salary = min(
+            max(new_salary, round(previous_salary * (1 + min_raise))),
+            round(previous_salary * (1 + MAX_YEARLY_RAISE)))
+        if new_salary > previous_salary:
+            athlete.set_salary(salary=new_salary)
+            list_raises.append([athlete.full_name, previous_salary, new_salary])
+    if list_raises != []:
+        GAME.add_to_report("salary_raises", RAISES=list_raises)
 
 def get_health_string(athlete: Athlete) -> str:
     is_hurt = athlete.is_hurt
@@ -257,6 +284,10 @@ def get_report_text(GAME: Game) -> str:
                 value = format_money(value)
             elif key == "GOAL":
                 value = get_goal_text(goal=value)
+            elif key == "RAISES":
+                value = "\n".join(
+                    f"  {name} : {format_money(previous)} -> {format_money(new)} $"
+                    for name, previous, new in value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)
     return "\n\n".join(list_lines)
@@ -1194,6 +1225,9 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
             GAME.update_athletes_bonus()
             GAME.add_to_report("experience_bonus", BONUS=int(100*value_effect))
 
+        elif key_effect == "min_raise":
+            raise_salaries(GAME=GAME, min_raise=value_effect)
+
         elif key_effect == "rivals_malus":
             GAME.rivals_malus = min(GAME.rivals_malus + value_effect, MAX_RIVALS_MALUS)
             GAME.add_to_report("rivals_malus", MALUS=round(100*value_effect))
@@ -1371,10 +1405,7 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
 
     # Update the salaries at the beginning of the year
     if "salary_augmentation" in GAME.unlocked_modes and GAME.trimester == 1:
-        for athlete in GAME.team:
-            new_salary = compute_salary(athlete=athlete, game_difficulty=GAME.difficulty)
-            # The athletes never accept a lower salary
-            athlete.set_salary(salary=max(new_salary, athlete.salary))
+        raise_salaries(GAME=GAME)
 
     # Update the missions of Olympe and the contracts of the sponsors
     update_objectives(GAME=GAME)
