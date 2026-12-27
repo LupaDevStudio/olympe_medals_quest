@@ -1,5 +1,5 @@
 """
-Draw the white icons of the interface.
+Draw the icons of the interface.
 
 All the icons are described here as vector shapes on a grid of 100 x 100, with the same style: thick
 rounded shapes, the main part being opaque and the secondary part being half transparent. They stay
@@ -33,6 +33,8 @@ PATH_EXPORT = Path(__file__).resolve().parents[2] / "resources" / "images" / "ic
 # The drawings are twice bigger than the export, which stays small to be reduced smoothly in game
 DRAWING_SIZE = 512
 EXPORT_SIZE = 256
+
+RED = (226, 48, 56, 255)
 
 # Opacities of the layers
 MAIN = 1
@@ -158,6 +160,19 @@ def draw_icon(layers: list[tuple]) -> Image.Image:
     icon.putalpha(alpha)
     return icon
 
+
+def draw_cross() -> Image.Image:
+    """
+    Draw the red and white cross of the injured athletes, with the wide arms of a pharmacy sign.
+    """
+    # The white border keeps the cross visible on all the portraits
+    path = "M28 5 H72 V28 H95 V72 H72 V95 H28 V72 H5 V28 H28Z"
+    inner_path = "M33 10 H67 V33 H90 V67 H67 V90 H33 V67 H10 V33 H33Z"
+    border = draw_icon(layers=[(MAIN, fill(path, 8))])
+    cross = Image.new("RGBA", border.size, RED)
+    border.paste(cross, mask=draw_icon(layers=[(MAIN, fill(inner_path, 5))]).getchannel("A"))
+    return border
+
 #############
 ### Icons ###
 #############
@@ -168,9 +183,9 @@ ICONS: dict[str, list[tuple]] = {
     ### Menus ###
 
     "home": [
-        (SECOND, fill("M22 46 L50 22 L78 46 V82 Q78 90 70 90 H30 Q22 90 22 82Z")),
-        (MAIN, line("M10 48 L50 13 L90 48", 11), 4),
-        (MAIN, fill("M40 90 V70 Q40 61 50 61 Q60 61 60 70 V90Z"), 0)
+        (MAIN, fill("M20 48 L50 22 L80 48 V83 Q80 92 71 92 H29 Q20 92 20 83Z")),
+        (MAIN, line("M9 49 L50 13 L91 49", 11), 4.5),
+        (CUT, fill("M40 95 V72 Q40 62 50 62 Q60 62 60 72 V95Z"))
     ],
     "team": [
         (SECOND, disc(20, 40, 11) + disc(80, 40, 11) +
@@ -201,16 +216,15 @@ ICONS: dict[str, list[tuple]] = {
         (MAIN, disc(45, 55, 8))
     ],
     "activities_menu": [
-        (SECOND, box(15, 14, 70, 80, 11)),
-        (MAIN, box(33, 6, 34, 17, 7), 4),
-        (MAIN, line("M27 41 L32 46 L41 36 M27 60 L32 65 L41 55 M27 79 L32 84 L41 74", 6.5) +
-         line("M54 41 H73 M54 60 H73 M54 79 H73", 7))
+        (MAIN, box(13, 13, 74, 82, 12)),
+        (MAIN, box(32, 4, 36, 18, 7), 4.5),
+        (CUT, line("M26 43 L32 49 L42 37 M26 71 L32 77 L42 65", 8) +
+         line("M56 43 H73 M56 71 H73", 8.5))
     ],
     "recruit": [
-        (SECOND, fill("M8 82 V76 C8 60 22 51 38 51 C54 51 68 60 68 76 V82 Q68 90 60 90 H16 "
-                      "Q8 90 8 82Z")),
-        (MAIN, disc(38, 28, 18)),
-        (MAIN, line("M78 34 V62 M64 48 H92", 10), 4)
+        (MAIN, disc(37, 27, 19) +
+         fill("M6 83 V77 C6 61 21 52 37 52 C53 52 68 61 68 77 V83 Q68 91 60 91 H14 Q6 91 6 83Z")),
+        (MAIN, line("M78 28 V58 M63 43 H93", 11), 5)
     ],
     "medals": [
         (SECOND, fill("M16 7 H36 L56 42 L40 50Z", 4) + fill("M84 7 H64 L44 42 L60 50Z", 4)),
@@ -226,9 +240,8 @@ ICONS: dict[str, list[tuple]] = {
         (CUT, star(50, 33, 15))
     ],
     "settings": [
-        (MAIN, gear(50, 50, 43, 12)),
-        (CUT, disc(50, 50, 18)),
-        (SECOND, disc(50, 50, 13))
+        (MAIN, gear(50, 50, 44, 12)),
+        (CUT, disc(50, 50, 16))
     ],
     "tutorial": [
         (MAIN, disc(50, 17, 11) + line("M39 42 H52 V84 M35 85 H68", 14))
@@ -284,9 +297,7 @@ ICONS: dict[str, list[tuple]] = {
         (MAIN, fill("M51 4 C54 24 84 36 84 63 C84 83 69 97 50 97 C31 97 16 83 16 63 "
                     "C16 48 25 41 30 28 C35 34 37 39 39 44 C48 34 52 20 51 4Z")),
         (CUT, fill("M52 50 C54 62 67 66 67 78 C67 88 60 92 50 92 C40 92 33 87 33 78 "
-                   "C33 68 46 64 52 50Z")),
-        (SECOND, fill("M52 50 C54 62 67 66 67 78 C67 88 60 92 50 92 C40 92 33 87 33 78 "
-                      "C33 68 46 64 52 50Z"))
+                   "C33 68 46 64 52 50Z"))
     ],
     "idea": [
         (SECOND, line("M50 6 V7 M8 44 H12 M88 44 H92 M20 15 L22 17 M80 15 L78 17", 8)),
@@ -353,4 +364,5 @@ ICONS: dict[str, list[tuple]] = {
 if __name__ == "__main__":
     for icon_id, icon_layers in ICONS.items():
         draw_icon(layers=icon_layers).save(PATH_EXPORT / f"{icon_id}.png", optimize=True)
-    print(f"{len(ICONS)} icons saved")
+    draw_cross().save(PATH_EXPORT / "hurt.png", optimize=True)
+    print(f"{len(ICONS) + 1} icons saved")

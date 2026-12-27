@@ -938,162 +938,6 @@
             "kind": "cutout",
             "prompt": "One bronze medal for a video game reward. A round bronze disc with a five-pointed faceted star in relief, a pair of small stylised bronze wings on its sides, hanging from a short green ribbon with a white stripe and a bronze bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
         },
-        "icons/achievements.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a trophy cup with a star on it."
-        },
-        "icons/activities_menu.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a clipboard with check marks and a small dumbbell in front of it."
-        },
-        "icons/calendar.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a calendar page with two rings and small day marks.",
-            "is_optional": true
-        },
-        "icons/delete.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a trash can with a lid."
-        },
-        "icons/detailed_view.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a list: two squares on the left, each with two horizontal lines on its right.",
-            "is_optional": true
-        },
-        "icons/dev_mode.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a browser window containing the symbol </>.",
-            "is_optional": true
-        },
-        "icons/flame.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a single solid filled flame."
-        },
-        "icons/grid_view.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: four rounded squares in a two by two grid.",
-            "is_optional": true
-        },
-        "icons/home.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a simple house with a door.",
-            "is_optional": true
-        },
-        "icons/hurt.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a thick solid filled medical cross.",
-            "is_optional": true,
-            "color": "#EF5959",
-            "outline": "#000000"
-        },
-        "icons/idea.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a light bulb with short rays."
-        },
-        "icons/left_arrow.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a solid filled arrowhead pointing left.",
-            "is_optional": true
-        },
-        "icons/level_up.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a solid filled arrow pointing up with three short bars under it.",
-            "is_optional": true
-        },
-        "icons/medals.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a round medal hanging from a ribbon."
-        },
-        "icons/minus.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of one thick solid horizontal bar.",
-            "is_optional": true
-        },
-        "icons/money.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a coin with a letter E with two horizontal strokes.",
-            "is_optional": true
-        },
-        "icons/objectives.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a round target with an arrow in its centre."
-        },
-        "icons/plus.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a thick solid plus sign.",
-            "is_optional": true
-        },
-        "icons/recruit.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a magnifying glass with the bust of a person in the lens."
-        },
-        "icons/right_arrow.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a solid filled arrowhead pointing right.",
-            "is_optional": true
-        },
-        "icons/settings.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a gear wheel."
-        },
-        "icons/shop.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a shopping cart."
-        },
-        "icons/skip.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: two chevrons pointing right.",
-            "is_optional": true
-        },
-        "icons/sports_complex.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a modern stadium with a flag."
-        },
-        "icons/sports_menu.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a running athlete with speed lines."
-        },
-        "icons/team.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: three people side by side, bust view."
-        },
-        "icons/tutorial.png": {
-            "kind": "icon",
-            "prompt": "Solid pictogram of a solid filled lowercase letter i.",
-            "is_optional": true
-        },
-        "icons/categories/break.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a deck chair under a beach umbrella."
-        },
-        "icons/categories/competition.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a winners' podium with a trophy cup above it and two stars."
-        },
-        "icons/categories/job.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a briefcase with a round check badge."
-        },
-        "icons/categories/others.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a clock with a small plus sign in a circle."
-        },
-        "icons/categories/press.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a newspaper page with a portrait and a small megaphone."
-        },
-        "icons/categories/secrets.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a folder with the words \"TOP SECRET\" written on it."
-        },
-        "icons/categories/sports.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a sprinting athlete with speed lines."
-        },
-        "icons/categories/stats.png": {
-            "kind": "icon",
-            "prompt": "Outline icon, made only of hollow shapes drawn with lines, never filled: a heart with a heartbeat line and a dumbbell in front of it."
-        },
         "flags/acheron.jpg": {
             "kind": "flag",
             "prompt": "The flag of a fictional country: navy blue with one thin white vertical stripe near each side and a white sailing junk on small waves in the centre.",
@@ -1208,6 +1052,41 @@
         "icons/sports/jump-boxing.png": "Drawn by design/pictograms/generate_icons.py",
         "icons/sports/slackline-gym.png": "Drawn by design/pictograms/generate_icons.py",
         "icons/sports/acrobatic-bow.png": "Drawn by design/pictograms/generate_icons.py",
-        "icons/sports/arc-escalation.png": "Drawn by design/pictograms/generate_icons.py"
+        "icons/sports/arc-escalation.png": "Drawn by design/pictograms/generate_icons.py",
+        "icons/achievements.png": "Drawn by design/icons/generate_icons.py",
+        "icons/activities_menu.png": "Drawn by design/icons/generate_icons.py",
+        "icons/calendar.png": "Drawn by design/icons/generate_icons.py",
+        "icons/delete.png": "Drawn by design/icons/generate_icons.py",
+        "icons/detailed_view.png": "Drawn by design/icons/generate_icons.py",
+        "icons/dev_mode.png": "Drawn by design/icons/generate_icons.py",
+        "icons/flame.png": "Drawn by design/icons/generate_icons.py",
+        "icons/grid_view.png": "Drawn by design/icons/generate_icons.py",
+        "icons/home.png": "Drawn by design/icons/generate_icons.py",
+        "icons/hurt.png": "Drawn by design/icons/generate_icons.py",
+        "icons/idea.png": "Drawn by design/icons/generate_icons.py",
+        "icons/left_arrow.png": "Drawn by design/icons/generate_icons.py",
+        "icons/level_up.png": "Drawn by design/icons/generate_icons.py",
+        "icons/medals.png": "Drawn by design/icons/generate_icons.py",
+        "icons/minus.png": "Drawn by design/icons/generate_icons.py",
+        "icons/money.png": "Drawn by design/icons/generate_icons.py",
+        "icons/objectives.png": "Drawn by design/icons/generate_icons.py",
+        "icons/plus.png": "Drawn by design/icons/generate_icons.py",
+        "icons/recruit.png": "Drawn by design/icons/generate_icons.py",
+        "icons/right_arrow.png": "Drawn by design/icons/generate_icons.py",
+        "icons/settings.png": "Drawn by design/icons/generate_icons.py",
+        "icons/shop.png": "Drawn by design/icons/generate_icons.py",
+        "icons/skip.png": "Drawn by design/icons/generate_icons.py",
+        "icons/sports_complex.png": "Drawn by design/icons/generate_icons.py",
+        "icons/sports_menu.png": "Drawn by design/icons/generate_icons.py",
+        "icons/team.png": "Drawn by design/icons/generate_icons.py",
+        "icons/tutorial.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/break.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/competition.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/job.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/others.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/press.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/secrets.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/sports.png": "Drawn by design/icons/generate_icons.py",
+        "icons/categories/stats.png": "Drawn by design/icons/generate_icons.py"
     }
 }

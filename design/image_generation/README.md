@@ -8,7 +8,7 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Décors, icônes, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
+| Décors, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
 | Références des personnages, expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
@@ -64,7 +64,7 @@ python design/image_generation/generate_images.py choose retouches/olympe 2
 python design/image_generation/generate_images.py generate "characters/*" "backgrounds/ariane_ending.png"
 ```
 
-### 3. Les décors, les icônes et les médailles
+### 3. Les décors et les médailles
 
 Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image dans le jeu :
 
@@ -80,9 +80,11 @@ Puis, pour tout le reste :
 python design/image_generation/generate_images.py generate
 ```
 
-Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée. Les 14 icônes géométriques (flèches, plus, moins…) et les 16 drapeaux sont facultatifs, car les versions actuelles ne vieillissent pas. Ajoutez `--all` pour les refaire aussi.
+Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée. Les 16 drapeaux sont facultatifs, car les versions actuelles ne vieillissent pas. Ajoutez `--all` pour les refaire aussi.
 
-Les 30 icônes des sports ne viennent pas de ComfyUI : ce sont des poses des pictogrammes animés de `tools/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
+Les icônes de l'interface ne viennent pas de ComfyUI : elles sont dessinées par `python design/icons/generate_icons.py`.
+
+Les 30 icônes des sports n'en viennent pas non plus : ce sont des poses des pictogrammes animés de `tools/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
 
 ### 4. L'installation dans le jeu
 
@@ -143,7 +145,7 @@ Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/ge
 | Salles du complexe | 1216 x 832 | 1080 x 720 |
 | Références et expression neutre | 1024 x 1024 | 640 x 640, transparent |
 | Autres expressions | 768 x 768 | 640 x 640, transparent |
-| Icônes et médailles | 1024 x 1024 | 512 x 512, transparent |
+| Médailles | 1024 x 1024 | 512 x 512, transparent |
 
 ## À vérifier ensuite
 

@@ -1088,7 +1088,7 @@ def get_arguments() -> argparse.Namespace:
         command_parser.add_argument(
             "patterns", nargs="*", help='for example "characters/olympe/*", all by default')
         command_parser.add_argument(
-            "--all", action="store_true", help="also use the optional icons and flags")
+            "--all", action="store_true", help="also use the optional images")
         if command == "generate":
             command_parser.add_argument("--variants", type=int, default=4)
             command_parser.add_argument(

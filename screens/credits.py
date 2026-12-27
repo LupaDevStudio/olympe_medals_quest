@@ -123,21 +123,6 @@ class CreditsScreen(OlympeScreen):
             self.credits_label += f"[size={int(FONTS_SIZES.label*self.font_ratio)}]" + title + "[/size]\n" + author + "\n\n"
         self.credits_label += "\n\n"
 
-        ### Icons ###
-
-        self.credits_label += f"[size={int(FONTS_SIZES.subtitle*self.font_ratio)}]" + my_text["icons"] + "[/size]" + "\n\n"
-        dict_authors = {}
-        for icon in CREDITS_DICT["icons"]:
-            author = CREDITS_DICT["icons"][icon]["author"]
-            if author not in dict_authors:
-                dict_authors[author] = 1
-            else:
-                dict_authors[author] += 1
-        list_authors = sorted(dict_authors, key=dict_authors.get, reverse=True)
-        for author in list_authors:
-            self.credits_label += author + "\n"
-        self.credits_label += "\n\n\n"
-
         ### Musics ###
 
         self.credits_label += f"[size={int(FONTS_SIZES.subtitle*self.font_ratio)}]" + my_text["musics"] + "[/size]" + "\n\n"
