@@ -942,7 +942,7 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nAvant l'inscription, vous voyez les chances de votre athlète et le nom de son principal rival.\n\nChaque fois que vous gagnez une compétition, vos adversaires y seront un peu plus forts la fois suivante. Si vous cessez de la gagner, leur niveau redescend peu à peu."
+            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nUne compétition est toujours moins difficile que le FIGHT dans le même sport. Mais plus le niveau du sport est élevé, plus les rivaux sont forts.\n\nAvant l'inscription, vous voyez les chances de votre athlète et le nom de son principal rival.\n\nChaque fois que vous gagnez une compétition, vos adversaires y seront un peu plus forts la fois suivante. Si vous cessez de la gagner, leur niveau redescend peu à peu."
         },
         "illness": {
             "title": "Maladies",

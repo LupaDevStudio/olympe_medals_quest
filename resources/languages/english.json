@@ -942,7 +942,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded.\n\nA competition is always less difficult than the FIGHT in the same sport. But the higher the level of the sport, the stronger the rivals.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
         },
         "illness": {
             "title": "Illnesses",

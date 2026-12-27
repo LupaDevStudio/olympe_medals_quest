@@ -90,55 +90,45 @@ REWARD_FIGHT = {
 # Rewards for each type of competition, category of sport and position
 REWARD_COMPETITION = {
     "national": {
-        1: {1: 15000, 2: 10000, 3: 6000},
-        3: {1: 120000, 2: 80000, 3: 56000}
+        1: {1: 13000, 2: 9000, 3: 6000},
+        3: {1: 110000, 2: 74000, 3: 51000}
     },
     "continental": {
-        1: {1: 30000, 2: 20000, 3: 13000},
-        2: {1: 90000, 2: 60000, 3: 40000},
-        3: {1: 200000, 2: 136000, 3: 96000}
+        1: {1: 25000, 2: 17000, 3: 11000},
+        2: {1: 85000, 2: 57000, 3: 38000},
+        3: {1: 180000, 2: 122000, 3: 86000}
     },
     "world": {
-        1: {1: 50000, 2: 35000, 3: 25000},
-        2: {1: 150000, 2: 100000, 3: 70000},
-        3: {1: 320000, 2: 224000, 3: 160000}
+        1: {1: 40000, 2: 28000, 3: 20000},
+        2: {1: 140000, 2: 93000, 3: 65000},
+        3: {1: 280000, 2: 196000, 3: 140000}
     }
 }
 
 ### Rivals ###
 
 NUMBER_RIVALS = 9
-# Minimum and maximum levels, between 0 and 1, of the rivals in the competitions
-LEVELS_RIVALS_COMPETITION = {
-    "national": {
-        1: (0.1, 0.38),
-        3: (0.55, 0.8)
-    },
-    "continental": {
-        1: (0.15, 0.48),
-        2: (0.4, 0.7),
-        3: (0.6, 0.88)
-    },
-    "world": {
-        1: (0.25, 0.6),
-        2: (0.5, 0.8),
-        3: (0.7, 0.95)
-    }
-}
-# One of the rivals is better than the other ones, up to this ratio of their maximum level
-RATIO_FAVOURITE = 1.15
-MAX_LEVEL_RIVALS_COMPETITION = 0.95
-# Reinforcement of the rivals for each victory of the user in the same competition
-TITLE_PER_VICTORY = 0.04
-MAX_TITLES = 8
-# Number of trimesters without any victory to forget one of them
-TIME_TITLE_FORGOTTEN = 4
-# Minimum and maximum levels of the rivals during the FIGHT for each category of sport
+# Minimum and maximum levels, between 0 and 1, of the rivals of the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
     1: (0.2, 0.62),
-    2: (0.35, 0.74),
-    3: (0.45, 0.62)
+    2: (0.32, 0.68),
+    3: (0.45, 0.74)
 }
+# Level of the rivals in the competitions, compared to the FIGHT for the same category of sport. The
+# strongest rivals, with the ratios below, have to stay weaker than the winner of the FIGHT
+RATIO_COMPETITION_FIGHT = {
+    "national": {1: 0.55, 3: 0.68},
+    "continental": {1: 0.65, 2: 0.7, 3: 0.76},
+    "world": {1: 0.75, 2: 0.8, 3: 0.84}
+}
+# One of the rivals is better than the other ones, up to this ratio of their maximum level
+RATIO_FAVOURITE = 1.08
+MAX_LEVEL_RIVALS_COMPETITION = 0.95
+# Reinforcement of the rivals for each victory of the user in the same competition
+TITLE_PER_VICTORY = 0.02
+MAX_TITLES = 3
+# Number of trimesters without any victory to forget one of them
+TIME_TITLE_FORGOTTEN = 4
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
@@ -881,9 +871,9 @@ class CompetitionActivity(Activity):
         """
         Get the minimum and maximum levels of the rivals, without the favourite.
         """
-        min_level, max_level = LEVELS_RIVALS_COMPETITION[
-            self.type_competition][self.category_sport]
-        factor = FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
+        min_level, max_level = LEVELS_RIVALS_FIGHT[self.category_sport]
+        factor = RATIO_COMPETITION_FIGHT[self.type_competition][self.category_sport] * \
+            FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
             game.get_title_factor(activity_id=self.id)
         return min_level * factor, max_level * factor
 
@@ -2545,8 +2535,9 @@ class Game():
         """
         competition = self.competitions.get(activity_id, {})
         time_since_victory = self.date - competition.get("date", 0)
+        # The old saves can contain more victories than the current limit
         return max(
-            competition.get("titles", 0) - time_since_victory // TIME_TITLE_FORGOTTEN, 0)
+            min(competition.get("titles", 0), MAX_TITLES) - time_since_victory // TIME_TITLE_FORGOTTEN, 0)
 
     def get_title_factor(self, activity_id: str) -> float:
         """

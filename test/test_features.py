@@ -31,6 +31,8 @@ from tools.data_structures import (
     MAX_XP,
     PRICE_FIGHT_SELECTION,
     Athlete,
+    COUNTRIES_STRENGTH,
+    RATIO_FAVOURITE,
     CompetitionActivity,
     Game,
     Medal,
@@ -84,6 +86,7 @@ from tools.olympe import (
     add_immediate_notifications,
     finish_dialog,
     generate_and_add_first_athlete,
+    generate_rival,
     generate_athlete,
     get_potential_text,
     get_report_text,
@@ -795,11 +798,54 @@ class TestPlannings(unittest.TestCase):
             list_podiums.append(podium)
         self.assertEqual(list_podiums, sorted(list_podiums))
 
+    def test_competitions_are_easier_than_the_fight(self):
+        rd.seed(5)
+        game = prepare_game(year=20)
+
+        def get_level_to_win(list_fields: list[list[float]]) -> float:
+            # Median level of the best rival
+            return sorted(max(field) for field in list_fields)[len(list_fields) // 2]
+
+        dict_levels = {}
+        for activity in ACTIVITIES.values():
+            category = getattr(activity, "category_sport", None)
+            if activity.category != "competition" or \
+                    (activity.type_competition, category) in dict_levels:
+                continue
+            levels = []
+            for number_titles in (0, MAX_TITLES):
+                game.competitions = {}
+                for _ in range(number_titles):
+                    game.win_competition(activity_id=activity.id)
+                min_level, max_level = activity.get_rivals_levels(game=game)
+                levels.append(get_level_to_win([
+                    [rd.uniform(min_level, max_level) for _ in range(8)] +
+                    [rd.uniform(max_level, max_level * RATIO_FAVOURITE)] for _ in range(400)]))
+            dict_levels[(activity.type_competition, category)] = levels
+
+        previous_fight = 0
+        for category in (1, 2, 3):
+            sport_id = next(key for key, sport in SPORTS.items() if sport.category == category)
+            fight = get_level_to_win([
+                [generate_rival(GAME=game, country=country, sport_id=sport_id).compute_performance(
+                    sport_id=sport_id, with_random=False)
+                 for country in rd.sample(list(COUNTRIES_STRENGTH), 9)] for _ in range(300)])
+            # The FIGHT and the competitions are more difficult for the sports of a higher level
+            self.assertGreater(fight, previous_fight)
+            previous_fight = fight
+            for (type_competition, other_category), levels in dict_levels.items():
+                if other_category == category:
+                    with self.subTest(type_competition=type_competition, category=category):
+                        self.assertLess(max(levels), fight)
+                        if (type_competition, category - 1) in dict_levels:
+                            self.assertGreater(
+                                levels[0], dict_levels[(type_competition, category - 1)][0])
+
     def test_titles_are_defended_then_forgotten(self):
         game, athlete, activity = self.prepare_competition()
-        athlete.sports[activity.sport_id]["points"] = 40
+        athlete.sports[activity.sport_id]["points"] = 25
         for stat in athlete.stats:
-            athlete.stats[stat]["points"] = 40
+            athlete.stats[stat]["points"] = 25
         chances = estimate_competition(GAME=game, activity=activity, athlete=athlete)
         self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
         for _ in range(12):
