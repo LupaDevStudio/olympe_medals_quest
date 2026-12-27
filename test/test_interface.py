@@ -79,6 +79,34 @@ class TestTexts(unittest.TestCase):
         TEXT.change_language("english")
         self.assertEqual(TEXT.replace_number("@ place(s)", number=0), "0 places")
 
+    def test_dialogs_display_their_last_line(self):
+        root = Path(test.__file__).resolve().parent.parent
+        directives = [
+            line for line in (root / "main.kv").read_text(encoding="utf-8").splitlines()
+            if line.startswith("#:import")]
+        Builder.load_string("\n".join(directives))
+        path = str(root / "lupa_libraries" / "dialog_generator" / "dialog_layout.kv")
+        Builder.load_file(path)
+        self.addCleanup(Builder.unload_file, path)
+
+        layout = DialogLayout()
+        layout.color_thought = "ffffff"
+        # The label of the text is the only one with tags
+        label = next(
+            widget for widget in layout.ids.panel.children if getattr(widget, "markup", False))
+        for width in range(440, 800, 9):
+            layout.width = width
+            layout.font_ratio = width / 254
+            layout.ids.panel.width = width
+            layout.dialog_text = "Heureusement, je travaille, moi. Voici mes fiches sur nos " \
+                "adversaires. Points forts, points faibles, petit déjeuner."
+            layout.format_text()
+            layout.update_bubble_height()
+            layout.text = layout.dialog_text
+            label.texture_update()
+            last_words = [word.text for word in label._label._cached_lines[-1].words]
+            self.assertIn("déjeuner.", "".join(last_words), width)
+
     def test_achievements_screen(self):
         list_ids = [
             achievement_id for icons in CATEGORIES_ACHIEVEMENTS.values() for achievement_id in icons]

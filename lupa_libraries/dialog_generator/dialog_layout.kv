@@ -85,14 +85,15 @@
         Label:
             text: root.text
             x: OFFSET*root.font_ratio
-            y: OFFSET*root.font_ratio
+            # With a fixed height, the last line would disappear because of the rounding
+            y: root.bubble_height - OFFSET*root.font_ratio - self.height
             size_hint: (None, None)
             width: self.parent.width - 2*OFFSET*root.font_ratio
-            height: root.bubble_height - 2*OFFSET*root.font_ratio
+            height: self.texture_size[1]
             font_name: root.font_name_text
             font_size: root.font_ratio*root.font_size_text
             color: root.font_color
-            text_size: self.size
+            text_size: (self.width, None)
             halign: "left"
             valign: "top"
             markup: True
