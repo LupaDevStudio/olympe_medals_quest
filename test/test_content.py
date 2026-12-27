@@ -49,7 +49,8 @@ from tools.path import (
 
 SET_CODES = {
     "[THE_LAST_SPORT]", "[THE_NEW_SPORT]", "[THE_NEW_SPORT_CAPITALIZE]", "[A_NEW_SPORT]",
-    "[SKILL_NEW_SPORT]", "[NAME_ATHLETE]"}
+    "[SKILL_NEW_SPORT]", "[NAME_ATHLETE]", "[THE_SPORT_LEVEL_2]", "[THE_ORIGIN_1]",
+    "[THE_ORIGIN_2]"}
 DICT_IMAGES = {"journalist": "ariane", "phil_coach": "phil"}
 
 #################

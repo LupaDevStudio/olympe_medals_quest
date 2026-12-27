@@ -923,6 +923,10 @@
             "title": "Level 2 sports",
             "text": "Level 2 sports combine two level 1 sports that you have already unlocked.\n\nAn athlete who has mastered one of them can learn the new sport with the Transfer activity, in the Others category: they will keep part of their experience."
         },
+        "transfer_steps": {
+            "title": "Transferring a sport",
+            "text": "To learn a level 2 sport, an athlete must already practise one of the two level 1 sports it is made of.\n\n1. Open the schedule of this athlete and change one of the months.\n2. Choose the \"Others\" category, then the \"Transfer\" activity.\n\nThey keep 60% of their level in the best of the two sports, and 20% of the other one if they practise it too. The transfer lasts the whole quarter and is very tiring.\n\nIn the tree of the sports, the lines link each sport to the ones it is made of."
+        },
         "official_sports": {
             "title": "Official FIGHT sports",
             "text": "The official sports, at level 3, are already part of the FIGHT: no negotiation is needed.\n\nExpand the sports complex to level 3 and buy the Hall of Champions to access them. A gold medal in one of these sports would make Elysia a legend!"

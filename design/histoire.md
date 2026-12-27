@@ -43,6 +43,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
 - **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Il promet de faire au plus vite, d'ici le prochain FIGHT, et revient au bout de trois mois avec un deuxième sport accepté : une prouesse, obtenue en menaçant le comité de rester.
 - Hector annonce alors les premières recrues, dont certaines pratiquent déjà ce nouveau sport.
+- Quand le premier sport de niveau 2 est accepté, Hector annonce que personne ne sait le pratiquer. Puis il explique ce qu'il a trouvé dans le règlement pendant sa nuit blanche : un athlète qui pratique l'un des deux sports d'origine peut transférer une partie de son niveau. Phil le félicite, et Hector sourit pendant neuf secondes, un record.
 - **Ariane** a démissionné de son poste prestigieux, impressionnée par la performance de l'île. Elle veut une tour de presse et explique l'importance de la réputation.
 - L'équipe mange et se repose debout, entre deux machines. **Simon** et Olympe proposent à Phil d'ouvrir une cantine et une salle polyvalente. Hector cherche encore son sandwich.
 - Dès que Phil ouvre la cantine, **Thérèse** y nourrit l'équipe, rabroue Narcisse et organise des banquets.

@@ -923,6 +923,10 @@
             "title": "Sports de niveau 2",
             "text": "Les sports de niveau 2 combinent deux sports de niveau 1 que vous avez déjà débloqués.\n\nUn athlète qui maîtrise l'un d'eux peut apprendre le nouveau sport avec l'activité Transfert, dans la catégorie Autres : il conservera une partie de son expérience."
         },
+        "transfer_steps": {
+            "title": "Transférer un sport",
+            "text": "Pour apprendre un sport de niveau 2, un athlète doit déjà pratiquer l'un des deux sports de niveau 1 qui le composent.\n\n1. Ouvrez le planning de cet athlète et modifiez l'un des mois.\n2. Choisissez la catégorie « Autres », puis l'activité « Transfert ».\n\nIl garde 60 % de son niveau dans le meilleur des deux sports, et 20 % de l'autre s'il le pratique aussi. Le transfert dure tout le trimestre et fatigue beaucoup.\n\nDans l'arbre des sports, les traits relient chaque sport à ceux qui le composent."
+        },
         "official_sports": {
             "title": "Sports officiels du FIGHT",
             "text": "Les sports officiels, de niveau 3, font déjà partie du FIGHT : aucune négociation n'est nécessaire.\n\nAgrandissez le complexe sportif jusqu'au niveau 3 et achetez le Hall des Champions pour y accéder. Une médaille d'or dans l'un de ces sports ferait entrer Elysia dans la légende !"

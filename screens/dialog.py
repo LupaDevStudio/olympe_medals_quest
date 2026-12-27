@@ -171,6 +171,15 @@ class DialogScreen(OlympeScreen):
             "[NAME_ATHLETE]": self.name_athlete
         }
 
+        # First sport of the second level, and the two sports it is made of
+        for sport_id in self.GAME.unlocked_sports:
+            sport: Sport = SPORTS[sport_id]
+            if sport.category == 2:
+                dict_codes["[THE_SPORT_LEVEL_2]"] = TEXT.sports[sport_id]["the_name"]
+                for index, origin_id in enumerate(sport.requirements, start=1):
+                    dict_codes[f"[THE_ORIGIN_{index}]"] = TEXT.sports[origin_id]["the_name"]
+                break
+
         for frame in self.dialog_content_list:
             if "text" in frame:
                 for code, value in dict_codes.items():

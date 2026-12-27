@@ -5850,6 +5850,99 @@
             "background": "office"
         }
     ],
+    "hector_transfer": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil! The committee has accepted [THE_SPORT_LEVEL_2]! Our first clever blend!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "At last! And who can practise it, in the team?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Nobody. I checked twice. We're doomed.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Six seconds of good mood. That's his record for the year.)",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Well... almost doomed. Last night, I read all the regulations. I wasn't sleeping anyway. This sport blends two disciplines that we already know: [THE_ORIGIN_1] and [THE_ORIGIN_2].",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "So, an athlete who already practises one of the two...",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "... has already come more than halfway! Sixty per cent, to be exact. I redid the maths until dawn.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "And if they practise both?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Then they start even higher. You only have to put a transfer in their schedule, in the \"Others\" category. But it will keep them busy for the whole quarter, and they will come out of it exhausted.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "And if nobody knows either of them?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Then they will have to learn one of the two first. Or we recruit. Or we pray. I've already started praying.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Hector, you found the solution all by yourself. That's very good work!",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Good work? Me?",
+            "background": "office",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Don't tell anyone. They'd ask me to do it again.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(He smiled for nine seconds. I'll have to update the record.)",
+            "background": "office"
+        }
+    ],
     "olympe_medal_2_gold": [
         {
             "character": "olympe",

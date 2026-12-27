@@ -559,6 +559,30 @@ class TestStory(unittest.TestCase):
         update_notifications(GAME=game)
         self.assertNotIn("olympe_all_gold", game.notifications_list)
 
+    def test_hector_explains_the_transfer(self):
+        game = prepare_game(year=12)
+        game.seen_dialogs.append("narcisse_sports_2")
+        game.sports_unlocking_progress = {
+            sport_id: 1 for sport_id, sport in SPORTS.items() if sport.category == 1}
+        update_notifications(GAME=game)
+        self.assertNotIn("hector_transfer", game.notifications_list)
+
+        sport_id = next(key for key, sport in SPORTS.items() if sport.category == 2)
+        game.sports_unlocking_progress[sport_id] = 1
+        update_notifications(GAME=game)
+        self.assertIn("hector_transfer", game.notifications_list)
+        finish_dialog(GAME=game, dialog_code="hector_transfer")
+        self.assertIn("transfer_steps", game.pending_tutorials)
+
+        # The ratios explained by Hector are the real ones
+        athlete = game.team[0]
+        first_origin, second_origin = SPORTS[sport_id].requirements
+        athlete.sports = {first_origin: {"points": 50, "learning_rate": 1}}
+        activity = ACTIVITIES[f"transfer_sport_{sport_id}"]
+        self.assertAlmostEqual(activity.get_dict_new_sport(athlete=athlete)["points"], 30)
+        athlete.sports[second_origin] = {"points": 20, "learning_rate": 1}
+        self.assertAlmostEqual(activity.get_dict_new_sport(athlete=athlete)["points"], 34)
+
     def test_secret_room_disappoints_ariane(self):
         game = prepare_game(year=15)
         game.seen_dialogs.append("narcisse_lobbying")

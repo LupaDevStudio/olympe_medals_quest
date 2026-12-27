@@ -5850,6 +5850,99 @@
             "background": "office"
         }
     ],
+    "hector_transfer": [
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil ! Le comité a accepté [THE_SPORT_LEVEL_2] ! Notre premier savant mélange !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Enfin ! Et qui sait le pratiquer, dans l'équipe ?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Personne. J'ai vérifié deux fois. Nous sommes fichus.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Six secondes de bonne humeur. C'est son record de l'année.)",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Enfin... presque fichus. Cette nuit, j'ai lu tout le règlement. Je ne dormais pas, de toute façon. Ce sport mélange deux disciplines que nous connaissons déjà : [THE_ORIGIN_1] et [THE_ORIGIN_2].",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Donc, un athlète qui pratique déjà l'un des deux...",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "... a déjà fait plus de la moitié du chemin ! Soixante pour cent, exactement. J'ai refait le calcul jusqu'à l'aube.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Et s'il pratique les deux ?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Il part d'encore plus haut. Il suffit d'inscrire un transfert à son planning, dans la catégorie « Autres ». Mais cela l'occupera tout le trimestre, et il en sortira épuisé.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et si personne ne connaît ni l'un ni l'autre ?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Alors il faudra d'abord apprendre l'un des deux. Ou recruter. Ou prier. Moi, j'ai déjà commencé à prier.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Hector, vous avez trouvé la solution tout seul. C'est du très bon travail !",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Du bon travail ? Moi ?",
+            "background": "office",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Ne le répète à personne. On me demanderait de recommencer.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Il a souri pendant neuf secondes. Je vais devoir mettre le record à jour.)",
+            "background": "office"
+        }
+    ],
     "olympe_medal_2_gold": [
         {
             "character": "olympe",
