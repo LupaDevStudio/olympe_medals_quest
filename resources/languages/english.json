@@ -178,7 +178,7 @@
         "no_effect": "No effect",
         "reputation": "Reputation",
         "fatigue": "Fatigue",
-        "injury_risk": "Injury risk",
+        "injury_evolution": "Injury risk: @% -> €%",
         "healing": "Speeds up recovery",
         "healing_injury": "Heals the injury and stops the loss of skills",
         "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
@@ -954,7 +954,7 @@
         },
         "injury": {
             "title": "Injuries",
-            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field. For each quarter of absence, they lose 3 points in all their sports and in all their skills, except charm.\n\nHolidays reduce this risk a little, and massages reduce it more. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy heals the injury in one quarter and stops this loss."
+            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field. For each quarter of absence, they lose 3 points in all their sports and in all their skills, except charm.\n\nHolidays reduce this risk a little, and massages reduce it more. This effect does not wear off over time, but the next trainings make the risk go up again. One month of massage is also as restful as two months of holidays, which leaves more time to train.\n\nPhysiotherapy heals the injury in one quarter and stops this loss."
         },
         "expansion": {
             "title": "Expansion",

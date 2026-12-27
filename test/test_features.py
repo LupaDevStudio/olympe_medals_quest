@@ -1120,6 +1120,32 @@ class TestPlannings(unittest.TestCase):
                 activity_pos_in_planning=0)
             self.assertEqual(TEXT.schedule["rest_lost"] in text, is_lost)
 
+    def test_real_injury_risk_of_the_activities(self):
+        game = prepare_game()
+        game.unlocked_modes = ["fatigue", "injury"]
+        athlete = game.team[0]
+        athlete.trait, athlete.fatigue, athlete.injury_risk = "", 0.3, 0.4
+        athlete.current_planning = ["vacation"] * 3
+
+        def get_line(activity_id: str, position: int = 0) -> str:
+            text = get_activity_effects_text(
+                GAME=game, athlete=athlete, activity=ACTIVITIES[activity_id],
+                activity_pos_in_planning=position)
+            name = TEXT.schedule["injury_evolution"].split("@")[0]
+            return next((line for line in text.split("\n") if line.startswith(name)), "")
+
+        self.assertTrue(get_line("massage").endswith("11% -> 4%"), get_line("massage"))
+        # The cryotherapy also reduces the risk, since the athlete is less tired
+        self.assertTrue(get_line("cryotherapy_1").endswith("11% -> 7%"), get_line("cryotherapy_1"))
+        # The previous months of the planning are taken into account
+        line = get_line("massage", position=2)
+        self.assertTrue(line.endswith("-> 1%") and "11%" not in line, line)
+        # A decimal is displayed for the small variations, and nothing if the risk does not change
+        athlete.fatigue, athlete.injury_risk = 0, 0.01
+        self.assertIn("->", get_line("vacation"))
+        athlete.injury_risk = 0
+        self.assertEqual(get_line("vacation"), "")
+
     def test_physiotherapy_saves_points(self):
         def get_lost_points(treatment: str) -> tuple[float, float, float]:
             game = prepare_game(number_athletes=1, year=12)

@@ -178,7 +178,7 @@
         "no_effect": "Aucun effet",
         "reputation": "Réputation",
         "fatigue": "Fatigue",
-        "injury_risk": "Risque de blessure",
+        "injury_evolution": "Risque de blessure : @% -> €%",
         "healing": "Accélère la guérison",
         "healing_injury": "Guérit la blessure et arrête la perte de compétences",
         "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
@@ -954,7 +954,7 @@
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation guérit la blessure en un trimestre et arrête cette perte."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. Un mois de massage repose aussi autant que deux mois de congés : il reste plus de temps pour s'entraîner.\n\nLa rééducation guérit la blessure en un trimestre et arrête cette perte."
         },
         "expansion": {
             "title": "Agrandissement",

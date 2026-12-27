@@ -412,6 +412,40 @@ def get_generic_activity_name_or_description(activity_id: str, mode: Literal["na
     return get_activity_name_or_description(
         full_activity_id=activity_id, mode=mode)
 
+def get_injury_effect_text(athlete: Athlete, activity: Activity, fatigue: float, injury_risk: float) -> str:
+    """
+    Describe how an activity changes the probability to be injured at the end of the trimester.
+
+    Parameters
+    ----------
+    athlete : Athlete
+        Athlete who would perform the activity.
+    activity : Activity
+        Activity to describe.
+    fatigue : float
+        Fatigue of the athlete before the activity.
+    injury_risk : float
+        Injury risk of the athlete before the activity.
+
+    Returns
+    -------
+    str
+        Probabilities before and after the activity, empty if they are the same.
+    """
+    probabilities = [
+        100 * athlete.get_probability_injury(injury_risk=injury_risk, fatigue=fatigue),
+        100 * athlete.get_probability_injury(
+            injury_risk=clamp(injury_risk + activity.get_gain_injury_risk(athlete=athlete)),
+            fatigue=clamp(fatigue + activity.get_gain_fatigue(athlete=athlete)))]
+    # The small variations are only visible with a decimal
+    texts = [str(round(probability)) for probability in probabilities]
+    if texts[0] == texts[1]:
+        texts = [TEXT.format_decimal(probability) for probability in probabilities]
+    if texts[0] == texts[1]:
+        return ""
+    return TEXT.schedule["injury_evolution"].replace("@", texts[0]).replace("€", texts[1])
+
+
 def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, activity_pos_in_planning: int) -> str:
     """
     Describe the effects of an activity on an athlete.
@@ -473,8 +507,11 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         add_effect(
             TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)), "%")
     if "injury" in GAME.unlocked_modes:
-        add_effect(
-            TEXT.schedule["injury_risk"], round(100*activity.get_gain_injury_risk(athlete=athlete)), "%")
+        injury_text = get_injury_effect_text(
+            athlete=athlete, activity=activity, fatigue=current_skills["fatigue"],
+            injury_risk=current_skills["injury_risk"])
+        if injury_text != "":
+            list_effects.append(injury_text)
 
     # Progress of the research of a sport and level of the rivals during the next FIGHT
     research_progress = 0

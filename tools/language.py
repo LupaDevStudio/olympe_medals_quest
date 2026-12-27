@@ -151,6 +151,13 @@ class Text():
         # Non-breaking space, to keep the number on one line
         return text.replace(",", "\u00a0") if self.language == "french" else text
 
+    def format_decimal(self, number: float) -> str:
+        """
+        Write a number with at most one decimal, with the separator of the language.
+        """
+        text = f"{round(number, 1):g}"
+        return text.replace(".", ",") if self.language == "french" else text
+
     def format_short_money(self, money: float) -> str:
         """
         Convert an amount of money into a short text, such as "9.4 k" or "15.92 M".
