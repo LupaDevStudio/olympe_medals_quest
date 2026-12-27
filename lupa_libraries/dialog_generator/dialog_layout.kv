@@ -4,6 +4,8 @@
 #:set PORTRAIT_SIZE 235
 #:set PANEL_HEADER_HEIGHT 56
 #:set PANEL_BOTTOM 30
+#:set END_ARROW_WIDTH 13
+#:set END_ARROW_HEIGHT 7
 
 <DialogLayout>:
 
@@ -94,6 +96,19 @@
             halign: "left"
             valign: "top"
             markup: True
+
+        # Arrow in the margin below the text, once it is completely displayed
+        Widget:
+            opacity: root.arrow_opacity
+            size_hint: (None, None)
+            size: (END_ARROW_WIDTH*root.font_ratio, END_ARROW_HEIGHT*root.font_ratio)
+            x: self.parent.width - self.width - OFFSET*root.font_ratio
+            y: (2 + 3*root.arrow_offset)*root.font_ratio
+            canvas:
+                Color:
+                    rgba: COLORS.gold
+                SmoothTriangle:
+                    points: self.x, self.top, self.right, self.top, self.center_x, self.y
 
     # Explanation displayed below the panel during the first dialog
     Label:

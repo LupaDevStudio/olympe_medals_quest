@@ -32,6 +32,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
 )
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
+from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
 from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
@@ -72,6 +73,18 @@ class TestTexts(unittest.TestCase):
         self.assertEqual(TEXT.replace_number(sentence, number=0), "0 place libre")
         TEXT.change_language("english")
         self.assertEqual(TEXT.replace_number("@ place(s)", number=0), "0 places")
+
+    def test_arrow_at_the_end_of_the_text(self):
+        layout = DialogLayout()
+        layout.talking_text = mock.Mock(is_talking=True)
+        layout.sound_mixer = mock.Mock()
+        layout.dialog_text = "Phil!"
+        self.assertEqual(layout.arrow_opacity, 0)
+        # The first touch displays all the text, the second one goes to the next frame
+        layout.pass_current_frame()
+        self.assertEqual((layout.text, layout.arrow_opacity), ("Phil!", 1))
+        layout.hide_end_of_text()
+        self.assertEqual((layout.arrow_opacity, layout.arrow_offset), (0, 0))
 
     def test_rooms_are_hidden_before_their_introduction(self):
         game = prepare_game(year=8)

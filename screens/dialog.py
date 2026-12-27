@@ -152,7 +152,7 @@ class DialogScreen(OlympeScreen):
     def on_leave(self, *args):
         super().on_leave(*args)
         self.ids.dialog_layout.stop_scrolling()
-        self.ids.dialog_layout.hide_hint()
+        self.ids.dialog_layout.hide_end_of_text()
         music_mixer.fade_volume(music_mixer.default_volume)
 
     def post_treat_dialog_text(self):

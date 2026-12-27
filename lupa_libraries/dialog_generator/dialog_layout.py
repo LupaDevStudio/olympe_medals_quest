@@ -218,6 +218,9 @@ class DialogLayout(RelativeLayout):
     # Instructions displayed when the text is finished
     hint_text = StringProperty()
     hint_opacity = NumericProperty(0)
+    # Little arrow at the end of the bubble when the text is finished, moving up and down
+    arrow_opacity = NumericProperty(0)
+    arrow_offset = NumericProperty(0)
 
     ### Fonts ###
 
@@ -246,7 +249,7 @@ class DialogLayout(RelativeLayout):
             **kwargs):
         super().__init__(**kwargs)
         self.talking_text = TalkingText(
-            on_update=self.update_label, on_end=self.show_hint)
+            on_update=self.update_label, on_end=self.show_end_of_text)
         self.bind(width=self.update_bubble_height, font_ratio=self.update_bubble_height)
 
     def reload(
@@ -367,7 +370,7 @@ class DialogLayout(RelativeLayout):
         None
         """
         self.stop_scrolling()
-        self.hide_hint()
+        self.hide_end_of_text()
         self.dialog_frame_counter += 1
 
         # Change screen if the dialog is finished
@@ -486,16 +489,29 @@ class DialogLayout(RelativeLayout):
         Animation(
             portrait_opacity=1, portrait_offset=0, duration=0.18, transition="out_quad").start(self)
 
-    def show_hint(self) -> None:
+    def show_end_of_text(self) -> None:
+        """
+        Indicate that the text is finished, and that the user can continue.
+        """
+        self.hide_end_of_text()
+        self.arrow_opacity = 1
+        arrow_animation = Animation(
+            arrow_offset=1, duration=0.45, transition="in_out_sine") + Animation(
+                arrow_offset=0, duration=0.45, transition="in_out_sine")
+        arrow_animation.repeat = True
+        arrow_animation.start(self)
+
         if self.hint_text != "":
             animation = Animation(hint_opacity=1, duration=0.6) + \
                 Animation(hint_opacity=0.35, duration=0.6)
             animation.repeat = True
             animation.start(self)
 
-    def hide_hint(self) -> None:
-        Animation.cancel_all(self, "hint_opacity")
+    def hide_end_of_text(self) -> None:
+        Animation.cancel_all(self, "hint_opacity", "arrow_offset")
         self.hint_opacity = 0
+        self.arrow_opacity = 0
+        self.arrow_offset = 0
 
     def pass_current_frame(self):
         """
@@ -518,7 +534,7 @@ class DialogLayout(RelativeLayout):
         if self.talking_text.is_talking:
             self.stop_scrolling()
             self.text = self.dialog_text
-            self.show_hint()
+            self.show_end_of_text()
 
         # Go to the next frame if finished
         else:
