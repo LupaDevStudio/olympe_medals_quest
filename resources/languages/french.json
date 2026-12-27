@@ -297,7 +297,7 @@
         "scout": "Étudier les rivaux\n(@ $)",
         "champions": "Grands favoris",
         "no_champion": "Aucun champion connu dans ce sport.",
-        "prestige": "Vos médailles d'or attirent de meilleurs rivaux : + @ % de niveau.",
+        "prestige": "Vos dernières médailles attirent de meilleurs rivaux : + @ % de niveau.",
         "rivals_level": "Niveau des rivaux",
         "our_chances": "Vos chances estimées",
         "chance": "[NAME] : médaille [MEDAL] %, or [GOLD] %",

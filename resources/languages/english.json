@@ -297,7 +297,7 @@
         "scout": "Study the rivals\n($@)",
         "champions": "Favourites",
         "no_champion": "No known champion in this sport.",
-        "prestige": "Your gold medals attract better rivals: + @% in level.",
+        "prestige": "Your latest medals attract better rivals: + @% in level.",
         "rivals_level": "Level of the rivals",
         "our_chances": "Your estimated chances",
         "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",

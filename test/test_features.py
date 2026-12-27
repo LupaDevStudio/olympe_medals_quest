@@ -32,6 +32,8 @@ from tools.data_structures import (
     PRICE_FIGHT_SELECTION,
     Athlete,
     COUNTRIES_STRENGTH,
+    MAX_PRESTIGE,
+    PRESTIGE_MEDALS,
     RATIO_FAVOURITE,
     CompetitionActivity,
     Game,
@@ -191,17 +193,30 @@ class TestFight(unittest.TestCase):
         game.go_to_next_trimester(participants_fight=[game.team[0].id])
         self.assertGreaterEqual(game.money, 0)
 
-    def test_victories_attract_better_rivals(self):
+    def test_medals_attract_better_rivals(self):
         game = prepare_game(year=8)
-        sport_id = game.first_sport
+        sport_id, other_sport_id = list(SPORTS)[:2]
+        game.medals = []
         self.assertEqual(game.get_prestige_factor(sport_id=sport_id), 1)
+
+        # Every medal counts, but only the best one of each edition
         factors = []
-        for edition in range(1, 9):
-            game.win_medal(
-                sport_id=sport_id, edition=edition, type="gold", athlete_id="")
+        for type_medal in ("bronze", "silver", "gold"):
+            game.win_medal(sport_id=sport_id, edition=1, type=type_medal, athlete_id="")
             factors.append(game.get_prestige_factor(sport_id=sport_id))
-        self.assertGreater(factors[1], factors[0])
-        self.assertEqual(factors[-1], factors[-2])
+        self.assertEqual(
+            factors, [1 + PRESTIGE_MEDALS[medal] for medal in ("bronze", "silver", "gold")])
+        self.assertEqual(game.get_prestige_factor(sport_id=other_sport_id), 1)
+
+        # The level of the rivals is limited, then goes down when Elysia stops winning
+        for edition in range(2, 9):
+            game.win_medal(sport_id=sport_id, edition=edition, type="gold", athlete_id="")
+        game.year = 36
+        self.assertAlmostEqual(game.get_prestige_factor(sport_id=sport_id), 1 + MAX_PRESTIGE)
+        game.year += 8
+        self.assertLess(game.get_prestige_factor(sport_id=sport_id), 1 + MAX_PRESTIGE)
+        game.year += 40
+        self.assertEqual(game.get_prestige_factor(sport_id=sport_id), 1)
 
     def test_first_fight_is_believable(self):
         """

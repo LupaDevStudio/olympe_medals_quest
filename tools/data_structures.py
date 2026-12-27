@@ -139,9 +139,11 @@ FACTOR_RIVALS_DIFFICULTY = {
 FACTOR_RIVALS_FIRST_EDITION = 0.7
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
-# Reinforcement of the rivals for each gold medal of the user in the same sport
-PRESTIGE_PER_GOLD = 0.04
-MAX_GOLD_PRESTIGE = 5
+# Reinforcement of the rivals for the best medal of the user in the same sport during each of the
+# last editions
+PRESTIGE_MEDALS = {"gold": 0.05, "silver": 0.03, "bronze": 0.02}
+NUMBER_EDITIONS_PRESTIGE = 4
+MAX_PRESTIGE = 0.2
 # Weakening of the rivals caused by the secret activities
 MAX_RIVALS_MALUS = 0.15
 PROBABILITY_SCANDAL = 0.15
@@ -2419,11 +2421,15 @@ class Game():
         """
         Get the multiplier of the level of the rivals in a sport where Elysia often wins.
 
-        The victories of the user attract better and better athletes.
+        The medals of the user attract better athletes, who lose interest when Elysia stops winning.
         """
-        number_gold = sum(
-            medal.type_medal == "gold" for medal in self.get_medals_from_sport(sport_id=sport_id))
-        return 1 + PRESTIGE_PER_GOLD * min(number_gold, MAX_GOLD_PRESTIGE)
+        first_edition = self.current_edition - NUMBER_EDITIONS_PRESTIGE
+        best_medals = {}
+        for medal in self.get_medals_from_sport(sport_id=sport_id):
+            if medal.edition >= first_edition:
+                best_medals[medal.edition] = max(
+                    best_medals.get(medal.edition, 0), PRESTIGE_MEDALS[medal.type_medal])
+        return 1 + min(sum(best_medals.values()), MAX_PRESTIGE)
 
     def win_medal(self, sport_id: str, athlete_id: str, type: Literal["gold", "silver", "bronze"], edition: int, type_edition: Literal["summer", "winter"] = "summer"):
         new_medal = Medal(
