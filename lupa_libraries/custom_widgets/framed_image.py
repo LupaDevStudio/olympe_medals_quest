@@ -32,7 +32,7 @@ from tools.sounds import play_effect
 
 class FramedImage(ButtonBehavior, RelativeLayout):
     """
-    An image with a frame around it.
+    An image with a frame around it, which is a button only if it has a function.
     """
 
     ### Image settings ###
@@ -48,13 +48,14 @@ class FramedImage(ButtonBehavior, RelativeLayout):
     font_ratio = NumericProperty(1)
 
     disable_button = BooleanProperty(False)
-    release_function = ObjectProperty(lambda: 1 + 1)
+    release_function = ObjectProperty(None, allownone=True)
 
     def __init__(self, **kwargs):
         self.always_release = True
         super().__init__(**kwargs)
 
     def on_release(self):
-        if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+        if self.collide_point(self.last_touch.x, self.last_touch.y) and \
+                self.release_function is not None and not self.disable_button:
             play_effect("click")
             self.release_function()

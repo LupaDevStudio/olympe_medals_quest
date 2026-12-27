@@ -1067,6 +1067,8 @@
         "icons/left_arrow.png": "Drawn by design/icons/generate_icons.py",
         "icons/level_up.png": "Drawn by design/icons/generate_icons.py",
         "icons/medals.png": "Drawn by design/icons/generate_icons.py",
+        "icons/fold.png": "Drawn by design/icons/generate_icons.py",
+        "icons/unfold.png": "Drawn by design/icons/generate_icons.py",
         "icons/minus.png": "Drawn by design/icons/generate_icons.py",
         "icons/money.png": "Drawn by design/icons/generate_icons.py",
         "icons/objectives.png": "Drawn by design/icons/generate_icons.py",

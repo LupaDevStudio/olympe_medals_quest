@@ -271,6 +271,8 @@ ICONS: dict[str, list[tuple]] = {
         (SECOND, line("M18 18 L48 50 L18 82", 14)),
         (MAIN, line("M50 18 L80 50 L50 82", 14))
     ],
+    "fold": [(MAIN, line("M15 66 L50 32 L85 66", 17))],
+    "unfold": [(MAIN, line("M15 34 L50 68 L85 34", 17))],
     "plus": [(MAIN, line("M50 16 V84 M16 50 H84", 19))],
     "minus": [(MAIN, line("M16 50 H84", 19))],
     "delete": [

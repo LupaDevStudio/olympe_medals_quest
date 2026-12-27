@@ -16,6 +16,7 @@ from kivy.properties import (
     StringProperty,
     BooleanProperty
 )
+from kivy.uix.image import Image
 
 ### Local imports ###
 
@@ -23,6 +24,7 @@ from lupa_libraries import (
     AutoLabel,
     GoalRow,
     OlympeScreen,
+    RowLayout,
     StackCard,
     TaskCard
 )
@@ -293,11 +295,19 @@ class GameScreen(OlympeScreen):
             goals_card = StackCard(
                 font_ratio=self.font_ratio,
                 release_function=partial(self.go_to_menu, "objectives"))
-            goals_card.add_widget(AutoLabel(
+            header = RowLayout(font_ratio=self.font_ratio)
+            header.add_widget(AutoLabel(
                 text=TEXT.objectives["title"],
                 font_ratio=self.font_ratio,
                 label_font=PATH_TITLE_FONT,
                 label_size=FONTS_SIZES.subtitle))
+            # Same arrow as the other cards which can be pressed
+            header.add_widget(Image(
+                source=PATH_ICONS + "right_arrow.png",
+                size_hint=(None, None),
+                size=(14 * self.font_ratio, 14 * self.font_ratio),
+                pos_hint={"center_y": 0.5}))
+            goals_card.add_widget(header)
             for goal in list_goals:
                 progress = get_goal_progress(GAME=self.GAME, goal=goal)
                 goals_card.add_widget(GoalRow(

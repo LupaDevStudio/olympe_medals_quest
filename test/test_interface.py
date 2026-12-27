@@ -9,13 +9,25 @@ Check the texts and the tools of the interface.
 ### Python imports ###
 
 import unittest
+from pathlib import Path
 from unittest import mock
+
+### Kivy imports ###
+
+from kivy.lang import Builder
 
 ### Local imports ###
 
 import test
 from lupa_libraries.custom_widgets import calendar_animation
 from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
+from lupa_libraries.custom_widgets.olympe_widgets import (
+    CharacterButtonWithIcon,
+    OlympeCard,
+    SportLabelButton
+)
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
 from test.test_features import prepare_game
@@ -26,6 +38,12 @@ from tools.constants import (
 from tools.data_structures import SPORTS
 from tools.olympe import get_report_text
 from tools.path import PATH_TEXT_FONT
+
+#################
+### Constants ###
+#################
+
+PATH_PROJECT = Path(__file__).resolve().parents[1]
 
 ###############
 ### Classes ###
@@ -93,6 +111,61 @@ class TestWidgets(unittest.TestCase):
         spinner.select_value(spinner.dropdown, "b")
         confirm.assert_called_once_with("b")
         self.assertEqual(spinner.text, "b")
+
+    def release(self, widget) -> None:
+        """
+        Release a widget as if the user had touched its center.
+        """
+        widget.last_touch = mock.Mock(x=widget.center_x, y=widget.center_y)
+        widget.on_release()
+
+    @mock.patch("lupa_libraries.custom_widgets.framed_image.play_effect")
+    @mock.patch("lupa_libraries.custom_widgets.olympe_widgets.play_effect")
+    def test_images_without_function_are_not_buttons(self, play_portrait, play_image):
+        for widget_class, play_effect in (
+                (CharacterButtonWithIcon, play_portrait), (FramedImage, play_image)):
+            with self.subTest(widget_class=widget_class.__name__):
+                self.release(widget_class())
+                play_effect.assert_not_called()
+                function = mock.Mock()
+                self.release(widget_class(release_function=function))
+                play_effect.assert_called_once_with("click")
+                function.assert_called_once_with()
+
+    def load_graphics(self) -> None:
+        """
+        Load the description of the cards, only for the current test.
+        """
+        # The constants are imported by the main file, which also creates the screens
+        directives = [
+            line for line in (PATH_PROJECT / "main.kv").read_text(encoding="utf-8").splitlines()
+            if line.startswith("#:")]
+        Builder.load_string("\n".join(directives))
+        list_files = [
+            f"lupa_libraries/custom_widgets/{name}.kv" for name in (
+                "pressed_buttons", "money_layout", "surronded_label", "olympe_widgets")]
+        for file_name in list_files:
+            path = str(PATH_PROJECT / file_name)
+            Builder.load_file(path)
+            self.addCleanup(Builder.unload_file, path)
+
+    def test_hidden_buttons_of_the_cards_are_disabled(self):
+        self.load_graphics()
+        card = OlympeCard(header_mode=True, header_text="title")
+        for widget_id in ("character_image", "button", "icon"):
+            self.assertTrue(card.ids[widget_id].disable_button, msg=widget_id)
+        card = OlympeCard(image_mode=True, button_mode=True, icon_mode=True)
+        for widget_id in ("character_image", "button", "icon"):
+            self.assertFalse(card.ids[widget_id].disable_button, msg=widget_id)
+
+    def test_selected_options_do_nothing(self):
+        for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):
+            with self.subTest(widget_class=widget_class.__name__):
+                function = mock.Mock()
+                self.release(widget_class(is_selected=True, release_function=function))
+                function.assert_not_called()
+                self.release(widget_class(is_selected=False, release_function=function))
+                function.assert_called_once_with()
 
     def test_tree_of_sports_is_a_loop(self):
         levels = get_sports_by_level()

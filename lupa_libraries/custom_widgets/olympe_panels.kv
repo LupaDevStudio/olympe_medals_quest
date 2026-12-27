@@ -177,6 +177,23 @@
         label_size: FONTS_SIZES.small_label
         color: COLORS.gray_text
 
+<FlatIconButton>:
+
+    canvas.before:
+        Color:
+            rgba: COLORS.border if self.state == "down" and not self.disable_button else COLORS.segments
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+
+    Image:
+        source: root.icon_source
+        size_hint: (None, None)
+        size: (22*root.font_ratio, 22*root.font_ratio)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        color: (*COLORS.white[:3], 0.3 if root.disable_button else 1)
+
 <SegmentedControl>:
     orientation: "horizontal"
     size_hint: (1, None)

@@ -120,6 +120,8 @@ class SportCard(RelativeLayout):
     sport_icon_source = StringProperty()
     research_progress = NumericProperty()
     unlock_sport_mode = BooleanProperty(True)
+    # The official sports need a room, whose name is given in the information
+    can_be_unlocked = BooleanProperty(True)
 
     # Text
     unlock_button_text = StringProperty()
@@ -157,7 +159,9 @@ class SportCard(RelativeLayout):
             self.third_skill_color = COLORS.__getattribute__(
                 f"stats_{sport_skills[2]}")
 
-        self.unlock_button_text = TEXT.general["unlock"]
+        # The official sports do not need any negotiation
+        self.unlock_button_text = TEXT.general["unlock"] if SPORTS[sport_id].category == 3 \
+            else TEXT.sports_menu["negotiate"]
         self.unlocked_text = TEXT.general["unlocked"]
         self.unlocking_text = TEXT.general["unlocking"]
         self.sport_icon_source = PATH_SPORTS_ICONS + sport_id + ".png"
@@ -173,13 +177,8 @@ class SportCard(RelativeLayout):
 
         # The official sports do not need any lobbying
         if SPORTS[self.sport_id].category == 3:
-            if GAME.can_unlock_official_sports():
-                unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
-                self.refresh_screen()
-            else:
-                self.get_current_screen().create_message_popup(
-                    title=TEXT.sports[self.sport_id]["name"],
-                    text=TEXT.sports_menu["official_locked"])
+            unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
+            self.refresh_screen()
             return
 
         # Check if a sport is already in research
@@ -230,6 +229,8 @@ class SportCard(RelativeLayout):
 
     def update_state(self):
         self.state = get_sport_state(self.sport_id)
+        self.can_be_unlocked = SPORTS[self.sport_id].category != 3 or \
+            SHARED_DATA.GAME.can_unlock_official_sports()
 
     def update_display_buttons(self):
         if self.state == "unknown" or (not self.unlock_sport_mode and self.state != "unlocked"):
@@ -257,6 +258,9 @@ class SportCard(RelativeLayout):
                 TEXT.sports[sport_id]["name"] for sport_id in sport.requirements]
             list_lines.append(TEXT.sports_menu["requirements"].replace(
                 "[SPORTS]", ", ".join(list_requirements)))
+
+        if self.state == "locked" and not self.can_be_unlocked:
+            list_lines.append(TEXT.sports_menu["official_locked"])
 
         price = PRICE_FIGHT_SELECTION[sport.category]
         if price > 0:

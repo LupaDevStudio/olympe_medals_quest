@@ -222,6 +222,7 @@ class OlympeScreen(ImprovedScreen):
             "icon_source": PATH_ICONS + NAVIGATION_ICONS[screen_name] + ".png",
             "text": TEXT.navigation[screen_name],
             "is_selected": screen_name == self.navigation_id,
+            "is_current_screen": screen_name == self.name,
             "badge": number_things,
             "release_function": partial(self.go_to_menu, screen_name)
         } for screen_name, number_things in get_navigation_menus(GAME=self.GAME).items()])

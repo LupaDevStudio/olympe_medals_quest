@@ -5,7 +5,7 @@
     # Line
     canvas.after:
         Color:
-            rgba: self.line_color
+            rgba: self.line_color if self.release_function is not None and not self.disable_button else COLORS.border
         Line:
             rounded_rectangle: (self.x, self.y, self.width, self.height, 3*self.font_ratio)
             width: self.line_width * self.font_ratio

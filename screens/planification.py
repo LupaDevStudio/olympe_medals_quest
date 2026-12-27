@@ -95,7 +95,7 @@ class PlanificationScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.planification
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = my_text["validate"]
         self.templates_label = TEXT.plannings["button"]
         self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes
         self.header_text = my_text["planification"]
@@ -140,7 +140,8 @@ class PlanificationScreen(OlympeScreen):
                 fatigue_unlocked="fatigue" in self.GAME.unlocked_modes,
                 injury_unlocked="injury" in self.GAME.unlocked_modes,
                 trimester=self.GAME.trimester,
-                planification_release_function=partial(self.open_schedule_screen, athlete)
+                planification_release_function=partial(self.open_schedule_screen, athlete),
+                image_release_function=partial(self.go_to_athlete, athlete)
             )
 
             self.folded_dict[athlete.id][1] = athlete_card
@@ -162,6 +163,9 @@ class PlanificationScreen(OlympeScreen):
             screen_name="schedule",
             next_dict_kwargs={"athlete": athlete}
         )
+
+    def go_to_athlete(self, athlete: Athlete) -> None:
+        self.go_to_next_screen(screen_name="athlete", next_dict_kwargs={"athlete": athlete})
 
     def rebuild_cards(self) -> None:
         self.ids.scrollview_layout.reset_scrollview()

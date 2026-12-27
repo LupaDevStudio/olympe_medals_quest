@@ -121,7 +121,7 @@ def create_information_label(text: str, font_ratio: float) -> Label:
 
 class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     """
-    A button with a character on it.
+    A portrait, which is a button only if it has a function.
     """
 
     ### Image settings ###
@@ -143,7 +143,13 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
 
     ### Button behavior ###
 
-    release_function = ObjectProperty(lambda: 1 + 1)
+    release_function = ObjectProperty(None, allownone=True)
+
+    def get_can_be_pressed(self) -> bool:
+        return self.release_function is not None and not self.disable_button
+
+    can_be_pressed = AliasProperty(
+        get_can_be_pressed, None, bind=["release_function", "disable_button"])
     disable_button = BooleanProperty(False)
 
     size_hint_character = ObjectProperty((None, 0.9))
@@ -188,7 +194,7 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
         pass
 
     def on_release(self):
-        if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+        if self.collide_point(self.last_touch.x, self.last_touch.y) and self.can_be_pressed:
             self.stop_icon_flashing()
             play_effect("click")
             self.release_function()
@@ -224,7 +230,7 @@ class OlympeCard(RelativeLayout):
     has_icon_in_image = BooleanProperty(False)
     icon_in_image_source = StringProperty(PATH_ICONS + "hurt.png")
     icon_in_image_position = ObjectProperty({"x": 0.05, "top": 0.95})
-    image_release_function = ObjectProperty(lambda: 1 + 1)
+    image_release_function = ObjectProperty(None, allownone=True)
 
     money_amount = NumericProperty()
     money_size_hint = ObjectProperty((0.25, 0.5))
@@ -281,10 +287,10 @@ class OlympeCard(RelativeLayout):
         if self.foldable_mode:
             self.icon_mode = True
             if self.is_folded:
-                self.icon_source = PATH_ICONS + "plus.png"
+                self.icon_source = PATH_ICONS + "unfold.png"
                 self.size_hint_y_icon = 0.5
             else:
-                self.icon_source = PATH_ICONS + "minus.png"
+                self.icon_source = PATH_ICONS + "fold.png"
                 self.size_hint_y_icon = 0.5
             self.icon_function = self.parent.ask_redraw
 
@@ -312,7 +318,8 @@ class SportLabelButton(ButtonBehavior, RelativeLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
-        if self.collide_point(self.last_touch.x, self.last_touch.y):
+        # Nothing to do if this sport is already displayed
+        if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.is_selected:
             play_effect("click")
             self.release_function()
 
@@ -367,7 +374,7 @@ class CharacterWithNameLayout(RelativeLayout):
     line_color = ColorProperty(COLORS.white)
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
-    release_function = ObjectProperty(lambda: 1 + 1)
+    release_function = ObjectProperty(None, allownone=True)
     font_ratio = NumericProperty(1)
 
 
@@ -538,7 +545,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
     image_source = StringProperty()
-    image_release_function = ObjectProperty(lambda: 1 + 1)
+    image_release_function = ObjectProperty(None, allownone=True)
     salary = NumericProperty()
     header_height = NumericProperty(BIG_HEADER_HEIGHT)
 
@@ -933,6 +940,7 @@ class CompleteInscriptionCard(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
     image_source = StringProperty()
     best_medal_source = StringProperty()
     fatigue_evolution = StringProperty()
@@ -989,6 +997,7 @@ class SmallInscriptionCard(RelativeLayout):
     ### Information on the athlete ###
 
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
     image_source = StringProperty()
     best_medal_source = StringProperty()
 
@@ -1042,6 +1051,7 @@ class PlanificationCard(RelativeLayout):
     trimester = NumericProperty(1)
     planification_release_function = ObjectProperty(lambda: 1 + 1)
 
+    image_release_function = ObjectProperty(None, allownone=True)
     is_folded = BooleanProperty(True)
     font_ratio = NumericProperty(1)
 
@@ -1090,6 +1100,7 @@ class PlanificationCard(RelativeLayout):
                 header_height=BIG_HEADER_HEIGHT,
                 title_card=self.athlete.first_name + "\n" + self.athlete.name,
                 image_source=self.athlete.image,
+                image_release_function=self.image_release_function,
                 is_hurt=self.athlete.is_hurt,
                 total_price=abs(trimester_gain),
                 minus_mode=trimester_gain < 0,
@@ -1112,6 +1123,7 @@ class PlanificationCard(RelativeLayout):
                 size_hint=(1, 1),
                 title_card=self.athlete.full_name,
                 image_source=self.athlete.image,
+                image_release_function=self.image_release_function,
                 is_hurt=self.athlete.is_hurt,
                 total_price=abs(trimester_gain),
                 minus_mode=trimester_gain < 0,
@@ -1139,6 +1151,7 @@ class CompletePlanificationCard(RelativeLayout):
     # Properties of the row with the fatigue and the injury risk, empty before their introduction
     state = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
     image_source = StringProperty()
     is_hurt = BooleanProperty()
     total_price = NumericProperty(0)
@@ -1185,6 +1198,7 @@ class SmallPlanificationCard(RelativeLayout):
     # Properties of the row with the fatigue and the injury risk, empty before their introduction
     state = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
     image_source = StringProperty()
     is_hurt = BooleanProperty()
     total_price = NumericProperty()
@@ -1251,7 +1265,7 @@ class CompleteRoomCard(FloatLayout):
     next_level_title = StringProperty()
     next_level_details = ListProperty()
 
-    room_details_function = ObjectProperty(lambda: 1 + 1)
+    room_details_function = ObjectProperty(None, allownone=True)
 
     font_size = NumericProperty(FONTS_SIZES.subtitle)
     text_font_name = StringProperty(PATH_TITLE_FONT)
@@ -1385,6 +1399,8 @@ class CompleteMedalsCard(FloatLayout):
             medal_card = CharacterWithNameLayout(
                 font_ratio=self.font_ratio,
                 subtitle_mode=True,
+                # No tile, contrary to the athletes of the team which can be pressed
+                background_color=COLORS.transparent,
                 icon_mode=True,
                 icon_source=medal_dict["icon"],
                 image_source=medal_dict["image"],

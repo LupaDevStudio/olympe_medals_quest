@@ -141,7 +141,7 @@ class ChoiceCard(StackCard):
     is_disabled = BooleanProperty(False)
 
     def on_release(self):
-        if not self.is_disabled:
+        if not self.is_disabled and not self.is_selected:
             super().on_release()
 
 
@@ -158,7 +158,7 @@ class SegmentOption(ButtonBehavior, Label):
     def on_release(self):
         if not self.is_selected:
             play_effect("click")
-        self.release_function()
+            self.release_function()
 
 
 class IconOption(ButtonBehavior, RelativeLayout):
@@ -174,7 +174,23 @@ class IconOption(ButtonBehavior, RelativeLayout):
     def on_release(self):
         if not self.is_selected:
             play_effect("click")
-        self.release_function()
+            self.release_function()
+
+
+class FlatIconButton(ButtonBehavior, RelativeLayout):
+    """
+    Flat arrow to browse a list, unlike the buttons leaving the screen or launching an action.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    disable_button = BooleanProperty(False)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.disable_button:
+            play_effect("click")
+            self.release_function()
 
 
 class SegmentedControl(BoxLayout):
@@ -231,13 +247,16 @@ class NavigationItem(ButtonBehavior, RelativeLayout):
     icon_source = StringProperty()
     text = StringProperty()
     is_selected = BooleanProperty(False)
+    # The current screen can be a detail of the menu, which can still be opened in this case
+    is_current_screen = BooleanProperty(False)
     # Number displayed in a red circle, hidden if equal to 0
     badge = NumericProperty(0)
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
-        play_effect("click")
-        self.release_function()
+        if not self.is_current_screen:
+            play_effect("click")
+            self.release_function()
 
 
 class NavigationBar(BoxLayout):

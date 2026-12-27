@@ -101,7 +101,7 @@
         size_hint: (0.8, 0.25)
         font_ratio: root.font_ratio
         pos_hint: {"center_x":0.5, "center_y":0.36}
-        disable_button: False if root.state == "locked" else True
+        disable_button: root.state != "locked" or not root.can_be_unlocked
         release_function: root.start_researching
 
     Label:

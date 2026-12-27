@@ -80,7 +80,7 @@ class CompetitionResultsScreen(OlympeScreen):
 
     def reload_language(self):
         super().reload_language()
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = TEXT.general["continue"]
 
 
     def on_pre_enter(self, *args):

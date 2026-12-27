@@ -200,7 +200,9 @@ class SportsComplexScreen(OlympeScreen):
                     next_level_title=TEXT.general["level"] + " " + str(next_level),
                     next_level_details=next_level_details,
                     disable_buy_button=price>self.GAME.money,
-                    buy_function=partial(self.buy_room, "sports_complex")
+                    room_details_function=self.open_expansion_popup,
+                    buy_function=partial(
+                        self.ask_buy_room, "sports_complex", sports_complex_title, price)
                 )
 
             self.rooms_folded_dict["sports_complex"][1] = sports_complex_card
@@ -263,7 +265,7 @@ class SportsComplexScreen(OlympeScreen):
                     next_level_details=next_level_details,
                     room_details_function=partial(self.open_tutorial_popup_room, room_id),
                     disable_buy_button=price>self.GAME.money,
-                    buy_function=partial(self.buy_room, room_id)
+                    buy_function=partial(self.ask_buy_room, room_id, room_title, price)
                 )
 
             self.rooms_folded_dict[room_id][1] = room_card
@@ -279,6 +281,13 @@ class SportsComplexScreen(OlympeScreen):
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
 
+    def ask_buy_room(self, room_id: str, title: str, price: int) -> None:
+        self.create_yes_no_popup(
+            title=TEXT.sports_complex["buy_title"],
+            text=TEXT.sports_complex["buy_text"].replace("[ROOM]", title).replace(
+                "[PRICE]", TEXT.format_number(price)),
+            confirm_function=partial(self.buy_room, room_id))
+
     def buy_room(self, room_id: str):
         self.GAME.buy_sports_complex(room_id=room_id)
         USER_DATA.save_changes()
@@ -287,6 +296,11 @@ class SportsComplexScreen(OlympeScreen):
         self.reload_language()
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
+
+    def open_expansion_popup(self) -> None:
+        self.create_message_popup(
+            title=TEXT.sports_complex["sports_complex"],
+            text=TEXT.sports_complex["expansion_description"])
 
     def open_tutorial_popup_room(self, room_id: str):
         self.create_message_popup(

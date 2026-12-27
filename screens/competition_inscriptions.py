@@ -115,10 +115,15 @@ class CompetitionInscriptionsScreen(OlympeScreen):
     spent_coins = NumericProperty()
     spent_coins_in_current_sport = NumericProperty(0)
     left_label = StringProperty()
+    # Sport to display first
+    first_displayed_sport: str | None = None
+
+    def reload_kwargs(self, dict_kwargs: dict) -> None:
+        self.first_displayed_sport = dict_kwargs.get("sport_id")
 
     def reload_language(self):
         super().reload_language()
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = TEXT.competition_inscriptions["launch"]
 
         self.update_validate_button()
 
@@ -145,7 +150,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
     def on_pre_enter(self, *args):
         self.set_game()
         self.list_sports = self.GAME.unlocked_sports
-        self.selected_sport_counter = 0
+        self.selected_sport_counter = \
+            self.list_sports.index(self.first_displayed_sport) \
+            if self.first_displayed_sport in self.list_sports else 0
         self.athlete_folded_dict = {}
         self.spent_coins = self.GAME.compute_total_spent_money_selection()
         prepare_rivals(GAME=self.GAME)
@@ -254,6 +261,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                     inscription_card = SmallInscriptionCard(
                         title_card=athlete.first_name + "\n" + athlete.name,
                         image_source=athlete.image,
+                        image_release_function=partial(self.go_to_athlete, athlete),
                         font_ratio=self.font_ratio,
                         best_medal_source=best_medal_source,
                         disable_button=disable_button,
@@ -284,6 +292,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         font_ratio=self.font_ratio,
                         skills_dict=athlete_skills,
                         image_source=athlete.image,
+                        image_release_function=partial(self.go_to_athlete, athlete),
                         health=get_health_string(athlete=athlete),
                         size_hint=(1, None),
                         height=height,
@@ -299,6 +308,13 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
                 self.athlete_folded_dict[athlete.id][1] = inscription_card
                 scrollview_layout.add_widget(inscription_card)
+
+    def go_to_athlete(self, athlete: Athlete) -> None:
+        # The same sport is displayed when the user comes back
+        self.go_to_next_screen(
+            screen_name="athlete",
+            current_dict_kwargs={"sport_id": self.list_sports[self.selected_sport_counter]},
+            next_dict_kwargs={"athlete": athlete})
 
     def select_athlete(self, athlete: Athlete):
         self.GAME.select_unselect_athlete(
@@ -400,7 +416,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 "text": my_text["scout"].replace("@", TEXT.format_number(price)),
                 "font_size": FONTS_SIZES.small_label,
                 "disable_button": not can_scout(GAME=self.GAME, sport_id=sport_id),
-                "release_function": partial(self.scout, sport_id)})
+                "release_function": partial(self.ask_scout, sport_id)})
         card.add_widget(create_button_row(
             font_ratio=self.font_ratio, list_buttons=list_buttons))
         return card
@@ -447,6 +463,14 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             self.probabilities[key] = estimate_probabilities(
                 GAME=self.GAME, sport_id=sport_id, athlete=athlete)
         return self.probabilities[key]
+
+    def ask_scout(self, sport_id: str) -> None:
+        price = PRICE_SCOUTING[SPORTS[sport_id].category]
+        self.create_yes_no_popup(
+            title=TEXT.competition_inscriptions["scout_title"],
+            text=TEXT.competition_inscriptions["scout_text"].replace(
+                "@", TEXT.format_number(price)),
+            confirm_function=partial(self.scout, sport_id))
 
     def scout(self, sport_id: str) -> None:
         scout_sport(GAME=self.GAME, sport_id=sport_id)

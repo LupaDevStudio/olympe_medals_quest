@@ -108,7 +108,7 @@ class ScheduleScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.schedule
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = my_text["back"]
         self.save_label = my_text["save_template"]
         self.has_other_athletes = self.GAME.number_athletes > 1
         self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes

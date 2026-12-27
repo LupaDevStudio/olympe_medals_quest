@@ -73,7 +73,9 @@ class TeamScreen(OlympeScreen):
     }
     team_title = StringProperty()
     grid_view = BooleanProperty(False) # detailed view by default
-    sort_options = ListProperty([])
+    sort_label = StringProperty()
+    sort_values = ListProperty([])
+    sort_text = StringProperty()
     sort_key = StringProperty("level")
     can_sort = BooleanProperty(False)
 
@@ -82,7 +84,9 @@ class TeamScreen(OlympeScreen):
         my_text = TEXT.team
 
         self.can_sort = self.GAME.number_athletes >= MIN_ATHLETES_TO_SORT
-        self.sort_options = list(my_text["sort"].items())
+        self.sort_label = my_text["sort_by"]
+        self.sort_values = list(my_text["sort"].values())
+        self.sort_text = my_text["sort"][self.sort_key]
 
         number_athletes_current = self.GAME.number_athletes
         self.team_title = str(number_athletes_current) + " / " + str(
@@ -104,8 +108,13 @@ class TeamScreen(OlympeScreen):
                 return athlete.salary
         return sorted(self.GAME.team, key=get_value, reverse=True)
 
-    def sort_team(self, sort_key: str) -> None:
-        self.sort_key = sort_key
+    def sort_team(self, sort_text: str) -> None:
+        """
+        Change the order of the athletes, from the text chosen in the list.
+        """
+        self.sort_key = next(
+            key for key, text in TEXT.team["sort"].items() if text == sort_text)
+        self.sort_text = sort_text
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
 
@@ -165,6 +174,7 @@ class TeamScreen(OlympeScreen):
 
                 athlete_button = CharacterInfoButton(
                     image_source=athlete.image,
+                    image_release_function=partial(self.go_to_athlete, athlete),
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
