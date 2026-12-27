@@ -664,7 +664,7 @@
     OlympeCard:
         header_mode: True
         header_text: root.title_card
-        header_height: root.height
+        header_height: root.height/root.font_ratio
         font_size: FONTS_SIZES.label
         image_mode: True
         has_icon_in_image: root.best_medal_source != ""
@@ -897,7 +897,7 @@
     OlympeCard:
         header_mode: True
         header_text: root.title_card
-        header_height: root.height
+        header_height: root.height/root.font_ratio
         font_size: root.font_size
         foldable_mode: True
         is_folded: True
