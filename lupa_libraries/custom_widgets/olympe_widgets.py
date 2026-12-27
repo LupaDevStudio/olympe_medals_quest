@@ -6,6 +6,11 @@ Module to create a custom scrollview with appropriate colors and size.
 ### Import ###
 ##############
 
+### Python imports ###
+
+from itertools import islice
+from typing import Iterator
+
 ### Kivy imports ###
 
 from kivy.clock import Clock
@@ -19,6 +24,7 @@ from kivy.uix.label import Label
 from kivy.uix.image import Image
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.floatlayout import FloatLayout
+from kivy.uix.widget import Widget
 from kivy.core.window import Window
 from kivy.properties import (
     AliasProperty,
@@ -1357,6 +1363,10 @@ class SmallRoomCard(RelativeLayout):
         screen.ask_redraw(self)
 
 
+# Number of lines created immediately in the card of a room, the other ones being outside of it
+NUMBER_VISIBLE_DETAILS = 7
+
+
 class CompleteRoomCard(FloatLayout):
 
     title_card = StringProperty()
@@ -1392,76 +1402,69 @@ class CompleteRoomCard(FloatLayout):
         """
         widget.text_size = (value[0], None)
 
-    def fill_scrollview_level_content(self, scrollview_layout, title, list_content):
-
-        ### Title ###
-
-        title = Label(
-            text=title,
+    def create_title(self, text: str) -> Label:
+        return Label(
+            text=text,
             font_name=PATH_TITLE_FONT,
             font_size=FONTS_SIZES.subtitle * self.font_ratio,
             size_hint=(1, None),
-            height=self.font_ratio * SUBTITLE_HEIGHT
-        )
-        scrollview_layout.add_widget(title)
+            height=self.font_ratio * SUBTITLE_HEIGHT)
 
-        ### Content ###
+    def create_detail(self, element: dict) -> Widget:
+        """
+        Create the line of a detail, with a button if there are more explanations.
+        """
+        text = "  - " + element["text"]
+        if "release_function" in element:
+            return LabelWithTutorial(
+                text=text,
+                size_hint=(1, None),
+                height=self.font_ratio * LABEL_HEIGHT,
+                release_function=element["release_function"],
+                font_ratio=self.font_ratio)
 
-        for element in list_content:
-            text = "  - " + element["text"]
-            if "release_function" in element:
-                release_function = element["release_function"]
-                content = LabelWithTutorial(
-                    text=text,
-                    size_hint=(1, None),
-                    height=self.font_ratio * LABEL_HEIGHT,
-                    release_function=release_function,
-                    font_ratio=self.font_ratio
-                )
+        label = Label(
+            text=text,
+            font_name=PATH_TEXT_FONT,
+            font_size=FONTS_SIZES.small_label * self.font_ratio,
+            size_hint=(1, None),
+            height=self.font_ratio * LABEL_HEIGHT,
+            halign="left",
+            valign="middle")
+        label.bind(size=self.set_label_text_width)
+        return label
 
-            else:
-                content = Label(
-                    text=text,
-                    font_name=PATH_TEXT_FONT,
-                    font_size=FONTS_SIZES.small_label * self.font_ratio,
-                    size_hint=(1, None),
-                    height=self.font_ratio * LABEL_HEIGHT,
-                    halign="left",
-                    valign="middle"
-                )
-                content.bind(size=self.set_label_text_width)
-
-            scrollview_layout.add_widget(content)
-
-    def fill_scrollview(self, *args):
-        scrollview_layout = self.ids["scrollview_layout_2"]
-
-        ### Next level ###
-
-        self.fill_scrollview_level_content(
-            scrollview_layout=scrollview_layout,
-            title=self.next_level_title,
-            list_content=self.next_level_details
-        )
+    def create_list_widgets(self) -> Iterator[Widget]:
+        """
+        Create one by one the widgets describing the next level, then the current one.
+        """
+        yield self.create_title(text=self.next_level_title)
+        for element in self.next_level_details:
+            yield self.create_detail(element=element)
 
         if self.current_level_details != []:
+            yield SeparationLine(size_hint=(1, None), height=0, font_ratio=self.font_ratio)
+            yield self.create_title(text=self.current_level_title)
+            for element in self.current_level_details:
+                yield self.create_detail(element=element)
 
-            ### Separation line ###
+    def fill_scrollview(self, *args):
+        """
+        Create the lines visible in the card, then the other ones little by little.
+        """
+        scrollview_layout = self.ids["scrollview_layout_2"]
+        list_widgets = self.create_list_widgets()
+        for widget in islice(list_widgets, NUMBER_VISIBLE_DETAILS):
+            scrollview_layout.add_widget(widget)
 
-            separation_line = SeparationLine(
-                size_hint=(1, None),
-                height=0,
-                font_ratio=self.font_ratio
-            )
-            scrollview_layout.add_widget(separation_line)
+        def add_next_widget(*_) -> bool:
+            widget = next(list_widgets, None)
+            if widget is None:
+                return False
+            scrollview_layout.add_widget(widget)
+            return True
 
-            ### Current level ###
-
-            self.fill_scrollview_level_content(
-                scrollview_layout=scrollview_layout,
-                title=self.current_level_title,
-                list_content=self.current_level_details
-            )
+        Clock.schedule_interval(add_next_widget, 0)
 
     def ask_redraw(self):
         current_screen_name = self.get_root_window().children[0].current
