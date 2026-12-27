@@ -40,6 +40,7 @@ from tools.data_structures import (
 from tools.dilemmas import (
     DILEMMAS_DICT,
     begin_dilemma,
+    check_dilemma_conditions,
     get_choice_consequences,
     get_choice_label,
     get_dilemma_dialog,
@@ -356,6 +357,7 @@ class TestDilemmas(unittest.TestCase):
                 # Obtain both the success and the failure
                 for _ in range(8):
                     game = prepare_game()
+                    game.team[0].gender = "male"
                     begin_dilemma(GAME=game, dilemma_id=dilemma_id)
                     self.assertNotEqual(get_choice_consequences(GAME=game, choice=choice), "")
                     dialog_code, text = solve_dilemma(GAME=game, choice_index=index)
@@ -969,6 +971,18 @@ class TestNavigation(unittest.TestCase):
         self.assertEqual(tasks["tired"]["number"], 1)
         for task_id in tasks:
             self.assertIn("todo_" + task_id, TEXT.game)
+
+    def test_rumor_of_the_twins_needs_a_man(self):
+        game = prepare_game(year=9)
+        game.seen_dialogs.append("ariane_reputation")
+        for athlete in game.team:
+            athlete.gender = "female"
+        self.assertFalse(check_dilemma_conditions(GAME=game, dilemma_id="ariane_rumor"))
+        game.team[2].gender = "male"
+        self.assertTrue(check_dilemma_conditions(GAME=game, dilemma_id="ariane_rumor"))
+        for _ in range(10):
+            begin_dilemma(GAME=game, dilemma_id="ariane_rumor")
+            self.assertEqual(game.dilemma["athlete_id"], game.team[2].id)
 
     def test_choices_with_the_name_of_the_athlete(self):
         game = prepare_game()

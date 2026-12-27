@@ -9886,7 +9886,7 @@
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "« Cher [NAME_ATHLETE], je cours moins vite que tout le monde dans ma classe. Est-ce que toi aussi, avant ? Signé : Léo, huit ans et demi. »",
+            "text": "« Bonjour [NAME_ATHLETE], je cours moins vite que tout le monde dans ma classe. Est-ce que toi aussi, avant ? Signé : Léo, huit ans et demi. »",
             "background": "conference_room"
         },
         {

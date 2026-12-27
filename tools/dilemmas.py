@@ -53,6 +53,14 @@ PERCENTAGE_EFFECTS = [
 #################
 
 
+def get_possible_athletes(GAME: Game, dilemma_id: str) -> list[Athlete]:
+    """
+    Get the athletes who can be concerned by a dilemma, some texts being only written for a man.
+    """
+    gender = DILEMMAS_DICT[dilemma_id].get("athlete_gender")
+    return [athlete for athlete in GAME.team if gender in (None, athlete.gender)]
+
+
 def check_dilemma_conditions(GAME: Game, dilemma_id: str) -> bool:
     """
     Check if a dilemma can be proposed to the user.
@@ -71,6 +79,9 @@ def check_dilemma_conditions(GAME: Game, dilemma_id: str) -> bool:
     """
     last_date = GAME.dilemmas_dates.get(dilemma_id)
     if last_date is not None and GAME.date - last_date < TIME_BETWEEN_SAME_DILEMMA:
+        return False
+    if "athlete" in DILEMMAS_DICT[dilemma_id] and \
+            get_possible_athletes(GAME=GAME, dilemma_id=dilemma_id) == []:
         return False
     return check_event_conditions(
         GAME=GAME, conditions=DILEMMAS_DICT[dilemma_id]["conditions"])
@@ -114,10 +125,11 @@ def begin_dilemma(GAME: Game, dilemma_id: str) -> None:
     """
     athlete_id = ""
     mode_athlete = DILEMMAS_DICT[dilemma_id].get("athlete")
+    list_athletes = get_possible_athletes(GAME=GAME, dilemma_id=dilemma_id)
     if mode_athlete == "best":
-        athlete_id = max(GAME.team, key=lambda athlete: athlete.global_score).id
+        athlete_id = max(list_athletes, key=lambda athlete: athlete.global_score).id
     elif mode_athlete == "random":
-        athlete_id = rd.choice(GAME.team).id
+        athlete_id = rd.choice(list_athletes).id
     GAME.dilemma = {"id": dilemma_id, "athlete_id": athlete_id}
 
 
