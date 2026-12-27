@@ -2264,8 +2264,12 @@ class Game():
             List of the fired or retired athletes, where the athlete is stored if it has won medals.
         """
         self.team.remove(athlete)
-        if self.get_medals_from_athlete(athlete_id=athlete.id) != []:
+        # A medal can also be won in the FIGHT in progress
+        if self.get_medals_from_athlete(athlete_id=athlete.id) != [] or self.fight_state != {}:
             new_team.append(athlete)
+            # The portrait displayed with the medals is neither hurt nor tired
+            athlete.heal()
+            athlete.fatigue = 0
 
         # Cancel the inscriptions of the athlete
         for selection in [self.selected_athletes_summer, self.selected_athletes_winter]:

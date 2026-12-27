@@ -9,6 +9,7 @@ Check the rules of the events of the FIGHT, the goals, the dilemmas and the plan
 ### Python imports ###
 
 import json
+import os
 import random as rd
 import unittest
 
@@ -494,6 +495,27 @@ class TestStory(unittest.TestCase):
             [(2, "gold"), (2, "silver"), (1, "gold"), (1, "bronze")])
         best_medal = game.get_best_medal_from_sport(sport_id=sport_id)
         self.assertEqual((best_medal.type_medal, best_medal.edition), ("gold", 2))
+
+    def test_former_athletes_are_kept_with_their_medals(self):
+        game = prepare_game()
+        fired, retired, without_medal, _ = game.team
+        for athlete in (fired, retired):
+            game.win_medal(
+                sport_id=game.first_sport, athlete_id=athlete.id, type="gold", edition=1)
+        game.hurt_athlete(athlete=fired, health_type="injury", time_absent=3)
+        game.fire_athlete(athlete_id=fired.id)
+        game.remove_from_team(athlete=retired, new_team=game.retired_team)
+        game.fire_athlete(athlete_id=without_medal.id)
+
+        # Even after the game has been saved
+        game = Game(game.export_dict())
+        for athlete in (fired, retired):
+            former_athlete = game.get_athlete_from_id(athlete_id=athlete.id)
+            self.assertNotIn(former_athlete, game.team)
+            self.assertEqual(former_athlete.full_name, athlete.full_name)
+            self.assertEqual(former_athlete.mood, "normal")
+            self.assertTrue(os.path.exists(former_athlete.image))
+        self.assertIsNone(game.get_athlete_from_id(athlete_id=without_medal.id))
 
     def test_secret_room_disappoints_ariane(self):
         game = prepare_game(year=15)
