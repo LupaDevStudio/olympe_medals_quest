@@ -1283,8 +1283,8 @@ class Athlete():
 
         self.trait = dict_to_load.get("trait")
         if self.trait is None:
-            # Always give the same trait to the athletes of the old saves
-            self.trait = list(TRAITS)[zlib.crc32(self.id.encode()) % len(TRAITS)]
+            # The athletes of the old saves
+            self.trait = self.choose_trait(list_traits=list(TRAITS))
 
         # Bonus given by the rooms and the events, updated by the game
         self.fatigue_factor = 1
@@ -1295,6 +1295,22 @@ class Athlete():
         if len(self.current_planning) != NUMBER_ACTIVITIES_PER_TRIMESTER or any(
                 activity_id not in ACTIVITIES for activity_id in self.current_planning):
             self.current_planning = self.generate_default_planning()
+
+    def choose_trait(self, list_traits: list[str]) -> str:
+        """
+        Choose a character trait, which is always the same for a given athlete.
+
+        Parameters
+        ----------
+        list_traits : list[str]
+            Ids of the possible traits.
+
+        Returns
+        -------
+        str
+            Id of the trait.
+        """
+        return list_traits[zlib.crc32(self.id.encode()) % len(list_traits)]
 
     def get_trait_factor(self, effect_id: str) -> float:
         """
@@ -2036,6 +2052,9 @@ class Game():
         self.first_sport = dict_to_load.get("first_sport", "")
         if self.first_sport == "":
             self.first_sport = self.generate_first_sport()
+        if "hector_recruit" in self.seen_dialogs:
+            # The first athlete of the old saves does not have any trait
+            self.reveal_traits()
         self.update_athletes_bonus()
 
     def get_background_image(self) -> str:
@@ -2110,6 +2129,24 @@ class Game():
                 if effect[0] == effect_id:
                     total_effect += effect[1]
         return total_effect
+
+    def reveal_traits(self) -> list[Athlete]:
+        """
+        Give a character trait to the athletes recruited before the traits were introduced.
+
+        The traits changing the salary are excluded, since the salary is already fixed.
+
+        Returns
+        -------
+        list[Athlete]
+            Athletes who have received a trait.
+        """
+        list_athletes = [athlete for athlete in self.team if athlete.trait == ""]
+        list_traits = [trait for trait, effects in TRAITS.items() if "salary" not in effects]
+        for athlete in list_athletes:
+            athlete.trait = athlete.choose_trait(list_traits=list_traits)
+        self.update_athletes_bonus()
+        return list_athletes
 
     def update_athletes_bonus(self) -> None:
         """

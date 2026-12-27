@@ -1011,6 +1011,29 @@ class TestTraitsAndHeritage(unittest.TestCase):
         self.assertEqual(Athlete(old_athlete).trait, Athlete(old_athlete).trait)
         self.assertIn(Athlete(old_athlete).trait, TRAITS)
 
+    def test_trait_of_the_first_athlete_is_revealed(self):
+        game = prepare_game(year=5)
+        first, other = game.team[:2]
+        for athlete in game.team[1:]:
+            athlete.trait = "tireless"
+        first.trait, salary = "", first.salary
+        game.seen_dialogs = []
+        self.assertEqual(Game(json.loads(json.dumps(game.export_dict()))).team[0].trait, "")
+
+        game.trimester_report = []
+        finish_dialog(GAME=game, dialog_code="hector_recruit")
+        self.assertIn(first.trait, TRAITS)
+        self.assertNotIn("salary", TRAITS[first.trait])
+        self.assertEqual(first.salary, salary)
+        self.assertEqual(other.trait, "tireless")
+        codes = [element["code"] for element in game.trimester_report]
+        self.assertEqual(codes.count("trait_revealed"), 1)
+
+        # The saves made after the introduction of the traits are repaired
+        trait, first.trait = first.trait, ""
+        loaded = Game(json.loads(json.dumps(game.export_dict())))
+        self.assertEqual(loaded.team[0].trait, trait)
+
     def test_heritage(self):
         for heritage, money in [("money", 30000), ("experience", 0), ("network", 0), ("", 0)]:
             USER_DATA.game_1 = None

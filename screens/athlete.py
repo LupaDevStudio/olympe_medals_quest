@@ -193,7 +193,7 @@ class AthleteScreen(OlympeScreen):
 
         ### Trait ###
 
-        # The first athlete does not have any trait
+        # The first athlete does not have any trait before they are introduced
         if self.athlete.trait != "":
             trait_card = StackCard(
                 font_ratio=self.font_ratio,

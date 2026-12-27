@@ -225,6 +225,7 @@
                     "number": 3,
                     "with_last_sport": true
                 },
+                "reveal_traits": true,
                 "tutorials": [
                     "recruit",
                     "traits"

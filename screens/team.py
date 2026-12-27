@@ -123,7 +123,7 @@ class TeamScreen(OlympeScreen):
         Get the line summarizing the state and the trait of an athlete.
         """
         list_information = []
-        # The first athlete does not have any trait
+        # The first athlete does not have any trait before they are introduced
         if athlete.trait != "":
             list_information.append(TEXT.traits[athlete.trait]["name"])
         list_information.append(

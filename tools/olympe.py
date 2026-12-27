@@ -887,6 +887,7 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
         main_sport=main_sport,
         second_sport=None,
         gender=gender,
+        # Revealed when the traits are introduced
         trait=""
     )
 
@@ -1228,6 +1229,14 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
             GAME.experience_bonus = value_effect
             GAME.update_athletes_bonus()
             GAME.add_to_report("experience_bonus", BONUS=int(100*value_effect))
+
+        elif key_effect == "reveal_traits":
+            for athlete in GAME.reveal_traits():
+                GAME.add_to_report(
+                    "trait_revealed",
+                    NAME=athlete.full_name,
+                    TRAIT=TEXT.traits[athlete.trait]["name"],
+                    DESCRIPTION=TEXT.traits[athlete.trait]["description"])
 
         elif key_effect == "min_raise":
             raise_salaries(GAME=GAME, min_raise=value_effect)
