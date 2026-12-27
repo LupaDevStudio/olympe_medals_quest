@@ -25,6 +25,7 @@ from tools.path import (
     PATH_BACKGROUNDS
 )
 from tools.constants import (
+    __version__,
     TEXT,
     USER_DATA,
     SHARED_DATA,
@@ -74,6 +75,7 @@ class SettingsScreen(OlympeScreen):
     voices_label = StringProperty()
     voices_level = NumericProperty(round(USER_DATA.settings["voice_volume"]*10))
     list_bars = []
+    version_label = StringProperty(f"Version {__version__}")
     dev_mode = BooleanProperty(False)
 
     ### Achievements ###
