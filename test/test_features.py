@@ -826,6 +826,13 @@ class TestStory(unittest.TestCase):
         athlete.sports[second_origin] = {"points": 20, "learning_rate": 1}
         self.assertAlmostEqual(activity.get_dict_new_sport(athlete=athlete)["points"], 34)
 
+        # The talent is drawn again, as for any new sport, and does not come from the previous ones
+        for sport in athlete.sports.values():
+            sport["learning_rate"] = 2
+        self.assertEqual({
+            activity.get_dict_new_sport(athlete=athlete)["learning_rate"] for _ in range(500)
+        }, {1, 1.5, 2})
+
     def test_narcisse_introduces_the_study_of_the_rivals(self):
         game = prepare_game(year=8)
         game.seen_dialogs = []

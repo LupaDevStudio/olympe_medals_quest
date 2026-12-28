@@ -1091,9 +1091,8 @@ class TransferSportActivity(LearnSportActivity):
 
         return {
             "points": round(new_points, 3),
-            # Take the best learning rate from the two below sports
-            "learning_rate": max(
-                [1] + [sport["learning_rate"] for sport in previous_sports])
+            # The talent for the previous sports is not transferred
+            "learning_rate": generate_learning_rates()
         }
 
 
