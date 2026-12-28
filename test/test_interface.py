@@ -39,6 +39,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterSkillsLayout,
     CharacterStats,
     OlympeCard,
+    SportBadge,
     SportLabelButton
 )
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
@@ -473,6 +474,22 @@ class TestWidgets(unittest.TestCase):
                     self.assertFalse(fit_text(
                         label.text, label.font_name, layout.font_size,
                         label.width - label.padding[0], label.height)[1])
+
+    def test_tabs_of_the_sports(self):
+        for language in ("french", "english"):
+            self.addCleanup(TEXT.change_language, TEXT.language)
+            TEXT.change_language(language)
+            for sport_id in SPORTS:
+                tab = SportLabelButton(sport_id=sport_id)
+                label = next(child for child in tab.children if isinstance(child, Label))
+                badge = next(child for child in tab.children if isinstance(child, SportBadge))
+                label.texture_update()
+                with self.subTest(sport_id=sport_id, language=language):
+                    self.assertEqual(label.text, TEXT.sports[sport_id]["name"])
+                    # The name does not cover the icon
+                    self.assertGreater(label.x, badge.right)
+                    self.assertLessEqual(label.texture_size[0], label.width + 2)
+                    self.assertLess(label.right, tab.width)
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):

@@ -34,6 +34,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
     OlympeCard,
     SportLabelButton,
+    fill_sport_tabs,
     SmallRoomCard,
     CompleteRoomCard,
     MedalSlot,
