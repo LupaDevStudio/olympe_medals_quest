@@ -2581,6 +2581,10 @@ class Game():
         # Update the amount of money due to salaries and activities, before the athletes progress
         self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
 
+        # The user is told who recovers during the trimester, with a treatment or not
+        health_issues = {
+            athlete.id: athlete.health["type_injury"] for athlete in self.team if athlete.is_hurt}
+
         # Update the stats of the athletes and the game depending on the activities performed
         for athlete in active_athletes:
             for activity in athlete.get_effective_planning():
@@ -2600,6 +2604,11 @@ class Game():
         # Update the stats of the athletes according to their health
         for athlete in self.team:
             athlete.update_trimester_performance()
+            if athlete.id in health_issues and not athlete.is_hurt:
+                health_issue = health_issues[athlete.id]
+                self.add_to_report(
+                    health_issue.split("_")[0] + "_healed", NAME=athlete.full_name,
+                    HEALTH=health_issue)
             if athlete.is_injured:
                 athlete.lose_points_injury()
                 self.add_to_report(

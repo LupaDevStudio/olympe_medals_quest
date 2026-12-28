@@ -1119,6 +1119,8 @@
         "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",
         "illness": "[NAME] est malade ([HEALTH]). Durée prévue, en trimestres : [TIME].",
         "injury": "[NAME] s'est fait mal ([HEALTH]) et perd [POINTS] points dans ses sports et ses compétences, sauf le charme. Durée prévue, en trimestres : [TIME].",
+        "illness_healed": "[NAME] est de nouveau en forme : sa maladie est guérie ([HEALTH]).",
+        "injury_healed": "[NAME] est de nouveau en forme : sa blessure est guérie ([HEALTH]).",
         "injury_goes_on": "La blessure de [NAME] lui fait encore perdre [POINTS] points dans ses sports et ses compétences.",
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",
         "retirement": "À [AGE] ans, [NAME] prend une retraite bien méritée.",

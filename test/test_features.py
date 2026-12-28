@@ -1552,6 +1552,33 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(list_probabilities, sorted(list_probabilities))
         self.assertLess(list_probabilities[-1], 0.2)
 
+    def test_report_mentions_the_athletes_who_recover(self):
+        for health_type, treatment in (("illness", "convalescence_2"), ("injury", "reeducation_2")):
+            # The last trimester of absence, a treatment, and an absence which goes on
+            for time_absent, activity_id, is_healed in (
+                    (1, "vacation", True), (2, treatment, True), (3, "vacation", False)):
+                with self.subTest(health_type=health_type, time_absent=time_absent):
+                    game = prepare_game()
+                    game.unlocked_modes = [
+                        mode for mode in game.unlocked_modes if mode not in ("illness", "injury")]
+                    athlete = game.team[0]
+                    game.hurt_athlete(
+                        athlete=athlete, health_type=health_type, time_absent=time_absent)
+                    health_issue = athlete.health["type_injury"]
+                    athlete.current_planning = [activity_id] * 3
+                    game.go_to_next_trimester()
+
+                    self.assertEqual(athlete.is_hurt, not is_healed)
+                    events = [
+                        event["parameters"] for event in game.trimester_report
+                        if event["code"] == f"{health_type}_healed"]
+                    self.assertEqual(events, [
+                        {"NAME": athlete.full_name, "HEALTH": health_issue}] * is_healed)
+                    if is_healed:
+                        text = get_report_text(GAME=game)
+                        self.assertIn(TEXT.injuries[health_issue].lower(), text)
+                        self.assertNotIn("[", text)
+
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]
         for activity_id in [
