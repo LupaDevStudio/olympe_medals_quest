@@ -467,7 +467,8 @@ class TestGoals(unittest.TestCase):
     def test_contracts(self):
         rd.seed(5)
         game = prepare_game()
-        game.seen_dialogs.append("narcisse_sponsors")
+        game.sports_complex.rooms_bought["conference_room"] = Room(
+            {"id": "conference_room", "current_level": 2})
         begin_sponsors(GAME=game)
         self.assertGreaterEqual(len(game.sponsor_offers), 2)
         first_offer, second_offer = game.sponsor_offers[:2]
@@ -487,12 +488,45 @@ class TestGoals(unittest.TestCase):
             get_reward_text(reward=game.pending_rewards[0]))
         self.assertEqual(claim_rewards(GAME=game), first_offer["bonus"])
 
+    def test_sponsors_come_after_the_extension_of_their_room(self):
+        game = prepare_game(year=10)
+        game.sports_complex.current_level = 2
+        room = Room({"id": "conference_room", "current_level": 1})
+        game.sports_complex.rooms_bought["conference_room"] = room
+        game.sponsor_offers, game.pending_tutorials = [], []
+        finish_dialog(GAME=game, dialog_code="narcisse_sponsors")
+        game.trimester = 1
+        update_contracts(GAME=game)
+        self.assertEqual((game.sponsor_offers, game.pending_tutorials), ([], []))
+        self.assertFalse(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+
+        game.money = 10**6
+        game.buy_sports_complex(room_id="conference_room")
+        begin_sponsors(GAME=game)
+        self.assertNotEqual(game.sponsor_offers, [])
+        self.assertIn("contracts", game.pending_tutorials)
+        self.assertTrue(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+
+        # The contracts signed too early in the old saves can still be fulfilled
+        sign_contract(GAME=game, offer=game.sponsor_offers[0])
+        room.current_level = 1
+        game = Game(game.export_dict())
+        self.assertEqual((len(game.contracts), game.sponsor_offers), (1, []))
+        self.assertTrue(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+        game.contracts = []
+        self.assertFalse(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+        # The offers begin again with the extension
+        game.buy_sports_complex(room_id="conference_room")
+        begin_sponsors(GAME=game)
+        self.assertNotEqual(game.sponsor_offers, [])
+
     def test_missions_and_sponsors_are_separated(self):
         rd.seed(5)
         game = prepare_game()
         game.pending_tutorials, game.sponsor_offers = [], []
         self.assertFalse(is_menu_unlocked(GAME=game, screen_name="sponsors"))
-        game.seen_dialogs.append("narcisse_sponsors")
+        game.sports_complex.rooms_bought["conference_room"] = Room(
+            {"id": "conference_room", "current_level": 2})
         self.assertTrue(is_menu_unlocked(GAME=game, screen_name="sponsors"))
 
         goal = {"type": "podiums", "target": 1}
@@ -518,7 +552,6 @@ class TestGoals(unittest.TestCase):
         rd.seed(6)
         for _ in range(30):
             game = prepare_game(number_athletes=rd.randint(1, 5))
-            game.seen_dialogs.append("narcisse_sponsors")
             update_objectives(GAME=game)
             generate_sponsor_offers(GAME=game)
             for goal in game.objectives + game.sponsor_offers:

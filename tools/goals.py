@@ -54,7 +54,6 @@ REWARD_ALL_OBJECTIVES = 30000
 
 ### Sponsors ###
 
-DIALOG_SPONSORS = "narcisse_sponsors"
 MAX_CONTRACTS = 2
 NUMBER_SPONSOR_OFFERS = 3
 # Minimum and maximum advances, multiplied by the level of the sports complex
@@ -435,7 +434,11 @@ def update_objectives(GAME: Game) -> None:
 
 
 def are_sponsors_unlocked(GAME: Game) -> bool:
-    return DIALOG_SPONSORS in GAME.seen_dialogs
+    """
+    Check that the sponsors can be received, or that some contracts have already been signed.
+    """
+    return GAME.can_receive_sponsors() or GAME.contracts != [] or \
+        get_pending_rewards(GAME=GAME, from_sponsors=True) != []
 
 
 def generate_sponsor_offers(GAME: Game) -> None:
@@ -562,8 +565,8 @@ def update_contracts(GAME: Game) -> None:
                 MONEY=contract["penalty"])
             GAME.contracts.remove(contract)
 
-    # The offers of the first year are created when the sponsors are introduced
-    if are_sponsors_unlocked(GAME=GAME) and GAME.trimester == 1:
+    # The offers of the first year are created when the room of the sponsors is extended
+    if GAME.can_receive_sponsors() and GAME.trimester == 1:
         generate_sponsor_offers(GAME=GAME)
 
 
@@ -578,9 +581,9 @@ def get_time_left_text(GAME: Game, contract: dict) -> str:
 
 def begin_sponsors(GAME: Game) -> None:
     """
-    Create the first offers, for the games where the sponsors have just been introduced.
+    Create the first offers, as soon as the room of the sponsors is extended.
     """
-    if are_sponsors_unlocked(GAME=GAME) and "sponsors" not in GAME.counters:
+    if GAME.can_receive_sponsors() and "sponsors" not in GAME.counters:
         GAME.increase_counter("sponsors")
         generate_sponsor_offers(GAME=GAME)
         GAME.pending_tutorials.append("contracts")

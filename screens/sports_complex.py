@@ -43,9 +43,12 @@ from tools.graphics import (
 from tools.data_structures import (
     Room,
     SPORTS_COMPLEX_EVOLUTION_DICT,
+    LEVEL_SPONSORS,
+    ROOM_SPONSORS,
     ROOM_SPORTS_CATEGORY_3,
     ROOMS_EVOLUTION_DICT
 )
+from tools.goals import begin_sponsors
 from tools.olympe import (
     get_generic_activity_name_or_description
 )
@@ -156,13 +159,13 @@ class SportsComplexScreen(OlympeScreen):
             return self.get_info_from_sport_complex_level(
                 self.GAME.sports_complex.current_level)[:1]
 
-        # The activities of the previous levels are kept, but not their effects
+        # The effects of the previous levels are replaced by the ones of the current level
         current_level = self.GAME.get_room_level(room_id=room_id)
         level_details = []
         for level in range(1, current_level + 1):
             level_details += [
                 detail for detail in self.get_info_from_room_level(room_id, level)
-                if level == current_level or "release_function" in detail]
+                if level == current_level or not detail.get("is_effect", False)]
         return level_details
 
     def get_info_from_room_level(self, room_id: str, room_level: int) -> list[dict]:
@@ -195,12 +198,17 @@ class SportsComplexScreen(OlympeScreen):
         for effect_id, value in room.effects:
             level_details.append({
                 "text": TEXT.sports_complex[effect_id].replace(
-                    "[VALUE]", str(round(value * 100)))
+                    "[VALUE]", str(round(value * 100))),
+                "is_effect": True
             })
 
         if room_id == ROOM_SPORTS_CATEGORY_3 and room_level == 1:
             level_details.insert(0, {
                 "text": TEXT.sports_complex["official_sports"]
+            })
+        if room_id == ROOM_SPONSORS and room_level == LEVEL_SPONSORS:
+            level_details.insert(0, {
+                "text": TEXT.sports_complex["sponsor_contracts"]
             })
 
         return level_details
@@ -392,6 +400,7 @@ class SportsComplexScreen(OlympeScreen):
 
     def buy_room(self, room_id: str):
         self.GAME.buy_sports_complex(room_id=room_id)
+        begin_sponsors(GAME=self.GAME)
         USER_DATA.save_changes()
 
         self.reload_language()

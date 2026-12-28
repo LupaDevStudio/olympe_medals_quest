@@ -158,6 +158,7 @@
         "less_fatigue": "Fatigue accumulée : -[VALUE] %",
         "more_experience": "Expérience gagnée : +[VALUE] %",
         "official_sports": "Accès aux sports officiels du FIGHT",
+        "sponsor_contracts": "Contrats des sponsors",
         "buy_title": "Achat",
         "buy_text": "[ROOM]\n\nVoulez-vous dépenser [PRICE] $ ?",
         "expansion_description": "Chaque agrandissement permet d'accueillir plus d'athlètes, d'acheter de nouvelles salles et d'augmenter la subvention annuelle de l'île.",

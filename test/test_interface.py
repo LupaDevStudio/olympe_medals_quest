@@ -229,10 +229,10 @@ class TestTexts(unittest.TestCase):
         self.assertEqual(SportsComplexScreen.get_level_text(
             screen, "canteen", level=2, is_owned=False), "Niveau 1 -> 2")
 
-        # The activities of all the levels are described
+        # The interviews of the first level, then the sponsors and their contracts
         game.buy_sports_complex(room_id="conference_room")
         details = SportsComplexScreen.get_info_from_owned_room(screen, "conference_room")
-        self.assertEqual(len(details), 2)
+        self.assertEqual(len(details), 3)
 
     def test_bars_of_a_competition_climb_until_their_points(self):
         climb_duration = \

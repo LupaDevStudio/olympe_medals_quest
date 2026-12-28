@@ -332,6 +332,9 @@ DIALOGS_UNLOCKING_ROOMS = {
     "secret_affairs_room": "narcisse_lobbying",
     "sports_3_room": "olympe_medal_2_gold"
 }
+# Room, and level of this room, where the sponsors can be received
+ROOM_SPONSORS = "conference_room"
+LEVEL_SPONSORS = 2
 # Dialogs introducing the next levels of a room, with the first level concerned
 DIALOGS_UNLOCKING_ROOM_LEVELS = {
     "conference_room": (2, "narcisse_sponsors")
@@ -2145,6 +2148,11 @@ class Game():
         self.objectives = dict_to_load.get("objectives", [])
         self.objectives_edition = dict_to_load.get("objectives_edition", 0)
         self.sponsor_offers = dict_to_load.get("sponsor_offers", [])
+        # In the old saves, the sponsors came before the extension of their room. The contracts
+        # already signed are kept, but the offers have to wait
+        if not self.can_receive_sponsors():
+            self.sponsor_offers = []
+            self.counters.pop("sponsors", None)
         self.pending_rewards = dict_to_load.get("pending_rewards", [])
         self.contracts = dict_to_load.get("contracts", [])
         self.dilemma = dict_to_load.get("dilemma", {})
@@ -2240,6 +2248,9 @@ class Game():
         if room_id not in self.sports_complex.rooms_bought:
             return 0
         return self.sports_complex.rooms_bought[room_id].current_level
+
+    def can_receive_sponsors(self) -> bool:
+        return self.get_room_level(room_id=ROOM_SPONSORS) >= LEVEL_SPONSORS
 
     def get_room_effect(self, effect_id: str) -> float:
         """
