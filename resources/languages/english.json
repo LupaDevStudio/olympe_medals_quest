@@ -918,7 +918,7 @@
         },
         "recruit": {
             "title": "Recruiting athletes",
-            "text": "New athletes regularly show up in the Team menu. Each of them has a recruitment price, then a salary to be paid every quarter.\n\nAvailable athletes won't wait forever, and the number of places depends on the size of the sports complex."
+            "text": "New athletes regularly show up in the Team menu. Each of them has a recruitment price, then a salary to be paid every quarter.\n\nAvailable athletes won't wait forever, and the number of places depends on the size of the sports complex.\n\nThe badge on each portrait shows the best sport of the athlete. Its colours are those of the skills to train for this sport: you will find them again before their names and in the tree of the sports."
         },
         "research": {
             "title": "Researching new sports",

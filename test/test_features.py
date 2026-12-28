@@ -388,6 +388,25 @@ class TestGoals(unittest.TestCase):
         game.team[0].reputation = 940
         self.assertFalse(is_goal_available(GAME=game, type_goal="reputation"))
 
+    def test_main_sport_and_useful_skills(self):
+        game = prepare_game()
+        athlete = game.team[0]
+        first, second = [
+            sport_id for sport_id, sport in SPORTS.items() if len(sport.stats) == 2][:2]
+        athlete.sports = {
+            first: {"points": 20, "learning_rate": 1}, second: {"points": 60, "learning_rate": 1}}
+        self.assertEqual(athlete.get_main_sport(list_sports=[first, second]), second)
+        # The sports which are not accepted at the FIGHT are only used if there is nothing else
+        self.assertEqual(athlete.get_main_sport(list_sports=[first]), first)
+        self.assertEqual(athlete.get_main_sport(list_sports=[]), second)
+
+        # The widgets display the last skill at the top
+        skills = list(athlete.get_skills(main_sport=second))[::-1]
+        self.assertEqual(skills[:3], [second, *SPORTS[second].stats])
+        self.assertEqual(sorted(skills), sorted(athlete.get_skills()))
+        athlete.sports = {}
+        self.assertEqual(athlete.get_main_sport(list_sports=[first]), "")
+
     def test_texts_of_goals(self):
         for sponsor in SPONSORS_DICT.values():
             for type_goal in sponsor["goals"]:

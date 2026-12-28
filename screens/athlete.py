@@ -92,7 +92,8 @@ class AthleteScreen(OlympeScreen):
     def get_information_skills_card(self):
 
         if not self.skills_folded:
-            athlete_skills = self.athlete.get_skills()
+            athlete_skills = self.athlete.get_skills(
+                main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports))
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + MARGIN*2 + SKILL_HEIGHT * len(athlete_skills))
@@ -163,6 +164,7 @@ class AthleteScreen(OlympeScreen):
 
         self.main_info_card = CharacterWithMainInfoFireLayout(
             image_source=self.athlete.image,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             salary=self.athlete.salary,
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
@@ -237,6 +239,7 @@ class AthleteScreen(OlympeScreen):
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=height,
             skills_dict=athlete_skills,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             is_folded=self.skills_folded
         )
         scrollview_layout.add_widget(self.skills_card)

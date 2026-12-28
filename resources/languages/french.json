@@ -918,7 +918,7 @@
         },
         "recruit": {
             "title": "Recruter des athlètes",
-            "text": "De nouveaux athlètes se présentent régulièrement dans le menu Équipe. Chacun a un prix de recrutement, puis un salaire à verser chaque trimestre.\n\nLes athlètes disponibles ne vous attendront pas éternellement, et le nombre de places dépend de la taille du complexe sportif."
+            "text": "De nouveaux athlètes se présentent régulièrement dans le menu Équipe. Chacun a un prix de recrutement, puis un salaire à verser chaque trimestre.\n\nLes athlètes disponibles ne vous attendront pas éternellement, et le nombre de places dépend de la taille du complexe sportif.\n\nLa pastille sur chaque portrait montre le meilleur sport de l'athlète. Ses couleurs sont celles des compétences à entraîner pour ce sport : on les retrouve devant leurs noms et dans l'arbre des sports."
         },
         "research": {
             "title": "Rechercher de nouveaux sports",

@@ -235,7 +235,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
                 all_skills = athlete.get_skills()
                 athlete_skills = {
-                    skill: all_skills[skill] for skill in [selected_sport_id, *sport_stats]}
+                    skill: all_skills[skill]
+                    for skill in [*reversed(sport_stats), selected_sport_id]}
 
                 best_medal_source = self.GAME.get_best_medal_source_from_athlete_in_sport(
                             athlete_id=athlete.id, sport_id=selected_sport_id)
@@ -261,6 +262,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                     inscription_card = SmallInscriptionCard(
                         title_card=athlete.first_name + "\n" + athlete.name,
                         image_source=athlete.image,
+                        main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                         image_release_function=partial(self.go_to_athlete, athlete),
                         font_ratio=self.font_ratio,
                         best_medal_source=best_medal_source,
@@ -292,6 +294,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         font_ratio=self.font_ratio,
                         skills_dict=athlete_skills,
                         image_source=athlete.image,
+                        main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                         image_release_function=partial(self.go_to_athlete, athlete),
                         health=get_health_string(athlete=athlete),
                         size_hint=(1, None),

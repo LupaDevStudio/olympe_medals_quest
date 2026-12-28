@@ -102,6 +102,7 @@
 
 <HeaderPortrait>:
     image_source: root.card.image_source
+    main_sport: root.card.main_sport
     pos_hint: {"x": 0.025}
     size_hint: (None, None)
     height: 0.8*root.card.header_height*root.card.font_ratio
@@ -245,12 +246,13 @@
 
     CharacterButtonWithIcon:
         image_source: root.image_source
+        main_sport: root.main_sport
         icon_source: root.icon_source
         icon_mode: root.icon_mode
         icon_position: {"right": 0.95, "y": 0.05}
-        size_hint: (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.15)) if not root.subtitle_mode else (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.3))
+        size_hint: (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.08)) if not root.subtitle_mode else (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.3))
         width: self.height
-        pos_hint: {"center_x": 0.5, "y": 0.07} if not root.subtitle_mode else {"center_x": 0.5, "y": 0.2}
+        pos_hint: {"center_x": 0.5, "y": 0.04} if not root.subtitle_mode else {"center_x": 0.5, "y": 0.2}
         font_ratio: root.font_ratio
         release_function: root.release_function
         line_width: root.line_width
@@ -279,6 +281,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         icon_source: PATH_ICONS + "hurt.png"
         icon_mode: root.is_hurt
         icon_position: {"right": 0.95, "y": 0.05}
@@ -419,6 +422,7 @@
         image_mode: True
         has_icon_in_image: root.is_hurt
         image_source: root.image_source
+        main_sport: root.main_sport
         image_release_function: root.image_release_function
         # Leave the space to the name, the salary being written in the information too
         money_mode: not root.arrow_mode
@@ -481,6 +485,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
@@ -566,6 +571,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
@@ -634,6 +640,7 @@
         icon_in_image_source: root.best_medal_source
         icon_in_image_position: {"right": 0.975, "y": 0.025}
         image_source: root.image_source
+        main_sport: root.main_sport
         image_release_function: root.image_release_function
         button_mode: True
         button_text: root.button_text
@@ -676,6 +683,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
@@ -802,6 +810,7 @@
         font_size: FONTS_SIZES.label
         image_mode: True
         image_source: root.image_source
+        main_sport: root.main_sport
         image_release_function: root.image_release_function
         has_icon_in_image: root.is_hurt
         icon_in_image_source: PATH_ICONS + "hurt.png"

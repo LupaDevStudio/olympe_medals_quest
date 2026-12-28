@@ -45,6 +45,7 @@ from tools.constants import (
     TEXT
 )
 from tools.data_structures import SPORTS
+from tools.graphics import COLORS
 from tools.olympe import get_report_text
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
@@ -106,6 +107,18 @@ class TestTexts(unittest.TestCase):
             label.texture_update()
             last_words = [word.text for word in label._label._cached_lines[-1].words]
             self.assertIn("déjeuner.", "".join(last_words), width)
+
+    def test_badge_with_the_colors_of_the_sport(self):
+        portrait = CharacterButtonWithIcon()
+        self.assertIsNone(portrait.sport_badge)
+        for sport_id, sport in SPORTS.items():
+            portrait.main_sport = sport_id
+            self.assertEqual(len(portrait.sport_badge.arcs), len(sport.stats))
+        portrait.main_sport = ""
+        self.assertIsNone(portrait.sport_badge)
+
+        # The ranks do not use the colors of the skills
+        self.assertTrue(set(COLORS.tier_ranks.values()).isdisjoint(COLORS.stats.values()))
 
     def test_achievements_screen(self):
         list_ids = [

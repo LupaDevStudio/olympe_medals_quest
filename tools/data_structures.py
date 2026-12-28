@@ -1412,17 +1412,45 @@ class Athlete():
         self.reputation = clamp(
             self.reputation + reputation, max_value=MAX_REPUTATION)
 
-    def get_skills(self) -> dict[str, dict]:
+    def get_main_sport(self, list_sports: list[str]) -> str:
+        """
+        Get the best sport of the athlete, among those of a list if possible.
+
+        Parameters
+        ----------
+        list_sports : list[str]
+            Ids of the sports accepted at the FIGHT.
+
+        Returns
+        -------
+        str
+            Id of the sport, empty if the athlete does not practise any.
+        """
+        possible_sports = [
+            sport_id for sport_id in self.sports if sport_id in list_sports] or list(self.sports)
+        return max(
+            possible_sports, key=lambda sport_id: self.sports[sport_id]["points"], default="")
+
+    def get_skills(self, main_sport: str = "") -> dict[str, dict]:
         """
         Get the stats followed by the sports, in the order used by the widgets.
+
+        Parameters
+        ----------
+        main_sport : str, optional (default is "")
+            Id of the sport to display first, followed by the stats that it needs.
 
         Returns
         -------
         dict[str, dict]
-            Copy of the stats and the sports.
+            Copy of the stats and the sports. The widgets display the last one at the top.
         """
         skills = dict(reversed(list(self.stats.items())))
         skills.update(self.sports)
+        if main_sport not in self.sports:
+            return skills
+        for skill in [*reversed(SPORTS[main_sport].stats), main_sport]:
+            skills[skill] = skills.pop(skill)
         return skills
 
     def make_unavailable(self, type_injury: str, time_absent: int) -> None:

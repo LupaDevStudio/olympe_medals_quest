@@ -154,6 +154,7 @@ class TeamScreen(OlympeScreen):
                     2*scrollview_layout.padding[0]) / 3
                 athlete_button = CharacterNameButton(
                     image_source=athlete.image,
+                    main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                     icon_mode=athlete.is_hurt,
                     character_name=athlete.first_name,
                     size_hint=(None, None),
@@ -174,6 +175,7 @@ class TeamScreen(OlympeScreen):
 
                 athlete_button = CharacterInfoButton(
                     image_source=athlete.image,
+                    main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                     image_release_function=partial(self.go_to_athlete, athlete),
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,

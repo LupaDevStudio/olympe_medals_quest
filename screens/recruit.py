@@ -146,6 +146,7 @@ class RecruitScreen(OlympeScreen):
 
             character_card = RecruitCard(
                 athlete=athlete,
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=height,
                 reputation_unlocked=reputation_unlocked,

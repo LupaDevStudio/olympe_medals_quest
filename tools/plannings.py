@@ -68,12 +68,7 @@ def get_main_sport(GAME: Game, athlete: Athlete) -> str | None:
     """
     Get the best sport of the athlete, among those accepted at the FIGHT if possible.
     """
-    list_sports = [
-        sport_id for sport_id in athlete.sports if sport_id in GAME.unlocked_sports]
-    if list_sports == []:
-        list_sports = list(athlete.sports)
-    return max(
-        list_sports, key=lambda sport_id: athlete.sports[sport_id]["points"], default=None)
+    return athlete.get_main_sport(list_sports=GAME.unlocked_sports) or None
 
 
 def get_max_price_activity(GAME: Game) -> int:

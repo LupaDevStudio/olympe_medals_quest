@@ -131,7 +131,8 @@ class ScheduleScreen(OlympeScreen):
 
         ### Stats ###
 
-        athlete_skills = self.athlete.get_skills()
+        athlete_skills = self.athlete.get_skills(
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports))
 
         # Reset scrollview
         self.ids.stats_scrollview_layout.reset_scrollview()
@@ -172,6 +173,7 @@ class ScheduleScreen(OlympeScreen):
 
         skills_layout = CharacterSkillsLayout(
             skills_dict=athlete_skills,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             gain_skills_dict=gain_skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},

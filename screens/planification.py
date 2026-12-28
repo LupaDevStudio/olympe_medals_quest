@@ -137,6 +137,7 @@ class PlanificationScreen(OlympeScreen):
                 height=height,
                 is_folded=self.folded_dict[athlete.id][0],
                 athlete=athlete,
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                 planification_unlocked="planification" in self.GAME.unlocked_modes,
                 fatigue_unlocked="fatigue" in self.GAME.unlocked_modes,
                 injury_unlocked="injury" in self.GAME.unlocked_modes,

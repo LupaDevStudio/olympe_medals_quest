@@ -98,13 +98,14 @@ class Colors():
         self.track = (1, 1, 1, 0.16)
         self.portrait = (58 / 255, 104 / 255, 132 / 255, 1)
 
-        self.tier_rank_s = (255 / 255, 126 / 255, 126 / 255, 1)
-        self.tier_rank_a = (254 / 255, 191 / 255, 127 / 255, 1)
-        self.tier_rank_b = (254 / 255, 254 / 255, 129 / 255, 1)
-        self.tier_rank_c = (189 / 255, 254 / 255, 129 / 255, 1)
-        self.tier_rank_d = (125 / 255, 254 / 255, 130 / 255, 1)
-        self.tier_rank_e = (126 / 255, 254 / 255, 255 / 255, 1)
-        self.tier_rank_f = (127 / 255, 191 / 255, 253 / 255, 1)
+        # The other colors are reserved to the skills
+        self.tier_rank_s = self.gold
+        self.tier_rank_a = self.white
+        self.tier_rank_b = self.white
+        self.tier_rank_c = (214 / 255, 226 / 255, 235 / 255, 1)
+        self.tier_rank_d = (214 / 255, 226 / 255, 235 / 255, 1)
+        self.tier_rank_e = (168 / 255, 189 / 255, 205 / 255, 1)
+        self.tier_rank_f = (168 / 255, 189 / 255, 205 / 255, 1)
 
         self.tier_ranks = {
             "S": self.tier_rank_s,
