@@ -1812,7 +1812,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "L'inscription coûte bien moins cher qu'au FIGHT, et les gains montent jusqu'à 50 000 dollars ! Tu devrais y inscrire [NAME_ATHLETE] ! Et si nous perdons, personne ne nous regardera. C'est merveilleux !",
+            "text": "L'inscription coûte bien moins cher qu'au FIGHT, et les gains montent jusqu'à 40 000 dollars ! Tu devrais y inscrire [NAME_ATHLETE] ! Et si nous perdons, personne ne nous regardera. C'est merveilleux !",
             "background": "sports_complex"
         }
     ],

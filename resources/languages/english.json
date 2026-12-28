@@ -614,7 +614,7 @@
         },
         "sponsor": {
             "name": "Sponsor",
-            "description": "The moment to help attract sponsors to your team. Show off your reputation and your charm to win over investors, even if you're a little tired or injured."
+            "description": "The moment to help attract sponsors to your team. The more famous you are, the more generous the investors, even if you're a little tired or injured.\n\nThe income only depends on the athlete's reputation."
         },
         "basic_job": {
             "name": "Waiter at McDuck",
@@ -694,11 +694,11 @@
         },
         "sports_training_1": {
             "name": "[SPORT] - Lvl. 1",
-            "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank B."
+            "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank A."
         },
         "sports_training_2": {
             "name": "[SPORT] - Lvl. 2",
-            "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "sports_training_3": {
             "name": "[SPORT] - Lvl. 3",
@@ -710,11 +710,11 @@
         },
         "stats_strength_1": {
             "name": "Strength - Lvl. 1",
-            "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank B."
+            "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank A."
         },
         "stats_strength_2": {
             "name": "Strength - Lvl. 2",
-            "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "stats_strength_3": {
             "name": "Strength - Lvl. 3",
@@ -738,11 +738,11 @@
         },
         "stats_speed_1": {
             "name": "Speed - Lvl. 1",
-            "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank B."
+            "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank A."
         },
         "stats_speed_2": {
             "name": "Speed - Lvl. 2",
-            "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "stats_speed_3": {
             "name": "Speed - Lvl. 3",
@@ -766,11 +766,11 @@
         },
         "stats_technique_1": {
             "name": "Technique - Lvl. 1",
-            "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank B."
+            "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank A."
         },
         "stats_technique_2": {
             "name": "Technique - Lvl. 2",
-            "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "stats_technique_3": {
             "name": "Technique - Lvl. 3",
@@ -794,11 +794,11 @@
         },
         "stats_precision_1": {
             "name": "Precision - Lvl. 1",
-            "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank B."
+            "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank A."
         },
         "stats_precision_2": {
             "name": "Precision - Lvl. 2",
-            "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "stats_precision_3": {
             "name": "Precision - Lvl. 3",
@@ -822,11 +822,11 @@
         },
         "stats_charm_1": {
             "name": "Charm - Lvl. 1",
-            "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank B."
+            "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank A."
         },
         "stats_charm_2": {
             "name": "Charm - Lvl. 2",
-            "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank A."
+            "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank S."
         },
         "stats_charm_3": {
             "name": "Charm - Lvl. 3",
@@ -842,7 +842,7 @@
         },
         "transfer_sport": {
             "name": "Transfer - [SPORT]",
-            "description": "It's time to climb the ladder of sporting prestige by discovering a higher-level sport!\n\nTo learn a level 2 sport, the athlete must practise one of its two level 1 parent sports, and part of this knowledge will be transferred: ideal to avoid starting from scratch. The same goes for a level 3 sport with one of its two level 2 parent sports."
+            "description": "It's time to climb the ladder of sporting prestige by discovering a higher-level sport!\n\nTo learn a level 2 sport, the athlete must practise one of the two level 1 sports it combines, and part of this knowledge will be transferred: ideal to avoid starting from scratch. The same goes for a level 3 sport with one of the two level 2 sports it combines."
         },
         "competition_national_1": {
             "name": "National Competition - [SPORT]",
@@ -934,7 +934,7 @@
         },
         "official_sports": {
             "title": "Official FIGHT sports",
-            "text": "The official sports, at level 3, are already part of the FIGHT: no negotiation is needed.\n\nExpand the sports complex to level 3 and buy the Hall of Champions to access them. A gold medal in one of these sports would make Elysia a legend!"
+            "text": "The official sports, at level 3, are already part of the FIGHT: no negotiation is needed.\n\nExpand the sports complex to level 3 and buy the Hall of Champions to access them. You must also have unlocked the two level 2 sports that make up the official sport you choose: lines link them in the tree of the sports.\n\nA gold medal in one of these sports would make Elysia a legend!"
         },
         "sports_complex": {
             "title": "Sports complex",
@@ -974,7 +974,7 @@
         },
         "retirement": {
             "title": "Retirement",
-            "text": "From the age of 45, an athlete may decide to retire each year, with a probability that increases with age."
+            "text": "From the age of 46, an athlete may decide to retire each year, with a probability that increases with age."
         },
         "objectives": {
             "title": "Olympe's missions",
