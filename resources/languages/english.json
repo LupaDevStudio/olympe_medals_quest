@@ -120,6 +120,8 @@
         "season_now": "It's the competition season!",
         "season_next_trimester": "Competitions next quarter",
         "season_in": "Competitions in @ quarters",
+        "todo_rewards": "Complete @ goal(s)",
+        "todo_rewards_help": "Your rewards are waiting for you",
         "todo_season": "Competition season",
         "todo_season_help": "Enter your athletes in their planning",
         "todo": "To do",
@@ -995,11 +997,11 @@
         },
         "objectives": {
             "title": "Olympe's missions",
-            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Goals menu."
+            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Goals menu.\n\nAs soon as a goal is reached, touch \"Complete the goals\" in this menu to receive your reward."
         },
         "contracts": {
             "title": "Sponsor contracts",
-            "text": "Sponsors offer you contracts in the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
+            "text": "Sponsors offer you contracts in the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time. Touch \"Complete the goals\" to receive it.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
         },
         "scouting": {
             "title": "Studying the rivals",
@@ -1107,10 +1109,7 @@
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
         "achievement": "Achievement unlocked: [ACHIEVEMENT]",
         "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY].",
-        "objective_done": "Mission of Olympe accomplished: [GOAL]. You earn $[MONEY]!",
-        "objectives_all_done": "All the missions are accomplished! Olympe adds a bonus of $[MONEY].",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
-        "contract_done": "Contract with [SPONSOR] fulfilled: you receive a bonus of $[MONEY]!",
         "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
         "trait_revealed": "You now know [NAME] better. Their character trait: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "New salaries, per quarter:\n[RAISES]",
@@ -1301,6 +1300,12 @@
         "done": "Done!"
     },
     "objectives": {
+        "all_missions": "Bonus for all the missions",
+        "accomplished": "Goals accomplished",
+        "complete": "Complete the goals",
+        "received_title": "Rewards received",
+        "received_text": "You have earned $@!",
+        "money": "+$@",
         "title": "Goals",
         "missions": "Olympe's missions",
         "sponsors": "Sponsor contracts",

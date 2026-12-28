@@ -78,7 +78,11 @@ from tools.fight import (
 )
 from tools.goals import (
     SPONSORS_DICT,
+    SPONSORS_DICT,
     begin_sponsors,
+    check_goals,
+    claim_rewards,
+    get_reward_text,
     get_goal_text,
     get_goal_value,
     generate_sponsor_offers,
@@ -344,15 +348,38 @@ class TestGoals(unittest.TestCase):
         update_objectives(GAME=game)
         update_objectives(GAME=game)
         self.assertTrue(game.objectives[0]["done"])
-        # The reward is given only once
-        self.assertEqual(game.money, money + 15000)
-        self.assertIn(get_goal_text(goal=game.objectives[0]), get_report_text(GAME=game))
+        # The reward waits for the user, even if the game is closed
+        self.assertEqual(game.money, money)
+        self.assertEqual(game.trimester_report, [])
+        game = Game(json.loads(json.dumps(game.export_dict())))
+        self.assertEqual(len(game.pending_rewards), 1)
+        self.assertEqual(
+            get_reward_text(reward=game.pending_rewards[0]),
+            get_goal_text(goal=game.objectives[0]))
+        self.assertIn("rewards", [task["id"] for task in get_tasks(GAME=game)])
+        # It is given only once
+        self.assertEqual(claim_rewards(GAME=game), 15000)
+        self.assertEqual(claim_rewards(GAME=game), 0)
+        check_goals(GAME=game)
+        self.assertEqual((game.money, game.pending_rewards), (money + 15000, []))
+        # There is a bonus when all of them are accomplished
+        for objective in game.objectives:
+            objective["target"] = -1
+            objective["baseline"] = 0
+        check_goals(GAME=game)
+        self.assertEqual(len(game.pending_rewards), 3)
+        tasks = {task["id"]: task for task in get_tasks(GAME=game)}
+        self.assertEqual(tasks["rewards"]["number"], 2)
+        self.assertEqual(
+            get_reward_text(reward=game.pending_rewards[-1]), TEXT.objectives["all_missions"])
         # New missions are given after the FIGHT
         previous_objectives = game.objectives
         game.year, game.trimester = 8, 4
         update_objectives(GAME=game)
         self.assertIsNot(game.objectives, previous_objectives)
         self.assertEqual(game.objectives_edition, 3)
+        # The rewards which have not been taken are not lost
+        self.assertEqual(claim_rewards(GAME=game), 60000)
 
     def test_contracts(self):
         rd.seed(5)
@@ -371,7 +398,11 @@ class TestGoals(unittest.TestCase):
         update_contracts(GAME=game)
         self.assertEqual(game.contracts, [])
         self.assertEqual(
-            game.money, money + first_offer["bonus"] - second_offer["penalty"])
+            game.money, money - second_offer["penalty"])
+        self.assertIn(
+            SPONSORS_DICT[first_offer["sponsor"]]["name"],
+            get_reward_text(reward=game.pending_rewards[0]))
+        self.assertEqual(claim_rewards(GAME=game), first_offer["bonus"])
 
     def test_goals_are_not_already_reached(self):
         rd.seed(6)

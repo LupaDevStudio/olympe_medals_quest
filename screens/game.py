@@ -53,6 +53,7 @@ from tools.fight import (
 )
 from tools.goals import (
     SPONSORS_DICT,
+    check_goals,
     get_goal_progress,
     get_goal_progress_text,
     get_goal_text,
@@ -90,7 +91,8 @@ TASKS_ICONS = {
     "offers": "objectives",
     "research": "sports_menu",
     "rooms": "sports_complex",
-    "season": "categories/competition"
+    "season": "categories/competition",
+    "rewards": "objectives"
 }
 
 #############
@@ -200,6 +202,9 @@ class GameScreen(OlympeScreen):
         self.launch_main_action_label = label
 
     def on_pre_enter(self, *args):
+        # Some goals can be reached during the trimester
+        self.set_game()
+        check_goals(GAME=self.GAME)
         super().on_pre_enter(*args)
         self.update_background()
 
@@ -210,6 +215,7 @@ class GameScreen(OlympeScreen):
         """
         Update the whole screen after a decision of the user.
         """
+        check_goals(GAME=self.GAME)
         self.reload_language()
         self.money_amount = self.GAME.money
         self.update_navigation()
@@ -386,7 +392,8 @@ class GameScreen(OlympeScreen):
             portrait_mode=is_dilemma,
             title=write_number(title),
             subtitle=write_number(subtitle),
-            accent_color=COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
+            accent_color=COLORS.gold if task_id == "rewards" else
+            COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
             release_function=release_function)
 
     ### Actions ###

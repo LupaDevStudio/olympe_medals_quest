@@ -120,6 +120,8 @@
         "season_now": "C'est la saison des compétitions !",
         "season_next_trimester": "Compétitions au prochain trimestre",
         "season_in": "Compétitions dans @ trimestres",
+        "todo_rewards": "Compléter @ objectif(s)",
+        "todo_rewards_help": "Vos récompenses vous attendent",
         "todo_season": "Saison des compétitions",
         "todo_season_help": "Inscrivez vos athlètes dans leur planning",
         "todo": "À faire",
@@ -995,11 +997,11 @@
         },
         "objectives": {
             "title": "Missions d'Olympe",
-            "text": "Olympe vous confie trois missions à accomplir avant le prochain FIGHT. Chacune rapporte de l'argent, avec une prime si vous les réussissez toutes.\n\nSuivez leur avancement dans le menu Objectifs."
+            "text": "Olympe vous confie trois missions à accomplir avant le prochain FIGHT. Chacune rapporte de l'argent, avec une prime si vous les réussissez toutes.\n\nSuivez leur avancement dans le menu Objectifs.\n\nDès qu'un objectif est atteint, touchez « Compléter les objectifs » dans ce menu pour recevoir votre récompense."
         },
         "contracts": {
             "title": "Contrats des sponsors",
-            "text": "Des sponsors vous proposent des contrats dans le menu Objectifs. Vous recevez une avance immédiatement, puis une prime si l'objectif est atteint à temps.\n\nEn cas d'échec, vous devrez rembourser davantage que l'avance ! Vous pouvez avoir deux contrats en même temps."
+            "text": "Des sponsors vous proposent des contrats dans le menu Objectifs. Vous recevez une avance immédiatement, puis une prime si l'objectif est atteint à temps. Touchez « Compléter les objectifs » pour la recevoir.\n\nEn cas d'échec, vous devrez rembourser davantage que l'avance ! Vous pouvez avoir deux contrats en même temps."
         },
         "scouting": {
             "title": "Étudier les rivaux",
@@ -1107,10 +1109,7 @@
         "experience_bonus": "Vos athlètes sont motivés : ils ont gagné [BONUS] % d'expérience supplémentaire ce trimestre.",
         "achievement": "Accomplissement débloqué : [ACHIEVEMENT]",
         "subsidy": "Olympe vous verse la subvention annuelle de l'île : [MONEY] $.",
-        "objective_done": "Mission d'Olympe accomplie : [GOAL]. Vous gagnez [MONEY] $ !",
-        "objectives_all_done": "Toutes les missions sont accomplies ! Olympe ajoute une prime de [MONEY] $.",
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
-        "contract_done": "Contrat rempli avec [SPONSOR] : vous recevez une prime de [MONEY] $ !",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
         "trait_revealed": "Vous connaissez mieux [NAME]. Son trait de caractère : [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Nouveaux salaires, par trimestre :\n[RAISES]",
@@ -1301,6 +1300,12 @@
         "done": "Réussi !"
     },
     "objectives": {
+        "all_missions": "Bonus pour toutes les missions",
+        "accomplished": "Objectifs accomplis",
+        "complete": "Compléter les objectifs",
+        "received_title": "Récompenses reçues",
+        "received_text": "Vous avez gagné @ $ !",
+        "money": "+@ $",
         "title": "Objectifs",
         "missions": "Missions d'Olympe",
         "sponsors": "Contrats des sponsors",

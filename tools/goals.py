@@ -247,6 +247,87 @@ def get_goal_progress_text(GAME: Game, goal: dict) -> str:
     return format_goal_value(type_goal=goal["type"], value=progress) + " / " + \
         format_goal_value(type_goal=goal["type"], value=goal["target"])
 
+### Rewards ###
+
+
+def add_reward(GAME: Game, money: int, goal: dict | None = None, sponsor: str = "") -> None:
+    """
+    Keep a reward until the user takes it.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    money : int
+        Amount of the reward.
+    goal : dict | None, optional (default is None)
+        Goal reached, None for the bonus when all the missions are accomplished.
+    sponsor : str, optional (default is "")
+        Id of the sponsor of the contract, empty for the missions of Olympe.
+    """
+    GAME.pending_rewards.append({
+        "money": money,
+        "goal": None if goal is None else {"type": goal["type"], "target": goal["target"]},
+        "sponsor": sponsor
+    })
+
+
+def check_goals(GAME: Game) -> None:
+    """
+    Add the rewards of the missions and of the contracts which have just been fulfilled.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    """
+    for objective in GAME.objectives:
+        if objective["done"] or get_goal_progress(
+                GAME=GAME, goal=objective) < objective["target"]:
+            continue
+        objective["done"] = True
+        add_reward(GAME=GAME, money=get_reward_objective(GAME=GAME), goal=objective)
+        if all(other_objective["done"] for other_objective in GAME.objectives):
+            add_reward(GAME=GAME, money=get_reward_all_objectives(GAME=GAME))
+
+    for contract in GAME.contracts.copy():
+        if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
+            add_reward(
+                GAME=GAME, money=contract["bonus"], goal=contract, sponsor=contract["sponsor"])
+            GAME.contracts.remove(contract)
+
+
+def get_reward_text(reward: dict) -> str:
+    """
+    Describe the goal at the origin of a reward.
+    """
+    if reward["goal"] is None:
+        return TEXT.objectives["all_missions"]
+    text = get_goal_text(goal=reward["goal"])
+    if reward["sponsor"] != "":
+        text = SPONSORS_DICT[reward["sponsor"]]["name"] + TEXT.colon + text
+    return text
+
+
+def claim_rewards(GAME: Game) -> int:
+    """
+    Give all the pending rewards to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    int
+        Money received.
+    """
+    money = sum(reward["money"] for reward in GAME.pending_rewards)
+    GAME.money += money
+    GAME.pending_rewards = []
+    return money
+
 ### Missions of Olympe ###
 
 
@@ -299,7 +380,7 @@ def replace_old_objectives(GAME: Game) -> None:
 
 def update_objectives(GAME: Game) -> None:
     """
-    Reward the missions accomplished, and give new ones after each FIGHT.
+    Check the missions, and give new ones after each FIGHT.
 
     Parameters
     ----------
@@ -312,19 +393,7 @@ def update_objectives(GAME: Game) -> None:
     if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
         return
 
-    for objective in GAME.objectives:
-        if objective["done"] or get_goal_progress(
-                GAME=GAME, goal=objective) < objective["target"]:
-            continue
-        objective["done"] = True
-        reward = get_reward_objective(GAME=GAME)
-        GAME.money += reward
-        GAME.add_to_report("objective_done", GOAL=objective, MONEY=reward)
-        if all(other_objective["done"] for other_objective in GAME.objectives):
-            reward = get_reward_all_objectives(GAME=GAME)
-            GAME.money += reward
-            GAME.add_to_report("objectives_all_done", MONEY=reward)
-
+    check_goals(GAME=GAME)
     replace_old_objectives(GAME=GAME)
     if GAME.objectives_edition != get_next_edition(GAME=GAME):
         if GAME.objectives == []:
@@ -457,17 +526,15 @@ def update_contracts(GAME: Game) -> None:
     GAME : Game
         Current game.
     """
+    check_goals(GAME=GAME)
     for contract in GAME.contracts.copy():
-        sponsor = SPONSORS_DICT[contract["sponsor"]]["name"]
-        if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
-            GAME.money += contract["bonus"]
-            GAME.add_to_report("contract_done", SPONSOR=sponsor, MONEY=contract["bonus"])
-        elif GAME.date >= contract["deadline"]:
+        if GAME.date >= contract["deadline"]:
             GAME.money -= contract["penalty"]
-            GAME.add_to_report("contract_failed", SPONSOR=sponsor, MONEY=contract["penalty"])
-        else:
-            continue
-        GAME.contracts.remove(contract)
+            GAME.add_to_report(
+                "contract_failed",
+                SPONSOR=SPONSORS_DICT[contract["sponsor"]]["name"],
+                MONEY=contract["penalty"])
+            GAME.contracts.remove(contract)
 
     # The offers of the first year are created when the sponsors are introduced
     if are_sponsors_unlocked(GAME=GAME) and GAME.trimester == 1:

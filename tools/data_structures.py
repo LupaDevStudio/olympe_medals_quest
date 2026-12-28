@@ -1958,6 +1958,8 @@ class Game():
     objectives_edition: int
     # Contracts proposed by the sponsors, then those accepted
     sponsor_offers: list[dict]
+    # Rewards of the goals reached, waiting for the user to take them
+    pending_rewards: list[dict]
     contracts: list[dict]
     # Decision waiting for an answer, with the "id" and the "athlete_id"
     dilemma: dict
@@ -2089,6 +2091,7 @@ class Game():
         self.objectives = dict_to_load.get("objectives", [])
         self.objectives_edition = dict_to_load.get("objectives_edition", 0)
         self.sponsor_offers = dict_to_load.get("sponsor_offers", [])
+        self.pending_rewards = dict_to_load.get("pending_rewards", [])
         self.contracts = dict_to_load.get("contracts", [])
         self.dilemma = dict_to_load.get("dilemma", {})
         self.dilemmas_dates = dict_to_load.get("dilemmas_dates", {})
@@ -2958,6 +2961,7 @@ class Game():
             "objectives": self.objectives,
             "objectives_edition": self.objectives_edition,
             "sponsor_offers": self.sponsor_offers,
+            "pending_rewards": self.pending_rewards,
             "contracts": self.contracts,
             "dilemma": self.dilemma,
             "dilemmas_dates": self.dilemmas_dates,

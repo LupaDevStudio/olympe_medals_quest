@@ -61,6 +61,13 @@ def get_number_offers(GAME: Game) -> int:
     return len(GAME.sponsor_offers) if can_sign_contract(GAME=GAME) else 0
 
 
+def get_number_goals_reached(GAME: Game) -> int:
+    """
+    Get the number of goals whose reward is waiting, without the bonus for all the missions.
+    """
+    return sum(reward["goal"] is not None for reward in GAME.pending_rewards)
+
+
 def get_number_affordable_rooms(GAME: Game) -> int:
     """
     Get the number of rooms that can be bought without endangering the salaries.
@@ -116,7 +123,7 @@ def get_navigation_menus(GAME: Game) -> dict[str, int]:
         "team": 0,
         "sports_complex": 0,
         "sports_menu": int(needs_research(GAME=GAME)),
-        "objectives": get_number_offers(GAME=GAME)
+        "objectives": get_number_offers(GAME=GAME) + get_number_goals_reached(GAME=GAME)
     }
     return {
         screen_name: number for screen_name, number in badges.items()
@@ -160,6 +167,9 @@ def get_tasks(GAME: Game) -> list[dict]:
             "screen_name": "dilemma",
             "character": character_id,
             "is_urgent": True})
+
+    if get_number_goals_reached(GAME=GAME) > 0:
+        add_task("rewards", "objectives", get_number_goals_reached(GAME=GAME))
 
     # The planning is not useful during the FIGHT
     is_fight = GAME.get_main_action() != "plan"
