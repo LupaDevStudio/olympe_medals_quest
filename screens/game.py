@@ -292,14 +292,16 @@ class GameScreen(OlympeScreen):
             scrollview_layout.add_widget(self.create_task_card(task=task))
 
         # Progress of the missions of Olympe, then of the contracts of the sponsors
-        for title, list_goals in (
-                (TEXT.objectives["missions"], self.GAME.objectives),
-                (TEXT.objectives["sponsors"], self.GAME.contracts)):
+        for title, screen_name, list_goals in (
+                (TEXT.objectives["missions"], "objectives", self.GAME.objectives),
+                (TEXT.objectives["sponsors"], "sponsors", self.GAME.contracts)):
             if list_goals != []:
                 scrollview_layout.add_widget(
-                    self.create_goals_card(title=title, list_goals=list_goals))
+                    self.create_goals_card(
+                    title=title, screen_name=screen_name, list_goals=list_goals))
 
-    def create_goals_card(self, title: str, list_goals: list[dict]) -> StackCard:
+    def create_goals_card(
+            self, title: str, screen_name: str, list_goals: list[dict]) -> StackCard:
         """
         Create the card with the progress of several goals, which opens the menu of the goals.
 
@@ -307,6 +309,8 @@ class GameScreen(OlympeScreen):
         ----------
         title : str
             Title of the card.
+        screen_name : str
+            Menu to open.
         list_goals : list[dict]
             Missions of Olympe or contracts of the sponsors.
 
@@ -317,7 +321,7 @@ class GameScreen(OlympeScreen):
         """
         goals_card = StackCard(
             font_ratio=self.font_ratio,
-            release_function=partial(self.go_to_menu, "objectives"))
+            release_function=partial(self.go_to_menu, screen_name))
         header = RowLayout(font_ratio=self.font_ratio)
         header.add_widget(AutoLabel(
             text=title,

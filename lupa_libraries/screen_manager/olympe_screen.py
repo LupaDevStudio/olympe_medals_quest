@@ -71,6 +71,7 @@ from tools.memory import (
 from tools.navigation import (
     NAVIGATION_ICONS,
     get_navigation_menus,
+    get_tab_badges,
     is_menu_unlocked
 )
 from tools.olympe import add_immediate_notifications
@@ -243,11 +244,17 @@ class OlympeScreen(ImprovedScreen):
             self.remove_widget(self.tabs)
             self.tabs = None
         if has_tabs:
+            badges = get_tab_badges(GAME=self.GAME)
+            options = []
+            for screen_name in list_tabs:
+                number = badges.get(screen_name, 0)
+                options.append((
+                    screen_name, TEXT.game[screen_name] + (f" ({number})" if number > 0 else "")))
             self.tabs = SegmentedControl(
                 size_hint=(SCROLLVIEW_WIDTH, TABS_HEIGHT * 0.8),
                 pos_hint={"center_x": 0.5, "top": 1 - TOP_BAR_HEIGHT - TABS_HEIGHT * 0.2},
                 font_ratio=self.font_ratio,
-                options=[(screen_name, TEXT.game[screen_name]) for screen_name in list_tabs],
+                options=options,
                 selected_id=self.name,
                 select_function=self.go_to_menu)
             self.add_widget(self.tabs)

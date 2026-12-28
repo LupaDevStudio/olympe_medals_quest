@@ -98,6 +98,8 @@
         "start": "Start"
     },
     "game": {
+        "objectives": "Missions",
+        "sponsors": "Sponsors",
         "team": "Team",
         "recruit": "Recruit",
         "sports_complex": "Premises",
@@ -1004,11 +1006,11 @@
         },
         "objectives": {
             "title": "Olympe's missions",
-            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Goals menu.\n\nAs soon as a goal is reached, touch \"Complete the goals\" in this menu to receive your reward."
+            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Missions tab of the Goals menu.\n\nAs soon as a goal is reached, touch \"Complete the goals\" in this menu to receive your reward."
         },
         "contracts": {
             "title": "Sponsor contracts",
-            "text": "Sponsors offer you contracts in the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time. Touch \"Complete the goals\" to receive it.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
+            "text": "Sponsors offer you contracts in the Sponsors tab of the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time. Touch \"Complete the goals\" to receive it.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
         },
         "scouting": {
             "title": "Studying the rivals",
@@ -1313,7 +1315,6 @@
         "received_title": "Rewards received",
         "received_text": "You have earned $@!",
         "money": "+$@",
-        "title": "Goals",
         "missions": "Olympe's missions",
         "sponsors": "Sponsor contracts",
         "reward": "Reward: $@ per mission",
@@ -1323,7 +1324,6 @@
         "offers": "Sponsor offers",
         "no_contract": "No current contract.",
         "no_offer": "No offer at the moment. The sponsors make new ones at the beginning of each year.",
-        "locked": "The sponsors are not interested in your team yet.",
         "sign": "Sign",
         "advance": "Advance: $@",
         "bonus": "Bonus: $@",

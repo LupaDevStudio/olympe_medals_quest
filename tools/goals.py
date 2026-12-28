@@ -309,23 +309,48 @@ def get_reward_text(reward: dict) -> str:
     return text
 
 
-def claim_rewards(GAME: Game) -> int:
+def get_pending_rewards(GAME: Game, from_sponsors: bool | None = None) -> list[dict]:
     """
-    Give all the pending rewards to the user.
+    Get the rewards waiting for the user.
 
     Parameters
     ----------
     GAME : Game
         Current game.
+    from_sponsors : bool | None, optional (default is None)
+        Whether to get those of the sponsors or those of Olympe, all of them if not specified.
+
+    Returns
+    -------
+    list[dict]
+        Rewards.
+    """
+    return [
+        reward for reward in GAME.pending_rewards
+        if from_sponsors is None or (reward["sponsor"] != "") == from_sponsors]
+
+
+def claim_rewards(GAME: Game, from_sponsors: bool | None = None) -> int:
+    """
+    Give the pending rewards to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    from_sponsors : bool | None, optional (default is None)
+        Whether to give those of the sponsors or those of Olympe, all of them if not specified.
 
     Returns
     -------
     int
         Money received.
     """
-    money = sum(reward["money"] for reward in GAME.pending_rewards)
+    list_rewards = get_pending_rewards(GAME=GAME, from_sponsors=from_sponsors)
+    money = sum(reward["money"] for reward in list_rewards)
     GAME.money += money
-    GAME.pending_rewards = []
+    GAME.pending_rewards = [
+        reward for reward in GAME.pending_rewards if reward not in list_rewards]
     return money
 
 ### Missions of Olympe ###

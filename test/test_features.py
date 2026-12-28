@@ -80,6 +80,7 @@ from tools.fight import (
 from tools.goals import (
     SPONSORS_DICT,
     SPONSORS_DICT,
+    add_reward,
     begin_sponsors,
     check_goals,
     claim_rewards,
@@ -95,6 +96,8 @@ from tools.goals import (
 )
 from tools.navigation import (
     get_navigation_menus,
+    get_tab_badges,
+    is_menu_unlocked,
     must_choose_sport,
     get_tasks
 )
@@ -468,6 +471,33 @@ class TestGoals(unittest.TestCase):
             SPONSORS_DICT[first_offer["sponsor"]]["name"],
             get_reward_text(reward=game.pending_rewards[0]))
         self.assertEqual(claim_rewards(GAME=game), first_offer["bonus"])
+
+    def test_missions_and_sponsors_are_separated(self):
+        rd.seed(5)
+        game = prepare_game()
+        game.pending_tutorials, game.sponsor_offers = [], []
+        self.assertFalse(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+        game.seen_dialogs.append("narcisse_sponsors")
+        self.assertTrue(is_menu_unlocked(GAME=game, screen_name="sponsors"))
+
+        goal = {"type": "podiums", "target": 1}
+        add_reward(GAME=game, money=10, goal=goal, sponsor="mcduck")
+        # The shortcut opens the tab with the rewards
+        self.assertEqual(get_tab_badges(GAME=game), {"objectives": 0, "sponsors": 1})
+        tasks = {task["id"]: task for task in get_tasks(GAME=game)}
+        self.assertEqual(tasks["rewards"]["screen_name"], "sponsors")
+        add_reward(GAME=game, money=5, goal=goal)
+        add_reward(GAME=game, money=2)
+        self.assertEqual(get_tab_badges(GAME=game), {"objectives": 1, "sponsors": 1})
+        tasks = {task["id"]: task for task in get_tasks(GAME=game)}
+        self.assertEqual(tasks["rewards"]["screen_name"], "objectives")
+        self.assertEqual(get_navigation_menus(GAME=game).get("objectives", 2), 2)
+
+        # Each tab only gives its own rewards
+        self.assertEqual(claim_rewards(GAME=game, from_sponsors=False), 7)
+        self.assertEqual(get_tab_badges(GAME=game), {"objectives": 0, "sponsors": 1})
+        self.assertEqual(claim_rewards(GAME=game, from_sponsors=True), 10)
+        self.assertEqual(game.pending_rewards, [])
 
     def test_goals_are_not_already_reached(self):
         rd.seed(6)

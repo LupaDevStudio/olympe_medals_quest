@@ -98,6 +98,8 @@
         "start": "Commencer"
     },
     "game": {
+        "objectives": "Missions",
+        "sponsors": "Sponsors",
         "team": "Équipe",
         "recruit": "Recruter",
         "sports_complex": "Locaux",
@@ -1004,11 +1006,11 @@
         },
         "objectives": {
             "title": "Missions d'Olympe",
-            "text": "Olympe vous confie trois missions à accomplir avant le prochain FIGHT. Chacune rapporte de l'argent, avec une prime si vous les réussissez toutes.\n\nSuivez leur avancement dans le menu Objectifs.\n\nDès qu'un objectif est atteint, touchez « Compléter les objectifs » dans ce menu pour recevoir votre récompense."
+            "text": "Olympe vous confie trois missions à accomplir avant le prochain FIGHT. Chacune rapporte de l'argent, avec une prime si vous les réussissez toutes.\n\nSuivez leur avancement dans l'onglet Missions du menu Objectifs.\n\nDès qu'un objectif est atteint, touchez « Compléter les objectifs » dans ce menu pour recevoir votre récompense."
         },
         "contracts": {
             "title": "Contrats des sponsors",
-            "text": "Des sponsors vous proposent des contrats dans le menu Objectifs. Vous recevez une avance immédiatement, puis une prime si l'objectif est atteint à temps. Touchez « Compléter les objectifs » pour la recevoir.\n\nEn cas d'échec, vous devrez rembourser davantage que l'avance ! Vous pouvez avoir deux contrats en même temps."
+            "text": "Des sponsors vous proposent des contrats dans l'onglet Sponsors du menu Objectifs. Vous recevez une avance immédiatement, puis une prime si l'objectif est atteint à temps. Touchez « Compléter les objectifs » pour la recevoir.\n\nEn cas d'échec, vous devrez rembourser davantage que l'avance ! Vous pouvez avoir deux contrats en même temps."
         },
         "scouting": {
             "title": "Étudier les rivaux",
@@ -1313,7 +1315,6 @@
         "received_title": "Récompenses reçues",
         "received_text": "Vous avez gagné @ $ !",
         "money": "+@ $",
-        "title": "Objectifs",
         "missions": "Missions d'Olympe",
         "sponsors": "Contrats des sponsors",
         "reward": "Récompense : @ $ par mission",
@@ -1323,7 +1324,6 @@
         "offers": "Offres des sponsors",
         "no_contract": "Aucun contrat en cours.",
         "no_offer": "Aucune offre pour le moment. Les sponsors en proposent de nouvelles au début de chaque année.",
-        "locked": "Les sponsors ne s'intéressent pas encore à votre équipe.",
         "sign": "Signer",
         "advance": "Avance : @ $",
         "bonus": "Prime : @ $",

@@ -19,6 +19,7 @@ from screens.competition_inscriptions import CompetitionInscriptionsScreen
 from screens.competition_event import CompetitionEventScreen
 from screens.competition_results import CompetitionResultsScreen
 from screens.objectives import ObjectivesScreen
+from screens.sponsors import SponsorsScreen
 from screens.planification import PlanificationScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.sports_menu import SportsMenuScreen
@@ -44,6 +45,7 @@ SCREENS_DICT = {
     "competition_event": CompetitionEventScreen,
     "competition_results": CompetitionResultsScreen,
     "objectives": ObjectivesScreen,
+    "sponsors": SponsorsScreen,
     "planification": PlanificationScreen,
     "sports_complex": SportsComplexScreen,
     "sports_menu": SportsMenuScreen,
