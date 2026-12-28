@@ -1543,6 +1543,8 @@ class SmallRoomCard(ButtonBehavior, RelativeLayout):
     price = NumericProperty()
     # The price is in red when there is not enough money
     is_affordable = BooleanProperty(True)
+    # The rooms already bought do not have any price
+    is_owned = BooleanProperty(False)
     release_function = ObjectProperty(lambda: 1 + 1)
 
     font_ratio = NumericProperty(1)
@@ -1577,6 +1579,9 @@ class CompleteRoomCard(FloatLayout):
 
     buy_function = ObjectProperty(lambda: 1 + 1)
     disable_buy_button = BooleanProperty(False)
+    # There is nothing to buy in the card of a room already bought
+    is_owned = BooleanProperty(False)
+    buy_height = NumericProperty(0)
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
     font_ratio = NumericProperty(1)
 

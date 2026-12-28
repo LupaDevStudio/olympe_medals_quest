@@ -160,7 +160,11 @@
         "buy_title": "Achat",
         "buy_text": "[ROOM]\n\nVoulez-vous dépenser [PRICE] $ ?",
         "expansion_description": "Chaque agrandissement permet d'accueillir plus d'athlètes, d'acheter de nouvelles salles et d'augmenter la subvention annuelle de l'île.",
-        "no_room": "Aucune nouvelle salle n'est disponible pour le moment."
+        "no_room": "Aucune nouvelle salle n'est disponible pour le moment.",
+        "rooms_for_sale": "Disponibles",
+        "rooms_owned": "Vos locaux",
+        "new_room": "Nouvelle salle",
+        "max_level": "maximum"
     },
     "planification": {
         "planification": "Planification",

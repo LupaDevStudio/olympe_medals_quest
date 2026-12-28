@@ -10,6 +10,7 @@ Check the texts and the tools of the interface.
 
 import itertools
 import unittest
+from functools import partial
 from pathlib import Path
 from unittest import mock
 
@@ -179,6 +180,42 @@ class TestTexts(unittest.TestCase):
                 game.seen_dialogs.append(dialog_id)
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
+    def test_rooms_already_bought_are_displayed(self):
+        game = prepare_game(year=8)
+        game.seen_dialogs = ["simon_first_rooms", "ariane_interviews"]
+        game.money = 10**6
+        screen = mock.Mock(GAME=game)
+        for name in ("get_cards_for_sale", "get_owned_cards", "get_info_from_room_level"):
+            method = getattr(SportsComplexScreen, name)
+            getattr(screen, name).side_effect = partial(method, screen)
+
+        # Each room is displayed only once, whether something can still be bought or not
+        def check_cards(for_sale: set[str], owned: set[str]) -> None:
+            self.assertEqual(set(screen.get_cards_for_sale()), for_sale)
+            self.assertEqual(set(screen.get_owned_cards()), owned)
+            list_cards = SportsComplexScreen.get_list_cards(screen)
+            self.assertEqual(len(list_cards), len(set(list_cards)))
+            self.assertLessEqual(for_sale | owned, set(list_cards))
+
+        rooms = set(game.available_rooms)
+        self.assertIn("conference_room", rooms)
+        check_cards(rooms, {"sports_complex"})
+        for room_id in sorted(rooms):
+            game.buy_sports_complex(room_id=room_id)
+        check_cards(set(), {"sports_complex"} | rooms)
+
+        # The next level is not in the same part of the list anymore
+        game.sports_complex.current_level = 2
+        self.assertIn("canteen", screen.get_cards_for_sale())
+        self.assertNotIn("canteen", screen.get_owned_cards())
+        self.assertEqual(SportsComplexScreen.get_level_text(
+            screen, "canteen", level=2, is_owned=False), "Niveau 1 -> 2")
+
+        # The activities of all the levels are described
+        game.buy_sports_complex(room_id="conference_room")
+        details = SportsComplexScreen.get_info_from_owned_room(screen, "conference_room")
+        self.assertEqual(len(details), 2)
 
     def test_punctuation_stays_with_the_word(self):
         for frames in DIALOGS_DICT["french"].values():

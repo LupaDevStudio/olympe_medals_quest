@@ -160,7 +160,11 @@
         "buy_title": "Purchase",
         "buy_text": "[ROOM]\n\nWould you like to spend $[PRICE]?",
         "expansion_description": "Each expansion lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy.",
-        "no_room": "No new room is available for now."
+        "no_room": "No new room is available for now.",
+        "rooms_for_sale": "Available",
+        "rooms_owned": "Your premises",
+        "new_room": "New room",
+        "max_level": "maximum"
     },
     "planification": {
         "planification": "Planning",
