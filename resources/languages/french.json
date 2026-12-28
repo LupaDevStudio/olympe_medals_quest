@@ -1006,7 +1006,7 @@
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. Chaque trimestre d'absence lui coûte à nouveau 3 points partout, sauf en charme.\n\nLes congés diminuent un peu ce risque, et les massages bien davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. La cryothérapie, elle, enlève surtout la fatigue.\n\nLa rééducation raccourcit l'absence, et donc la perte de points."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Les congés le diminuent un peu, et les massages bien davantage.\n\nLa rééducation raccourcit l'absence d'un athlète blessé."
         },
         "expansion": {
             "title": "Agrandissement",
