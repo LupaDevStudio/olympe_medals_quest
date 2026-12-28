@@ -23,6 +23,7 @@ from test.test_features import prepare_game
 from tools.basic_tools import load_json_file
 from tools.data_structures import EVENTS_DICT
 from tools.guides import (
+    FIRST_MEETING,
     MENU_GUIDES,
     PLANNING_GUIDES,
     get_current_guide,
@@ -52,7 +53,19 @@ class TestGuides(unittest.TestCase):
         game.seen_dialogs.append(dialog)
         return game
 
+    def test_only_the_first_meeting_is_explained(self):
+        game = self.prepare_guide(date=(3, 1), dialog="introduction")
+        game.notifications_list = [FIRST_MEETING, "hector_sports_activities"]
+        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "talk")
+        game.notifications_list = ["hector_sports_activities"]
+        self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+        # The planning is explained after the last dialog
+        game.notifications_list = []
+        game.seen_dialogs.append("hector_sports_activities")
+        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "training")
+
     def test_dates_of_the_dialogs(self):
+        self.assertIn(FIRST_MEETING, EVENTS_DICT["story"])
         for guide_id, guide in {**PLANNING_GUIDES, **MENU_GUIDES}.items():
             event = EVENTS_DICT["story"][guide["dialog"]]
             self.assertEqual((event["year"], event["trimester"]), guide["date"], guide_id)

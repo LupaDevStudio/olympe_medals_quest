@@ -34,6 +34,8 @@ PLANNING_GUIDES = {
     "vacation": {
         "dialog": "hector_fatigue", "date": (4, 1), "category": "break", "position": None}
 }
+# Dialog of the first character who wants to talk to the user
+FIRST_MEETING = "olympe_first_donation"
 # Menus to discover, once the dialog introducing them has been seen
 MENU_GUIDES = {
     "recruit": {"dialog": "hector_recruit", "date": (5, 1), "menu": "team", "tab": "recruit"},
@@ -90,8 +92,8 @@ def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
     date = (GAME.year, GAME.trimester)
     candidates = []
 
-    # The first characters to meet
-    if date == (3, 1) and GAME.notifications_list != []:
+    # Only the first character to meet: the user knows what to do for the next ones
+    if FIRST_MEETING in GAME.notifications_list:
         candidates.append("talk")
 
     # The characters and the decisions come first
