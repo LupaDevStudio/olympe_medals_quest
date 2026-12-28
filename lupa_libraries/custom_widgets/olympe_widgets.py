@@ -55,6 +55,8 @@ from tools.constants import (
 from tools.data_structures import (
     Medal,
     Athlete,
+    LEARNING_RATE_DOUBLE_FLAME,
+    LEARNING_RATE_FLAME,
     MIN_FATIGUE_TIRED_PORTRAIT,
     SPORTS,
     convert_points_to_tier_rank
@@ -722,9 +724,9 @@ class CharacterStats(RelativeLayout):
 
         ### Images, only if they are needed ###
 
-        if self.learning_rate == 2:
+        if self.learning_rate == LEARNING_RATE_DOUBLE_FLAME:
             self.add_icon(name="flame", x=0, width=WIDTH_FLAME_STATS)
-        if self.learning_rate >= 1.5:
+        if self.learning_rate >= LEARNING_RATE_FLAME:
             self.add_icon(name="flame", x=WIDTH_FLAME_STATS, width=WIDTH_FLAME_STATS)
         if self.will_level_up:
             self.add_icon(name="level_up", x=0.9, width=0.1)
@@ -796,8 +798,8 @@ class CharacterSkillsLayout(RelativeLayout):
             # The name stops before the flames, or before the rank
             x_stats = 0.4 if self.show_level_up else 0.4 + 0.6 * 0.17
             learning_rate = self.skills_dict[skill]["learning_rate"]
-            x_first_icon = 0 if learning_rate == 2 else \
-                WIDTH_FLAME_STATS if learning_rate >= 1.5 else X_RANK_STATS
+            x_first_icon = 0 if learning_rate == LEARNING_RATE_DOUBLE_FLAME else \
+                WIDTH_FLAME_STATS if learning_rate >= LEARNING_RATE_FLAME else X_RANK_STATS
             skill_label = Label(
                 text=text,
                 font_size=self.font_size * self.font_ratio,

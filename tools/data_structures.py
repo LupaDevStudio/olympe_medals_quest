@@ -15,7 +15,7 @@ if __name__ == "__main__":
     import sys
     sys.path.append("../")
     sys.path.append("./")
-from typing import Literal
+from typing import Any, Literal
 import uuid
 from datetime import datetime
 import time
@@ -114,9 +114,9 @@ TRIMESTER_COMPETITIONS = 3
 NUMBER_RIVALS = 9
 # Minimum and maximum levels, between 0 and 1, of the rivals of the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
-    1: (0.2, 0.78),
-    2: (0.32, 0.85),
-    3: (0.45, 0.9)
+    1: (0.18, 0.71),
+    2: (0.3, 0.77),
+    3: (0.4, 0.82)
 }
 # Level of the rivals in the competitions, compared to the FIGHT for the same category of sport. The
 # strongest rivals, with the ratios below, have to stay weaker than the winner of the FIGHT
@@ -131,7 +131,7 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 # Reinforcement of the rivals for each victory of the user in the same competition
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
-# Between two ranks, from F to S
+# Between two ranks, from H to S
 POINTS_PER_RANK = 10
 # Number of trimesters without any victory to forget one of them
 # There is not any competition during the year of the FIGHT, so the title is kept for two years
@@ -215,7 +215,7 @@ BASE_PROBABILITY_ILLNESS = 0.025
 FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
 # Points lost in all the skills except the charm, for each trimester of absence
-POINTS_LOST_INJURY = 3
+POINTS_LOST_INJURY = 2
 # Events of the report which only exist in the old saves
 OLD_REPORT_CODES = ("achievement", "competition_first", "competition_won", "competition_lost")
 # Characters met during the story, but who work for the rivals
@@ -237,15 +237,8 @@ DEFAULT_STATS_DICT = {
     PRECISION: copy.deepcopy(DEFAULT_STAT_DICT),
     CHARM: copy.deepcopy(DEFAULT_STAT_DICT)
 }
-TIER_RANK_DICT = {
-    0: "F",
-    1: "E",
-    2: "D",
-    3: "C",
-    4: "B",
-    5: "A",
-    6: "S"
-}
+# From the worst one to the best one
+RANKS = ["H", "G", "F", "E", "D", "C", "B", "A", "S"]
 MIN_LEVEL_ATHLETE = 0.2
 MIN_LEVEL_SPECIALIST = 0.4
 MIN_LEVEL_BI_SPECIALIST = 0.6
@@ -254,7 +247,22 @@ NUMBER_ACTIVITIES_PER_TRIMESTER = 3
 
 ### Experience ###
 
-MAX_XP: int = 70
+MAX_XP: int = len(RANKS) * POINTS_PER_RANK
+# Before the ranks G and H, the scale began with the rank F
+OLD_MAX_XP = 70
+OLD_LEARNING_RATES = {1.5: 1.25, 2: 1.5}
+# First and last ranks for which each level of training is useful
+RANKS_TRAININGS = {1: ("H", "D"), 2: ("F", "B"), 3: ("D", "A"), 4: ("B", "S")}
+# Gain of each level of training, with a factor of 1, for a beginner without any fatigue
+GAINS_TRAININGS = {1: 1.7, 2: 2.6, 3: 3.4, 4: 4}
+# Gain of the activities without any level, such as the jobs and the competitions
+GAIN_NO_LEVEL = 2
+# The progress slows down until this number of points, which is more than the maximum so that it can
+# always be reached
+POINTS_NO_PROGRESS = 100
+# Speed of the progress with one flame, and with two flames
+LEARNING_RATE_FLAME = 1.25
+LEARNING_RATE_DOUBLE_FLAME = 1.5
 FACTOR_XP_SPORT_COMPETITION = 1
 FACTOR_XP_SPORT_SPORT = 1.5
 FACTOR_XP_STAT_SPORT = 0.5
@@ -323,6 +331,12 @@ YEAR_BEGIN_UNPAID_DEPARTURES = 5
 SUBSIDY_PER_LEVEL = {"easy": 20000, "medium": 15000, "difficult": 10000}
 YEAR_BEGIN_SUBSIDY = 5
 
+### New sports ###
+
+# First rank of the skills which gives some points in a new sport
+MIN_RANK_NEW_SPORT = "D"
+POINTS_NEW_SPORT_PER_RANK = 8
+
 ### Sports complex ###
 
 # Dialogs to see before being able to build the rooms
@@ -363,23 +377,53 @@ def generate_id() -> str:
 def generate_learning_rates(double_proba=0.05, simple_proba=0.2):
     random_number = rd.random()
     if random_number < double_proba:
-        return 2
+        return LEARNING_RATE_DOUBLE_FLAME
     elif random_number < simple_proba:
-        return 1.5
+        return LEARNING_RATE_FLAME
     return 1
+
+
+def get_rank_limits(first_rank: str, last_rank: str) -> tuple[int, int]:
+    """
+    Get the points at the beginning of a rank, and at the end of another one.
+    """
+    return RANKS.index(first_rank) * POINTS_PER_RANK, \
+        (RANKS.index(last_rank) + 1) * POINTS_PER_RANK
+
+
+def convert_old_skills(data: Any) -> Any:
+    """
+    Adapt the skills of an old save to the ranks G and H: the athletes keep their ranks.
+
+    Parameters
+    ----------
+    data : Any
+        Any part of an old save.
+
+    Returns
+    -------
+    Any
+        Same data, with the new points and the new effect of the flames for all the skills.
+    """
+    if isinstance(data, list):
+        return [convert_old_skills(element) for element in data]
+    if not isinstance(data, dict):
+        return data
+    data = {key: convert_old_skills(value) for key, value in data.items()}
+    if "points" in data and "learning_rate" in data:
+        data["points"] += MAX_XP - OLD_MAX_XP
+        data["learning_rate"] = OLD_LEARNING_RATES.get(
+            data["learning_rate"], data["learning_rate"])
+    if data.get("type") == "skill_rank" and "target" in data:
+        data["target"] += MAX_XP - OLD_MAX_XP
+    return data
 
 
 def convert_points_to_tier_rank(points: float) -> tuple[str, float]:
     points = min(max(points, 0), MAX_XP)
-    tier_rank = points // 10
-    rest = points - 10 * tier_rank
-    if tier_rank == 7:
-        level = 10
-        rank = "S"
-    else:
-        level = rest
-        rank = TIER_RANK_DICT[tier_rank]
-    return rank, level
+    # The last rank is full with the maximum
+    index = min(int(points // POINTS_PER_RANK), len(RANKS) - 1)
+    return RANKS[index], points - index * POINTS_PER_RANK
 
 
 def convert_characteristic_to_display(stat_dict: dict) -> dict:
@@ -433,47 +477,20 @@ def compute_xp_gain(current_xp: float, fatigue: float, factor: int, learning_rat
         Gain in experience in the current skill.
     """
 
-    def f(x: float, pow: float, y0: float) -> float:
-        return y0 * (1 - (x / MAX_XP)**pow)
-
     # Take into account the fatigue
     FATIGUE_FACTOR: float = 0.5
 
+    min_xp, max_xp, gain = 0, MAX_XP, GAIN_NO_LEVEL
     if level_activity is not None:
+        min_xp, max_xp = get_rank_limits(*RANKS_TRAININGS[level_activity])
+        gain = GAINS_TRAININGS[level_activity]
+    if not min_xp <= current_xp < max_xp:
+        return 0
 
-        # Set the quality of the training depending of the level of the activity
-        if level_activity == 1:
-            n = 0.5
-            y0 = 2.5
-            # The first level activity is not useful to train a skill that is above 50.
-            if current_xp >= 50:
-                return 0
-        elif level_activity == 2:
-            n = 1
-            y0 = 2
-            if current_xp < 10 or current_xp >= 60:
-                return 0
-        elif level_activity == 3:
-            n = 1.5
-            y0 = 1.75
-            if current_xp < 20:
-                return 0
-        else:
-            n = 2
-            y0 = 1.5
-            if current_xp < 30:
-                return 0
-
-    else:
-        n = 1
-        y0 = 2
-
-    # The jobs and the competitions do not have any level
-    level_factor = 1 if level_activity is None else level_activity
-
-    gross_xp: float = f(min(current_xp, MAX_XP), n, level_factor*y0)
-    gain_xp = factor * learning_rate * gross_xp * (1 - FATIGUE_FACTOR * fatigue)
-    return round(gain_xp, 3)
+    gain_xp = factor * learning_rate * gain * (1 - current_xp / POINTS_NO_PROGRESS) * \
+        (1 - FATIGUE_FACTOR * fatigue)
+    # The training is not useful anymore after its last rank
+    return round(min(gain_xp, max_xp - current_xp), 3)
 
 def get_activity_category(activity_id: str) -> str:
     """
@@ -1129,9 +1146,10 @@ class StartNewSportActivity(LearnSportActivity):
         stats = SPORTS[self.sport_id].stats
         points = 0
         for stat in stats:
-            # 0 point below 20, then 5 points for each rank
-            tier_rank = int(athlete.stats[stat]["points"] // 10)
-            points += 5 * max(tier_rank - 1, 0)
+            # 0 point below the rank D, then the same number of points for each rank
+            rank, _ = convert_points_to_tier_rank(athlete.stats[stat]["points"])
+            points += POINTS_NEW_SPORT_PER_RANK * max(
+                RANKS.index(rank) - RANKS.index(MIN_RANK_NEW_SPORT) + 1, 0)
 
         return {
             "points": points / len(stats),
@@ -2078,6 +2096,10 @@ class Game():
 
     def __init__(self, dict_to_load: dict = {}) -> None:
 
+        is_old_scale = dict_to_load.get("max_xp", OLD_MAX_XP) != MAX_XP
+        if is_old_scale:
+            dict_to_load = convert_old_skills(dict_to_load)
+
         self.difficulty = dict_to_load.get("difficulty", "medium")
         self.total_time_played = dict_to_load.get("total_time_played", 0)
         self.last_time_played = dict_to_load.get(
@@ -2107,6 +2129,9 @@ class Game():
             country_id: Country(dict_to_load=country_dict) for country_id, country_dict in dict_to_load.get("countries", {}).items()}
         self.sports_complex = SportsComplex(
             dict_to_load=dict_to_load.get("sports_complex", {}))
+        # Some activities have been added to the rooms after the old saves
+        for room in self.sports_complex.rooms_bought.values():
+            self.add_activities_from_room(room=room)
         self.medals = [
             Medal(dict_to_load=medal_dict) for medal_dict in dict_to_load.get("medals", [])]
         self.sports_unlocking_progress = dict_to_load.get(
@@ -2117,7 +2142,7 @@ class Game():
             "selected_athletes_winter", {})
         self.seen_dialogs = dict_to_load.get("seen_dialogs", [])
         self.first_athlete_id = dict_to_load.get("first_athlete_id", "")
-        self.previous_skills = dict_to_load.get("previous_skills", {})
+        self.previous_skills = {} if is_old_scale else dict_to_load.get("previous_skills", {})
         if self.first_athlete_id == "" and self.team != []:
             self.first_athlete_id = self.team[0].id
         self.fight_results = dict_to_load.get("fight_results", {})
@@ -2508,6 +2533,14 @@ class Game():
                 if athlete.id in selection[sport_id]:
                     selection[sport_id].remove(athlete.id)
 
+    def add_activities_from_room(self, room: Room) -> None:
+        """
+        Unlock all the activities of a room, which is already at its new level.
+        """
+        for activity in room.unlocked_activities:
+            if activity not in self.unlocked_activities:
+                self.unlocked_activities.append(activity)
+
     def buy_sports_complex(self, room_id: str):
         if room_id == "sports_complex":
             self.sports_complex.increase_level()
@@ -2518,10 +2551,7 @@ class Game():
             self.money -= ROOMS_EVOLUTION_DICT[room_id][str(
                 bought_room.current_level)]["price"]
 
-            # Add the activities unlocked with this new room
-            for activity in bought_room.unlocked_activities:
-                if activity not in self.unlocked_activities:
-                    self.unlocked_activities.append(activity)
+            self.add_activities_from_room(room=bought_room)
 
         self.update_athletes_bonus()
 
@@ -3105,6 +3135,7 @@ class Game():
             "first_sport": self.first_sport,
             "first_athlete_id": self.first_athlete_id,
             "previous_skills": self.previous_skills,
+            "max_xp": MAX_XP,
             "fight_results": self.fight_results,
             "rivals_malus": self.rivals_malus,
             "has_cheated": self.has_cheated,

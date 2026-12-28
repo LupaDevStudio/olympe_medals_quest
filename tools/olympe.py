@@ -53,7 +53,10 @@ from tools.data_structures import (
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
     MIN_LEVEL_BI_SPECIALIST,
+    LEARNING_RATE_DOUBLE_FLAME,
+    LEARNING_RATE_FLAME,
     POINTS_PER_RANK,
+    RANKS,
     ROOMS_EVOLUTION_DICT,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
@@ -656,23 +659,23 @@ def generate_stats_sports(main_sport: str, second_sport: str | None, level: floa
     # Choose randomly the values (points) according to level and type of profile
     if profile == "homogeneous":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+            b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+                b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
     elif profile == "specialist":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_specialist-a_specialist)+a_specialist)*70, 3)
+            b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         # Second sport non specialist
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_non_specialist-a_non_specialist)+a_non_specialist)*70, 3)
+                b_non_specialist-a_non_specialist)+a_non_specialist)*MAX_XP, 3)
     elif profile == "bi-specialist":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_specialist-a_specialist)+a_specialist)*70, 3)
+            b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
 
     ### Stats ###
 
@@ -690,29 +693,29 @@ def generate_stats_sports(main_sport: str, second_sport: str | None, level: floa
         # If the stat is related to the second sport for the bi-specialist profile
         if second_sport is not None and profile == "bi-specialist" and key in stats_related_to_second_sport:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         
         # If the stat is related to the first sport for the specialists profiles
         elif profile in ["specialist", "bi-specialist"] and key in stats_related_to_main_sport:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         
         # If the stat is not related to any sport for specialists profiles
         elif profile in ["specialist", "bi-specialist"]:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_non_specialist-a_non_specialist)+a_non_specialist)*70, 3)
+                b_non_specialist-a_non_specialist)+a_non_specialist)*MAX_XP, 3)
         
         # If the profile is homogeneous
         else:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+                b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
 
     return stats_dict, sports_dict
 
 def generate_reputation(charm_dict: dict) -> int:
     charm = charm_dict["points"]
     # Maximum 250 points of reputation (to avoid very high salaries at the beginning)
-    basis_reputation = 0.25 * charm * MAX_REPUTATION / 70
+    basis_reputation = 0.25 * charm * MAX_REPUTATION / MAX_XP
     random_number = rd.random() * MAX_REPUTATION * 0.05
     plus_mode = rd.randint(0, 1) == 1
     if plus_mode:
@@ -827,9 +830,10 @@ def generate_athlete(
         level=level,
         profile=profile)
     if is_prodigy:
-        sports[main_sport]["learning_rate"] = 2
+        sports[main_sport]["learning_rate"] = LEARNING_RATE_DOUBLE_FLAME
         for stat in SPORTS[main_sport].stats:
-            stats[stat]["learning_rate"] = max(stats[stat]["learning_rate"], 1.5)
+            stats[stat]["learning_rate"] = max(
+                stats[stat]["learning_rate"], LEARNING_RATE_FLAME)
         # The other skills are not neglected, contrary to those of the specialists
         for dict_stat in stats.values():
             min_points = MAX_XP * max(level - rd.uniform(0.1, 0.2), 0)
@@ -1506,7 +1510,7 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "medals_50": (len(GAME.medals), 50),
         "team_5": (GAME.number_athletes, 5),
         "team_20": (GAME.number_athletes, 20),
-        "from_zero": (max(points_beginners, default=0), 5 * POINTS_PER_RANK),
+        "from_zero": (max(points_beginners, default=0), RANKS.index("A") * POINTS_PER_RANK),
         "athlete_sports": (max((len(athlete.sports) for athlete in GAME.team), default=0), 4),
         "retired_champion": (int(any(
             medals_athletes[athlete.id] > 0 for athlete in GAME.retired_team)), 1),
@@ -1526,7 +1530,7 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
             sum(dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_ICARUS),
             len(DIALOGS_ICARUS)),
         "reputation": (max_reputation, 900),
-        "rank_s": (max(list_points, default=0), 60),
+        "rank_s": (max(list_points, default=0), RANKS.index("S") * POINTS_PER_RANK),
         "secrets": (int(GAME.has_cheated), 1),
         "olympe_ending": (int(GAME.ending == "olympe"), 1),
         "ariane_ending": (int(GAME.ending == "ariane"), 1),

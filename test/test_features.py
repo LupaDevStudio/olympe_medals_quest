@@ -34,6 +34,8 @@ from tools.constants import (
     USER_DATA
 )
 from tools.data_structures import (
+    LEARNING_RATE_DOUBLE_FLAME,
+    LEARNING_RATE_FLAME,
     MAX_TITLES,
     MAX_XP,
     PRICE_FIGHT_SELECTION,
@@ -49,6 +51,10 @@ from tools.data_structures import (
     Room,
     ACTIVITIES,
     EVENTS_DICT,
+    OLD_MAX_XP,
+    RANKS,
+    compute_xp_gain,
+    convert_points_to_tier_rank,
     REWARD_FIGHT,
     START_LOBBYING,
     ROOMS_EVOLUTION_DICT,
@@ -155,6 +161,12 @@ from tools.sorting import (
 from test.test_game import (
     start_game
 )
+
+#################
+### Constants ###
+#################
+
+LEARNING_RATES = [1, LEARNING_RATE_FLAME, LEARNING_RATE_DOUBLE_FLAME]
 
 #################
 ### Functions ###
@@ -640,14 +652,16 @@ class TestGoals(unittest.TestCase):
         text = TEXT.tutorial["skills"]["text"]
         for ratio in (WEIGHT_SPORT_PERFORMANCE, WEIGHT_STATS_PERFORMANCE):
             self.assertIn(f"{round(100 * ratio)}{TEXT.percent_unit}", text)
-        self.assertEqual({generate_learning_rates() for _ in range(500)}, {1, 1.5, 2})
+        self.assertEqual({generate_learning_rates() for _ in range(500)}, set(LEARNING_RATES))
+        for learning_rate in LEARNING_RATES[1:]:
+            self.assertRegex(text, str(learning_rate).replace(".", "[.,]") + " ")
 
         # No point below the rank D in the skills of the new sport
         athlete = prepare_game().team[0]
         activity = next(
             activity for activity_id, activity in ACTIVITIES.items()
             if activity_id.startswith("start_new_sport_"))
-        for points, expected_points in ((19, 0), (20, 5)):
+        for points, expected_points in ((39, 0), (40, 8)):
             for stat in athlete.stats:
                 athlete.stats[stat]["points"] = points
             self.assertEqual(
@@ -888,10 +902,10 @@ class TestStory(unittest.TestCase):
 
         # The talent is drawn again, as for any new sport, and does not come from the previous ones
         for sport in athlete.sports.values():
-            sport["learning_rate"] = 2
+            sport["learning_rate"] = LEARNING_RATE_DOUBLE_FLAME
         self.assertEqual({
             activity.get_dict_new_sport(athlete=athlete)["learning_rate"] for _ in range(500)
-        }, {1, 1.5, 2})
+        }, set(LEARNING_RATES))
 
     def test_narcisse_introduces_the_study_of_the_rivals(self):
         game = prepare_game(year=8)
@@ -1311,9 +1325,9 @@ class TestPlannings(unittest.TestCase):
 
     def test_titles_are_defended_then_forgotten(self):
         game, athlete, activity = self.prepare_competition()
-        athlete.sports[activity.sport_id]["points"] = 30
+        athlete.sports[activity.sport_id]["points"] = 36
         for stat in athlete.stats:
-            athlete.stats[stat]["points"] = 30
+            athlete.stats[stat]["points"] = 36
         chances = estimate_competition(GAME=game, activity=activity, athlete=athlete)
         self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
         for _ in range(12):
@@ -1599,9 +1613,9 @@ class TestPlannings(unittest.TestCase):
                 athlete.sports[sport_id]["points"], athlete.stats["strength"]["points"],
                 athlete.stats["charm"]["points"]))
 
-        self.assertEqual(get_lost_points(treatment="vacation"), (9, 9, 0))
-        self.assertEqual(get_lost_points(treatment="reeducation_1"), (6, 6, 0))
-        self.assertEqual(get_lost_points(treatment="reeducation_2"), (3, 3, 0))
+        self.assertEqual(get_lost_points(treatment="vacation"), (6, 6, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_1"), (4, 4, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_2"), (2, 2, 0))
 
     def test_physiotherapy_of_the_old_saves(self):
         data = prepare_game(year=12).export_dict()
@@ -1729,12 +1743,12 @@ class TestPlannings(unittest.TestCase):
         sport_id = game.first_sport
 
         # Only the athletes who were beginners during the game are considered
-        athlete.sports = {sport_id: {"points": 55, "learning_rate": 1}}
+        athlete.sports = {sport_id: {"points": 75, "learning_rate": 1}}
         self.assertEqual(get_achievements_progress(game)["from_zero"][0], 0)
         athlete.sports[sport_id]["points"] = 5
         game.go_to_next_trimester()
         self.check_unlocked(
-            game, "from_zero", lambda: athlete.sports[sport_id].update(points=50))
+            game, "from_zero", lambda: athlete.sports[sport_id].update(points=70))
         self.check_unlocked(game, "athlete_sports", lambda: athlete.sports.update({
             other_id: {"points": 1, "learning_rate": 1} for other_id in list(SPORTS)[-3:]}))
 
@@ -1783,9 +1797,9 @@ class TestPlannings(unittest.TestCase):
             add_talented_recruit(GAME=game, bonus=0.18)
             prodigy = game.team[-1]
             main_sport = prodigy.get_main_sport(list_sports=game.unlocked_sports)
-            self.assertEqual(prodigy.sports[main_sport]["learning_rate"], 2)
+            self.assertEqual(prodigy.sports[main_sport]["learning_rate"], LEARNING_RATE_DOUBLE_FLAME)
             for stat in SPORTS[main_sport].stats:
-                self.assertGreaterEqual(prodigy.stats[stat]["learning_rate"], 1.5)
+                self.assertGreaterEqual(prodigy.stats[stat]["learning_rate"], LEARNING_RATE_FLAME)
             self.assertEqual(prodigy.gender, "female")
             self.assertGreater(prodigy.sports[main_sport]["points"], max(
                 sport["points"] for athlete in recruits for sport in athlete.sports.values()))
@@ -1930,6 +1944,72 @@ class TestPlannings(unittest.TestCase):
                         text = get_report_text(GAME=game)
                         self.assertIn(TEXT.injuries[health_issue].lower(), text)
                         self.assertNotIn("[", text)
+
+    def test_ranks(self):
+        self.assertEqual("".join(RANKS), "HGFEDCBAS")
+        for index, rank in enumerate(RANKS):
+            self.assertEqual(convert_points_to_tier_rank(10 * index), (rank, 0))
+            self.assertEqual(convert_points_to_tier_rank(10 * index + 9.5), (rank, 9.5))
+        # The last rank can be full
+        self.assertEqual(convert_points_to_tier_rank(MAX_XP), ("S", 10))
+
+    def test_levels_of_the_trainings(self):
+        for level, first_rank, last_rank in (
+                (1, "H", "D"), (2, "F", "B"), (3, "D", "A"), (4, "B", "S")):
+            with self.subTest(level=level):
+                useful_ranks = [
+                    rank for index, rank in enumerate(RANKS) if compute_xp_gain(
+                        current_xp=10 * index + 5, fatigue=0, factor=1, learning_rate=1,
+                        level_activity=level) > 0]
+                self.assertEqual(
+                    useful_ranks, RANKS[RANKS.index(first_rank):RANKS.index(last_rank) + 1])
+
+                # The end of the last rank is really reached, even without any talent
+                points = 10 * RANKS.index(first_rank)
+                for _ in range(200):
+                    points += compute_xp_gain(
+                        current_xp=points, fatigue=0.5, factor=1, learning_rate=1,
+                        level_activity=level)
+                self.assertAlmostEqual(points, 10 * (RANKS.index(last_rank) + 1))
+
+        # The sports of all the levels can be trained until the rank S
+        for sport_id, sport in SPORTS.items():
+            for level in range(1, 5):
+                self.assertIn(f"sports_{sport.category}_{sport_id}_training_{level}", ACTIVITIES)
+        activities_rooms = {
+            activity_id for levels in ROOMS_EVOLUTION_DICT.values() for room in levels.values()
+            for activity_id in room.get("unlocked_activities", [])}
+        for activity_id in ("sports_1_training_4", "sports_2_training_4", "sports_3_training_4"):
+            self.assertIn(activity_id, activities_rooms)
+
+    def test_skills_of_the_old_saves(self):
+        game = prepare_game()
+        game.objectives = [
+            {"type": "skill_rank", "target": 60, "baseline": 0, "done": False},
+            {"type": "money", "target": 100, "baseline": 0, "done": False}]
+        game.sports_complex.rooms_bought["sports_3_room"] = Room(
+            {"id": "sports_3_room", "current_level": 1})
+        data = json.loads(json.dumps(game.export_dict()))
+        # The new saves are not modified
+        self.assertEqual(
+            Game(data).team[0].export_dict()["sports"], game.team[0].export_dict()["sports"])
+
+        del data["max_xp"]
+        skill = data["team"][0]["stats"]["speed"]
+        # Rank A with two flames, on the previous scale
+        skill.update(points=55, learning_rate=2)
+        data["team"][0]["stats"]["strength"].update(points=OLD_MAX_XP, learning_rate=1.5)
+        data["unlocked_activities"] = ["sports_3_training_1"]
+        game = Game(copy.deepcopy(data))
+        stats = game.team[0].stats
+        self.assertEqual(convert_points_to_tier_rank(stats["speed"]["points"]), ("A", 5))
+        self.assertEqual(stats["speed"]["learning_rate"], LEARNING_RATE_DOUBLE_FLAME)
+        self.assertEqual(
+            stats["strength"], {"points": MAX_XP, "learning_rate": LEARNING_RATE_FLAME})
+        self.assertEqual([goal["target"] for goal in game.objectives], [80, 100])
+        self.assertIn("sports_3_training_2", game.unlocked_activities)
+        # They are converted only once
+        self.assertEqual(Game(game.export_dict()).team[0].stats, stats)
 
     def test_no_relapse_just_after_the_recovery(self):
         game = prepare_game()

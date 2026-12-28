@@ -54,7 +54,7 @@ from screens.game import GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
-from test.test_features import prepare_game
+from test.test_features import LEARNING_RATES, prepare_game
 from tools.constants import (
     DIALOGS_DICT,
     TEXT
@@ -450,7 +450,7 @@ class TestWidgets(unittest.TestCase):
         self.load_graphics()
         self.addCleanup(TEXT.change_language, TEXT.language)
         for language, learning_rate, show_level_up in itertools.product(
-                ("french", "english"), (1, 1.5, 2), (True, False)):
+                ("french", "english"), LEARNING_RATES, (True, False)):
             TEXT.change_language(language)
             # Same size as on the schedule of an athlete
             layout = CharacterSkillsLayout(

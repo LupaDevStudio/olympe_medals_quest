@@ -25,6 +25,8 @@ from tools.constants import (
 from tools.data_structures import (
     Game,
     NB_YEARS_BETWEEN_EDITION,
+    POINTS_PER_RANK,
+    RANKS,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
     convert_points_to_tier_rank
@@ -58,6 +60,8 @@ NUMBER_SPONSOR_OFFERS = 3
 # Minimum and maximum advances, multiplied by the level of the sports complex
 ADVANCE_CONTRACT = (15000, 30000)
 RATIO_BONUS_CONTRACT = 1
+# The best rank asked for a skill, S
+MAX_SKILL_GOAL = (len(RANKS) - 1) * POINTS_PER_RANK
 RATIO_PENALTY_CONTRACT = 1.25
 # Part of the advance given for each type of goal, some of them being much easier than others
 FACTORS_GOALS = {
@@ -159,7 +163,7 @@ def is_goal_available(GAME: Game, type_goal: str) -> bool:
     if type_goal == "sports":
         return "narcisse" in GAME.unlocked_characters and len(GAME.unlocked_sports) < len(SPORTS)
     if type_goal == "skill_rank":
-        return get_goal_value(GAME=GAME, type_goal=type_goal) < 60
+        return get_goal_value(GAME=GAME, type_goal=type_goal) < MAX_SKILL_GOAL
     return True
 
 
@@ -212,7 +216,9 @@ def generate_goal(
         target = min(50 * math.ceil((value + 60 * difficulty) / 50), 950)
     else:
         # Reach the next rank, or the one after if it is too close
-        target = min(10 * math.ceil((value + 5 * difficulty) / 10), 60)
+        target = min(
+            POINTS_PER_RANK * math.ceil((value + 5 * difficulty) / POINTS_PER_RANK),
+            MAX_SKILL_GOAL)
     return {
         "type": type_goal,
         "target": int(target),

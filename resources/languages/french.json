@@ -734,35 +734,35 @@
         },
         "sports_training_1": {
             "name": "[SPORT] - Niv. 1",
-            "description": "Commencez votre voyage sportif en [SPORT_LOWER] avec un entraînement de base. Pas de quoi beaucoup transpirer, mais un bon début pour découvrir la discipline !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Commencez votre voyage sportif en [SPORT_LOWER] avec un entraînement de base. Pas de quoi beaucoup transpirer, mais un bon début pour découvrir la discipline !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "sports_training_2": {
             "name": "[SPORT] - Niv. 2",
-            "description": "Un niveau supérieur d'entraînement pour les sportifs en herbe. Faites chauffer les muscles et préparez-vous à progresser au risque de quelques courbatures !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Un niveau supérieur d'entraînement pour les sportifs en herbe. Faites chauffer les muscles et préparez-vous à progresser au risque de quelques courbatures !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "sports_training_3": {
             "name": "[SPORT] - Niv. 3",
-            "description": "Augmentez l'intensité et sentez la différence. C'est là que les résultats commencent à se faire sentir malgré les douleurs musculaires !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Augmentez l'intensité et sentez la différence. C'est là que les résultats commencent à se faire sentir malgré les douleurs musculaires !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "sports_training_4": {
             "name": "[SPORT] - Niv. 4",
-            "description": "Le sommet de l'entraînement sportif en [SPORT_LOWER] ! Préparez-vous à repousser vos limites et à ressentir le vrai défi sportif, moyennant un large investissement financier.\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Le sommet de l'entraînement sportif en [SPORT_LOWER] ! Préparez-vous à repousser vos limites et à ressentir le vrai défi sportif, moyennant un large investissement financier.\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_strength_1": {
             "name": "Force - Niv. 1",
-            "description": "Développez votre puissance musculaire de base. Le premier pas vers des bras plus forts !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Développez votre puissance musculaire de base. Le premier pas vers des bras plus forts !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_strength_2": {
             "name": "Force - Niv. 2",
-            "description": "Direction la salle de musculation ! Augmentez votre force avec des entraînements plus intenses. Vous commencerez à soulever des objets plus lourds sans effort !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de musculation ! Augmentez votre force avec des entraînements plus intenses. Vous commencerez à soulever des objets plus lourds sans effort !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_strength_3": {
             "name": "Force - Niv. 3",
-            "description": "Force maximale en approche ! Préparez-vous à être le Hercules de votre groupe.\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Force maximale en approche ! Préparez-vous à être le Hercules de votre groupe.\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_strength_4": {
             "name": "Force - Niv. 4",
-            "description": "Atteignez le sommet de la force physique. Vous pourriez soulever une voiture si vous le vouliez !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Atteignez le sommet de la force physique. Vous pourriez soulever une voiture si vous le vouliez !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_strength_speed": {
             "name": "Force & Vitesse",
@@ -778,19 +778,19 @@
         },
         "stats_speed_1": {
             "name": "Vitesse - Niv. 1",
-            "description": "Développez vos réflexes et votre rapidité de base. Le début de votre carrière de sprinteur !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Développez vos réflexes et votre rapidité de base. Le début de votre carrière de sprinteur !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_speed_2": {
             "name": "Vitesse - Niv. 2",
-            "description": "Direction la salle de cardio-training ! Accélérez vos performances avec un entraînement de vitesse amélioré. Vous serez le premier à franchir la ligne d'arrivée !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de cardio-training ! Accélérez vos performances avec un entraînement de vitesse amélioré. Vous serez le premier à franchir la ligne d'arrivée !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_speed_3": {
             "name": "Vitesse - Niv. 3",
-            "description": "La vitesse prend une nouvelle dimension. Préparez-vous à battre tous les records !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "La vitesse prend une nouvelle dimension. Préparez-vous à battre tous les records !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_speed_4": {
             "name": "Vitesse - Niv. 4",
-            "description": "Vitesse maximale ! Vous courrez plus vite que l'éclair. Soyez prêt pour les compétitions de haut niveau !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Vitesse maximale ! Vous courrez plus vite que l'éclair. Soyez prêt pour les compétitions de haut niveau !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_speed_strength": {
             "name": "Vitesse & Force",
@@ -806,19 +806,19 @@
         },
         "stats_technique_1": {
             "name": "Technique - Niv. 1",
-            "description": "Perfectionnez vos compétences techniques de base. Le premier pas vers devenir un expert dans votre domaine !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Perfectionnez vos compétences techniques de base. Le premier pas vers devenir un expert dans votre domaine !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_technique_2": {
             "name": "Technique - Niv. 2",
-            "description": "Direction la salle de fitness ! Augmentez vos compétences avec des techniques plus avancées. Le progrès est à portée de main !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de fitness ! Augmentez vos compétences avec des techniques plus avancées. Le progrès est à portée de main !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_technique_3": {
             "name": "Technique - Niv. 3",
-            "description": "Atteignez des niveaux élevés de maîtrise technique. Vous serez le Picasso de votre sport !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Atteignez des niveaux élevés de maîtrise technique. Vous serez le Picasso de votre sport !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_technique_4": {
             "name": "Technique - Niv. 4",
-            "description": "La perfection technique est à vous. Vous aurez une maîtrise complète et impressionnante !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "La perfection technique est à vous. Vous aurez une maîtrise complète et impressionnante !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_technique_strength": {
             "name": "Technique & Force",
@@ -834,19 +834,19 @@
         },
         "stats_precision_1": {
             "name": "Précision - Niv. 1",
-            "description": "Affinez votre précision de base pour des tirs et des mouvements plus justes. Le début d'une visée parfaite !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Affinez votre précision de base pour des tirs et des mouvements plus justes. Le début d'une visée parfaite !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_precision_2": {
             "name": "Précision - Niv. 2",
-            "description": "Direction la salle de méditation ! Améliorez votre précision avec des techniques avancées. Vous toucherez la cible avec une aisance croissante !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de méditation ! Améliorez votre précision avec des techniques avancées. Vous toucherez la cible avec une aisance croissante !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_precision_3": {
             "name": "Précision - Niv. 3",
-            "description": "Perfectionnez votre précision jusqu'à atteindre presque la perfection. Préparez-vous à être le maître des détails !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Perfectionnez votre précision jusqu'à atteindre presque la perfection. Préparez-vous à être le maître des détails !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_precision_4": {
             "name": "Précision - Niv. 4",
-            "description": "Atteignez le summum de la précision. Vos gestes et tirs seront impeccables !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Atteignez le summum de la précision. Vos gestes et tirs seront impeccables !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_precision_strength": {
             "name": "Précision & Force",
@@ -862,19 +862,19 @@
         },
         "stats_charm_1": {
             "name": "Charme - Niv. 1",
-            "description": "Mettez en avant votre charme de base. C'est le début pour séduire et impressionner !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Mettez en avant votre charme de base. C'est le début pour séduire et impressionner !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_charm_2": {
             "name": "Charme - Niv. 2",
-            "description": "Direction le studio ! Augmentez votre pouvoir de charme avec plus d'assurance. Vous deviendrez le centre de l'attention !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction le studio ! Augmentez votre pouvoir de charme avec plus d'assurance. Vous deviendrez le centre de l'attention !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_charm_3": {
             "name": "Charme - Niv. 3",
-            "description": "Votre timbre, vos gestes et vos sourires ; voici les nouvelles manières à peaufiner pour accroître votre charme déjà inné !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Votre timbre, vos gestes et vos sourires ; voici les nouvelles manières à peaufiner pour accroître votre charme déjà inné !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_charm_4": {
             "name": "Charme - Niv. 4",
-            "description": "Il est temps d'acquérir les dernières pratiques pour faire de vous l'athlète le plus charmant du plateau !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Il est temps d'acquérir les dernières pratiques pour faire de vous l'athlète le plus charmant du plateau !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "start_new_sport": {
             "name": "Apprendre [THE_SPORT]",
@@ -942,11 +942,11 @@
     "tutorial": {
         "planning": {
             "title": "Planifier les activités",
-            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
+            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang H au rang S."
         },
         "skills": {
             "title": "Lire les compétences",
-            "text": "Chaque sport et chaque compétence a un rang, de F à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,5 fois plus vite. Avec deux flammes, il progresse 2 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
+            "text": "Chaque sport et chaque compétence a un rang, de H à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,25 fois plus vite. Avec deux flammes, il progresse 1,5 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
         },
         "templates": {
             "title": "Plannings types",
@@ -1218,7 +1218,7 @@
         },
         "from_zero": {
             "name": "De zéro à héros",
-            "description": "Amener un athlète du rang F au rang A dans un sport."
+            "description": "Amener un athlète du rang H au rang A dans un sport."
         },
         "athlete_sports": {
             "name": "Couteau suisse",

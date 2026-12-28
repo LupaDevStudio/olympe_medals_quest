@@ -492,7 +492,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "See the golden bars? That's her progress. Every time she fills ten of them, she moves up a rank: from F to E, then D... and at the very end, S, the rank of champions. S is a long way off.",
+            "text": "See the golden bars? That's her progress. Every time she fills ten of them, she moves up a rank: from H to G, then F... and at the very end, S, the rank of champions. S is a long way off.",
             "background": "sports_complex",
             "requires_progress": true
         },
