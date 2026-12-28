@@ -1198,18 +1198,34 @@ class Athlete():
     @ property
     def image(self) -> str:
         """
-        Path of the portrait, which is drawn the first time it is displayed.
+        Path of the portrait with the current state of the athlete.
+        """
+        return self.get_image(mood=self.mood)
+
+    def get_image(self, mood: Literal["normal", "tired", "hurt"] = "normal") -> str:
+        """
+        Get the portrait, which is drawn the first time it is displayed.
 
         The portrait only depends on the id, the gender and the age of the athlete.
+
+        Parameters
+        ----------
+        mood : Literal["normal", "tired", "hurt"], optional (default is "normal")
+            State of the athlete on the portrait, for instance the normal one for the memories.
+
+        Returns
+        -------
+        str
+            Path of the image.
         """
         # Imported here because the libraries depend on this module
         from lupa_libraries.face_generator import Portrait, get_age_stage
 
         path = PATH_ATHLETES_IMAGES + \
-            f"portrait_{self.id}_{get_age_stage(self.age)}_{self.mood}_v{VERSION_PORTRAITS}.png"
+            f"portrait_{self.id}_{get_age_stage(self.age)}_{mood}_v{VERSION_PORTRAITS}.png"
         if not os.path.exists(path):
             Portrait(gender=self.gender, seed=self.id, age=self.age).export_as_png(
-                export_path=path, mood=self.mood)
+                export_path=path, mood=mood)
         return path
 
     @ property

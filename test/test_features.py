@@ -100,6 +100,7 @@ from tools.navigation import (
 )
 from tools.olympe import (
     add_immediate_notifications,
+    delete_portrait,
     finish_dialog,
     get_known_tutorials,
     generate_and_add_first_athlete,
@@ -391,6 +392,15 @@ class TestGoals(unittest.TestCase):
             self.assertNotEqual(athletes, [])
             self.assertTrue(all(sport_id in athlete.sports for athlete in athletes))
         self.assertEqual(filter_athletes(list_athletes=candidates, sport_id=""), candidates)
+
+    def test_portrait_of_the_medals_is_never_hurt(self):
+        athlete = prepare_game().team[0]
+        portrait = athlete.get_image()
+        self.addCleanup(delete_portrait, athlete)
+        self.assertIn("normal", portrait)
+        athlete.make_unavailable(type_injury="injury_sprain", time_absent=2)
+        self.assertIn("hurt", athlete.image)
+        self.assertEqual(athlete.get_image(), portrait)
 
     def test_objectives(self):
         rd.seed(4)

@@ -160,7 +160,8 @@ class MedalsScreen(OlympeScreen):
         athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
         if athlete is not None:
             row.add_widget(CharacterButtonWithIcon(
-                image_source=athlete.image,
+                # Always smiling next to a medal, even if the athlete is hurt today
+                image_source=athlete.get_image(),
                 size_hint=(None, None),
                 size=(size, size),
                 font_ratio=self.font_ratio))
