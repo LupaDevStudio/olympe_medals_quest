@@ -1169,6 +1169,10 @@
             "name": "Le meilleur des meilleurs",
             "description": "Gagner une médaille d'or dans un sport officiel du FIGHT."
         },
+        "gold_all": {
+            "name": "Plus rien à gagner",
+            "description": "Gagner une médaille d'or dans tous les sports."
+        },
         "medals_10": {
             "name": "Vitrine bien remplie",
             "description": "Gagner 10 médailles dans une même partie."
@@ -1208,6 +1212,10 @@
         "rank_s": {
             "name": "Rang S",
             "description": "Atteindre le rang S dans un sport ou une compétence."
+        },
+        "no_athletes": {
+            "name": "Entraîneur de personne",
+            "description": "Se retrouver sans aucun athlète dans son équipe."
         },
         "secrets": {
             "name": "Pacte avec un vampire",

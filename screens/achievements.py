@@ -50,6 +50,7 @@ CATEGORIES_ACHIEVEMENTS = {
         "gold_1": "medals",
         "gold_2": "medals",
         "gold_3": "medals",
+        "gold_all": "medals",
         "medals_10": "achievements",
         "medals_50": "achievements"
     },
@@ -66,6 +67,7 @@ CATEGORIES_ACHIEVEMENTS = {
         "money": "money"
     },
     "story": {
+        "no_athletes": "team",
         "secrets": "categories/secrets",
         "olympe_ending": "achievements",
         "ariane_ending": "achievements",
@@ -73,7 +75,7 @@ CATEGORIES_ACHIEVEMENTS = {
     }
 }
 # Achievements whose description would reveal the story
-SECRET_ACHIEVEMENTS = ["secrets", "olympe_ending", "ariane_ending"]
+SECRET_ACHIEVEMENTS = ["no_athletes", "secrets", "olympe_ending", "ariane_ending"]
 # Achievements whose values are not meaningful for the user
 PERCENTAGE_ACHIEVEMENTS = ["rank_s", "reputation"]
 

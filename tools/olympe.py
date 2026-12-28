@@ -119,6 +119,8 @@ MAX_YEARLY_RAISE = 0.5
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
+# Panic of Hector when the team is empty
+DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
 
 #################
 ### Functions ###
@@ -1466,6 +1468,7 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     """
     gold_categories = [
         SPORTS[medal.sport_id].category for medal in GAME.medals if medal.type_medal == "gold"]
+    gold_sports = {medal.sport_id for medal in GAME.medals if medal.type_medal == "gold"}
     list_points = [
         skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
     max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
@@ -1475,6 +1478,7 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "gold_1": (gold_categories.count(1), 1),
         "gold_2": (gold_categories.count(2), 1),
         "gold_3": (gold_categories.count(3), 1),
+        "gold_all": (len(gold_sports), len(SPORTS)),
         "medals_10": (len(GAME.medals), 10),
         "medals_50": (len(GAME.medals), 50),
         "team_5": (GAME.number_athletes, 5),
@@ -1484,6 +1488,8 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),
         "sports_complex": (
             GAME.sports_complex.current_level, len(SPORTS_COMPLEX_EVOLUTION_DICT)),
+        "no_athletes": (int(any(
+            dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_NO_ATHLETES)), 1),
         "reputation": (max_reputation, 900),
         "rank_s": (max(list_points, default=0), 60),
         "secrets": (int(GAME.has_cheated), 1),

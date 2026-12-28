@@ -117,6 +117,8 @@ from tools.olympe import (
     get_potential_text,
     get_report_text,
     get_activity_name_or_description,
+    get_achievements_progress,
+    get_unlocked_achievements,
     group_activities,
     get_rewards_text,
     launch_new_phase,
@@ -1553,6 +1555,23 @@ class TestPlannings(unittest.TestCase):
             list_probabilities.append(athlete.get_probability_illness())
         self.assertEqual(list_probabilities, sorted(list_probabilities))
         self.assertLess(list_probabilities[-1], 0.2)
+
+    def test_achievements_of_the_empty_team_and_of_all_the_sports(self):
+        game = prepare_game()
+        game.medals = []
+        for number, sport_id in enumerate(SPORTS):
+            self.assertEqual(get_achievements_progress(game)["gold_all"], (number, len(SPORTS)))
+            self.assertNotIn("gold_all", get_unlocked_achievements(game))
+            # The same sport is only counted once, and the other medals are not enough
+            for type_medal in ("silver", "gold", "gold"):
+                game.win_medal(sport_id=sport_id, athlete_id="", type=type_medal, edition=1)
+        self.assertIn("gold_all", get_unlocked_achievements(game))
+
+        for dialog_id in ("hector_no_athletes", "hector_no_athletes_early"):
+            game.seen_dialogs = []
+            self.assertNotIn("no_athletes", get_unlocked_achievements(game))
+            game.seen_dialogs.append(dialog_id)
+            self.assertIn("no_athletes", get_unlocked_achievements(game))
 
     def test_levels_of_the_activities_are_grouped(self):
         self.addCleanup(TEXT.change_language, TEXT.language)

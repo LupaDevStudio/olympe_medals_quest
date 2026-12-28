@@ -1169,6 +1169,10 @@
             "name": "The best of the best",
             "description": "Win a gold medal in an official FIGHT sport."
         },
+        "gold_all": {
+            "name": "Nothing Left to Win",
+            "description": "Win a gold medal in every sport."
+        },
         "medals_10": {
             "name": "A full display case",
             "description": "Win 10 medals in the same game."
@@ -1208,6 +1212,10 @@
         "rank_s": {
             "name": "Rank S",
             "description": "Reach rank S in a sport or a skill."
+        },
+        "no_athletes": {
+            "name": "Coach of Nobody",
+            "description": "End up without any athlete in your team."
         },
         "secrets": {
             "name": "A pact with a vampire",
