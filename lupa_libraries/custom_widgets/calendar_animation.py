@@ -57,6 +57,8 @@ class CalendarAnimation(ModalView):
     Calendar whose pages fly away, one for each month. It can be skipped with a touch.
     """
 
+    # The notifications wait for the end
+    is_animation = True
     font_ratio = NumericProperty(1)
     title = StringProperty()
 

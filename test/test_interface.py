@@ -25,7 +25,11 @@ from kivy.uix.widget import Widget
 ### Local imports ###
 
 import test
-from lupa_libraries.custom_widgets import calendar_animation, competition_animation
+from lupa_libraries.custom_widgets import (
+    achievement_notification,
+    calendar_animation,
+    competition_animation
+)
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
@@ -185,6 +189,44 @@ class TestTexts(unittest.TestCase):
                 game.seen_dialogs.append(dialog_id)
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
+    def test_notifications_of_the_achievements(self):
+        module = "lupa_libraries.custom_widgets.achievement_notification."
+        notifier = achievement_notification.AchievementNotifier(
+            dict_icons={achievement_id: achievement_id for achievement_id in TEXT.achievements})
+        notifier.show = mock.Mock()
+        game = prepare_game()
+        game.competition_results, game.notifications_list = [{}], []
+        manager = mock.Mock(spec=achievement_notification.ScreenManager, current="dialog")
+        manager.current_screen = mock.Mock(font_ratio=1)
+        new_achievements = ["money", "removed_achievement", "team_5"]
+        with mock.patch(module + "USER_DATA", mock.Mock(
+                new_achievements=new_achievements)), \
+                mock.patch(module + "SHARED_DATA", mock.Mock(GAME=game)), \
+                mock.patch(module + "Window", mock.Mock(children=[manager])) as window:
+            # The dialogs, the results and the animations are not disturbed
+            notifier.update()
+            manager.current = "game"
+            notifier.update()
+            game.competition_results = []
+            window.children = [mock.Mock(is_animation=True), manager]
+            notifier.update()
+            notifier.show.assert_not_called()
+
+            window.children = [manager]
+            for _ in range(4):
+                notifier.update()
+            self.assertEqual(
+                [call.kwargs["icon"] for call in notifier.show.call_args_list],
+                ["money", "team_5"])
+            self.assertEqual(new_achievements, [])
+
+            # Only one notification for many achievements
+            new_achievements += list(TEXT.achievements)[:6]
+            notifier.update()
+            self.assertEqual(notifier.show.call_count, 3)
+            self.assertIn("6", notifier.show.call_args.kwargs["title"])
+            self.assertEqual(new_achievements, [])
 
     def test_first_injury_and_its_tutorial_are_in_the_same_popup(self):
         for number_injuries, number_popups in ((1, 1), (2, 2)):

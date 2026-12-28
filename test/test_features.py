@@ -131,6 +131,7 @@ from tools.olympe import (
     get_rewards_text,
     launch_new_phase,
     raise_salaries,
+    update_achievements,
     update_notifications
 )
 from tools.plannings import (
@@ -1768,14 +1769,24 @@ class TestPlannings(unittest.TestCase):
                         progress=game.get_lobbying_progress(sport_id=sports[-1]))
                 self.assertIn(sports[-1], game.unlocked_sports)
 
-    def test_removed_achievements_do_not_break_the_old_saves(self):
+    def test_achievements_are_not_in_the_report(self):
         game = prepare_game()
-        game.trimester_report = []
-        for achievement_id in ("all_objectives", "contracts"):
-            game.add_to_report("achievement", ACHIEVEMENT=achievement_id)
+        game.trimester_report = [{"code": "achievement", "parameters": {"ACHIEVEMENT": "money"}}]
+        # The report of an old save
         game = Game(game.export_dict())
-        self.assertEqual(len(game.trimester_report), 1)
-        self.assertIn(TEXT.achievements["contracts"]["name"], get_report_text(GAME=game))
+        self.assertEqual(game.trimester_report, [])
+
+        game.money = 10**6
+        with mock.patch("tools.olympe.USER_DATA", mock.Mock(
+                achievements=[], new_achievements=[])) as user_data:
+            update_achievements(GAME=game)
+            self.assertIn("money", user_data.new_achievements)
+            self.assertEqual(user_data.new_achievements, user_data.achievements)
+            # Each one is only notified once
+            user_data.new_achievements = []
+            update_achievements(GAME=game)
+            self.assertEqual(user_data.new_achievements, [])
+        self.assertEqual(game.trimester_report, [])
 
     def test_achievements_of_the_story(self):
         game = prepare_game(year=8)

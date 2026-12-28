@@ -131,8 +131,6 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 # Reinforcement of the rivals for each victory of the user in the same competition
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
-# Achievements of the previous versions
-REMOVED_ACHIEVEMENTS = ("all_objectives",)
 # Between two ranks, from F to S
 POINTS_PER_RANK = 10
 # Number of trimesters without any victory to forget one of them
@@ -2130,10 +2128,10 @@ class Game():
         self.competitions = dict_to_load.get("competitions", {})
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
-        # The achievements removed from the game can still be in the report of an old save
+        # The achievements were in the report of the old saves, but they have their notifications now
         self.trimester_report = [
             event for event in dict_to_load.get("trimester_report", [])
-            if event["parameters"].get("ACHIEVEMENT") not in REMOVED_ACHIEVEMENTS]
+            if event["code"] != "achievement"]
         self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})
@@ -3101,6 +3099,8 @@ class UserData():
         self.tutorial = data.get("tutorial", {})
         self.seen_dialogs = data.get("seen_dialogs", [])
         self.achievements = data.get("achievements", [])
+        # Achievements whose notification has not been displayed yet
+        self.new_achievements = data.get("new_achievements", [])
         self.total_time_played = data.get("total_time_played", 0)
         self.session_start_time = time.time()
         self.game_1 = Game(
@@ -3186,6 +3186,7 @@ class UserData():
             "game_3": self.game_3.export_dict() if self.game_3 is not None else None,
             "seen_dialogs": self.seen_dialogs,
             "achievements": self.achievements,
+            "new_achievements": self.new_achievements,
             "total_time_played": self.total_time_played
         }
 

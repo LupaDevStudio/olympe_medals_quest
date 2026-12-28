@@ -1136,7 +1136,6 @@
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",
         "retirement": "À [AGE] ans, [NAME] prend une retraite bien méritée.",
         "experience_bonus": "Vos athlètes sont motivés : ils ont gagné [BONUS] % d'expérience supplémentaire ce trimestre.",
-        "achievement": "Accomplissement débloqué : [ACHIEVEMENT]",
         "subsidy": "Olympe vous verse la subvention annuelle de l'île : [MONEY] $.",
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
@@ -1146,6 +1145,9 @@
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
     },
     "achievements_menu": {
+        "notification": "Accomplissement débloqué",
+        "notification_several": "@ accomplissements débloqués",
+        "notification_help": "Découvrez-les depuis l'écran titre",
         "title": "Accomplissements",
         "unlocked": "Débloqués",
         "percentage": "@ %",

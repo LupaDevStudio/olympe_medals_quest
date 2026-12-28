@@ -1136,7 +1136,6 @@
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
-        "achievement": "Achievement unlocked: [ACHIEVEMENT]",
         "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY].",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
         "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
@@ -1146,6 +1145,9 @@
         "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
     },
     "achievements_menu": {
+        "notification": "Achievement unlocked",
+        "notification_several": "@ achievements unlocked",
+        "notification_help": "Discover them from the title screen",
         "title": "Achievements",
         "unlocked": "Unlocked",
         "percentage": "@%",

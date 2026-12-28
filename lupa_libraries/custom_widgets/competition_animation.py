@@ -118,6 +118,8 @@ class CompetitionAnimation(ModalView):
     A first touch displays the results immediately, and a second one closes the animation.
     """
 
+    # The notifications wait for the end
+    is_animation = True
     font_ratio = NumericProperty(1)
     title = StringProperty()
     subtitle = StringProperty()

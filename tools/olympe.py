@@ -300,8 +300,6 @@ def get_report_text(GAME: Game) -> str:
                 value = TEXT.sports[value]["name"]
             elif key == "HEALTH":
                 value = TEXT.injuries[value].lower()
-            elif key == "ACHIEVEMENT":
-                value = TEXT.achievements[value]["name"]
             elif key == "MONEY":
                 value = format_money(value)
             elif key == "GOAL":
@@ -1562,7 +1560,7 @@ def get_unlocked_achievements(GAME: Game) -> list[str]:
 
 def update_achievements(GAME: Game) -> None:
     """
-    Unlock the new achievements and add them to the report.
+    Unlock the new achievements, whose notifications are displayed as soon as possible.
 
     Parameters
     ----------
@@ -1572,7 +1570,7 @@ def update_achievements(GAME: Game) -> None:
     for achievement_id in get_unlocked_achievements(GAME=GAME):
         if achievement_id not in USER_DATA.achievements:
             USER_DATA.achievements.append(achievement_id)
-            GAME.add_to_report("achievement", ACHIEVEMENT=achievement_id)
+            USER_DATA.new_achievements.append(achievement_id)
 
 #############
 ### Phase ###
