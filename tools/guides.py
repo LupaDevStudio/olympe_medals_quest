@@ -13,6 +13,7 @@ application. The display is managed by `lupa_libraries/guide`.
 
 from tools.data_structures import (
     ACTIVITIES,
+    SPORTS,
     Athlete,
     Game
 )
@@ -28,7 +29,8 @@ from tools.navigation import must_choose_sport
 PLANNING_GUIDES = {
     "training": {"dialog": "hector_sports_activities", "date": (3, 1), "category": None},
     "skills": {
-        "dialog": "hector_skills_activities", "date": (3, 2), "category": "stats", "position": 1},
+        "dialog": "hector_skills_activities", "date": (3, 2), "category": "stats",
+        "position": None},
     "job": {
         "dialog": "hector_jobs_activities", "date": (3, 3), "category": "job", "position": 0},
     "vacation": {
@@ -60,6 +62,17 @@ def get_guided_athlete(GAME: Game) -> Athlete | None:
     return GAME.team[0]
 
 
+def get_guided_activity(guide_id: str, athlete: Athlete) -> str | None:
+    """
+    Get the exact activity asked by a guide, None if the whole category is allowed.
+    """
+    if guide_id != "skills":
+        return None
+    # The dialog advises the first skill of the sport
+    sport_id = next(iter(athlete.sports))
+    return f"stats_{SPORTS[sport_id].stats[0]}_1"
+
+
 def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
     """
     Check whether the planning of an athlete follows the instructions of a guide.
@@ -67,8 +80,10 @@ def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
     category = PLANNING_GUIDES[guide_id]["category"]
     if category is None:
         return True
+    guided_activity = get_guided_activity(guide_id=guide_id, athlete=athlete)
     list_matches = [
-        ACTIVITIES[activity_id].category == category for activity_id in athlete.current_planning]
+        ACTIVITIES[activity_id].category == category and guided_activity in (None, activity_id)
+        for activity_id in athlete.current_planning]
     return all(list_matches) if PLANNING_GUIDES[guide_id]["position"] is None else \
         any(list_matches)
 

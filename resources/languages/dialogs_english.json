@@ -477,15 +477,35 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "But first, the results of her three months of training. Look.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "See the golden bars? That's her progress. Every time she fills ten of them, she moves up a rank: from F to E, then D... and at the very end, S, the rank of champions. S is a long way off.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "[NAME_ATHLETE] thinks you can't improve by always repeating the same thing, even in [THE_NEW_SPORT]. I wanted your expert opinion.",
+            "text": "[NAME_ATHLETE] thinks you eventually stop improving if you always repeat the same thing, even in [THE_NEW_SPORT]. I wanted your expert opinion.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Hmm, she may be right. She also needs to work on [SKILL_NEW_SPORT], it's essential for this sport. Train her hard on that so she can catch up, then alternate between the two kinds of training. Are you following me?",
+            "text": "Hmm, she may be right. She also needs to work on [SKILL_NEW_SPORT], it's essential for this sport. Train her hard on that for three months so she can catch up, then alternate between the two kinds of training. Are you following me?",
             "background": "sports_complex"
         },
         {
@@ -577,9 +597,22 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "And it shows, Madam President! Look at all these golden bars: that's her progress in three months!",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "olympe",
             "expression": "happy",
-            "text": "Oh, don't bother with all those technical details, I'm sure you're doing an extraordinary job! After all, you were chosen with the utmost care!",
+            "text": "Oh, spare me all those technical details! Phil, I'm sure you're doing an extraordinary job! After all, you were chosen with the utmost care!",
             "background": "sports_complex"
         },
         {

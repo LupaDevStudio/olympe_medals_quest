@@ -35,6 +35,7 @@ from tools.guides import (
     PLANNING_GUIDES,
     STATE_GUIDES,
     get_current_guide,
+    get_guided_activity,
     get_guided_athlete,
     is_planning_ready
 )
@@ -100,6 +101,8 @@ class GuideManager:
         self.is_explanation = False
         self.explanation_start = 0
         self.is_planning_explained = False
+        # Name of the activity to choose, empty if the user is free
+        self.activity_name = ""
 
     def start(self) -> None:
         Window.bind(on_touch_down=self.filter_touch)
@@ -133,7 +136,8 @@ class GuideManager:
             return
         character_id = GUIDE_CHARACTERS.get(self.guide_id, "hector")
         self.overlay.show(
-            holes=holes, message=TEXT.guides[message_id], character_id=character_id,
+            holes=holes, message=TEXT.guides[message_id].replace("@", self.activity_name),
+            character_id=character_id,
             font_ratio=self.screen.font_ratio,
             help_text=TEXT.general["touch_to_continue"] if self.is_explanation else "")
 
@@ -256,11 +260,23 @@ class GuideManager:
             return [], ""
         if popup.code_default_category != guide["category"]:
             return [popup.ids.category_spinner], f"{self.guide_id}_category"
+        self.activity_name = self.get_activity_name(popup=popup)
+        if self.activity_name not in ("", popup.get_group()["name"]):
+            return [popup.ids.activity_spinner], "skills_activity"
         if guide["position"] is None:
             return [popup.ids.confirm_all_button], f"{self.guide_id}_confirm"
         return [
             popup.ids.activity_spinner, popup.ids.confirm_button
         ], f"{self.guide_id}_confirm"
+
+    def get_activity_name(self, popup: OlympePlanificationPopup) -> str:
+        """
+        Get the name of the exact activity to choose, empty if the user is free.
+        """
+        guided_activity = get_guided_activity(guide_id=self.guide_id, athlete=popup.athlete)
+        return next(
+            (group["name"] for group in popup.activity_groups
+             if guided_activity in [option[0] for option in group["options"]]), "")
 
     def get_step_dropdown(self, dropdown: PressedDropDown) -> tuple[list[Widget], str]:
         guide = PLANNING_GUIDES.get(self.guide_id)
@@ -276,6 +292,12 @@ class GuideManager:
             return [
                 option for option in dropdown.container.children if option.text == name
             ], f"{self.guide_id}_category"
+        self.activity_name = self.get_activity_name(popup=popup)
+        if self.activity_name != "":
+            return [
+                option for option in dropdown.container.children
+                if option.text == self.activity_name
+            ], "skills_activity"
         return [dropdown], f"{self.guide_id}_confirm"
 
     def get_step_inscription(self) -> tuple[list[Widget], str]:

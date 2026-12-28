@@ -1968,6 +1968,8 @@ class Game():
     seen_dialogs: list[str]
     first_sport: str  # Id of the first sport
     first_athlete_id: str
+    # Points of the first athlete before the last trimester, to show the progress
+    previous_skills: dict[str, dict | str]
     # Ids of the athletes sorted by position for each sport of the current FIGHT
     fight_results: dict[str, list[str]]
     # Weakening of the rivals during the next FIGHT
@@ -2118,6 +2120,7 @@ class Game():
             "selected_athletes_winter", {})
         self.seen_dialogs = dict_to_load.get("seen_dialogs", [])
         self.first_athlete_id = dict_to_load.get("first_athlete_id", "")
+        self.previous_skills = dict_to_load.get("previous_skills", {})
         if self.first_athlete_id == "" and self.team != []:
             self.first_athlete_id = self.team[0].id
         self.fight_results = dict_to_load.get("fight_results", {})
@@ -2641,6 +2644,13 @@ class Game():
                 if dict_sport["points"] < POINTS_PER_RANK:
                     dict_sport["is_beginner"] = True
 
+        first_athlete = self.get_first_athlete()
+        self.previous_skills = {} if first_athlete is None else {
+            "athlete_id": first_athlete.id,
+            "points": {
+                skill_id: skill["points"]
+                for skill_id, skill in first_athlete.get_skills().items()}}
+
         # The user is told who recovers during the trimester, with a treatment or not
         health_issues = {
             athlete.id: athlete.health["type_injury"] for athlete in self.team if athlete.is_hurt}
@@ -2689,6 +2699,24 @@ class Game():
         self.clean_plannings()
 
         return self.get_main_action()
+
+    def get_first_athlete_progress(self) -> dict[str, float]:
+        """
+        Get the points won by the first athlete during the last trimester.
+
+        Returns
+        -------
+        dict[str, float]
+            Points won in each sport and each stat, without the ones which have not increased.
+        """
+        first_athlete = self.get_first_athlete()
+        if first_athlete is None or first_athlete.id != self.previous_skills.get("athlete_id"):
+            return {}
+        previous_points = self.previous_skills["points"]
+        return {
+            skill_id: skill["points"] - previous_points.get(skill_id, 0)
+            for skill_id, skill in first_athlete.get_skills().items()
+            if skill["points"] > previous_points.get(skill_id, 0)}
 
     def clean_plannings(self) -> None:
         """
@@ -3055,6 +3083,7 @@ class Game():
             "seen_dialogs": self.seen_dialogs,
             "first_sport": self.first_sport,
             "first_athlete_id": self.first_athlete_id,
+            "previous_skills": self.previous_skills,
             "fight_results": self.fight_results,
             "rivals_malus": self.rivals_malus,
             "has_cheated": self.has_cheated,

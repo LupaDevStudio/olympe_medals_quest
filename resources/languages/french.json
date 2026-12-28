@@ -57,6 +57,7 @@
             "Nov.",
             "Déc."
         ],
+        "trimester_progress": "Progrès du trimestre",
         "touch_to_continue": "Touchez l'écran pour continuer"
     },
     "home": {
@@ -1706,9 +1707,10 @@
         "training_end": "Tu n'as plus qu'à passer au trimestre suivant.",
         "skills_begin": "Il est temps de varier l'entraînement ! Va dans la planification.",
         "schedule": "Ouvre son emploi du temps pour le modifier.",
-        "skills_month": "Un mois sur deux, cela suffira. Change l'activité du deuxième mois.",
+        "skills_month": "Commence par modifier son premier mois.",
         "skills_category": "Choisis la catégorie « Entraînement des compétences ».",
-        "skills_confirm": "Choisis la compétence à travailler, puis valide.",
+        "skills_activity": "Choisis « @ » : c'est la compétence qu'il faut pour son sport.",
+        "skills_confirm": "« Les 3 mois » donne la même activité à tout le trimestre. Pratique !",
         "schedule_validate": "Parfait. Tout est noté, retourne au planning.",
         "skills_end": "Tout est prêt. Passe au trimestre suivant !",
         "job_begin": "Les caisses sont vides : il faut l'envoyer travailler. Va dans la planification.",
@@ -1719,7 +1721,7 @@
         "vacation_begin": "Elle est épuisée. Accorde-lui des congés dans la planification.",
         "vacation_month": "Commence par modifier son premier mois.",
         "vacation_category": "Choisis la catégorie « Repos ».",
-        "vacation_confirm": "« Les 3 mois » donne la même activité à tout le trimestre. Pratique !",
+        "vacation_confirm": "Il lui faut trois mois entiers. Touche « Les 3 mois ».",
         "vacation_end": "Trois mois de congés. J'en serais presque jaloux. Passe au trimestre suivant.",
         "inscription_begin": "Le FIGHT commence ! Va inscrire notre athlète.",
         "inscription_athlete": "Inscris notre athlète à son épreuve.",

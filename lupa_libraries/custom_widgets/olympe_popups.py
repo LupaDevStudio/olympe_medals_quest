@@ -431,6 +431,7 @@ class OlympeAthletePopup(OlympePopup):
     salary = NumericProperty()
     image = StringProperty()
     skills_dict = ObjectProperty({})
+    gain_skills_dict = ObjectProperty({})
     # Number of lines, at least the ones of an athlete with only one sport
     number_skills = NumericProperty(6)
 
@@ -451,6 +452,9 @@ class OlympeAthletePopup(OlympePopup):
         skills_card = CharacterSkillsLayout(
             font_ratio=self.font_ratio,
             skills_dict=self.skills_dict,
+            gain_skills_dict=self.gain_skills_dict,
+            # Space for the arrows of the new ranks
+            show_level_up=self.gain_skills_dict != {},
             size_hint=(0.9, None),
             # The positions of the skills depend on this exact height
             height=SKILL_HEIGHT*len(self.skills_dict)*self.font_ratio,

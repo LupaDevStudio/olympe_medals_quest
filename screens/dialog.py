@@ -122,6 +122,11 @@ class DialogScreen(OlympeScreen):
         # The original content must not be modified, since it depends on the game
         self.dialog_content_list = copy.deepcopy(
             DIALOGS_DICT[TEXT.language][self.dialog_code])
+        # Some frames comment the progress of the first athlete
+        if self.GAME.get_first_athlete_progress() == {}:
+            self.dialog_content_list = [
+                frame for frame in self.dialog_content_list
+                if not frame.get("requires_progress", False)]
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout
@@ -288,7 +293,25 @@ class DialogScreen(OlympeScreen):
         self.create_athlete_popup(
             athlete=self.GAME.team[0], confirm_function=self.ids.dialog_layout.go_to_next_frame)
 
-    def create_athlete_popup(self, athlete: Athlete, confirm_function: Callable) -> None:
+    def create_progress_popup(self):
+        """
+        Display the profile of the first athlete, with the points won during the last trimester.
+        """
+        athlete = self.GAME.get_first_athlete()
+        gains = self.GAME.get_first_athlete_progress()
+        # The new points are added to the previous ones by the widgets
+        skills_dict = {
+            skill_id: {**skill, "points": skill["points"] - gains.get(skill_id, 0)}
+            for skill_id, skill in athlete.get_skills(
+                main_sport=athlete.get_main_sport(
+                    list_sports=self.GAME.unlocked_sports)).items()}
+        self.create_athlete_popup(
+            athlete=athlete, confirm_function=self.ids.dialog_layout.go_to_next_frame,
+            title_skills=TEXT.general["trimester_progress"], skills_dict=skills_dict,
+            gain_skills_dict=gains)
+
+    def create_athlete_popup(
+            self, athlete: Athlete, confirm_function: Callable, **kwargs) -> None:
         """
         Display the profile of a new athlete of the team.
 
@@ -298,16 +321,19 @@ class DialogScreen(OlympeScreen):
             Athlete to display.
         confirm_function : Callable
             Function called once the popup is closed.
+        **kwargs
+            Properties of the popup to replace.
         """
-        popup = OlympeAthletePopup(
-            font_ratio=self.font_ratio,
-            title=athlete.full_name,
-            image=athlete.image,
-            age=TEXT.general["age"].replace("@", str(athlete.age)),
-            salary=athlete.salary,
-            title_skills=TEXT.general["skills"],
-            skills_dict=athlete.get_skills(
+        popup = OlympeAthletePopup(**{
+            "font_ratio": self.font_ratio,
+            "title": athlete.full_name,
+            "image": athlete.image,
+            "age": TEXT.general["age"].replace("@", str(athlete.age)),
+            "salary": athlete.salary,
+            "title_skills": TEXT.general["skills"],
+            "skills_dict": athlete.get_skills(
                 main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports)),
-            confirm_function=confirm_function
-        )
+            "confirm_function": confirm_function,
+            **kwargs
+        })
         popup.open()

@@ -397,6 +397,8 @@ class DialogLayout(RelativeLayout):
 
             if card_type == "first_athlete":
                 self.parent.create_first_athlete_popup()
+            elif card_type == "progress":
+                self.parent.create_progress_popup()
 
         else:
 

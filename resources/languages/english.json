@@ -57,6 +57,7 @@
             "Nov.",
             "Dec."
         ],
+        "trimester_progress": "Progress of the quarter",
         "touch_to_continue": "Touch the screen to continue"
     },
     "home": {
@@ -1706,9 +1707,10 @@
         "training_end": "You only have to go to the next quarter.",
         "skills_begin": "Time to vary the training! Go to the planning.",
         "schedule": "Open her schedule to change it.",
-        "skills_month": "Every other month will be enough. Change the activity of the second month.",
+        "skills_month": "Start by changing her first month.",
         "skills_category": "Choose the \"Skills training\" category.",
-        "skills_confirm": "Choose the skill to work on, then validate.",
+        "skills_activity": "Choose \"@\": it is the skill needed for her sport.",
+        "skills_confirm": "\"All 3 months\" gives the same activity to the whole quarter. Handy!",
         "schedule_validate": "Perfect. It is all written down, go back to the planning.",
         "skills_end": "Everything is ready. Go to the next quarter!",
         "job_begin": "The coffers are empty: we have to send her to work. Go to the planning.",
@@ -1719,7 +1721,7 @@
         "vacation_begin": "She is exhausted. Give her some time off in the planning.",
         "vacation_month": "Change her first month.",
         "vacation_category": "Choose the \"Rest\" category.",
-        "vacation_confirm": "\"All 3 months\" gives the same activity for the whole quarter. Handy!",
+        "vacation_confirm": "She needs three whole months. Touch \"All 3 months\".",
         "vacation_end": "Three months off. I'm almost jealous. Go to the next quarter.",
         "inscription_begin": "The FIGHT is starting! Go and register our athlete.",
         "inscription_athlete": "Register our athlete for her event.",

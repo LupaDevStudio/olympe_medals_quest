@@ -23,12 +23,13 @@ from lupa_libraries.guide.guide_overlay import (
 )
 from test.test_features import prepare_game
 from tools.basic_tools import load_json_file
-from tools.data_structures import EVENTS_DICT
+from tools.data_structures import EVENTS_DICT, SPORTS
 from tools.guides import (
     FIRST_MEETING,
     MENU_GUIDES,
     PLANNING_GUIDES,
     get_current_guide,
+    get_guided_activity,
     is_planning_ready
 )
 from tools.path import PATH_LANGUAGE
@@ -88,10 +89,18 @@ class TestGuides(unittest.TestCase):
     def test_instructions_of_the_plannings(self):
         athlete = prepare_game(number_athletes=1).team[0]
         training = athlete.current_planning[0]
+        # The skill advised by Hector in the dialog
+        sport_id = next(iter(athlete.sports))
+        skill = f"stats_{SPORTS[sport_id].stats[0]}_1"
+        self.assertEqual(get_guided_activity(guide_id="skills", athlete=athlete), skill)
+        other_skill = next(
+            f"stats_{stat}_1" for stat in athlete.stats if stat not in SPORTS[sport_id].stats)
         for guide_id, planning, is_ready in (
                 ("training", [training] * 3, True),
                 ("skills", [training] * 3, False),
-                ("skills", [training, "stats_speed_1", training], True),
+                ("skills", [training, skill, training], False),
+                ("skills", [skill] * 3, True),
+                ("skills", [other_skill] * 3, False),
                 ("job", [training, training, "basic_job"], True),
                 ("vacation", ["vacation", training, training], False),
                 ("vacation", ["vacation"] * 3, True)):

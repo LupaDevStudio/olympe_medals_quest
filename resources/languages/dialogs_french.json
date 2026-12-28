@@ -477,15 +477,35 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Mais d'abord, le bilan de ses trois mois d'entraînement. Regarde.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Tu vois les barres dorées ? Ce sont ses progrès. À chaque fois qu'elle en remplit dix, elle passe au rang supérieur : de F à E, puis D... et tout au bout, S, le rang des championnes. C'est loin, le S.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "[NAME_ATHLETE] pense qu'on ne progresse pas en répétant toujours la même chose, même pour [THE_NEW_SPORT]. Je voulais votre avis d'expert.",
+            "text": "[NAME_ATHLETE] pense qu'on finit par ne plus progresser en répétant toujours la même chose, même pour [THE_NEW_SPORT]. Je voulais votre avis d'expert.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Hum, elle a peut-être raison. Il faut aussi qu'elle progresse en [SKILL_NEW_SPORT], c'est essentiel pour ce sport. Entraîne-la à fond là-dessus pour qu'elle rattrape son retard, puis alterne les deux types d'entraînement. Tu me suis ?",
+            "text": "Hum, elle a peut-être raison. Il faut aussi qu'elle progresse en [SKILL_NEW_SPORT], c'est essentiel pour ce sport. Entraîne-la à fond là-dessus pendant trois mois pour qu'elle rattrape son retard, puis alterne les deux types d'entraînement. Tu me suis ?",
             "background": "sports_complex"
         },
         {
@@ -577,9 +597,22 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Et cela se voit, Madame la Présidente ! Regardez toutes ces barres dorées : ce sont ses progrès en trois mois !",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "olympe",
             "expression": "happy",
-            "text": "Oh, ne t'embête pas avec tous ces détails techniques, je suis sûre que tu fais un travail extraordinaire ! Après tout, tu as été choisi avec le plus grand soin !",
+            "text": "Oh, ne m'embêtez pas avec tous ces détails techniques ! Phil, je suis sûre que tu fais un travail extraordinaire ! Après tout, tu as été choisi avec le plus grand soin !",
             "background": "sports_complex"
         },
         {

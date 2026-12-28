@@ -1775,6 +1775,32 @@ class TestPlannings(unittest.TestCase):
                         progress=game.get_lobbying_progress(sport_id=sports[-1]))
                 self.assertIn(sports[-1], game.unlocked_sports)
 
+    def test_progress_of_the_first_athlete(self):
+        game = prepare_game(number_athletes=2, year=3)
+        self.assertEqual(game.get_first_athlete_progress(), {})
+        athlete = game.team[0]
+        game.first_athlete_id = athlete.id
+        sport_id, stat = game.first_sport, SPORTS[game.first_sport].stats[0]
+        for skill_id, activity_id, skills in (
+                (sport_id, f"sports_1_{sport_id}_training_1", athlete.sports),
+                (stat, f"stats_{stat}_1", athlete.stats)):
+            skills[skill_id]["points"] = points = 5
+            athlete.current_planning = [activity_id] * 3
+            game.go_to_next_trimester()
+            game = Game(game.export_dict())
+            athlete = game.get_first_athlete()
+            progress = game.get_first_athlete_progress()
+            # The training of a sport also improves its skills
+            self.assertIn(skill_id, progress)
+            self.assertEqual(
+                points + progress[skill_id], athlete.get_skills()[skill_id]["points"])
+            # The progress is visible
+            self.assertGreaterEqual(progress[skill_id], 1)
+
+        # The dialogs only talk about the progress of the athlete who is there
+        game.team.pop(0)
+        self.assertEqual(game.get_first_athlete_progress(), {})
+
     def test_achievements_are_not_in_the_report(self):
         game = prepare_game()
         game.trimester_report = [{"code": "achievement", "parameters": {"ACHIEVEMENT": "money"}}]
