@@ -748,14 +748,12 @@ class TestStory(unittest.TestCase):
     def test_narcisse_introduces_the_study_of_the_rivals(self):
         game = prepare_game(year=8)
         game.seen_dialogs = []
-        for trimester, is_expected in ((2, False), (3, True)):
-            game.trimester = trimester
+        # Not during the second FIGHT, where the form has already been filled in
+        for year, trimester, is_expected in ((8, 3, False), (12, 2, False), (12, 3, True)):
+            game.year, game.trimester = year, trimester
+            game.notifications_list = []
             update_notifications(GAME=game)
             self.assertEqual("narcisse_scouting" in game.notifications_list, is_expected)
-        # Just after the scene with Hesperia
-        self.assertLess(
-            game.notifications_list.index("hector_hesperia"),
-            game.notifications_list.index("narcisse_scouting"))
 
     def test_secret_room_disappoints_ariane(self):
         game = prepare_game(year=15)
