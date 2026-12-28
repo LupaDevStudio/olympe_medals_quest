@@ -139,7 +139,7 @@ class SaveScreen(OlympeScreen):
             information=information,
             number_athletes_label=number_athletes_label,
             money=game.money,
-            characters_list=game.unlocked_characters
+            characters_list=game.allies
         )
 
         save_layout.add_widget(save_card)

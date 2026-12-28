@@ -2001,6 +2001,13 @@ class TestNavigation(unittest.TestCase):
             list(get_navigation_menus(GAME=game)),
             ["game", "team", "sports_complex", "sports_menu"])
 
+    def test_rivals_are_not_allies(self):
+        game = prepare_game()
+        allies = list(game.allies)
+        finish_dialog(GAME=game, dialog_code="hector_hesperia")
+        self.assertIn("midas", game.unlocked_characters)
+        self.assertEqual(game.allies, allies)
+
     def test_characters_before_the_planning(self):
         # The first time that the money is missing, Hector explains what to do
         game = prepare_game(number_athletes=1, year=3)

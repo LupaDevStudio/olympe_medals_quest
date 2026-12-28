@@ -216,6 +216,8 @@ FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
 # Points lost in all the skills except the charm, for each trimester of absence
 POINTS_LOST_INJURY = 3
+# Characters met during the story, but who work for the rivals
+CHARACTERS_HESPERIA = ("midas", "daphne")
 
 DEFAULT_HEALTH_DICT = {
     "is_hurt": False,
@@ -2187,6 +2189,15 @@ class Game():
                 if athlete.id == athlete_id:
                     return athlete
         return None
+
+    @property
+    def allies(self) -> list[str]:
+        """
+        Get the characters met who work for Elysia.
+        """
+        return [
+            character_id for character_id in self.unlocked_characters
+            if character_id not in CHARACTERS_HESPERIA]
 
     def get_first_athlete(self) -> Athlete | None:
         """
