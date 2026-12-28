@@ -63,7 +63,7 @@ from tools.dilemmas import (
     add_talented_recruit,
     begin_dilemma,
     check_dilemma_conditions,
-    get_choice_consequences,
+    get_choice_help,
     get_choice_label,
     get_dilemma_dialog,
     get_probability_dilemma,
@@ -671,9 +671,15 @@ class TestDilemmas(unittest.TestCase):
                     game = prepare_game()
                     game.team[0].gender = "male"
                     begin_dilemma(GAME=game, dilemma_id=dilemma_id)
-                    self.assertNotEqual(get_choice_consequences(GAME=game, choice=choice), "")
+                    # Only the price is known before the decision, but everything is told after
+                    help_text = get_choice_help(GAME=game, choice=choice)
+                    is_paid = "probability" not in choice and \
+                        choice["effects"].get("money", 0) < 0
+                    self.assertEqual(help_text.startswith(
+                        TEXT.dilemmas["price"].split("@")[0]) and help_text != "", is_paid)
                     dialog_code, text = solve_dilemma(GAME=game, choice_index=index)
                     self.assertIn(dialog_code, DIALOGS_DICT["french"])
+                    self.assertNotEqual(text, "")
                     self.assertNotIn("[", text)
                     self.assertNotIn("@", text)
                     self.assertEqual(game.dilemma, {})

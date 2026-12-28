@@ -1618,6 +1618,8 @@
                 "Decline the invitation"
             ]
         },
+        "price": "Price: $@",
+        "price_too_high": "Price: $@ (not enough money)",
         "choose": "What do you decide?",
         "hector_sock": {
             "choices": [

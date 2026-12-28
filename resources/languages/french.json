@@ -1618,6 +1618,8 @@
                 "Décliner l'invitation"
             ]
         },
+        "price": "Prix : @ $",
+        "price_too_high": "Prix : @ $ (pas assez d'argent)",
         "choose": "Que décidez-vous ?",
         "hector_sock": {
             "choices": [

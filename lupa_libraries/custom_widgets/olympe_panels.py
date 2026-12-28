@@ -147,7 +147,7 @@ class AchievementCard(BoxLayout):
 
 class ChoiceCard(StackCard):
     """
-    Possible answer to a question, with its consequences.
+    Possible answer to a question, with an optional explanation.
     """
 
     title = StringProperty()

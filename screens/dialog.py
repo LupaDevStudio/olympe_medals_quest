@@ -56,7 +56,7 @@ from tools.data_structures import (
 from tools.dilemmas import (
     DILEMMAS_DICT,
     can_afford_choice,
-    get_choice_consequences,
+    get_choice_help,
     get_choice_label,
     solve_dilemma
 )
@@ -210,14 +210,14 @@ class DialogScreen(OlympeScreen):
 
     def open_dilemma_popup(self) -> None:
         """
-        Display the choices of the dilemma, with their consequences.
+        Display the choices of the dilemma, whose consequences are revealed later.
         """
         self.selected_choice = None
         self.choice_cards = [
             ChoiceCard(
                 font_ratio=self.font_ratio,
                 title=get_choice_label(GAME=self.GAME, choice_index=index),
-                subtitle=get_choice_consequences(GAME=self.GAME, choice=choice),
+                subtitle=get_choice_help(GAME=self.GAME, choice=choice),
                 is_disabled=not can_afford_choice(GAME=self.GAME, choice=choice),
                 release_function=partial(self.select_choice, index))
             for index, choice in enumerate(DILEMMAS_DICT[self.GAME.dilemma["id"]]["choices"])]
@@ -225,7 +225,7 @@ class DialogScreen(OlympeScreen):
         self.dilemma_popup = self.create_content_popup(
             title=TEXT.dilemmas["choose"],
             list_widgets=self.choice_cards,
-            popup_height=0.6,
+            popup_height=0.45,
             cancel_button_text=TEXT.general["later"],
             cancel_function=partial(self.go_to_next_screen, "game"),
             confirm_button_text=TEXT.general["validate"],
