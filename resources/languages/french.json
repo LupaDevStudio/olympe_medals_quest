@@ -997,7 +997,7 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nLes compétitions ont toutes lieu au troisième trimestre, sauf l'année du FIGHT. Les athlètes que vous n'inscrivez pas suivent leur planning habituel. Pensez à reposer les autres juste avant !\n\nUn seul athlète par saison peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nUne compétition est toujours moins difficile que le FIGHT dans le même sport. Mais plus le niveau du sport est élevé, plus les rivaux sont forts.\n\nAvant l'inscription, vous voyez les chances de votre athlète et le nom de son principal rival.\n\nChaque fois que vous gagnez une compétition, vos adversaires y seront un peu plus forts la fois suivante. Si vous cessez de la gagner, leur niveau redescend peu à peu."
+            "text": "Chaque année, au troisième trimestre, inscrivez vos athlètes à des compétitions depuis leur emploi du temps pour gagner de l'argent et de la réputation. Il n'y en a pas l'année du FIGHT.\n\nChaque compétition n'accepte qu'un seul de vos athlètes, qui s'y consacre tout le trimestre. Seul le podium est récompensé."
         },
         "illness": {
             "title": "Maladies",

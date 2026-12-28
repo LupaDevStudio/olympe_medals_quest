@@ -997,7 +997,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nThe competitions all take place in the third quarter, except in the year of the FIGHT. The athletes you do not enter follow their usual planning. Remember to rest the others just before!\n\nOnly one athlete per season can represent Elysia in each competition. Only the podium is rewarded.\n\nA competition is always less difficult than the FIGHT in the same sport. But the higher the level of the sport, the stronger the rivals.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
+            "text": "Every year, in the third quarter, register your athletes for competitions from their schedule to earn money and reputation. There are none in the year of the FIGHT.\n\nEach competition only accepts one of your athletes, who devotes the whole quarter to it. Only the podium is rewarded."
         },
         "illness": {
             "title": "Illnesses",
