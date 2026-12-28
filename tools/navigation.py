@@ -14,6 +14,7 @@ from tools.constants import (
     TEXT
 )
 from tools.data_structures import (
+    ACTIVITIES,
     MIN_FATIGUE_TIRED_PORTRAIT,
     ROOMS_EVOLUTION_DICT,
     SPORTS_COMPLEX_EVOLUTION_DICT,
@@ -171,6 +172,12 @@ def get_tasks(GAME: Game) -> list[dict]:
         for athlete in GAME.team)
     if number_tired > 0 and not is_fight:
         add_task("tired", "planification", number_tired, is_urgent=True)
+
+    # The competitions only take place once a year
+    if GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
+            ACTIVITIES[athlete.current_planning[0]].category == "competition"
+            for athlete in GAME.team):
+        add_task("season", "planification", is_urgent=True)
 
     number_hurt = sum(athlete.is_hurt for athlete in GAME.team)
     if number_hurt > 0:

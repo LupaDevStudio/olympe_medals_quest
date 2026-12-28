@@ -42,7 +42,7 @@ from tools.data_structures import (
     ACTIVITIES,
     EVENTS_DICT,
     REWARD_FIGHT,
-    REWARD_FIGHT,
+    TRIMESTER_COMPETITIONS,
     SPORTS,
     WEIGHT_SPORT_PERFORMANCE,
     WEIGHT_STATS_PERFORMANCE,
@@ -85,6 +85,7 @@ from tools.goals import (
     sign_contract,
     update_contracts,
     update_objectives,
+    update_podium_goals,
     is_goal_available
 )
 from tools.navigation import (
@@ -921,7 +922,8 @@ class TestPlannings(unittest.TestCase):
 
     def test_one_athlete_per_competition(self):
         rd.seed(10)
-        game = prepare_game()
+        game = prepare_game(year=9)
+        game.trimester = TRIMESTER_COMPETITIONS
         competition_id = next(
             activity.id for activity in get_available_activities(GAME=game, athlete=game.team[0])
             if activity.category == "competition")
@@ -941,12 +943,68 @@ class TestPlannings(unittest.TestCase):
 
     def prepare_competition(self) -> tuple[Game, Athlete, CompetitionActivity]:
         rd.seed(11)
-        game = prepare_game()
+        game = prepare_game(year=9)
+        game.trimester = TRIMESTER_COMPETITIONS
         athlete = game.team[0]
         activity = next(
             activity for activity in get_available_activities(GAME=game, athlete=athlete)
             if activity.category == "competition")
         return game, athlete, activity
+
+    def test_season_of_the_competitions(self):
+        game, athlete, activity = self.prepare_competition()
+        seasons = []
+        for year in range(8, 13):
+            for trimester in range(1, 5):
+                game.year, game.trimester = year, trimester
+                is_available = activity in get_available_activities(GAME=game, athlete=athlete)
+                self.assertEqual(is_available, game.is_competition_season())
+                self.assertEqual(
+                    game.get_number_trimesters_before_competitions() == 0, is_available)
+                if is_available:
+                    seasons.append((year, trimester))
+                # Coherence between the two ways of counting
+                duration = game.get_number_trimesters_for_seasons(number_seasons=1)
+                self.assertEqual(
+                    duration, game.get_number_trimesters_before_competitions() + 1)
+                self.assertEqual(
+                    game.get_number_competition_seasons(number_trimesters=duration), 1)
+                self.assertEqual(
+                    game.get_number_competition_seasons(number_trimesters=16), 3)
+        self.assertEqual(seasons, [(9, 3), (10, 3), (11, 3)])
+
+        # The athletes who are not registered follow their planning, and nobody stays registered
+        game.year, game.trimester = 9, 3
+        game.team[1].current_planning = ["basic_job"] * 3
+        athlete.current_planning = [activity.id] * 3
+        self.assertNotIn("season", [task["id"] for task in get_tasks(GAME=game)])
+        game.go_to_next_trimester()
+        self.assertIn("basic_job", game.first_performers)
+        self.assertIn(activity.id, game.first_performers)
+        self.assertNotEqual(ACTIVITIES[athlete.current_planning[0]].category, "competition")
+
+    def test_goals_about_podiums_stay_possible(self):
+        rd.seed(3)
+        for year in range(8, 13):
+            for trimester in range(1, 5):
+                game = prepare_game(year=year)
+                game.trimester = trimester
+                old_goal = {"type": "podiums", "target": 9, "baseline": 0, "done": False}
+                game.contracts = [
+                    {**old_goal, "sponsor": "mcduck", "deadline": game.date + 2, "bonus": 1,
+                     "penalty": 1, "advance": 1}]
+                game.objectives = [dict(old_goal)]
+                game.sponsor_offers = [{**old_goal, "duration": 5}]
+                game.counters = {}
+                update_podium_goals(GAME=game)
+                contract, offer = game.contracts[0], game.sponsor_offers[0]
+                for goal, duration in (
+                        (contract, contract["deadline"] - game.date), (offer, offer["duration"])):
+                    seasons = game.get_number_competition_seasons(number_trimesters=duration)
+                    self.assertGreaterEqual(seasons, 1)
+                    # One podium for each athlete and each season at most
+                    self.assertLessEqual(goal["target"], seasons * game.number_athletes)
+                self.assertLess(game.objectives[0]["target"], 9)
 
     def test_chances_in_a_competition(self):
         game, athlete, activity = self.prepare_competition()
@@ -1010,9 +1068,9 @@ class TestPlannings(unittest.TestCase):
 
     def test_titles_are_defended_then_forgotten(self):
         game, athlete, activity = self.prepare_competition()
-        athlete.sports[activity.sport_id]["points"] = 25
+        athlete.sports[activity.sport_id]["points"] = 30
         for stat in athlete.stats:
-            athlete.stats[stat]["points"] = 25
+            athlete.stats[stat]["points"] = 30
         chances = estimate_competition(GAME=game, activity=activity, athlete=athlete)
         self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
         for _ in range(12):
@@ -1020,6 +1078,9 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES)
         self.assertLess(
             estimate_competition(GAME=game, activity=activity, athlete=athlete)[1], chances[1])
+        # The title is kept until the next competition, then slowly forgotten
+        game.year += 2
+        self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES)
         game.year += 1
         self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES - 1)
         game.year += 20

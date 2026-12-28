@@ -45,7 +45,7 @@ from tools.data_structures import (
     EVENTS_DICT,
     FACTOR_RIVALS_DIFFICULTY,
     FACTOR_RIVALS_ENDLESS,
-    FACTOR_RIVALS_FIRST_EDITION,
+    FACTORS_RIVALS_FIRST_EDITIONS,
     LEVELS_RIVALS_FIGHT,
     MAX_RIVALS_MALUS,
     MAX_XP,
@@ -63,7 +63,8 @@ from tools.goals import (
     begin_sponsors,
     get_goal_text,
     update_contracts,
-    update_objectives
+    update_objectives,
+    update_podium_goals
 )
 from tools.path import (
     PATH_COUNTRIES,
@@ -898,8 +899,7 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     level *= GAME.get_prestige_factor(sport_id=sport_id)
     if GAME.ending != "":
         level *= 1 + FACTOR_RIVALS_ENDLESS * (GAME.current_edition - GAME.ending_edition)
-    if GAME.current_edition == 1:
-        level *= FACTOR_RIVALS_FIRST_EDITION
+    level *= FACTORS_RIVALS_FIRST_EDITIONS.get(GAME.current_edition, 1)
 
     points = clamp(level * MAX_XP, max_value=MAX_XP)
     stats = copy.deepcopy(DEFAULT_STATS_DICT)
@@ -1524,6 +1524,7 @@ def launch_new_phase(GAME: Game, is_fight: bool = False) -> str:
         raise_salaries(GAME=GAME)
 
     # Update the missions of Olympe and the contracts of the sponsors
+    update_podium_goals(GAME=GAME)
     update_objectives(GAME=GAME)
     update_contracts(GAME=GAME)
 

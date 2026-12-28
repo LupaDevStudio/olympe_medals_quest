@@ -89,29 +89,31 @@ REWARD_FIGHT = {
 # Rewards for each type of competition, category of sport and position
 REWARD_COMPETITION = {
     "national": {
-        1: {1: 13000, 2: 9000, 3: 6000},
-        3: {1: 110000, 2: 74000, 3: 51000}
+        1: {1: 21000, 2: 15000, 3: 10000},
+        3: {1: 180000, 2: 120000, 3: 80000}
     },
     "continental": {
-        1: {1: 25000, 2: 17000, 3: 11000},
-        2: {1: 85000, 2: 57000, 3: 38000},
-        3: {1: 180000, 2: 122000, 3: 86000}
+        1: {1: 40000, 2: 28000, 3: 18000},
+        2: {1: 140000, 2: 95000, 3: 65000},
+        3: {1: 295000, 2: 200000, 3: 140000}
     },
     "world": {
-        1: {1: 40000, 2: 28000, 3: 20000},
-        2: {1: 140000, 2: 93000, 3: 65000},
-        3: {1: 280000, 2: 196000, 3: 140000}
+        1: {1: 60000, 2: 45000, 3: 32000},
+        2: {1: 225000, 2: 150000, 3: 105000},
+        3: {1: 455000, 2: 320000, 3: 225000}
     }
 }
+# All the competitions take place at the same time, except during the years of the FIGHT
+TRIMESTER_COMPETITIONS = 3
 
 ### Rivals ###
 
 NUMBER_RIVALS = 9
 # Minimum and maximum levels, between 0 and 1, of the rivals of the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
-    1: (0.2, 0.62),
-    2: (0.32, 0.68),
-    3: (0.45, 0.74)
+    1: (0.2, 0.78),
+    2: (0.32, 0.85),
+    3: (0.45, 0.9)
 }
 # Level of the rivals in the competitions, compared to the FIGHT for the same category of sport. The
 # strongest rivals, with the ratios below, have to stay weaker than the winner of the FIGHT
@@ -127,15 +129,17 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
 # Number of trimesters without any victory to forget one of them
-TIME_TITLE_FORGOTTEN = 4
+# There is not any competition during the year of the FIGHT, so the title is kept for two years
+TIME_TITLE_FORGOTTEN = 9
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
     # The athletes of the user are already weaker in this mode
     "difficult": 0.97
 }
-# The other countries discover the first sport during the first edition
-FACTOR_RIVALS_FIRST_EDITION = 0.7
+# The other countries discover the first sport during the first edition, and the team of the user is
+# still very small during the second one
+FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.8}
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
 # Reinforcement of the rivals for the best medal of the user in the same sport during each of the
@@ -2575,15 +2579,18 @@ class Game():
 
     def clean_plannings(self) -> None:
         """
-        Replace the activities that can not be performed, or the competitions already taken.
+        Replace the activities that can not be performed, and the competitions that are already
+        taken or finished.
         """
         set_competitions = set()
         for athlete in self.team:
             athlete.clean_planning()
             activity_id = athlete.current_planning[0]
-            if activity_id in set_competitions:
+            if ACTIVITIES[activity_id].category != "competition":
+                continue
+            if activity_id in set_competitions or not self.is_competition_season():
                 athlete.current_planning = athlete.generate_default_planning()
-            elif ACTIVITIES[activity_id].category == "competition":
+            else:
                 set_competitions.add(activity_id)
 
     def get_competition(self, activity_id: str) -> dict:
@@ -2633,6 +2640,15 @@ class Game():
         return ACTIVITIES[activity_id].category == "competition" and any(
             other.current_planning[0] == activity_id for other in self.team
             if other.id != athlete.id)
+
+    def is_activity_open(self, activity_id: str, athlete: Athlete) -> bool:
+        """
+        Check that an activity is not a competition out of season or with another athlete.
+        """
+        if ACTIVITIES[activity_id].category != "competition":
+            return True
+        return self.is_competition_season() and \
+            not self.is_competition_taken(activity_id=activity_id, athlete=athlete)
 
     def update_health_athletes(self) -> None:
         """
@@ -2719,6 +2735,46 @@ class Game():
         """
         number_trimesters = -self.year % NB_YEARS_BETWEEN_EDITION * 4 + 3 - self.trimester
         return number_trimesters % (NB_YEARS_BETWEEN_EDITION * 4)
+
+    def are_competitions_unlocked(self) -> bool:
+        return any("competition_" in activity_id for activity_id in self.unlocked_activities)
+
+    def is_competition_season(self) -> bool:
+        """
+        Check whether the competitions take place during the current trimester.
+        """
+        return self.trimester == TRIMESTER_COMPETITIONS and \
+            self.year % NB_YEARS_BETWEEN_EDITION != 0
+
+    def get_number_trimesters_before_competitions(self) -> int:
+        """
+        Compute the number of trimesters before the next competitions, 0 if they take place now.
+        """
+        number_trimesters = (TRIMESTER_COMPETITIONS - self.trimester) % 4
+        year = self.year + (self.trimester > TRIMESTER_COMPETITIONS)
+        if year % NB_YEARS_BETWEEN_EDITION == 0:
+            number_trimesters += 4
+        return number_trimesters
+
+    def get_number_competition_seasons(self, number_trimesters: int) -> int:
+        """
+        Count the seasons of competitions during the next trimesters, the current one included.
+        """
+        first_season = self.date - self.trimester + TRIMESTER_COMPETITIONS
+        return sum(
+            self.date <= date < self.date + number_trimesters and
+            (date // 4) % NB_YEARS_BETWEEN_EDITION != 0
+            for date in range(first_season, self.date + number_trimesters, 4))
+
+    def get_number_trimesters_for_seasons(self, number_seasons: int) -> int:
+        """
+        Compute the number of trimesters needed to finish several seasons of competitions.
+        """
+        number_trimesters = 1
+        while self.get_number_competition_seasons(
+                number_trimesters=number_trimesters) < number_seasons:
+            number_trimesters += 1
+        return number_trimesters
 
     def get_main_action(self) -> str:
 

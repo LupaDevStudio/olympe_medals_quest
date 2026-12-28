@@ -1812,7 +1812,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Registration costs much less than for the FIGHT, and the winnings go up to 40,000 dollars! You should enter [NAME_ATHLETE]! And if we lose, nobody will be watching. It's wonderful!",
+            "text": "They take place every summer, except in the year of the FIGHT. Registration costs much less, and the winnings go up to 60,000 dollars! You should enter [NAME_ATHLETE]! And if we lose, nobody will be watching. It's wonderful!",
             "background": "sports_complex"
         }
     ],

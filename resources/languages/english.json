@@ -117,6 +117,11 @@
         "talk_subtitle": "Someone would like to see you",
         "talk_number": "@ conversations are waiting for you",
         "solve_dilemma": "Make a decision",
+        "season_now": "It's the competition season!",
+        "season_next_trimester": "Competitions next quarter",
+        "season_in": "Competitions in @ quarters",
+        "todo_season": "Competition season",
+        "todo_season_help": "Enter your athletes in their planning",
         "todo": "To do",
         "resume_fight": "Resume the FIGHT",
         "todo_dilemma": "@ is waiting for your answer",
@@ -872,7 +877,7 @@
     "activity_categories": {
         "competition": {
             "name": "Competitions",
-            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. Useful to earn a bit of money and reputation, provided you win."
+            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. They take place once a year, in the third quarter, except in the year of the FIGHT. Useful to earn a bit of money and reputation, provided you win."
         },
         "break": {
             "name": "Rest",
@@ -962,7 +967,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nOnly one athlete per quarter can represent Elysia in each competition. Only the podium is rewarded.\n\nA competition is always less difficult than the FIGHT in the same sport. But the higher the level of the sport, the stronger the rivals.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
+            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nThe competitions all take place in the third quarter, except in the year of the FIGHT. The athletes you do not enter follow their usual planning. Remember to rest the others just before!\n\nOnly one athlete per season can represent Elysia in each competition. Only the podium is rewarded.\n\nA competition is always less difficult than the FIGHT in the same sport. But the higher the level of the sport, the stronger the rivals.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
         },
         "illness": {
             "title": "Illnesses",

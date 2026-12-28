@@ -89,8 +89,8 @@ class TestContent(unittest.TestCase):
 
     def test_ranks_and_rewards_written_in_the_texts(self):
         words = {"french": "rang", "english": "rank"}
-        dialogs = {"french": "40 000 dollars", "english": "40,000 dollars"}
-        self.assertEqual(max(REWARD_COMPETITION["world"][1].values()), 40000)
+        dialogs = {"french": "60 000 dollars", "english": "60,000 dollars"}
+        self.assertEqual(max(REWARD_COMPETITION["world"][1].values()), 60000)
         for language, word in words.items():
             activities = load_json_file(PATH_LANGUAGE + language + ".json")["activities"]
             for level in range(1, 5):
