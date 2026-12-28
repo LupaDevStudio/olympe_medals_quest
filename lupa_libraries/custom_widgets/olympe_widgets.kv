@@ -899,10 +899,11 @@
         text: root.title_card
         font_name: PATH_TITLE_FONT
         font_size: fit_text(self.text, self.font_name, FONTS_SIZES.subtitle*root.font_ratio, self.width, self.height)[0]
-        size_hint: (None, 0.45)
+        # Two lines are possible, next to the price
+        size_hint: (None, 0.58)
         x: image.right + MARGIN*root.font_ratio
-        width: arrow.x - self.x - 8*root.font_ratio
-        pos_hint: {"top": 0.95}
+        width: (arrow.x if root.is_owned else price.x) - self.x - 8*root.font_ratio
+        pos_hint: {"top": 0.97}
         text_size: self.size
         halign: "left"
         valign: "middle"
@@ -912,10 +913,10 @@
         font_name: PATH_TEXT_FONT
         font_size: FONTS_SIZES.label*root.font_ratio
         color: COLORS.gray_text
-        size_hint: (None, 0.4)
+        size_hint: (None, 0.3)
         x: title.x
         width: (arrow.x if root.is_owned else price.x) - self.x
-        pos_hint: {"y": 0.1}
+        pos_hint: {"y": 0.08}
         text_size: self.size
         halign: "left"
         valign: "middle"
@@ -929,9 +930,9 @@
         font_ratio: root.font_ratio
         font_size: FONTS_SIZES.label
         size_hint: (None, 0.4)
-        width: 0.26*root.width
+        width: 0.22*root.width
         x: arrow.x - self.width - 10*root.font_ratio
-        pos_hint: {"y": 0.1}
+        pos_hint: {"center_y": 0.5}
 
     IconPressedButton:
         id: arrow
