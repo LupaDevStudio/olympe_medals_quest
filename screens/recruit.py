@@ -43,7 +43,6 @@ from tools.path import (
     PATH_TEXT_FONT
 )
 from tools.sorting import (
-    MIN_ATHLETES_TO_SORT,
     filter_athletes,
     get_sports_of_athletes,
     sort_athletes
@@ -72,6 +71,8 @@ from tools.data_structures import (
 
 # Size of the icons of the sports
 FILTER_SIZE = 42
+# The sorts and the filters must not disappear as soon as the user recruits a few athletes
+MIN_RECRUITS_TO_SORT = 2
 
 #############
 ### Class ###
@@ -120,7 +121,7 @@ class RecruitScreen(OlympeScreen):
         """
         list_athletes = self.GAME.recrutable_athletes
         list_sports = get_sports_of_athletes(list_athletes=list_athletes)
-        self.can_sort = len(list_athletes) >= MIN_ATHLETES_TO_SORT
+        self.can_sort = len(list_athletes) >= MIN_RECRUITS_TO_SORT
         if not self.can_sort or self.sport_filter not in list_sports:
             self.sport_filter = ""
 

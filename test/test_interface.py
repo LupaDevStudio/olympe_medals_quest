@@ -45,6 +45,7 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
@@ -53,7 +54,7 @@ from tools.constants import (
 )
 from tools.data_structures import SPORTS
 from tools.graphics import COLORS
-from tools.olympe import get_report_text
+from tools.olympe import generate_athlete, get_report_text
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
 #################
@@ -183,6 +184,19 @@ class TestTexts(unittest.TestCase):
                 game.seen_dialogs.append(dialog_id)
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
+    def test_filters_of_the_recruits_do_not_disappear(self):
+        game = prepare_game(year=8)
+        athletes = [generate_athlete(GAME=game) for _ in range(4)]
+        layout = mock.Mock()
+        screen = mock.Mock(GAME=game, sport_filter="", font_ratio=1)
+        screen.ids.filters_layout = layout
+        for number_athletes in range(5):
+            with self.subTest(number_athletes=number_athletes):
+                game.recrutable_athletes = athletes[:number_athletes]
+                with mock.patch("screens.recruit.IconOption"):
+                    RecruitScreen.update_filters(screen)
+                self.assertEqual(screen.can_sort, number_athletes >= 2)
 
     def test_rooms_already_bought_are_displayed(self):
         game = prepare_game(year=8)
