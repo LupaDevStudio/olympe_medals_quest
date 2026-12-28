@@ -22,6 +22,7 @@ from kivy.uix.image import Image
 
 from lupa_libraries import (
     AutoLabel,
+    CompetitionAnimation,
     GoalRow,
     OlympeScreen,
     RowLayout,
@@ -32,6 +33,7 @@ from tools.path import (
     PATH_CHARACTERS_IMAGES,
     PATH_ICONS,
     PATH_BACKGROUNDS,
+    PATH_FLAGS_IMAGES,
     PATH_TITLE_FONT
 )
 from tools.constants import (
@@ -40,6 +42,14 @@ from tools.constants import (
     SCREEN_MONEY_RIGHT,
     SCREEN_TITLE_YEAR,
     USER_DATA
+)
+from tools.competitions import (
+    get_competition_ranking,
+    get_displayed_ranking
+)
+from tools.data_structures import (
+    ACTIVITIES,
+    SPORTS
 )
 from tools.dilemmas import (
     get_dilemma_athlete_name,
@@ -66,7 +76,10 @@ from tools.navigation import (
     must_choose_sport
 )
 from tools.olympe import (
+    delete_portrait,
+    format_money,
     generate_and_add_first_athlete,
+    get_activity_name_or_description,
     get_events_dict,
     get_report_text
 )
@@ -211,8 +224,8 @@ class GameScreen(OlympeScreen):
 
     def display_pending_popups(self) -> None:
         """
-        Open one after the other the effects of the last decision, the report of the last
-        trimester and the new tutorials.
+        Open one after the other the effects of the last decision, the results of the
+        competitions, the report of the last trimester and the new tutorials.
 
         The report waits for the dialogs which would lose their surprise.
         """
@@ -225,6 +238,9 @@ class GameScreen(OlympeScreen):
                 title=TEXT.dilemmas["title"],
                 text=text,
                 confirm_function=self.display_pending_popups)
+            return
+        if self.GAME.competition_results != [] and not is_report_delayed:
+            self.open_competition_animation()
             return
         if self.GAME.trimester_report != [] and not is_report_delayed:
             text = get_report_text(GAME=self.GAME)
@@ -243,6 +259,69 @@ class GameScreen(OlympeScreen):
         else:
             return
         USER_DATA.save_changes()
+
+    def open_competition_animation(self) -> None:
+        """
+        Reveal the results of the next competition, the most prestigious one being the last.
+        """
+        my_text = TEXT.competitions
+        results = self.GAME.competition_results
+        results.sort(key=lambda result: list(ACTIVITIES).index(result["activity_id"]))
+        result = results.pop(0)
+        ranking = get_competition_ranking(GAME=self.GAME, result=result)
+        if ranking is None:
+            self.display_pending_popups()
+            return
+
+        activity = ACTIVITIES[result["activity_id"]]
+        list_displayed = get_displayed_ranking(ranking=ranking, athlete_id=result["athlete_id"])
+        rivals = [
+            competitor["athlete"] for competitor in list_displayed
+            if competitor["athlete"].id != result["athlete_id"]]
+        is_national = activity.type_competition == "national"
+
+        def finish(is_skipped: bool = False) -> None:
+            # These rivals are not displayed anywhere else
+            for rival in rivals:
+                delete_portrait(athlete=rival)
+            if is_skipped:
+                self.GAME.competition_results = []
+            if self.GAME.competition_results == []:
+                music_mixer.play("game", loop=True)
+            self.display_pending_popups()
+
+        position_text = TEXT.get_position(position=result["position"])
+        text_id = "victory" if result["position"] == 1 else \
+            "podium" if result["money"] > 0 else "place"
+        competition_name, sport_name = get_activity_name_or_description(
+            full_activity_id=activity.id).split(" - ", maxsplit=1)
+        if not music_mixer.is_playing("fight"):
+            music_mixer.play("fight", loop=True)
+        CompetitionAnimation(
+            font_ratio=self.font_ratio,
+            title=competition_name,
+            subtitle=sport_name,
+            sport_id=activity.sport_id,
+            arena_image=SPORTS[activity.sport_id].arena_image,
+            list_competitors=[
+                {
+                    "name": competitor["athlete"].full_name,
+                    "flag": "" if is_national else
+                    PATH_FLAGS_IMAGES + competitor["athlete"].nationality + ".jpg",
+                    "get_image": competitor["athlete"].get_image,
+                    "points": competitor["points"],
+                    "position": competitor["position"],
+                    "position_text": TEXT.get_position(position=competitor["position"]),
+                    "is_ours": competitor["athlete"].id == result["athlete_id"]
+                } for competitor in list_displayed],
+            result_text=my_text[text_id].replace("@", position_text).replace(
+                "€", format_money(result["money"])),
+            is_podium=result["money"] > 0,
+            hint_text=TEXT.general["touch_to_continue"],
+            skip_text=my_text["skip"] if results != [] else "",
+            on_finish=finish,
+            on_skip=partial(finish, is_skipped=True)
+        ).open()
 
     def on_enter(self, *args):
         super().on_enter(*args)

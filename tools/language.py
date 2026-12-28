@@ -133,6 +133,13 @@ class Text():
         months = self.general["short_months" if is_short else "months"]
         return months[3 * (trimester - 1):3 * trimester]
 
+    def get_position(self, position: int) -> str:
+        """
+        Get the text of a position in a ranking, starting from 1.
+        """
+        list_texts = self.competition_event["positions"]
+        return list_texts[min(position, len(list_texts)) - 1].replace("@", str(position))
+
     def format_number(self, number: int) -> str:
         """
         Separate the thousands of a number according to the language.

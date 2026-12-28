@@ -217,10 +217,6 @@ class CompetitionEventScreen(OlympeScreen):
             return my_text["tired"], COLORS.gold
         return my_text["fresh"], COLORS.green_gain
 
-    def get_position_text(self, position: int) -> str:
-        list_texts = TEXT.competition_event["positions"]
-        return list_texts[min(position, len(list_texts)) - 1].replace("@", str(position))
-
     def create_tactic_card(self, athlete: Athlete, position: int) -> StackCard:
         """
         Create the card to choose the tactic of an athlete for the next round.
@@ -243,7 +239,7 @@ class CompetitionEventScreen(OlympeScreen):
             pos_hint={"center_y": 0.5}))
         has_begun = self.GAME.fight_state[self.sport_id]["rounds"] != []
         header.add_widget(AutoLabel(
-            text=f"{self.get_position_text(position=position)}\n{state_text}"
+            text=f"{TEXT.get_position(position=position)}\n{state_text}"
             if has_begun else state_text,
             font_ratio=self.font_ratio,
             size_hint=(0.45, None),

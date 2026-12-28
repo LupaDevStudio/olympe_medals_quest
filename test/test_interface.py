@@ -25,7 +25,7 @@ from kivy.uix.widget import Widget
 ### Local imports ###
 
 import test
-from lupa_libraries.custom_widgets import calendar_animation
+from lupa_libraries.custom_widgets import calendar_animation, competition_animation
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
@@ -216,6 +216,25 @@ class TestTexts(unittest.TestCase):
         game.buy_sports_complex(room_id="conference_room")
         details = SportsComplexScreen.get_info_from_owned_room(screen, "conference_room")
         self.assertEqual(len(details), 2)
+
+    def test_bars_of_a_competition_climb_until_their_points(self):
+        climb_duration = \
+            competition_animation.START_DURATION + competition_animation.CLIMB_DURATION
+        heights = [
+            competition_animation.get_climb_height(climb_duration * index / 100)
+            for index in range(101)]
+        self.assertEqual(heights, sorted(heights))
+        self.assertEqual((heights[0], heights[-1]), (0, 1))
+
+        # The final height and the points displayed during the climb use the same scale
+        animation = mock.Mock(min_points=412, max_points=718)
+        for points in (412, 500, 717, 718):
+            height = competition_animation.CompetitionAnimation.get_final_height(
+                animation, points)
+            self.assertLessEqual(height, 1)
+            self.assertAlmostEqual(
+                competition_animation.CompetitionAnimation.get_points(animation, height),
+                points, delta=1)
 
     def test_punctuation_stays_with_the_word(self):
         for frames in DIALOGS_DICT["french"].values():

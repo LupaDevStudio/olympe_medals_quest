@@ -302,7 +302,11 @@
     "competitions": {
         "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
-        "title": "Title to defend: rivals @% stronger"
+        "title": "Title to defend: rivals @% stronger",
+        "skip": "Skip all",
+        "victory": "Victory! +€ $",
+        "podium": "@ place! +€ $",
+        "place": "@ place, no reward"
     },
     "potential": {
         "name": "Physical potential: [POTENTIAL]%",

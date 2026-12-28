@@ -886,7 +886,7 @@ class CompetitionActivity(Activity):
             game.get_title_factor(activity_id=self.id)
         return min_level * factor, max_level * factor
 
-    def get_result(self, athlete: "Athlete", game: "Game") -> int:
+    def simulate(self, athlete: "Athlete", game: "Game") -> tuple[float, list[float]]:
         """
         Simulate the competition.
 
@@ -899,19 +899,28 @@ class CompetitionActivity(Activity):
 
         Returns
         -------
-        int
-            Final position of the athlete, starting from 1.
+        tuple[float, list[float]]
+            Performance of the athlete, and performances of the rivals, the last one being the
+            favourite.
         """
         min_level, max_level = self.get_rivals_levels(game=game)
         list_levels = [
             rd.uniform(min_level, max_level) for _ in range(NUMBER_RIVALS - 1)]
         list_levels.append(rd.uniform(max_level, max_level * RATIO_FAVOURITE))
         performance = athlete.compute_performance(sport_id=self.sport_id)
-        return 1 + sum(
-            min(level, MAX_LEVEL_RIVALS_COMPETITION) > performance for level in list_levels)
+        return performance, [
+            min(level, MAX_LEVEL_RIVALS_COMPETITION) for level in list_levels]
+
+    def get_result(self, athlete: "Athlete", game: "Game") -> int:
+        """
+        Get the final position of the athlete in a new simulation, starting from 1.
+        """
+        performance, list_levels = self.simulate(athlete=athlete, game=game)
+        return 1 + sum(level > performance for level in list_levels)
 
     def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
-        result = self.get_result(athlete=athlete, game=game)
+        performance, list_levels = self.simulate(athlete=athlete, game=game)
+        result = 1 + sum(level > performance for level in list_levels)
         super().apply_activity(athlete, game, activity_pos_in_planning)
 
         reward = REWARD_COMPETITION[self.type_competition][
@@ -937,6 +946,15 @@ class CompetitionActivity(Activity):
             SPORT=self.sport_id,
             POSITION=result,
             MONEY=reward)
+        # The results are revealed with an animation
+        game.competition_results.append({
+            "activity_id": self.id,
+            "athlete_id": athlete.id,
+            "performance": performance,
+            "rivals": list_levels,
+            "position": result,
+            "money": reward
+        })
 
 
 class SportsActivity(Activity):
@@ -1958,6 +1976,8 @@ class Game():
     experience_bonus: float
     # Events of the last trimester, waiting to be displayed
     trimester_report: list[dict]
+    # Competitions of the last trimester whose results have not been displayed yet
+    competition_results: list[dict]
     # Codes of the tutorials waiting to be displayed
     pending_tutorials: list[str]
     # Details of each notification, for example the athlete concerned
@@ -2099,6 +2119,7 @@ class Game():
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
         self.trimester_report = dict_to_load.get("trimester_report", [])
+        self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})
         self.dialogs_dates = dict_to_load.get("dialogs_dates", {})
@@ -2549,6 +2570,7 @@ class Game():
             Main action of the new trimester.
         """
         self.trimester_report = []
+        self.competition_results = []
         self.update_athletes_bonus()
 
         active_athletes = self.team
@@ -2972,6 +2994,7 @@ class Game():
             "number_fight_participants": self.number_fight_participants,
             "experience_bonus": self.experience_bonus,
             "trimester_report": self.trimester_report,
+            "competition_results": self.competition_results,
             "pending_tutorials": self.pending_tutorials,
             "notifications_data": self.notifications_data,
             "dialogs_dates": self.dialogs_dates,

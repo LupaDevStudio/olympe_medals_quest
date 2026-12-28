@@ -19,6 +19,8 @@ from collections.abc import Callable
 import test
 from tools.competitions import (
     estimate_competition,
+    get_competition_ranking,
+    get_displayed_ranking,
     get_competition_text,
     get_favourite
 )
@@ -1137,6 +1139,36 @@ class TestPlannings(unittest.TestCase):
                     # One podium for each athlete and each season at most
                     self.assertLessEqual(goal["target"], seasons * game.number_athletes)
                 self.assertLess(game.objectives[0]["target"], 9)
+
+    def test_results_of_a_competition_are_revealed(self):
+        game, athlete, activity = self.prepare_competition()
+        favourite = get_favourite(GAME=game, activity=activity)
+        for _ in range(30):
+            game.competition_results = []
+            game.trimester_report = []
+            activity.apply_activity(athlete=athlete, game=game)
+            result = Game(game.export_dict()).competition_results[0]
+            self.assertEqual(
+                result["position"], game.trimester_report[0]["parameters"]["POSITION"])
+
+            # The ranking is the same as the one of the report, without any tie
+            ranking = get_competition_ranking(GAME=game, result=result)
+            self.assertEqual(ranking[result["position"] - 1][0].id, athlete.id)
+            points = [value for _, value in ranking]
+            self.assertEqual(points, sorted(set(points), reverse=True))
+            names = [competitor.full_name for competitor, _ in ranking]
+            self.assertIn(favourite["name"], names)
+
+            # The podium and our athlete are always displayed
+            displayed = get_displayed_ranking(ranking=ranking, athlete_id=athlete.id)
+            self.assertEqual(len(displayed), 6)
+            self.assertLessEqual(
+                {1, 2, 3, result["position"]},
+                {competitor["position"] for competitor in displayed})
+
+        # Nothing is displayed if the athlete has left the team
+        game.team.remove(athlete)
+        self.assertIsNone(get_competition_ranking(GAME=game, result=result))
 
     def test_chances_in_a_competition(self):
         game, athlete, activity = self.prepare_competition()
