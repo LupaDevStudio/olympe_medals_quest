@@ -1702,7 +1702,8 @@
     "guides": {
         "talk_begin": "Phil ! Touche ce bouton quand tu es prêt à m'écouter. Et tu es prêt.",
         "training_begin": "Un nouveau trimestre commence. Voyons ce que notre athlète va faire de ses journées.",
-        "training_end": "J'ai déjà rempli son planning : de l'entraînement pendant trois mois. Tu n'as plus qu'à passer au trimestre suivant.",
+        "training_planning": "J'ai déjà rempli son planning : de l'entraînement pendant trois mois.",
+        "training_end": "Tu n'as plus qu'à passer au trimestre suivant.",
         "skills_begin": "Il est temps de varier l'entraînement ! Va dans la planification.",
         "schedule": "Ouvre son emploi du temps pour le modifier.",
         "skills_month": "Un mois sur deux, cela suffira. Change l'activité du deuxième mois.",

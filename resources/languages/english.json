@@ -1702,7 +1702,8 @@
     "guides": {
         "talk_begin": "Someone wants to talk to you! Touch this button to listen.",
         "training_begin": "A new quarter begins. Let's see how our athlete is going to spend her days.",
-        "training_end": "I have already filled in her schedule: three months of training. You only have to go to the next quarter.",
+        "training_planning": "I have already filled in her schedule: three months of training.",
+        "training_end": "You only have to go to the next quarter.",
         "skills_begin": "Time to vary the training! Go to the planning.",
         "schedule": "Open her schedule to change it.",
         "skills_month": "Every other month will be enough. Change the activity of the second month.",

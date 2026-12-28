@@ -51,6 +51,9 @@ SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
     "competition_inscriptions"]
 
+# Minimum duration in seconds of an explanation, which must not be closed by a double touch
+EXPLANATION_DURATION = 0.6
+
 #################
 ### Functions ###
 #################
@@ -93,6 +96,10 @@ class GuideManager:
         self.guide_id: str | None = None
         self.GAME = None
         self.last_scrolled_widget: Widget | None = None
+        # Explanation closed by touching the screen anywhere, contrary to the other steps
+        self.is_explanation = False
+        self.explanation_start = 0
+        self.is_planning_explained = False
 
     def start(self) -> None:
         Window.bind(on_touch_down=self.filter_touch)
@@ -108,10 +115,18 @@ class GuideManager:
         top_widget = Window.children[0] if Window.children else None
         if self.guide_id is not None and not getattr(top_widget, "_is_open", True):
             return True
+        if self.overlay.is_displayed and self.is_explanation:
+            if Clock.get_time() - self.explanation_start >= EXPLANATION_DURATION:
+                self.is_planning_explained = True
+                self.update()
+            return True
         return self.overlay.is_displayed and not self.overlay.is_allowed(x=touch.x, y=touch.y)
 
     def update(self, *_) -> None:
+        was_explanation, self.is_explanation = self.is_explanation, False
         widgets, message_id = self.get_step()
+        if self.is_explanation and not was_explanation:
+            self.explanation_start = Clock.get_time()
         holes = [box for box in map(get_box, widgets) if box is not None]
         if holes == []:
             self.overlay.hide()
@@ -119,7 +134,8 @@ class GuideManager:
         character_id = GUIDE_CHARACTERS.get(self.guide_id, "hector")
         self.overlay.show(
             holes=holes, message=TEXT.guides[message_id], character_id=character_id,
-            font_ratio=self.screen.font_ratio)
+            font_ratio=self.screen.font_ratio,
+            help_text=TEXT.general["touch_to_continue"] if self.is_explanation else "")
 
     ### State ###
 
@@ -129,6 +145,8 @@ class GuideManager:
         """
         GAME = SHARED_DATA.GAME
         previous_guide_id = self.guide_id if GAME is self.GAME else None
+        if GAME is not self.GAME:
+            self.is_planning_explained = False
         self.GAME = GAME
         self.guide_id = get_current_guide(
             GAME=GAME, finished_guides=self.finished_guides) if GAME is not None else None
@@ -209,9 +227,13 @@ class GuideManager:
         is_ready = is_planning_ready(guide_id=self.guide_id, athlete=athlete)
         ids = self.screen.ids
         if screen_name == "planification":
+            _, card = self.screen.folded_dict.get(athlete.id, (False, None))
+            if self.guide_id == "training" and card is not None and \
+                    not self.is_planning_explained:
+                self.is_explanation = True
+                return [card], "training_planning"
             if is_ready:
                 return [ids.validate_button], f"{self.guide_id}_end"
-            _, card = self.screen.folded_dict.get(athlete.id, (False, None))
             if card is None:
                 return [], ""
             # The button is hidden if the card is folded

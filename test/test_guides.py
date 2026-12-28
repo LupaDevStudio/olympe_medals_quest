@@ -11,10 +11,12 @@ Check the guides of the first trimesters.
 import os
 import re
 import unittest
+from unittest import mock
 
 ### Local imports ###
 
 import test
+from lupa_libraries.guide import GuideManager
 from lupa_libraries.guide.guide_overlay import (
     get_dark_boxes,
     get_message_y
@@ -120,6 +122,36 @@ class TestGuides(unittest.TestCase):
             for step in ("menu", "tab") if "tab" in guide else (
                     ("menu",) if "menu" in guide else ("begin", "button")):
                 self.assertIn(f"{guide_id}_{step}", texts)
+
+
+class TestExplanation(unittest.TestCase):
+
+    def test_planning_explained_in_two_steps(self):
+        manager = GuideManager()
+        manager.overlay = mock.Mock(is_displayed=True)
+        manager.overlay.is_allowed.return_value = False
+        manager.GAME = mock.Mock(team=[mock.Mock(id="1", is_hurt=False)])
+        manager.guide_id, card = "training", mock.Mock()
+        manager.screen = mock.Mock(folded_dict={"1": [False, card]}, font_ratio=1)
+        manager.get_step = lambda: manager.get_step_planning(screen_name="planification")
+        module = "lupa_libraries.guide.guide_manager."
+        with mock.patch(module + "Clock") as clock, \
+                mock.patch(module + "Window", mock.Mock(children=[])), \
+                mock.patch(module + "get_box", return_value=(0, 0, 1, 1)):
+            clock.get_time.return_value = 10
+            manager.update()
+            self.assertEqual(manager.get_step(), ([card], "training_planning"))
+            # A double touch on the previous button does not hide the explanation
+            clock.get_time.return_value = 10.1
+            self.assertTrue(manager.filter_touch(None, mock.Mock()))
+            self.assertEqual(manager.get_step()[1], "training_planning")
+            # The touch closing the explanation does not reach the screen
+            clock.get_time.return_value = 11
+            self.assertTrue(manager.filter_touch(None, mock.Mock()))
+            self.assertEqual(
+                manager.get_step(), ([manager.screen.ids.validate_button], "training_end"))
+            manager.overlay.is_allowed.return_value = True
+            self.assertFalse(manager.filter_touch(None, mock.Mock()))
 
 
 class TestOverlay(unittest.TestCase):
