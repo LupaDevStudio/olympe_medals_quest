@@ -520,11 +520,17 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 code="no_inscription",
                 confirm_function=self.launch_fight)
             return
+        text = TEXT.competition_inscriptions["launch_text"].replace(
+            "@", str(number_athletes)).replace("€", TEXT.format_number(self.spent_coins))
+        # The other athletes do not follow any planning
+        set_participants = {
+            athlete_id for list_ids in self.GAME.selected_athletes_summer.values()
+            for athlete_id in list_ids}
+        if len(set_participants) < self.GAME.number_athletes:
+            text += "\n\n" + TEXT.competition_inscriptions["supporters"]
         self.create_yes_no_popup(
             title=TEXT.competition_inscriptions["launch_title"],
-            text=TEXT.competition_inscriptions["launch_text"].replace(
-                "@", str(number_athletes)).replace(
-                "€", TEXT.format_number(self.spent_coins)),
+            text=text,
             confirm_function=self.launch_fight)
 
     def launch_fight(self):

@@ -10,7 +10,6 @@ Module to handle all the backend of the game.
 
 import random as rd
 import os
-from collections.abc import Sequence
 from typing import Literal
 import copy
 if __name__ == "__main__":
@@ -1463,7 +1462,7 @@ def get_number_new_recruits(GAME: Game) -> int:
         return rd.randint(6, 10)
     return rd.randint(8, 12)
 
-def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None) -> str:
+def launch_new_phase(GAME: Game, is_fight: bool = False) -> str:
     """
     Go to the next trimester and prepare everything that happens at its beginning.
 
@@ -1471,8 +1470,8 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
     ----------
     GAME : Game
         Current game.
-    participants_fight : Sequence[str] | None, optional (default is None)
-        Ids of the athletes who have just taken part in the FIGHT, None if there was not any.
+    is_fight : bool, optional (default is False)
+        Whether the FIGHT has just taken place.
 
     Returns
     -------
@@ -1485,7 +1484,7 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
     previous_sports = GAME.unlocked_sports
 
     # Go to next trimester
-    main_action = GAME.go_to_next_trimester(participants_fight=participants_fight)
+    main_action = GAME.go_to_next_trimester(is_fight=is_fight)
 
     # Handle recrutements
     if "recruit" in GAME.unlocked_menus:

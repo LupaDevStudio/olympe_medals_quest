@@ -305,6 +305,7 @@
         "scout_text": "For $@, Narcisse studies the rivals and estimates the chances of your athletes in this sport.\n\nWould you like to continue?",
         "edition": "Edition @",
         "launch": "Start the FIGHT",
+        "supporters": "The athletes who are not registered will be supporters: no training, work or treatment this quarter, but their salary is still due.",
         "launch_title": "Let the FIGHT begin!",
         "launch_text": "Athletes registered: @\nTotal cost: $€\n\nThe registrations can no longer be changed.",
         "years": "years old",

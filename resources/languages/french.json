@@ -305,6 +305,7 @@
         "scout_text": "Pour @ $, Narcisse étudie les rivaux et estime les chances de vos athlètes dans ce sport.\n\nVoulez-vous continuer ?",
         "edition": "@e édition",
         "launch": "Lancer le FIGHT",
+        "supporters": "Les athlètes non inscrits seront supporters : pas d'entraînement, de travail ni de soins ce trimestre, mais leur salaire reste dû.",
         "launch_title": "Que le FIGHT commence !",
         "launch_text": "Athlètes inscrits : @\nCoût total : € $\n\nLes inscriptions ne pourront plus être modifiées.",
         "years": "ans",

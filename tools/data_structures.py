@@ -10,7 +10,6 @@ Module with the class of the USER_DATA.
 
 import os
 import copy
-from collections.abc import Sequence
 if __name__ == "__main__":
     import sys
     sys.path.append("../")
@@ -2506,15 +2505,15 @@ class Game():
         )
         self.medals.append(new_medal)
 
-    def go_to_next_trimester(self, participants_fight: Sequence[str] | None = None) -> str:
+    def go_to_next_trimester(self, is_fight: bool = False) -> str:
         """
         Apply the planning of the athletes and begin the next trimester.
 
         Parameters
         ----------
-        participants_fight : Sequence[str] | None, optional (default is None)
-            Ids of the athletes who took part in the FIGHT instead of following their planning,
-            None when there was not any FIGHT.
+        is_fight : bool, optional (default is False)
+            Whether the FIGHT has just taken place. The whole team is there, in the events or in
+            the stands, so nobody follows any planning.
 
         Returns
         -------
@@ -2524,19 +2523,10 @@ class Game():
         self.trimester_report = []
         self.update_athletes_bonus()
 
-        # The participants of the FIGHT do not have time for anything else
-        active_athletes = [
-            athlete for athlete in self.team if athlete.id not in (participants_fight or [])]
-        if participants_fight is not None:
-            self.money -= sum(
-                athlete.salary for athlete in self.team if athlete.id in participants_fight)
-            # The user has not chosen these expenses, thus they must not create any debt
-            price = sum(athlete.get_trimester_price_activities() for athlete in active_athletes)
-            salaries = sum(athlete.salary for athlete in active_athletes)
-            if price > max(self.money - salaries, 0):
-                for athlete in active_athletes:
-                    if athlete.get_trimester_price_activities() > 0:
-                        athlete.current_planning = athlete.generate_default_planning()
+        active_athletes = self.team
+        if is_fight:
+            active_athletes = []
+            self.money -= self.total_salaries
 
         # Update the amount of money due to salaries and activities, before the athletes progress
         self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)

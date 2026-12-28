@@ -173,31 +173,29 @@ class TestFight(unittest.TestCase):
         self.assertEqual((game.fight_state, game.fight_results, game.countries), ({}, {}, {}))
         self.assertEqual((game.year, game.trimester), (8, 4))
 
-    def test_other_athletes_follow_their_planning(self):
+    def test_other_athletes_are_supporters_during_the_fight(self):
         rd.seed(2)
         game = prepare_game(year=8)
         game.trimester = 3
-        for athlete in game.team:
-            athlete.current_planning = ["basic_job"] * 3
-        list_fatigue = [athlete.fatigue for athlete in game.team]
-        participant = game.team[0]
-        game.go_to_next_trimester(participants_fight=[participant.id])
+        game.money = 100000
+        for athlete, activity_id in zip(game.team, ["basic_job", "massage", "massage"]):
+            athlete.current_planning = [activity_id] * 3
+        plannings = [athlete.current_planning for athlete in game.team]
+        list_states = [
+            (athlete.fatigue, athlete.injury_risk, str(athlete.stats)) for athlete in game.team]
+        expected_money = game.money - game.total_salaries
+        game.go_to_next_trimester(is_fight=True)
         self.assertEqual((game.year, game.trimester), (8, 4))
-        self.assertNotIn("basic_job", [
-            activity_id for activity_id, athlete_id in game.first_performers.items()
-            if athlete_id == participant.id])
-        self.assertIn("basic_job", game.first_performers)
-        self.assertGreater(game.team[1].fatigue, list_fatigue[1])
 
-    def test_expensive_plannings_are_cancelled_during_the_fight(self):
-        rd.seed(2)
-        game = prepare_game(year=8)
-        game.trimester = 3
-        for athlete in game.team:
-            athlete.current_planning = ["massage"] * 3
-        game.money = game.total_salaries + 1
-        game.go_to_next_trimester(participants_fight=[game.team[0].id])
-        self.assertGreaterEqual(game.money, 0)
+        # Neither progress nor expense, except the salaries
+        self.assertEqual(game.money, expected_money)
+        self.assertEqual(game.first_performers, {})
+        for athlete, planning, state in zip(game.team, plannings, list_states):
+            if not athlete.is_hurt:
+                self.assertEqual(
+                    (athlete.fatigue, athlete.injury_risk, str(athlete.stats)), state)
+                # They find their planning again
+                self.assertEqual(athlete.current_planning, planning)
 
     def test_medals_attract_better_rivals(self):
         game = prepare_game(year=8)

@@ -632,8 +632,7 @@ def finish_fight(GAME: Game) -> None:
     for sport_id in GAME.selected_athletes_summer:
         GAME.selected_athletes_summer[sport_id] = []
 
-    launch_new_phase(
-        GAME=GAME, participants_fight=[athlete.id for athlete in set_participants])
+    launch_new_phase(GAME=GAME, is_fight=True)
 
     # The injuries of the FIGHT are part of the report of the new trimester
     for athlete in GAME.team:
