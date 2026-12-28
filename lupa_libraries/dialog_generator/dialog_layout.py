@@ -212,7 +212,7 @@ class DialogLayout(RelativeLayout):
     is_image_mode = BooleanProperty(False)
     # Height of the rectangle containing the text
     bubble_height = NumericProperty(0)
-    # Arrival of a new character
+    # Arrival of a character who enters the room
     portrait_opacity = NumericProperty(1)
     portrait_offset = NumericProperty(0)
     # Instructions displayed when the text is finished
@@ -242,7 +242,6 @@ class DialogLayout(RelativeLayout):
     dialog_text = ""
     # The user cannot continue during some animations
     is_shaking = False
-    character_id = ""
 
     def __init__(
             self,
@@ -303,7 +302,6 @@ class DialogLayout(RelativeLayout):
         self.voice_volume = voice_volume
         self.hint_text = hint_text
         self.is_shaking = False
-        self.character_id = ""
 
         # The voices must be clearly heard above the music
         self.music_mixer.fade_volume(self.music_mixer.default_volume * RATIO_MUSIC_VOLUME)
@@ -411,10 +409,11 @@ class DialogLayout(RelativeLayout):
             self.character_image = get_expression_image(
                 path_folder=path_folder, expression=expression)
 
-            if character_id_for_image != self.character_id:
-                self.is_left = character_id_for_image == LEFT_CHARACTER
+            self.is_left = character_id_for_image == LEFT_CHARACTER
+            # The portrait only moves when the character enters the room
+            self.stop_portrait()
+            if current_dialog_dict.get("enters", False):
                 self.animate_portrait()
-            self.character_id = character_id_for_image
 
             # Hide the name and the title of the character if necessary
             mystery: bool = current_dialog_dict.get("mystery", [False, False])
@@ -479,11 +478,18 @@ class DialogLayout(RelativeLayout):
     def finish_shaking(self, *args):
         self.is_shaking = False
 
-    def animate_portrait(self) -> None:
+    def stop_portrait(self) -> None:
         """
-        Make a new character arrive from its side of the screen.
+        Display the portrait at its final place, even if the character was still arriving.
         """
         Animation.cancel_all(self, "portrait_opacity", "portrait_offset")
+        self.portrait_opacity = 1
+        self.portrait_offset = 0
+
+    def animate_portrait(self) -> None:
+        """
+        Make a character who enters the room arrive from its side of the screen.
+        """
         self.portrait_opacity = 0
         self.portrait_offset = (-1 if self.is_left else 1) * PORTRAIT_SLIDE * self.font_ratio
         Animation(

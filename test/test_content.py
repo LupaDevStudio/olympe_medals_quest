@@ -131,6 +131,17 @@ class TestContent(unittest.TestCase):
                         self.assertLessEqual(
                             set(re.findall(r"\[\w+\]", text)), SET_CODES)
 
+    def test_characters_enter_at_the_same_time_in_all_languages(self):
+        for dialog_id, list_frames in DIALOGS_DICT["french"].items():
+            with self.subTest(dialog_id=dialog_id):
+                entrances = [frame.get("enters", False) for frame in list_frames]
+                self.assertEqual(entrances, [
+                    frame.get("enters", False) for frame in DIALOGS_DICT["english"][dialog_id]])
+                # Phil is always already here
+                for frame in list_frames:
+                    if frame.get("enters", False):
+                        self.assertNotIn(frame["character"], ("phil", "phil_coach"))
+
     def test_all_events_have_a_dialog(self):
         for category, events in EVENTS_DICT.items():
             for event_id in events:
