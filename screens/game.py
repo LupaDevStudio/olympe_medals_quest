@@ -41,9 +41,6 @@ from tools.constants import (
     SCREEN_TITLE_YEAR,
     USER_DATA
 )
-from tools.data_structures import (
-    MIN_FATIGUE_TIRED_PORTRAIT
-)
 from tools.dilemmas import (
     get_dilemma_athlete_name,
     get_dilemma_dialog
@@ -120,7 +117,6 @@ class GameScreen(OlympeScreen):
 
     our_country_label = StringProperty()
     fight_label = StringProperty()
-    team_state_label = StringProperty()
     has_medals = BooleanProperty(False)
     number_gold = StringProperty("0")
     number_silver = StringProperty("0")
@@ -138,7 +134,7 @@ class GameScreen(OlympeScreen):
 
     def update_situation(self) -> None:
         """
-        Update the medals won, the time before the FIGHT and the number of unavailable athletes.
+        Update the medals won and the time before the FIGHT and the competitions.
         """
         list_types = [medal.type_medal for medal in self.GAME.medals]
         self.has_medals = list_types != []
@@ -159,15 +155,6 @@ class GameScreen(OlympeScreen):
             key = "season_now" if number_seasons == 0 else \
                 "season_next_trimester" if number_seasons == 1 else "season_in"
             self.fight_label += "\n" + self.my_text[key].replace("@", str(number_seasons))
-
-        number_hurt = sum(athlete.is_hurt for athlete in self.GAME.team)
-        number_tired = sum(
-            athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
-            for athlete in self.GAME.team)
-        self.team_state_label = "\n".join(
-            TEXT.replace_number(self.my_text[key], number=number)
-            for key, number in (("hurt", number_hurt), ("tired", number_tired))
-            if number > 0)
 
     def update_next_step(self) -> None:
         """
