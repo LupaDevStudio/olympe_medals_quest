@@ -98,13 +98,13 @@
             valign: "top"
             markup: True
 
-        # Arrow in the margin below the text, once it is completely displayed
+        # Arrow in the space reserved below the text, once it is completely displayed
         Widget:
             opacity: root.arrow_opacity
             size_hint: (None, None)
             size: (END_ARROW_WIDTH*root.font_ratio, END_ARROW_HEIGHT*root.font_ratio)
             x: self.parent.width - self.width - OFFSET*root.font_ratio
-            y: (2 + 3*root.arrow_offset)*root.font_ratio
+            y: (7 + 3*root.arrow_offset)*root.font_ratio
             canvas:
                 Color:
                     rgba: COLORS.gold

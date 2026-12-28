@@ -65,6 +65,8 @@ SHAKE_SOUND_MIXER = MusicMixer(shake_sound_dict)
 # Smallest number of lines in the bubble, and space around its text
 MIN_LINES_BUBBLE = 3
 BUBBLE_PADDING = 12
+# Additional space below the text, for the arrow
+ARROW_SPACE = 7
 
 # Only the main character is on the left
 LEFT_CHARACTER = "phil"
@@ -342,7 +344,8 @@ class DialogLayout(RelativeLayout):
             label.text = text
             label.refresh()
             heights.append(label.texture.height if label.texture is not None else 0)
-        self.bubble_height = max(heights) + 2 * BUBBLE_PADDING * self.font_ratio
+        self.bubble_height = max(heights) + (
+            2 * BUBBLE_PADDING + ARROW_SPACE) * self.font_ratio
 
     def update_label(self, number_letters: int):
         """
