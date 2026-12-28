@@ -52,6 +52,8 @@ PATH_ACTIVITIES_ICONS = PATH_ICONS + "activities/"
 PATH_CATEGORIES_ICONS = PATH_ICONS + "categories/"
 PATH_CHARACTERS_IMAGES = PATH_IMAGES + "characters/"
 PATH_BACKGROUNDS = PATH_IMAGES + "backgrounds/"
+# Small images of the rooms, much faster to load than their backgrounds
+PATH_THUMBNAILS = PATH_IMAGES + "thumbnails/"
 PATH_TITLE_IMAGES = PATH_IMAGES + "title/"
 PATH_TITLE_ILLUSTRATION = PATH_TITLE_IMAGES + "illustration.jpg"
 PATH_MEDALS_IMAGES = PATH_IMAGES + "medals/"

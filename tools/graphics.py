@@ -161,6 +161,8 @@ MEDAL_HEIGHT = 45
 BUTTON_HEIGHT = 40
 BIG_BUTTON_HEIGHT = 65
 ROOM_HEIGHT = 150
+# Folded card of a room
+SMALL_ROOM_HEIGHT = 65
 SUBTITLE_HEIGHT = 25
 # Ratio of the height of the screen
 MAX_POPUP_HEIGHT = 0.85

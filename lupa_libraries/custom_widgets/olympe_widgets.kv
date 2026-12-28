@@ -869,19 +869,81 @@
 
 <SmallRoomCard>:
 
-    # Background with title
-    OlympeCard:
-        header_mode: True
-        header_text: root.title_card
-        header_height: root.height/root.font_ratio
-        font_size: root.font_size
-        foldable_mode: True
-        is_folded: True
-        keep_line_folded: False
-        pos: (0, 0)
-        size_hint: (1, 1)
-        line_width: root.line_width
+    canvas.before:
+        Color:
+            rgba: COLORS.border if self.state == "down" else COLORS.card_in_card
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS*self.font_ratio]
+        Color:
+            rgba: COLORS.border
+        Line:
+            rounded_rectangle: 0, 0, self.width, self.height, RADIUS*self.font_ratio
+            width: BUTTON_LINE_WIDTH*self.font_ratio
+
+    Image:
+        id: image
+        source: root.image_source
+        fit_mode: "cover"
+        size_hint: (None, None)
+        size: 0.8*root.height, 0.8*root.height
+        pos_hint: {"center_y": 0.5}
+        x: 0.1*root.height
+        canvas.after:
+            Color:
+                rgba: COLORS.border
+            Line:
+                rounded_rectangle: self.x, self.y, self.width, self.height, 3*root.font_ratio
+                width: BUTTON_LINE_WIDTH*root.font_ratio
+
+    Label:
+        id: title
+        text: root.title_card
+        font_name: PATH_TITLE_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.subtitle*root.font_ratio, self.width, self.height)[0]
+        size_hint: (None, 0.45)
+        x: image.right + MARGIN*root.font_ratio
+        width: arrow.x - self.x - 8*root.font_ratio
+        pos_hint: {"top": 0.95}
+        text_size: self.size
+        halign: "left"
+        valign: "middle"
+
+    Label:
+        text: root.level_text
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.label*root.font_ratio
+        color: COLORS.gray_text
+        size_hint: (None, 0.4)
+        x: title.x
+        width: price.x - self.x
+        pos_hint: {"y": 0.1}
+        text_size: self.size
+        halign: "left"
+        valign: "middle"
+
+    MoneyLayout:
+        id: price
+        coins_count: root.price
+        minus_mode: False
+        color: COLORS.white if root.is_affordable else COLORS.red_expense
         font_ratio: root.font_ratio
+        font_size: FONTS_SIZES.label
+        size_hint: (None, 0.4)
+        width: 0.26*root.width
+        x: arrow.x - self.width - 10*root.font_ratio
+        pos_hint: {"y": 0.1}
+
+    IconPressedButton:
+        id: arrow
+        icon_source: PATH_ICONS + "unfold.png"
+        size_hint: (None, None)
+        size: 0.65*HEADER_HEIGHT*root.font_ratio, 0.65*HEADER_HEIGHT*root.font_ratio
+        pos_hint: {"right": 0.975, "center_y": 0.5}
+        font_ratio: root.font_ratio
+        radius: RADIUS_SMALL
+        release_function: root.release_function
 
 <LabelWithTutorial>:
 

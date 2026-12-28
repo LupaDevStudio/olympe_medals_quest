@@ -56,9 +56,11 @@ def create_variant(folder: Path, name: str, kind: str) -> None:
 class TestImagePrompts(unittest.TestCase):
 
     def test_all_images_have_a_prompt(self):
+        # The thumbnails are created from the backgrounds
         list_files = {
             path.relative_to(kit.IMAGES_FOLDER).as_posix()
-            for path in kit.IMAGES_FOLDER.rglob("*") if path.is_file()}
+            for path in kit.IMAGES_FOLDER.rglob("*")
+            if path.is_file() and path.parent.name != "thumbnails"}
         list_kept = set(kit.load_json(kit.FOLDER / "prompts.json")["kept_images"])
         list_generated = {
             name for name in kit.load_images_dict()

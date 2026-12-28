@@ -1532,22 +1532,24 @@ class SmallPlanificationCard(RelativeLayout):
 #####################
 
 
-class SmallRoomCard(RelativeLayout):
+class SmallRoomCard(ButtonBehavior, RelativeLayout):
+    """
+    Folded card of a room, which can be pressed anywhere to see the details.
+    """
 
     title_card = StringProperty()
+    level_text = StringProperty()
+    image_source = StringProperty()
+    price = NumericProperty()
+    # The price is in red when there is not enough money
+    is_affordable = BooleanProperty(True)
+    release_function = ObjectProperty(lambda: 1 + 1)
 
-    font_size = NumericProperty(FONTS_SIZES.subtitle)
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
     font_ratio = NumericProperty(1)
 
-    def ask_redraw(self):
-        current_screen_name = self.get_root_window().children[0].current
-        screen = self.get_root_window().children[0].get_screen(
-            current_screen_name)
-        screen.ask_redraw(self)
+    def on_release(self):
+        play_effect("click")
+        self.release_function()
 
 
 # Number of lines created immediately in the card of a room, the other ones being outside of it
