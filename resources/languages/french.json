@@ -201,6 +201,7 @@
         "sort_by": "Trier par :",
         "sort": {
             "level": "Niveau",
+            "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salaire"
         },
@@ -210,6 +211,14 @@
     "recruit": {
         "salary": "Salaire : [SALARY] $ par trimestre",
         "time_left": "Repart dans @ trimestre(s)",
+        "sort": {
+            "level": "Niveau",
+            "sport": "Sport",
+            "price": "Prix",
+            "cheap_salary": "Salaire",
+            "age": "Âge",
+            "departure": "Départ"
+        },
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",

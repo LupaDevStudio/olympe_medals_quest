@@ -61,6 +61,7 @@ from lupa_libraries.custom_widgets import (
     OlympeContentPopup,
     RowLayout,
     SegmentedControl,
+    SortControl,
     StackCard,
     TaskCard,
     create_button_row

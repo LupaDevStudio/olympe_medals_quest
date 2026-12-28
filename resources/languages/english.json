@@ -201,6 +201,7 @@
         "sort_by": "Sort by:",
         "sort": {
             "level": "Level",
+            "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salary"
         },
@@ -210,6 +211,14 @@
     "recruit": {
         "salary": "Salary: $[SALARY] per quarter",
         "time_left": "Leaves in @ quarter(s)",
+        "sort": {
+            "level": "Level",
+            "sport": "Sport",
+            "price": "Price",
+            "cheap_salary": "Salary",
+            "age": "Age",
+            "departure": "Departure"
+        },
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",

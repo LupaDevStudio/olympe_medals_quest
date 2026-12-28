@@ -192,6 +192,19 @@ class IconOption(ButtonBehavior, RelativeLayout):
             self.release_function()
 
 
+class SortControl(BoxLayout):
+    """
+    List to choose the order of the athletes, hidden when it is useless.
+    """
+
+    font_ratio = NumericProperty(1)
+    label = StringProperty()
+    text = StringProperty()
+    values = ListProperty([])
+    is_visible = BooleanProperty(True)
+    confirm_function = ObjectProperty(lambda text: None)
+
+
 class FlatIconButton(ButtonBehavior, RelativeLayout):
     """
     Flat arrow to browse a list, unlike the buttons leaving the screen or launching an action.

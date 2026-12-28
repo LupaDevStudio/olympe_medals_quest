@@ -12,6 +12,7 @@ import json
 import os
 import random as rd
 import unittest
+from collections.abc import Callable
 
 ### Local imports ###
 
@@ -123,6 +124,11 @@ from tools.plannings import (
     get_planning_from_template,
     get_unlocked_templates,
     save_template
+)
+from tools.sorting import (
+    filter_athletes,
+    get_sports_of_athletes,
+    sort_athletes
 )
 from test.test_game import (
     start_game
@@ -351,6 +357,40 @@ class TestGoals(unittest.TestCase):
         game.recrutable_athletes = [athlete]
         game = Game(json.loads(json.dumps(game.export_dict())))
         self.assertEqual(game.recrutable_athletes[0].age, 18)
+
+    def test_sorts_and_filters_of_the_athletes(self):
+        rd.seed(12)
+        game = prepare_game(number_athletes=5)
+        candidates = [generate_athlete(GAME=game) for _ in range(12)]
+        list_sports = game.unlocked_sports
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            for texts in (TEXT.team["sort"], TEXT.recruit["sort"]):
+                self.assertEqual(len(set(texts.values())), len(texts))
+                for order in texts:
+                    result = sort_athletes(
+                        list_athletes=candidates, order=order, list_sports=list_sports)
+                    self.assertCountEqual(result, candidates)
+
+        def get_values(order: str, function: Callable) -> list:
+            return [function(athlete) for athlete in sort_athletes(
+                list_athletes=candidates, order=order, list_sports=list_sports)]
+
+        prices = get_values("price", lambda athlete: athlete.recruit_price)
+        self.assertEqual(prices, sorted(prices))
+        salaries = get_values("salary", lambda athlete: athlete.salary)
+        self.assertEqual(salaries, sorted(salaries, reverse=True))
+        # Each sport is in one block
+        sports = get_values(
+            "sport", lambda athlete: athlete.get_main_sport(list_sports=list_sports))
+        self.assertEqual(
+            sum(a != b for a, b in zip(sports, sports[1:])), len(set(sports)) - 1)
+
+        for sport_id in get_sports_of_athletes(list_athletes=candidates):
+            athletes = filter_athletes(list_athletes=candidates, sport_id=sport_id)
+            self.assertNotEqual(athletes, [])
+            self.assertTrue(all(sport_id in athlete.sports for athlete in athletes))
+        self.assertEqual(filter_athletes(list_athletes=candidates, sport_id=""), candidates)
 
     def test_objectives(self):
         rd.seed(4)

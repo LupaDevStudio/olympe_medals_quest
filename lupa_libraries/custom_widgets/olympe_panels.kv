@@ -335,6 +335,30 @@
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
         color: COLORS.white if root.is_selected else COLORS.gray_text
 
+<SortControl>:
+
+    # Useless with a few athletes
+    size_hint_y: None
+    height: 32*root.font_ratio if root.is_visible else 0
+    opacity: 1 if root.is_visible else 0
+    disabled: not root.is_visible
+
+    Label:
+        text: root.label
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.label*root.font_ratio
+        color: COLORS.gray_text
+        text_size: self.size
+        halign: "left"
+        valign: "middle"
+
+    PressedSpinner:
+        text: root.text
+        values: root.values
+        font_size: FONTS_SIZES.label
+        font_ratio: root.font_ratio
+        confirm_function: root.confirm_function
+
 ### Navigation ###
 
 <NavigationItem>:

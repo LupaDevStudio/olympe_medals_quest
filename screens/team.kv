@@ -13,32 +13,17 @@
         font_ratio: root.font_ratio
 
         # Order of the athletes. It does not look like the tabs above, which change the screen
-        BoxLayout:
+        SortControl:
             id: sort_control
-            size_hint: (1 - 20*root.font_ratio/self.parent.width, None)
-            # Useless with a small team
-            height: 32*root.font_ratio if root.can_sort else 0
-            opacity: 1 if root.can_sort else 0
-            disabled: not root.can_sort
+            size_hint_x: 1 - 20*root.font_ratio/self.parent.width
             pos_hint: {"center_x": 0.5}
             y: self.parent.height - HEADER_HEIGHT*root.font_ratio - self.height - 5*root.font_ratio
-
-            Label:
-                text: root.sort_label
-                font_name: PATH_TEXT_FONT
-                font_size: FONTS_SIZES.label*root.font_ratio
-                color: COLORS.gray_text
-                text_size: self.size
-                halign: "left"
-                valign: "middle"
-
-            PressedSpinner:
-                id: sort_spinner
-                text: root.sort_text
-                values: root.sort_values
-                font_size: FONTS_SIZES.label
-                font_ratio: root.font_ratio
-                confirm_function: root.sort_team
+            font_ratio: root.font_ratio
+            label: root.sort_label
+            text: root.sort_text
+            values: root.sort_values
+            is_visible: root.can_sort
+            confirm_function: root.sort_athletes
 
         CustomScrollview:
             id: scrollview
