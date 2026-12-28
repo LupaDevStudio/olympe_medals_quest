@@ -1608,7 +1608,11 @@
             "text": "Hello...",
             "background": "sports_complex",
             "music": "ariane",
-            "enters": true
+            "enters": true,
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1627,7 +1631,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "I was, yes. Ariane, pleased to meet you. I resigned.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1639,7 +1647,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "I loved your performance at the FIGHT last year. So I asked to join the team of Elysia News.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",

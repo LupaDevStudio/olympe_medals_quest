@@ -1608,7 +1608,11 @@
             "text": "Bonjour...",
             "background": "sports_complex",
             "music": "ariane",
-            "enters": true
+            "enters": true,
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1627,7 +1631,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "Je l'étais, oui. Ariane, enchantée. J'ai démissionné.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1639,7 +1647,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "J'ai adoré votre performance au FIGHT, l'année dernière. Alors j'ai demandé à rejoindre l'équipe d'Elysia News.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
