@@ -17,6 +17,7 @@ from unittest import mock
 
 import test
 from lupa_libraries.guide import GuideManager
+from lupa_libraries.guide.guide_manager import EXPLANATIONS_ROOMS
 from lupa_libraries.guide.guide_overlay import (
     get_dark_boxes,
     get_message_y
@@ -125,6 +126,11 @@ class TestGuides(unittest.TestCase):
         for guide_id, guide in MENU_GUIDES.items():
             game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
             self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+            # The new menus are shown before the next conversation
+            game.notifications_list = ["ariane_reputation"]
+            self.assertEqual(
+                get_current_guide(GAME=game, finished_guides=[]),
+                guide_id if "menu" in guide else None)
 
     def test_messages_of_all_the_steps(self):
         with open(PATH_GUIDE_MANAGER, encoding="utf-8") as file:
@@ -134,6 +140,7 @@ class TestGuides(unittest.TestCase):
             set(texts), set(load_json_file(f"{PATH_LANGUAGE}english.json")["guides"]))
         for message_id in re.findall(r"\], \"(\w+)\"", code):
             self.assertIn(message_id, texts)
+        self.assertLessEqual(set(EXPLANATIONS_ROOMS), set(texts))
         for guide_id in ("talk", *PLANNING_GUIDES, "inscription", "sport"):
             self.assertIn(f"{guide_id}_begin", texts)
         for guide_id, guide in PLANNING_GUIDES.items():
@@ -194,6 +201,31 @@ class TestExplanation(unittest.TestCase):
         self.assertEqual(
             manager.get_step_planning(screen_name="planification"),
             ([ids.validate_button], "job_end"))
+
+    def test_rooms_explained_in_their_menu(self):
+        manager = GuideManager()
+        manager.guide_id = "sports_complex"
+        manager.screen = mock.Mock(room_cards={})
+        ids = manager.screen.ids
+        ids.scrollview.height, ids.scrollview_layout.height = 100, 50
+        # The cards are not created yet
+        self.assertEqual(
+            manager.get_step_menu(screen_name="sports_complex"), ([], "sports_complex_room"))
+        manager.screen.room_cards = {
+            card_id: mock.Mock() for card_id in EXPLANATIONS_ROOMS.values()}
+        with mock.patch.object(manager, "finish_guide") as finish_guide:
+            for message_id, card_id in EXPLANATIONS_ROOMS.items():
+                self.assertEqual(
+                    manager.get_step_menu(screen_name="sports_complex"),
+                    ([manager.screen.room_cards[card_id]], message_id))
+                finish_guide.assert_not_called()
+                manager.explained_messages.add(message_id)
+            manager.get_step_menu(screen_name="sports_complex")
+            finish_guide.assert_called_once_with(guide_id="sports_complex")
+        ids.scrollview.scroll_to.assert_not_called()
+        ids.scrollview_layout.height = 200
+        manager.find_room(card_id="sports_complex")
+        ids.scrollview.scroll_to.assert_called_once()
 
     def test_missions_explained_in_their_menu(self):
         manager = GuideManager()

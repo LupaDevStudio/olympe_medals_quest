@@ -47,7 +47,7 @@ MENU_GUIDES = {
         "dialog": "ariane_interviews", "date": (5, 3), "menu": "sports_complex"}
 }
 # Tutorials whose popup is useless, since the guide with the same id follows the dialog
-TUTORIALS_WITH_GUIDE = ("templates",)
+TUTORIALS_WITH_GUIDE = ("templates", "sports_complex")
 # Guides finished when the state of the game changes, and not when a screen is displayed
 STATE_GUIDES = ["talk", *PLANNING_GUIDES, "inscription", "sport"]
 
@@ -137,9 +137,10 @@ def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
     if FIRST_MEETING in GAME.notifications_list:
         candidates.append("talk")
 
-    # The characters and the decisions come first
-    if GAME.notifications_list == [] and GAME.dilemma == {}:
-        is_fight = GAME.get_main_action() != "plan"
+    # The characters and the decisions come before the planning
+    is_free = GAME.notifications_list == [] and GAME.dilemma == {}
+    is_fight = GAME.get_main_action() != "plan"
+    if is_free:
         for guide_id, guide in PLANNING_GUIDES.items():
             if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and \
                     get_guided_athlete(GAME=GAME) is not None:
@@ -149,9 +150,12 @@ def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
             candidates.append("inscription")
         if must_choose_sport(GAME=GAME):
             candidates.append("sport")
-        for guide_id, guide in MENU_GUIDES.items():
-            if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and not is_fight:
-                candidates.append(guide_id)
+
+    # A new menu is shown just after its dialog, even if someone else is waiting
+    for guide_id, guide in MENU_GUIDES.items():
+        if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and not is_fight and (
+                is_free or "menu" in guide):
+            candidates.append(guide_id)
 
     return next(
         (guide_id for guide_id in candidates if guide_id not in finished_guides), None)

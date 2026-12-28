@@ -1740,6 +1740,8 @@
         "objectives_rewards": "Une pastille rouge apparaîtra ici dès qu'une mission sera réussie. Reviens alors toucher « Compléter les objectifs » pour recevoir ta récompense !",
         "templates_begin": "L'tableau est accroché dans la planification. Viens voir.",
         "templates_button": "Y a tout là. Un planning, et hop, pour toute l'équipe.",
-        "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !"
+        "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
+        "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
+        "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."
     }
 }

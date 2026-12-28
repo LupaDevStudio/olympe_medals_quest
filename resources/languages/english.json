@@ -104,7 +104,7 @@
         "sponsors": "Sponsors",
         "team": "Team",
         "recruit": "Recruit",
-        "sports_complex": "Premises",
+        "sports_complex": "Facilities",
         "sports_menu": "Sports",
         "activities_menu": "Activities",
         "medals": "Medals",
@@ -147,7 +147,7 @@
     },
     "sports_complex": {
         "sports_category": "Category [CATEGORY] sports",
-        "title": "Premises",
+        "title": "Facilities",
         "sports_complex": "Sports complex",
         "expand": "Expand",
         "buy": "Buy",
@@ -985,7 +985,7 @@
         },
         "sports_complex": {
             "title": "Sports complex",
-            "text": "The Premises menu lets you buy rooms, which unlock new activities or help the whole team.\n\nExpanding the sports complex offers more places for your athletes and gives access to new rooms."
+            "text": "The Facilities menu lets you buy rooms, which unlock new activities or help the whole team.\n\nExpanding the sports complex offers more places for your athletes and gives access to new rooms."
         },
         "reputation": {
             "title": "Reputation",
@@ -1009,7 +1009,7 @@
         },
         "expansion": {
             "title": "Expansion",
-            "text": "Simon can now expand the sports complex from the Premises menu.\n\nEach expansion is expensive, but it lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy."
+            "text": "Simon can now expand the sports complex from the Facilities menu.\n\nEach expansion is expensive, but it lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy."
         },
         "fire": {
             "title": "Dismissing an athlete",
@@ -1740,6 +1740,8 @@
         "objectives_rewards": "A red dot will appear here as soon as a mission is completed. Then come back and touch \"Complete the goals\" to receive your reward!",
         "templates_begin": "Board's hangin' in the planning. Come and see.",
         "templates_button": "It's all there. One schedule, and done, for the whole team.",
-        "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!"
+        "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
+        "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
+        "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."
     }
 }

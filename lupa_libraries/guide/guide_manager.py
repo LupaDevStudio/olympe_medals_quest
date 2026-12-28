@@ -52,6 +52,11 @@ SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
     "competition_inscriptions", "objectives"]
 
+# Explanations about the rooms, with the card to show
+EXPLANATIONS_ROOMS = {
+    "sports_complex_room": "conference_room",
+    "sports_complex_extension": "sports_complex"
+}
 # Minimum duration in seconds of an explanation, which must not be closed by a double touch
 EXPLANATION_DURATION = 0.6
 
@@ -219,6 +224,21 @@ class GuideManager:
         index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
         return find_child(self.screen.navigation_bar, index=index)
 
+    def find_room(self, card_id: str) -> list[Widget]:
+        """
+        Get the card of a room and make it visible. The cards are progressively created.
+        """
+        card = self.screen.room_cards.get(card_id)
+        if card is None:
+            return []
+        ids = self.screen.ids
+        # A short list is already entirely visible
+        if card is not self.last_scrolled_widget and \
+                ids.scrollview_layout.height > ids.scrollview.height:
+            self.last_scrolled_widget = card
+            ids.scrollview.scroll_to(card, animate=False)
+        return [card]
+
     def must_explain(self, message_id: str) -> bool:
         """
         Check whether an explanation has to be displayed, until the user touches the screen.
@@ -237,6 +257,10 @@ class GuideManager:
                     return self.screen.ids.scrollview_layout.children[-1:], "objectives_missions"
                 if self.must_explain("objectives_rewards"):
                     return self.find_menu(menu="objectives"), "objectives_rewards"
+            if self.guide_id == "sports_complex":
+                for message_id, card_id in EXPLANATIONS_ROOMS.items():
+                    if self.must_explain(message_id):
+                        return self.find_room(card_id=card_id), message_id
             self.finish_guide(guide_id=self.guide_id)
         elif screen_name == guide.get("menu") and self.screen.tabs is not None:
             list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
