@@ -100,7 +100,7 @@ class GuideManager:
         # Explanation closed by touching the screen anywhere, contrary to the other steps
         self.is_explanation = False
         self.explanation_start = 0
-        self.is_planning_explained = False
+        self.explained_guides = set()
         # Name of the activity to choose, empty if the user is free
         self.activity_name = ""
 
@@ -120,7 +120,7 @@ class GuideManager:
             return True
         if self.overlay.is_displayed and self.is_explanation:
             if Clock.get_time() - self.explanation_start >= EXPLANATION_DURATION:
-                self.is_planning_explained = True
+                self.explained_guides.add(self.guide_id)
                 self.update()
             return True
         return self.overlay.is_displayed and not self.overlay.is_allowed(x=touch.x, y=touch.y)
@@ -150,7 +150,7 @@ class GuideManager:
         GAME = SHARED_DATA.GAME
         previous_guide_id = self.guide_id if GAME is self.GAME else None
         if GAME is not self.GAME:
-            self.is_planning_explained = False
+            self.explained_guides = set()
         self.GAME = GAME
         self.guide_id = get_current_guide(
             GAME=GAME, finished_guides=self.finished_guides) if GAME is not None else None
@@ -232,10 +232,14 @@ class GuideManager:
         ids = self.screen.ids
         if screen_name == "planification":
             _, card = self.screen.folded_dict.get(athlete.id, (False, None))
-            if self.guide_id == "training" and card is not None and \
-                    not self.is_planning_explained:
-                self.is_explanation = True
-                return [card], "training_planning"
+            if is_ready and self.guide_id not in self.explained_guides:
+                # Show the planning already filled, or the money after the salary
+                if self.guide_id == "training" and card is not None:
+                    self.is_explanation = True
+                    return [card], "training_planning"
+                if self.guide_id == "job":
+                    self.is_explanation = True
+                    return [ids.money_frame], "job_budget"
             if is_ready:
                 return [ids.validate_button], f"{self.guide_id}_end"
             if card is None:

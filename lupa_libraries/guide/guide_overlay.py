@@ -43,6 +43,8 @@ from tools.path import (
 DARKNESS = (0.02, 0.04, 0.07, 0.74)
 # Space around the widgets to use, and between them and the message
 HOLE_MARGIN = 4
+# Space between the instructions and the help below
+HELP_GAP = 6
 MESSAGE_GAP = 16
 MESSAGE_PADDING = 12
 PORTRAIT_SIZE = 56
@@ -193,9 +195,17 @@ class GuideOverlay:
             text=message, font_name=PATH_TEXT_FONT, font_size=FONTS_SIZES.label * font_ratio,
             text_size=(width - portrait - 3 * padding, None), halign="left")
         label.refresh()
-        texture = label.texture
+        list_textures = [(COLORS.white, label.texture)]
+        if help_text != "":
+            help_label = CoreLabel(
+                text=help_text, font_name=PATH_TEXT_FONT,
+                font_size=FONTS_SIZES.small_label * font_ratio)
+            help_label.refresh()
+            list_textures.append((COLORS.gray_text, help_label.texture))
+        gap = HELP_GAP * font_ratio
+        text_height = sum(texture.height + gap for _, texture in list_textures) - gap
 
-        height = max(texture.height, portrait) + 2 * padding
+        height = max(text_height, portrait) + 2 * padding
         x = (Window.width - width) / 2
         y = get_message_y(
             holes=self.holes, message_height=height, height=Window.height,
@@ -211,19 +221,13 @@ class GuideOverlay:
         self.group.add(RoundedRectangle(
             pos=portrait_pos, size=(portrait, portrait), radius=[RADIUS * font_ratio],
             source=f"{PATH_CHARACTERS_IMAGES}{character_id}/neutral.png"))
-        self.group.add(Rectangle(
-            texture=texture, size=texture.size,
-            pos=(x + portrait + 2 * padding, y + (height - texture.height) / 2)))
+        y_text = y + (height + text_height) / 2
+        for color, texture in list_textures:
+            y_text -= texture.height
+            self.group.add(Color(*color))
+            self.group.add(Rectangle(
+                texture=texture, size=texture.size, pos=(x + portrait + 2 * padding, y_text)))
+            y_text -= gap
         self.group.add(Color(*COLORS.gold))
         self.group.add(Line(
             rounded_rectangle=(x, y, width, height, radius[0]), width=font_ratio))
-
-        if help_text != "":
-            label = CoreLabel(
-                text=help_text, font_name=PATH_TEXT_FONT, font_size=FONTS_SIZES.label * font_ratio)
-            label.refresh()
-            self.group.add(Color(*COLORS.white))
-            self.group.add(Rectangle(
-                texture=label.texture, size=label.texture.size,
-                pos=((Window.width - label.texture.width) / 2,
-                     y - padding - label.texture.height)))

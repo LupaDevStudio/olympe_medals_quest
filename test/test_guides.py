@@ -162,6 +162,26 @@ class TestExplanation(unittest.TestCase):
             manager.overlay.is_allowed.return_value = True
             self.assertFalse(manager.filter_touch(None, mock.Mock()))
 
+    def test_budget_explained_after_the_job(self):
+        manager = GuideManager()
+        athlete = prepare_game(number_athletes=1).team[0]
+        manager.GAME = mock.Mock(team=[athlete])
+        manager.guide_id = "job"
+        manager.screen = mock.Mock(folded_dict={athlete.id: [False, mock.Mock()]})
+        # The job has to be chosen first
+        self.assertEqual(manager.get_step_planning(screen_name="planification")[1], "schedule")
+        self.assertFalse(manager.is_explanation)
+        athlete.current_planning = ["basic_job", *athlete.current_planning[1:]]
+        ids = manager.screen.ids
+        self.assertEqual(
+            manager.get_step_planning(screen_name="planification"),
+            ([ids.money_frame], "job_budget"))
+        self.assertTrue(manager.is_explanation)
+        manager.explained_guides.add("job")
+        self.assertEqual(
+            manager.get_step_planning(screen_name="planification"),
+            ([ids.validate_button], "job_end"))
+
 
 class TestOverlay(unittest.TestCase):
 
