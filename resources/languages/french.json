@@ -202,6 +202,7 @@
     },
     "recruit": {
         "salary": "Salaire : [SALARY] $ par trimestre",
+        "time_left": "Repart dans @ trimestre(s)",
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",
@@ -841,7 +842,7 @@
         },
         "start_new_sport": {
             "name": "Apprendre [THE_SPORT]",
-            "description": "Lancez-vous dans une nouvelle aventure sportive. Préparez-vous à vous fatiguer et à risquer quelques blessures, mais la récompense est garantie !\n\nLe niveau dans le nouveau sport appris sera basé sur le niveau de l'athlète dans les compétences liées au sport."
+            "description": "Lancez-vous dans une nouvelle aventure sportive. Préparez-vous à vous fatiguer et à risquer quelques blessures, mais la récompense est garantie !\n\nLe niveau dans le nouveau sport appris sera basé sur le niveau de l'athlète dans les compétences liées au sport, à partir du rang D."
         },
         "transfer_sport": {
             "name": "Transfert - [SPORT]",
@@ -907,6 +908,10 @@
             "title": "Planifier les activités",
             "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
         },
+        "skills": {
+            "title": "Lire les compétences",
+            "text": "Chaque sport et chaque compétence a un rang, de F à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,5 fois plus vite. Avec deux flammes, il progresse 2 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
+        },
         "templates": {
             "title": "Plannings types",
             "text": "Depuis la planification, le bouton « Plannings types » donne le même genre de planning à plusieurs athlètes à la fois : entraînement, repos, petits boulots... Il s'adapte au sport de chacun.\n\nVous pouvez aussi enregistrer vos propres plannings depuis l'emploi du temps d'un athlète."
@@ -926,6 +931,10 @@
         "research": {
             "title": "Négocier de nouveaux sports",
             "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Ces négociations durent environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être négocié à la fois, et changer de sport fait perdre l'avancement en cours."
+        },
+        "learn_sport": {
+            "title": "Apprendre un sport",
+            "text": "Un athlète de l'équipe peut apprendre un autre sport de niveau 1 déjà accepté au FIGHT, avec l'activité « Apprendre » de la catégorie « Autres ». Elle dure tout le trimestre et fatigue beaucoup.\n\nSon niveau de départ dépend de ses compétences dans ce sport : si elles sont toutes sous le rang D, il part de zéro."
         },
         "transfer": {
             "title": "Sports de niveau 2",

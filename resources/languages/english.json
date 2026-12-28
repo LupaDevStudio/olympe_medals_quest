@@ -202,6 +202,7 @@
     },
     "recruit": {
         "salary": "Salary: $[SALARY] per quarter",
+        "time_left": "Leaves in @ quarter(s)",
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
@@ -841,7 +842,7 @@
         },
         "start_new_sport": {
             "name": "Learn [THE_SPORT]",
-            "description": "Embark on a new sporting adventure. Get ready to tire yourself out and risk a few injuries, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it."
+            "description": "Embark on a new sporting adventure. Get ready to tire yourself out and risk a few injuries, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it, from rank D."
         },
         "transfer_sport": {
             "name": "Transfer - [SPORT]",
@@ -907,6 +908,10 @@
             "title": "Planning activities",
             "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank F to rank S."
         },
+        "skills": {
+            "title": "Reading the skills",
+            "text": "Each sport and each skill has a rank, from F to S. A filled bar is worth one point: ten of them are needed to reach the next rank.\n\nA flame shows a talent: the athlete improves 1.5 times faster. With two flames, they improve twice as fast.\n\nAt the FIGHT, the performance depends 60% on the level in the sport, and 40% on the skills it requires. Train both!"
+        },
         "templates": {
             "title": "Schedule templates",
             "text": "From the planning screen, the \"Templates\" button gives the same kind of schedule to several athletes at once: training, rest, odd jobs... It adapts to each athlete's sport.\n\nYou can also save your own schedules from an athlete's schedule."
@@ -926,6 +931,10 @@
         "research": {
             "title": "Negotiating new sports",
             "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be negotiated at a time, and switching to another sport loses the current progress."
+        },
+        "learn_sport": {
+            "title": "Learning a sport",
+            "text": "An athlete of the team can learn another level 1 sport already accepted at the FIGHT, with the \"Learn\" activity of the \"Others\" category. It lasts the whole quarter and is very tiring.\n\nTheir starting level depends on their skills in this sport: if all of them are below rank D, they start from zero."
         },
         "transfer": {
             "title": "Level 2 sports",

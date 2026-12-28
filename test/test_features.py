@@ -44,6 +44,9 @@ from tools.data_structures import (
     REWARD_FIGHT,
     REWARD_FIGHT,
     SPORTS,
+    WEIGHT_SPORT_PERFORMANCE,
+    WEIGHT_STATS_PERFORMANCE,
+    generate_learning_rates,
     TRAITS
 )
 from tools.dilemmas import (
@@ -449,6 +452,24 @@ class TestGoals(unittest.TestCase):
         game.objectives, game.counters = [{}], {"sponsors": 1, "event": 1}
         game.ending = "olympe"
         self.assertEqual(get_known_tutorials(list_games=[game]), list(TEXT.tutorial))
+
+    def test_explanations_of_the_skills(self):
+        # The numbers written in the explanations are the real ones
+        text = TEXT.tutorial["skills"]["text"]
+        for ratio in (WEIGHT_SPORT_PERFORMANCE, WEIGHT_STATS_PERFORMANCE):
+            self.assertIn(f"{round(100 * ratio)}{TEXT.percent_unit}", text)
+        self.assertEqual({generate_learning_rates() for _ in range(500)}, {1, 1.5, 2})
+
+        # No point below the rank D in the skills of the new sport
+        athlete = prepare_game().team[0]
+        activity = next(
+            activity for activity_id, activity in ACTIVITIES.items()
+            if activity_id.startswith("start_new_sport_"))
+        for points, expected_points in ((19, 0), (20, 5)):
+            for stat in athlete.stats:
+                athlete.stats[stat]["points"] = points
+            self.assertEqual(
+                activity.get_dict_new_sport(athlete=athlete)["points"], expected_points)
 
     def test_texts_of_goals(self):
         for sponsor in SPONSORS_DICT.values():

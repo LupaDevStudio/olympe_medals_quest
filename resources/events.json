@@ -59,6 +59,9 @@
                     "stats_technique_1",
                     "stats_precision_1",
                     "stats_charm_1"
+                ],
+                "tutorials": [
+                    "skills"
                 ]
             }
         },
@@ -207,7 +210,11 @@
                 "max_year": 5,
                 "seen_dialog": "olympe_sports_research"
             },
-            "effects": {},
+            "effects": {
+                "tutorials": [
+                    "learn_sport"
+                ]
+            },
             "before_report": true
         },
         "hector_recruit": {
