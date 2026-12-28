@@ -53,7 +53,6 @@ from tools.data_structures import (
     Medal,
     Athlete,
     MIN_FATIGUE_TIRED_PORTRAIT,
-    MIN_INJURY_RISK_WARNING,
     SPORTS,
     convert_points_to_tier_rank
 )
@@ -1081,7 +1080,7 @@ class RecruitCard(RelativeLayout):
                 title_card=self.athlete.full_name,
                 salary=self.athlete.salary,
                 age=TEXT.general["age"].replace("@", str(self.athlete.age)),
-                trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
+                trait=TEXT.traits[self.athlete.trait]["name"] + TEXT.colon +
                 TEXT.traits[self.athlete.trait]["description"],
                 reputation=TEXT.general["reputation"].replace(
                     "@", str(int(self.athlete.reputation))
@@ -1322,7 +1321,8 @@ class PlanificationCard(RelativeLayout):
             state["injury_text"] = TEXT.planification["injury"].replace(
                 "@", convert_ratio_to_percentage(self.athlete.get_probability_injury(
                     injury_risk=injury_risk, fatigue=fatigue)))
-            state["is_at_risk"] = injury_risk >= MIN_INJURY_RISK_WARNING
+            state["is_at_risk"] = self.athlete.is_injury_likely(
+                injury_risk=injury_risk, fatigue=fatigue)
         return state
 
     def update_card(self, *args):

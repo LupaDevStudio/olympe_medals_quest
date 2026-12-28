@@ -16,11 +16,11 @@
         "next": "Suivant",
         "previous": "Précédent",
         "level": "Niveau",
-        "fatigue_evolution": "Fatigue : @% -> €%",
-        "injury_evolution": "Risque de blessure : @%",
+        "fatigue_evolution": "Fatigue : @ % -> € %",
+        "injury_evolution": "Risque de blessure : @ %",
         "unlock": "Débloquer",
         "unlocked": "Débloqué",
-        "unlocking": "En cours de déblocage",
+        "unlocking": "En négociation",
         "new_sport": "Nouveau sport",
         "a_new_sport": "un nouveau sport",
         "retired": "Ancien athlète",
@@ -159,9 +159,9 @@
         "planification": "Planification",
         "planning": "Emploi du temps",
         "validate": "Passer au trimestre suivant",
-        "injury": "Blessure : @%",
+        "injury": "Blessure : @ %",
         "warning_title": "Avant de valider",
-        "warning_tired": "@ : trop fatigué(e) en fin de trimestre",
+        "warning_tired": "@ : épuisé(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",
         "warning_debt": "Vous finirez le trimestre avec @ $.",
         "warning_question": "Valider quand même ce trimestre ?",
@@ -178,11 +178,11 @@
         "no_effect": "Aucun effet",
         "reputation": "Réputation",
         "fatigue": "Fatigue",
-        "injury_evolution": "Risque de blessure : @% -> €%",
+        "injury_evolution": "Risque de blessure : @ % -> € %",
         "healing": "Accélère la guérison",
         "healing_injury": "Raccourcit l'absence et la perte de compétences",
         "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
-        "research": "Recherche en cours",
+        "research": "Avancement de la négociation",
         "rivals": "Niveau des rivaux",
         "three_times": "Les 3 mois",
         "save_template": "Enregistrer"
@@ -222,6 +222,7 @@
         "voices": "Volume des voix",
         "tutorial": "Tutoriel",
         "see_tutorial": "Lire le tutoriel",
+        "no_tutorial": "Les explications apparaîtront ici au fil de votre partie.",
         "credits": "Crédits",
         "see_credits": "Voir le générique"
     },
@@ -248,10 +249,9 @@
     },
     "sports_menu": {
         "title": "Sports",
-        "cancel_research_title": "Annuler la recherche en cours",
-        "cancel_research_text": "Une recherche est déjà en cours, souhaitez-vous l'annuler pour rechercher @ ?",
-        "progress": "Avancement du lobbying : [PROGRESS] %",
-        "start_research": "Lancer la recherche",
+        "cancel_research_title": "Changer de négociation",
+        "cancel_research_text": "Narcisse négocie déjà ce sport : [SPORT] (avancement : [PROGRESS] %).\n\nSi vous choisissez @, tout cet avancement sera perdu. Voulez-vous vraiment changer ?",
+        "progress": "Avancement de la négociation : [PROGRESS] %",
         "negotiate": "Négocier",
         "official_locked": "Ce sport officiel du FIGHT sera accessible dès que le Hall des Champions aura été construit.",
         "requirements": "Sports requis : [SPORTS]",
@@ -297,7 +297,7 @@
         "scout": "Étudier les rivaux\n(@ $)",
         "champions": "Grands favoris",
         "no_champion": "Aucun champion connu dans ce sport.",
-        "prestige": "Vos dernières médailles attirent de meilleurs rivaux : + @ % de niveau.",
+        "prestige": "Vos dernières médailles attirent de meilleurs rivaux : +@ % de niveau.",
         "rivals_level": "Niveau des rivaux",
         "our_chances": "Vos chances estimées",
         "chance": "[NAME] : médaille [MEDAL] %, or [GOLD] %",
@@ -854,7 +854,7 @@
         },
         "secret_bribe": {
             "name": "Petit billet",
-            "description": "Glisser un petit billet dans la poche du comité de direction du FIGHT accélère nettement l'acceptation du sport en cours de recherche.\n\nMais si la presse l'apprend, la réputation de l'athlète en prendra un coup..."
+            "description": "Glisser un petit billet dans la poche du comité de direction du FIGHT accélère nettement l'acceptation du sport en négociation.\n\nMais si la presse l'apprend, la réputation de l'athlète en prendra un coup..."
         },
         "secret_files": {
             "name": "Dossiers compromettants",
@@ -921,8 +921,8 @@
             "text": "De nouveaux athlètes se présentent régulièrement dans le menu Équipe. Chacun a un prix de recrutement, puis un salaire à verser chaque trimestre.\n\nLes athlètes disponibles ne vous attendront pas éternellement, et le nombre de places dépend de la taille du complexe sportif.\n\nLa pastille sur chaque portrait montre le meilleur sport de l'athlète. Ses couleurs sont celles des compétences à entraîner pour ce sport : on les retrouve devant leurs noms et dans l'arbre des sports."
         },
         "research": {
-            "title": "Rechercher de nouveaux sports",
-            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Ces négociations durent environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être recherché à la fois, et changer de sport fait perdre l'avancement en cours."
+            "title": "Négocier de nouveaux sports",
+            "text": "Dans le menu Sports, choisissez le sport que Narcisse doit faire accepter au FIGHT. Ces négociations durent environ trois ans pour un sport de niveau 1, et cinq ans pour un sport de niveau 2.\n\nUn seul sport peut être négocié à la fois, et changer de sport fait perdre l'avancement en cours."
         },
         "transfer": {
             "title": "Sports de niveau 2",
@@ -990,7 +990,7 @@
         },
         "event": {
             "title": "Les épreuves du FIGHT",
-            "text": "Chaque épreuve se joue en trois manches, et les points s'additionnent. Choisissez une tactique pour vos athlètes avant chaque manche.\n\nPrudent : résultat régulier, et l'athlète récupère.\nÀ fond : plus de points en moyenne, mais irrégulier, fatigant et risqué.\n\nPrenez des risques quand vous êtes derrière, et protégez votre avance quand vous êtes devant !"
+            "text": "Chaque épreuve se joue en trois manches, et les points s'additionnent. Choisissez une tactique pour vos athlètes avant chaque manche.\n\nPrudent : résultat régulier, et l'athlète récupère.\nÀ fond : plus de points en moyenne, mais irrégulier, essoufflant et risqué.\n\nPrenez des risques quand vous êtes derrière, et protégez votre avance quand vous êtes devant !"
         },
         "traits": {
             "title": "Traits de caractère",
@@ -1323,7 +1323,7 @@
         "already_saved": "Ce planning est déjà enregistré, ou ne peut pas convenir à d'autres athlètes.",
         "groups": {
             "fit": "En forme",
-            "tired": "Fatigués",
+            "tired": "Épuisés",
             "hurt": "Malades ou blessés"
         },
         "templates": {
@@ -1369,7 +1369,7 @@
         "skip": "Terminer automatiquement",
         "points": "pts",
         "injured": "Blessé",
-        "exhausted": "Épuisé",
+        "exhausted": "À bout de souffle",
         "effort": "Essoufflé",
         "fresh": "En forme",
         "skip_title": "Terminer automatiquement",
@@ -1380,7 +1380,7 @@
             "risky": "À fond"
         },
         "tactics_help": "Prudent : un peu moins de points, mais régulier, et l'athlète récupère.\nNormal : aucun effet particulier.\nÀ fond : plus de points en moyenne, mais très irrégulier, essouffle l'athlète et peut le blesser.",
-        "tired": "Fatigué(e)",
+        "tired": "Épuisé(e)",
         "positions": [
             "1er",
             "@e",

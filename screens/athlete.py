@@ -202,7 +202,7 @@ class AthleteScreen(OlympeScreen):
                 background_color=COLORS.card_in_card,
                 spacing=3*self.font_ratio)
             trait_card.add_widget(AutoLabel(
-                text=self.my_text["trait"] + " : " + TEXT.traits[self.athlete.trait]["name"],
+                text=self.my_text["trait"] + TEXT.colon + TEXT.traits[self.athlete.trait]["name"],
                 font_ratio=self.font_ratio,
                 label_font=PATH_TITLE_FONT,
                 label_size=FONTS_SIZES.button))

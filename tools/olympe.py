@@ -471,7 +471,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     def add_effect(name: str, value: float, unit: str = "") -> None:
         if value != 0:
             sign = "+" if value > 0 else "-"
-            list_effects.append(f"{name} : {sign}{abs(value):g}{unit}")
+            number = TEXT.format_decimal(abs(value), number_decimals=2)
+            list_effects.append(f"{name}{TEXT.colon}{sign}{number}{unit}")
 
     if activity.all_trimester:
         activity_pos_in_planning = 0
@@ -505,7 +506,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
             TEXT.schedule["reputation"], round(activity.get_gain_reputation(athlete=athlete)))
     if "fatigue" in GAME.unlocked_modes:
         add_effect(
-            TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)), "%")
+            TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)),
+            TEXT.percent_unit)
     if "injury" in GAME.unlocked_modes:
         injury_text = get_injury_effect_text(
             athlete=athlete, activity=activity, fatigue=current_skills["fatigue"],
@@ -520,8 +522,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     elif isinstance(activity, SecretActivity):
         if GAME.get_current_unlocking_sport() is not None:
             research_progress = activity.research_progress
-        add_effect(TEXT.schedule["rivals"], -round(100*activity.rivals_malus), "%")
-    add_effect(TEXT.schedule["research"], round(100*research_progress), "%")
+        add_effect(TEXT.schedule["rivals"], -round(100*activity.rivals_malus), TEXT.percent_unit)
+    add_effect(TEXT.schedule["research"], round(100*research_progress), TEXT.percent_unit)
 
     if activity.healed_health_type is not None:
         list_effects.append(TEXT.schedule[
@@ -964,6 +966,39 @@ def get_events_dict(dialog_code: str) -> dict:
         if dialog_code in EVENTS_DICT[type_event]:
             return EVENTS_DICT[type_event][dialog_code]
     return {}
+
+def get_known_tutorials(list_games: list[Game]) -> list[str]:
+    """
+    Get the tutorials that the user has already discovered, to not reveal the rest of the story.
+
+    Parameters
+    ----------
+    list_games : list[Game]
+        All the games of the user.
+
+    Returns
+    -------
+    list[str]
+        Ids of the tutorials, in the order of the texts.
+    """
+    known_tutorials = set()
+    for game in list_games:
+        tutorials = [
+            tutorial_id for dialog_id in game.seen_dialogs
+            for tutorial_id in get_events_dict(
+                dialog_code=dialog_id).get("effects", {}).get("tutorials", [])]
+        # These ones do not depend on a dialog
+        conditions = {
+            "objectives": game.objectives != [],
+            "contracts": "sponsors" in game.counters,
+            "event": "event" in game.counters,
+            "endless": game.ending != ""
+        }
+        tutorials += [tutorial_id for tutorial_id, is_known in conditions.items() if is_known]
+        known_tutorials.update(
+            tutorial_id for tutorial_id in tutorials
+            if tutorial_id not in game.pending_tutorials)
+    return [tutorial_id for tutorial_id in TEXT.tutorial if tutorial_id in known_tutorials]
 
 def check_event_conditions(GAME: Game, conditions: dict) -> bool:
     """

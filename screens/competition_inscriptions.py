@@ -286,7 +286,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
                     fatigue_label, injury_label = get_fatigue_and_injury_labels(
                         athlete=athlete,
-                        fatigue=clamp(athlete.fatigue + FATIGUE_FIGHT),
+                        fatigue=clamp(
+                            athlete.fatigue +
+                            FATIGUE_FIGHT * athlete.get_trait_factor("fatigue")),
                         injury_risk=athlete.injury_risk)
 
                     inscription_card = CompleteInscriptionCard(

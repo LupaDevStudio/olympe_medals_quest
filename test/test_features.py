@@ -40,6 +40,7 @@ from tools.data_structures import (
     Medal,
     Room,
     ACTIVITIES,
+    EVENTS_DICT,
     SPORTS,
     TRAITS
 )
@@ -89,6 +90,7 @@ from tools.navigation import (
 from tools.olympe import (
     add_immediate_notifications,
     finish_dialog,
+    get_known_tutorials,
     generate_and_add_first_athlete,
     get_activity_effects_text,
     generate_rival,
@@ -406,6 +408,30 @@ class TestGoals(unittest.TestCase):
         self.assertEqual(sorted(skills), sorted(athlete.get_skills()))
         athlete.sports = {}
         self.assertEqual(athlete.get_main_sport(list_sports=[first]), "")
+
+    def test_warning_depends_on_the_displayed_probability(self):
+        athlete = prepare_game().team[0]
+        athlete.trait = ""
+        # A tired athlete is more likely to be injured than a rested one with a higher risk
+        self.assertFalse(athlete.is_injury_likely(injury_risk=0.5, fatigue=0))
+        self.assertTrue(athlete.is_injury_likely(injury_risk=0.45, fatigue=0.9))
+
+    def test_tutorials_do_not_reveal_the_story(self):
+        game = prepare_game()
+        game.seen_dialogs = ["introduction", "hector_sports_activities", "hector_fatigue"]
+        game.pending_tutorials = ["fatigue"]
+        game.objectives, game.counters, game.ending = [], {}, ""
+        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning"])
+        game.pending_tutorials = []
+        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning", "fatigue"])
+        self.assertEqual(get_known_tutorials(list_games=[]), [])
+
+        # All of them can be read at the end
+        game.seen_dialogs = [
+            dialog_id for events in EVENTS_DICT.values() for dialog_id in events]
+        game.objectives, game.counters = [{}], {"sponsors": 1, "event": 1}
+        game.ending = "olympe"
+        self.assertEqual(get_known_tutorials(list_games=[game]), list(TEXT.tutorial))
 
     def test_texts_of_goals(self):
         for sponsor in SPONSORS_DICT.values():

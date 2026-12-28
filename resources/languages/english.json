@@ -20,7 +20,7 @@
         "injury_evolution": "Injury risk: @%",
         "unlock": "Unlock",
         "unlocked": "Unlocked",
-        "unlocking": "Being unlocked",
+        "unlocking": "In negotiation",
         "new_sport": "New sport",
         "a_new_sport": "a new sport",
         "retired": "Former athlete",
@@ -161,7 +161,7 @@
         "validate": "Go to the next quarter",
         "injury": "Injury: @%",
         "warning_title": "Before you confirm",
-        "warning_tired": "@: too tired at the end of the quarter",
+        "warning_tired": "@: exhausted at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
         "warning_debt": "You will end the quarter with $@.",
         "warning_question": "Confirm this quarter anyway?",
@@ -182,7 +182,7 @@
         "healing": "Speeds up recovery",
         "healing_injury": "Shortens the absence and the loss of skills",
         "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
-        "research": "Current research",
+        "research": "Negotiation progress",
         "rivals": "Level of the rivals",
         "three_times": "All 3 months",
         "save_template": "Save"
@@ -221,6 +221,7 @@
         "sound_effects": "Sound effects volume",
         "voices": "Voices volume",
         "tutorial": "Tutorial",
+        "no_tutorial": "The explanations will appear here as you progress in the game.",
         "see_tutorial": "Read the tutorial",
         "credits": "Credits",
         "see_credits": "See the credits"
@@ -248,10 +249,9 @@
     },
     "sports_menu": {
         "title": "Sports",
-        "cancel_research_title": "Cancel the current research",
-        "cancel_research_text": "A research is already in progress, would you like to cancel it to look into @ instead?",
-        "progress": "Lobbying progress: [PROGRESS]%",
-        "start_research": "Start the research",
+        "cancel_research_title": "Switch negotiations",
+        "cancel_research_text": "Narcisse is already negotiating this sport: [SPORT] (progress: [PROGRESS]%).\n\nIf you choose @, all this progress will be lost. Do you really want to switch?",
+        "progress": "Negotiation progress: [PROGRESS]%",
         "negotiate": "Negotiate",
         "official_locked": "This official FIGHT sport will be available once the Hall of Champions has been built.",
         "requirements": "Required sports: [SPORTS]",
@@ -297,7 +297,7 @@
         "scout": "Study the rivals\n($@)",
         "champions": "Favourites",
         "no_champion": "No known champion in this sport.",
-        "prestige": "Your latest medals attract better rivals: + @% in level.",
+        "prestige": "Your latest medals attract better rivals: +@% in level.",
         "rivals_level": "Level of the rivals",
         "our_chances": "Your estimated chances",
         "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
@@ -854,7 +854,7 @@
         },
         "secret_bribe": {
             "name": "Little Banknote",
-            "description": "Slipping a little banknote into the pocket of the FIGHT steering committee greatly speeds up the acceptance of the sport being researched.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
+            "description": "Slipping a little banknote into the pocket of the FIGHT steering committee greatly speeds up the acceptance of the sport in negotiation.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
         },
         "secret_files": {
             "name": "Compromising Files",
@@ -921,8 +921,8 @@
             "text": "New athletes regularly show up in the Team menu. Each of them has a recruitment price, then a salary to be paid every quarter.\n\nAvailable athletes won't wait forever, and the number of places depends on the size of the sports complex.\n\nThe badge on each portrait shows the best sport of the athlete. Its colours are those of the skills to train for this sport: you will find them again before their names and in the tree of the sports."
         },
         "research": {
-            "title": "Researching new sports",
-            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be researched at a time, and switching to another sport loses the current progress."
+            "title": "Negotiating new sports",
+            "text": "In the Sports menu, choose the sport Narcisse has to get accepted at the FIGHT. These negotiations take about three years for a level 1 sport, and five years for a level 2 sport.\n\nOnly one sport can be negotiated at a time, and switching to another sport loses the current progress."
         },
         "transfer": {
             "title": "Level 2 sports",
@@ -1323,7 +1323,7 @@
         "already_saved": "This schedule is already saved, or cannot suit other athletes.",
         "groups": {
             "fit": "Fit",
-            "tired": "Tired",
+            "tired": "Exhausted",
             "hurt": "Ill or injured"
         },
         "templates": {
@@ -1369,8 +1369,8 @@
         "skip": "Finish automatically",
         "points": "pts",
         "injured": "Injured",
-        "exhausted": "Exhausted",
-        "effort": "Out of breath",
+        "exhausted": "Out of breath",
+        "effort": "Panting",
         "fresh": "In shape",
         "skip_title": "Finish automatically",
         "skip_text": "All the remaining rounds will be played automatically, with the \"Normal\" tactic, and you will go directly to the results.\n\nDo you want to continue?",
@@ -1379,8 +1379,8 @@
             "balanced": "Normal",
             "risky": "All out"
         },
-        "tactics_help": "Careful: slightly fewer points, but regular, and the athlete recovers.\nNormal: no particular effect.\nAll out: more points on average, but very irregular, exhausts the athlete and may cause an injury.",
-        "tired": "Tired",
+        "tactics_help": "Careful: slightly fewer points, but regular, and the athlete recovers.\nNormal: no particular effect.\nAll out: more points on average, but very irregular, leaves the athlete out of breath and may cause an injury.",
+        "tired": "Exhausted",
         "positions": [
             "@st",
             "@nd",

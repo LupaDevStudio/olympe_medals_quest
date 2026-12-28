@@ -61,8 +61,8 @@ TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
 
 # Fatigue from which the athletes look tired on their portrait
 MIN_FATIGUE_TIRED_PORTRAIT = 0.7
-# Injury risk from which the user is warned
-MIN_INJURY_RISK_WARNING = 0.5
+# Probability to be injured, as displayed, from which the user is warned
+MIN_PROBABILITY_INJURY_WARNING = 0.15
 
 MAX_ATHLETES_TO_SELECT = 3
 PRICE_FIGHT_SELECTION = {
@@ -1507,6 +1507,14 @@ class Athlete():
         fatigue = self.fatigue if fatigue is None else fatigue
         return injury_risk * (0.5 + fatigue) * FACTOR_PROBABILITY_INJURY * \
             self.get_trait_factor("health_risk")
+
+    def is_injury_likely(self, injury_risk: float, fatigue: float) -> bool:
+        """
+        Check whether the user has to be warned about the probability of injury that is displayed.
+        """
+        probability = self.get_probability_injury(injury_risk=injury_risk, fatigue=fatigue)
+        # Same rounding as the labels
+        return round(probability, 2) >= MIN_PROBABILITY_INJURY_WARNING
 
     def get_probability_illness(self) -> float:
         return (BASE_PROBABILITY_ILLNESS + self.fatigue * FATIGUE_PROBABILITY_ILLNESS) * \

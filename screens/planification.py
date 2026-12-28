@@ -47,7 +47,6 @@ from tools.graphics import (
 )
 from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
-    MIN_INJURY_RISK_WARNING,
     Athlete
 )
 from tools.navigation import must_choose_sport
@@ -299,7 +298,9 @@ class PlanificationScreen(OlympeScreen):
                 continue
             virtual_state = athlete.get_virtual_state_after_planning()
             if "injury" in self.GAME.unlocked_modes and \
-                    virtual_state["injury_risk"] >= MIN_INJURY_RISK_WARNING:
+                    athlete.is_injury_likely(
+                        injury_risk=virtual_state["injury_risk"],
+                        fatigue=virtual_state["fatigue"]):
                 list_warnings.append(my_text["warning_injury"].replace(
                     "@", athlete.full_name).replace(
                     "€", convert_ratio_to_percentage(athlete.get_probability_injury(
