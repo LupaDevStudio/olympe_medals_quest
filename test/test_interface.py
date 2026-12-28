@@ -53,6 +53,7 @@ from screens.achievements import (
 from screens.game import GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
+from screens.team import TeamScreen
 from test.test_features import prepare_game
 from tools.constants import (
     DIALOGS_DICT,
@@ -329,6 +330,18 @@ class TestTexts(unittest.TestCase):
         size, is_too_long = fit_text("Vitesse", PATH_TEXT_FONT, 14, 200, 30)
         self.assertEqual((size, is_too_long), (14, False))
         self.assertTrue(fit_text("Anticonstitutionnellement", PATH_TEXT_FONT, 20, 30, 30)[1])
+
+    def test_sort_of_the_team_by_reputation(self):
+        game = prepare_game()
+        athlete = game.team[0]
+        athlete.reputation = 321.4
+        for modes, sort_key in ((["reputation"], "reputation"), ([], "level")):
+            game.unlocked_modes = modes
+            screen = mock.Mock(GAME=game, sort_key=sort_key)
+            # The reputation is introduced during the story
+            self.assertEqual("reputation" in TeamScreen.get_sorts(screen), modes != [])
+            information = TeamScreen.get_information(screen, athlete=athlete)
+            self.assertEqual("321" in information, sort_key == "reputation")
 
     def test_months_of_the_trimesters(self):
         self.assertEqual(TEXT.get_months(trimester=3), ["Juillet", "Août", "Septembre"])

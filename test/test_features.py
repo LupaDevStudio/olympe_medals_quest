@@ -402,6 +402,8 @@ class TestGoals(unittest.TestCase):
         self.assertEqual(prices, sorted(prices))
         salaries = get_values("salary", lambda athlete: athlete.salary)
         self.assertEqual(salaries, sorted(salaries, reverse=True))
+        reputations = get_values("reputation", lambda athlete: athlete.reputation)
+        self.assertEqual(reputations, sorted(reputations, reverse=True))
         # Each sport is in one block
         sports = get_values(
             "sport", lambda athlete: athlete.get_main_sport(list_sports=list_sports))

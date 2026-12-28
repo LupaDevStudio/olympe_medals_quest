@@ -209,7 +209,8 @@
             "level": "Niveau",
             "sport": "Sport",
             "fatigue": "Fatigue",
-            "salary": "Salaire"
+            "salary": "Salaire",
+            "reputation": "Réputation"
         },
         "fatigue": "Fatigue @ %",
         "available_in": "Indisponible"
