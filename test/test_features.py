@@ -104,6 +104,7 @@ from tools.olympe import (
     generate_and_add_first_athlete,
     get_activity_effects_text,
     generate_rival,
+    generate_age,
     generate_athlete,
     get_potential_text,
     get_report_text,
@@ -336,6 +337,20 @@ class TestFight(unittest.TestCase):
 
 
 class TestGoals(unittest.TestCase):
+
+    def test_all_the_athletes_are_adults(self):
+        rd.seed(8)
+        self.assertGreaterEqual(min(generate_age() for _ in range(2000)), 18)
+        game = prepare_game()
+        for _ in range(20):
+            generate_and_add_first_athlete(GAME=game, main_sport=game.first_sport)
+        self.assertGreaterEqual(min(athlete.age for athlete in game.team), 18)
+        # The candidates of the old saves
+        athlete = generate_athlete(GAME=game)
+        athlete.age = 16
+        game.recrutable_athletes = [athlete]
+        game = Game(json.loads(json.dumps(game.export_dict())))
+        self.assertEqual(game.recrutable_athletes[0].age, 18)
 
     def test_objectives(self):
         rd.seed(4)

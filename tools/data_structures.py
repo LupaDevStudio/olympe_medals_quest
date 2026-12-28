@@ -288,6 +288,9 @@ DIALOG_SPORTS_CATEGORY_2 = "narcisse_sports_2"
 
 ### Ages ###
 
+# All the athletes are adults
+MIN_AGE_ATHLETE = 18
+
 AGE_BEGIN_GROW_OLD = 30
 # The physical potential is the part of the maximum level that the athlete can reach.
 # Each year, it loses this value multiplied by the number of years over the limit.
@@ -2053,6 +2056,9 @@ class Game():
             Athlete(dict_to_load=athlete_dict) for athlete_dict in dict_to_load.get("retired_team", [])]
         self.recrutable_athletes = [
             Athlete(dict_to_load=athlete_dict) for athlete_dict in dict_to_load.get("recrutable_athletes", [])]
+        # There were some minors in the old saves
+        for athlete in self.recrutable_athletes:
+            athlete.age = max(athlete.age, MIN_AGE_ATHLETE)
         self.countries = {
             country_id: Country(dict_to_load=country_dict) for country_id, country_dict in dict_to_load.get("countries", {}).items()}
         self.sports_complex = SportsComplex(

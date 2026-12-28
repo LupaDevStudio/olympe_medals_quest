@@ -7475,7 +7475,7 @@
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Ses parents. Ils demandent une prime. Ils ont un classeur, Phil. Avec des intercalaires. Qu'est-ce qu'on fait ?",
+            "text": "Ses parents. Elle est majeure, mais ce sont eux qui négocient. Ils demandent une prime. Ils ont un classeur, Phil. Avec des intercalaires. Qu'est-ce qu'on fait ?",
             "background": "sports_complex"
         }
     ],
@@ -7561,7 +7561,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Nous n'avons pas les moyens, Hector. Laissons cette jeune fille tranquille.",
+            "text": "Nous n'avons pas les moyens, Hector. Laissons cette jeune femme tranquille.",
             "background": "sports_complex"
         },
         {
