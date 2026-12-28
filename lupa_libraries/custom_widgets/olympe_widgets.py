@@ -90,6 +90,7 @@ from tools.path import (
     PATH_CHARACTERS_IMAGES
 )
 from tools.sounds import play_effect
+from ._common import fit_text
 from .money_layout import MoneyLayout
 from .pressed_buttons import (
     IconPressedButton,
@@ -101,7 +102,10 @@ from .surronded_label import SurroundedLabel
 ### Constants ###
 #################
 
-MAX_LENGTH_SKILL_LABEL = 18
+# Position of the rank and width of each flame before it, compared to the widget with the bars
+X_RANK_STATS = 0.2
+WIDTH_FLAME_STATS = 0.09
+WIDTH_STATS = 0.6
 RADIUS_STAT_BAR = 2
 # Size of the badge with the best sport, compared to the portrait
 SIZE_SPORT_BADGE = 0.4
@@ -651,9 +655,9 @@ class CharacterStats(RelativeLayout):
         ### Images, only if they are needed ###
 
         if self.learning_rate == 2:
-            self.add_icon(name="flame", x=0, width=0.09)
+            self.add_icon(name="flame", x=0, width=WIDTH_FLAME_STATS)
         if self.learning_rate >= 1.5:
-            self.add_icon(name="flame", x=0.09, width=0.09)
+            self.add_icon(name="flame", x=WIDTH_FLAME_STATS, width=WIDTH_FLAME_STATS)
         if self.will_level_up:
             self.add_icon(name="level_up", x=0.9, width=0.1)
 
@@ -721,35 +725,32 @@ class CharacterSkillsLayout(RelativeLayout):
             elif skill in TEXT.sports:
                 text = TEXT.sports[skill]["name"]
 
-            # The longest names are written on two lines
-            font_size = FONTS_SIZES.label if len(text) <= MAX_LENGTH_SKILL_LABEL \
-                else FONTS_SIZES.small_label
+            # The name stops before the flames, or before the rank
+            x_stats = 0.4 if self.show_level_up else 0.4 + 0.6 * 0.17
+            learning_rate = self.skills_dict[skill]["learning_rate"]
+            x_first_icon = 0 if learning_rate == 2 else \
+                WIDTH_FLAME_STATS if learning_rate >= 1.5 else X_RANK_STATS
             skill_label = Label(
                 text=text,
-                font_size=font_size * self.font_ratio,
+                font_size=self.font_size * self.font_ratio,
                 font_name=PATH_TITLE_FONT,
                 color=COLORS.white,
-                size_hint=(0.5, None),
+                size_hint=(x_stats + WIDTH_STATS * x_first_icon - 0.01, None),
                 height=(self.skill_height - 5) * self.font_ratio,
                 padding=(OFFSET_COLOR_SKILL * self.font_ratio, 0, 0, 0),
                 pos_hint={"x": 0, "center_y": pos_y},
                 halign="left",
                 valign="middle"
             )
-            skill_label.bind(size=skill_label.setter('text_size'))
+            skill_label.bind(size=self.fit_skill_label)
             self.add_widget(skill_label)
-
-            if self.show_level_up:
-                pos_hint = {"center_x": 0.7, "center_y": pos_y}
-            else:
-                pos_hint = {"x": 0.4 + 0.6 * 0.17, "center_y": pos_y}
 
             skill_widget = CharacterStats(
                 stat_dict=self.skills_dict[skill],
                 gained_points=self.gain_skills_dict.get(skill, 0),
-                size_hint=(0.6, None),
+                size_hint=(WIDTH_STATS, None),
                 height=(self.skill_height - 5) * self.font_ratio,
-                pos_hint=pos_hint,
+                pos_hint={"x": x_stats, "center_y": pos_y},
                 font_ratio=self.font_ratio
             )
             self.add_widget(skill_widget)
@@ -759,6 +760,18 @@ class CharacterSkillsLayout(RelativeLayout):
                 skill_widget.opacity = OPACITY_USELESS_SKILL
             self.draw_colors(skill=skill, index=idx, opacity=skill_label.opacity)
             idx += 1
+
+    def fit_skill_label(self, label: Label, size: list[float]) -> None:
+        """
+        Reduce a long name or write it on two lines, to never cover the flames.
+        """
+        label.text_size = size
+        label.font_size = fit_text(
+            text=label.text,
+            font_name=label.font_name,
+            font_size=self.font_size * self.font_ratio,
+            width=label.width - label.padding[0],
+            height=label.height)[0]
 
     def draw_colors(self, skill: str, index: int, opacity: float) -> None:
         """

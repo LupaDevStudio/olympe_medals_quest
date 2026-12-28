@@ -8,6 +8,7 @@ Check the texts and the tools of the interface.
 
 ### Python imports ###
 
+import itertools
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -16,6 +17,8 @@ from unittest import mock
 
 from kivy.base import EventLoop
 from kivy.lang import Builder
+from kivy.uix.image import Image
+from kivy.uix.label import Label
 from kivy.uix.widget import Widget
 
 ### Local imports ###
@@ -28,6 +31,8 @@ from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
 from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
+    CharacterSkillsLayout,
+    CharacterStats,
     OlympeCard,
     SportLabelButton
 )
@@ -303,6 +308,35 @@ class TestWidgets(unittest.TestCase):
         # Only the long ones are reduced
         self.assertIn(1, sizes)
         self.assertLess(min(sizes), 1)
+
+    def test_names_of_the_skills_do_not_cover_the_flames(self):
+        self.load_graphics()
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language, learning_rate, show_level_up in itertools.product(
+                ("french", "english"), (1, 1.5, 2), (True, False)):
+            TEXT.change_language(language)
+            # Same size as on the schedule of an athlete
+            layout = CharacterSkillsLayout(
+                skills_dict={
+                    sport_id: {"points": 25, "learning_rate": learning_rate}
+                    for sport_id in SPORTS},
+                show_level_up=show_level_up, size_hint=(None, None), size=(270, 30 * len(SPORTS)))
+            for _ in range(3):
+                EventLoop.idle()
+            labels = [child for child in layout.children if isinstance(child, Label)]
+            stats = [child for child in layout.children if isinstance(child, CharacterStats)]
+            self.assertEqual(len(labels), len(SPORTS))
+            for label, widget in zip(labels, stats):
+                first_icon = min(
+                    [widget.ids.rank_indicator.x] +
+                    [child.x for child in widget.children if isinstance(child, Image)])
+                with self.subTest(text=label.text, learning_rate=learning_rate):
+                    self.assertLess(label.right, widget.x + first_icon)
+                    self.assertLessEqual(label.texture_size[0], label.width + 1)
+                    # The whole name is visible
+                    self.assertFalse(fit_text(
+                        label.text, label.font_name, layout.font_size,
+                        label.width - label.padding[0], label.height)[1])
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):
