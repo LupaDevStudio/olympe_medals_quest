@@ -1527,8 +1527,8 @@
         "effects": {
             "nothing": "no consequence",
             "money": "$@",
-            "fatigue": "@% fatigue for the team",
-            "reputation": "@ reputation for the team",
+            "fatigue": "@% fatigue for each athlete",
+            "reputation": "@ reputation for each athlete",
             "experience_bonus": "@% experience this quarter",
             "rivals_malus": "@% for the rivals at the FIGHT",
             "cheating": "dishonest action",
