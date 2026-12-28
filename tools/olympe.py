@@ -1491,7 +1491,6 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     points_beginners = [
         dict_sport["points"] for athlete in GAME.team for dict_sport in athlete.sports.values()
         if dict_sport.get("is_beginner", False)]
-    number_objectives_done = sum(objective["done"] for objective in GAME.objectives)
     list_points = [
         skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
     max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
@@ -1521,8 +1520,6 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "hurt_team": (sum(athlete.is_hurt for athlete in GAME.team), 3),
         "all_rooms": (len(GAME.sports_complex.rooms_bought), len(ROOMS_EVOLUTION_DICT)),
         "contracts": (GAME.counters.get("contracts", 0), 5),
-        "all_objectives": (1, 1) if GAME.counters.get("all_objectives", 0) > 0 else
-        (number_objectives_done, max(len(GAME.objectives), 1)),
         "money": (max(GAME.money, 0), 1000000),
         "sports_10": (len(GAME.unlocked_sports), 10),
         "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),

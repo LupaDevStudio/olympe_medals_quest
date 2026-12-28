@@ -80,8 +80,7 @@ CATEGORIES_ACHIEVEMENTS = {
         "sports_complex": "sports_complex",
         "all_rooms": "achievements/all_rooms",
         "money": "money",
-        "contracts": "achievements/contracts",
-        "all_objectives": "activities_menu"
+        "contracts": "achievements/contracts"
     },
     "story": {
         "no_athletes": "achievements/no_athletes",

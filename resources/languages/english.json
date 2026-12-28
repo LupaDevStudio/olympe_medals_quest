@@ -1230,10 +1230,6 @@
             "name": "Sandwich man",
             "description": "Fulfil 5 sponsor contracts."
         },
-        "all_objectives": {
-            "name": "Model minister",
-            "description": "Complete all of Olympe's missions before a FIGHT."
-        },
         "no_money": {
             "name": "Hector's cardboard box",
             "description": "No longer have enough money to pay the salaries."

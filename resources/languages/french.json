@@ -1230,10 +1230,6 @@
             "name": "Homme-sandwich",
             "description": "Remplir 5 contrats de sponsors."
         },
-        "all_objectives": {
-            "name": "Ministre modèle",
-            "description": "Accomplir toutes les missions d'Olympe avant un FIGHT."
-        },
         "no_money": {
             "name": "Le carton d'Hector",
             "description": "Ne plus avoir de quoi payer les salaires."

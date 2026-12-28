@@ -130,6 +130,8 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 # Reinforcement of the rivals for each victory of the user in the same competition
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
+# Achievements of the previous versions
+REMOVED_ACHIEVEMENTS = ("all_objectives",)
 # Between two ranks, from F to S
 POINTS_PER_RANK = 10
 # Number of trimesters without any victory to forget one of them
@@ -2122,7 +2124,10 @@ class Game():
         self.competitions = dict_to_load.get("competitions", {})
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
-        self.trimester_report = dict_to_load.get("trimester_report", [])
+        # The achievements removed from the game can still be in the report of an old save
+        self.trimester_report = [
+            event for event in dict_to_load.get("trimester_report", [])
+            if event["parameters"].get("ACHIEVEMENT") not in REMOVED_ACHIEVEMENTS]
         self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})

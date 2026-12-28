@@ -1682,23 +1682,27 @@ class TestPlannings(unittest.TestCase):
 
         self.check_unlocked(game, "all_rooms", buy_rooms)
 
-        # The goals are counted when they are reached
+        # The contracts are counted when they are fulfilled
         goal = {"type": "money", "target": 10, "baseline": 0, "done": False}
         game.money = 5
-        game.objectives = [dict(goal)]
         game.contracts = [
             {**goal, "sponsor": "mcduck", "deadline": 999, "bonus": 1, "penalty": 1, "advance": 1}
             for _ in range(5)]
 
-        def reach_goals() -> None:
+        def fulfil_contracts() -> None:
             game.money = 20
             check_goals(GAME=game)
 
-        self.check_unlocked(game, "all_objectives", reach_goals)
-        self.assertIn("contracts", get_unlocked_achievements(game))
-        # A new list of missions does not remove the progress
-        game.objectives = [dict(goal)]
-        self.assertIn("all_objectives", get_unlocked_achievements(game))
+        self.check_unlocked(game, "contracts", fulfil_contracts)
+
+    def test_removed_achievements_do_not_break_the_old_saves(self):
+        game = prepare_game()
+        game.trimester_report = []
+        for achievement_id in ("all_objectives", "contracts"):
+            game.add_to_report("achievement", ACHIEVEMENT=achievement_id)
+        game = Game(game.export_dict())
+        self.assertEqual(len(game.trimester_report), 1)
+        self.assertIn(TEXT.achievements["contracts"]["name"], get_report_text(GAME=game))
 
     def test_achievements_of_the_story(self):
         game = prepare_game(year=8)
