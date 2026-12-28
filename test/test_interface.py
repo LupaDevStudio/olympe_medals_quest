@@ -14,6 +14,7 @@ from unittest import mock
 
 ### Kivy imports ###
 
+from kivy.base import EventLoop
 from kivy.lang import Builder
 from kivy.uix.widget import Widget
 
@@ -276,6 +277,32 @@ class TestWidgets(unittest.TestCase):
         self.assertIs(card.children[0], content)
         card.icon_mode = False
         self.assertEqual(set(card.header_parts), {"button_mode"})
+
+    def test_long_titles_are_not_behind_the_buttons(self):
+        self.load_graphics()
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        sizes = set()
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            for room in TEXT.rooms.values():
+                title = TEXT.sports_complex["room"].replace("[ROOM]", room["name"]).replace(
+                    "[LEVEL]", TEXT.general["level"] + " 1")
+                # Same size as on a phone
+                card = OlympeCard(
+                    header_mode=True, header_text=title, icon_mode=True,
+                    size_hint=(None, None), size=(309, 300))
+                for _ in range(3):
+                    EventLoop.idle()
+                label = card.ids.label
+                sizes.add(card.title_ratio)
+                with self.subTest(title=title):
+                    self.assertGreater(label.width, 0)
+                    self.assertLessEqual(
+                        label.right, card.width - card.icon_width - 0.025 * card.width)
+                    self.assertLessEqual(label.height, card.header_height)
+        # Only the long ones are reduced
+        self.assertIn(1, sizes)
+        self.assertLess(min(sizes), 1)
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):

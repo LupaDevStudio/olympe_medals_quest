@@ -63,6 +63,8 @@
 
 <OlympeCard>:
     icon_width: 0.65*min(root.header_height, HEADER_HEIGHT)*root.font_ratio
+    # Same positions as the optional parts on the right of the header
+    title_width: root.width - label.x - 8*root.font_ratio - (root.icon_width + 0.025*root.width if root.icon_mode else 0) - (0.025*root.width + root.money_size_hint[0]*root.width if root.money_mode else 0.025*root.width + 0.35*root.width if root.button_mode else 0.03*root.width + 14*root.font_ratio if root.arrow_mode else 0)
 
     canvas.before:
         # Background
@@ -88,13 +90,13 @@
     Label:
         id: label
         text: root.header_text
-        font_size: root.font_ratio * root.font_size
+        font_size: root.font_ratio * root.font_size * root.title_ratio
         font_name: root.text_font_name
         x: MARGIN*root.font_ratio if not root.image_mode and not root.first_icon_mode else 2*MARGIN*root.font_ratio + (0.6 if root.first_icon_mode else 0.8)*root.header_height*root.font_ratio
         y: root.height - root.header_height//2*root.font_ratio - self.height//2
         shorten: False if not root.right_surrounded_label_mode else True
         size_hint: (None, None)
-        text_size: (None, None) if not root.right_surrounded_label_mode else (root.width*0.4, None)
+        text_size: (root.width*0.4, None) if root.right_surrounded_label_mode else (root.title_width, None) if root.title_ratio == MIN_TITLE_RATIO else (None, None)
         size: self.texture_size
         halign: "left"
         valign: "middle"

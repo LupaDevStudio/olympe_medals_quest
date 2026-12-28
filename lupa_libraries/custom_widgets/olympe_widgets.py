@@ -8,12 +8,14 @@ Module to create a custom scrollview with appropriate colors and size.
 
 ### Python imports ###
 
+from functools import lru_cache
 from itertools import islice
 from typing import Iterator
 
 ### Kivy imports ###
 
 from kivy.clock import Clock
+from kivy.core.text import Label as CoreLabel
 from kivy.graphics import (
     Color,
     Ellipse,
@@ -74,6 +76,7 @@ from tools.graphics import (
     SKILL_HEIGHT,
     INFORMATION_HEIGHT,
     TRAIT_HEIGHT,
+    MIN_TITLE_RATIO,
     MARGIN,
     BUTTON_HEIGHT,
     RADIUS_SMALL,
@@ -337,6 +340,16 @@ class HeaderIconButton(HeaderPart, IconPressedButton):
     pass
 
 
+@lru_cache(maxsize=512)
+def get_text_width(text: str, font_name: str) -> float:
+    """
+    Get the width of the longest line of a text, divided by the size of the font.
+    """
+    font_size = 50
+    label = CoreLabel(font_size=font_size, font_name=font_name)
+    return max(label.get_extents(line)[0] for line in text.split("\n")) / font_size
+
+
 class OlympeCard(RelativeLayout):
     """
     Card with a header, whose optional parts are only created when they are needed.
@@ -416,10 +429,16 @@ class OlympeCard(RelativeLayout):
     font_size = NumericProperty(FONTS_SIZES.subtitle)
     text_font_name = StringProperty(PATH_TITLE_FONT)
     font_color = ColorProperty(COLORS.white)
+    # Space for the title before the parts on the right, and reduction of its font to respect it
+    title_width = NumericProperty()
+    title_ratio = NumericProperty(1)
 
     def __init__(self, **kw):
         self.header_parts = {}
         super().__init__(**kw)
+        for name in ("title_width", "header_text", "font_size", "font_ratio", "text_font_name"):
+            self.fbind(name, self.update_title_ratio)
+        self.update_title_ratio()
         for mode in self.HEADER_PARTS:
             self.fbind(mode, self.update_header_part, mode)
             self.update_header_part(mode)
@@ -439,6 +458,18 @@ class OlympeCard(RelativeLayout):
             self.add_widget(self.header_parts[mode], index=len(self.children))
         elif not is_displayed and mode in self.header_parts:
             self.remove_widget(self.header_parts.pop(mode))
+
+    def update_title_ratio(self, *_) -> None:
+        """
+        Reduce the font of the title when it would be behind the parts on the right.
+        """
+        text_width = get_text_width(text=self.header_text, font_name=self.text_font_name) * \
+            self.font_size * self.font_ratio
+        if self.title_width <= 0 or text_width <= self.title_width:
+            self.title_ratio = 1
+        else:
+            # The text is written on two lines if it is still too long
+            self.title_ratio = max(self.title_width / text_width * 0.99, MIN_TITLE_RATIO)
 
     def lighten_if_inside_card(self, *args) -> None:
         """
