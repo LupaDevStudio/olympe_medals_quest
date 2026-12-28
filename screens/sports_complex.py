@@ -15,7 +15,6 @@ from functools import partial
 from kivy.properties import (
     StringProperty
 )
-from kivy.uix.label import Label
 from kivy.uix.widget import Widget
 
 ### Local imports ###
@@ -39,10 +38,7 @@ from tools.graphics import (
     SMALL_ROOM_HEIGHT,
     BIG_BUTTON_HEIGHT,
     ROOM_HEIGHT,
-    SUBTITLE_HEIGHT,
-    MARGIN,
-    COLORS,
-    FONTS_SIZES
+    MARGIN
 )
 from tools.data_structures import (
     Room,
@@ -56,7 +52,6 @@ from tools.olympe import (
 from tools.path import (
     PATH_BACKGROUNDS,
     PATH_THUMBNAILS,
-    PATH_TITLE_FONT,
     get_background_path
 )
 
@@ -67,9 +62,6 @@ from tools.path import (
 ID_SPORTS_COMPLEX = "sports_complex"
 # Text displayed when there is nothing to buy
 ID_NO_ROOM = "no_room"
-# Titles of the two parts of the list
-ID_FOR_SALE = "rooms_for_sale"
-ID_OWNED = "rooms_owned"
 
 #############
 ### Class ###
@@ -242,35 +234,14 @@ class SportsComplexScreen(OlympeScreen):
         Get the ids of all the elements of the list: the cards for sale, then the other ones.
         """
         list_cards = self.get_cards_for_sale()
-        if list_cards != []:
-            list_cards.insert(0, ID_FOR_SALE)
         if self.GAME.available_rooms == {}:
             list_cards.append(ID_NO_ROOM)
-        owned_cards = self.get_owned_cards()
-        if owned_cards != []:
-            list_cards += [ID_OWNED] + owned_cards
-        return list_cards
+        return list_cards + self.get_owned_cards()
 
     def fill_scrollview(self):
         self.room_cards = {}
         self.fill_progressively(
             list_items=self.get_list_cards(), create_widget=self.create_card)
-
-    def create_title(self, text: str) -> Label:
-        """
-        Create the title of a part of the list.
-        """
-        label = Label(
-            text=text,
-            font_name=PATH_TITLE_FONT,
-            font_size=FONTS_SIZES.subtitle*self.font_ratio,
-            color=COLORS.gold,
-            size_hint=(SCROLLVIEW_WIDTH, None),
-            height=SUBTITLE_HEIGHT*self.font_ratio,
-            halign="left",
-            valign="middle")
-        label.bind(size=label.setter("text_size"))
-        return label
 
     def get_level_text(self, card_id: str, level: int, is_owned: bool) -> str:
         """
@@ -289,10 +260,8 @@ class SportsComplexScreen(OlympeScreen):
 
     def create_card(self, card_id: str) -> Widget:
         """
-        Create the card of the sports complex or of a room, folded or not, or another element.
+        Create the card of the sports complex or of a room, folded or not.
         """
-        if card_id in (ID_FOR_SALE, ID_OWNED):
-            return self.create_title(text=TEXT.sports_complex[card_id])
         if card_id == ID_NO_ROOM:
             return create_information_label(
                 text=TEXT.sports_complex["no_room"], font_ratio=self.font_ratio)
@@ -422,16 +391,14 @@ class SportsComplexScreen(OlympeScreen):
             confirm_function=partial(self.buy_room, room_id))
 
     def buy_room(self, room_id: str):
-        has_owned_cards = self.get_owned_cards() != []
         self.GAME.buy_sports_complex(room_id=room_id)
         USER_DATA.save_changes()
 
         self.reload_language()
         if room_id not in self.get_cards_for_sale():
             self.unfolded_cards.discard(room_id)
-        if room_id == ID_SPORTS_COMPLEX or self.GAME.available_rooms == {} or \
-                has_owned_cards != (self.get_owned_cards() != []):
-            # New rooms are available, or one of the two parts of the list appears or disappears
+        if room_id == ID_SPORTS_COMPLEX or self.GAME.available_rooms == {}:
+            # New rooms are available, or nothing is available anymore
             self.ids.scrollview_layout.reset_scrollview()
             self.ids.scrollview.scroll_y = 1
             self.fill_scrollview()
