@@ -60,7 +60,7 @@ from tools.constants import (
 )
 from tools.data_structures import SPORTS
 from tools.graphics import COLORS
-from tools.olympe import generate_athlete, get_report_text
+from tools.olympe import generate_athlete
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
 #################
@@ -329,19 +329,6 @@ class TestTexts(unittest.TestCase):
         size, is_too_long = fit_text("Vitesse", PATH_TEXT_FONT, 14, 200, 30)
         self.assertEqual((size, is_too_long), (14, False))
         self.assertTrue(fit_text("Anticonstitutionnellement", PATH_TEXT_FONT, 20, 30, 30)[1])
-
-    def test_report_of_many_competitions(self):
-        game = prepare_game()
-        for position in range(1, 6):
-            game.add_to_report(
-                "competition_won" if position <= 3 else "competition_lost", NAME=f"N{position}",
-                SPORT=game.first_sport, POSITION=position, MONEY=1000 if position <= 3 else 0)
-        game.add_to_report("subsidy", MONEY=1)
-        text = get_report_text(GAME=game)
-        self.assertIn("3 podiums sur 5", text)
-        self.assertIn("N1 (1), N2 (2), N3 (3)", text)
-        self.assertEqual(len(text.split("\n\n")), 2)
-        self.assertNotIn("[", text)
 
     def test_months_of_the_trimesters(self):
         self.assertEqual(TEXT.get_months(trimester=3), ["Juillet", "Août", "Septembre"])

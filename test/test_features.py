@@ -1194,18 +1194,39 @@ class TestPlannings(unittest.TestCase):
                     self.assertLessEqual(goal["target"], seasons * game.number_athletes)
                 self.assertLess(game.objectives[0]["target"], 9)
 
+    def test_money_of_all_the_competitions(self):
+        rd.seed(2)
+        has_won = set()
+        for points in (0, 30, 60):
+            game, athlete, activity = self.prepare_competition()
+            for member in game.team[:2]:
+                member.sports[activity.sport_id] = {"points": points, "learning_rate": 1}
+            athlete.current_planning = [activity.id] * 3
+            game.team[1].current_planning = [activity.id.replace("national", "continental")] * 3
+            game.go_to_next_trimester()
+            self.assertGreater(len(game.competition_results), 0)
+            money = sum(result["money"] for result in game.competition_results)
+            events = [
+                event["parameters"] for event in game.trimester_report
+                if event["code"] == "competitions_money"]
+            self.assertEqual(events, [{"MONEY": money}] if money > 0 else [])
+            has_won.add(money > 0)
+        self.assertEqual(has_won, {True, False})
+
     def test_results_of_a_competition_are_revealed(self):
         game, athlete, activity = self.prepare_competition()
         favourite = get_favourite(GAME=game, activity=activity)
         for _ in range(30):
             game.competition_results = []
             game.trimester_report = []
+            money = game.money
             activity.apply_activity(athlete=athlete, game=game)
             result = Game(game.export_dict()).competition_results[0]
-            self.assertEqual(
-                result["position"], game.trimester_report[0]["parameters"]["POSITION"])
+            self.assertEqual(result["money"], game.money - money)
+            # The user does not read the same results twice
+            self.assertEqual(game.trimester_report, [])
 
-            # The ranking is the same as the one of the report, without any tie
+            # The ranking is the same as the one of the result, without any tie
             ranking = get_competition_ranking(GAME=game, result=result)
             self.assertEqual(ranking[result["position"] - 1][0].id, athlete.id)
             points = [value for _, value in ranking]

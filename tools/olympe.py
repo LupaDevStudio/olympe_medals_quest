@@ -119,9 +119,6 @@ SALARY_FIRST_ATHLETE = 1200
 MIN_REST_LOST = 0.005
 # Limit of the raise of an athlete each year, the rest being asked the next year
 MAX_YEARLY_RAISE = 0.5
-# Events of the report about the competitions
-REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
-MAX_COMPETITIONS_REPORT = 3
 # Panic of Hector when the team is empty
 DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
 # Each one with a different job
@@ -276,24 +273,7 @@ def get_report_text(GAME: Game) -> str:
         Text to display, empty if nothing happened.
     """
     list_lines = []
-    report = GAME.trimester_report
-
-    # The results of the competitions are summarized when there are too many of them
-    competitions = [
-        event["parameters"] for event in report if event["code"] in REPORT_COMPETITIONS]
-    if len(competitions) > MAX_COMPETITIONS_REPORT:
-        podiums = [result for result in competitions if result["MONEY"] > 0]
-        report = [event for event in report if event["code"] not in REPORT_COMPETITIONS]
-        report.insert(0, {"code": "competitions_summary", "parameters": {
-            "PODIUMS": len(podiums),
-            "NUMBER": len(competitions),
-            "MONEY": sum(result["MONEY"] for result in podiums),
-            "NAMES": ", ".join(
-                f"{result['NAME']} ({result['POSITION']})" for result in sorted(
-                    podiums, key=lambda result: (result["POSITION"], -result["MONEY"]))
-            ) or "-"}})
-
-    for event in report:
+    for event in GAME.trimester_report:
         text: str = TEXT.report[event["code"]]
         for key, value in event["parameters"].items():
             if key == "SPORT":

@@ -1126,10 +1126,7 @@
     "report": {
         "fight_rewards": "Médailles gagnées au FIGHT : [NUMBER]. Gains : [MONEY] $ !",
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
-        "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
-        "competition_won": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rapporte [MONEY] $ !",
-        "competitions_summary": "Compétitions : [PODIUMS] podiums sur [NUMBER], et [MONEY] $ gagnés.\nSur le podium : [NAMES]",
-        "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",
+        "competitions_money": "Vos athlètes ont gagné [MONEY] $ au total en compétition !",
         "new_sport_learned": "[NAME] maîtrise désormais les bases d'un nouveau sport : [SPORT].",
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
         "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",

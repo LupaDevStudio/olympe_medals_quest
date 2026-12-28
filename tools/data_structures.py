@@ -216,6 +216,8 @@ FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
 # Points lost in all the skills except the charm, for each trimester of absence
 POINTS_LOST_INJURY = 3
+# Events of the report which only exist in the old saves
+OLD_REPORT_CODES = ("achievement", "competition_first", "competition_won", "competition_lost")
 # Characters met during the story, but who work for the rivals
 CHARACTERS_HESPERIA = ("midas", "daphne")
 
@@ -947,19 +949,8 @@ class CompetitionActivity(Activity):
         else:
             athlete.add_reputation(-REPUTATION_LOST_DEFEAT)
 
-        code = "competition_won" if reward > 0 else "competition_lost"
-        favourite = game.get_competition(activity_id=self.id).get("favourite", {})
         if result == 1:
             game.win_competition(activity_id=self.id)
-            if favourite != {}:
-                code = "competition_first"
-        game.add_to_report(
-            code,
-            FAVOURITE=favourite.get("name", ""),
-            NAME=athlete.full_name,
-            SPORT=self.sport_id,
-            POSITION=result,
-            MONEY=reward)
         # The results are revealed with an animation
         game.competition_results.append({
             "activity_id": self.id,
@@ -2135,10 +2126,10 @@ class Game():
         self.competitions = dict_to_load.get("competitions", {})
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
-        # The achievements were in the report of the old saves, but they have their notifications now
+        # The achievements and the results of each competition were in the report of the old saves
         self.trimester_report = [
             event for event in dict_to_load.get("trimester_report", [])
-            if event["code"] != "achievement"]
+            if event["code"] not in OLD_REPORT_CODES]
         self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})
@@ -2678,6 +2669,11 @@ class Game():
                 self.first_performers.setdefault(activity.id, athlete.id)
         self.keep_best_counter(
             "season_podiums", sum(result["money"] > 0 for result in self.competition_results))
+
+        # The details are revealed with an animation
+        money_competitions = sum(result["money"] for result in self.competition_results)
+        if money_competitions > 0:
+            self.add_to_report("competitions_money", MONEY=money_competitions)
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
