@@ -509,7 +509,9 @@ class TestGoals(unittest.TestCase):
         game.buy_sports_complex(room_id="conference_room")
         begin_sponsors(GAME=game)
         self.assertNotEqual(game.sponsor_offers, [])
-        self.assertIn("contracts", game.pending_tutorials)
+        # They are presented by a guide, instead of a popup
+        self.assertEqual((game.pending_guides, game.pending_tutorials), (["sponsors"], []))
+        self.assertEqual(Game(game.export_dict()).pending_guides, ["sponsors"])
         self.assertTrue(is_menu_unlocked(GAME=game, screen_name="sponsors"))
 
         # The contracts signed too early in the old saves can still be fulfilled

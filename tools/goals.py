@@ -581,4 +581,4 @@ def begin_sponsors(GAME: Game) -> None:
     if GAME.can_receive_sponsors() and "sponsors" not in GAME.counters:
         GAME.increase_counter("sponsors")
         generate_sponsor_offers(GAME=GAME)
-        GAME.pending_tutorials.append("contracts")
+        GAME.pending_guides.append("sponsors")

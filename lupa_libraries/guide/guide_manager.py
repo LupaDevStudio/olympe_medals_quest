@@ -47,10 +47,10 @@ from tools.navigation import get_navigation_menus
 
 # Character explaining each guide, Hector by default
 GUIDE_CHARACTERS = {"talk": "olympe", "sport": "narcisse", "templates": "simon",
-                    "sports_complex": "ariane", "objectives": "olympe"}
+                    "sports_complex": "ariane", "objectives": "olympe", "sponsors": "narcisse"}
 SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
-    "competition_inscriptions", "objectives"]
+    "competition_inscriptions", "objectives", "sponsors"]
 
 # Explanations about the rooms, with the card to show
 EXPLANATIONS_ROOMS = {
@@ -204,6 +204,8 @@ class GuideManager:
             return [], ""
         if manager.current == "game":
             return self.get_step_game()
+        if self.guide_id == "sponsors":
+            return self.get_step_sponsors(screen_name=manager.current)
         if self.guide_id in PLANNING_GUIDES:
             return self.get_step_planning(screen_name=manager.current)
         if self.guide_id in MENU_GUIDES:
@@ -214,7 +216,26 @@ class GuideManager:
             return self.get_step_inscription()
         return [], ""
 
+    def get_step_sponsors(self, screen_name: str) -> tuple[list[Widget], str]:
+        """
+        Show the offers of the sponsors, from the screen where their room has been bought.
+        """
+        if screen_name == "sponsors":
+            for message_id, card in (
+                    ("sponsors_offer", next(iter(self.screen.offer_cards), None)),
+                    ("sponsors_number", self.screen.offers_card)):
+                if card is not None and self.must_explain(message_id):
+                    self.scroll_to(card)
+                    return [card], message_id
+            self.finish_guide(guide_id=self.guide_id)
+            return [], ""
+        if screen_name == "objectives":
+            return self.find_tab(tab="sponsors"), "sponsors_tab"
+        return self.find_menu(menu="objectives"), "sponsors_menu"
+
     def get_step_game(self) -> tuple[list[Widget], str]:
+        if self.guide_id == "sponsors":
+            return self.get_step_sponsors(screen_name="game")
         menu = MENU_GUIDES.get(self.guide_id, {}).get("menu")
         if menu is not None:
             return self.find_menu(menu=menu), f"{self.guide_id}_menu"
@@ -224,6 +245,24 @@ class GuideManager:
         index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
         return find_child(self.screen.navigation_bar, index=index)
 
+    def find_tab(self, tab: str) -> list[Widget]:
+        if self.screen.tabs is None:
+            return []
+        list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
+        return find_child(self.screen.tabs, index=list_tabs.index(tab)) \
+            if tab in list_tabs else []
+
+    def scroll_to(self, card: Widget) -> None:
+        """
+        Make a card visible, only once to let the user scroll.
+        """
+        ids = self.screen.ids
+        # A short list is already entirely visible
+        if card is not self.last_scrolled_widget and \
+                ids.scrollview_layout.height > ids.scrollview.height:
+            self.last_scrolled_widget = card
+            ids.scrollview.scroll_to(card, animate=False)
+
     def find_room(self, card_id: str) -> list[Widget]:
         """
         Get the card of a room and make it visible. The cards are progressively created.
@@ -231,12 +270,7 @@ class GuideManager:
         card = self.screen.room_cards.get(card_id)
         if card is None:
             return []
-        ids = self.screen.ids
-        # A short list is already entirely visible
-        if card is not self.last_scrolled_widget and \
-                ids.scrollview_layout.height > ids.scrollview.height:
-            self.last_scrolled_widget = card
-            ids.scrollview.scroll_to(card, animate=False)
+        self.scroll_to(card)
         return [card]
 
     def must_explain(self, message_id: str) -> bool:
@@ -263,10 +297,9 @@ class GuideManager:
                         return self.find_room(card_id=card_id), message_id
             self.finish_guide(guide_id=self.guide_id)
         elif screen_name == guide.get("menu") and self.screen.tabs is not None:
-            list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
-            if guide["tab"] in list_tabs:
-                return find_child(
-                    self.screen.tabs, index=list_tabs.index(guide["tab"])), f"{self.guide_id}_tab"
+            tab = self.find_tab(tab=guide["tab"])
+            if tab != []:
+                return tab, f"{self.guide_id}_tab"
         return [], ""
 
     def get_step_planning(self, screen_name: str) -> tuple[list[Widget], str]:

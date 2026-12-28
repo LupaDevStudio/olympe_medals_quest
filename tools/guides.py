@@ -156,6 +156,8 @@ def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
         if date == guide["date"] and guide["dialog"] in GAME.seen_dialogs and not is_fight and (
                 is_free or "menu" in guide):
             candidates.append(guide_id)
+    if not is_fight:
+        candidates += GAME.pending_guides
 
     return next(
         (guide_id for guide_id in candidates if guide_id not in finished_guides), None)

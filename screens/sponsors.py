@@ -45,6 +45,9 @@ class SponsorsScreen(GoalsScreen):
 
     title_key = "sponsors"
     is_about_sponsors = True
+    # Cards used by the guide: the title of the offers, and each offer
+    offers_card: StackCard | None = None
+    offer_cards: list[StackCard] = []
 
     def fill_tab(self, scrollview_layout: MyScrollViewLayout) -> None:
         for contract in self.GAME.contracts:
@@ -55,14 +58,16 @@ class SponsorsScreen(GoalsScreen):
             scrollview_layout.add_widget(card)
 
         # New contracts
-        card = self.create_card(title=self.my_text["offers"])
+        self.offers_card = card = self.create_card(title=self.my_text["offers"])
         card.add_widget(self.create_text(
             text=self.my_text["number_contracts"].replace(
                 "@", str(len(self.GAME.contracts))).replace("€", str(MAX_CONTRACTS))
             if self.GAME.sponsor_offers != [] else self.my_text["no_offer"]))
         scrollview_layout.add_widget(card)
-        for offer in self.GAME.sponsor_offers:
-            scrollview_layout.add_widget(self.create_offer_card(offer=offer))
+        self.offer_cards = [
+            self.create_offer_card(offer=offer) for offer in self.GAME.sponsor_offers]
+        for card in self.offer_cards:
+            scrollview_layout.add_widget(card)
 
     def create_contract_card(self, contract: dict) -> StackCard:
         """

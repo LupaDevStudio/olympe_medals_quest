@@ -227,6 +227,35 @@ class TestExplanation(unittest.TestCase):
         manager.find_room(card_id="sports_complex")
         ids.scrollview.scroll_to.assert_called_once()
 
+    def test_sponsors_explained_after_the_purchase(self):
+        game = prepare_game(number_athletes=1)
+        game.notifications_list = ["ariane_reputation"]
+        self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+        game.pending_guides = ["sponsors"]
+        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "sponsors")
+        self.assertIsNone(get_current_guide(GAME=game, finished_guides=["sponsors"]))
+
+        manager = GuideManager()
+        manager.guide_id = "sponsors"
+        offer, title, item, tab = (mock.Mock() for _ in range(4))
+        manager.screen = mock.Mock(offer_cards=[offer, mock.Mock()], offers_card=title)
+        with mock.patch.object(manager, "find_menu", return_value=[item]), \
+                mock.patch.object(manager, "find_tab", return_value=[tab]), \
+                mock.patch.object(manager, "scroll_to"), \
+                mock.patch.object(manager, "finish_guide") as finish_guide:
+            # The guide begins in the menu of the rooms
+            for screen_name, expected in (
+                    ("sports_complex", ([item], "sponsors_menu")),
+                    ("game", ([item], "sponsors_menu")),
+                    ("objectives", ([tab], "sponsors_tab")),
+                    ("sponsors", ([offer], "sponsors_offer")),
+                    ("sponsors", ([title], "sponsors_number"))):
+                self.assertEqual(manager.get_step_sponsors(screen_name=screen_name), expected)
+                manager.explained_messages.add(expected[1])
+            finish_guide.assert_not_called()
+            manager.get_step_sponsors(screen_name="sponsors")
+            finish_guide.assert_called_once_with(guide_id="sponsors")
+
     def test_missions_explained_in_their_menu(self):
         manager = GuideManager()
         manager.GAME = prepare_game()
