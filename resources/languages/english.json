@@ -255,6 +255,7 @@
         "negotiate": "Negotiate",
         "official_locked": "This official FIGHT sport will be available once the Hall of Champions has been built.",
         "requirements": "Required sports: [SPORTS]",
+        "rewards": "Rewards: gold $[GOLD], silver $[SILVER], bronze $[BRONZE]",
         "price_inscription": "FIGHT entry fee: $[PRICE] per athlete",
         "stats": "Skills: [STATS]"
     },
@@ -275,6 +276,7 @@
         "title": "Shop"
     },
     "competition_results": {
+        "reward": "+$@",
         "no_result": "You did not enter any athlete in this edition of the FIGHT."
     },
     "competitions": {
@@ -1074,6 +1076,7 @@
         "injury_fracture": "Fracture"
     },
     "report": {
+        "fight_rewards": "Medals won at the FIGHT: [NUMBER]. Rewards: $[MONEY]!",
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
         "competition_first": "[NAME] beat [FAVOURITE], the favourite, won the competition ([SPORT]) and brings back $[MONEY]!",
         "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",

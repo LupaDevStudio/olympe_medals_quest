@@ -255,6 +255,7 @@
         "negotiate": "Négocier",
         "official_locked": "Ce sport officiel du FIGHT sera accessible dès que le Hall des Champions aura été construit.",
         "requirements": "Sports requis : [SPORTS]",
+        "rewards": "Gains : or [GOLD] $, argent [SILVER] $, bronze [BRONZE] $",
         "price_inscription": "Inscription au FIGHT : [PRICE] $ par athlète",
         "stats": "Compétences : [STATS]"
     },
@@ -275,6 +276,7 @@
         "title": "Boutique"
     },
     "competition_results": {
+        "reward": "+@ $",
         "no_result": "Vous n'avez inscrit aucun athlète à cette édition du FIGHT."
     },
     "competitions": {
@@ -1074,6 +1076,7 @@
         "injury_fracture": "Fracture"
     },
     "report": {
+        "fight_rewards": "Médailles gagnées au FIGHT : [NUMBER]. Gains : [MONEY] $ !",
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
         "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
         "competition_won": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rapporte [MONEY] $ !",

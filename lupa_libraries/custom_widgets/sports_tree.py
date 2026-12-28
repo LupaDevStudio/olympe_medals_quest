@@ -50,6 +50,7 @@ from tools.constants import (
 )
 from tools.olympe import (
     format_money,
+    get_rewards_text,
     unlock_official_sport
 )
 from .custom_progress_bar import CustomProgressBar
@@ -317,6 +318,7 @@ class SportCard(RelativeLayout):
         if price > 0:
             list_lines.append(TEXT.sports_menu["price_inscription"].replace(
                 "[PRICE]", format_money(price)))
+        list_lines.append(get_rewards_text(category_sport=sport.category))
 
         if self.state == "in_research":
             list_lines.append(TEXT.sports_menu["progress"].replace(

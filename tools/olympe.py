@@ -56,6 +56,7 @@ from tools.data_structures import (
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
     MAX_REPUTATION,
+    REWARD_FIGHT,
     COUNTRY_NAME
 )
 from tools.goals import (
@@ -213,6 +214,15 @@ def format_money(money: int) -> str:
     Separate the thousands of an amount of money according to the language.
     """
     return TEXT.format_number(money)
+
+def get_rewards_text(category_sport: int) -> str:
+    """
+    Describe the money won with each medal of the FIGHT, for a category of sports.
+    """
+    text = TEXT.sports_menu["rewards"]
+    for type_medal, reward in REWARD_FIGHT[category_sport].items():
+        text = text.replace(f"[{type_medal.upper()}]", format_money(reward))
+    return text
 
 def get_potential_text(
         GAME: Game, athlete: Athlete, mode: Literal["name", "short", "description"]) -> str:

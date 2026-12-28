@@ -69,7 +69,8 @@ from tools.data_structures import (
 from tools.olympe import (
     format_money,
     get_fatigue_and_injury_labels,
-    get_health_string
+    get_health_string,
+    get_rewards_text
 )
 from tools.fight import (
     PRICE_SCOUTING,
@@ -367,6 +368,12 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             background_color=COLORS.card_in_card,
             spacing=5 * self.font_ratio)
+
+        card.add_widget(AutoLabel(
+            text=get_rewards_text(category_sport=SPORTS[sport_id].category),
+            font_ratio=self.font_ratio,
+            label_size=FONTS_SIZES.small_label,
+            color=COLORS.gold))
 
         # Rivals with medals from the previous editions
         list_champions = []

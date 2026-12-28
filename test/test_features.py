@@ -41,6 +41,8 @@ from tools.data_structures import (
     Room,
     ACTIVITIES,
     EVENTS_DICT,
+    REWARD_FIGHT,
+    REWARD_FIGHT,
     SPORTS,
     TRAITS
 )
@@ -97,6 +99,7 @@ from tools.olympe import (
     generate_athlete,
     get_potential_text,
     get_report_text,
+    get_rewards_text,
     launch_new_phase,
     raise_salaries,
     update_notifications
@@ -172,6 +175,22 @@ class TestFight(unittest.TestCase):
         finish_fight(GAME=game)
         self.assertEqual((game.fight_state, game.fight_results, game.countries), ({}, {}, {}))
         self.assertEqual((game.year, game.trimester), (8, 4))
+
+    def test_money_of_the_medals_is_announced(self):
+        rd.seed(1)
+        game = prepare_game(year=8)
+        game.trimester = 3
+        sport_id, athlete = game.first_sport, game.team[0]
+        game.selected_athletes_summer[sport_id] = [athlete.id]
+        simulate_fight(GAME=game)
+        game.fight_results[sport_id].remove(athlete.id)
+        game.fight_results[sport_id].insert(0, athlete.id)
+        finish_fight(GAME=game)
+        self.assertEqual(game.trimester_report[0], {
+            "code": "fight_rewards",
+            "parameters": {"NUMBER": 1, "MONEY": REWARD_FIGHT[1]["gold"]}})
+        self.assertIn(
+            TEXT.format_number(REWARD_FIGHT[1]["gold"]), get_rewards_text(category_sport=1))
 
     def test_other_athletes_are_supporters_during_the_fight(self):
         rd.seed(2)
