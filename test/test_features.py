@@ -116,6 +116,8 @@ from tools.olympe import (
     generate_athlete,
     get_potential_text,
     get_report_text,
+    get_activity_name_or_description,
+    group_activities,
     get_rewards_text,
     launch_new_phase,
     raise_salaries,
@@ -1551,6 +1553,41 @@ class TestPlannings(unittest.TestCase):
             list_probabilities.append(athlete.get_probability_illness())
         self.assertEqual(list_probabilities, sorted(list_probabilities))
         self.assertLess(list_probabilities[-1], 0.2)
+
+    def test_levels_of_the_activities_are_grouped(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            game = prepare_game()
+            sport_id = game.first_sport
+            list_ids = [
+                "vacation", f"sports_1_{sport_id}_training_1", f"sports_1_{sport_id}_training_3",
+                "stats_strength_2", "stats_strength_speed", "charm_job_1", "charm_job_2",
+                f"competition_national_{sport_id}_1", f"competition_world_{sport_id}_1",
+                # The current activity is added at the end
+                f"sports_1_{sport_id}_training_2"]
+            groups = {
+                category: group_activities([
+                    activity_id for activity_id in list_ids
+                    if ACTIVITIES[activity_id].category == category])
+                for category in ("break", "sports", "stats", "job", "competition")}
+            get_name = get_activity_name_or_description
+
+            sport = TEXT.sports[sport_id]["name"]
+            self.assertEqual([group["name"] for group in groups["sports"]], [sport])
+            self.assertEqual(
+                [activity_id[-1] for activity_id, _ in groups["sports"][0]["options"]],
+                ["1", "2", "3"])
+            self.assertEqual([group["name"] for group in groups["competition"]], [sport])
+            self.assertEqual(
+                [text for _, text in groups["competition"][0]["options"]],
+                [TEXT.competitions["types"][name] for name in ("national", "world")])
+            # The level stays in the name when there is not any choice
+            self.assertEqual(
+                [group["name"] for group in groups["stats"]],
+                [get_name("stats_strength_2"), get_name("stats_strength_speed")])
+            self.assertEqual(len(groups["job"]), 2)
+            self.assertEqual(groups["break"][0]["name"], get_name("vacation"))
 
     def test_report_mentions_the_athletes_who_recover(self):
         for health_type, treatment in (("illness", "convalescence_2"), ("injury", "reeducation_2")):

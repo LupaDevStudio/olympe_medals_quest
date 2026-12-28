@@ -399,6 +399,59 @@ def get_activity_name_or_description(full_activity_id: str, mode: Literal["name"
 
     return text
 
+def split_activity_name(full_activity_id: str) -> tuple[str, str]:
+    """
+    Split the name of an activity into its common part and its level, or type of competition.
+
+    Parameters
+    ----------
+    full_activity_id : str
+        Id of the activity.
+
+    Returns
+    -------
+    tuple[str, str]
+        For instance "Force" and "Niv. 2", the last one being empty without different levels.
+    """
+    name = get_activity_name_or_description(full_activity_id=full_activity_id)
+    if full_activity_id.startswith("competition_"):
+        _, type_competition, sport_id, _ = full_activity_id.split("_")
+        return TEXT.sports[sport_id]["name"], TEXT.competitions["types"][type_competition]
+    common_name, _, level = name.rpartition(" - ")
+    if common_name == "" or not level.startswith(TEXT.general["short_level"]):
+        return name, ""
+    return common_name, level
+
+def group_activities(list_full_ids: list[str]) -> list[dict]:
+    """
+    Gather the levels of the same activity, and the competitions of the same sport.
+
+    Parameters
+    ----------
+    list_full_ids : list[str]
+        Ids of the activities.
+
+    Returns
+    -------
+    list[dict]
+        "name" of each group, and its "options" with the ids of the activities and the texts to
+        choose between them. The name is complete if there is only one option.
+    """
+    dict_groups = {}
+    for activity_id in list_full_ids:
+        name, option = split_activity_name(full_activity_id=activity_id)
+        dict_groups.setdefault(name, []).append((activity_id, option))
+
+    order = {activity_id: index for index, activity_id in enumerate(ACTIVITIES)}
+    list_groups = []
+    for name, options in dict_groups.items():
+        # The current activity can be added at the end of the list
+        options.sort(key=lambda option: order[option[0]])
+        if len(options) == 1:
+            name = get_activity_name_or_description(full_activity_id=options[0][0])
+        list_groups.append({"name": name, "options": options})
+    return list_groups
+
 def get_generic_activity_name_or_description(activity_id: str, mode: Literal["name", "description"] = "name") -> str:
     """
     Get the text of an activity unlocked by a room, before the choice of a sport.

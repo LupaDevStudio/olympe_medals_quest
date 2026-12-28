@@ -53,7 +53,9 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     get_activity_effects_text,
-    get_activity_name_or_description
+    get_activity_name_or_description,
+    group_activities,
+    split_activity_name
 )
 from tools.competitions import (
     get_competition_text
@@ -244,8 +246,10 @@ class OlympePlanificationPopup(OlympePopup):
     all_unlocked_activities = ListProperty() # code of all unlocked activities
     code_default_activity = StringProperty() # code of the default activity
     default_activity = StringProperty() # name of the default activity
-    code_values_activity = ListProperty() # code values of the activities
     values_activity = ListProperty() # name values of the activities
+    activity_groups = ListProperty() # activities of the category, with their levels
+    level_options = ListProperty() # ids and texts of the levels, empty if there is only one
+    selected_activity = StringProperty() # code of the current activity
 
     create_message_popup_function = ObjectProperty(lambda : 1 + 1) # function to open a message popup like in the Olympe screen
 
@@ -270,10 +274,13 @@ class OlympePlanificationPopup(OlympePopup):
         for id in self.code_values_category:
             self.values_category.append(TEXT.activity_categories[id]["name"])
 
-        self.default_activity = get_activity_name_or_description(
-            full_activity_id=self.code_default_activity)
         self.build_values_activity()
-        self.choose_activity(activity=self.default_activity)
+        self.default_activity = next(
+            group["name"] for group in self.activity_groups
+            if self.code_default_activity in [option[0] for option in group["options"]])
+        self.selected_activity = self.code_default_activity
+        self.update_levels()
+        self.update_activity()
 
         # Update the money
 
@@ -281,15 +288,13 @@ class OlympePlanificationPopup(OlympePopup):
         self.update_cost()
 
     def build_values_activity(self):
-        self.values_activity = []
-        self.code_values_activity = []
-        for activity_id in self.all_unlocked_activities:
-            activity: Activity = ACTIVITIES[activity_id]
-            # If it's the right category
-            if activity.category == self.code_default_category:
-                self.code_values_activity.append(activity_id)
-                self.values_activity.append(
-                    get_activity_name_or_description(full_activity_id=activity_id))
+        """
+        Gather the activities of the current category, whose levels are chosen below.
+        """
+        self.activity_groups = group_activities(list_full_ids=[
+            activity_id for activity_id in self.all_unlocked_activities
+            if ACTIVITIES[activity_id].category == self.code_default_category])
+        self.values_activity = [group["name"] for group in self.activity_groups]
 
     def update_cost(self):
         self.money_amount = abs(self.gain)
@@ -316,12 +321,10 @@ class OlympePlanificationPopup(OlympePopup):
         )
 
     def open_details_activity(self):
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
-        full_activity_id: str = self.code_values_activity[activity_index]
         self.create_message_popup_function(
-            title=self.ids.activity_spinner.text,
+            title=get_activity_name_or_description(full_activity_id=self.selected_activity),
             text=get_activity_name_or_description(
-                full_activity_id=full_activity_id,
+                full_activity_id=self.selected_activity,
                 mode="description")
         )
 
@@ -333,12 +336,46 @@ class OlympePlanificationPopup(OlympePopup):
         # Update the spinner of activities
         self.build_values_activity()
         self.default_activity = self.values_activity[0]
+        # The text does not change alone if this activity was already the default one
+        self.ids.activity_spinner.text = self.default_activity
         self.choose_activity(activity=self.default_activity)
 
+    def get_group(self) -> dict:
+        """
+        Get the group containing the current activity.
+        """
+        return next(
+            group for group in self.activity_groups
+            if self.selected_activity in [option[0] for option in group["options"]])
+
+    def update_levels(self) -> None:
+        options = self.get_group()["options"]
+        self.level_options = options if len(options) > 1 else []
+
     def choose_activity(self, activity: str):
-        activity_index = self.values_activity.index(activity)
-        activity: Activity = ACTIVITIES[self.code_values_activity[activity_index]]
-        
+        """
+        Choose an activity, with the same level as the previous one if it exists.
+        """
+        options = self.activity_groups[self.values_activity.index(activity)]["options"]
+        _, previous_level = split_activity_name(full_activity_id=self.selected_activity)
+        # Never display the new options with the previous activity
+        self.level_options = []
+        self.selected_activity = next(
+            (activity_id for activity_id, level in options if level == previous_level),
+            options[0][0])
+        self.update_levels()
+        self.update_activity()
+
+    def choose_level(self, activity_id: str) -> None:
+        self.selected_activity = activity_id
+        self.update_activity()
+
+    def update_activity(self) -> None:
+        """
+        Describe the current activity.
+        """
+        activity: Activity = ACTIVITIES[self.selected_activity]
+
         # Indicate if it lasts all trimester or not
         if activity.all_trimester:
             self.take_all_trimester_text = TEXT.schedule["take_all_trimester"]
@@ -364,8 +401,7 @@ class OlympePlanificationPopup(OlympePopup):
                 "\n\n" + self.effects_text
 
     def get_activity_chosen(self) -> str:
-        activity_index = self.values_activity.index(self.ids.activity_spinner.text)
-        return self.code_values_activity[activity_index]
+        return self.selected_activity
 
     def confirm(self):
         self.dismiss()

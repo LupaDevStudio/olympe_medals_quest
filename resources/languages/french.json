@@ -16,6 +16,7 @@
         "next": "Suivant",
         "previous": "Précédent",
         "level": "Niveau",
+        "short_level": "Niv.",
         "fatigue_evolution": "Fatigue : @ % -> € %",
         "injury_evolution": "Risque de blessure : @ % -> € %",
         "unlock": "Débloquer",
@@ -300,6 +301,11 @@
         "no_result": "Vous n'avez inscrit aucun athlète à cette édition du FIGHT."
     },
     "competitions": {
+        "types": {
+            "national": "Nationale",
+            "continental": "Continentale",
+            "world": "Mondiale"
+        },
         "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
         "favourite": "À battre : [NAME] ([COUNTRY])",
         "title": "Titre à défendre : rivaux plus forts de @ %",

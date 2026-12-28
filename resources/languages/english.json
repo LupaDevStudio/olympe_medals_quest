@@ -16,6 +16,7 @@
         "next": "Next",
         "previous": "Previous",
         "level": "Level",
+        "short_level": "Lvl.",
         "fatigue_evolution": "Fatigue: @% -> €%",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
@@ -300,6 +301,11 @@
         "no_result": "You did not enter any athlete in this edition of the FIGHT."
     },
     "competitions": {
+        "types": {
+            "national": "National",
+            "continental": "Continental",
+            "world": "World"
+        },
         "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",
