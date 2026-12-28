@@ -1475,6 +1475,63 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_missions": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil ! Entre, assieds-toi ! J'ai pensé à ton équipe toute la nuit, et j'ai tout noté dans ce carnet !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... Ce carnet fait deux cents pages.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "J'ai écrit petit ! Voici donc trois missions à accomplir avant le prochain FIGHT. Pour chaque mission réussie, je te verse une récompense. Et si tu les réussis toutes les trois, j'ajoute une belle prime !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Trois missions... Et le reste du carnet ?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Les couplets de notre hymne ! J'en suis au quarante-deuxième !",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madame la Présidente... Et moi ? Je n'ai pas de mission ?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Bien sûr que si, Hector ! La plus importante de toutes : c'est toi qui vas écouter les couplets.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... Tous ?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Trois missions, de l'argent à la clé, et pas un seul couplet. Je n'ai jamais été aussi motivé.)",
+            "background": "office"
+        }
+    ],
     "simon_planning_board": [
         {
             "character": "phil_coach",

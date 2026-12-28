@@ -294,6 +294,8 @@ START_LOBBYING = 0.001
 ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
 # Dialog introducing the sports of the second category
 DIALOG_SPORTS_CATEGORY_2 = "narcisse_sports_2"
+# Dialog introducing the missions of Olympe
+DIALOG_OBJECTIVES = "olympe_missions"
 
 ### Ages ###
 
@@ -2149,6 +2151,9 @@ class Game():
         self.heritage = dict_to_load.get("heritage", "")
         self.counters = dict_to_load.get("counters", {})
         self.objectives = dict_to_load.get("objectives", [])
+        # The missions of the old saves have been given without any dialog
+        if self.objectives != [] and DIALOG_OBJECTIVES not in self.seen_dialogs:
+            self.seen_dialogs.append(DIALOG_OBJECTIVES)
         self.objectives_edition = dict_to_load.get("objectives_edition", 0)
         self.sponsor_offers = dict_to_load.get("sponsor_offers", [])
         # In the old saves, the sponsors came before the extension of their room. The contracts

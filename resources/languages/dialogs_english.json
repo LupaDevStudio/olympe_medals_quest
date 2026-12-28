@@ -1475,6 +1475,63 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_missions": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil! Come in, sit down! I thought about your team all night long, and I wrote everything down in this notebook!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... This notebook is two hundred pages long.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "I wrote in small letters! So here are three missions to accomplish before the next FIGHT. For each mission you complete, I'll give you a reward. And if you complete all three, I'll add a handsome bonus!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Three missions... And the rest of the notebook?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "The verses of our anthem! I'm on the forty-second!",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madam President... What about me? Don't I have a mission?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Of course you do, Hector! The most important of all: you're the one who'll listen to the verses.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... All of them?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Three missions, money at stake, and not a single verse. I've never been so motivated.)",
+            "background": "office"
+        }
+    ],
     "simon_planning_board": [
         {
             "character": "phil_coach",

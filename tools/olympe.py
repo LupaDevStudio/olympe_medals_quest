@@ -1373,6 +1373,11 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
         elif key_effect == "tutorials":
             GAME.pending_tutorials += value_effect
 
+        elif key_effect == "objectives":
+            # Imported here because the missions do not depend on this module
+            from tools.goals import generate_objectives
+            generate_objectives(GAME=GAME)
+
         elif key_effect == "recruits":
             add_basic_recruits(GAME=GAME, **value_effect)
 

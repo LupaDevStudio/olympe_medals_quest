@@ -41,6 +41,7 @@ FIRST_MEETING = "olympe_first_donation"
 # Menus to discover, once the dialog introducing them has been seen
 MENU_GUIDES = {
     "recruit": {"dialog": "hector_recruit", "date": (5, 1), "menu": "team", "tab": "recruit"},
+    "objectives": {"dialog": "olympe_missions", "date": (5, 2), "menu": "objectives"},
     "templates": {"dialog": "simon_planning_board", "date": (5, 2)},
     "sports_complex": {
         "dialog": "ariane_interviews", "date": (5, 3), "menu": "sports_complex"}

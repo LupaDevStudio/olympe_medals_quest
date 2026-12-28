@@ -177,10 +177,30 @@ class TestExplanation(unittest.TestCase):
             manager.get_step_planning(screen_name="planification"),
             ([ids.money_frame], "job_budget"))
         self.assertTrue(manager.is_explanation)
-        manager.explained_guides.add("job")
+        manager.explained_messages.add("job_budget")
         self.assertEqual(
             manager.get_step_planning(screen_name="planification"),
             ([ids.validate_button], "job_end"))
+
+    def test_missions_explained_in_their_menu(self):
+        manager = GuideManager()
+        manager.GAME = prepare_game()
+        manager.guide_id = "objectives"
+        card, item = mock.Mock(), mock.Mock()
+        manager.screen = mock.Mock()
+        manager.screen.ids.scrollview_layout.children = [mock.Mock(), card]
+        with mock.patch.object(manager, "find_menu", return_value=[item]), \
+                mock.patch.object(manager, "finish_guide") as finish_guide:
+            self.assertEqual(manager.get_step_game(), ([item], "objectives_menu"))
+            for widget, message_id in (
+                    (card, "objectives_missions"), (item, "objectives_rewards")):
+                self.assertEqual(
+                    manager.get_step_menu(screen_name="objectives"), ([widget], message_id))
+                self.assertTrue(manager.is_explanation)
+                finish_guide.assert_not_called()
+                manager.explained_messages.add(message_id)
+            self.assertEqual(manager.get_step_menu(screen_name="objectives"), ([], ""))
+            finish_guide.assert_called_once_with(guide_id="objectives")
 
 
 class TestOverlay(unittest.TestCase):

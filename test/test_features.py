@@ -426,7 +426,7 @@ class TestGoals(unittest.TestCase):
     def test_objectives(self):
         rd.seed(4)
         game = prepare_game()
-        update_objectives(GAME=game)
+        finish_dialog(GAME=game, dialog_code="olympe_missions")
         self.assertEqual(len(game.objectives), 3)
         self.assertEqual(game.objectives[0]["type"], "medals")
         game.objectives[0]["baseline"] = -10
@@ -1382,8 +1382,19 @@ class TestPlannings(unittest.TestCase):
         game.sports_unlocking_progress[third_sport_id] = 0.001
         launch_new_phase(GAME=game)
         self.assertNotIn(third_sport_id, game.unlocked_sports)
+        # The missions and their menu come with the dialog of Olympe
+        self.assertEqual(game.objectives, [])
+        self.assertFalse(is_menu_unlocked(GAME=game, screen_name="objectives"))
+        self.assertEqual(game.notifications_list[0], "olympe_missions")
+        finish_dialog(GAME=game, dialog_code="olympe_missions")
         self.assertEqual(len(game.objectives), 3)
-        self.assertIn("objectives", game.pending_tutorials)
+        self.assertTrue(is_menu_unlocked(GAME=game, screen_name="objectives"))
+
+        # The missions of an old save do not need this dialog anymore
+        game.seen_dialogs.remove("olympe_missions")
+        game = Game(game.export_dict())
+        update_notifications(GAME=game)
+        self.assertNotIn("olympe_missions", game.notifications_list)
 
     def test_sports_of_level_2_wait_for_their_dialog(self):
         game = prepare_game(number_athletes=1, year=5)

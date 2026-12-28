@@ -46,7 +46,6 @@ MAX_REPUTATION_GOAL = 900
 
 ### Missions of Olympe ###
 
-YEAR_BEGIN_OBJECTIVES = 5
 NUMBER_OBJECTIVES = 3
 # Rewards multiplied by the level of the sports complex
 REWARD_OBJECTIVE = 15000
@@ -407,27 +406,23 @@ def update_objectives(GAME: Game) -> None:
     """
     Check the missions, and give new ones after each FIGHT.
 
+    The first ones are given by Olympe in a dialog.
+
     Parameters
     ----------
     GAME : Game
         Current game.
     """
-    if GAME.year < YEAR_BEGIN_OBJECTIVES:
-        return
-    # The first missions come after the trimester when the second sport and the recruits arrive
-    if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
+    if GAME.objectives == []:
         return
 
     check_goals(GAME=GAME)
     replace_old_objectives(GAME=GAME)
     if GAME.objectives_edition != get_next_edition(GAME=GAME):
-        if GAME.objectives == []:
-            GAME.pending_tutorials.append("objectives")
-        else:
-            GAME.add_to_report(
-                "objectives_end",
-                NUMBER=sum(objective["done"] for objective in GAME.objectives),
-                TOTAL=len(GAME.objectives))
+        GAME.add_to_report(
+            "objectives_end",
+            NUMBER=sum(objective["done"] for objective in GAME.objectives),
+            TOTAL=len(GAME.objectives))
         generate_objectives(GAME=GAME)
 
 ### Sponsors ###

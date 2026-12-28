@@ -47,10 +47,10 @@ from tools.navigation import get_navigation_menus
 
 # Character explaining each guide, Hector by default
 GUIDE_CHARACTERS = {"talk": "olympe", "sport": "narcisse", "templates": "simon",
-                    "sports_complex": "ariane"}
+                    "sports_complex": "ariane", "objectives": "olympe"}
 SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
-    "competition_inscriptions"]
+    "competition_inscriptions", "objectives"]
 
 # Minimum duration in seconds of an explanation, which must not be closed by a double touch
 EXPLANATION_DURATION = 0.6
@@ -100,7 +100,8 @@ class GuideManager:
         # Explanation closed by touching the screen anywhere, contrary to the other steps
         self.is_explanation = False
         self.explanation_start = 0
-        self.explained_guides = set()
+        self.explained_messages = set()
+        self.message_id = ""
         # Name of the activity to choose, empty if the user is free
         self.activity_name = ""
 
@@ -120,15 +121,17 @@ class GuideManager:
             return True
         if self.overlay.is_displayed and self.is_explanation:
             if Clock.get_time() - self.explanation_start >= EXPLANATION_DURATION:
-                self.explained_guides.add(self.guide_id)
+                self.explained_messages.add(self.message_id)
                 self.update()
             return True
         return self.overlay.is_displayed and not self.overlay.is_allowed(x=touch.x, y=touch.y)
 
     def update(self, *_) -> None:
         was_explanation, self.is_explanation = self.is_explanation, False
+        previous_message_id = self.message_id
         widgets, message_id = self.get_step()
-        if self.is_explanation and not was_explanation:
+        self.message_id = message_id
+        if self.is_explanation and not (was_explanation and message_id == previous_message_id):
             self.explanation_start = Clock.get_time()
         holes = [box for box in map(get_box, widgets) if box is not None]
         if holes == []:
@@ -150,7 +153,7 @@ class GuideManager:
         GAME = SHARED_DATA.GAME
         previous_guide_id = self.guide_id if GAME is self.GAME else None
         if GAME is not self.GAME:
-            self.explained_guides = set()
+            self.explained_messages = set()
         self.GAME = GAME
         self.guide_id = get_current_guide(
             GAME=GAME, finished_guides=self.finished_guides) if GAME is not None else None
@@ -209,15 +212,31 @@ class GuideManager:
     def get_step_game(self) -> tuple[list[Widget], str]:
         menu = MENU_GUIDES.get(self.guide_id, {}).get("menu")
         if menu is not None:
-            index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
-            return find_child(self.screen.navigation_bar, index=index), f"{self.guide_id}_menu"
+            return self.find_menu(menu=menu), f"{self.guide_id}_menu"
         return [self.screen.ids.main_button], f"{self.guide_id}_begin"
+
+    def find_menu(self, menu: str) -> list[Widget]:
+        index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
+        return find_child(self.screen.navigation_bar, index=index)
+
+    def must_explain(self, message_id: str) -> bool:
+        """
+        Check whether an explanation has to be displayed, until the user touches the screen.
+        """
+        self.is_explanation = message_id not in self.explained_messages
+        return self.is_explanation
 
     def get_step_menu(self, screen_name: str) -> tuple[list[Widget], str]:
         guide = MENU_GUIDES[self.guide_id]
         if self.guide_id == "templates" and screen_name == "planification":
             return [self.screen.ids.templates_button], "templates_button"
         if screen_name == guide.get("tab", guide.get("menu")):
+            if self.guide_id == "objectives":
+                if self.must_explain("objectives_missions"):
+                    # The first widget added is at the end
+                    return self.screen.ids.scrollview_layout.children[-1:], "objectives_missions"
+                if self.must_explain("objectives_rewards"):
+                    return self.find_menu(menu="objectives"), "objectives_rewards"
             self.finish_guide(guide_id=self.guide_id)
         elif screen_name == guide.get("menu") and self.screen.tabs is not None:
             list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
@@ -232,14 +251,12 @@ class GuideManager:
         ids = self.screen.ids
         if screen_name == "planification":
             _, card = self.screen.folded_dict.get(athlete.id, (False, None))
-            if is_ready and self.guide_id not in self.explained_guides:
-                # Show the planning already filled, or the money after the salary
-                if self.guide_id == "training" and card is not None:
-                    self.is_explanation = True
-                    return [card], "training_planning"
-                if self.guide_id == "job":
-                    self.is_explanation = True
-                    return [ids.money_frame], "job_budget"
+            # Show the planning already filled, or the money after the salary
+            if self.guide_id == "training" and card is not None and \
+                    self.must_explain("training_planning"):
+                return [card], "training_planning"
+            if self.guide_id == "job" and is_ready and self.must_explain("job_budget"):
+                return [ids.money_frame], "job_budget"
             if is_ready:
                 return [ids.validate_button], f"{self.guide_id}_end"
             if card is None:

@@ -40,6 +40,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 
 ## Acte II : l'équipe se construit (années 5 à 9)
 
+- **Olympe** confie à Phil trois missions à accomplir avant le prochain FIGHT, notées dans un carnet de deux cents pages. Le reste du carnet contient les couplets de son hymne, que Hector est chargé d'écouter.
 - Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
 - **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Il promet de faire au plus vite, d'ici le prochain FIGHT, et revient au bout de trois mois avec un deuxième sport accepté : une prouesse, obtenue en menaçant le comité de rester.
 - Hector annonce alors les premières recrues, dont certaines pratiquent déjà ce nouveau sport.
