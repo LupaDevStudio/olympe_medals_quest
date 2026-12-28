@@ -46,6 +46,8 @@ MENU_GUIDES = {
     "sports_complex": {
         "dialog": "ariane_interviews", "date": (5, 3), "menu": "sports_complex"}
 }
+# Tutorials whose popup is useless, since the guide with the same id follows the dialog
+TUTORIALS_WITH_GUIDE = ("templates",)
 # Guides finished when the state of the game changes, and not when a screen is displayed
 STATE_GUIDES = ["talk", *PLANNING_GUIDES, "inscription", "sport"]
 
@@ -87,6 +89,29 @@ def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
         for activity_id in athlete.current_planning]
     return all(list_matches) if PLANNING_GUIDES[guide_id]["position"] is None else \
         any(list_matches)
+
+
+def is_tutorial_replaced(GAME: Game, tutorial_id: str, finished_guides: list[str]) -> bool:
+    """
+    Check whether the popup of a tutorial is replaced by a guide.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    tutorial_id : str
+        Id of the tutorial.
+    finished_guides : list[str]
+        Ids of the guides that the user has already followed.
+
+    Returns
+    -------
+    bool
+        False if the guide will never be displayed, since its dialog has been seen too late.
+    """
+    return tutorial_id in TUTORIALS_WITH_GUIDE and (
+        tutorial_id in finished_guides or
+        MENU_GUIDES[tutorial_id]["date"] == (GAME.year, GAME.trimester))
 
 
 def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:

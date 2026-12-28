@@ -30,7 +30,8 @@ from tools.guides import (
     PLANNING_GUIDES,
     get_current_guide,
     get_guided_activity,
-    is_planning_ready
+    is_planning_ready,
+    is_tutorial_replaced
 )
 from tools.path import PATH_LANGUAGE
 
@@ -66,6 +67,18 @@ class TestGuides(unittest.TestCase):
         game.notifications_list = []
         game.seen_dialogs.append("hector_sports_activities")
         self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "training")
+
+    def test_popup_replaced_by_a_guide(self):
+        date = MENU_GUIDES["templates"]["date"]
+        game = self.prepare_guide(date=date, dialog=MENU_GUIDES["templates"]["dialog"])
+        for tutorial_id, trimester, finished_guides, is_replaced in (
+                ("templates", date[1], [], True),
+                ("templates", date[1] + 1, [], False),
+                ("templates", date[1] + 1, ["templates"], True),
+                ("recruit", date[1], ["recruit"], False)):
+            game.trimester = trimester
+            self.assertEqual(is_tutorial_replaced(
+                GAME=game, tutorial_id=tutorial_id, finished_guides=finished_guides), is_replaced)
 
     def test_dates_of_the_dialogs(self):
         self.assertIn(FIRST_MEETING, EVENTS_DICT["story"])

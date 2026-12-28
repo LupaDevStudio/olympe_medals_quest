@@ -70,6 +70,7 @@ from tools.graphics import (
     COLORS,
     FONTS_SIZES
 )
+from tools.guides import is_tutorial_replaced
 from tools.navigation import (
     get_character_name,
     get_tasks,
@@ -231,6 +232,11 @@ class GameScreen(OlympeScreen):
         A report with only one event is in the same popup as the tutorial explaining this event.
         The report waits for the dialogs which would lose their surprise.
         """
+        finished_guides = USER_DATA.tutorial.get("guides", [])
+        self.GAME.pending_tutorials = [
+            tutorial_id for tutorial_id in self.GAME.pending_tutorials
+            if not is_tutorial_replaced(
+                GAME=self.GAME, tutorial_id=tutorial_id, finished_guides=finished_guides)]
         is_report_delayed = any(
             get_events_dict(dialog_code=dialog_id).get("before_report", False)
             for dialog_id in self.GAME.notifications_list)
