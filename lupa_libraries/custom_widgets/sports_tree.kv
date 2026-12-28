@@ -64,17 +64,25 @@
     text: root.card.unlocking_text if root.card.state == "in_research" else root.card.unlocked_text
     size_hint: (0.8, 0.25)
     font_size: root.card.font_ratio * FONTS_SIZES.label
-    pos_hint: {"center_x": 0.5, "center_y": 0.46 if root.card.state == "in_research" else 0.36}
+    pos_hint: {"center_x": 0.5, "center_y": 0.53 if root.card.state == "in_research" else 0.36}
     font_name: root.card.text_font_name
 
 <SportProgressBar>:
-    pos_hint: {"center_x":0.5, "center_y": 0.27}
+    pos_hint: {"center_x":0.5, "center_y": 0.4}
     size_hint: (0.8, 0.07)
     value: root.card.research_progress
     radius: RADIUS_SMALL
     font_ratio: root.card.font_ratio
     primary_color: COLORS.gold
     secondary_color: COLORS.track
+
+<SportTimeLabel>:
+    text: root.card.time_left_text
+    size_hint: (0.92, 0.18)
+    pos_hint: {"center_x": 0.5, "center_y": 0.255}
+    font_name: PATH_TEXT_FONT
+    font_size: fit_text(self.text, self.font_name, root.card.font_ratio * FONTS_SIZES.small_label, self.width, self.height)[0]
+    color: COLORS.gold
 
 <SportCardLink>:
     canvas:

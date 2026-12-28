@@ -49,6 +49,7 @@ from tools.data_structures import (
     ACTIVITIES,
     EVENTS_DICT,
     REWARD_FIGHT,
+    START_LOBBYING,
     ROOMS_EVOLUTION_DICT,
     TRIMESTER_COMPETITIONS,
     SPORTS,
@@ -1710,6 +1711,29 @@ class TestPlannings(unittest.TestCase):
             self.assertEqual(prodigy.gender, "female")
             self.assertGreater(prodigy.sports[main_sport]["points"], max(
                 sport["points"] for athlete in recruits for sport in athlete.sports.values()))
+
+    def test_time_left_in_a_negotiation(self):
+        for number_sports, category, heritage, time_expected in (
+                (1, 1, "", 1), (2, 1, "", 12), (2, 2, "", 20), (2, 1, "network", 10)):
+            with self.subTest(number_sports=number_sports, category=category, heritage=heritage):
+                game = prepare_game()
+                game.heritage = heritage
+                sports = [
+                    sport_id for sport_id, sport in SPORTS.items() if sport.category == category]
+                others = [sport_id for sport_id in SPORTS if sport_id != sports[-1]]
+                game.sports_unlocking_progress = {
+                    sport_id: 1 for sport_id in others[:number_sports]}
+                # The same duration is displayed before the choice of the sport
+                self.assertEqual(game.get_lobbying_time(sports[-1]), time_expected)
+                game.sports_unlocking_progress[sports[-1]] = START_LOBBYING
+                self.assertEqual(game.get_lobbying_time(sports[-1]), time_expected)
+                # The displayed time is always the real one
+                for time_left in range(time_expected, 0, -1):
+                    self.assertEqual(game.get_lobbying_time(sports[-1]), time_left)
+                    self.assertNotIn(sports[-1], game.unlocked_sports)
+                    game.progress_in_research(
+                        progress=game.get_lobbying_progress(sport_id=sports[-1]))
+                self.assertIn(sports[-1], game.unlocked_sports)
 
     def test_removed_achievements_do_not_break_the_old_saves(self):
         game = prepare_game()

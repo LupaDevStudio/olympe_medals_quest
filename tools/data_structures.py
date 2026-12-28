@@ -10,6 +10,7 @@ Module with the class of the USER_DATA.
 
 import os
 import copy
+import math
 if __name__ == "__main__":
     import sys
     sys.path.append("../")
@@ -287,6 +288,8 @@ TIME_NUMBER_TRIMESTERS_LOBBYING = {
     1: 3 * 4,
     2: 5 * 4
 }
+# Progress given to a sport to begin its negotiation
+START_LOBBYING = 0.001
 # Room needed to unlock the official sports, that do not require any lobbying
 ROOM_SPORTS_CATEGORY_3 = "sports_3_room"
 # Dialog introducing the sports of the second category
@@ -2364,6 +2367,33 @@ class Game():
     def can_unlock_official_sports(self) -> bool:
         return self.get_room_level(room_id=ROOM_SPORTS_CATEGORY_3) > 0
 
+    def get_lobbying_progress(self, sport_id: str) -> float:
+        """
+        Get the progress made by Narcisse each trimester in the negotiation of a sport.
+
+        Parameters
+        ----------
+        sport_id : str
+            Id of the sport, which must not be an official one.
+
+        Returns
+        -------
+        float
+            Progress between 0 and 1.
+        """
+        # After the first medal, the committee immediately accepts a second sport
+        time_lobbying = 1 if len(self.unlocked_sports) == 1 else \
+            TIME_NUMBER_TRIMESTERS_LOBBYING.get(SPORTS[sport_id].category, 1)
+        return (HERITAGE_NETWORK if self.heritage == "network" else 1) / time_lobbying
+
+    def get_lobbying_time(self, sport_id: str) -> int:
+        """
+        Get the number of trimesters needed to unlock a sport, without the help of the athletes.
+        """
+        progress = self.sports_unlocking_progress.get(sport_id, START_LOBBYING)
+        # The progress is rounded in the same way at each trimester
+        return math.ceil((1 - progress) / round(self.get_lobbying_progress(sport_id), 4))
+
     def progress_in_research(self, progress: float) -> None:
         """
         Make the lobbying for the sport in research progress.
@@ -2617,12 +2647,8 @@ class Game():
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
         if researching_sport_id is not None:
-            category = SPORTS[researching_sport_id].category
-            # After the first medal, the committee immediately accepts a second sport
-            time_lobbying = 1 if len(self.unlocked_sports) == 1 else \
-                TIME_NUMBER_TRIMESTERS_LOBBYING.get(category, 1)
             self.progress_in_research(
-                progress=(HERITAGE_NETWORK if self.heritage == "network" else 1) / time_lobbying)
+                progress=self.get_lobbying_progress(sport_id=researching_sport_id))
 
         # Update the stats of the athletes according to their health
         for athlete in self.team:
