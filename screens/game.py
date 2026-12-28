@@ -227,6 +227,7 @@ class GameScreen(OlympeScreen):
         Open one after the other the effects of the last decision, the results of the
         competitions, the report of the last trimester and the new tutorials.
 
+        A report with only one event is in the same popup as the tutorial explaining this event.
         The report waits for the dialogs which would lose their surprise.
         """
         is_report_delayed = any(
@@ -243,11 +244,17 @@ class GameScreen(OlympeScreen):
             self.open_competition_animation()
             return
         if self.GAME.trimester_report != [] and not is_report_delayed:
+            title = TEXT.popup["report"]["title"]
             text = get_report_text(GAME=self.GAME)
             play_report_effect(report=self.GAME.trimester_report)
+            list_codes = [event["code"] for event in self.GAME.trimester_report]
+            if list_codes == self.GAME.pending_tutorials[:1]:
+                tutorial = TEXT.tutorial[self.GAME.pending_tutorials.pop(0)]
+                title = tutorial["title"]
+                text += "\n\n" + tutorial["text"]
             self.GAME.trimester_report = []
             self.create_message_popup(
-                title=TEXT.popup["report"]["title"],
+                title=title,
                 text=text,
                 confirm_function=self.display_pending_popups)
         elif self.GAME.pending_tutorials != []:

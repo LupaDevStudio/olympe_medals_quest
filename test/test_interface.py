@@ -45,6 +45,7 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.game import GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
@@ -184,6 +185,26 @@ class TestTexts(unittest.TestCase):
                 game.seen_dialogs.append(dialog_id)
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
+    def test_first_injury_and_its_tutorial_are_in_the_same_popup(self):
+        for number_injuries, number_popups in ((1, 1), (2, 2)):
+            with self.subTest(number_injuries=number_injuries):
+                game = prepare_game(year=9)
+                game.trimester_report, game.competition_results = [], []
+                game.notifications_list, game.pending_tutorials = [], ["injury"]
+                for athlete in game.team[:1] * number_injuries:
+                    game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=2)
+                screen = mock.Mock(GAME=game, dilemma_effects="")
+                with mock.patch("screens.game.USER_DATA"), \
+                        mock.patch("screens.game.play_report_effect"):
+                    for _ in range(3):
+                        GameScreen.display_pending_popups(screen)
+                calls = screen.create_message_popup.call_args_list
+                self.assertEqual(len(calls), number_popups)
+                # Nothing is lost
+                text = "\n".join(call.kwargs["text"] for call in calls)
+                self.assertIn(game.team[0].full_name, text)
+                self.assertIn(TEXT.tutorial["injury"]["text"], text)
 
     def test_filters_of_the_recruits_do_not_disappear(self):
         game = prepare_game(year=8)
