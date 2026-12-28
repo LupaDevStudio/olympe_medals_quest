@@ -1711,13 +1711,6 @@ class TestPlannings(unittest.TestCase):
             self.check_unlocked(
                 game, achievement_id, partial(game.seen_dialogs.append, dialog_id))
 
-        # The other ending has been reached in another game
-        with mock.patch("tools.olympe.USER_DATA", mock.Mock(achievements=[])):
-            game.ending = "olympe"
-            self.assertNotIn("both_endings", get_unlocked_achievements(game))
-        with mock.patch("tools.olympe.USER_DATA", mock.Mock(achievements=["ariane_ending"])):
-            self.assertIn("both_endings", get_unlocked_achievements(game))
-
     def test_levels_of_the_activities_are_grouped(self):
         self.addCleanup(TEXT.change_language, TEXT.language)
         for language in ("french", "english"):

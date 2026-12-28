@@ -1492,11 +1492,6 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         dict_sport["points"] for athlete in GAME.team for dict_sport in athlete.sports.values()
         if dict_sport.get("is_beginner", False)]
     number_objectives_done = sum(objective["done"] for objective in GAME.objectives)
-    # The two endings come from different games
-    endings = {
-        ending for ending in ("olympe", "ariane")
-        if ending == GAME.ending or f"{ending}_ending" in USER_DATA.achievements}
-
     list_points = [
         skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
     max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
@@ -1540,7 +1535,6 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "icarus": (
             sum(dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_ICARUS),
             len(DIALOGS_ICARUS)),
-        "both_endings": (len(endings), 2),
         "reputation": (max_reputation, 900),
         "rank_s": (max(list_points, default=0), 60),
         "secrets": (int(GAME.has_cheated), 1),

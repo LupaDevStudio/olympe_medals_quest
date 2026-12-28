@@ -131,6 +131,9 @@ class TestTexts(unittest.TestCase):
         list_ids = [
             achievement_id for icons in CATEGORIES_ACHIEVEMENTS.values() for achievement_id in icons]
         self.assertEqual(sorted(list_ids), sorted(TEXT.achievements))
+        list_icons = [
+            icon for icons in CATEGORIES_ACHIEVEMENTS.values() for icon in icons.values()]
+        self.assertEqual(len(list_icons), len(set(list_icons)))
         for icons in CATEGORIES_ACHIEVEMENTS.values():
             for icon in icons.values():
                 self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
