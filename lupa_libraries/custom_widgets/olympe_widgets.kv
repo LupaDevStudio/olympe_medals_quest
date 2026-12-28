@@ -3,6 +3,8 @@
 #:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set CHARACTER_LINE_OFFSET_HORIZONTAL 5
 #:set CHARACTER_NAME_HEIGHT_HINT 0.3
+#:set CENTER_PORTRAIT_WITH_BADGE 0.33
+#:set SIZE_PORTRAIT_WITH_BADGE 0.84
 
 <CharacterButtonWithIcon>:
     # Background, the image is cut to the shape of the frame
@@ -43,18 +45,19 @@
     Image:
         id: image
         source: root.image_source
-        pos_hint: {"center_x": 0.5, "y": 0}
-        size_hint: root.size_hint_character
+        # The portrait leaves the space on its right to the badge of the sport
+        pos_hint: {"center_x": 0.5 if root.main_sport == "" else CENTER_PORTRAIT_WITH_BADGE, "y": 0}
+        size_hint: root.size_hint_character if root.main_sport == "" else (None, SIZE_PORTRAIT_WITH_BADGE)
         width: root.width
-        # width: self.height
-        fit_mode: "cover"
+        fit_mode: "cover" if root.main_sport == "" else "contain"
 
     # Icon
     Image:
         id: icon
         source: root.icon_source
         color: root.icon_color
-        pos_hint: root.icon_position
+        # Below the badge if there is one
+        pos_hint: root.icon_position if root.main_sport == "" else {"right": 0.97, "y": 0.03}
         size_hint: (None, 0.3)
         width: self.height
         opacity: 1 if root.icon_mode else 0

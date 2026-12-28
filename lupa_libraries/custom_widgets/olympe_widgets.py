@@ -99,7 +99,7 @@ from .surronded_label import SurroundedLabel
 MAX_LENGTH_SKILL_LABEL = 18
 RADIUS_STAT_BAR = 2
 # Size of the badge with the best sport, compared to the portrait
-SIZE_SPORT_BADGE = 0.46
+SIZE_SPORT_BADGE = 0.39
 # Colors of the skills on the left of their names: width, and space until the name
 WIDTH_COLOR_SKILL = 4
 OFFSET_COLOR_SKILL = 10
