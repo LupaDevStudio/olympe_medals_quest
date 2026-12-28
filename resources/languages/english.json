@@ -223,7 +223,7 @@
             "price": "Price",
             "cheap_salary": "Salary",
             "age": "Age",
-            "departure": "Departure"
+            "departure": "Time left"
         },
         "athlete": " athlete",
         "athletes": " athletes",
