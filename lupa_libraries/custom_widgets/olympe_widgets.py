@@ -18,8 +18,11 @@ from kivy.graphics import (
     Color,
     Ellipse,
     Line,
+    PopMatrix,
+    PushMatrix,
     Rectangle,
-    RoundedRectangle
+    RoundedRectangle,
+    Translate
 )
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.boxlayout import BoxLayout
@@ -99,7 +102,9 @@ from .surronded_label import SurroundedLabel
 MAX_LENGTH_SKILL_LABEL = 18
 RADIUS_STAT_BAR = 2
 # Size of the badge with the best sport, compared to the portrait
-SIZE_SPORT_BADGE = 0.39
+SIZE_SPORT_BADGE = 0.4
+# Position of its center, so that it partly goes out of the portrait and does not hide the athlete
+POSITION_SPORT_BADGE = 0.92
 # Colors of the skills on the left of their names: width, and space until the name
 WIDTH_COLOR_SKILL = 4
 OFFSET_COLOR_SKILL = 10
@@ -155,7 +160,8 @@ class SportBadge(RelativeLayout):
 
     def __init__(self, sport_id: str, **kwargs) -> None:
         kwargs.setdefault("size_hint", (SIZE_SPORT_BADGE, SIZE_SPORT_BADGE))
-        kwargs.setdefault("pos_hint", {"right": 0.98, "top": 0.98})
+        kwargs.setdefault(
+            "pos_hint", {"center_x": POSITION_SPORT_BADGE, "center_y": POSITION_SPORT_BADGE})
         super().__init__(**kwargs)
 
         stats = SPORTS[sport_id].stats
@@ -230,6 +236,8 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
         self.always_release = True
         self.sport_badge: SportBadge | None = None
         super().__init__(**kwargs)
+        self.bind(pos=self.update_badge_position)
+        self.update_badge_position()
 
     def on_main_sport(self, *_) -> None:
         # The badge is only created for the athletes
@@ -238,7 +246,17 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
             self.sport_badge = None
         if self.main_sport != "":
             self.sport_badge = SportBadge(sport_id=self.main_sport)
-            self.add_widget(self.sport_badge)
+            # Drawn after the frame, which cuts everything that goes out of it
+            with self.canvas.after:
+                PushMatrix()
+                self.badge_position = Translate(*self.pos)
+            self.add_widget(self.sport_badge, canvas="after")
+            with self.canvas.after:
+                PopMatrix()
+
+    def update_badge_position(self, *_) -> None:
+        if self.sport_badge is not None:
+            self.badge_position.xy = self.pos
 
     def trigger_icon_flashing(self):
         if not self.icon_mode:
