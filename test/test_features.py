@@ -1927,6 +1927,22 @@ class TestPlannings(unittest.TestCase):
                         self.assertIn(TEXT.injuries[health_issue].lower(), text)
                         self.assertNotIn("[", text)
 
+    def test_no_relapse_just_after_the_recovery(self):
+        game = prepare_game()
+        game.unlocked_modes += ["illness", "injury"]
+        healed, healthy = game.team[:2]
+        game.hurt_athlete(athlete=healed, health_type="illness", time_absent=1)
+        for athlete in game.team:
+            athlete.current_planning = ["vacation"] * 3
+        with mock.patch.object(Athlete, "get_probability_injury", return_value=0), \
+                mock.patch.object(Athlete, "get_probability_illness", return_value=1):
+            game.go_to_next_trimester()
+            self.assertFalse(healed.is_hurt)
+            self.assertTrue(healthy.is_ill)
+            # The protection only lasts one trimester
+            game.go_to_next_trimester()
+            self.assertTrue(healed.is_ill)
+
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]
         for activity_id in [

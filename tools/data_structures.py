@@ -2693,7 +2693,8 @@ class Game():
                 athlete.lose_points_injury()
                 self.add_to_report(
                     "injury_goes_on", NAME=athlete.full_name, POINTS=POINTS_LOST_INJURY)
-        self.update_health_athletes()
+        # The athletes who have just recovered can enjoy at least one trimester
+        self.update_health_athletes(protected_ids=list(health_issues))
         self.experience_bonus = 0
         self.update_athletes_bonus()
 
@@ -2806,12 +2807,17 @@ class Game():
         return self.is_competition_season() and \
             not self.is_competition_taken(activity_id=activity_id, athlete=athlete)
 
-    def update_health_athletes(self) -> None:
+    def update_health_athletes(self, protected_ids: list[str]) -> None:
         """
         Choose randomly the athletes who become ill or injured during the trimester.
+
+        Parameters
+        ----------
+        protected_ids : list[str]
+            Ids of the athletes who cannot have any new health issue.
         """
         for athlete in self.team:
-            if athlete.is_hurt:
+            if athlete.is_hurt or athlete.id in protected_ids:
                 continue
             if INJURY in self.unlocked_modes and rd.random() < athlete.get_probability_injury():
                 self.hurt_athlete(athlete=athlete, health_type=INJURY)
