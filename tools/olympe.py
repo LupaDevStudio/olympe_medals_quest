@@ -785,11 +785,13 @@ def generate_athlete(
         main_sport: str = "random",
         second_sport: str | None = "random",
         gender: Literal["male", "female"] | None = None,
-        trait: str | None = None) -> Athlete:
+        trait: str | None = None,
+        is_prodigy: bool = False) -> Athlete:
     """
     Generate an athlete of our country who can be recruited.
 
-    The level of the athlete depends on the current level of the team.
+    The level of the athlete depends on the current level of the team. A prodigy always has the
+    maximum level, specialised skills, and flames in the main sport and in its skills.
     """
 
     ### Athlete identity ###
@@ -813,7 +815,7 @@ def generate_athlete(
         max_level = GAME.compute_average_level()
     a = max(MIN_LEVEL_ATHLETE, (max_level-MIN_LEVEL_ATHLETE))
     b = min(max_level, 1)
-    level = rd.random()*(b-a) + a
+    level = b if is_prodigy else rd.random()*(b-a) + a
 
     # Change the level of the athlete depending on the difficulty of the game
     if GAME.difficulty == "easy":
@@ -827,7 +829,7 @@ def generate_athlete(
         list_profiles.append("specialist")
     if level > MIN_LEVEL_BI_SPECIALIST:
         list_profiles.append("bi-specialist")
-    profile = rd.choice(list_profiles)
+    profile = "specialist" if is_prodigy else rd.choice(list_profiles)
 
     ### Stats and sports ###
 
@@ -846,6 +848,14 @@ def generate_athlete(
         second_sport=second_sport,
         level=level,
         profile=profile)
+    if is_prodigy:
+        sports[main_sport]["learning_rate"] = 2
+        for stat in SPORTS[main_sport].stats:
+            stats[stat]["learning_rate"] = max(stats[stat]["learning_rate"], 1.5)
+        # The other skills are not neglected, contrary to those of the specialists
+        for dict_stat in stats.values():
+            min_points = MAX_XP * max(level - rd.uniform(0.1, 0.2), 0)
+            dict_stat["points"] = max(dict_stat["points"], round(min_points, 3))
 
     ### Reputation ###
 

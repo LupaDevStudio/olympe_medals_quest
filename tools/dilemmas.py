@@ -242,13 +242,24 @@ def can_afford_choice(GAME: Game, choice: dict) -> bool:
 
 def add_talented_recruit(GAME: Game, bonus: float) -> None:
     """
-    Add to the team an athlete better than the other ones.
+    Add to the team a prodigy, much better than the other recruits.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    bonus : float
+        Difference with the average level of the best athletes, which is the highest level of the
+        other recruits.
     """
     athlete = generate_athlete(
         GAME=GAME,
         max_level=GAME.compute_average_level() + bonus,
         main_sport=rd.choice(GAME.unlocked_sports),
         recruit_price=0,
+        # The dialogs talk about a young woman
+        gender="female",
+        is_prodigy=True,
         age=rd.randint(MIN_AGE_ATHLETE, 21))
     GAME.team.append(athlete)
     GAME.update_athletes_bonus()

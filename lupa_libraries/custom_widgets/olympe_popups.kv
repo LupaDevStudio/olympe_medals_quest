@@ -377,7 +377,7 @@
             header_text: root.title_skills
             font_ratio: root.font_ratio
             size_hint: 1, None
-            height: (SKILL_HEIGHT*6 + MARGIN*6 + HEADER_HEIGHT)*root.font_ratio
+            height: (SKILL_HEIGHT*root.number_skills + MARGIN*6 + HEADER_HEIGHT)*root.font_ratio
             pos_hint: {"center_x": 0.5}
             y: confirm_button.y + confirm_button.height + 2*MARGIN*root.font_ratio
 

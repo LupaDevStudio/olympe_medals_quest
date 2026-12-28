@@ -431,6 +431,8 @@ class OlympeAthletePopup(OlympePopup):
     salary = NumericProperty()
     image = StringProperty()
     skills_dict = ObjectProperty({})
+    # Number of lines, at least the ones of an athlete with only one sport
+    number_skills = NumericProperty(6)
 
     ### Text options ###
 
@@ -444,14 +446,16 @@ class OlympeAthletePopup(OlympePopup):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.button_text = TEXT.popup["close"]
+        self.number_skills = max(len(self.skills_dict), 6)
 
         skills_card = CharacterSkillsLayout(
             font_ratio=self.font_ratio,
             skills_dict=self.skills_dict,
             size_hint=(0.9, None),
-            height=(SKILL_HEIGHT*6 + MARGIN*5)*self.font_ratio,
+            # The positions of the skills depend on this exact height
+            height=SKILL_HEIGHT*len(self.skills_dict)*self.font_ratio,
             pos_hint={"center_x": 0.5},
-            y=((1-self.popup_size_hint[1])/2)*Window.size[1]+8*self.font_ratio + self.ids.confirm_button.height + 3*MARGIN*self.font_ratio
+            y=((1-self.popup_size_hint[1])/2)*Window.size[1]+8*self.font_ratio + self.ids.confirm_button.height + 5.5*MARGIN*self.font_ratio
         )
         self.ids.popup_layout.add_widget(skills_card)
 

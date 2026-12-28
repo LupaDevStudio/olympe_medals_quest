@@ -9,6 +9,7 @@ Module to create the dialog screen.
 ### Python imports ###
 
 import copy
+from collections.abc import Callable
 from functools import partial
 
 ### Kivy imports ###
@@ -241,10 +242,17 @@ class DialogScreen(OlympeScreen):
         """
         Apply the choice and play the dialog telling its consequences.
         """
+        previous_team = list(self.GAME.team)
         self.dialog_code, effects_text = solve_dilemma(
             GAME=self.GAME, choice_index=self.selected_choice)
         self.is_dilemma = False
         self.on_dialog_end = partial(self.finish_dilemma, effects_text)
+        # Show the profile of the athlete who has just joined the team, once the dialog is finished
+        new_athlete = next(
+            (athlete for athlete in self.GAME.team if athlete not in previous_team), None)
+        if new_athlete is not None:
+            self.on_dialog_end = partial(
+                self.create_athlete_popup, new_athlete, self.on_dialog_end)
         self.start_dialog()
 
     def finish_dilemma(self, effects_text: str) -> None:
@@ -277,15 +285,29 @@ class DialogScreen(OlympeScreen):
         self.ids.dialog_layout.on_dialog_end()
 
     def create_first_athlete_popup(self):
-        first_athlete: Athlete = self.GAME.team[0]
+        self.create_athlete_popup(
+            athlete=self.GAME.team[0], confirm_function=self.ids.dialog_layout.go_to_next_frame)
+
+    def create_athlete_popup(self, athlete: Athlete, confirm_function: Callable) -> None:
+        """
+        Display the profile of a new athlete of the team.
+
+        Parameters
+        ----------
+        athlete : Athlete
+            Athlete to display.
+        confirm_function : Callable
+            Function called once the popup is closed.
+        """
         popup = OlympeAthletePopup(
             font_ratio=self.font_ratio,
-            title=first_athlete.full_name,
-            image=first_athlete.image,
-            age=TEXT.general["age"].replace("@", str(first_athlete.age)),
-            salary=first_athlete.salary,
+            title=athlete.full_name,
+            image=athlete.image,
+            age=TEXT.general["age"].replace("@", str(athlete.age)),
+            salary=athlete.salary,
             title_skills=TEXT.general["skills"],
-            skills_dict=first_athlete.get_skills(),
-            confirm_function=self.ids.dialog_layout.go_to_next_frame
+            skills_dict=athlete.get_skills(
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports)),
+            confirm_function=confirm_function
         )
         popup.open()

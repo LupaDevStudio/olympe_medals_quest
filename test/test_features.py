@@ -59,6 +59,7 @@ from tools.data_structures import (
 )
 from tools.dilemmas import (
     DILEMMAS_DICT,
+    add_talented_recruit,
     begin_dilemma,
     check_dilemma_conditions,
     get_choice_consequences,
@@ -1694,6 +1695,21 @@ class TestPlannings(unittest.TestCase):
             check_goals(GAME=game)
 
         self.check_unlocked(game, "contracts", fulfil_contracts)
+
+    def test_prodigy_is_far_better_than_the_other_recruits(self):
+        for seed in range(30):
+            rd.seed(seed)
+            game = prepare_game(year=6 + seed)
+            recruits = [generate_athlete(GAME=game) for _ in range(6)]
+            add_talented_recruit(GAME=game, bonus=0.18)
+            prodigy = game.team[-1]
+            main_sport = prodigy.get_main_sport(list_sports=game.unlocked_sports)
+            self.assertEqual(prodigy.sports[main_sport]["learning_rate"], 2)
+            for stat in SPORTS[main_sport].stats:
+                self.assertGreaterEqual(prodigy.stats[stat]["learning_rate"], 1.5)
+            self.assertEqual(prodigy.gender, "female")
+            self.assertGreater(prodigy.sports[main_sport]["points"], max(
+                sport["points"] for athlete in recruits for sport in athlete.sports.values()))
 
     def test_removed_achievements_do_not_break_the_old_saves(self):
         game = prepare_game()
