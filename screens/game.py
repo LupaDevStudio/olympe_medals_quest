@@ -73,6 +73,7 @@ from tools.graphics import (
 from tools.navigation import (
     get_character_name,
     get_tasks,
+    get_waiting_character,
     must_choose_sport
 )
 from tools.olympe import (
@@ -345,7 +346,7 @@ class GameScreen(OlympeScreen):
         )
 
     def get_dialog_character(self) -> str:
-        return self.GAME.notifications_list[0].split("_")[0]
+        return get_waiting_character(GAME=self.GAME)
 
     def update_background(self) -> None:
         # Olympe's office at the beginning of the story

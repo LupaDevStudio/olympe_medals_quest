@@ -20,6 +20,7 @@ from unittest import mock
 ### Local imports ###
 
 import test
+from screens.planification import PlanificationScreen
 from tools.competitions import (
     estimate_competition,
     get_competition_ranking,
@@ -107,6 +108,7 @@ from tools.goals import (
 from tools.navigation import (
     get_navigation_menus,
     get_tab_badges,
+    get_waiting_character,
     is_menu_unlocked,
     must_choose_sport,
     get_tasks
@@ -1999,6 +2001,30 @@ class TestNavigation(unittest.TestCase):
             list(get_navigation_menus(GAME=game)),
             ["game", "team", "sports_complex", "sports_menu"])
 
+    def test_characters_before_the_planning(self):
+        # The first time that the money is missing, Hector explains what to do
+        game = prepare_game(number_athletes=1, year=3)
+        game.trimester, game.money, game.dilemma = 3, 0, {}
+        athlete = game.team[0]
+        athlete.fatigue = 0.95
+        for notifications, dilemma, character_id in (
+                (["hector_jobs_activities"], {}, "hector"),
+                ([], {"id": "simon_leak", "athlete_id": ""}, "simon"),
+                ([], {}, None)):
+            with self.subTest(character_id=character_id):
+                game.notifications_list, game.dilemma = notifications, dilemma
+                self.assertEqual(get_waiting_character(GAME=game), character_id)
+                tasks = [task["id"] for task in get_tasks(GAME=game)]
+                self.assertEqual("money" in tasks, character_id is None)
+                self.assertEqual("tired" in tasks, character_id is None)
+
+                # The planning can be read from other menus, but not validated
+                screen = mock.Mock(GAME=game)
+                screen.get_warnings.return_value = []
+                PlanificationScreen.ask_validate_planning(screen)
+                self.assertEqual(screen.validate_planning.called, character_id is None)
+                self.assertEqual(screen.create_message_popup.called, character_id is not None)
+
     def test_tasks(self):
         game = prepare_game()
         game.recrutable_athletes = []
@@ -2006,6 +2032,10 @@ class TestNavigation(unittest.TestCase):
         game.dilemma = {"id": "athletes_quarrel", "athlete_id": game.team[0].id}
         tasks = {task["id"]: task for task in get_tasks(GAME=game)}
         self.assertTrue(tasks["dilemma"]["is_urgent"])
+        # The dilemma comes before the planning
+        self.assertNotIn("tired", tasks)
+        game.notifications_list, game.dilemma = [], {}
+        tasks.update({task["id"]: task for task in get_tasks(GAME=game)})
         self.assertEqual(tasks["tired"]["number"], 1)
         for task_id in tasks:
             self.assertIn("todo_" + task_id, TEXT.game)

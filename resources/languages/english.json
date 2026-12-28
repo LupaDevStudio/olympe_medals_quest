@@ -1103,6 +1103,10 @@
             "title": "Empty team",
             "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
         },
+        "waiting_character": {
+            "title": "Someone is waiting for you",
+            "text": "@ wants to see you. Go and talk to them before going to the next quarter."
+        },
         "choose_sport": {
             "title": "Choose a sport",
             "text": "Narcisse is waiting for your decision! Before going to the next quarter, choose in the Sports menu the one he has to get accepted at the FIGHT."

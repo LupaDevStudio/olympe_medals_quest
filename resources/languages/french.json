@@ -1103,6 +1103,10 @@
             "title": "Équipe vide",
             "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
         },
+        "waiting_character": {
+            "title": "Quelqu'un vous attend",
+            "text": "@ souhaite vous voir. Allez lui parler avant de passer au prochain trimestre."
+        },
         "choose_sport": {
             "title": "Choisissez un sport",
             "text": "Narcisse attend votre décision ! Avant de passer au prochain trimestre, choisissez dans le menu Sports celui qu'il doit faire accepter au FIGHT."
