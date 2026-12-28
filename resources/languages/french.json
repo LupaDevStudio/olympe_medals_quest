@@ -1147,6 +1147,7 @@
         "secret": "Secret : à découvrir au fil de l'histoire.",
         "categories": {
             "fight": "Le FIGHT",
+            "competitions": "Les compétitions",
             "team": "L'équipe",
             "island": "L'île",
             "story": "L'histoire"
@@ -1172,6 +1173,82 @@
         "gold_all": {
             "name": "Plus rien à gagner",
             "description": "Gagner une médaille d'or dans tous les sports."
+        },
+        "full_podium": {
+            "name": "Podium élysien",
+            "description": "Gagner l'or, l'argent et le bronze dans la même épreuve du FIGHT."
+        },
+        "medals_sports": {
+            "name": "Tous les œufs, tous les paniers",
+            "description": "Gagner une médaille dans 5 sports lors d'un même FIGHT."
+        },
+        "medals_athlete": {
+            "name": "Légende vivante",
+            "description": "Gagner 5 médailles avec un même athlète."
+        },
+        "enemy_beaten": {
+            "name": "Prends ça, cousin !",
+            "description": "Devancer un athlète d'Hesperia sur un podium du FIGHT."
+        },
+        "fourth_place": {
+            "name": "Au pied du podium",
+            "description": "Terminer 4e d'une épreuve du FIGHT."
+        },
+        "world_tour": {
+            "name": "Tour du monde",
+            "description": "Gagner une compétition nationale, une continentale et une mondiale."
+        },
+        "title_holder": {
+            "name": "Tenant du titre",
+            "description": "Gagner 3 fois la même compétition."
+        },
+        "season_podiums": {
+            "name": "Grand chelem",
+            "description": "Monter sur 5 podiums de compétitions la même année."
+        },
+        "from_zero": {
+            "name": "De zéro à héros",
+            "description": "Amener un athlète du rang F au rang A dans un sport."
+        },
+        "athlete_sports": {
+            "name": "Couteau suisse",
+            "description": "Avoir un athlète qui pratique 4 sports."
+        },
+        "retired_champion": {
+            "name": "Place aux jeunes",
+            "description": "Voir un athlète médaillé partir à la retraite."
+        },
+        "hurt_team": {
+            "name": "Hôpital de campagne",
+            "description": "Avoir 3 athlètes malades ou blessés en même temps."
+        },
+        "all_rooms": {
+            "name": "Clé en main",
+            "description": "Acheter toutes les salles."
+        },
+        "contracts": {
+            "name": "Homme-sandwich",
+            "description": "Remplir 5 contrats de sponsors."
+        },
+        "all_objectives": {
+            "name": "Ministre modèle",
+            "description": "Accomplir toutes les missions d'Olympe avant un FIGHT."
+        },
+        "no_money": {
+            "name": "Le carton d'Hector",
+            "description": "Ne plus avoir de quoi payer les salaires."
+        },
+        "bad_potion": {
+            "name": "Mauvais cocktail",
+            "description": "Goûter la potion ratée de Diane."
+        },
+        "icarus": {
+            "name": "Stagiaire à vie",
+            "description": "Croiser Icare dans ses cinq métiers."
+        },
+        "both_endings": {
+            "name": "Deux fins valent mieux qu'une",
+            "description": "Terminer l'histoire avec Olympe et avec Ariane, dans deux parties."
         },
         "medals_10": {
             "name": "Vitrine bien remplie",

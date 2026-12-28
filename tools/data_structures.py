@@ -54,6 +54,8 @@ PRECISION = "precision"
 CHARM = "charm"
 
 COUNTRY_NAME = "our_country"
+# Country of Midas and Daphnée
+COUNTRY_ENEMY = "hesperia"
 
 # Character traits with a bonus and a flaw, associating each effect with its relative variation
 TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
@@ -128,6 +130,8 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 # Reinforcement of the rivals for each victory of the user in the same competition
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
+# Between two ranks, from F to S
+POINTS_PER_RANK = 10
 # Number of trimesters without any victory to forget one of them
 # There is not any competition during the year of the FIGHT, so the title is kept for two years
 TIME_TITLE_FORGOTTEN = 9
@@ -2193,6 +2197,12 @@ class Game():
     def increase_counter(self, counter_id: str) -> None:
         self.counters[counter_id] = self.counters.get(counter_id, 0) + 1
 
+    def keep_best_counter(self, counter_id: str, value: int) -> None:
+        """
+        Keep the best value reached during the game, for the achievements.
+        """
+        self.counters[counter_id] = max(self.counters.get(counter_id, 0), value)
+
     def is_room_introduced(self, room_id: str, level: int = 1) -> bool:
         """
         Check that a character has already presented a level of a room.
@@ -2581,6 +2591,12 @@ class Game():
         # Update the amount of money due to salaries and activities, before the athletes progress
         self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
 
+        # Remember the sports where the athletes were beginners, to reward their progress
+        for athlete in self.team:
+            for dict_sport in athlete.sports.values():
+                if dict_sport["points"] < POINTS_PER_RANK:
+                    dict_sport["is_beginner"] = True
+
         # The user is told who recovers during the trimester, with a treatment or not
         health_issues = {
             athlete.id: athlete.health["type_injury"] for athlete in self.team if athlete.is_hurt}
@@ -2590,6 +2606,8 @@ class Game():
             for activity in athlete.get_effective_planning():
                 activity.apply_activity(athlete=athlete, game=self)
                 self.first_performers.setdefault(activity.id, athlete.id)
+        self.keep_best_counter(
+            "season_podiums", sum(result["money"] > 0 for result in self.competition_results))
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
@@ -2672,9 +2690,12 @@ class Game():
 
     def win_competition(self, activity_id: str) -> None:
         competition = self.get_competition(activity_id=activity_id)
+        old_titles = competition.get("titles", 0)
         competition["titles"] = min(
             self.get_number_titles(activity_id=activity_id) + 1, MAX_TITLES)
         competition["date"] = self.date
+        # Contrary to the titles, the victories are never forgotten
+        competition["victories"] = competition.get("victories", old_titles) + 1
 
     def is_competition_taken(self, activity_id: str, athlete: Athlete) -> bool:
         """

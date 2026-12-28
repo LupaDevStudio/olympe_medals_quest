@@ -51,33 +51,56 @@ CATEGORIES_ACHIEVEMENTS = {
         "gold_2": "medals",
         "gold_3": "medals",
         "gold_all": "medals",
+        "full_podium": "medals",
+        "medals_sports": "medals",
+        "medals_athlete": "medals",
+        "enemy_beaten": "flame",
+        "fourth_place": "medals",
         "medals_10": "achievements",
         "medals_50": "achievements"
+    },
+    "competitions": {
+        "world_tour": "categories/competition",
+        "title_holder": "categories/competition",
+        "season_podiums": "categories/competition"
     },
     "team": {
         "team_5": "team",
         "team_20": "team",
         "rank_s": "level_up",
-        "reputation": "categories/press"
+        "from_zero": "level_up",
+        "athlete_sports": "categories/sports",
+        "reputation": "categories/press",
+        "retired_champion": "team",
+        "hurt_team": "hurt"
     },
     "island": {
         "sports_10": "sports_menu",
         "sports_all": "sports_menu",
         "sports_complex": "sports_complex",
-        "money": "money"
+        "all_rooms": "sports_complex",
+        "money": "money",
+        "contracts": "objectives",
+        "all_objectives": "objectives"
     },
     "story": {
         "no_athletes": "team",
+        "no_money": "money",
+        "bad_potion": "hurt",
+        "icarus": "categories/job",
         "secrets": "categories/secrets",
         "olympe_ending": "achievements",
         "ariane_ending": "achievements",
+        "both_endings": "achievements",
         "difficult": "flame"
     }
 }
 # Achievements whose description would reveal the story
-SECRET_ACHIEVEMENTS = ["no_athletes", "secrets", "olympe_ending", "ariane_ending"]
+SECRET_ACHIEVEMENTS = [
+    "no_athletes", "no_money", "bad_potion", "icarus", "hurt_team", "secrets", "olympe_ending",
+    "ariane_ending", "both_endings"]
 # Achievements whose values are not meaningful for the user
-PERCENTAGE_ACHIEVEMENTS = ["rank_s", "reputation"]
+PERCENTAGE_ACHIEVEMENTS = ["rank_s", "from_zero", "reputation"]
 
 #################
 ### Functions ###
@@ -183,6 +206,7 @@ class AchievementsScreen(OlympeScreen):
             subtitle=TEXT.achievements_menu["secret"] if is_secret else
             TEXT.achievements[achievement_id]["description"],
             is_unlocked=is_unlocked,
-            progress_text="" if is_unlocked else get_progress_text(
+            # The steps of a secret achievement would reveal it
+            progress_text="" if is_unlocked or is_secret else get_progress_text(
                 achievement_id=achievement_id, value=value, target=target),
             progress=min(value / target, 1))

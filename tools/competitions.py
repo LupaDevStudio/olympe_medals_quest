@@ -20,6 +20,7 @@ from tools.constants import (
 from tools.data_structures import (
     ACTIVITIES,
     COUNTRIES_STRENGTH,
+    COUNTRY_ENEMY,
     NUMBER_RIVALS,
     RANDOM_PERFORMANCE_DEVIATION,
     RATIO_FAVOURITE,
@@ -41,7 +42,6 @@ from tools.olympe import (
 # Number of trimesters during which the same athlete is the favourite
 CAREER_FAVOURITE = (12, 24)
 # Many favourites come from the main enemies of Elysia
-COUNTRY_ENEMY = "hesperia"
 PROBABILITY_ENEMY = 0.4
 # Number of performances considered to compute the chances
 NUMBER_QUANTILES = 41

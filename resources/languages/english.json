@@ -1147,6 +1147,7 @@
         "secret": "Secret: to be discovered during the story.",
         "categories": {
             "fight": "The FIGHT",
+            "competitions": "The competitions",
             "team": "The team",
             "island": "The island",
             "story": "The story"
@@ -1170,8 +1171,84 @@
             "description": "Win a gold medal in an official FIGHT sport."
         },
         "gold_all": {
-            "name": "Nothing Left to Win",
+            "name": "Nothing left to win",
             "description": "Win a gold medal in every sport."
+        },
+        "full_podium": {
+            "name": "Elysian podium",
+            "description": "Win gold, silver and bronze in the same event of the FIGHT."
+        },
+        "medals_sports": {
+            "name": "All the eggs, all the baskets",
+            "description": "Win a medal in 5 sports during the same FIGHT."
+        },
+        "medals_athlete": {
+            "name": "Living legend",
+            "description": "Win 5 medals with the same athlete."
+        },
+        "enemy_beaten": {
+            "name": "Take that, cousin!",
+            "description": "Finish ahead of an athlete from Hesperia on a podium of the FIGHT."
+        },
+        "fourth_place": {
+            "name": "So close",
+            "description": "Finish 4th in an event of the FIGHT."
+        },
+        "world_tour": {
+            "name": "World tour",
+            "description": "Win a national, a continental and a world competition."
+        },
+        "title_holder": {
+            "name": "Title holder",
+            "description": "Win the same competition 3 times."
+        },
+        "season_podiums": {
+            "name": "Grand slam",
+            "description": "Reach 5 podiums in the competitions of the same year."
+        },
+        "from_zero": {
+            "name": "From zero to hero",
+            "description": "Take an athlete from rank F to rank A in a sport."
+        },
+        "athlete_sports": {
+            "name": "Swiss army knife",
+            "description": "Have an athlete who practises 4 sports."
+        },
+        "retired_champion": {
+            "name": "Make way for the young",
+            "description": "See an athlete with a medal retire."
+        },
+        "hurt_team": {
+            "name": "Field hospital",
+            "description": "Have 3 athletes ill or injured at the same time."
+        },
+        "all_rooms": {
+            "name": "Turnkey",
+            "description": "Buy all the rooms."
+        },
+        "contracts": {
+            "name": "Sandwich man",
+            "description": "Fulfil 5 sponsor contracts."
+        },
+        "all_objectives": {
+            "name": "Model minister",
+            "description": "Complete all of Olympe's missions before a FIGHT."
+        },
+        "no_money": {
+            "name": "Hector's cardboard box",
+            "description": "No longer have enough money to pay the salaries."
+        },
+        "bad_potion": {
+            "name": "Bad cocktail",
+            "description": "Taste Diana's failed potion."
+        },
+        "icarus": {
+            "name": "Eternal intern",
+            "description": "Meet Icarus in his five jobs."
+        },
+        "both_endings": {
+            "name": "Two endings are better than one",
+            "description": "Finish the story with Olympe and with Ariane, in two games."
         },
         "medals_10": {
             "name": "A full display case",
@@ -1214,7 +1291,7 @@
             "description": "Reach rank S in a sport or a skill."
         },
         "no_athletes": {
-            "name": "Coach of Nobody",
+            "name": "Coach of nobody",
             "description": "End up without any athlete in your team."
         },
         "secrets": {
