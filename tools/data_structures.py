@@ -145,6 +145,9 @@ FACTOR_RIVALS_DIFFICULTY = {
 # The other countries discover the first sport during the first edition, then their level increases
 # with the one that the athletes of the user can reach in their sports complex
 FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.65, 3: 0.8, 4: 0.9}
+# Same increase for the competitions before each edition. It is smaller because their rivals are
+# already weaker, so that the three types of competitions stay useful
+FACTORS_COMPETITIONS_FIRST_EDITIONS = {2: 0.8, 3: 0.9, 4: 0.95}
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
 # Reinforcement of the rivals for the best medal of the user in the same sport during each of the
@@ -917,6 +920,7 @@ class CompetitionActivity(Activity):
         min_level, max_level = LEVELS_RIVALS_FIGHT[self.category_sport]
         factor = RATIO_COMPETITION_FIGHT[self.type_competition][self.category_sport] * \
             FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
+            FACTORS_COMPETITIONS_FIRST_EDITIONS.get(game.current_edition, 1) * \
             game.get_title_factor(activity_id=self.id)
         return min_level * factor, max_level * factor
 

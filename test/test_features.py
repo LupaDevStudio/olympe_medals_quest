@@ -1219,6 +1219,22 @@ class TestPlannings(unittest.TestCase):
             if activity.category == "competition")
         return game, athlete, activity
 
+    def test_first_competitions_are_easier(self):
+        game, athlete, activity = self.prepare_competition()
+        list_levels = []
+        for year in (7, 9, 13, 17, 21):
+            game.year = year
+            list_levels.append(activity.get_rivals_levels(game=game)[1])
+        self.assertEqual(list_levels, sorted(list_levels))
+        self.assertLess(list_levels[0], 0.85 * list_levels[-1])
+        self.assertEqual(list_levels[-2], list_levels[-1])
+        # An average beginner can hope for a podium, but cannot win everything
+        game.year = 6
+        with mock.patch.object(Athlete, "compute_performance", return_value=0.3):
+            podium, victory = estimate_competition(GAME=game, activity=activity, athlete=athlete)
+        self.assertGreater(podium, 0.7)
+        self.assertLess(victory, 0.5)
+
     def test_season_of_the_competitions(self):
         game, athlete, activity = self.prepare_competition()
         seasons = []
