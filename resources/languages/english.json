@@ -274,7 +274,7 @@
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licenses",
-        "licenses_text": "Kivy, the best graphics library in Python\n\nOxanium, our favourite font, created by Severin Meyer, to which we added the coin of Elysia\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
+        "licenses_text": "React Native, the graphics library displaying the game on all the phones\n\nOxanium, our favourite font, created by Severin Meyer, to which we added the coin of Elysia\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
         "images": "Images",
         "sports_complex_2": "Sports complex 2",
         "sports_complex_3": "Sports complex 3",
@@ -1874,5 +1874,26 @@
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."
+    },
+    "accessibility": {
+        "back": "Back",
+        "previous": "Previous",
+        "next": "Next",
+        "delete": "Delete",
+        "list_view": "Show as a list",
+        "grid_view": "Show as a grid",
+        "skip": "Skip",
+        "increase": "Increase: @",
+        "decrease": "Decrease: @",
+        "information": "Information: @",
+        "settings": "Settings",
+        "achievements": "Achievements",
+        "best_sport": "Best sport: @",
+        "progress_double": "Very fast progress",
+        "progress_fast": "Fast progress",
+        "rank": "Rank @, level €",
+        "level_up": "New rank",
+        "continue": "Continue",
+        "all_sports": "All the sports"
     }
 }

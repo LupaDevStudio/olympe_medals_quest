@@ -78,8 +78,10 @@ export function copyData<T>(data: T): T {
   return JSON.parse(JSON.stringify(data)) as T;
 }
 
-export function range(length: number): number[] {
-  return Array.from({ length }, (_, index) => index);
+export function range(start: number, end?: number, step = 1): number[] {
+  const [first, limit] = end === undefined ? [0, start] : [start, end];
+  return Array.from(
+    { length: Math.max(0, Math.ceil((limit - first) / step)) }, (_, index) => first + index * step);
 }
 
 /** Checksum identical on all the platforms. */

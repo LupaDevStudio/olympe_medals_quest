@@ -274,7 +274,7 @@
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licences",
-        "licenses_text": "Kivy, la meilleure bibliothèque graphique en Python\n\nOxanium, notre police préférée créée par Severin Meyer, à laquelle nous avons ajouté la pièce d'Elysia\n\nStable Diffusion et d'autres outils d'IA génératives pour créer les personnages et les décors\n\nTalking Head Anime, créé par Pramook Khungurn, pour changer les expressions faciales des personnages",
+        "licenses_text": "React Native, la bibliothèque graphique qui affiche le jeu sur tous les téléphones\n\nOxanium, notre police préférée créée par Severin Meyer, à laquelle nous avons ajouté la pièce d'Elysia\n\nStable Diffusion et d'autres outils d'IA génératives pour créer les personnages et les décors\n\nTalking Head Anime, créé par Pramook Khungurn, pour changer les expressions faciales des personnages",
         "images": "Images",
         "sports_complex_2": "Complexe sportif 2",
         "sports_complex_3": "Complexe sportif 3",
@@ -1874,5 +1874,26 @@
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."
+    },
+    "accessibility": {
+        "back": "Retour",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "delete": "Supprimer",
+        "list_view": "Afficher en liste",
+        "grid_view": "Afficher en grille",
+        "skip": "Passer",
+        "increase": "Augmenter : @",
+        "decrease": "Diminuer : @",
+        "information": "Informations : @",
+        "settings": "Paramètres",
+        "achievements": "Succès",
+        "best_sport": "Meilleur sport : @",
+        "progress_double": "Progression très rapide",
+        "progress_fast": "Progression rapide",
+        "rank": "Rang @, niveau €",
+        "level_up": "Nouveau rang",
+        "continue": "Continuer",
+        "all_sports": "Tous les sports"
     }
 }

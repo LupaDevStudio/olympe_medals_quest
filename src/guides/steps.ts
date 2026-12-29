@@ -1,0 +1,325 @@
+/** Next thing to show to the user: what to do now, or explanation of something new. */
+import { ROUTER, ScreenId } from '../app/router';
+import { OVERLAYS } from '../app/overlays';
+import { SESSION } from '../app/session';
+import { SPORTS, SPORTS_IDS } from '../engine/data';
+import type { Game } from '../engine/game';
+import {
+  EXPLANATIONS, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
+  getPendingExplanations, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
+  STATE_GUIDES,
+} from '../engine/guides';
+import { USER_DATA } from '../engine/userData';
+import { ACTIVITY_POPUP_STATE } from './popupState';
+import { showSportInTree } from './sportsTree';
+import { GuideTargetId, hasTarget, scrollToTarget } from './targets';
+
+const DEFAULT_CHARACTER = 'hector';
+const GUIDE_CHARACTERS: Record<string, string> = {
+  talk: 'olympe', sport: 'narcisse', templates: 'simon', sports_complex: 'ariane',
+  objectives: 'olympe', sponsors: 'narcisse',
+};
+const SCREENS_WITH_GUIDES: ScreenId[] = [
+  'game', 'planification', 'schedule', 'team', 'recruit', 'sports_menu', 'sports_complex',
+  'competition_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
+
+export type GuideStep = {
+  /** Elements that the user can touch, or which are being explained. */
+  targets: GuideTargetId[];
+  messageId: string;
+  characterId: string;
+  /** Name of the activity to choose, empty if the user is free. */
+  activityName: string;
+  /** Closed by touching the screen anywhere, contrary to the other steps. */
+  isExplanation: boolean;
+};
+type Step = Partial<GuideStep> & Pick<GuideStep, 'targets' | 'messageId'>;
+
+/** Only the targets which are displayed can be shown. */
+const show = (messageId: string, ...targets: GuideTargetId[]): Step | null => {
+  const displayed = targets.filter(hasTarget);
+  return displayed.length === 0 ? null : { targets: displayed, messageId };
+};
+
+class GuideManager {
+  private game: Game | null = null;
+  private guideId: string | null = null;
+  private explainedMessages = new Set<string>();
+  /** Only one explanation is displayed at each visit of a screen. */
+  private explainedVisit = -1;
+  private lastScrolledTarget = '';
+
+  /** Get what to display now, `null` if the user knows what to do. */
+  getStep(): GuideStep | null {
+    const { top } = OVERLAYS;
+    const { id: screenId, key: visitKey } = ROUTER.current;
+    const game = USER_DATA.games[SESSION.gameId];
+    if (game === null || !SCREENS_WITH_GUIDES.includes(screenId) || !USER_DATA.settings.tutorial) {
+      return null;
+    }
+    this.updateGuide(game);
+    if (top?.isMenu) {
+      return null;
+    }
+    const isActivityPopup = top !== undefined && ACTIVITY_POPUP_STATE.current !== null &&
+      OVERLAYS.list.length === 1;
+    let step: Step | null = null;
+    if (top === undefined || isActivityPopup) {
+      step = this.getExplanation(
+        game, isActivityPopup ? PLACE_ACTIVITY_POPUP : screenId, visitKey);
+    }
+    step ??= this.getGuideStep(game, screenId, isActivityPopup);
+    return step && {
+      characterId: GUIDE_CHARACTERS[this.guideId ?? ''] ?? DEFAULT_CHARACTER, activityName: '',
+      isExplanation: false, ...step,
+    };
+  }
+
+  /** The user has read an explanation. */
+  closeExplanation(messageId: string): void {
+    this.explainedMessages.add(messageId);
+  }
+
+  /* State */
+
+  private updateGuide(game: Game): void {
+    const previousGuideId = game === this.game ? this.guideId : null;
+    if (game !== this.game) {
+      this.explainedMessages.clear();
+    }
+    this.game = game;
+    this.guideId = getCurrentGuide(game);
+    if (previousGuideId !== null && previousGuideId !== this.guideId &&
+        STATE_GUIDES.includes(previousGuideId)) {
+      this.finishGuide(game, previousGuideId);
+    }
+  }
+
+  private finishGuide(game: Game, guideId: string): null {
+    if (!game.finishedGuides.includes(guideId)) {
+      game.finishedGuides.push(guideId);
+      // The user has just used this button
+      if (guideId === 'templates') {
+        finishExplanation(game, guideId);
+      }
+      SESSION.save();
+    }
+    this.guideId = null;
+    return null;
+  }
+
+  private explain(messageId: string, ...targets: GuideTargetId[]): Step | null {
+    const step = this.explainedMessages.has(messageId) ? null : show(messageId, ...targets);
+    return step && { ...step, isExplanation: true };
+  }
+
+  private scrollTo(target: GuideTargetId): void {
+    const key = `${ROUTER.current.key}_${target}`;
+    if (key !== this.lastScrolledTarget && hasTarget(target)) {
+      this.lastScrolledTarget = key;
+      scrollToTarget(target);
+    }
+  }
+
+  /* Explanations */
+
+  private getExplanation(game: Game, place: string, visitKey: number): Step | null {
+    if (this.explainedVisit === visitKey) {
+      return null;
+    }
+    for (const id of getPendingExplanations(game, place)) {
+      // The guide with the same name asks the user to touch the button
+      if (id === 'templates' && this.guideId === 'templates') {
+        continue;
+      }
+      const { steps, character } = EXPLANATIONS[id];
+      const next = steps.find(([messageId]) => !this.explainedMessages.has(messageId));
+      if (next === undefined) {
+        finishExplanation(game, id);
+        this.explainedVisit = visitKey;
+        SESSION.save();
+        return null;
+      }
+      // The explanation waits as long as there is nothing to show
+      const step = this.explain(next[0], ...this.findTargets(game, next[1]));
+      if (step !== null) {
+        return { ...step, characterId: character };
+      }
+    }
+    return null;
+  }
+
+  private findTargets(game: Game, id: string): GuideTargetId[] {
+    if (id.startsWith('room_')) {
+      this.scrollTo(id);
+      return [id];
+    }
+    if (id.startsWith('sport_level_')) {
+      const sports = SPORTS_IDS.filter(
+        sportId => SPORTS[sportId].category === Number(id[id.length - 1]));
+      showSportInTree(sports.find(sportId => game.isSportAvailable(sportId)) ?? sports[0]);
+      return ['sports_tree'];
+    }
+    if (id === 'recruit_price' && hasTarget(id)) {
+      // The salary is written below the card, contrary to the price
+      return [id, 'recruit_information'];
+    }
+    if (id.startsWith('recruit_')) {
+      return [hasTarget(id) ? id : 'recruit_card'];
+    }
+    if (['tactic_card', 'tactics', 'ranking'].includes(id)) {
+      this.scrollTo(id === 'ranking' ? 'ranking_card' : 'tactic_card');
+      return hasTarget('tactic_card') ? [id] : [];
+    }
+    if (id === 'flames') {
+      return [hasTarget(id) ? id : 'skills'];
+    }
+    return this.findActivityTargets(id);
+  }
+
+  /** Parts of the popup used to choose an activity. */
+  private findActivityTargets(id: string): GuideTargetId[] {
+    const popup = ACTIVITY_POPUP_STATE.current;
+    const hasActivity = (prefix: string) =>
+      popup?.activities.some(activityId => activityId.startsWith(prefix)) ?? false;
+    switch (id) {
+      case 'competition_details':
+        return popup?.category === 'competition' ? ['description'] : [];
+      case 'competition_category':
+        return ['category_competition'];
+      case 'learn_sport':
+        return hasActivity('start_new_sport_') ? ['category_others'] : [];
+      case 'transfer_sport':
+        return hasActivity('transfer_sport_') ? ['category_others'] : [];
+      default:
+        return [id];
+    }
+  }
+
+  /* Guides */
+
+  private getGuideStep(game: Game, screenId: ScreenId, isActivityPopup: boolean): Step | null {
+    const { guideId } = this;
+    if (guideId === null) {
+      return null;
+    }
+    if (isActivityPopup) {
+      return this.getPopupStep(guideId);
+    }
+    if (OVERLAYS.top !== undefined) {
+      // The popup of the templates has just been opened. The other popups have to be read
+      return guideId === 'templates' && screenId === 'planification'
+        ? this.finishGuide(game, guideId) : null;
+    }
+    if (guideId === 'sponsors') {
+      return this.getSponsorsStep(game, screenId);
+    }
+    if (screenId === 'game') {
+      const { menu } = MENU_GUIDES[guideId] ?? {};
+      return menu === undefined
+        ? show(`${guideId}_begin`, 'main_button') : show(`${guideId}_menu`, `menu_${menu}`);
+    }
+    if (guideId in PLANNING_GUIDES) {
+      return this.getPlanningStep(game, guideId, screenId);
+    }
+    if (guideId in MENU_GUIDES) {
+      return this.getMenuStep(game, guideId, screenId);
+    }
+    if (guideId === 'sport' && screenId === 'sports_menu') {
+      return show('sport_choice', 'sports_tree');
+    }
+    return guideId === 'inscription' && screenId === 'competition_inscriptions'
+      ? this.getInscriptionStep(game) : null;
+  }
+
+  private getSponsorsStep(game: Game, screenId: ScreenId): Step | null {
+    if (screenId === 'objectives') {
+      return show('sponsors_tab', 'tab_sponsors');
+    }
+    if (screenId !== 'sponsors') {
+      return show('sponsors_menu', 'menu_objectives');
+    }
+    for (const [messageId, target] of [
+      ['sponsors_offer', 'offer_0'], ['sponsors_number', 'offers']]) {
+      const step = this.explain(messageId, target);
+      if (step !== null) {
+        this.scrollTo(target);
+        return step;
+      }
+    }
+    return this.finishGuide(game, 'sponsors');
+  }
+
+  private getMenuStep(game: Game, guideId: string, screenId: ScreenId): Step | null {
+    const { menu, tab } = MENU_GUIDES[guideId];
+    if (guideId === 'templates' && screenId === 'planification') {
+      return show('templates_button', 'templates_button');
+    }
+    if (screenId === (tab ?? menu)) {
+      const step = guideId !== 'objectives' ? null
+        : this.explain('objectives_missions', 'missions') ??
+          this.explain('objectives_rewards', 'menu_objectives');
+      return step ?? this.finishGuide(game, guideId);
+    }
+    return screenId === menu ? show(`${guideId}_tab`, `tab_${tab}`) : null;
+  }
+
+  private getPlanningStep(game: Game, guideId: string, screenId: ScreenId): Step | null {
+    const athlete = getGuidedAthlete(game)!;
+    const isReady = isPlanningReady(guideId, athlete);
+    if (screenId === 'planification') {
+      if (!isReady) {
+        // The button is hidden if the card is folded
+        const button = `planning_${athlete.id}`;
+        return show('schedule', hasTarget(button) ? button : 'planning_card');
+      }
+      // Show the money after the salary
+      const budgetStep = guideId === 'job' ? this.explain('job_budget', 'budget') : null;
+      return budgetStep ?? show(`${guideId}_end`, 'validate_button');
+    }
+    if (screenId === 'schedule') {
+      return isReady ? show('schedule_validate', 'schedule_validate')
+        : show(`${guideId}_month`, `activity_${PLANNING_GUIDES[guideId].position ?? 0}`);
+    }
+    return null;
+  }
+
+  private getPopupStep(guideId: string): Step | null {
+    const { category, position } = PLANNING_GUIDES[guideId] ?? {};
+    const popup = ACTIVITY_POPUP_STATE.current!;
+    if (!category || !hasTarget(`category_${category}`)) {
+      return null;
+    }
+    if (popup.category !== category) {
+      return show(`${guideId}_category`, `category_${category}`);
+    }
+    const guidedActivity = getGuidedActivity(guideId, popup.athlete);
+    const activityName = popup.groups.find(
+      ({ options }) => options.some(({ id }) => id === guidedActivity))?.name ?? '';
+    const selectedName = popup.group.name;
+    let step = show(`${guideId}_confirm`, 'confirm_all_button');
+    if (activityName !== '' && activityName !== selectedName) {
+      step = show('skills_activity', `group_${activityName}`);
+    } else if (position !== null) {
+      step = show(`${guideId}_confirm`, `group_${selectedName}`, 'confirm_button');
+    }
+    return step && { ...step, activityName };
+  }
+
+  private getInscriptionStep(game: Game): Step | null {
+    const sportId = game.firstSport;
+    if (game.selectedAthletesSummer[sportId].length > 0) {
+      return show('inscription_validate', 'validate_button');
+    }
+    const athlete = game.team.find(other => sportId in other.sports &&
+      game.canSelectAthlete(other, sportId) && hasTarget(`inscription_${other.id}`));
+    if (athlete === undefined) {
+      return null;
+    }
+    // The button can be below the visible part of the list
+    this.scrollTo(`inscription_${athlete.id}`);
+    return show('inscription_athlete', `inscription_${athlete.id}`);
+  }
+}
+
+export const GUIDES = new GuideManager();

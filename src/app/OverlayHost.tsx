@@ -1,0 +1,51 @@
+/** Display of the current screen, and of the popups above it. */
+import React, { ReactNode, useEffect, useState } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
+
+import { COLORS } from '../theme';
+import { Overlay, useOverlays } from './overlays';
+
+const FADE_DURATION = 110;
+
+/** Only the top layer can be read by the screen readers. */
+function Layer({ isTop, children }: { isTop: boolean; children: ReactNode }) {
+  return (
+    <View
+      style={StyleSheet.absoluteFill} accessibilityElementsHidden={!isTop}
+      importantForAccessibility={isTop ? 'auto' : 'no-hide-descendants'}>
+      {children}
+    </View>
+  );
+}
+
+function OverlayLayer({ overlay }: { overlay: Overlay }) {
+  const [opacity] = useState(() => new Animated.Value(overlay.isMenu ? 1 : 0));
+  useEffect(() => {
+    Animated.timing(opacity, {
+      toValue: 1, duration: FADE_DURATION, useNativeDriver: true }).start();
+  }, [opacity]);
+  return (
+    <Animated.View
+      // The screen below cannot be touched
+      onStartShouldSetResponder={() => true}
+      style={[StyleSheet.absoluteFill, {
+        opacity, backgroundColor: overlay.isMenu ? undefined : COLORS.overlay,
+      }]}>
+      {overlay.render(overlay)}
+    </Animated.View>
+  );
+}
+
+export function OverlayHost({ children }: { children: ReactNode }) {
+  const overlays = useOverlays();
+  return (
+    <>
+      <Layer isTop={overlays.length === 0}>{children}</Layer>
+      {overlays.map((overlay, index) => (
+        <Layer key={overlay.key} isTop={index === overlays.length - 1}>
+          <OverlayLayer overlay={overlay} />
+        </Layer>
+      ))}
+    </>
+  );
+}

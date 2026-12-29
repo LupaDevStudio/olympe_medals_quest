@@ -952,3 +952,7 @@ export class Game {
     }
   }
 }
+
+/** Year of an edition of the FIGHT. */
+export const getMedalYear = ({ edition, type_edition: type }: Medal) =>
+  (edition - (type === 'winter' ? 0.5 : 0)) * YEARS_BETWEEN_EDITIONS;

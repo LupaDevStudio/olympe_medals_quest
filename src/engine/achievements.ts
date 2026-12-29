@@ -19,7 +19,7 @@ const DIALOGS_ICARUS = [
 /** Panic of Hector when the team is empty. */
 export const DIALOGS_NO_ATHLETES = ['hector_no_athletes', 'hector_no_athletes_early'];
 
-type Progress = { value: number; target: number };
+export type Progress = { value: number; target: number };
 
 /** Count the elements of each group. */
 function countBy(keys: string[]): Record<string, number> {

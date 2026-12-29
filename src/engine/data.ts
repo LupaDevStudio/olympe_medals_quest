@@ -92,6 +92,8 @@ export type GameEvent = {
   trimester?: number;
   order?: number;
   immediate?: boolean;
+  /** Whether the report of the trimester waits for this dialog. */
+  before_report?: boolean;
   only_once?: boolean;
   probability?: number;
   probability_per_level?: [string, number];

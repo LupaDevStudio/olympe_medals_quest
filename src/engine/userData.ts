@@ -40,6 +40,8 @@ class UserData {
   newAchievements: string[] = [];
   /** In seconds. */
   totalTimePlayed = 0;
+  /** Whether the user has already been asked to rate the game. */
+  hasAskedReview = false;
 
   private saveFunction: SaveFunction = () => {};
 
@@ -61,6 +63,7 @@ class UserData {
     this.achievements = data.achievements ?? [];
     this.newAchievements = data.new_achievements ?? [];
     this.totalTimePlayed = data.total_time_played ?? 0;
+    this.hasAskedReview = data.has_asked_review ?? false;
   }
 
   export(): Data {
@@ -72,6 +75,7 @@ class UserData {
       achievements: this.achievements,
       new_achievements: this.newAchievements,
       total_time_played: this.totalTimePlayed,
+      has_asked_review: this.hasAskedReview,
     };
   }
 

@@ -1,0 +1,97 @@
+/** Navigation between the screens. Only the current one exists. */
+import { useSyncExternalStore } from 'react';
+
+import type { Athlete } from '../engine/athlete';
+import type { MenuId } from '../engine/tasks';
+
+type NoParams = Record<string, never>;
+
+/** Parameters of each screen. */
+export type ScreensParams = {
+  home: NoParams;
+  settings: NoParams;
+  credits: { mode: 'normal' | 'olympe' | 'ariane' };
+  tutorial: NoParams;
+  achievements: NoParams;
+  save: NoParams;
+  /** Consequences of the last decision, displayed after its dialog. */
+  game: { dilemmaEffects?: string };
+  dialog: {
+    dialogId: string;
+    athleteName?: string;
+    /** Whether the user has to take a decision at the end of the dialog. */
+    isDilemma?: boolean;
+    nextScreen: ScreenId;
+  };
+  team: NoParams;
+  recruit: NoParams;
+  activities_menu: NoParams;
+  athlete: { athlete: Athlete };
+  planification: NoParams;
+  schedule: { athlete: Athlete };
+  sports_complex: NoParams;
+  sports_menu: NoParams;
+  medals: NoParams;
+  objectives: NoParams;
+  sponsors: NoParams;
+  competition_inscriptions: { sportId?: string };
+  competition_event: NoParams;
+  competition_results: NoParams;
+};
+export type ScreenId = keyof ScreensParams;
+/** Screens displayed in tabs. */
+export type TabId = Exclude<MenuId, 'game'> | 'recruit' | 'activities_menu' | 'medals' | 'sponsors';
+
+/** Each visit of a screen has its own key, so that the screen begins with a new state. */
+export type Visit<Id extends ScreenId = ScreenId> = {
+  key: number;
+  id: Id;
+  params: ScreensParams[Id];
+};
+
+class Router {
+  current: Visit = { key: 0, id: 'home', params: {} };
+  private previous: Visit[] = [];
+  private listeners = new Set<() => void>();
+
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => { this.listeners.delete(listener); };
+  };
+
+  private setCurrent(visit: Visit): void {
+    this.current = visit;
+    this.listeners.forEach(listener => listener());
+  }
+
+  private show(id: ScreenId, params: ScreensParams[ScreenId]): void {
+    this.setCurrent({ key: this.current.key + 1, id, params });
+  }
+
+  navigate<Id extends ScreenId>(id: Id, params?: ScreensParams[Id]): void {
+    this.previous.push(this.current);
+    this.show(id, params ?? {} as ScreensParams[Id]);
+  }
+
+  /** Change the parameters of the current screen, also used when the user comes back to it. */
+  updateParams(params: ScreensParams[ScreenId]): void {
+    this.setCurrent({ ...this.current, params });
+  }
+
+  goBack(): void {
+    const visit = this.previous.pop();
+    if (visit !== undefined) {
+      this.show(visit.id, visit.params);
+    }
+  }
+
+  reset(id: ScreenId = 'home'): void {
+    this.previous = [];
+    this.show(id, {});
+  }
+}
+
+export const ROUTER = new Router();
+
+export const useCurrentVisit = () =>
+  useSyncExternalStore(ROUTER.subscribe, () => ROUTER.current);

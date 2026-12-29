@@ -1,6 +1,6 @@
 {
   "name": "com.lupadevstudio.olympesmedalsquest",
-  "version": "0.0.1",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -11,9 +11,13 @@
     "test": "jest"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "^2.42.0",
     "react": "19.3.0",
     "react-native": "0.89.1",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-audio-api": "^1.0.3",
+    "react-native-in-app-review": "^4.4.2",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-svg": "^15.16.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
