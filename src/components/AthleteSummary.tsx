@@ -3,6 +3,7 @@ import React, { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import type { Athlete } from '../engine/athlete';
+import type { Skill, StatId } from '../engine/types';
 import type { GuideTargetId } from '../guides/targets';
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, SIZES, useUnit } from '../theme';
@@ -44,6 +45,8 @@ type Props = {
   athlete: Athlete;
   width: number;
   information: string;
+  /** Skill displayed before the best sports. */
+  statId?: StatId;
   /** Whether the fatigue is displayed. */
   hasFatigue?: boolean;
   /** The card can be pressed, or unfolded. */
@@ -56,13 +59,17 @@ type Props = {
 };
 
 export function AthleteSummary({
-  athlete, width, information, hasFatigue = false, onPress, onFold, price, guideId, guidePrefix,
+  athlete, width, information, statId, hasFatigue = false, onPress, onFold, price, guideId, guidePrefix,
 }: Props) {
   const unit = useUnit();
   const portrait = usePortraitPart({
     athlete, onPress, guideId: guidePrefix && `${guidePrefix}_portrait`,
   });
   const priceWidth = 0.33 * width;
+  // Displayed from the last one to the first one
+  const skills: [string, Skill][] = [
+    ...athlete.getBestSports(),
+    ...statId === undefined ? [] : [[statId, athlete.stats[statId]] as [string, Skill]]];
   const right = onPress !== undefined
     ? { width: 14 * unit, element: <Icon name="right_arrow" size={14 * unit} /> }
     : {
@@ -83,7 +90,7 @@ export function AthleteSummary({
         style={{
           paddingHorizontal: 0.05 * width, paddingTop: 6 * unit, paddingBottom: 8 * unit,
         }}>
-        <SkillsList skills={athlete.getBestSports()} width={0.9 * width} />
+        <SkillsList skills={skills} width={0.9 * width} />
         {hasFatigue && (
           <FatigueBar
             fatigue={athlete.fatigue} hasBackground={false} height={SIZES.information * unit}

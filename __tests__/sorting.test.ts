@@ -1,4 +1,5 @@
 /** Order of the athletes in the lists. */
+import { STATS } from '../src/engine/constants';
 import { SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
@@ -25,4 +26,11 @@ test('the athletes are sorted by seniority, even after a departure and in a load
   const { team, unlockedSports } = new Game(JSON.parse(JSON.stringify(game.export())));
   expect(sortAthletes(team, 'seniority', unlockedSports).map(({ age }) => age))
     .toEqual([24, 19, 27, 22]);
+});
+
+test.each(STATS)('the best athletes in %s come first', stat => {
+  const { team, unlockedSports } = createTeam();
+  team.forEach((athlete, index) => { athlete.stats[stat].points = [12, 40, 3, 25][index]; });
+  expect(sortAthletes(team, stat, unlockedSports).map(({ stats }) => stats[stat].points))
+    .toEqual([40, 25, 12, 3]);
 });

@@ -19,6 +19,7 @@ import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
 import { SkillsList } from '../components/Skills';
 import type { Athlete } from '../engine/athlete';
+import { STATS } from '../engine/constants';
 import { isLastPlaceReserved } from '../engine/dilemmas';
 import type { Game } from '../engine/game';
 import { getPotentialText, getTraitDescription } from '../engine/labels';
@@ -26,6 +27,7 @@ import {
   AthletesOrder, filterAthletes, getSportsOfAthletes, sortAthletes,
 } from '../engine/sorting';
 import { getWaitingCharacterName } from '../engine/tasks';
+import type { StatId } from '../engine/types';
 import { TEXT } from '../i18n/text';
 import { openMessage, openQuestion } from '../popups';
 import { FONT_SIZES, SIZES, useUnit } from '../theme';
@@ -65,9 +67,9 @@ function askRecruitAthlete(game: Game, athlete: Athlete): void {
 
 /* Cards */
 
-type CardProps = { athlete: Athlete; width: number; onFold: () => void; guidePrefix?: string };
+type CardProps = { athlete: Athlete; width: number; onFold: () => void; guidePrefix?: string; statId?: StatId };
 
-function ReducedCard({ athlete, width, onFold, guidePrefix }: CardProps) {
+function ReducedCard({ athlete, width, onFold, guidePrefix, statId }: CardProps) {
   const game = useGame();
   const { traits, recruit } = TEXT.data;
   // Only displayed for the athletes who begin to decline
@@ -82,7 +84,7 @@ function ReducedCard({ athlete, width, onFold, guidePrefix }: CardProps) {
   return (
     <AthleteSummary
       athlete={athlete} width={width} information={information} price={athlete.recruitPrice}
-      onFold={onFold} guidePrefix={guidePrefix}
+      onFold={onFold} guidePrefix={guidePrefix} statId={statId}
       guideId={guidePrefix && `${guidePrefix}_card`}
     />
   );
@@ -162,14 +164,18 @@ export function RecruitScreen() {
   const game = useGame();
   const texts = TEXT.data.recruit;
   const candidates = game.recrutableAthletes;
-  const [order, setOrder] = useRememberedState<keyof typeof texts.sort>('recruit_order', 'level');
+  const [order, setOrder] = useRememberedState<AthletesOrder>('recruit_order', 'level');
+  const options = Object.entries({ ...texts.sort, ...TEXT.data.stats })
+    .map(([id, name]) => ({ id: id as AthletesOrder, name }));
+  // The skill used to sort the athletes is displayed on their cards
+  const statId = STATS.find(id => id === order);
   const [chosenSport, setSport] = useRememberedState('recruit_sport', '');
   const [isUnfolded, toggle] = useToggledIds('recruit_unfolded');
   const sports = getSportsOfAthletes(candidates);
   const canSort = candidates.length >= MIN_RECRUITS_TO_SORT;
   const sportId = canSort && sports.includes(chosenSport) ? chosenSport : '';
   const athletes = sortAthletes(
-    filterAthletes(candidates, sportId), order as AthletesOrder, game.unlockedSports, sportId);
+    filterAthletes(candidates, sportId), order, game.unlockedSports, sportId);
   return (
     <Screen
       titleIcon="recruit" money={game.money} navigationId="team" tabs={TEAM_TABS}
@@ -184,9 +190,8 @@ export function RecruitScreen() {
               <>
                 <View style={{ alignItems: 'center', marginTop: 5 * unit }}>
                   <SortControl
-                    options={(Object.entries(texts.sort) as [typeof order, string][])
-                      .map(([id, name]) => ({ id, name }))}
-                    selectedId={order} onSelect={setOrder} width={width - 20 * unit}
+                    options={options} selectedId={order} onSelect={setOrder}
+                    width={width - 20 * unit}
                   />
                 </View>
                 <SportsFilter sports={sports} selectedId={sportId} onSelect={setSport} />
@@ -202,7 +207,7 @@ export function RecruitScreen() {
                   return (
                     <AthleteCard
                       athlete={athlete} width={listWidth} onFold={() => toggle(athlete.id)}
-                      guidePrefix={index === 0 ? 'recruit' : undefined}
+                      guidePrefix={index === 0 ? 'recruit' : undefined} statId={statId}
                     />
                   );
                 }}
