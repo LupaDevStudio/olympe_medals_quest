@@ -203,6 +203,9 @@ export function addFirstAthlete(game: Game, mainSport: string): void {
     // Revealed when the traits are introduced
     trait: '',
   });
+  // Hector explains the flames with the skill needed by this sport, trained at the beginning
+  const skill = athlete.stats[SPORTS[mainSport].stats[0]];
+  skill.learning_rate = Math.max(skill.learning_rate, LEARNING_RATE_FLAME);
   game.updateRecrutableAthletes([athlete]);
   game.recruitAthlete(game.recrutableAthletes[0]);
   game.firstAthleteId = athlete.id;
