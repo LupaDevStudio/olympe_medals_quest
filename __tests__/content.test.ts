@@ -48,11 +48,7 @@ test('only the known codes are replaced in the dialogs', () => {
 });
 
 test('the money is written with its symbol', () => {
-  // Its name is only given once, by Olympe, just after the symbol
-  for (const dialogs of Object.values(DIALOGS)) {
-    const texts = Object.values(dialogs).flat().map(({ text = '' }) => text);
-    expect(texts.filter(text => /\belys\b/i.test(text))).toEqual([dialogs.olympe_first_donation[12].text]);
-  }
+  expect(ALL_FRAMES.filter(({ text = '' }) => /\belys\b/i.test(text))).toEqual([]);
 });
 
 test('only Phil is thinking', () => {
