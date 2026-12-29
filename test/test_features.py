@@ -40,7 +40,13 @@ from tools.data_structures import (
     Medal,
     Room,
     ACTIVITIES,
+    EVENTS_DICT,
+    REWARD_FIGHT,
+    TRIMESTER_COMPETITIONS,
     SPORTS,
+    WEIGHT_SPORT_PERFORMANCE,
+    WEIGHT_STATS_PERFORMANCE,
+    generate_learning_rates,
     TRAITS
 )
 from tools.dilemmas import (
@@ -72,13 +78,18 @@ from tools.fight import (
 )
 from tools.goals import (
     SPONSORS_DICT,
+    SPONSORS_DICT,
     begin_sponsors,
+    check_goals,
+    claim_rewards,
+    get_reward_text,
     get_goal_text,
     get_goal_value,
     generate_sponsor_offers,
     sign_contract,
     update_contracts,
     update_objectives,
+    update_podium_goals,
     is_goal_available
 )
 from tools.navigation import (
@@ -89,12 +100,14 @@ from tools.navigation import (
 from tools.olympe import (
     add_immediate_notifications,
     finish_dialog,
+    get_known_tutorials,
     generate_and_add_first_athlete,
     get_activity_effects_text,
     generate_rival,
     generate_athlete,
     get_potential_text,
     get_report_text,
+    get_rewards_text,
     launch_new_phase,
     raise_salaries,
     update_notifications
@@ -171,31 +184,45 @@ class TestFight(unittest.TestCase):
         self.assertEqual((game.fight_state, game.fight_results, game.countries), ({}, {}, {}))
         self.assertEqual((game.year, game.trimester), (8, 4))
 
-    def test_other_athletes_follow_their_planning(self):
-        rd.seed(2)
+    def test_money_of_the_medals_is_announced(self):
+        rd.seed(1)
         game = prepare_game(year=8)
         game.trimester = 3
-        for athlete in game.team:
-            athlete.current_planning = ["basic_job"] * 3
-        list_fatigue = [athlete.fatigue for athlete in game.team]
-        participant = game.team[0]
-        game.go_to_next_trimester(participants_fight=[participant.id])
-        self.assertEqual((game.year, game.trimester), (8, 4))
-        self.assertNotIn("basic_job", [
-            activity_id for activity_id, athlete_id in game.first_performers.items()
-            if athlete_id == participant.id])
-        self.assertIn("basic_job", game.first_performers)
-        self.assertGreater(game.team[1].fatigue, list_fatigue[1])
+        sport_id, athlete = game.first_sport, game.team[0]
+        game.selected_athletes_summer[sport_id] = [athlete.id]
+        simulate_fight(GAME=game)
+        game.fight_results[sport_id].remove(athlete.id)
+        game.fight_results[sport_id].insert(0, athlete.id)
+        finish_fight(GAME=game)
+        self.assertEqual(game.trimester_report[0], {
+            "code": "fight_rewards",
+            "parameters": {"NUMBER": 1, "MONEY": REWARD_FIGHT[1]["gold"]}})
+        self.assertIn(
+            TEXT.format_number(REWARD_FIGHT[1]["gold"]), get_rewards_text(category_sport=1))
 
-    def test_expensive_plannings_are_cancelled_during_the_fight(self):
+    def test_other_athletes_are_supporters_during_the_fight(self):
         rd.seed(2)
         game = prepare_game(year=8)
         game.trimester = 3
-        for athlete in game.team:
-            athlete.current_planning = ["massage"] * 3
-        game.money = game.total_salaries + 1
-        game.go_to_next_trimester(participants_fight=[game.team[0].id])
-        self.assertGreaterEqual(game.money, 0)
+        game.money = 100000
+        for athlete, activity_id in zip(game.team, ["basic_job", "massage", "massage"]):
+            athlete.current_planning = [activity_id] * 3
+        plannings = [athlete.current_planning for athlete in game.team]
+        list_states = [
+            (athlete.fatigue, athlete.injury_risk, str(athlete.stats)) for athlete in game.team]
+        expected_money = game.money - game.total_salaries
+        game.go_to_next_trimester(is_fight=True)
+        self.assertEqual((game.year, game.trimester), (8, 4))
+
+        # Neither progress nor expense, except the salaries
+        self.assertEqual(game.money, expected_money)
+        self.assertEqual(game.first_performers, {})
+        for athlete, planning, state in zip(game.team, plannings, list_states):
+            if not athlete.is_hurt:
+                self.assertEqual(
+                    (athlete.fatigue, athlete.injury_risk, str(athlete.stats)), state)
+                # They find their planning again
+                self.assertEqual(athlete.current_planning, planning)
 
     def test_medals_attract_better_rivals(self):
         game = prepare_game(year=8)
@@ -321,15 +348,38 @@ class TestGoals(unittest.TestCase):
         update_objectives(GAME=game)
         update_objectives(GAME=game)
         self.assertTrue(game.objectives[0]["done"])
-        # The reward is given only once
-        self.assertEqual(game.money, money + 15000)
-        self.assertIn(get_goal_text(goal=game.objectives[0]), get_report_text(GAME=game))
+        # The reward waits for the user, even if the game is closed
+        self.assertEqual(game.money, money)
+        self.assertEqual(game.trimester_report, [])
+        game = Game(json.loads(json.dumps(game.export_dict())))
+        self.assertEqual(len(game.pending_rewards), 1)
+        self.assertEqual(
+            get_reward_text(reward=game.pending_rewards[0]),
+            get_goal_text(goal=game.objectives[0]))
+        self.assertIn("rewards", [task["id"] for task in get_tasks(GAME=game)])
+        # It is given only once
+        self.assertEqual(claim_rewards(GAME=game), 15000)
+        self.assertEqual(claim_rewards(GAME=game), 0)
+        check_goals(GAME=game)
+        self.assertEqual((game.money, game.pending_rewards), (money + 15000, []))
+        # There is a bonus when all of them are accomplished
+        for objective in game.objectives:
+            objective["target"] = -1
+            objective["baseline"] = 0
+        check_goals(GAME=game)
+        self.assertEqual(len(game.pending_rewards), 3)
+        tasks = {task["id"]: task for task in get_tasks(GAME=game)}
+        self.assertEqual(tasks["rewards"]["number"], 2)
+        self.assertEqual(
+            get_reward_text(reward=game.pending_rewards[-1]), TEXT.objectives["all_missions"])
         # New missions are given after the FIGHT
         previous_objectives = game.objectives
         game.year, game.trimester = 8, 4
         update_objectives(GAME=game)
         self.assertIsNot(game.objectives, previous_objectives)
         self.assertEqual(game.objectives_edition, 3)
+        # The rewards which have not been taken are not lost
+        self.assertEqual(claim_rewards(GAME=game), 60000)
 
     def test_contracts(self):
         rd.seed(5)
@@ -348,7 +398,11 @@ class TestGoals(unittest.TestCase):
         update_contracts(GAME=game)
         self.assertEqual(game.contracts, [])
         self.assertEqual(
-            game.money, money + first_offer["bonus"] - second_offer["penalty"])
+            game.money, money - second_offer["penalty"])
+        self.assertIn(
+            SPONSORS_DICT[first_offer["sponsor"]]["name"],
+            get_reward_text(reward=game.pending_rewards[0]))
+        self.assertEqual(claim_rewards(GAME=game), first_offer["bonus"])
 
     def test_goals_are_not_already_reached(self):
         rd.seed(6)
@@ -406,6 +460,48 @@ class TestGoals(unittest.TestCase):
         self.assertEqual(sorted(skills), sorted(athlete.get_skills()))
         athlete.sports = {}
         self.assertEqual(athlete.get_main_sport(list_sports=[first]), "")
+
+    def test_warning_depends_on_the_displayed_probability(self):
+        athlete = prepare_game().team[0]
+        athlete.trait = ""
+        # A tired athlete is more likely to be injured than a rested one with a higher risk
+        self.assertFalse(athlete.is_injury_likely(injury_risk=0.5, fatigue=0))
+        self.assertTrue(athlete.is_injury_likely(injury_risk=0.45, fatigue=0.9))
+
+    def test_tutorials_do_not_reveal_the_story(self):
+        game = prepare_game()
+        game.seen_dialogs = ["introduction", "hector_sports_activities", "hector_fatigue"]
+        game.pending_tutorials = ["fatigue"]
+        game.objectives, game.counters, game.ending = [], {}, ""
+        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning"])
+        game.pending_tutorials = []
+        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning", "fatigue"])
+        self.assertEqual(get_known_tutorials(list_games=[]), [])
+
+        # All of them can be read at the end
+        game.seen_dialogs = [
+            dialog_id for events in EVENTS_DICT.values() for dialog_id in events]
+        game.objectives, game.counters = [{}], {"sponsors": 1, "event": 1}
+        game.ending = "olympe"
+        self.assertEqual(get_known_tutorials(list_games=[game]), list(TEXT.tutorial))
+
+    def test_explanations_of_the_skills(self):
+        # The numbers written in the explanations are the real ones
+        text = TEXT.tutorial["skills"]["text"]
+        for ratio in (WEIGHT_SPORT_PERFORMANCE, WEIGHT_STATS_PERFORMANCE):
+            self.assertIn(f"{round(100 * ratio)}{TEXT.percent_unit}", text)
+        self.assertEqual({generate_learning_rates() for _ in range(500)}, {1, 1.5, 2})
+
+        # No point below the rank D in the skills of the new sport
+        athlete = prepare_game().team[0]
+        activity = next(
+            activity for activity_id, activity in ACTIVITIES.items()
+            if activity_id.startswith("start_new_sport_"))
+        for points, expected_points in ((19, 0), (20, 5)):
+            for stat in athlete.stats:
+                athlete.stats[stat]["points"] = points
+            self.assertEqual(
+                activity.get_dict_new_sport(athlete=athlete)["points"], expected_points)
 
     def test_texts_of_goals(self):
         for sponsor in SPONSORS_DICT.values():
@@ -857,7 +953,8 @@ class TestPlannings(unittest.TestCase):
 
     def test_one_athlete_per_competition(self):
         rd.seed(10)
-        game = prepare_game()
+        game = prepare_game(year=9)
+        game.trimester = TRIMESTER_COMPETITIONS
         competition_id = next(
             activity.id for activity in get_available_activities(GAME=game, athlete=game.team[0])
             if activity.category == "competition")
@@ -877,12 +974,68 @@ class TestPlannings(unittest.TestCase):
 
     def prepare_competition(self) -> tuple[Game, Athlete, CompetitionActivity]:
         rd.seed(11)
-        game = prepare_game()
+        game = prepare_game(year=9)
+        game.trimester = TRIMESTER_COMPETITIONS
         athlete = game.team[0]
         activity = next(
             activity for activity in get_available_activities(GAME=game, athlete=athlete)
             if activity.category == "competition")
         return game, athlete, activity
+
+    def test_season_of_the_competitions(self):
+        game, athlete, activity = self.prepare_competition()
+        seasons = []
+        for year in range(8, 13):
+            for trimester in range(1, 5):
+                game.year, game.trimester = year, trimester
+                is_available = activity in get_available_activities(GAME=game, athlete=athlete)
+                self.assertEqual(is_available, game.is_competition_season())
+                self.assertEqual(
+                    game.get_number_trimesters_before_competitions() == 0, is_available)
+                if is_available:
+                    seasons.append((year, trimester))
+                # Coherence between the two ways of counting
+                duration = game.get_number_trimesters_for_seasons(number_seasons=1)
+                self.assertEqual(
+                    duration, game.get_number_trimesters_before_competitions() + 1)
+                self.assertEqual(
+                    game.get_number_competition_seasons(number_trimesters=duration), 1)
+                self.assertEqual(
+                    game.get_number_competition_seasons(number_trimesters=16), 3)
+        self.assertEqual(seasons, [(9, 3), (10, 3), (11, 3)])
+
+        # The athletes who are not registered follow their planning, and nobody stays registered
+        game.year, game.trimester = 9, 3
+        game.team[1].current_planning = ["basic_job"] * 3
+        athlete.current_planning = [activity.id] * 3
+        self.assertNotIn("season", [task["id"] for task in get_tasks(GAME=game)])
+        game.go_to_next_trimester()
+        self.assertIn("basic_job", game.first_performers)
+        self.assertIn(activity.id, game.first_performers)
+        self.assertNotEqual(ACTIVITIES[athlete.current_planning[0]].category, "competition")
+
+    def test_goals_about_podiums_stay_possible(self):
+        rd.seed(3)
+        for year in range(8, 13):
+            for trimester in range(1, 5):
+                game = prepare_game(year=year)
+                game.trimester = trimester
+                old_goal = {"type": "podiums", "target": 9, "baseline": 0, "done": False}
+                game.contracts = [
+                    {**old_goal, "sponsor": "mcduck", "deadline": game.date + 2, "bonus": 1,
+                     "penalty": 1, "advance": 1}]
+                game.objectives = [dict(old_goal)]
+                game.sponsor_offers = [{**old_goal, "duration": 5}]
+                game.counters = {}
+                update_podium_goals(GAME=game)
+                contract, offer = game.contracts[0], game.sponsor_offers[0]
+                for goal, duration in (
+                        (contract, contract["deadline"] - game.date), (offer, offer["duration"])):
+                    seasons = game.get_number_competition_seasons(number_trimesters=duration)
+                    self.assertGreaterEqual(seasons, 1)
+                    # One podium for each athlete and each season at most
+                    self.assertLessEqual(goal["target"], seasons * game.number_athletes)
+                self.assertLess(game.objectives[0]["target"], 9)
 
     def test_chances_in_a_competition(self):
         game, athlete, activity = self.prepare_competition()
@@ -946,9 +1099,9 @@ class TestPlannings(unittest.TestCase):
 
     def test_titles_are_defended_then_forgotten(self):
         game, athlete, activity = self.prepare_competition()
-        athlete.sports[activity.sport_id]["points"] = 25
+        athlete.sports[activity.sport_id]["points"] = 30
         for stat in athlete.stats:
-            athlete.stats[stat]["points"] = 25
+            athlete.stats[stat]["points"] = 30
         chances = estimate_competition(GAME=game, activity=activity, athlete=athlete)
         self.assertEqual(game.get_title_factor(activity_id=activity.id), 1)
         for _ in range(12):
@@ -956,6 +1109,9 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES)
         self.assertLess(
             estimate_competition(GAME=game, activity=activity, athlete=athlete)[1], chances[1])
+        # The title is kept until the next competition, then slowly forgotten
+        game.year += 2
+        self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES)
         game.year += 1
         self.assertEqual(game.get_number_titles(activity_id=activity.id), MAX_TITLES - 1)
         game.year += 20

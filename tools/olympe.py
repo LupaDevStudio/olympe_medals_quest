@@ -10,7 +10,6 @@ Module to handle all the backend of the game.
 
 import random as rd
 import os
-from collections.abc import Sequence
 from typing import Literal
 import copy
 if __name__ == "__main__":
@@ -46,7 +45,7 @@ from tools.data_structures import (
     EVENTS_DICT,
     FACTOR_RIVALS_DIFFICULTY,
     FACTOR_RIVALS_ENDLESS,
-    FACTOR_RIVALS_FIRST_EDITION,
+    FACTORS_RIVALS_FIRST_EDITIONS,
     LEVELS_RIVALS_FIGHT,
     MAX_RIVALS_MALUS,
     MAX_XP,
@@ -57,13 +56,15 @@ from tools.data_structures import (
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
     MAX_REPUTATION,
+    REWARD_FIGHT,
     COUNTRY_NAME
 )
 from tools.goals import (
     begin_sponsors,
     get_goal_text,
     update_contracts,
-    update_objectives
+    update_objectives,
+    update_podium_goals
 )
 from tools.path import (
     PATH_COUNTRIES,
@@ -214,6 +215,15 @@ def format_money(money: int) -> str:
     Separate the thousands of an amount of money according to the language.
     """
     return TEXT.format_number(money)
+
+def get_rewards_text(category_sport: int) -> str:
+    """
+    Describe the money won with each medal of the FIGHT, for a category of sports.
+    """
+    text = TEXT.sports_menu["rewards"]
+    for type_medal, reward in REWARD_FIGHT[category_sport].items():
+        text = text.replace(f"[{type_medal.upper()}]", format_money(reward))
+    return text
 
 def get_potential_text(
         GAME: Game, athlete: Athlete, mode: Literal["name", "short", "description"]) -> str:
@@ -471,7 +481,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     def add_effect(name: str, value: float, unit: str = "") -> None:
         if value != 0:
             sign = "+" if value > 0 else "-"
-            list_effects.append(f"{name} : {sign}{abs(value):g}{unit}")
+            number = TEXT.format_decimal(abs(value), number_decimals=2)
+            list_effects.append(f"{name}{TEXT.colon}{sign}{number}{unit}")
 
     if activity.all_trimester:
         activity_pos_in_planning = 0
@@ -505,7 +516,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
             TEXT.schedule["reputation"], round(activity.get_gain_reputation(athlete=athlete)))
     if "fatigue" in GAME.unlocked_modes:
         add_effect(
-            TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)), "%")
+            TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)),
+            TEXT.percent_unit)
     if "injury" in GAME.unlocked_modes:
         injury_text = get_injury_effect_text(
             athlete=athlete, activity=activity, fatigue=current_skills["fatigue"],
@@ -520,8 +532,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     elif isinstance(activity, SecretActivity):
         if GAME.get_current_unlocking_sport() is not None:
             research_progress = activity.research_progress
-        add_effect(TEXT.schedule["rivals"], -round(100*activity.rivals_malus), "%")
-    add_effect(TEXT.schedule["research"], round(100*research_progress), "%")
+        add_effect(TEXT.schedule["rivals"], -round(100*activity.rivals_malus), TEXT.percent_unit)
+    add_effect(TEXT.schedule["research"], round(100*research_progress), TEXT.percent_unit)
 
     if activity.healed_health_type is not None:
         list_effects.append(TEXT.schedule[
@@ -887,8 +899,7 @@ def generate_rival(GAME: Game, country: str, sport_id: str) -> Athlete:
     level *= GAME.get_prestige_factor(sport_id=sport_id)
     if GAME.ending != "":
         level *= 1 + FACTOR_RIVALS_ENDLESS * (GAME.current_edition - GAME.ending_edition)
-    if GAME.current_edition == 1:
-        level *= FACTOR_RIVALS_FIRST_EDITION
+    level *= FACTORS_RIVALS_FIRST_EDITIONS.get(GAME.current_edition, 1)
 
     points = clamp(level * MAX_XP, max_value=MAX_XP)
     stats = copy.deepcopy(DEFAULT_STATS_DICT)
@@ -964,6 +975,39 @@ def get_events_dict(dialog_code: str) -> dict:
         if dialog_code in EVENTS_DICT[type_event]:
             return EVENTS_DICT[type_event][dialog_code]
     return {}
+
+def get_known_tutorials(list_games: list[Game]) -> list[str]:
+    """
+    Get the tutorials that the user has already discovered, to not reveal the rest of the story.
+
+    Parameters
+    ----------
+    list_games : list[Game]
+        All the games of the user.
+
+    Returns
+    -------
+    list[str]
+        Ids of the tutorials, in the order of the texts.
+    """
+    known_tutorials = set()
+    for game in list_games:
+        tutorials = [
+            tutorial_id for dialog_id in game.seen_dialogs
+            for tutorial_id in get_events_dict(
+                dialog_code=dialog_id).get("effects", {}).get("tutorials", [])]
+        # These ones do not depend on a dialog
+        conditions = {
+            "objectives": game.objectives != [],
+            "contracts": "sponsors" in game.counters,
+            "event": "event" in game.counters,
+            "endless": game.ending != ""
+        }
+        tutorials += [tutorial_id for tutorial_id, is_known in conditions.items() if is_known]
+        known_tutorials.update(
+            tutorial_id for tutorial_id in tutorials
+            if tutorial_id not in game.pending_tutorials)
+    return [tutorial_id for tutorial_id in TEXT.tutorial if tutorial_id in known_tutorials]
 
 def check_event_conditions(GAME: Game, conditions: dict) -> bool:
     """
@@ -1428,7 +1472,7 @@ def get_number_new_recruits(GAME: Game) -> int:
         return rd.randint(6, 10)
     return rd.randint(8, 12)
 
-def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None) -> str:
+def launch_new_phase(GAME: Game, is_fight: bool = False) -> str:
     """
     Go to the next trimester and prepare everything that happens at its beginning.
 
@@ -1436,8 +1480,8 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
     ----------
     GAME : Game
         Current game.
-    participants_fight : Sequence[str] | None, optional (default is None)
-        Ids of the athletes who have just taken part in the FIGHT, None if there was not any.
+    is_fight : bool, optional (default is False)
+        Whether the FIGHT has just taken place.
 
     Returns
     -------
@@ -1450,7 +1494,7 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
     previous_sports = GAME.unlocked_sports
 
     # Go to next trimester
-    main_action = GAME.go_to_next_trimester(participants_fight=participants_fight)
+    main_action = GAME.go_to_next_trimester(is_fight=is_fight)
 
     # Handle recrutements
     if "recruit" in GAME.unlocked_menus:
@@ -1480,6 +1524,7 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
         raise_salaries(GAME=GAME)
 
     # Update the missions of Olympe and the contracts of the sponsors
+    update_podium_goals(GAME=GAME)
     update_objectives(GAME=GAME)
     update_contracts(GAME=GAME)
 

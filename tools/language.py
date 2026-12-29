@@ -151,11 +151,25 @@ class Text():
         # Non-breaking space, to keep the number on one line
         return text.replace(",", "\u00a0") if self.language == "french" else text
 
-    def format_decimal(self, number: float) -> str:
+    @property
+    def colon(self) -> str:
         """
-        Write a number with at most one decimal, with the separator of the language.
+        Colon between a name and its value.
         """
-        text = f"{round(number, 1):g}"
+        return "\u00a0: " if self.language == "french" else ": "
+
+    @property
+    def percent_unit(self) -> str:
+        """
+        Symbol to write after a percentage, with the non-breaking space needed in French.
+        """
+        return "\u00a0%" if self.language == "french" else "%"
+
+    def format_decimal(self, number: float, number_decimals: int = 1) -> str:
+        """
+        Write a number with a few decimals at most, with the separator of the language.
+        """
+        text = f"{round(number, number_decimals):g}"
         return text.replace(".", ",") if self.language == "french" else text
 
     def format_short_money(self, money: float) -> str:

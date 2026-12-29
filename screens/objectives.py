@@ -37,9 +37,12 @@ from tools.goals import (
     SPONSORS_DICT,
     are_sponsors_unlocked,
     can_sign_contract,
+    check_goals,
+    claim_rewards,
     get_goal_progress,
     get_goal_progress_text,
     get_goal_text,
+    get_reward_text,
     get_reward_all_objectives,
     get_time_left_text,
     get_reward_objective,
@@ -52,6 +55,7 @@ from tools.graphics import (
 from tools.path import (
     PATH_TITLE_FONT
 )
+from tools.sounds import play_effect
 
 #############
 ### Class ###
@@ -75,6 +79,12 @@ class ObjectivesScreen(OlympeScreen):
         super().reload_language()
         self.my_text = TEXT.objectives
         self.card_title = self.my_text["title"]
+
+    def on_pre_enter(self, *args):
+        # Some goals can be reached during the trimester
+        self.set_game()
+        check_goals(GAME=self.GAME)
+        super().on_pre_enter(*args)
 
     def refresh(self) -> None:
         self.money_amount = self.GAME.money
@@ -117,6 +127,8 @@ class ObjectivesScreen(OlympeScreen):
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
+        if self.GAME.pending_rewards != []:
+            scrollview_layout.add_widget(self.create_rewards_card())
         scrollview_layout.add_widget(self.create_missions_card())
 
         if not are_sponsors_unlocked(GAME=self.GAME):
@@ -141,6 +153,29 @@ class ObjectivesScreen(OlympeScreen):
         scrollview_layout.add_widget(card)
         for offer in self.GAME.sponsor_offers:
             scrollview_layout.add_widget(self.create_offer_card(offer=offer))
+
+    def create_rewards_card(self) -> StackCard:
+        """
+        Create the card with the goals reached, and the button to receive their rewards.
+        """
+        card = self.create_card(title=self.my_text["accomplished"], accent_color=COLORS.gold)
+        for reward in self.GAME.pending_rewards:
+            card.add_widget(GoalRow(
+                font_ratio=self.font_ratio,
+                text=get_reward_text(reward=reward),
+                progress_text=self.my_text["money"].replace(
+                    "@", TEXT.format_number(reward["money"])),
+                progress=1,
+                is_done=True))
+        card.add_widget(create_button_row(
+            font_ratio=self.font_ratio,
+            list_buttons=[{
+                "text": self.my_text["complete"],
+                "background_color": COLORS.gold,
+                "pressed_color": COLORS.gold_pressed,
+                "font_color": COLORS.dark_blue,
+                "release_function": self.claim_rewards}]))
+        return card
 
     def create_missions_card(self) -> StackCard:
         """
@@ -201,6 +236,18 @@ class ObjectivesScreen(OlympeScreen):
         return card
 
     ### Actions ###
+
+    def claim_rewards(self) -> None:
+        """
+        Receive the money of all the goals reached.
+        """
+        money = claim_rewards(GAME=self.GAME)
+        USER_DATA.save_changes()
+        play_effect("objective")
+        self.refresh()
+        self.create_message_popup(
+            title=self.my_text["received_title"],
+            text=self.my_text["received_text"].replace("@", TEXT.format_number(money)))
 
     def ask_sign_contract(self, offer: dict) -> None:
         text = self.my_text["sign_text"].replace(

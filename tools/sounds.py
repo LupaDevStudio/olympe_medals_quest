@@ -33,9 +33,6 @@ MAX_LOADED_EFFECTS = 8
 # Sound of each event of the report of the trimester, from the most to the least important
 REPORT_EFFECTS = {
     "achievement": "achievement",
-    "objectives_all_done": "objective",
-    "objective_done": "objective",
-    "contract_done": "objective",
     "sport_unlocked": "objective",
     "first_sport_unlocked": "objective"
 }

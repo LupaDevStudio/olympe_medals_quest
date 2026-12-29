@@ -73,8 +73,12 @@ FACTORS_GOALS = {
     "reputation": 0.8,
     "skill_rank": 0.8
 }
+# Part of the athletes who should be on a podium at each season of competitions
+RATIO_PODIUMS = 0.2
 # Minimum and maximum durations in trimesters
 DURATION_CONTRACT = (5, 8)
+# For the contracts about the podiums of the competitions
+MAX_SEASONS_CONTRACT = 2
 
 #################
 ### Functions ###
@@ -141,7 +145,9 @@ def is_goal_available(GAME: Game, type_goal: str) -> bool:
     Check that the user already has what is needed to reach a type of goal.
     """
     if type_goal == "podiums":
-        return any("competition_" in activity_id for activity_id in GAME.unlocked_activities)
+        return GAME.are_competitions_unlocked() and \
+            GAME.get_number_competition_seasons(
+                number_trimesters=GAME.get_number_trimesters_before_fight()) > 0
     if type_goal == "interviews":
         return "interview" in GAME.unlocked_activities
     if type_goal == "reputation":
@@ -159,7 +165,8 @@ def is_goal_available(GAME: Game, type_goal: str) -> bool:
     return True
 
 
-def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
+def generate_goal(
+        GAME: Game, type_goal: str, difficulty: float = 1, duration: int | None = None) -> dict:
     """
     Create a goal adapted to the current state of the team.
 
@@ -171,6 +178,8 @@ def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
         Type of the goal.
     difficulty : float, optional (default is 1)
         Multiplier of the progress asked to the user.
+    duration : int | None, optional (default is None)
+        Number of trimesters to reach the goal, until the next FIGHT if not specified.
 
     Returns
     -------
@@ -184,7 +193,12 @@ def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
     elif type_goal == "gold":
         target = 1
     elif type_goal == "podiums":
-        target = math.ceil(max(2, GAME.number_athletes // 3) * difficulty)
+        # The competitions only take place once a year
+        number_seasons = GAME.get_number_competition_seasons(
+            number_trimesters=GAME.get_number_trimesters_before_fight()
+            if duration is None else duration)
+        target = math.ceil(
+            max(RATIO_PODIUMS * GAME.number_athletes * difficulty, 1) * max(number_seasons, 1))
     elif type_goal == "interviews":
         target = math.ceil(max(3, GAME.number_athletes) * difficulty)
     elif type_goal == "complex_level":
@@ -232,6 +246,87 @@ def get_goal_progress_text(GAME: Game, goal: dict) -> str:
     progress = get_goal_progress(GAME=GAME, goal=goal)
     return format_goal_value(type_goal=goal["type"], value=progress) + " / " + \
         format_goal_value(type_goal=goal["type"], value=goal["target"])
+
+### Rewards ###
+
+
+def add_reward(GAME: Game, money: int, goal: dict | None = None, sponsor: str = "") -> None:
+    """
+    Keep a reward until the user takes it.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    money : int
+        Amount of the reward.
+    goal : dict | None, optional (default is None)
+        Goal reached, None for the bonus when all the missions are accomplished.
+    sponsor : str, optional (default is "")
+        Id of the sponsor of the contract, empty for the missions of Olympe.
+    """
+    GAME.pending_rewards.append({
+        "money": money,
+        "goal": None if goal is None else {"type": goal["type"], "target": goal["target"]},
+        "sponsor": sponsor
+    })
+
+
+def check_goals(GAME: Game) -> None:
+    """
+    Add the rewards of the missions and of the contracts which have just been fulfilled.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    """
+    for objective in GAME.objectives:
+        if objective["done"] or get_goal_progress(
+                GAME=GAME, goal=objective) < objective["target"]:
+            continue
+        objective["done"] = True
+        add_reward(GAME=GAME, money=get_reward_objective(GAME=GAME), goal=objective)
+        if all(other_objective["done"] for other_objective in GAME.objectives):
+            add_reward(GAME=GAME, money=get_reward_all_objectives(GAME=GAME))
+
+    for contract in GAME.contracts.copy():
+        if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
+            add_reward(
+                GAME=GAME, money=contract["bonus"], goal=contract, sponsor=contract["sponsor"])
+            GAME.contracts.remove(contract)
+
+
+def get_reward_text(reward: dict) -> str:
+    """
+    Describe the goal at the origin of a reward.
+    """
+    if reward["goal"] is None:
+        return TEXT.objectives["all_missions"]
+    text = get_goal_text(goal=reward["goal"])
+    if reward["sponsor"] != "":
+        text = SPONSORS_DICT[reward["sponsor"]]["name"] + TEXT.colon + text
+    return text
+
+
+def claim_rewards(GAME: Game) -> int:
+    """
+    Give all the pending rewards to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    int
+        Money received.
+    """
+    money = sum(reward["money"] for reward in GAME.pending_rewards)
+    GAME.money += money
+    GAME.pending_rewards = []
+    return money
 
 ### Missions of Olympe ###
 
@@ -285,7 +380,7 @@ def replace_old_objectives(GAME: Game) -> None:
 
 def update_objectives(GAME: Game) -> None:
     """
-    Reward the missions accomplished, and give new ones after each FIGHT.
+    Check the missions, and give new ones after each FIGHT.
 
     Parameters
     ----------
@@ -298,19 +393,7 @@ def update_objectives(GAME: Game) -> None:
     if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
         return
 
-    for objective in GAME.objectives:
-        if objective["done"] or get_goal_progress(
-                GAME=GAME, goal=objective) < objective["target"]:
-            continue
-        objective["done"] = True
-        reward = get_reward_objective(GAME=GAME)
-        GAME.money += reward
-        GAME.add_to_report("objective_done", GOAL=objective, MONEY=reward)
-        if all(other_objective["done"] for other_objective in GAME.objectives):
-            reward = get_reward_all_objectives(GAME=GAME)
-            GAME.money += reward
-            GAME.add_to_report("objectives_all_done", MONEY=reward)
-
+    check_goals(GAME=GAME)
     replace_old_objectives(GAME=GAME)
     if GAME.objectives_edition != get_next_edition(GAME=GAME):
         if GAME.objectives == []:
@@ -346,16 +429,20 @@ def generate_sponsor_offers(GAME: Game) -> None:
         if list_types == []:
             continue
         type_goal = rd.choice(list_types)
-        offer = generate_goal(
-            GAME=GAME, type_goal=type_goal, difficulty=rd.choice([1, 1.5]))
-        advance = 1000 * round(
-            rd.uniform(*ADVANCE_CONTRACT) * GAME.sports_complex.current_level *
-            FACTORS_GOALS[type_goal] / 1000)
         # The medals can only be won during the FIGHT
         if type_goal == "medals":
             duration = GAME.get_number_trimesters_before_fight() + 1
         else:
             duration = rd.randint(*DURATION_CONTRACT)
+        # The competitions only take place once a year
+        if type_goal == "podiums":
+            number_seasons = rd.randint(1, MAX_SEASONS_CONTRACT)
+            duration = GAME.get_number_trimesters_for_seasons(number_seasons=number_seasons)
+        offer = generate_goal(
+            GAME=GAME, type_goal=type_goal, difficulty=rd.choice([1, 1.5]), duration=duration)
+        advance = 1000 * round(
+            rd.uniform(*ADVANCE_CONTRACT) * GAME.sports_complex.current_level *
+            FACTORS_GOALS[type_goal] / 1000)
         offer.update({
             "sponsor": sponsor_id,
             "duration": duration,
@@ -363,6 +450,8 @@ def generate_sponsor_offers(GAME: Game) -> None:
             "bonus": int(advance * RATIO_BONUS_CONTRACT),
             "penalty": int(advance * RATIO_PENALTY_CONTRACT)
         })
+        if type_goal == "podiums":
+            offer["number_seasons"] = number_seasons
         GAME.sponsor_offers.append(offer)
         if len(GAME.sponsor_offers) == NUMBER_SPONSOR_OFFERS:
             break
@@ -394,6 +483,40 @@ def sign_contract(GAME: Game, offer: dict) -> None:
     GAME.money += offer["advance"]
 
 
+def update_podium_goals(GAME: Game) -> None:
+    """
+    Keep the goals about the podiums possible, whatever the date of the next competitions.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    """
+    # The offers can be signed after the competitions of the year
+    for offer in GAME.sponsor_offers:
+        if offer["type"] == "podiums":
+            offer["duration"] = GAME.get_number_trimesters_for_seasons(
+                number_seasons=offer.setdefault("number_seasons", 1))
+
+    # In the old saves, the competitions took place at each trimester
+    if "competition_season" in GAME.counters:
+        return
+    GAME.increase_counter("competition_season")
+    for goal in GAME.objectives + GAME.contracts + GAME.sponsor_offers:
+        if goal["type"] != "podiums" or goal["done"]:
+            continue
+        duration = goal.get("duration", GAME.get_number_trimesters_before_fight())
+        if "deadline" in goal:
+            goal["deadline"] = max(
+                goal["deadline"],
+                GAME.date + GAME.get_number_trimesters_for_seasons(number_seasons=1))
+            duration = goal["deadline"] - GAME.date
+        new_goal = generate_goal(
+            GAME=GAME, type_goal="podiums", difficulty=1.5, duration=duration)
+        goal["target"] = min(
+            goal["target"], get_goal_progress(GAME=GAME, goal=goal) + new_goal["target"])
+
+
 def update_contracts(GAME: Game) -> None:
     """
     Check the contracts at the beginning of the trimester, then renew the offers each year.
@@ -403,17 +526,15 @@ def update_contracts(GAME: Game) -> None:
     GAME : Game
         Current game.
     """
+    check_goals(GAME=GAME)
     for contract in GAME.contracts.copy():
-        sponsor = SPONSORS_DICT[contract["sponsor"]]["name"]
-        if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
-            GAME.money += contract["bonus"]
-            GAME.add_to_report("contract_done", SPONSOR=sponsor, MONEY=contract["bonus"])
-        elif GAME.date >= contract["deadline"]:
+        if GAME.date >= contract["deadline"]:
             GAME.money -= contract["penalty"]
-            GAME.add_to_report("contract_failed", SPONSOR=sponsor, MONEY=contract["penalty"])
-        else:
-            continue
-        GAME.contracts.remove(contract)
+            GAME.add_to_report(
+                "contract_failed",
+                SPONSOR=SPONSORS_DICT[contract["sponsor"]]["name"],
+                MONEY=contract["penalty"])
+            GAME.contracts.remove(contract)
 
     # The offers of the first year are created when the sponsors are introduced
     if are_sponsors_unlocked(GAME=GAME) and GAME.trimester == 1:

@@ -50,6 +50,7 @@ from tools.constants import (
 )
 from tools.olympe import (
     format_money,
+    get_rewards_text,
     unlock_official_sport
 )
 from .custom_progress_bar import CustomProgressBar
@@ -233,11 +234,15 @@ class SportCard(RelativeLayout):
             return
 
         # Check if a sport is already in research
-        if GAME.get_current_unlocking_sport() is not None:
+        current_sport_id = GAME.get_current_unlocking_sport()
+        if current_sport_id is not None:
+            progress = GAME.sports_unlocking_progress[current_sport_id]
             self.get_current_screen().create_yes_no_popup(
                 title=TEXT.sports_menu["cancel_research_title"],
                 text=TEXT.sports_menu["cancel_research_text"].replace(
-                    "@", TEXT.sports[self.sport_id]["the_name"]),
+                    "@", TEXT.sports[self.sport_id]["the_name"]).replace(
+                    "[SPORT]", TEXT.sports[current_sport_id]["name"]).replace(
+                    "[PROGRESS]", str(int(100 * progress))),
                 confirm_function=self.research
             )
         else:
@@ -313,6 +318,7 @@ class SportCard(RelativeLayout):
         if price > 0:
             list_lines.append(TEXT.sports_menu["price_inscription"].replace(
                 "[PRICE]", format_money(price)))
+        list_lines.append(get_rewards_text(category_sport=sport.category))
 
         if self.state == "in_research":
             list_lines.append(TEXT.sports_menu["progress"].replace(

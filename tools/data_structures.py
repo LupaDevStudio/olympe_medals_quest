@@ -10,7 +10,6 @@ Module with the class of the USER_DATA.
 
 import os
 import copy
-from collections.abc import Sequence
 if __name__ == "__main__":
     import sys
     sys.path.append("../")
@@ -61,8 +60,8 @@ TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
 
 # Fatigue from which the athletes look tired on their portrait
 MIN_FATIGUE_TIRED_PORTRAIT = 0.7
-# Injury risk from which the user is warned
-MIN_INJURY_RISK_WARNING = 0.5
+# Probability to be injured, as displayed, from which the user is warned
+MIN_PROBABILITY_INJURY_WARNING = 0.15
 
 MAX_ATHLETES_TO_SELECT = 3
 PRICE_FIGHT_SELECTION = {
@@ -90,29 +89,31 @@ REWARD_FIGHT = {
 # Rewards for each type of competition, category of sport and position
 REWARD_COMPETITION = {
     "national": {
-        1: {1: 13000, 2: 9000, 3: 6000},
-        3: {1: 110000, 2: 74000, 3: 51000}
+        1: {1: 21000, 2: 15000, 3: 10000},
+        3: {1: 180000, 2: 120000, 3: 80000}
     },
     "continental": {
-        1: {1: 25000, 2: 17000, 3: 11000},
-        2: {1: 85000, 2: 57000, 3: 38000},
-        3: {1: 180000, 2: 122000, 3: 86000}
+        1: {1: 40000, 2: 28000, 3: 18000},
+        2: {1: 140000, 2: 95000, 3: 65000},
+        3: {1: 295000, 2: 200000, 3: 140000}
     },
     "world": {
-        1: {1: 40000, 2: 28000, 3: 20000},
-        2: {1: 140000, 2: 93000, 3: 65000},
-        3: {1: 280000, 2: 196000, 3: 140000}
+        1: {1: 60000, 2: 45000, 3: 32000},
+        2: {1: 225000, 2: 150000, 3: 105000},
+        3: {1: 455000, 2: 320000, 3: 225000}
     }
 }
+# All the competitions take place at the same time, except during the years of the FIGHT
+TRIMESTER_COMPETITIONS = 3
 
 ### Rivals ###
 
 NUMBER_RIVALS = 9
 # Minimum and maximum levels, between 0 and 1, of the rivals of the FIGHT for each category of sport
 LEVELS_RIVALS_FIGHT = {
-    1: (0.2, 0.62),
-    2: (0.32, 0.68),
-    3: (0.45, 0.74)
+    1: (0.2, 0.78),
+    2: (0.32, 0.85),
+    3: (0.45, 0.9)
 }
 # Level of the rivals in the competitions, compared to the FIGHT for the same category of sport. The
 # strongest rivals, with the ratios below, have to stay weaker than the winner of the FIGHT
@@ -128,15 +129,17 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
 # Number of trimesters without any victory to forget one of them
-TIME_TITLE_FORGOTTEN = 4
+# There is not any competition during the year of the FIGHT, so the title is kept for two years
+TIME_TITLE_FORGOTTEN = 9
 FACTOR_RIVALS_DIFFICULTY = {
     "easy": 0.9,
     "medium": 1,
     # The athletes of the user are already weaker in this mode
     "difficult": 0.97
 }
-# The other countries discover the first sport during the first edition
-FACTOR_RIVALS_FIRST_EDITION = 0.7
+# The other countries discover the first sport during the first edition, and the team of the user is
+# still very small during the second one
+FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.8}
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
 # Reinforcement of the rivals for the best medal of the user in the same sport during each of the
@@ -1508,6 +1511,14 @@ class Athlete():
         return injury_risk * (0.5 + fatigue) * FACTOR_PROBABILITY_INJURY * \
             self.get_trait_factor("health_risk")
 
+    def is_injury_likely(self, injury_risk: float, fatigue: float) -> bool:
+        """
+        Check whether the user has to be warned about the probability of injury that is displayed.
+        """
+        probability = self.get_probability_injury(injury_risk=injury_risk, fatigue=fatigue)
+        # Same rounding as the labels
+        return round(probability, 2) >= MIN_PROBABILITY_INJURY_WARNING
+
     def get_probability_illness(self) -> float:
         return (BASE_PROBABILITY_ILLNESS + self.fatigue * FATIGUE_PROBABILITY_ILLNESS) * \
             self.get_trait_factor("health_risk")
@@ -1947,6 +1958,8 @@ class Game():
     objectives_edition: int
     # Contracts proposed by the sponsors, then those accepted
     sponsor_offers: list[dict]
+    # Rewards of the goals reached, waiting for the user to take them
+    pending_rewards: list[dict]
     contracts: list[dict]
     # Decision waiting for an answer, with the "id" and the "athlete_id"
     dilemma: dict
@@ -2078,6 +2091,7 @@ class Game():
         self.objectives = dict_to_load.get("objectives", [])
         self.objectives_edition = dict_to_load.get("objectives_edition", 0)
         self.sponsor_offers = dict_to_load.get("sponsor_offers", [])
+        self.pending_rewards = dict_to_load.get("pending_rewards", [])
         self.contracts = dict_to_load.get("contracts", [])
         self.dilemma = dict_to_load.get("dilemma", {})
         self.dilemmas_dates = dict_to_load.get("dilemmas_dates", {})
@@ -2498,15 +2512,15 @@ class Game():
         )
         self.medals.append(new_medal)
 
-    def go_to_next_trimester(self, participants_fight: Sequence[str] | None = None) -> str:
+    def go_to_next_trimester(self, is_fight: bool = False) -> str:
         """
         Apply the planning of the athletes and begin the next trimester.
 
         Parameters
         ----------
-        participants_fight : Sequence[str] | None, optional (default is None)
-            Ids of the athletes who took part in the FIGHT instead of following their planning,
-            None when there was not any FIGHT.
+        is_fight : bool, optional (default is False)
+            Whether the FIGHT has just taken place. The whole team is there, in the events or in
+            the stands, so nobody follows any planning.
 
         Returns
         -------
@@ -2516,19 +2530,10 @@ class Game():
         self.trimester_report = []
         self.update_athletes_bonus()
 
-        # The participants of the FIGHT do not have time for anything else
-        active_athletes = [
-            athlete for athlete in self.team if athlete.id not in (participants_fight or [])]
-        if participants_fight is not None:
-            self.money -= sum(
-                athlete.salary for athlete in self.team if athlete.id in participants_fight)
-            # The user has not chosen these expenses, thus they must not create any debt
-            price = sum(athlete.get_trimester_price_activities() for athlete in active_athletes)
-            salaries = sum(athlete.salary for athlete in active_athletes)
-            if price > max(self.money - salaries, 0):
-                for athlete in active_athletes:
-                    if athlete.get_trimester_price_activities() > 0:
-                        athlete.current_planning = athlete.generate_default_planning()
+        active_athletes = self.team
+        if is_fight:
+            active_athletes = []
+            self.money -= self.total_salaries
 
         # Update the amount of money due to salaries and activities, before the athletes progress
         self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
@@ -2577,15 +2582,18 @@ class Game():
 
     def clean_plannings(self) -> None:
         """
-        Replace the activities that can not be performed, or the competitions already taken.
+        Replace the activities that can not be performed, and the competitions that are already
+        taken or finished.
         """
         set_competitions = set()
         for athlete in self.team:
             athlete.clean_planning()
             activity_id = athlete.current_planning[0]
-            if activity_id in set_competitions:
+            if ACTIVITIES[activity_id].category != "competition":
+                continue
+            if activity_id in set_competitions or not self.is_competition_season():
                 athlete.current_planning = athlete.generate_default_planning()
-            elif ACTIVITIES[activity_id].category == "competition":
+            else:
                 set_competitions.add(activity_id)
 
     def get_competition(self, activity_id: str) -> dict:
@@ -2635,6 +2643,15 @@ class Game():
         return ACTIVITIES[activity_id].category == "competition" and any(
             other.current_planning[0] == activity_id for other in self.team
             if other.id != athlete.id)
+
+    def is_activity_open(self, activity_id: str, athlete: Athlete) -> bool:
+        """
+        Check that an activity is not a competition out of season or with another athlete.
+        """
+        if ACTIVITIES[activity_id].category != "competition":
+            return True
+        return self.is_competition_season() and \
+            not self.is_competition_taken(activity_id=activity_id, athlete=athlete)
 
     def update_health_athletes(self) -> None:
         """
@@ -2721,6 +2738,46 @@ class Game():
         """
         number_trimesters = -self.year % NB_YEARS_BETWEEN_EDITION * 4 + 3 - self.trimester
         return number_trimesters % (NB_YEARS_BETWEEN_EDITION * 4)
+
+    def are_competitions_unlocked(self) -> bool:
+        return any("competition_" in activity_id for activity_id in self.unlocked_activities)
+
+    def is_competition_season(self) -> bool:
+        """
+        Check whether the competitions take place during the current trimester.
+        """
+        return self.trimester == TRIMESTER_COMPETITIONS and \
+            self.year % NB_YEARS_BETWEEN_EDITION != 0
+
+    def get_number_trimesters_before_competitions(self) -> int:
+        """
+        Compute the number of trimesters before the next competitions, 0 if they take place now.
+        """
+        number_trimesters = (TRIMESTER_COMPETITIONS - self.trimester) % 4
+        year = self.year + (self.trimester > TRIMESTER_COMPETITIONS)
+        if year % NB_YEARS_BETWEEN_EDITION == 0:
+            number_trimesters += 4
+        return number_trimesters
+
+    def get_number_competition_seasons(self, number_trimesters: int) -> int:
+        """
+        Count the seasons of competitions during the next trimesters, the current one included.
+        """
+        first_season = self.date - self.trimester + TRIMESTER_COMPETITIONS
+        return sum(
+            self.date <= date < self.date + number_trimesters and
+            (date // 4) % NB_YEARS_BETWEEN_EDITION != 0
+            for date in range(first_season, self.date + number_trimesters, 4))
+
+    def get_number_trimesters_for_seasons(self, number_seasons: int) -> int:
+        """
+        Compute the number of trimesters needed to finish several seasons of competitions.
+        """
+        number_trimesters = 1
+        while self.get_number_competition_seasons(
+                number_trimesters=number_trimesters) < number_seasons:
+            number_trimesters += 1
+        return number_trimesters
 
     def get_main_action(self) -> str:
 
@@ -2904,6 +2961,7 @@ class Game():
             "objectives": self.objectives,
             "objectives_edition": self.objectives_edition,
             "sponsor_offers": self.sponsor_offers,
+            "pending_rewards": self.pending_rewards,
             "contracts": self.contracts,
             "dilemma": self.dilemma,
             "dilemmas_dates": self.dilemmas_dates,

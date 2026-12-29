@@ -30,7 +30,11 @@ from tools.constants import (
 )
 from tools.data_structures import (
     ACTIVITIES,
-    SPORTS
+    MAX_XP,
+    REWARD_COMPETITION,
+    SPORTS,
+    compute_xp_gain,
+    convert_points_to_tier_rank
 )
 from tools.olympe import (
     EVENTS_DICT
@@ -82,6 +86,26 @@ class TestContent(unittest.TestCase):
         # The names of the difficulties are the keys of this dictionary
         del french["difficulty"], english["difficulty"]
         self.assertEqual(get_all_keys(french), get_all_keys(english))
+
+    def test_ranks_and_rewards_written_in_the_texts(self):
+        words = {"french": "rang", "english": "rank"}
+        dialogs = {"french": "60 000 dollars", "english": "60,000 dollars"}
+        self.assertEqual(max(REWARD_COMPETITION["world"][1].values()), 60000)
+        for language, word in words.items():
+            activities = load_json_file(PATH_LANGUAGE + language + ".json")["activities"]
+            for level in range(1, 5):
+                # First rank with an effect, then first rank without any effect
+                is_useful = [compute_xp_gain(
+                    current_xp=points, fatigue=0, factor=1, learning_rate=1,
+                    level_activity=level) > 0 for points in range(MAX_XP)]
+                limits = [points for points in range(1, MAX_XP)
+                          if is_useful[points] != is_useful[points - 1]]
+                ranks = [convert_points_to_tier_rank(points)[0] for points in limits]
+                for activity_id in (f"sports_training_{level}", f"stats_strength_{level}"):
+                    self.assertEqual(
+                        re.findall(word + " ([A-S])", activities[activity_id]["description"]),
+                        ranks)
+            self.assertIn(dialogs[language], str(DIALOGS_DICT[language]["hector_competitions"]))
 
     def test_same_dialogs_in_all_languages(self):
         french, english = DIALOGS_DICT["french"], DIALOGS_DICT["english"]

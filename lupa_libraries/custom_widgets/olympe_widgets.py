@@ -53,7 +53,6 @@ from tools.data_structures import (
     Medal,
     Athlete,
     MIN_FATIGUE_TIRED_PORTRAIT,
-    MIN_INJURY_RISK_WARNING,
     SPORTS,
     convert_points_to_tier_rank
 )
@@ -1027,6 +1026,13 @@ class RecruitCard(RelativeLayout):
         self.bind(can_recruit_athlete=self.update_card)
         self.update_card()
 
+    def get_time_left_text(self) -> str:
+        """
+        Describe the number of trimesters before the departure of the athlete.
+        """
+        return TEXT.replace_number(
+            TEXT.recruit["time_left"], number=self.athlete.time_for_recruit)
+
     def update_card(self, *args):
         # Reduced card when folded
         if self.is_folded:
@@ -1036,7 +1042,7 @@ class RecruitCard(RelativeLayout):
             athlete_skills = self.athlete.get_best_sports()
             height = self.font_ratio * (
                 BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 +
-                2*INFORMATION_HEIGHT)
+                3*INFORMATION_HEIGHT)
             self.reduced_recruit_card = CharacterInfoWithMainSportsLayout(
                     image_source=self.athlete.image,
                 main_sport=self.main_sport,
@@ -1048,7 +1054,8 @@ class RecruitCard(RelativeLayout):
                     "  -  " + TEXT.traits[self.athlete.trait]["name"] +
                     ("  -  " + self.potential_text if self.potential_text != "" else "") + "\n" +
                     TEXT.recruit["salary"].replace(
-                        "[SALARY]", TEXT.format_number(self.athlete.salary)),
+                        "[SALARY]", TEXT.format_number(self.athlete.salary)) +
+                    "\n" + self.get_time_left_text(),
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
                     size_hint=(1, None),
@@ -1081,8 +1088,9 @@ class RecruitCard(RelativeLayout):
                 title_card=self.athlete.full_name,
                 salary=self.athlete.salary,
                 age=TEXT.general["age"].replace("@", str(self.athlete.age)),
-                trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
-                TEXT.traits[self.athlete.trait]["description"],
+                trait=TEXT.traits[self.athlete.trait]["name"] + TEXT.colon +
+                TEXT.traits[self.athlete.trait]["description"] + "\n" +
+                self.get_time_left_text(),
                 reputation=TEXT.general["reputation"].replace(
                     "@", str(int(self.athlete.reputation))
                     if self.reputation_unlocked else UNKNOWN_VALUE),
@@ -1322,7 +1330,8 @@ class PlanificationCard(RelativeLayout):
             state["injury_text"] = TEXT.planification["injury"].replace(
                 "@", convert_ratio_to_percentage(self.athlete.get_probability_injury(
                     injury_risk=injury_risk, fatigue=fatigue)))
-            state["is_at_risk"] = injury_risk >= MIN_INJURY_RISK_WARNING
+            state["is_at_risk"] = self.athlete.is_injury_likely(
+                injury_risk=injury_risk, fatigue=fatigue)
         return state
 
     def update_card(self, *args):

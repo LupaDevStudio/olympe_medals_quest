@@ -88,7 +88,7 @@ def get_available_activities(GAME: Game, athlete: Athlete) -> list[Activity]:
             list_activities=GAME.unlocked_activities,
             list_sports=list(athlete.sports),
             athlete=athlete)
-        if not GAME.is_competition_taken(activity_id=activity_id, athlete=athlete)]
+        if GAME.is_activity_open(activity_id=activity_id, athlete=athlete)]
 
 
 def choose_activity(GAME: Game, athlete: Athlete, type_activity: str, position: int = 0) -> str | None:

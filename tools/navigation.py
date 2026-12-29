@@ -14,6 +14,7 @@ from tools.constants import (
     TEXT
 )
 from tools.data_structures import (
+    ACTIVITIES,
     MIN_FATIGUE_TIRED_PORTRAIT,
     ROOMS_EVOLUTION_DICT,
     SPORTS_COMPLEX_EVOLUTION_DICT,
@@ -58,6 +59,13 @@ def is_menu_unlocked(GAME: Game, screen_name: str) -> bool:
 
 def get_number_offers(GAME: Game) -> int:
     return len(GAME.sponsor_offers) if can_sign_contract(GAME=GAME) else 0
+
+
+def get_number_goals_reached(GAME: Game) -> int:
+    """
+    Get the number of goals whose reward is waiting, without the bonus for all the missions.
+    """
+    return sum(reward["goal"] is not None for reward in GAME.pending_rewards)
 
 
 def get_number_affordable_rooms(GAME: Game) -> int:
@@ -115,7 +123,7 @@ def get_navigation_menus(GAME: Game) -> dict[str, int]:
         "team": 0,
         "sports_complex": 0,
         "sports_menu": int(needs_research(GAME=GAME)),
-        "objectives": get_number_offers(GAME=GAME)
+        "objectives": get_number_offers(GAME=GAME) + get_number_goals_reached(GAME=GAME)
     }
     return {
         screen_name: number for screen_name, number in badges.items()
@@ -160,6 +168,9 @@ def get_tasks(GAME: Game) -> list[dict]:
             "character": character_id,
             "is_urgent": True})
 
+    if get_number_goals_reached(GAME=GAME) > 0:
+        add_task("rewards", "objectives", get_number_goals_reached(GAME=GAME))
+
     # The planning is not useful during the FIGHT
     is_fight = GAME.get_main_action() != "plan"
 
@@ -171,6 +182,12 @@ def get_tasks(GAME: Game) -> list[dict]:
         for athlete in GAME.team)
     if number_tired > 0 and not is_fight:
         add_task("tired", "planification", number_tired, is_urgent=True)
+
+    # The competitions only take place once a year
+    if GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
+            ACTIVITIES[athlete.current_planning[0]].category == "competition"
+            for athlete in GAME.team):
+        add_task("season", "planification", is_urgent=True)
 
     number_hurt = sum(athlete.is_hurt for athlete in GAME.team)
     if number_hurt > 0:

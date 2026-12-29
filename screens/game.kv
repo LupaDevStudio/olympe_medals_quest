@@ -58,10 +58,11 @@
         # Time before the FIGHT and state of the team
         Label:
             text: root.fight_label
-            font_size: root.font_ratio * FONTS_SIZES.label
+            # Smaller when there is a second line with the competitions
+            font_size: root.font_ratio * (FONTS_SIZES.small_label if "\n" in root.fight_label else FONTS_SIZES.label)
             x: MARGIN*root.font_ratio
             pos_hint: {"center_y": 0.25}
-            size_hint: (0.55, 0.5)
+            size_hint: (0.62, 0.5)
             text_size: self.size
             font_name: PATH_TEXT_FONT
             halign: "left"
@@ -72,7 +73,7 @@
             text: root.team_state_label
             font_size: root.font_ratio * FONTS_SIZES.small_label
             pos_hint: {"right": 0.975, "center_y": 0.25}
-            size_hint: (0.45, 0.5)
+            size_hint: (0.33, 0.5)
             text_size: self.size
             font_name: PATH_TEXT_FONT
             halign: "right"

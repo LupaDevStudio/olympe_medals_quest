@@ -25,7 +25,11 @@ from tools.path import (
 from tools.constants import (
     TEXT,
     SCREEN_BACK_ARROW,
-    SCREEN_TITLE_ICON
+    SCREEN_TITLE_ICON,
+    USER_DATA
+)
+from tools.olympe import (
+    get_known_tutorials
 )
 
 #################
@@ -62,7 +66,16 @@ class TutorialScreen(OlympeScreen):
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
 
-        for tutorial in TEXT.tutorial.values():
+        list_games = [
+            game for game in (USER_DATA.game_1, USER_DATA.game_2, USER_DATA.game_3)
+            if game is not None]
+        list_tutorials = get_known_tutorials(list_games=list_games)
+        if list_tutorials == []:
+            scrollview_layout.add_widget(create_information_label(
+                text=TEXT.settings["no_tutorial"], font_ratio=self.font_ratio))
+
+        for tutorial_id in list_tutorials:
+            tutorial = TEXT.tutorial[tutorial_id]
             label = create_information_label(
                 text=f"[font={PATH_TITLE_FONT}][color={TITLE_COLOR}]{tutorial['title']}[/color][/font]\n{tutorial['text']}",
                 font_ratio=self.font_ratio)

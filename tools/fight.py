@@ -592,6 +592,7 @@ def finish_fight(GAME: Game) -> None:
 
     edition = GAME.current_edition
     set_participants = set()
+    list_rewards = []
     for sport_id, list_ids in GAME.fight_results.items():
         category = SPORTS[sport_id].category
         for position, athlete_id in enumerate(list_ids, start=1):
@@ -606,7 +607,8 @@ def finish_fight(GAME: Game) -> None:
                     athlete_id=athlete_id,
                     type=type_medal,
                     edition=edition)
-                GAME.money += REWARD_FIGHT[category][type_medal]
+                list_rewards.append(REWARD_FIGHT[category][type_medal])
+                GAME.money += list_rewards[-1]
                 athlete.add_reputation(
                     REPUTATION_FIGHT[category] * RATIO_REPUTATION_POSITION[position])
         update_champions(GAME=GAME, sport_id=sport_id, ranking=list_ids)
@@ -632,10 +634,13 @@ def finish_fight(GAME: Game) -> None:
     for sport_id in GAME.selected_athletes_summer:
         GAME.selected_athletes_summer[sport_id] = []
 
-    launch_new_phase(
-        GAME=GAME, participants_fight=[athlete.id for athlete in set_participants])
+    launch_new_phase(GAME=GAME, is_fight=True)
 
-    # The injuries of the FIGHT are part of the report of the new trimester
+    # The rewards and the injuries of the FIGHT are part of the report of the new trimester
+    if list_rewards != []:
+        GAME.add_to_report(
+            "fight_rewards", NUMBER=len(list_rewards), MONEY=sum(list_rewards))
+        GAME.trimester_report.insert(0, GAME.trimester_report.pop())
     for athlete in GAME.team:
         if athlete.id in set_injured_ids and not athlete.is_hurt:
             GAME.hurt_athlete(athlete=athlete, health_type=INJURY)

@@ -104,7 +104,7 @@ class RecruitScreen(OlympeScreen):
             athlete_skills = athlete.get_best_sports()
             height = self.font_ratio * (
                 BIG_HEADER_HEIGHT + len(athlete_skills) * SKILL_HEIGHT + MARGIN*2 +
-                2*INFORMATION_HEIGHT)
+                3*INFORMATION_HEIGHT)
 
         else:
             athlete_skills = athlete.get_skills()

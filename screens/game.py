@@ -53,6 +53,7 @@ from tools.fight import (
 )
 from tools.goals import (
     SPONSORS_DICT,
+    check_goals,
     get_goal_progress,
     get_goal_progress_text,
     get_goal_text,
@@ -89,7 +90,9 @@ TASKS_ICONS = {
     "recruit": "recruit",
     "offers": "objectives",
     "research": "sports_menu",
-    "rooms": "sports_complex"
+    "rooms": "sports_complex",
+    "season": "categories/competition",
+    "rewards": "objectives"
 }
 
 #############
@@ -150,12 +153,18 @@ class GameScreen(OlympeScreen):
             self.fight_label = self.my_text["fight_next_trimester"]
         else:
             self.fight_label = self.my_text["fight_in"].replace("@", str(number_trimesters))
+        # The competitions, if they come before the FIGHT
+        number_seasons = self.GAME.get_number_trimesters_before_competitions()
+        if self.GAME.are_competitions_unlocked() and number_seasons < number_trimesters:
+            key = "season_now" if number_seasons == 0 else \
+                "season_next_trimester" if number_seasons == 1 else "season_in"
+            self.fight_label += "\n" + self.my_text[key].replace("@", str(number_seasons))
 
         number_hurt = sum(athlete.is_hurt for athlete in self.GAME.team)
         number_tired = sum(
             athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
             for athlete in self.GAME.team)
-        self.team_state_label = "  ".join(
+        self.team_state_label = "\n".join(
             TEXT.replace_number(self.my_text[key], number=number)
             for key, number in (("hurt", number_hurt), ("tired", number_tired))
             if number > 0)
@@ -193,6 +202,9 @@ class GameScreen(OlympeScreen):
         self.launch_main_action_label = label
 
     def on_pre_enter(self, *args):
+        # Some goals can be reached during the trimester
+        self.set_game()
+        check_goals(GAME=self.GAME)
         super().on_pre_enter(*args)
         self.update_background()
 
@@ -203,6 +215,7 @@ class GameScreen(OlympeScreen):
         """
         Update the whole screen after a decision of the user.
         """
+        check_goals(GAME=self.GAME)
         self.reload_language()
         self.money_amount = self.GAME.money
         self.update_navigation()
@@ -379,7 +392,8 @@ class GameScreen(OlympeScreen):
             portrait_mode=is_dilemma,
             title=write_number(title),
             subtitle=write_number(subtitle),
-            accent_color=COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
+            accent_color=COLORS.gold if task_id == "rewards" else
+            COLORS.red if task["is_urgent"] else COLORS.light_blue_olympe,
             release_function=release_function)
 
     ### Actions ###

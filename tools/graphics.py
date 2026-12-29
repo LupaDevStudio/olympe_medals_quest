@@ -153,7 +153,7 @@ SMALL_MARGIN = 8
 SKILL_HEIGHT = 30
 # Line with the trait or the fatigue, and complete description of the trait
 INFORMATION_HEIGHT = 20
-TRAIT_HEIGHT = 34
+TRAIT_HEIGHT = 50
 STATE_ROW_HEIGHT = 24
 MEDAL_HEIGHT = 45
 BUTTON_HEIGHT = 40

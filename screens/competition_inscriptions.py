@@ -69,7 +69,8 @@ from tools.data_structures import (
 from tools.olympe import (
     format_money,
     get_fatigue_and_injury_labels,
-    get_health_string
+    get_health_string,
+    get_rewards_text
 )
 from tools.fight import (
     PRICE_SCOUTING,
@@ -286,7 +287,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
 
                     fatigue_label, injury_label = get_fatigue_and_injury_labels(
                         athlete=athlete,
-                        fatigue=clamp(athlete.fatigue + FATIGUE_FIGHT),
+                        fatigue=clamp(
+                            athlete.fatigue +
+                            FATIGUE_FIGHT * athlete.get_trait_factor("fatigue")),
                         injury_risk=athlete.injury_risk)
 
                     inscription_card = CompleteInscriptionCard(
@@ -365,6 +368,12 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             background_color=COLORS.card_in_card,
             spacing=5 * self.font_ratio)
+
+        card.add_widget(AutoLabel(
+            text=get_rewards_text(category_sport=SPORTS[sport_id].category),
+            font_ratio=self.font_ratio,
+            label_size=FONTS_SIZES.small_label,
+            color=COLORS.gold))
 
         # Rivals with medals from the previous editions
         list_champions = []
@@ -518,11 +527,17 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 code="no_inscription",
                 confirm_function=self.launch_fight)
             return
+        text = TEXT.competition_inscriptions["launch_text"].replace(
+            "@", str(number_athletes)).replace("€", TEXT.format_number(self.spent_coins))
+        # The other athletes do not follow any planning
+        set_participants = {
+            athlete_id for list_ids in self.GAME.selected_athletes_summer.values()
+            for athlete_id in list_ids}
+        if len(set_participants) < self.GAME.number_athletes:
+            text += "\n\n" + TEXT.competition_inscriptions["supporters"]
         self.create_yes_no_popup(
             title=TEXT.competition_inscriptions["launch_title"],
-            text=TEXT.competition_inscriptions["launch_text"].replace(
-                "@", str(number_athletes)).replace(
-                "€", TEXT.format_number(self.spent_coins)),
+            text=text,
             confirm_function=self.launch_fight)
 
     def launch_fight(self):

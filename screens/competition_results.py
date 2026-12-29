@@ -48,10 +48,16 @@ from tools.graphics import (
 )
 from tools.data_structures import (
     Athlete,
-    COUNTRY_NAME
+    COUNTRY_NAME,
+    REWARD_FIGHT,
+    SPORTS
 )
 from tools.fight import (
+    TYPES_MEDALS,
     finish_fight
+)
+from tools.olympe import (
+    format_money
 )
 from tools.path import (
     PATH_TEXT_FONT,
@@ -218,8 +224,15 @@ class CompetitionResultsScreen(OlympeScreen):
             flag_height = self.font_ratio*HEADER_HEIGHT*0.5
             flag_width = 1.73*flag_height
             label_width = SCROLLVIEW_WIDTH*Window.size[0] - results_width - image_width - flag_width - MARGIN*6*self.font_ratio - 20*self.font_ratio
+            name_text = athlete.full_name + " - " + TEXT.countries[athlete.nationality]
+            # Money won with the medals of the user
+            if athlete.nationality == COUNTRY_NAME and result_athlete in TYPES_MEDALS:
+                category = SPORTS[self.list_sports[self.selected_sport_id]].category
+                reward = REWARD_FIGHT[category][TYPES_MEDALS[result_athlete]]
+                name_text += "\n" + TEXT.competition_results["reward"].replace(
+                    "@", format_money(reward))
             name_label = Label(
-                text=athlete.full_name + " - " + TEXT.countries[athlete.nationality],
+                text=name_text,
                 size_hint=(None, 1),
                 width=label_width,
                 pos_hint={"center_y": 0.5},
