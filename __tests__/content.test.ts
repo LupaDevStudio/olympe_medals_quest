@@ -117,3 +117,10 @@ test('the descriptions of the jobs give the rank which is really required', () =
       .toContain(`from rank ${rank} in`);
   }
 });
+
+test('the seasonal competitions are the last category, so that the other ones do not move', () => {
+  for (const { activity_categories: categories } of [french, english]) {
+    expect(Object.keys(categories).at(-1)).toBe('competition');
+    expect(Object.keys(categories)).toEqual(Object.keys(french.activity_categories));
+  }
+});

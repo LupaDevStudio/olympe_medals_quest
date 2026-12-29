@@ -12,6 +12,7 @@ import { IconOption } from '../components/Options';
 import { Screen } from '../components/Screen';
 import { ScrollArea } from '../components/ScrollArea';
 import { getActivityText, getFullActivitiesIds } from '../engine/labels';
+import type { ActivityCategory } from '../engine/types';
 import { TEXT } from '../i18n/text';
 import { openMessage } from '../popups';
 import { FONT_SIZES, SIZES, useUnit } from '../theme';
@@ -25,7 +26,9 @@ export function ActivitiesMenuScreen() {
   const unit = useUnit();
   const game = useGame();
   const { activities_menu: texts, activity_categories: categories } = TEXT.data;
-  const categoriesIds = game.unlockedActivityCategories;
+  // Same order as in the planning
+  const categoriesIds = (Object.keys(categories) as ActivityCategory[]).filter(
+    id => game.unlockedActivityCategories.includes(id));
   const [selectedId, setSelectedId] = useState(categoriesIds[0]);
   const activities = getFullActivitiesIds(
     game.getUnlockedActivitiesFromCategory(selectedId), game.unlockedSports);

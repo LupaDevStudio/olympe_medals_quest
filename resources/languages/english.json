@@ -932,9 +932,17 @@
         }
     },
     "activity_categories": {
-        "competition": {
-            "name": "Competitions",
-            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. They take place once a year, in the third quarter, except in the year of the FIGHT. Useful to earn a bit of money and reputation, provided you win."
+        "sports": {
+            "name": "Sports training",
+            "description": "All the activities that let the athlete improve in a sport and, to a lesser extent, in the skills related to it."
+        },
+        "stats": {
+            "name": "Skills training",
+            "description": "All the activities that let the athlete improve significantly in a particular skill, such as strength, speed, technique, precision and charm."
+        },
+        "job": {
+            "name": "Jobs",
+            "description": "All the paid activities that let the athlete put their time and skills to use by working to bring a bit of money to the team."
         },
         "break": {
             "name": "Rest",
@@ -944,25 +952,17 @@
             "name": "Press",
             "description": "All the activities related to the press, which use the athlete's charm and reputation to land great sponsors or carry out honourable lobbying."
         },
-        "sports": {
-            "name": "Sports training",
-            "description": "All the activities that let the athlete improve in a sport and, to a lesser extent, in the skills related to it."
-        },
-        "job": {
-            "name": "Jobs",
-            "description": "All the paid activities that let the athlete put their time and skills to use by working to bring a bit of money to the team."
-        },
-        "stats": {
-            "name": "Skills training",
-            "description": "All the activities that let the athlete improve significantly in a particular skill, such as strength, speed, technique, precision and charm."
+        "others": {
+            "name": "Others",
+            "description": "All the other activities, such as learning a new sport."
         },
         "secrets": {
             "name": "Secret affairs",
             "description": "All the secret activities organised by Narcisse to give the Elysian team an edge, whatever the price and the honour."
         },
-        "others": {
-            "name": "Others",
-            "description": "All the other activities, such as learning a new sport."
+        "competition": {
+            "name": "Competitions",
+            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. They take place once a year, in the third quarter, except in the year of the FIGHT. Useful to earn a bit of money and reputation, provided you win."
         }
     },
     "tutorial": {

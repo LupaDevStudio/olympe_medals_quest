@@ -932,9 +932,17 @@
         }
     },
     "activity_categories": {
-        "competition": {
-            "name": "Compétitions",
-            "description": "Ensemble des activités qui permettent à l'athlète de s'inscrire pour de petites compétitions, nationales, continentales ou mondiales selon son niveau. Elles ont lieu une fois par an, au troisième trimestre, sauf l'année du FIGHT. Utile pour se faire un peu d'argent et de réputation, pourvu que la victoire soit vôtre."
+        "sports": {
+            "name": "Entraînement sportif",
+            "description": "Ensemble des activités qui permettent à l'athlète de progresser dans la maîtrise d'un sport, ainsi que dans les compétences qui lui sont liées dans une moindre mesure."
+        },
+        "stats": {
+            "name": "Entraînement des compétences",
+            "description": "Ensemble des activités qui permettent à l'athlète de progresser significativement dans la maîtrise d'une compétence particulière, telle que la force, la vitesse, la technique, la précision et le charme."
+        },
+        "job": {
+            "name": "Métiers",
+            "description": "Ensemble des activités rémunératrices qui permettent à l'athlète de mettre à profit son temps et ses compétences en travaillant pour rapporter un peu d'argent à l'équipe."
         },
         "break": {
             "name": "Repos",
@@ -944,25 +952,17 @@
             "name": "Journalisme",
             "description": "Ensemble des activités liées à la presse, qui permettent de mettre à profit le charme et la réputation de l'athlète pour décrocher de beaux sponsors ou exercer un lobbying honorable."
         },
-        "sports": {
-            "name": "Entraînement sportif",
-            "description": "Ensemble des activités qui permettent à l'athlète de progresser dans la maîtrise d'un sport, ainsi que dans les compétences qui lui sont liées dans une moindre mesure."
-        },
-        "job": {
-            "name": "Métiers",
-            "description": "Ensemble des activités rémunératrices qui permettent à l'athlète de mettre à profit son temps et ses compétences en travaillant pour rapporter un peu d'argent à l'équipe."
-        },
-        "stats": {
-            "name": "Entraînement des compétences",
-            "description": "Ensemble des activités qui permettent à l'athlète de progresser significativement dans la maîtrise d'une compétence particulière, telle que la force, la vitesse, la technique, la précision et le charme."
+        "others": {
+            "name": "Autres",
+            "description": "Ensemble des autres activités, telles que l'apprentissage d'un nouveau sport."
         },
         "secrets": {
             "name": "Affaires secrètes",
             "description": "Ensemble des activités secrètes organisées par Narcisse pour avantager l'équipe Elysienne, qu'importe le prix et l'honneur."
         },
-        "others": {
-            "name": "Autres",
-            "description": "Ensemble des autres activités, telles que l'apprentissage d'un nouveau sport."
+        "competition": {
+            "name": "Compétitions",
+            "description": "Ensemble des activités qui permettent à l'athlète de s'inscrire pour de petites compétitions, nationales, continentales ou mondiales selon son niveau. Elles ont lieu une fois par an, au troisième trimestre, sauf l'année du FIGHT. Utile pour se faire un peu d'argent et de réputation, pourvu que la victoire soit vôtre."
         }
     },
     "tutorial": {

@@ -28,10 +28,9 @@ const getSkillName = (id: string): string =>
 
 const POPUP_HEIGHT = 600;
 const ICONS_GAP = 6;
-/** Buttons of the categories, which fill the width of the popup. */
+/** Buttons of the categories, which always stay at the same place when a new one is available. */
 const CATEGORY_HEIGHT = 46;
-const MAX_CATEGORIES_ROW = 4;
-const MIN_COLUMNS_CATEGORIES = 3;
+const COLUMNS_CATEGORIES = 4;
 /** Buttons of the sports. */
 const NUMBER_VISIBLE_SPORTS = 5;
 const MAX_SPORTS_ROW = 12;
@@ -59,8 +58,6 @@ type CategoriesProps = {
 
 function Categories({ categories, selected, onSelect, width }: CategoriesProps) {
   const unit = useUnit();
-  const numberRows = categories.length <= MAX_CATEGORIES_ROW ? 1 : 2;
-  const columns = Math.max(Math.ceil(categories.length / numberRows), MIN_COLUMNS_CATEGORIES);
   const gap = ICONS_GAP * unit;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
@@ -69,7 +66,7 @@ function Categories({ categories, selected, onSelect, width }: CategoriesProps) 
           key={category} icon={`categories/${category}`} guideId={`category_${category}`}
           label={TEXT.data.activity_categories[category].name} isSelected={category === selected}
           onPress={() => onSelect(category)} height={CATEGORY_HEIGHT * unit}
-          width={(width + gap) / columns - gap - 0.1}
+          width={(width + gap) / COLUMNS_CATEGORIES - gap - 0.1}
         />
       ))}
     </View>
