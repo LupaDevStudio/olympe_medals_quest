@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "../resources/fonts/ElysiaSans-Bold.ttf",
+      "sha1": "6bc58c94f4d7f18e6236213cab909a9d426a5e9d"
+    },
+    {
+      "path": "../resources/fonts/ElysiaSans-ExtraBold.ttf",
+      "sha1": "a8b6a945aa21ec0c171151eaef2639420de20402"
+    }
+  ]
+}

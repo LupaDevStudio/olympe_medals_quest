@@ -1,0 +1,442 @@
+[
+  {
+    "id": "athlete_0",
+    "firstName": "Manon",
+    "name": "Barbet",
+    "salary": 8011,
+    "fatigue": 0.14,
+    "reputation": 85,
+    "trait": "competitor",
+    "mainSport": "donuts-throwing",
+    "sports": [
+      {
+        "id": "donuts-throwing",
+        "points": 47,
+        "learningRate": 1.25
+      },
+      {
+        "id": "ladder-race",
+        "points": 41,
+        "learningRate": 1.25
+      }
+    ]
+  },
+  {
+    "id": "athlete_1",
+    "firstName": "Clyde",
+    "name": "Goujon",
+    "salary": 8165,
+    "fatigue": 0.45,
+    "reputation": 120,
+    "trait": "anxious",
+    "mainSport": "iron-toe",
+    "sports": [
+      {
+        "id": "iron-toe",
+        "points": 65,
+        "learningRate": 1
+      },
+      {
+        "id": "donuts-throwing",
+        "points": 65,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_2",
+    "firstName": "Mercury",
+    "name": "Gil",
+    "salary": 6624,
+    "fatigue": 0.99,
+    "reputation": 94,
+    "trait": "daredevil",
+    "mainSport": "parkour",
+    "sports": [
+      {
+        "id": "parkour",
+        "points": 64,
+        "learningRate": 1.5
+      },
+      {
+        "id": "hopscotch",
+        "points": 31,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_3",
+    "firstName": "Rébecca",
+    "name": "Aubin",
+    "salary": 11139,
+    "fatigue": 0.88,
+    "reputation": 203,
+    "trait": "anxious",
+    "mainSport": "gymnastics",
+    "sports": [
+      {
+        "id": "gymnastics",
+        "points": 61,
+        "learningRate": 1.25
+      },
+      {
+        "id": "chess-boxing",
+        "points": 38,
+        "learningRate": 1.25
+      }
+    ]
+  },
+  {
+    "id": "athlete_4",
+    "firstName": "Norton",
+    "name": "Nicolas",
+    "salary": 10618,
+    "fatigue": 0.39,
+    "reputation": 223,
+    "trait": "greedy",
+    "mainSport": "acrobatic-cup-and-ball",
+    "sports": [
+      {
+        "id": "acrobatic-cup-and-ball",
+        "points": 62,
+        "learningRate": 1
+      },
+      {
+        "id": "treadmill-choregraphy",
+        "points": 29,
+        "learningRate": 1.5
+      }
+    ]
+  },
+  {
+    "id": "athlete_5",
+    "firstName": "Paola",
+    "name": "Herbert",
+    "salary": 7203,
+    "fatigue": 0.31,
+    "reputation": 132,
+    "trait": "modest",
+    "mainSport": "jump-boxing",
+    "sports": [
+      {
+        "id": "jump-boxing",
+        "points": 53,
+        "learningRate": 1
+      },
+      {
+        "id": "chess-boxing",
+        "points": 52,
+        "learningRate": 1.25
+      }
+    ]
+  },
+  {
+    "id": "athlete_6",
+    "firstName": "Péter",
+    "name": "Metais",
+    "salary": 7822,
+    "fatigue": 0.61,
+    "reputation": 169,
+    "trait": "daredevil",
+    "mainSport": "iron-toe",
+    "sports": [
+      {
+        "id": "iron-toe",
+        "points": 47,
+        "learningRate": 1
+      },
+      {
+        "id": "donuts-throwing",
+        "points": 35,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_7",
+    "firstName": "Lester",
+    "name": "Chanel",
+    "salary": 7444,
+    "fatigue": 0.84,
+    "reputation": 100,
+    "trait": "metronome",
+    "mainSport": "high-jump",
+    "sports": [
+      {
+        "id": "high-jump",
+        "points": 65,
+        "learningRate": 1
+      },
+      {
+        "id": "chess-boxing",
+        "points": 30,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_8",
+    "firstName": "Ping",
+    "name": "Vienne",
+    "salary": 10886,
+    "fatigue": 0.16,
+    "reputation": 188,
+    "trait": "daredevil",
+    "mainSport": "jump-boxing",
+    "sports": [
+      {
+        "id": "jump-boxing",
+        "points": 61,
+        "learningRate": 1
+      },
+      {
+        "id": "acrobatic-cup-and-ball",
+        "points": 44,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_9",
+    "firstName": "Stanford",
+    "name": "Betton",
+    "salary": 12836,
+    "fatigue": 0.53,
+    "reputation": 223,
+    "trait": "showman",
+    "mainSport": "acrobatic-bow",
+    "sports": [
+      {
+        "id": "acrobatic-bow",
+        "points": 73,
+        "learningRate": 1
+      },
+      {
+        "id": "treadmill-choregraphy",
+        "points": 68,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_10",
+    "firstName": "Mike",
+    "name": "Demange",
+    "salary": 7690,
+    "fatigue": 0.61,
+    "reputation": 152,
+    "trait": "modest",
+    "mainSport": "slackline-gym",
+    "sports": [
+      {
+        "id": "slackline-gym",
+        "points": 45,
+        "learningRate": 1.25
+      },
+      {
+        "id": "treadmill-choregraphy",
+        "points": 43,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_11",
+    "firstName": "Sacha",
+    "name": "Hebert",
+    "salary": 7995,
+    "fatigue": 0.66,
+    "reputation": 124,
+    "trait": "cautious",
+    "mainSport": "zipline-bow",
+    "sports": [
+      {
+        "id": "zipline-bow",
+        "points": 54,
+        "learningRate": 1
+      },
+      {
+        "id": "slackline-gym",
+        "points": 44,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_12",
+    "firstName": "Violette",
+    "name": "Souchon",
+    "salary": 9308,
+    "fatigue": 0.11,
+    "reputation": 143,
+    "trait": "showman",
+    "mainSport": "donuts-throwing",
+    "sports": [
+      {
+        "id": "donuts-throwing",
+        "points": 73,
+        "learningRate": 1.25
+      },
+      {
+        "id": "zipline-bow",
+        "points": 48,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_13",
+    "firstName": "Lambert",
+    "name": "Mousset",
+    "salary": 13667,
+    "fatigue": 0.8,
+    "reputation": 185,
+    "trait": "daredevil",
+    "mainSport": "100m",
+    "sports": [
+      {
+        "id": "100m",
+        "points": 70,
+        "learningRate": 1
+      },
+      {
+        "id": "donuts-throwing",
+        "points": 65,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_14",
+    "firstName": "Gilles",
+    "name": "Delabre",
+    "salary": 6710,
+    "fatigue": 0.04,
+    "reputation": 172,
+    "trait": "party_animal",
+    "mainSport": "acrobatic-cup-and-ball",
+    "sports": [
+      {
+        "id": "acrobatic-cup-and-ball",
+        "points": 59,
+        "learningRate": 1
+      },
+      {
+        "id": "treadmill-choregraphy",
+        "points": 55,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_15",
+    "firstName": "Porter",
+    "name": "Lefeuvre",
+    "salary": 11246,
+    "fatigue": 0.06,
+    "reputation": 177,
+    "trait": "greedy",
+    "mainSport": "acrobatic-cup-and-ball",
+    "sports": [
+      {
+        "id": "acrobatic-cup-and-ball",
+        "points": 65,
+        "learningRate": 1
+      },
+      {
+        "id": "cheese-rolling",
+        "points": 64,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_16",
+    "firstName": "Hilda",
+    "name": "Montet",
+    "salary": 8544,
+    "fatigue": 0.78,
+    "reputation": 149,
+    "trait": "tireless",
+    "mainSport": "dance",
+    "sports": [
+      {
+        "id": "dance",
+        "points": 62,
+        "learningRate": 1
+      },
+      {
+        "id": "cheese-rolling",
+        "points": 27,
+        "learningRate": 1.25
+      }
+    ]
+  },
+  {
+    "id": "athlete_17",
+    "firstName": "Gull",
+    "name": "Royer",
+    "salary": 9272,
+    "fatigue": 0.81,
+    "reputation": 215,
+    "trait": "cautious",
+    "mainSport": "treadmill-choregraphy",
+    "sports": [
+      {
+        "id": "treadmill-choregraphy",
+        "points": 70,
+        "learningRate": 1
+      },
+      {
+        "id": "chess-boxing",
+        "points": 40,
+        "learningRate": 1.25
+      }
+    ]
+  },
+  {
+    "id": "athlete_18",
+    "firstName": "Franc",
+    "name": "Chapron",
+    "salary": 13166,
+    "fatigue": 0.73,
+    "reputation": 159,
+    "trait": "competitor",
+    "mainSport": "donuts-throwing",
+    "sports": [
+      {
+        "id": "donuts-throwing",
+        "points": 58,
+        "learningRate": 1
+      },
+      {
+        "id": "acrobatic-cup-and-ball",
+        "points": 58,
+        "learningRate": 1
+      }
+    ]
+  },
+  {
+    "id": "athlete_19",
+    "firstName": "Octavio",
+    "name": "Werner",
+    "salary": 9140,
+    "fatigue": 0.29,
+    "reputation": 142,
+    "trait": "cautious",
+    "mainSport": "hopscotch",
+    "sports": [
+      {
+        "id": "hopscotch",
+        "points": 68,
+        "learningRate": 1
+      },
+      {
+        "id": "donuts-throwing",
+        "points": 63,
+        "learningRate": 1
+      }
+    ]
+  }
+]
