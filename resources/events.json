@@ -737,6 +737,18 @@
                 ]
             }
         },
+        "hector_first_departure": {
+            "year": 5,
+            "trimester": 1,
+            "order": 4,
+            "pass_athlete_name": "unpaid_athlete",
+            "conditions": {
+                "unpaid_departure": true,
+                "min_number_athletes": 1,
+                "min_trimesters_before_fight": 1
+            },
+            "effects": {}
+        },
         "diana_no_hospital": {
             "year": 10,
             "trimester": 1,

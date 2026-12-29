@@ -1236,6 +1236,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":
             is_satisfied = (GAME.money < 0) == value
+        elif key == "unpaid_departure":
+            is_satisfied = (GAME.unpaid_athlete_name != "") == value
         elif key == "first_fight_medals":
             medals = GAME.get_medals_from_edition(edition=1)
             is_satisfied = (medals[0].type_medal if medals != [] else None) in value
@@ -1383,6 +1385,13 @@ def choose_notification_data(GAME: Game, event_id: str) -> None:
     Save the athlete concerned by an event, if there is one.
     """
     mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
+    # This athlete is not in the team anymore
+    if mode_athlete == "unpaid_athlete":
+        GAME.notifications_data[event_id] = {
+            "athlete_id": "",
+            "name_athlete": GAME.unpaid_athlete_name
+        }
+        return
     athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
     if athlete is not None:
         GAME.notifications_data[event_id] = {

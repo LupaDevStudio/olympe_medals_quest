@@ -177,6 +177,7 @@
         "warning_tired": "@: exhausted at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
         "warning_debt": "You will end the quarter with $@.",
+        "warning_departure": "@: may leave the team because of the debts",
         "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: $[PENALTY]",
         "warning_penalty_debt": "With this penalty, you would have $@.",
         "warning_question": "Confirm this quarter anyway?",

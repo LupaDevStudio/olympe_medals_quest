@@ -5050,6 +5050,81 @@
             "shake": "medium"
         }
     ],
+    "hector_first_departure": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Phil... Come and see this locker. It's where [NAME_ATHLETE] kept everything.",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "It's empty.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Empty! No more shoes, no more towel, no more athlete! There's only this note left.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "And what does this note say?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "\"I love this team. My landlord, a bit less.\" And there's a drawing of a crying wallet.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(I can't even hold it against them. I have a landlord too.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "I warned you! As long as our debt stays smaller than a quarter of salaries, everyone is patient. But beyond that, someone leaves every quarter, starting with the best paid!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "So, in three months...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... we'll have a second empty locker! Put the team to work, Phil! Fill the coffers!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "I'm on it right away. And you, Hector, what are you going to do?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Put padlocks on the lockers. From now on, nobody gets their shoes back!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(We'll have to give them back a pair from time to time. It's better for running.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_no_athletes": [
         {
             "character": "hector",

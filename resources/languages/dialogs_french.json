@@ -5050,6 +5050,81 @@
             "shake": "medium"
         }
     ],
+    "hector_first_departure": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Phil... Viens voir ce casier. C'est là que [NAME_ATHLETE] rangeait ses affaires.",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Il est vide.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Vide ! Plus de chaussures, plus de serviette, plus d'athlète ! Il ne reste que ce mot.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et que dit-il, ce mot ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "« J'adore cette équipe. Mon propriétaire, un peu moins. » Et il y a un dessin de porte-monnaie qui pleure.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Je ne peux même pas lui en vouloir. Moi aussi, j'ai un propriétaire.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Je t'avais prévenu ! Tant que notre dette reste plus petite qu'un trimestre de salaires, tout le monde patiente. Mais au-delà, quelqu'un s'en va chaque trimestre, en commençant par les mieux payés !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Donc, dans trois mois...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... nous aurons un deuxième casier vide ! Fais travailler l'équipe, Phil ! Remplis les caisses !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Je m'en occupe tout de suite. Et vous, Hector, qu'allez-vous faire ?",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Poser des cadenas sur les casiers. À partir de maintenant, plus personne ne reprend ses chaussures !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Il faudra leur en rendre une paire de temps en temps. Pour courir, c'est mieux.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_no_athletes": [
         {
             "character": "hector",

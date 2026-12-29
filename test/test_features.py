@@ -1035,6 +1035,31 @@ class TestStory(unittest.TestCase):
                 update_notifications(GAME=game)
                 self.assertEqual("hector_no_money" in game.notifications_list, is_worried)
 
+    def test_first_departure_because_of_the_debts(self):
+        game = prepare_game(year=9)
+        game.trimester = 1
+        athlete = max(game.team, key=lambda athlete: athlete.salary)
+        for member in game.team:
+            member.current_planning = ["vacation"] * 3
+        # A debt of less than one trimester of salaries is tolerated, even for a long time
+        for _ in range(3):
+            game.money = 10
+            game.go_to_next_trimester()
+            self.assertLess(game.money, 0)
+            self.assertEqual(game.number_athletes, 4)
+        self.assertIsNone(game.get_unpaid_athlete(money=-game.total_salaries))
+        game.money = -10**6
+        launch_new_phase(GAME=game)
+        self.assertNotIn(athlete, game.team)
+        self.assertIn("hector_first_departure", game.notifications_list)
+        data = Game(json.loads(json.dumps(game.export_dict())))
+        self.assertEqual(
+            data.notifications_data["hector_first_departure"]["name_athlete"], athlete.full_name)
+        # The scene is only played once
+        finish_dialog(GAME=game, dialog_code="hector_first_departure")
+        update_notifications(GAME=game)
+        self.assertNotIn("hector_first_departure", game.notifications_list)
+
     def test_no_random_event_during_the_competitions(self):
         for year in (12, 13):
             for trimester in (1, 2, 3, 4):

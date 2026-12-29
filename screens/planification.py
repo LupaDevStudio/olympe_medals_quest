@@ -343,6 +343,10 @@ class PlanificationScreen(OlympeScreen):
         if final_money < 0:
             list_warnings.append(my_text["warning_debt"].replace(
                 "@", TEXT.format_number(final_money)))
+            unpaid_athlete = self.GAME.get_unpaid_athlete(money=final_money)
+            if unpaid_athlete is not None:
+                list_warnings.append(my_text["warning_departure"].replace(
+                    "@", unpaid_athlete.full_name))
         list_warnings += get_contracts_warnings(GAME=self.GAME, final_money=final_money)
 
         for athlete in self.GAME.team:

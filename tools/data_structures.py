@@ -2062,6 +2062,7 @@ class Game():
     dilemma: dict
     # Number of the trimester when each dilemma has been solved
     dilemmas_dates: dict[str, int]
+    unpaid_athlete_name: str
     # Plannings saved by the user, with the generic names of the activities
     planning_templates: list[list[str]]
     # Best rivals of the previous editions for each sport, with their "athlete" and "medals"
@@ -2217,6 +2218,8 @@ class Game():
         self.contracts = dict_to_load.get("contracts", [])
         self.dilemma = dict_to_load.get("dilemma", {})
         self.dilemmas_dates = dict_to_load.get("dilemmas_dates", {})
+        # Name of the last athlete who has left the team because of the debts
+        self.unpaid_athlete_name = dict_to_load.get("unpaid_athlete_name", "")
         self.planning_templates = dict_to_load.get("planning_templates", [])
         self.champions = dict_to_load.get("champions", {})
         self.fight_rivals = dict_to_load.get("fight_rivals", {})
@@ -2926,15 +2929,24 @@ class Game():
             TIME=time_absent,
             POINTS=POINTS_LOST_INJURY)
 
+    def get_unpaid_athlete(self, money: int) -> Athlete | None:
+        """
+        Get the athlete who would leave the team at the end of a trimester with this money.
+
+        The athletes tolerate a debt of one trimester of salaries.
+        """
+        if self.year < YEAR_BEGIN_UNPAID_DEPARTURES or self.team == [] or \
+                money >= -self.total_salaries:
+            return None
+        return max(self.team, key=lambda athlete: athlete.salary)
+
     def handle_unpaid_athletes(self) -> None:
         """
         The best paid athletes leave the team when there is no more money.
         """
-        if self.year < YEAR_BEGIN_UNPAID_DEPARTURES:
-            return
-        # The athletes tolerate a debt of one trimester of salaries
-        if self.money < -self.total_salaries and self.team != []:
-            athlete = max(self.team, key=lambda athlete: athlete.salary)
+        athlete = self.get_unpaid_athlete(money=self.money)
+        if athlete is not None:
+            self.unpaid_athlete_name = athlete.full_name
             self.remove_from_team(athlete=athlete, new_team=self.fired_team)
             self.add_to_report("unpaid_departure", NAME=athlete.full_name)
 
@@ -3202,6 +3214,7 @@ class Game():
             "contracts": self.contracts,
             "dilemma": self.dilemma,
             "dilemmas_dates": self.dilemmas_dates,
+            "unpaid_athlete_name": self.unpaid_athlete_name,
             "planning_templates": self.planning_templates,
             "champions": self.champions,
             "fight_rivals": self.fight_rivals,
