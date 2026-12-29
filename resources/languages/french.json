@@ -1180,10 +1180,10 @@
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
     },
     "achievements_menu": {
-        "notification": "Accomplissement débloqué",
-        "notification_several": "@ accomplissements débloqués",
+        "notification": "Succès débloqué",
+        "notification_several": "@ succès débloqués",
         "notification_help": "Découvrez-les depuis l'écran titre",
-        "title": "Accomplissements",
+        "title": "Succès",
         "unlocked": "Débloqués",
         "percentage": "@ %",
         "secret": "Secret : à découvrir au fil de l'histoire.",
