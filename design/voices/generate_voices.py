@@ -14,7 +14,6 @@ Usage, from the root folder of the project (numpy is required):
 
 ### Python imports ###
 
-import sys
 import wave
 from math import cos, exp, pi
 from pathlib import Path
@@ -23,20 +22,17 @@ from pathlib import Path
 
 import numpy as np
 
-### Local imports ###
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from lupa_libraries.dialog_generator.voices import (
-    CONSONANTS,
-    SAMPLE_RATE,
-    SYLLABLE_SIZE,
-    VOICES_FOLDER,
-    VOWELS
-)
-
 #################
 ### Constants ###
 #################
+
+VOICES_FOLDER = Path(__file__).resolve().parents[2] / "resources" / "voices"
+
+# Same values as in `src/audio/speech.ts`, which reads the syllables in this order
+SAMPLE_RATE = 16000
+CONSONANTS = ("", "p", "s", "m")
+VOWELS = ("a", "e", "i", "o", "u")
+SYLLABLE_SIZE = round(0.24 * SAMPLE_RATE)
 
 # Resonances of the mouth for each vowel, in Hz
 FORMANTS = {

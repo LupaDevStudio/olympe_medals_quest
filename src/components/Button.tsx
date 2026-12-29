@@ -123,7 +123,7 @@ export function Button({ size = FONT_SIZES.button, icon, price, ...props }: Butt
             </FittedLabel>
           </View>
           {price !== undefined && (
-            <Money amount={price} height={40 * unit} style={{ marginTop: -8 * unit }} hasBackground={false} />
+            <Money amount={price} height={40 * unit} style={{ marginTop: -2 * unit }} hasBackground={false} />
           )}
         </>
       )}

@@ -91,7 +91,7 @@ function displayCompetition(game: Game, displayNext: () => void): void {
         athleteId={result.athlete_id}
         hasFlags={activity.type !== 'national'}
         resultText={resultText.replace('@', position)
-          .replace('€', TEXT.addCurrency(TEXT.formatNumber(result.money)))}
+          .replace('€', TEXT.formatNumber(result.money))}
         isPodium={result.money > 0} canSkip={game.competitionResults.length > 0}
         onFinish={isSkipped => overlay.close() && finish(isSkipped)}
       />

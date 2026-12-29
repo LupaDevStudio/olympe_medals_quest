@@ -106,7 +106,8 @@ export function CreditsScreen({ mode }: ScreensParams['credits']) {
             }],
           }}>
           {getLines().map(({ text, size }, index) => (
-            <Label key={index} size={size} align="center">{text}</Label>
+            // An empty line at the end is only displayed if it contains something
+            <Label key={index} size={size} align="center">{text.replace(/\n$/, '\n ')}</Label>
           ))}
           {Object.entries(CHARACTERS_POSITIONS).map(([id, ratio], index) => (
             <Image

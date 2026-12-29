@@ -24,8 +24,7 @@ from PIL import (
 ### Local imports ###
 
 PROJECT_FOLDER = Path(__file__).resolve().parents[2]
-# The folder is used directly, since the package tools opens the window of the game
-sys.path.insert(0, str(PROJECT_FOLDER / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pictograms import (
     BACKGROUND,
     BLUE,

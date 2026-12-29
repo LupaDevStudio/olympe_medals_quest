@@ -111,7 +111,7 @@ function FoldedCard({ card, width, onFold }: CardProps) {
           borderWidth: LINES.thin * unit, borderColor: COLORS.border,
         }}
       />
-      <View style={{ width: textWidth, gap: 2 * unit }}>
+      <View style={{ width: textWidth, gap: 5 * unit }}>
         <FittedLabel
           font="title" size={FONT_SIZES.subtitle} width={textWidth} height={0.58 * height}
           maxLines={2}>

@@ -68,7 +68,7 @@ function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: Ro
           ))}
         </View>
         <FittedLabel
-          font="title" width={nameWidth - 11 * unit} height={height}
+          font="title" width={nameWidth - 8 * unit} height={height}
           style={{ width: nameWidth - 10 * unit }}>
           {name}
         </FittedLabel>

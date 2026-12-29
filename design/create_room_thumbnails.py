@@ -12,29 +12,19 @@ python design/create_room_thumbnails.py
 ### Python imports ###
 
 import json
-import os
-import sys
-
-sys.path.append(".")
+from pathlib import Path
 
 ### Dependencies ###
 
 from PIL import Image, ImageOps
 
-### Local imports ###
-
-from tools.path import (
-    PATH_BACKGROUNDS,
-    PATH_ROOMS_DICT,
-    PATH_SPORTS_COMPLEX_DICT,
-    PATH_THUMBNAILS,
-    get_background_path
-)
-
 #################
 ### Constants ###
 #################
 
+RESOURCES_FOLDER = Path(__file__).resolve().parents[1] / "resources"
+BACKGROUNDS_FOLDER = RESOURCES_FOLDER / "images" / "backgrounds"
+THUMBNAILS_FOLDER = RESOURCES_FOLDER / "images" / "thumbnails"
 SIZE_THUMBNAIL = 200
 
 #################
@@ -42,7 +32,14 @@ SIZE_THUMBNAIL = 200
 #################
 
 
-def create_thumbnail(path: str) -> Image.Image:
+def load_ids(name: str) -> list[str]:
+    """
+    Get the keys of a file of the resources.
+    """
+    return list(json.loads((RESOURCES_FOLDER / name).read_text(encoding="utf-8")))
+
+
+def create_thumbnail(path: Path) -> Image.Image:
     """
     Crop the center of an image in a small square.
     """
@@ -50,17 +47,16 @@ def create_thumbnail(path: str) -> Image.Image:
         return ImageOps.fit(image.convert("RGB"), (SIZE_THUMBNAIL, SIZE_THUMBNAIL))
 
 
-def get_images() -> dict[str, str]:
+def get_images() -> dict[str, Path]:
     """
     Get the path of the complete image of each thumbnail.
     """
-    with open(PATH_ROOMS_DICT, encoding="utf-8") as file:
-        images = {room_id: get_background_path(room_id) for room_id in json.load(file)}
-    with open(PATH_SPORTS_COMPLEX_DICT, encoding="utf-8") as file:
-        levels = list(json.load(file))
-    for level in levels:
-        images[f"sport_complex_{level}"] = PATH_BACKGROUNDS + f"sport_complex_{level}.jpg"
-    return images
+    names = load_ids("rooms.json") + [
+        f"sport_complex_{level}" for level in load_ids("sports_complex.json")]
+    # The stadium is displayed for the rooms without any image
+    return {
+        name: next(BACKGROUNDS_FOLDER.glob(f"{name}.*"), BACKGROUNDS_FOLDER / "stadium.jpg")
+        for name in names}
 
 
 #################
@@ -68,6 +64,6 @@ def get_images() -> dict[str, str]:
 #################
 
 if __name__ == "__main__":
-    os.makedirs(PATH_THUMBNAILS, exist_ok=True)
+    THUMBNAILS_FOLDER.mkdir(exist_ok=True)
     for name, path in get_images().items():
-        create_thumbnail(path=path).save(PATH_THUMBNAILS + name + ".jpg", quality=88)
+        create_thumbnail(path=path).save(THUMBNAILS_FOLDER / f"{name}.jpg", quality=88)

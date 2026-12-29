@@ -20,7 +20,7 @@ import type { Game } from '../engine/game';
 import { getPotentialText } from '../engine/labels';
 import { AthletesOrder, MIN_ATHLETES_TO_SORT, sortAthletes } from '../engine/sorting';
 import { TEXT } from '../i18n/text';
-import { COLORS, FONT_SIZES, RADIUS, SIZES, useUnit } from '../theme';
+import { COLORS, FONT_SIZES, LINES, RADIUS, SIZES, useUnit } from '../theme';
 
 export const TEAM_TABS: TabId[] = ['team', 'recruit', 'activities_menu'];
 const NUMBER_COLUMNS = 3;
@@ -57,8 +57,9 @@ function AthleteTile({ athlete, size }: { athlete: Athlete; size: number }) {
       }}
       pressedStyle={{ backgroundColor: COLORS.bluePressed }}>
       <Label size={FONT_SIZES.small} lines={1} align="center">{athlete.firstName}</Label>
+      <View style={{ alignSelf: 'stretch', height: LINES.thin * unit, backgroundColor: COLORS.border }} />
       <AthletePortrait
-        athlete={athlete} size={0.66 * size} hasBadge hasHurtIcon
+        athlete={athlete} size={0.6 * size} hasBadge hasHurtIcon
         onPress={() => goToAthlete(athlete)}
       />
     </Touchable>

@@ -72,6 +72,10 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// The version is only written in package.json
+def appVersion = new groovy.json.JsonSlurper().parse(file("../../package.json")).version
+def versionNumbers = appVersion.tokenize(".").collect { it.toInteger() }
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -79,11 +83,13 @@ android {
 
     namespace "com.lupadevstudio.olympesmedalsquest"
     defaultConfig {
-        applicationId "com.lupadevstudio.olympesmedalsquest"
+        // Same id as the first version of the game, whose saves are kept during the update
+        applicationId "lupadevstudio.com.olympes_medals_quest"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Higher than the codes of the first version of the game
+        versionCode 200000000 + versionNumbers[0] * 10000 + versionNumbers[1] * 100 + versionNumbers[2]
+        versionName appVersion
     }
     signingConfigs {
         debug {
@@ -92,15 +98,23 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // These values are written in ~/.gradle/gradle.properties, never in this repository
+        if (project.hasProperty("OLYMPE_STORE_FILE")) {
+            release {
+                storeFile file(OLYMPE_STORE_FILE)
+                storePassword OLYMPE_STORE_PASSWORD
+                keyAlias OLYMPE_KEY_ALIAS
+                keyPassword OLYMPE_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // The test key is not accepted by the Play Store
+            signingConfig signingConfigs.findByName("release") ?: signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }

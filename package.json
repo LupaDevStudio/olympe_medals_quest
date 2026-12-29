@@ -6,9 +6,10 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
-    "lint": "eslint .",
+    "lint": "eslint . && tsc --noEmit",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "version": "node scripts/set_ios_version.js"
   },
   "dependencies": {
     "@dr.pogodin/react-native-fs": "^2.42.0",
@@ -31,6 +32,7 @@
     "@react-native/metro-config": "0.89.1",
     "@react-native/typescript-config": "0.89.1",
     "@types/jest": "^29.5.13",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-test-renderer": "^19.1.0",
     "eslint": "^8.19.0",
