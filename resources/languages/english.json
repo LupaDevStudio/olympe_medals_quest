@@ -1200,7 +1200,7 @@
         },
         "enemy_beaten": {
             "name": "Take that, cousin!",
-            "description": "Finish ahead of an athlete from Hesperia on a podium of the FIGHT."
+            "description": "Finish ahead of an athlete from Hesperia on the podium of an official FIGHT sport."
         },
         "fourth_place": {
             "name": "So close",

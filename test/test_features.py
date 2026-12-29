@@ -1708,18 +1708,23 @@ class TestPlannings(unittest.TestCase):
         self.check_unlocked(game, "medals_athlete", lambda: win([
             (sports[0], "gold", edition) for edition in range(5)], athlete_id="a"))
 
-        # The enemy must be below our athlete, on the podium
-        def count(nationalities: list[str]) -> None:
+        # The enemy must be below our athlete, on the podium of an official sport
+        sports_categories = {sport.category: sport_id for sport_id, sport in SPORTS.items()}
+
+        def count(nationalities: list[str], category: int = 3) -> None:
             game.get_athlete_from_id = lambda athlete_id: mock.Mock(nationality=athlete_id)
-            count_special_results(GAME=game, ranking=nationalities)
+            count_special_results(
+                GAME=game, sport_id=sports_categories[category], ranking=nationalities)
             del game.get_athlete_from_id
 
         count(["hesperia", COUNTRY_NAME, "x", "y", COUNTRY_NAME])
         count([COUNTRY_NAME, "x", "y", "hesperia"])
+        for category in (1, 2):
+            count(["x", COUNTRY_NAME, "hesperia", "y"], category=category)
         self.check_unlocked(
             game, "enemy_beaten", lambda: count(["x", COUNTRY_NAME, "hesperia", "y"]))
         self.check_unlocked(
-            game, "fourth_place", lambda: count(["x", "y", "z", COUNTRY_NAME]))
+            game, "fourth_place", lambda: count(["x", "y", "z", COUNTRY_NAME], category=1))
 
     def test_achievements_of_the_competitions(self):
         game, _, activity = self.prepare_competition()

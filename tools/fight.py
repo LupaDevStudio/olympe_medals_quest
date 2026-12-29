@@ -579,7 +579,7 @@ def simulate_fight(GAME: Game) -> None:
 ### Results ###
 
 
-def count_special_results(GAME: Game, ranking: list[str]) -> None:
+def count_special_results(GAME: Game, sport_id: str, ranking: list[str]) -> None:
     """
     Count the results rewarded by an achievement, that the medals do not tell.
 
@@ -587,16 +587,19 @@ def count_special_results(GAME: Game, ranking: list[str]) -> None:
     ----------
     GAME : Game
         Current game.
+    sport_id : str
+        Id of the sport of the event.
     ranking : list[str]
-        Ids of the athletes of an event, sorted by position.
+        Ids of the athletes of the event, sorted by position.
     """
     nationalities = [
         GAME.get_athlete_from_id(athlete_id=athlete_id).nationality for athlete_id in ranking]
     number_medals = len(TYPES_MEDALS)
     if nationalities[number_medals:number_medals + 1] == [COUNTRY_NAME]:
         GAME.increase_counter("fourth_places")
+    # The enemy only cares about the official sports
     podium = nationalities[:number_medals]
-    if COUNTRY_NAME in podium and COUNTRY_ENEMY in podium[podium.index(COUNTRY_NAME):]:
+    if SPORTS[sport_id].category == 3 and COUNTRY_NAME in podium and COUNTRY_ENEMY in podium[podium.index(COUNTRY_NAME):]:
         GAME.increase_counter("enemy_beaten")
 
 
@@ -633,7 +636,7 @@ def finish_fight(GAME: Game) -> None:
                 GAME.money += list_rewards[-1]
                 athlete.add_reputation(
                     REPUTATION_FIGHT[category] * RATIO_REPUTATION_POSITION[position])
-        count_special_results(GAME=GAME, ranking=list_ids)
+        count_special_results(GAME=GAME, sport_id=sport_id, ranking=list_ids)
         update_champions(GAME=GAME, sport_id=sport_id, ranking=list_ids)
 
     for athlete in set_participants:

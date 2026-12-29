@@ -1200,7 +1200,7 @@
         },
         "enemy_beaten": {
             "name": "Prends ça, cousin !",
-            "description": "Devancer un athlète d'Hesperia sur un podium du FIGHT."
+            "description": "Devancer un athlète d'Hesperia sur le podium d'un sport officiel du FIGHT."
         },
         "fourth_place": {
             "name": "Au pied du podium",
