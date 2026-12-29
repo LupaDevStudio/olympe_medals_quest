@@ -114,7 +114,8 @@ function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
   return (
     <Pill
       text={isTooHard ? `${text}\n${TEXT.data.schedule.too_hard}` : text}
-      color={isTooHard ? COLORS.expense : undefined} width={width} height={height}
+      color={isTooHard ? COLORS.expense : undefined} maxLines={isTooHard ? 3 : undefined}
+      width={width} height={height}
     />
   );
 }
