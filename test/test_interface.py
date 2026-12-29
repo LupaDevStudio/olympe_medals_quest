@@ -61,6 +61,7 @@ from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
+from tools.dilemmas import check_dilemma_conditions
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
 from tools.graphics import COLORS, DIALOG_SIZES
 from tools.olympe import (
@@ -308,6 +309,23 @@ class TestTexts(unittest.TestCase):
                 with mock.patch("screens.recruit.IconOption"):
                     RecruitScreen.update_filters(screen)
                 self.assertEqual(screen.can_sort, number_athletes >= 2)
+
+    def test_place_of_the_prodigy(self):
+        game = prepare_game(number_athletes=4, year=9)
+        for number_athletes, dilemma_id, is_reserved in (
+                (4, "talent_scout", True), (3, "talent_scout", False), (4, "simon_leak", False),
+                (4, None, False)):
+            with self.subTest(number_athletes=number_athletes, dilemma_id=dilemma_id):
+                game.team = game.team[:1] * number_athletes
+                game.dilemma = {} if dilemma_id is None else {"id": dilemma_id, "athlete_id": ""}
+                self.assertEqual(game.max_athletes, 5)
+                screen = mock.Mock(GAME=game)
+                RecruitScreen.ask_recruit_athlete(screen, athlete=game.team[0])
+                self.assertEqual(screen.create_message_popup.called, is_reserved)
+                self.assertEqual(screen.create_yes_no_popup.called, not is_reserved)
+        # This decision never occurs when the team is already full
+        game.team = game.team[:1] * 5
+        self.assertFalse(check_dilemma_conditions(GAME=game, dilemma_id="talent_scout"))
 
     def test_rooms_already_bought_are_displayed(self):
         game = prepare_game(year=8)

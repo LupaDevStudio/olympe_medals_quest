@@ -137,6 +137,17 @@ def begin_dilemma(GAME: Game, dilemma_id: str) -> None:
     GAME.dilemma = {"id": dilemma_id, "athlete_id": athlete_id}
 
 
+def is_last_place_reserved(GAME: Game) -> bool:
+    """
+    Check whether the last place of the team may be taken by a decision still waiting.
+    """
+    if GAME.dilemma == {}:
+        return False
+    conditions = DILEMMAS_DICT[GAME.dilemma["id"]]["conditions"]
+    return conditions.get("place_in_team", False) and \
+        GAME.number_athletes + 1 >= GAME.max_athletes
+
+
 def get_dilemma_athlete(GAME: Game) -> Athlete | None:
     return GAME.get_athlete_from_id(athlete_id=GAME.dilemma["athlete_id"])
 

@@ -1115,6 +1115,10 @@
             "title": "Empty team",
             "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
         },
+        "last_place": {
+            "title": "Last place",
+            "text": "@ would like to see you. Go and talk to them before giving away the last place in the team."
+        },
         "waiting_character": {
             "title": "Someone is waiting for you",
             "text": "@ wants to see you. Go and talk to them before dealing with the schedules."

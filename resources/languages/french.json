@@ -1115,6 +1115,10 @@
             "title": "Équipe vide",
             "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
         },
+        "last_place": {
+            "title": "Dernière place",
+            "text": "@ souhaite vous voir. Allez lui parler avant de donner la dernière place de l'équipe."
+        },
         "waiting_character": {
             "title": "Quelqu'un vous attend",
             "text": "@ souhaite vous voir. Allez lui parler avant de vous occuper des plannings."
