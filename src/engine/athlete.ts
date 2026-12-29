@@ -139,23 +139,23 @@ export class Athlete {
     return activities[0].allTrimester ? [activities[0]] : activities;
   }
 
-  changeActivity(position: number, activityId: string): void {
+  /** The default planning replaces an activity that lasted all the trimester. */
+  changeActivity(
+    position: number, activityId: string, defaultPlanning = this.generateDefaultPlanning(),
+  ): void {
     if (ACTIVITIES[activityId].allTrimester) {
       this.currentPlanning = Array(ACTIVITIES_PER_TRIMESTER).fill(activityId);
       return;
     }
-    // Replace the activity that lasted all the trimester
-    const planning = ACTIVITIES[this.currentPlanning[0]].allTrimester
-      ? this.generateDefaultPlanning() : [...this.currentPlanning];
+    const planning = [...ACTIVITIES[this.currentPlanning[0]].allTrimester
+      ? defaultPlanning : this.currentPlanning];
     planning[position] = activityId;
     this.currentPlanning = planning;
   }
 
-  /** Replace the planning if some of its activities can not be performed anymore. */
-  cleanPlanning(): void {
-    if (this.currentPlanning.some(id => !ACTIVITIES[id].canBePerformed(this))) {
-      this.currentPlanning = this.generateDefaultPlanning();
-    }
+  /** Whether all the activities of the planning can still be performed. */
+  canFollowPlanning(): boolean {
+    return this.currentPlanning.every(id => ACTIVITIES[id].canBePerformed(this));
   }
 
   /** Virtual state of the athlete at the end of the trimester. */

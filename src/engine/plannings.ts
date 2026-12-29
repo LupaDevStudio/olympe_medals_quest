@@ -121,6 +121,16 @@ export function getPlanningFromTemplate(
   return planning.every(id => availableIds.includes(id)) ? planning : null;
 }
 
+/**
+ * Planning of an athlete who does not have any, for instance after a competition.
+ *
+ * The trainings have the most suitable level among the ones that the team can afford.
+ */
+export function getDefaultPlanning(game: Game, athlete: Athlete): string[] {
+  const planning = athlete.isHurt ? null : getPlanningFromTemplate(game, athlete, 'sport');
+  return planning ?? athlete.generateDefaultPlanning();
+}
+
 /** Give a planning to several athletes, and get the number of athletes who can follow it. */
 export function applyTemplate(game: Game, athletes: Athlete[], template: Template): number {
   let numberAthletes = 0;

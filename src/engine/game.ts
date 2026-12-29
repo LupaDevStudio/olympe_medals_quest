@@ -16,6 +16,7 @@ import { ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS } from './data
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
 } from './math';
+import { getDefaultPlanning } from './plannings';
 import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
@@ -884,13 +885,15 @@ export class Game {
   cleanPlannings(): void {
     const competitions = new Set<string>();
     for (const athlete of this.team) {
-      athlete.cleanPlanning();
+      if (!athlete.canFollowPlanning()) {
+        athlete.currentPlanning = getDefaultPlanning(this, athlete);
+      }
       const [activityId] = athlete.currentPlanning;
       if (ACTIVITIES[activityId].category !== 'competition') {
         continue;
       }
       if (competitions.has(activityId) || !this.isCompetitionSeason()) {
-        athlete.currentPlanning = athlete.generateDefaultPlanning();
+        athlete.currentPlanning = getDefaultPlanning(this, athlete);
       } else {
         competitions.add(activityId);
       }

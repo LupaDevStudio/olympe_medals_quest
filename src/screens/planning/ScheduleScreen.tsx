@@ -21,7 +21,7 @@ import type { Game } from '../../engine/game';
 import { getActivityText, getInjuryLabel, getReputationLabel } from '../../engine/labels';
 import { modulo, sum } from '../../engine/math';
 import {
-  areTemplatesFull, canSaveTemplate, MAX_PLANNING_TEMPLATES, saveTemplate,
+  areTemplatesFull, canSaveTemplate, getDefaultPlanning, MAX_PLANNING_TEMPLATES, saveTemplate,
 } from '../../engine/plannings';
 import { getTrainingProblem } from '../../engine/trainings';
 import { TEXT } from '../../i18n/text';
@@ -136,7 +136,8 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
     ROUTER.updateParams({ athlete: team[modulo(team.indexOf(athlete) + offset, team.length)] });
   };
   const changeActivity = (positions: number[], activityId: string) => {
-    positions.forEach(position => athlete.changeActivity(position, activityId));
+    const defaultPlanning = getDefaultPlanning(game, athlete);
+    positions.forEach(position => athlete.changeActivity(position, activityId, defaultPlanning));
     SESSION.save();
   };
 
