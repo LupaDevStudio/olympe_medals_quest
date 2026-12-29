@@ -485,6 +485,12 @@ ICONS: dict[str, list[tuple]] = {
         (SECOND, fill("M33 58 H67 L78 77 Q82 85 74 85 H26 Q18 85 22 77Z")),
         (MAIN, disc(42, 74, 6) + disc(59, 67, 4.5), 2.5)
     ],
+    "achievements/cooking_contest": [
+        (MAIN, disc(27, 36, 19) + disc(73, 36, 19) + disc(50, 27, 21) +
+         fill("M24 34 H76 V64 H24Z", 3)),
+        (CUT, line("M40 46 V60 M60 46 V60", 6)),
+        (SECOND, fill("M24 73 H76 V88 Q76 92 72 92 H28 Q24 92 24 88Z", 3))
+    ],
     "achievements/olympe_ending": [
         (MAIN, fill("M50 88 C20 66 8 50 8 33 C8 19 18 10 30 10 C39 10 46 15 50 23 C54 15 61 10 70 10 "
                     "C82 10 92 19 92 33 C92 50 80 66 50 88Z", 4)),

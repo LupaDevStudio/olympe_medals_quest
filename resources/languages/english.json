@@ -1250,6 +1250,10 @@
             "name": "Bad cocktail",
             "description": "Taste Diana's failed potion."
         },
+        "cooking_contest": {
+            "name": "Hold the raisins",
+            "description": "Let Theresa win the gratin contest."
+        },
         "icarus": {
             "name": "Eternal intern",
             "description": "Meet Icarus in his five jobs."

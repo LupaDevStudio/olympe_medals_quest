@@ -1864,7 +1864,7 @@ class TestPlannings(unittest.TestCase):
 
         game.money = 10**6
         with mock.patch("tools.olympe.USER_DATA", mock.Mock(
-                achievements=[], new_achievements=[])) as user_data:
+                achievements=[], new_achievements=[], seen_dialogs=[])) as user_data:
             update_achievements(GAME=game)
             self.assertIn("money", user_data.new_achievements)
             self.assertEqual(user_data.new_achievements, user_data.achievements)
@@ -1884,6 +1884,22 @@ class TestPlannings(unittest.TestCase):
             self.assertIn(dialog_id, DIALOGS_DICT["french"])
             self.check_unlocked(
                 game, achievement_id, partial(game.seen_dialogs.append, dialog_id))
+
+    def test_achievement_of_the_cooking_contest(self):
+        game = prepare_game(year=8)
+        dilemma_id = "theresa_competition"
+        choice = next(
+            index for index, choice in enumerate(DILEMMAS_DICT[dilemma_id]["choices"])
+            if "probability" in choice)
+        user_data = mock.Mock(achievements=[], new_achievements=[], seen_dialogs=[])
+        with mock.patch("tools.olympe.USER_DATA", user_data), \
+                mock.patch("tools.dilemmas.USER_DATA", user_data):
+            # Theresa can lose, and tries again a few years later
+            for value, is_unlocked in ((0.99, False), (0, True)):
+                begin_dilemma(GAME=game, dilemma_id=dilemma_id)
+                with mock.patch("tools.dilemmas.rd.random", return_value=value):
+                    solve_dilemma(GAME=game, choice_index=choice)
+                self.assertEqual("cooking_contest" in user_data.new_achievements, is_unlocked)
 
     def test_levels_of_the_activities_are_grouped(self):
         self.addCleanup(TEXT.change_language, TEXT.language)

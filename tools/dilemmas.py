@@ -29,7 +29,8 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     check_event_conditions,
-    generate_athlete
+    generate_athlete,
+    update_achievements
 )
 from tools.path import (
     PATH_DILEMMAS
@@ -369,5 +370,6 @@ def solve_dilemma(GAME: Game, choice_index: int) -> tuple[str, str]:
 
     GAME.dilemmas_dates[dilemma_id] = GAME.date
     GAME.dilemma = {}
+    update_achievements(GAME=GAME)
     USER_DATA.save_changes()
     return dialog_code, effects_text

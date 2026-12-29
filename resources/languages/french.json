@@ -1250,6 +1250,10 @@
             "name": "Mauvais cocktail",
             "description": "Goûter la potion ratée de Diane."
         },
+        "cooking_contest": {
+            "name": "Sans raisins secs",
+            "description": "Laisser Thérèse gagner le concours de gratin."
+        },
         "icarus": {
             "name": "Stagiaire à vie",
             "description": "Croiser Icare dans ses cinq métiers."
