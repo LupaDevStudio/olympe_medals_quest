@@ -1474,6 +1474,31 @@ class Athlete():
         self.reputation = clamp(
             self.reputation + reputation, max_value=MAX_REPUTATION)
 
+    def get_virtual_reputation(self, list_activities: list[str]) -> float:
+        """
+        Compute the reputation of the athlete after some activities, without the results of the
+        competitions.
+
+        Parameters
+        ----------
+        list_activities : list[str]
+            Ids of the activities, in the order of the planning.
+
+        Returns
+        -------
+        float
+            Reputation expected.
+        """
+        initial_reputation = self.reputation
+        for index, activity_id in enumerate(list_activities):
+            activity: Activity = ACTIVITIES[activity_id]
+            # An activity lasting all the trimester is performed only once
+            if activity.all_trimester and activity_id in list_activities[:index]:
+                continue
+            self.add_reputation(activity.get_gain_reputation(athlete=self))
+        final_reputation, self.reputation = self.reputation, initial_reputation
+        return final_reputation
+
     def get_main_sport(self, list_sports: list[str]) -> str:
         """
         Get the best sport of the athlete, among those of a list if possible.

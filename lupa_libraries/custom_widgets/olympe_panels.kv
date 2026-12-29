@@ -276,6 +276,8 @@
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
         color: (*COLORS.white[:3], 0.3 if root.disable_button else 1)
 
+#:set OPTION_HEIGHT 32
+
 <SegmentedControl>:
     orientation: "horizontal"
     size_hint: (1, None)
@@ -296,6 +298,10 @@
         Line:
             rounded_rectangle: (*self.pos, *self.size, RADIUS*self.font_ratio)
             width: LARGE_LINE_WIDTH
+
+<OptionsGrid>:
+    orientation: "vertical"
+    height: (OPTION_HEIGHT*self.number_rows + 3*(self.number_rows + 1))*self.font_ratio
 
 <SegmentOption>:
     font_name: PATH_TITLE_FONT

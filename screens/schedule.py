@@ -40,10 +40,10 @@ from tools.data_structures import (
     ACTIVITIES
 )
 from tools.olympe import (
-    group_activities,
     get_activity_name_or_description,
     get_fatigue_and_injury_labels,
-    get_list_full_activity_ids
+    get_list_full_activity_ids,
+    get_reputation_label
 )
 from tools.plannings import (
     can_save_template,
@@ -54,11 +54,8 @@ from tools.plannings import (
 ### Constants ###
 #################
 
-# Height of the popup to choose an activity, and space added for the competitions
-PLANNING_POPUP_HEIGHT = 420
-COMPETITION_TEXT_HEIGHT = 60
-# Buttons to choose the level of the activity
-LEVEL_HEIGHT = 48
+# Height of the popup to choose an activity
+PLANNING_POPUP_HEIGHT = 540
 
 #################
 ### Functions ###
@@ -97,12 +94,14 @@ class ScheduleScreen(OlympeScreen):
     change_text = StringProperty()
     fatigue_label = StringProperty()
     injury_label = StringProperty()
+    reputation_label = StringProperty()
     activities_ids_list = ListProperty([])
     list_months = ListProperty(["", "", ""])
 
     fatigue_unlocked = BooleanProperty(False)
     templates_unlocked = BooleanProperty(False)
     injury_risk_unlocked = BooleanProperty(False)
+    reputation_unlocked = BooleanProperty(False)
 
     def reload_kwargs(self, dict_kwargs):
         self.athlete = dict_kwargs["athlete"]
@@ -131,6 +130,9 @@ class ScheduleScreen(OlympeScreen):
             injury_risk=virtual_state["injury_risk"])
         self.fatigue_label = split_label(fatigue_label)
         self.injury_label = split_label(injury_label)
+        self.reputation_label = split_label(get_reputation_label(
+            self.athlete.reputation,
+            self.athlete.get_virtual_reputation(list_activities=self.athlete.current_planning)))
 
         ### Stats ###
 
@@ -147,6 +149,7 @@ class ScheduleScreen(OlympeScreen):
 
         self.fatigue_unlocked = "fatigue" in self.GAME.unlocked_modes
         self.injury_risk_unlocked = "injury" in self.GAME.unlocked_modes
+        self.reputation_unlocked = "reputation" in self.GAME.unlocked_modes
 
         self.bind(activities_ids_list=self.update_activities_label)
         self.activities_ids_list = list(self.athlete.current_planning)
@@ -220,30 +223,23 @@ class ScheduleScreen(OlympeScreen):
             if any(ACTIVITIES[activity_id].category == category
                    for activity_id in list_full_ids_activities)]
 
-        # The effects of a competition also describe the rivals
-        height = PLANNING_POPUP_HEIGHT * self.font_ratio
-        if "competition" in list_categories:
-            height += COMPETITION_TEXT_HEIGHT * self.font_ratio
-        if any(len(group["options"]) > 1 for group in group_activities(list_full_ids_activities)):
-            height += LEVEL_HEIGHT * self.font_ratio
         month = TEXT.get_months(trimester=self.GAME.trimester)[number_activity]
 
         popup = OlympePlanificationPopup(
             title=f"{self.athlete.first_name} - {month}",
             popup_size_hint=(
-                SCROLLVIEW_WIDTH, min(height / Window.height, MAX_POPUP_HEIGHT)),
+                SCROLLVIEW_WIDTH, min(
+                    PLANNING_POPUP_HEIGHT * self.font_ratio / Window.height,
+                    MAX_POPUP_HEIGHT)),
             GAME=self.GAME,
             athlete=self.athlete,
-            category_title=TEXT.schedule["category"],
-            activity_title=TEXT.schedule["activity"],
             font_ratio=self.font_ratio,
             confirm_function=self.change_activity,
             number_activity=number_activity,
-            code_values_category=list_categories,
-            code_default_category=current_activity.category,
+            list_categories=list_categories,
+            selected_category=current_activity.category,
             all_unlocked_activities=list_full_ids_activities,
-            code_default_activity=current_activity_id,
-            create_message_popup_function=self.create_message_popup
+            selected_activity=current_activity_id
         )
         popup.open()
 

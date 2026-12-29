@@ -135,6 +135,8 @@ from tools.olympe import (
     get_activity_name_or_description,
     get_achievements_progress,
     get_unlocked_achievements,
+    get_default_group,
+    get_default_option,
     group_activities,
     get_rewards_text,
     launch_new_phase,
@@ -1356,7 +1358,7 @@ class TestPlannings(unittest.TestCase):
             TEXT.change_language(language)
             game.win_competition(activity_id=activity.id)
             text = get_competition_text(GAME=game, activity_id=activity.id, athlete=athlete)
-            self.assertEqual(len(text.split("\n")), 3)
+            self.assertEqual(len(text.split("\n")), 4)
             self.assertNotIn("[", text)
 
     def test_budget_of_the_beginning_follows_the_story(self):
@@ -1911,12 +1913,71 @@ class TestPlannings(unittest.TestCase):
             self.assertEqual(
                 [text for _, text in groups["competition"][0]["options"]],
                 [TEXT.competitions["types"][name] for name in ("national", "world")])
+            # A second skill is an option of the first one
+            self.assertEqual([group["name"] for group in groups["stats"]], [TEXT.stats["strength"]])
+            self.assertEqual(
+                [text for _, text in groups["stats"][0]["options"]],
+                [get_name("stats_strength_2").split(" - ")[1], f"+ {TEXT.stats['speed']}"])
             # The level stays in the name when there is not any choice
             self.assertEqual(
-                [group["name"] for group in groups["stats"]],
-                [get_name("stats_strength_2"), get_name("stats_strength_speed")])
+                group_activities(["stats_strength_2"])[0]["name"], get_name("stats_strength_2"))
+            sport_ids = [group["sport_id"] for groups in groups.values() for group in groups]
+            self.assertEqual(sport_ids.count(sport_id), 2)
             self.assertEqual(len(groups["job"]), 2)
             self.assertEqual(groups["break"][0]["name"], get_name("vacation"))
+
+    def test_default_activity_of_each_category(self):
+        game = prepare_game()
+        athlete = game.team[0]
+        sport_id = next(
+            sport_id for sport_id, sport in SPORTS.items()
+            if sport.category == 1 and len(sport.stats) == 1 and "strength" not in sport.stats)
+        other_sport = next(
+            other_id for other_id, sport in SPORTS.items()
+            if sport.category == 1 and other_id != sport_id)
+        game.sports_unlocking_progress = {sport_id: 1, other_sport: 1}
+        athlete.sports = {
+            other_sport: {"points": 5, "learning_rate": 1},
+            sport_id: {"points": 45, "learning_rate": 1}}
+        stat = SPORTS[sport_id].stats[0]
+
+        def get_default(list_ids: list[str]) -> str:
+            group = get_default_group(
+                GAME=game, athlete=athlete, list_groups=group_activities(list_ids))
+            return get_default_option(
+                athlete=athlete, group=group, activity_pos_in_planning=0)
+
+        trainings = [
+            f"sports_1_{key}_training_{level}"
+            for key in (other_sport, sport_id) for level in range(1, 5)]
+        stats = [f"stats_{key}_{level}" for key in ("strength", stat) for level in range(1, 5)]
+        # The main sport and its skill, with the highest level which is useful
+        for points, level in ((5, 1), (25, 2), (45, 3), (65, 4), (MAX_XP, 4)):
+            athlete.sports[sport_id]["points"] = max(points, 6)
+            athlete.stats[stat]["points"] = points
+            with self.subTest(points=points):
+                self.assertEqual(
+                    get_default(trainings), f"sports_1_{sport_id}_training_{level}")
+                self.assertEqual(get_default(stats), f"stats_{stat}_{level}")
+        self.assertEqual(
+            get_default(["vacation", "cryotherapy_1", "cryotherapy_2"]), "vacation")
+
+    def test_reputation_expected_after_the_planning(self):
+        game = prepare_game()
+        athlete = game.team[0]
+        athlete.trait, athlete.reputation = "", 100
+        self.assertEqual(athlete.get_virtual_reputation(["vacation"] * 3), 100)
+        after_one = athlete.get_virtual_reputation(["interview"])
+        after_three = athlete.get_virtual_reputation(["interview"] * 3)
+        self.assertGreater(after_one, 100)
+        # The more the athlete is famous, the less an interview is useful
+        self.assertLess(after_three - 100, 3 * (after_one - 100))
+        self.assertEqual(athlete.reputation, 100)
+        athlete.current_planning = ["interview"] * 3
+        text = get_activity_effects_text(
+            GAME=game, athlete=athlete, activity=ACTIVITIES["interview"],
+            activity_pos_in_planning=2)
+        self.assertIn(f"-> {round(after_three)}", text)
 
     def test_report_mentions_the_athletes_who_recover(self):
         for health_type, treatment in (("illness", "convalescence_2"), ("injury", "reeducation_2")):

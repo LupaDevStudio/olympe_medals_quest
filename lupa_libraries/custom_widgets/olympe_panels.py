@@ -44,6 +44,14 @@ from tools.path import (
 )
 from tools.sounds import play_effect
 
+#################
+### Constants ###
+#################
+
+# Grid of options: maximal number of columns, and of characters in each row
+MAX_COLUMNS_OPTIONS = 5
+MAX_CHARACTERS_ROW = 55
+
 ###############
 ### Classes ###
 ###############
@@ -262,6 +270,45 @@ class SegmentedControl(BoxLayout):
         if option_id != self.selected_id:
             self.selected_id = option_id
             self.select_function(option_id)
+
+
+class OptionsGrid(SegmentedControl):
+    """
+    Segmented control with several rows, for a long list of options.
+    """
+
+    font_size_buttons = NumericProperty(FONTS_SIZES.small_label)
+    number_rows = NumericProperty(0)
+
+    def get_number_columns(self) -> int:
+        """
+        Get the highest number of columns for which all the texts are readable.
+        """
+        longest_text = max(len(text) for _, text in self.options)
+        return max(1, min(
+            MAX_COLUMNS_OPTIONS, len(self.options), MAX_CHARACTERS_ROW // (longest_text + 2)))
+
+    def build(self, *args) -> None:
+        self.clear_widgets()
+        self.number_rows = 0
+        if not self.options:
+            return
+        number_columns = self.get_number_columns()
+        for index in range(0, len(self.options), number_columns):
+            row = BoxLayout(spacing=self.spacing)
+            options = self.options[index:index + number_columns]
+            for option_id, text in options:
+                row.add_widget(SegmentOption(
+                    text=text,
+                    font_ratio=self.font_ratio,
+                    option_font_size=self.font_size_buttons,
+                    is_selected=option_id == self.selected_id,
+                    release_function=partial(self.select, option_id)))
+            # The options of the last row keep the same width
+            for _ in range(number_columns - len(options)):
+                row.add_widget(Widget())
+            self.add_widget(row)
+            self.number_rows += 1
 
 ### Navigation ###
 

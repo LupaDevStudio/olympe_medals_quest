@@ -38,6 +38,8 @@ from tools.data_structures import (
     Sport,
     LearnSportActivity,
     SecretActivity,
+    SportsActivity,
+    StatsActivity,
     TribuneActivity,
     ACTIVITIES,
     COUNTRIES_STRENGTH,
@@ -219,6 +221,17 @@ def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk:
         "€", convert_ratio_to_percentage(athlete.get_probability_injury(
             injury_risk=injury_risk, fatigue=fatigue)))
     return fatigue_label, injury_label
+
+def get_reputation_label(reputation: float, new_reputation: float) -> str:
+    """
+    Build the label showing how the reputation of an athlete will evolve.
+    """
+    # A decimal is displayed for the small variations
+    number_decimals = int(
+        round(reputation) == round(new_reputation) and reputation != new_reputation)
+    return TEXT.general["reputation_evolution"].replace(
+        "@", TEXT.format_decimal(reputation, number_decimals=number_decimals)).replace(
+        "€", TEXT.format_decimal(new_reputation, number_decimals=number_decimals))
 
 def format_money(money: int) -> str:
     """
@@ -406,6 +419,13 @@ def split_activity_name(full_activity_id: str) -> tuple[str, str]:
     if full_activity_id.startswith("competition_"):
         _, type_competition, sport_id, _ = full_activity_id.split("_")
         return TEXT.sports[sport_id]["name"], TEXT.competitions["types"][type_competition]
+    for generic_id in ("start_new_sport", "transfer_sport"):
+        if full_activity_id.startswith(f"{generic_id}_"):
+            sport_id = full_activity_id.removeprefix(f"{generic_id}_")
+            return TEXT.sports[sport_id]["name"], TEXT.schedule[generic_id]
+    activity = ACTIVITIES.get(full_activity_id)
+    if isinstance(activity, StatsActivity) and activity.second_stat is not None:
+        return TEXT.stats[activity.first_stat], f"+ {TEXT.stats[activity.second_stat]}"
     common_name, _, level = name.rpartition(" - ")
     if common_name == "" or not level.startswith(TEXT.general["short_level"]):
         return name, ""
@@ -424,7 +444,8 @@ def group_activities(list_full_ids: list[str]) -> list[dict]:
     -------
     list[dict]
         "name" of each group, and its "options" with the ids of the activities and the texts to
-        choose between them. The name is complete if there is only one option.
+        choose between them. The name is complete if there is only one option. "sport_id" is empty
+        if the group does not concern a sport.
     """
     dict_groups = {}
     for activity_id in list_full_ids:
@@ -438,8 +459,84 @@ def group_activities(list_full_ids: list[str]) -> list[dict]:
         options.sort(key=lambda option: order[option[0]])
         if len(options) == 1:
             name = get_activity_name_or_description(full_activity_id=options[0][0])
-        list_groups.append({"name": name, "options": options})
+        list_groups.append({
+            "name": name,
+            "options": options,
+            "sport_id": getattr(ACTIVITIES[options[0][0]], "sport_id", None) or ""})
     return list_groups
+
+def get_default_group(GAME: Game, athlete: Athlete, list_groups: list[dict]) -> dict:
+    """
+    Choose the most useful activity of a category for an athlete.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    athlete : Athlete
+        Athlete who would perform the activity.
+    list_groups : list[dict]
+        Groups of activities of the category.
+
+    Returns
+    -------
+    dict
+        Group of the main sport of the athlete, or of the weakest skill required by this sport. It
+        is the first one for the other categories.
+    """
+    main_sport = athlete.get_main_sport(list_sports=GAME.unlocked_sports)
+    list_stats = [] if main_sport == "" else sorted(
+        SPORTS[main_sport].stats, key=lambda stat: athlete.stats[stat]["points"])
+
+    def get_priority(group: dict) -> int:
+        activity: Activity = ACTIVITIES[group["options"][0][0]]
+        if isinstance(activity, StatsActivity):
+            return list_stats.index(activity.first_stat) \
+                if activity.first_stat in list_stats else len(list_stats)
+        return 0 if group["sport_id"] == main_sport else 1
+
+    return min(list_groups, key=get_priority)
+
+def get_default_option(athlete: Athlete, group: dict, activity_pos_in_planning: int) -> str:
+    """
+    Choose the level of an activity for an athlete.
+
+    Parameters
+    ----------
+    athlete : Athlete
+        Athlete who would perform the activity.
+    group : dict
+        Group containing the levels of the activity.
+    activity_pos_in_planning : int
+        Position of the activity in the planning.
+
+    Returns
+    -------
+    str
+        Id of the highest level, among the ones which are useful for a training. It is the first
+        option if they are not levels.
+    """
+    list_ids = [
+        activity_id for activity_id, text in group["options"]
+        if text.startswith(TEXT.general["short_level"])]
+    if list_ids == []:
+        return group["options"][0][0]
+
+    def is_useful(activity_id: str) -> bool:
+        activity: Activity = ACTIVITIES[activity_id]
+        if isinstance(activity, SportsActivity):
+            gains, skill_id = activity.get_gain_sports(
+                athlete, activity_pos_in_planning), activity.sport_id
+        elif isinstance(activity, StatsActivity):
+            gains, skill_id = activity.get_gain_stats(
+                athlete, activity_pos_in_planning), activity.first_stat
+        else:
+            return True
+        return gains.get(skill_id, 0) > 0
+
+    return next(
+        (activity_id for activity_id in reversed(list_ids) if is_useful(activity_id)),
+        list_ids[-1])
 
 def get_generic_activity_name_or_description(activity_id: str, mode: Literal["name", "description"] = "name") -> str:
     """
@@ -556,9 +653,11 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         points = round(activity.get_dict_new_sport(athlete=athlete)["points"])
         add_effect(TEXT.sports[activity.sport_id]["name"], points)
 
-    if "reputation" in GAME.unlocked_modes:
-        add_effect(
-            TEXT.schedule["reputation"], round(activity.get_gain_reputation(athlete=athlete)))
+    if "reputation" in GAME.unlocked_modes and activity.get_gain_reputation(athlete=athlete) != 0:
+        previous_activities = athlete.current_planning[:activity_pos_in_planning]
+        list_effects.append(get_reputation_label(*[
+            athlete.get_virtual_reputation(list_activities=list_activities)
+            for list_activities in (previous_activities, previous_activities + [activity.id])]))
     if "fatigue" in GAME.unlocked_modes:
         add_effect(
             TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)),

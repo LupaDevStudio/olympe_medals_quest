@@ -18,6 +18,7 @@
         "level": "Level",
         "short_level": "Lvl.",
         "fatigue_evolution": "Fatigue: @% -> €%",
+        "reputation_evolution": "Reputation: @ -> €",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
         "unlocked": "Unlocked",
@@ -183,8 +184,6 @@
         "progression": "Progress",
         "back": "Back to the planning",
         "change": "Change",
-        "category": "Category",
-        "activity": "Activity",
         "take_all_trimester": "This activity will last the whole quarter.",
         "effects_month": "Effects over 1 month",
         "effects_trimester": "Effects over the 3 months",
@@ -197,6 +196,8 @@
         "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
         "research": "Negotiation progress",
         "rivals": "Level of the rivals",
+        "start_new_sport": "Learn",
+        "transfer_sport": "Transfer",
         "three_times": "All 3 months",
         "save_template": "Save"
     },
@@ -313,6 +314,7 @@
             "continental": "Continental",
             "world": "World"
         },
+        "reputation": "Reputation: +@ if victory, -€ off the podium",
         "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",

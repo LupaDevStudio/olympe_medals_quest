@@ -79,14 +79,14 @@
                     spacing: (10*root.font_ratio, 5*root.font_ratio)
                     padding: (20*root.font_ratio, 5*root.font_ratio, 20*root.font_ratio, 5*root.font_ratio)
 
-        ### Fatigue and injury risk ###
+        ### Fatigue, injury risk and reputation ###
 
         SurroundedLabel:
             id: fatigue
             text: root.fatigue_label
             font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
-            size_hint: (0.425, None)
+            size_hint: (0.255 if root.reputation_unlocked else 0.425, None)
             pos_hint: {"x": 0.05}
             height: first_activity.height
             y: 6*MARGIN*root.font_ratio + 3*first_activity.height
@@ -96,11 +96,21 @@
             text: root.injury_label
             font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
-            size_hint: fatigue.size_hint
-            pos_hint: {"x": 0.525}
+            size_hint: (0.365 if root.reputation_unlocked else 0.425, None)
+            pos_hint: {"x": 0.3175 if root.reputation_unlocked else 0.525}
             height: fatigue.height
             y: fatigue.y
             opacity: 1 if root.injury_risk_unlocked else 0
+
+        SurroundedLabel:
+            text: root.reputation_label
+            font_size: FONTS_SIZES.small_label
+            font_ratio: root.font_ratio
+            size_hint: (0.255, None)
+            pos_hint: {"x": 0.695}
+            height: fatigue.height
+            y: fatigue.y
+            opacity: 1 if root.reputation_unlocked else 0
 
         ### Activities ###
 

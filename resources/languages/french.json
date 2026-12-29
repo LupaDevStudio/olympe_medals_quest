@@ -18,6 +18,7 @@
         "level": "Niveau",
         "short_level": "Niv.",
         "fatigue_evolution": "Fatigue : @ % -> € %",
+        "reputation_evolution": "Réputation : @ -> €",
         "injury_evolution": "Risque de blessure : @ % -> € %",
         "unlock": "Débloquer",
         "unlocked": "Débloqué",
@@ -183,8 +184,6 @@
         "progression": "Progression",
         "back": "Retour au planning",
         "change": "Modifier",
-        "category": "Catégorie",
-        "activity": "Activité",
         "take_all_trimester": "Cette activité durera l'intégralité du trimestre.",
         "effects_month": "Effets sur 1 mois",
         "effects_trimester": "Effets sur les 3 mois",
@@ -197,6 +196,8 @@
         "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
         "research": "Avancement de la négociation",
         "rivals": "Niveau des rivaux",
+        "start_new_sport": "Apprendre",
+        "transfer_sport": "Transfert",
         "three_times": "Les 3 mois",
         "save_template": "Enregistrer"
     },
@@ -313,6 +314,7 @@
             "continental": "Continentale",
             "world": "Mondiale"
         },
+        "reputation": "Réputation : +@ si victoire, -€ hors du podium",
         "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
         "favourite": "À battre : [NAME] ([COUNTRY])",
         "title": "Titre à défendre : rivaux plus forts de @ %",

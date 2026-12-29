@@ -24,6 +24,8 @@ from tools.data_structures import (
     NUMBER_RIVALS,
     RANDOM_PERFORMANCE_DEVIATION,
     RATIO_FAVOURITE,
+    REPUTATION_COMPETITION,
+    REPUTATION_LOST_DEFEAT,
     MAX_LEVEL_RIVALS_COMPETITION,
     Athlete,
     CompetitionActivity,
@@ -174,6 +176,10 @@ def get_competition_text(GAME: Game, activity_id: str, athlete: Athlete) -> str:
     title_factor = GAME.get_title_factor(activity_id=activity_id)
     if title_factor > 1:
         list_lines.append(my_text["title"].replace("@", str(round(100 * (title_factor - 1)))))
+    if "reputation" in GAME.unlocked_modes:
+        list_lines.append(my_text["reputation"].replace(
+            "@", str(REPUTATION_COMPETITION[activity.category_sport])).replace(
+            "€", str(REPUTATION_LOST_DEFEAT)))
     return "\n".join(list_lines)
 
 

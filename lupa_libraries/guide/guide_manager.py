@@ -15,7 +15,7 @@ from kivy.uix.widget import Widget
 
 ### Local imports ###
 
-from lupa_libraries.custom_widgets.olympe_popups import (
+from lupa_libraries.custom_widgets.planification_popup import (
     OlympePlanificationPopup
 )
 from lupa_libraries.custom_widgets.pressed_buttons import (
@@ -193,7 +193,7 @@ class GuideManager:
             return [], ""
 
         if isinstance(top_widget, PressedDropDown):
-            return self.get_step_dropdown(top_widget)
+            return [], ""
         if isinstance(top_widget, OlympePlanificationPopup) and top_widget._is_open:
             return self.get_step_popup(top_widget)
         if top_widget is not manager:
@@ -334,17 +334,18 @@ class GuideManager:
         Choose the category of the activity, then the activity and its duration.
         """
         guide = PLANNING_GUIDES.get(self.guide_id)
-        if guide is None or guide["category"] not in popup.code_values_category:
+        if guide is None or guide["category"] not in popup.category_buttons:
             return [], ""
-        if popup.code_default_category != guide["category"]:
-            return [popup.ids.category_spinner], f"{self.guide_id}_category"
+        if popup.selected_category != guide["category"]:
+            return [popup.category_buttons[guide["category"]]], f"{self.guide_id}_category"
         self.activity_name = self.get_activity_name(popup=popup)
-        if self.activity_name not in ("", popup.get_group()["name"]):
-            return [popup.ids.activity_spinner], "skills_activity"
+        selected_name = popup.get_group()["name"]
+        if self.activity_name not in ("", selected_name):
+            return [popup.activity_buttons[self.activity_name]], "skills_activity"
         if guide["position"] is None:
             return [popup.ids.confirm_all_button], f"{self.guide_id}_confirm"
         return [
-            popup.ids.activity_spinner, popup.ids.confirm_button
+            popup.activity_buttons[selected_name], popup.ids.confirm_button
         ], f"{self.guide_id}_confirm"
 
     def get_activity_name(self, popup: OlympePlanificationPopup) -> str:
@@ -355,28 +356,6 @@ class GuideManager:
         return next(
             (group["name"] for group in popup.activity_groups
              if guided_activity in [option[0] for option in group["options"]]), "")
-
-    def get_step_dropdown(self, dropdown: PressedDropDown) -> tuple[list[Widget], str]:
-        guide = PLANNING_GUIDES.get(self.guide_id)
-        popup = next(
-            (widget for widget in Window.children
-             if isinstance(widget, OlympePlanificationPopup)), None)
-        if guide is None or guide["category"] is None or popup is None:
-            return [], ""
-        # The ids only contain weak references
-        category_spinner = popup.ids.category_spinner.__self__
-        if dropdown.attach_to is category_spinner:
-            name = TEXT.activity_categories[guide["category"]]["name"]
-            return [
-                option for option in dropdown.container.children if option.text == name
-            ], f"{self.guide_id}_category"
-        self.activity_name = self.get_activity_name(popup=popup)
-        if self.activity_name != "":
-            return [
-                option for option in dropdown.container.children
-                if option.text == self.activity_name
-            ], "skills_activity"
-        return [dropdown], f"{self.guide_id}_confirm"
 
     def get_step_inscription(self) -> tuple[list[Widget], str]:
         sport_id = self.GAME.first_sport

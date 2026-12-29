@@ -202,6 +202,30 @@ class TestExplanation(unittest.TestCase):
             manager.get_step_planning(screen_name="planification"),
             ([ids.validate_button], "job_end"))
 
+    def test_steps_to_choose_an_activity(self):
+        manager = GuideManager()
+        athlete = prepare_game(number_athletes=1).team[0]
+        skill = get_guided_activity(guide_id="skills", athlete=athlete)
+        other_skill = next(
+            f"stats_{stat}_1" for stat in athlete.stats if f"stats_{stat}_1" != skill)
+        groups = {
+            activity_id: {"name": activity_id, "options": [(activity_id, "")]}
+            for activity_id in (skill, other_skill, "basic_job")}
+        popup = mock.Mock(
+            athlete=athlete, category_buttons={"stats": "stats", "job": "job"},
+            activity_groups=list(groups.values()), activity_buttons={
+                activity_id: activity_id for activity_id in groups})
+        confirm, confirm_all = popup.ids.confirm_button, popup.ids.confirm_all_button
+        for guide_id, category, activity_id, step in (
+                ("skills", "sports", skill, (["stats"], "skills_category")),
+                ("skills", "stats", other_skill, ([skill], "skills_activity")),
+                ("skills", "stats", skill, ([confirm_all], "skills_confirm")),
+                ("job", "job", "basic_job", (["basic_job", confirm], "job_confirm"))):
+            with self.subTest(step=step[1]):
+                manager.guide_id, popup.selected_category = guide_id, category
+                popup.get_group.return_value = groups[activity_id]
+                self.assertEqual(manager.get_step_popup(popup), step)
+
     def test_rooms_explained_in_their_menu(self):
         manager = GuideManager()
         manager.guide_id = "sports_complex"
