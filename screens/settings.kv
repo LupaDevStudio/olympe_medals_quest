@@ -11,9 +11,10 @@
         icon_mode: root.dev_mode
         icon_source: PATH_ICONS + "skip.png"
         icon_function: root.switch_to_god_mode
-        size_hint: (SCROLLVIEW_WIDTH, None)
+        size_hint: (None, None)
+        width: (root.width*SCROLLVIEW_WIDTH-MARGIN*root.font_ratio)/2
         height: root.font_ratio*(HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)
-        pos_hint: {"center_x": 0.5}
+        pos_hint: {"x": (1-SCROLLVIEW_WIDTH)/2}
         y: root.height*(0.975-TOP_BAR_HEIGHT) - self.height
         font_ratio: root.font_ratio
 
@@ -21,7 +22,8 @@
         id: language_spinner
         text: root.current_language_label
         values: root.list_languages
-        size_hint: (0.4, None)
+        size_hint: (None, None)
+        width: olympe_card_language.width - 2*MARGIN*root.font_ratio
         height: BUTTON_HEIGHT * root.font_ratio
         font_ratio: root.font_ratio
         x: olympe_card_language.x + MARGIN*root.font_ratio
@@ -164,10 +166,10 @@
         header_mode: True
         header_text: root.credits_label
         size_hint: (None, None)
-        width: (root.width*SCROLLVIEW_WIDTH-MARGIN*root.font_ratio)/2
-        height: root.font_ratio*(HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)
-        pos_hint: {"x": (1-SCROLLVIEW_WIDTH)/2}
-        y: olympe_card_configuration.y - self.height - root.font_ratio*MARGIN
+        width: olympe_card_language.width
+        height: olympe_card_language.height
+        pos_hint: {"right": 1-((1-SCROLLVIEW_WIDTH)/2)}
+        y: olympe_card_language.y
         font_ratio: root.font_ratio
 
     PressedButton:
@@ -186,19 +188,30 @@
         id: olympe_card_tutorial
         header_mode: True
         header_text: root.tutorial_label
-        size_hint: (None, None)
-        width: olympe_card_credits.width
+        size_hint: (SCROLLVIEW_WIDTH, None)
         height: olympe_card_credits.height
-        pos_hint: {"right": 1-((1-SCROLLVIEW_WIDTH)/2)}
-        y: olympe_card_credits.y
+        pos_hint: {"center_x": 0.5}
+        y: olympe_card_configuration.y - self.height - root.font_ratio*MARGIN
+        font_ratio: root.font_ratio
+
+    SegmentedControl:
+        options: root.tutorial_options
+        selected_id: root.tutorial_mode
+        select_function: root.change_tutorial_mode
+        size_hint: (None, None)
+        height: BUTTON_HEIGHT*root.font_ratio
+        width: see_tutorial_button.width
+        x: olympe_card_tutorial.x + MARGIN*root.font_ratio
+        y: see_tutorial_button.y
         font_ratio: root.font_ratio
 
     PressedButton:
+        id: see_tutorial_button
         text: root.see_tutorial_label
         size_hint: (None, None)
         height: BUTTON_HEIGHT*root.font_ratio
-        width: olympe_card_tutorial.width - 2*MARGIN*root.font_ratio
-        x: olympe_card_tutorial.x + MARGIN*root.font_ratio
+        width: (olympe_card_tutorial.width - 3*MARGIN*root.font_ratio)/2
+        x: olympe_card_tutorial.right - self.width - MARGIN*root.font_ratio
         y: olympe_card_tutorial.y + MARGIN*root.font_ratio
         font_ratio: root.font_ratio
         release_function: root.launch_tutorial
@@ -210,7 +223,7 @@
         size_hint: (1, None)
         height: LABEL_HEIGHT*root.font_ratio
         x: 0
-        y: olympe_card_credits.y - self.height - root.font_ratio*MARGIN
+        y: olympe_card_tutorial.y - self.height - root.font_ratio*MARGIN
         font_name: PATH_TEXT_FONT
         font_size: FONTS_SIZES.small_label*root.font_ratio
         color: COLORS.white

@@ -114,7 +114,7 @@ class CompetitionEventScreen(OlympeScreen):
         # Explain the tactics the first time
         if "event" not in self.GAME.counters:
             self.GAME.increase_counter("event")
-            self.open_tutorial()
+            self.GAME.pending_tutorials.append("event")
 
     def open_tutorial(self) -> None:
         tutorial = TEXT.tutorial["event"]

@@ -18,6 +18,7 @@ from kivy.properties import (
     ListProperty
 )
 from kivy.uix.image import Image
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -113,6 +114,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
     list_sports = ListProperty([])
     selected_sport_counter = NumericProperty(0)
     athlete_folded_dict = {}
+    # Only displayed once Narcisse sells his files about the rivals
+    scouting_button: Widget | None = None
     spent_coins = NumericProperty()
     spent_coins_in_current_sport = NumericProperty(0)
     left_label = StringProperty()
@@ -394,8 +397,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 "font_size": FONTS_SIZES.small_label,
                 "disable_button": not can_scout(GAME=self.GAME, sport_id=sport_id),
                 "release_function": partial(self.ask_scout, sport_id)})
-        card.add_widget(create_button_row(
-            font_ratio=self.font_ratio, list_buttons=list_buttons))
+        button_row = create_button_row(font_ratio=self.font_ratio, list_buttons=list_buttons)
+        self.scouting_button = button_row.children[0] if len(list_buttons) > 1 else None
+        card.add_widget(button_row)
         return card
 
     def create_champion_row(self, athlete: Athlete, medals: list[dict]) -> RowLayout:

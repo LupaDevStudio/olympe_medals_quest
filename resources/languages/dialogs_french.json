@@ -2661,7 +2661,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "T'inquiète, c'est normal. À plus !",
+            "text": "T'inquiète, c'est normal. Tout est dans l'menu Locaux. À plus !",
             "background": "sports_complex"
         }
     ],
@@ -4972,7 +4972,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Non, dans les prochaines années ! Mais je préfère m'effondrer en avance. Qui part à la retraite à 45 ans ? Moi, je vais travailler jusqu'à 70 ans... Sauf si Olympe me licencie avant...",
+            "text": "Non, mais à partir de 46 ans, ça peut tomber n'importe quelle année ! Je préfère m'effondrer en avance. Qui part à la retraite à 45 ans ? Moi, je vais travailler jusqu'à 70 ans... Sauf si Olympe me licencie avant...",
             "background": "sports_complex",
             "shake": "weak"
         },
@@ -5045,7 +5045,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Alors trouve une solution ! Envoie nos athlètes travailler ! Demande à Narcisse, il a toujours une idée douteuse en réserve ! Licencie les paresseux, vends mon bureau, je m'en fiche ! Mais règle-moi ça avant qu'Olympe ne s'en aperçoive !",
+            "text": "Alors trouve une solution ! Envoie nos athlètes travailler ! Demande à Narcisse, il a toujours une idée douteuse en réserve ! Licencie les paresseux, vends mon bureau, je m'en fiche ! Mais si notre dette dépasse un trimestre de salaires, ils finiront tous par nous quitter ! Règle-moi ça avant qu'Olympe ne s'en aperçoive !",
             "background": "sports_complex",
             "shake": "medium"
         }

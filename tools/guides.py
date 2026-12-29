@@ -46,8 +46,73 @@ MENU_GUIDES = {
     "sports_complex": {
         "dialog": "ariane_interviews", "date": (5, 3), "menu": "sports_complex"}
 }
-# Tutorials whose popup is useless, since the guide with the same id follows the dialog
-TUTORIALS_WITH_GUIDE = ("templates", "sports_complex")
+# Explanations displayed the first time that the user opens a screen, once their tutorials have been
+# unlocked by the story. Each step has a message and shows a part of the screen. The place is the
+# name of the screen, or the popup used to choose an activity.
+PLACE_ACTIVITY_POPUP = "activity_popup"
+EXPLANATIONS = {
+    "planning": {
+        "place": "planification", "character": "hector", "steps": {
+            "planning_months": "planning_card", "planning_budget": "budget"}},
+    "skills": {
+        "place": "schedule", "character": "hector", "steps": {
+            "skills_flames": "flames", "skills_performance": "skills"}},
+    "fatigue": {
+        "place": "schedule", "character": "hector", "steps": {
+            "fatigue_effects": "fatigue", "fatigue_rest": "fatigue"}},
+    "event": {
+        "place": "competition_event", "character": "hector", "steps": {
+            "event_rounds": "tactic_card", "event_tactics": "tactics",
+            "event_advice": "ranking"}},
+    "research": {
+        "place": "sports_menu", "character": "narcisse", "steps": {
+            "research_duration": "sports_tree", "research_single": "sports_tree"}},
+    "learn_sport": {
+        "place": PLACE_ACTIVITY_POPUP, "character": "narcisse", "steps": {
+            "learn_sport_category": "learn_sport", "learn_sport_level": "learn_sport"}},
+    "recruit": {
+        "place": "recruit", "character": "hector", "tutorials": ["recruit", "traits"], "steps": {
+            "recruit_price": "recruit_price", "recruit_sport": "recruit_portrait",
+            "recruit_trait": "recruit_information", "recruit_places": "recruit_card"}},
+    "templates": {
+        "place": "planification", "character": "simon", "steps": {
+            "templates_button": "templates_button"}},
+    "transfer": {
+        "place": "sports_menu", "character": "narcisse", "steps": {
+            "transfer_links": "sport_level_2"}},
+    "transfer_steps": {
+        "place": PLACE_ACTIVITY_POPUP, "character": "hector", "steps": {
+            "transfer_category": "transfer_sport"}},
+    "sports_complex": {
+        "place": "sports_complex", "character": "ariane", "steps": {
+            "sports_complex_room": "room_conference_room",
+            "sports_complex_extension": "room_sports_complex"}},
+    "reputation": {
+        "place": "schedule", "character": "ariane", "steps": {
+            "reputation_gain": "reputation", "reputation_effects": "reputation"}},
+    "salary": {
+        "place": "athlete", "character": "hector", "steps": {
+            "salary_raise": "salary", "salary_age": "potential"}},
+    "competitions": {
+        "place": PLACE_ACTIVITY_POPUP, "character": "hector", "steps": {
+            "competitions_category": "competition_category",
+            "competitions_details": "competition_details",
+            "competitions_unique": "competition_details"}},
+    "illness": {
+        "place": "schedule", "character": "diana", "steps": {
+            "illness_risk": "fatigue", "illness_cure": "fatigue"}},
+    "official_sports": {
+        "place": "sports_menu", "character": "olympe", "steps": {
+            "official_sports_links": "sport_level_3"}},
+    "injury": {
+        "place": "schedule", "character": "diana", "steps": {
+            "injury_risk": "injury_risk", "injury_care": "injury_risk"}},
+    "scouting": {
+        "place": "competition_inscriptions", "character": "narcisse", "steps": {
+            "scouting_button": "scouting"}}
+}
+# Only tutorial still displayed in a popup, at the end of the story
+POPUP_TUTORIALS = ["endless"]
 # Guides finished when the state of the game changes, and not when a screen is displayed
 STATE_GUIDES = ["talk", *PLANNING_GUIDES, "inscription", "sport"]
 
@@ -91,25 +156,36 @@ def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
         any(list_matches)
 
 
-def is_tutorial_replaced(GAME: Game, tutorial_id: str) -> bool:
+def get_pending_explanations(GAME: Game, place: str) -> list[str]:
     """
-    Check whether the popup of a tutorial is replaced by a guide.
+    Get the explanations which have to be displayed in a place of the game.
 
     Parameters
     ----------
     GAME : Game
         Current game.
-    tutorial_id : str
-        Id of the tutorial.
+    place : str
+        Name of the screen, or popup used to choose an activity.
 
     Returns
     -------
-    bool
-        False if the guide will never be displayed, since its dialog has been seen too late.
+    list[str]
+        Ids of the explanations, in the order of the story.
     """
-    return tutorial_id in TUTORIALS_WITH_GUIDE and (
-        tutorial_id in GAME.finished_guides or
-        MENU_GUIDES[tutorial_id]["date"] == (GAME.year, GAME.trimester))
+    return [
+        explanation_id for explanation_id, explanation in EXPLANATIONS.items()
+        if explanation["place"] == place and any(
+            tutorial_id in GAME.pending_tutorials
+            for tutorial_id in explanation.get("tutorials", [explanation_id]))]
+
+
+def finish_explanation(GAME: Game, explanation_id: str) -> None:
+    """
+    Never display an explanation again during this game.
+    """
+    tutorials = EXPLANATIONS[explanation_id].get("tutorials", [explanation_id])
+    GAME.pending_tutorials = [
+        tutorial_id for tutorial_id in GAME.pending_tutorials if tutorial_id not in tutorials]
 
 
 def get_current_guide(GAME: Game) -> str | None:

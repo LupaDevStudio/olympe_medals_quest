@@ -230,25 +230,22 @@ class TestTexts(unittest.TestCase):
             self.assertIn("6", notifier.show.call_args.kwargs["title"])
             self.assertEqual(new_achievements, [])
 
-    def test_first_injury_and_its_tutorial_are_in_the_same_popup(self):
-        for number_injuries, number_popups in ((1, 1), (2, 2)):
-            with self.subTest(number_injuries=number_injuries):
-                game = prepare_game(year=9)
-                game.trimester_report, game.competition_results = [], []
-                game.notifications_list, game.pending_tutorials = [], ["injury"]
-                for athlete in game.team[:1] * number_injuries:
-                    game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=2)
-                screen = mock.Mock(GAME=game, dilemma_effects="")
-                with mock.patch("screens.game.USER_DATA"), \
-                        mock.patch("screens.game.play_report_effect"):
-                    for _ in range(3):
-                        GameScreen.display_pending_popups(screen)
-                calls = screen.create_message_popup.call_args_list
-                self.assertEqual(len(calls), number_popups)
-                # Nothing is lost
-                text = "\n".join(call.kwargs["text"] for call in calls)
-                self.assertIn(game.team[0].full_name, text)
-                self.assertIn(TEXT.tutorial["injury"]["text"], text)
+    def test_tutorials_are_not_displayed_in_popups(self):
+        game = prepare_game(year=9)
+        game.trimester_report, game.competition_results = [], []
+        # Some tutorials are already told by the dialogs, or explained in another screen
+        game.notifications_list, game.pending_tutorials = [], ["fire", "injury", "endless"]
+        game.hurt_athlete(athlete=game.team[0], health_type="injury", time_absent=2)
+        screen = mock.Mock(GAME=game, dilemma_effects="")
+        with mock.patch("screens.game.USER_DATA"), \
+                mock.patch("screens.game.play_report_effect"):
+            for _ in range(4):
+                GameScreen.display_pending_popups(screen)
+        report, tutorial = [
+            call.kwargs["text"] for call in screen.create_message_popup.call_args_list]
+        self.assertIn(game.team[0].full_name, report)
+        self.assertEqual(tutorial, TEXT.tutorial["endless"]["text"])
+        self.assertEqual(game.pending_tutorials, ["injury"])
 
     def test_filters_of_the_recruits_do_not_disappear(self):
         game = prepare_game(year=8)

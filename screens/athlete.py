@@ -78,6 +78,8 @@ class AthleteScreen(OlympeScreen):
     team_label = StringProperty()
     medals_folded = BooleanProperty(False)
     skills_folded = BooleanProperty(False)
+    # Only displayed once the effects of the age are known
+    potential_card: StackCard | None = None
 
     def reload_kwargs(self, dict_kwargs):
         self.athlete: Athlete = dict_kwargs["athlete"]
@@ -214,13 +216,14 @@ class AthleteScreen(OlympeScreen):
 
         ### Physical potential ###
 
+        self.potential_card = None
         potential_text = get_potential_text(
             GAME=self.GAME, athlete=self.athlete, mode="name")
         if potential_text != "":
-            potential_card = StackCard(
+            self.potential_card = StackCard(
                 font_ratio=self.font_ratio,
                 background_color=COLORS.card_in_card)
-            potential_card.add_widget(LabelWithTutorial(
+            self.potential_card.add_widget(LabelWithTutorial(
                 text=potential_text,
                 font_ratio=self.font_ratio,
                 font_size=FONTS_SIZES.button,
@@ -228,7 +231,7 @@ class AthleteScreen(OlympeScreen):
                 size_hint=(1, None),
                 height=LABEL_HEIGHT * self.font_ratio,
                 release_function=self.show_potential_details))
-            scrollview_layout.add_widget(potential_card)
+            scrollview_layout.add_widget(self.potential_card)
 
         ### Skills ###
 

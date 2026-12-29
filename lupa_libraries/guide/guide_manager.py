@@ -12,9 +12,14 @@ from kivy.clock import Clock
 from kivy.core.window import Window
 from kivy.uix.screenmanager import ScreenManager
 from kivy.uix.widget import Widget
+from kivy.uix.scrollview import ScrollView
 
 ### Local imports ###
 
+from lupa_libraries.custom_widgets.olympe_widgets import (
+    CharacterStats,
+    RecruitCard
+)
 from lupa_libraries.custom_widgets.planification_popup import (
     OlympePlanificationPopup
 )
@@ -30,13 +35,18 @@ from tools.constants import (
     TEXT,
     USER_DATA
 )
+from tools.data_structures import SPORTS
 from tools.guides import (
+    EXPLANATIONS,
     MENU_GUIDES,
+    PLACE_ACTIVITY_POPUP,
     PLANNING_GUIDES,
     STATE_GUIDES,
+    finish_explanation,
     get_current_guide,
     get_guided_activity,
     get_guided_athlete,
+    get_pending_explanations,
     is_planning_ready
 )
 from tools.navigation import get_navigation_menus
@@ -50,13 +60,7 @@ GUIDE_CHARACTERS = {"talk": "olympe", "sport": "narcisse", "templates": "simon",
                     "sports_complex": "ariane", "objectives": "olympe", "sponsors": "narcisse"}
 SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
-    "competition_inscriptions", "objectives", "sponsors"]
-
-# Explanations about the rooms, with the card to show
-EXPLANATIONS_ROOMS = {
-    "sports_complex_room": "conference_room",
-    "sports_complex_extension": "sports_complex"
-}
+    "competition_inscriptions", "competition_event", "objectives", "sponsors", "athlete"]
 # Minimum duration in seconds of an explanation, which must not be closed by a double touch
 EXPLANATION_DURATION = 0.6
 
@@ -109,6 +113,11 @@ class GuideManager:
         self.message_id = ""
         # Name of the activity to choose, empty if the user is free
         self.activity_name = ""
+        self.character_id = "hector"
+        # Popup used to choose an activity, if it is open
+        self.popup: OlympePlanificationPopup | None = None
+        # Only one explanation is displayed at each visit of a screen
+        self.explained_screen = ""
 
     def start(self) -> None:
         Window.bind(on_touch_down=self.filter_touch)
@@ -122,7 +131,7 @@ class GuideManager:
         self.update()
         # A second touch must not reach the screen below a popup being closed
         top_widget = Window.children[0] if Window.children else None
-        if self.guide_id is not None and not getattr(top_widget, "_is_open", True):
+        if (self.guide_id is not None or self.is_explanation) and not getattr(top_widget, "_is_open", True):
             return True
         if self.overlay.is_displayed and self.is_explanation:
             if Clock.get_time() - self.explanation_start >= EXPLANATION_DURATION:
@@ -142,10 +151,9 @@ class GuideManager:
         if holes == []:
             self.overlay.hide()
             return
-        character_id = GUIDE_CHARACTERS.get(self.guide_id, "hector")
         self.overlay.show(
             holes=holes, message=TEXT.guides[message_id].replace("@", self.activity_name),
-            character_id=character_id,
+            character_id=self.character_id,
             font_ratio=self.screen.font_ratio,
             help_text=TEXT.general["touch_to_continue"] if self.is_explanation else "")
 
@@ -167,6 +175,9 @@ class GuideManager:
     def finish_guide(self, guide_id: str) -> None:
         if guide_id not in self.GAME.finished_guides:
             self.GAME.finished_guides.append(guide_id)
+            # The user has just used this button
+            if guide_id == "templates":
+                finish_explanation(GAME=self.GAME, explanation_id=guide_id)
             USER_DATA.save_changes()
         self.guide_id = None
 
@@ -180,17 +191,28 @@ class GuideManager:
         top_widget = Window.children[0] if Window.children else None
         manager = next(
             (widget for widget in Window.children if isinstance(widget, ScreenManager)), None)
-        if manager is None or manager.current not in SCREENS_WITH_GUIDES:
+        if manager is not None and self.explained_screen != manager.current:
+            self.explained_screen = ""
+        if manager is None or manager.current not in SCREENS_WITH_GUIDES or \
+                not USER_DATA.settings["tutorial"]:
             return [], ""
         self.screen = manager.current_screen
         self.update_guide()
-        if self.guide_id is None:
+        if self.GAME is None or isinstance(top_widget, PressedDropDown):
             return [], ""
 
-        if isinstance(top_widget, PressedDropDown):
+        self.popup = top_widget if isinstance(top_widget, OlympePlanificationPopup) and \
+            top_widget._is_open else None
+        if self.popup is not None or top_widget is manager:
+            step = self.get_step_explanation(screen_name=manager.current)
+            if step != ([], ""):
+                return step
+
+        self.character_id = GUIDE_CHARACTERS.get(self.guide_id, "hector")
+        if self.guide_id is None:
             return [], ""
-        if isinstance(top_widget, OlympePlanificationPopup) and top_widget._is_open:
-            return self.get_step_popup(top_widget)
+        if self.popup is not None:
+            return self.get_step_popup(self.popup)
         if top_widget is not manager:
             if self.guide_id == "templates" and manager.current == "planification":
                 # The popup of the templates has just been opened
@@ -210,6 +232,148 @@ class GuideManager:
         if self.guide_id == "inscription" and manager.current == "competition_inscriptions":
             return self.get_step_inscription()
         return [], ""
+
+    ### Explanations ###
+
+    def get_step_explanation(self, screen_name: str) -> tuple[list[Widget], str]:
+        """
+        Explain what has just been unlocked by the story, where it can be seen.
+        """
+        if self.explained_screen != "":
+            return [], ""
+        place = screen_name if self.popup is None else PLACE_ACTIVITY_POPUP
+        for explanation_id in get_pending_explanations(GAME=self.GAME, place=place):
+            # The guide with the same name asks the user to touch the button
+            if explanation_id == "templates" and self.guide_id == "templates":
+                continue
+            explanation = EXPLANATIONS[explanation_id]
+            step = next(
+                ((message_id, target_id) for message_id, target_id in explanation["steps"].items()
+                 if message_id not in self.explained_messages), None)
+            if step is None:
+                finish_explanation(GAME=self.GAME, explanation_id=explanation_id)
+                USER_DATA.save_changes()
+                self.explained_screen = screen_name
+                return [], ""
+            message_id, target_id = step
+            widgets = self.find_target(target_id=target_id)
+            # The explanation waits as long as there is nothing to show
+            if widgets != []:
+                self.must_explain(message_id)
+                self.character_id = explanation["character"]
+                return widgets, message_id
+        return [], ""
+
+    def find_target(self, target_id: str) -> list[Widget]:
+        """
+        Get the widgets shown by an explanation, an empty list if they are not displayed.
+        """
+        ids = self.screen.ids
+        if target_id in ("fatigue", "injury_risk", "reputation"):
+            return [ids[target_id]] if ids[target_id].opacity == 1 else []
+        if target_id == "budget":
+            return [ids.money_frame]
+        if target_id == "sports_tree":
+            return [ids.scrollview_layout]
+        if target_id == "templates_button":
+            return [ids.templates_button]
+        if target_id.startswith("room_"):
+            return self.find_room(card_id=target_id.removeprefix("room_"))
+        if target_id.startswith("sport_level_"):
+            return self.find_sport(category=int(target_id[-1]))
+        if target_id.startswith("recruit_"):
+            return self.find_recruit(target_id=target_id)
+        if target_id in ("tactic_card", "tactics", "ranking"):
+            return self.find_event_card(target_id=target_id)
+        if target_id in ("salary", "potential"):
+            card = self.screen.potential_card if target_id == "potential" else \
+                self.screen.main_info_card.ids.salary_label
+            return [card] if card is not None else []
+        if target_id == "scouting":
+            return [self.screen.scouting_button] if self.screen.scouting_button is not None else []
+        if target_id == "planning_card":
+            return [card for _, card in self.screen.folded_dict.values() if card is not None][:1]
+        if target_id in ("flames", "skills"):
+            return self.find_flames() if target_id == "flames" else [ids.scrollview]
+        return self.find_activity(target_id=target_id)
+
+    def find_flames(self) -> list[Widget]:
+        """
+        Get the first skill with a flame, or all the skills if there is not any flame.
+        """
+        scrollview: ScrollView = self.screen.ids.scrollview
+        bottom = scrollview.to_window(scrollview.x, scrollview.y)[1]
+        # The first skill is the highest one
+        list_skills = sorted((
+            widget for widget in scrollview.walk(restrict=True)
+            if isinstance(widget, CharacterStats) and widget.learning_rate > 1
+            and widget.to_window(widget.x, widget.y)[1] >= bottom), key=lambda widget: -widget.y)
+        return list_skills[:1] or [scrollview]
+
+    def find_sport(self, category: int) -> list[Widget]:
+        """
+        Show the tree with a sport of a level in the middle, one which is available if possible.
+        """
+        tree = self.screen.sports_tree_content
+        list_sports = sorted(
+            (sport_id for sport_id, sport in SPORTS.items() if sport.category == category),
+            key=lambda sport_id: not self.GAME.is_sport_available(sport_id=sport_id))
+        # The screen scrolls to another sport when it is opened
+        tree.show_sport(sport_id=list_sports[0])
+        return [self.screen.ids.scrollview_layout]
+
+    def find_recruit(self, target_id: str) -> list[Widget]:
+        """
+        Get a part of the card of the first candidate.
+        """
+        cards = self.screen.ids.scrollview_layout.children
+        if cards == [] or not isinstance(cards[-1], RecruitCard):
+            return []
+        card = cards[-1]
+        if target_id == "recruit_card" or not card.is_folded:
+            return [card]
+        ids = card.reduced_recruit_card.ids
+        information, parts = ids.information_label, ids.card.header_parts
+        # The salary is written below the card, contrary to the price
+        return {
+            "recruit_price": [parts["money_mode"], information],
+            "recruit_portrait": [parts["image_mode"]],
+            "recruit_information": [information]
+        }[target_id]
+
+    def find_event_card(self, target_id: str) -> list[Widget]:
+        """
+        Get a card of the event of the FIGHT, which has to be visible.
+        """
+        # From the bottom to the top: the ranking, then the tactics of the athletes
+        cards = self.screen.ids.scrollview_layout.children
+        if len(cards) < 2:
+            return []
+        card = cards[0] if target_id == "ranking" else cards[-1]
+        self.scroll_to(card)
+        if target_id == "ranking":
+            # The end of the ranking can be below the visible part of the list
+            return [self.screen.ids.scrollview]
+        # The options of the tactic are below the name of the athlete
+        return [card.children[0] if target_id == "tactics" else card]
+
+    def find_activity(self, target_id: str) -> list[Widget]:
+        """
+        Get the category of an activity, or its description once the user has chosen it.
+        """
+        if target_id == "competition_details":
+            return [self.popup.ids.description_scrollview] \
+                if self.popup.selected_category == "competition" else []
+        category = "competition" if target_id == "competition_category" else "others"
+        prefix = {"learn_sport": "start_new_sport_", "transfer_sport": "transfer_sport_"}.get(
+            target_id, "")
+        if category not in self.popup.category_buttons or not any(
+                activity_id.startswith(prefix)
+                for activity_id in self.popup.all_unlocked_activities):
+            return []
+        return [self.popup.category_buttons[category]]
+
+    ### Guides ###
 
     def get_step_sponsors(self, screen_name: str) -> tuple[list[Widget], str]:
         """
@@ -286,10 +450,6 @@ class GuideManager:
                     return self.screen.ids.scrollview_layout.children[-1:], "objectives_missions"
                 if self.must_explain("objectives_rewards"):
                     return self.find_menu(menu="objectives"), "objectives_rewards"
-            if self.guide_id == "sports_complex":
-                for message_id, card_id in EXPLANATIONS_ROOMS.items():
-                    if self.must_explain(message_id):
-                        return self.find_room(card_id=card_id), message_id
             self.finish_guide(guide_id=self.guide_id)
         elif screen_name == guide.get("menu") and self.screen.tabs is not None:
             tab = self.find_tab(tab=guide["tab"])
@@ -303,10 +463,7 @@ class GuideManager:
         ids = self.screen.ids
         if screen_name == "planification":
             _, card = self.screen.folded_dict.get(athlete.id, (False, None))
-            # Show the planning already filled, or the money after the salary
-            if self.guide_id == "training" and card is not None and \
-                    self.must_explain("training_planning"):
-                return [card], "training_planning"
+            # Show the money after the salary
             if self.guide_id == "job" and is_ready and self.must_explain("job_budget"):
                 return [ids.money_frame], "job_budget"
             if is_ready:

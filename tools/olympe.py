@@ -234,6 +234,7 @@ def get_reputation_label(reputation: float, new_reputation: float) -> str:
     """
     Build the label showing how the reputation of an athlete will evolve.
     """
+    reputation, new_reputation = round(reputation, 1), round(new_reputation, 1)
     # A decimal is displayed for the small variations
     number_decimals = int(
         round(reputation) == round(new_reputation) and reputation != new_reputation)
@@ -1172,9 +1173,7 @@ def get_known_tutorials(list_games: list[Game]) -> list[str]:
             "endless": game.ending != ""
         }
         tutorials += [tutorial_id for tutorial_id, is_known in conditions.items() if is_known]
-        known_tutorials.update(
-            tutorial_id for tutorial_id in tutorials
-            if tutorial_id not in game.pending_tutorials)
+        known_tutorials.update(tutorials)
     return [tutorial_id for tutorial_id in TEXT.tutorial if tutorial_id in known_tutorials]
 
 def check_event_conditions(GAME: Game, conditions: dict) -> bool:

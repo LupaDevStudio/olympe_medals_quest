@@ -12,6 +12,7 @@ import copy
 import json
 import os
 import random as rd
+import re
 import unittest
 from collections.abc import Callable
 from functools import partial
@@ -636,10 +637,7 @@ class TestGoals(unittest.TestCase):
     def test_tutorials_do_not_reveal_the_story(self):
         game = prepare_game()
         game.seen_dialogs = ["introduction", "hector_sports_activities", "hector_fatigue"]
-        game.pending_tutorials = ["fatigue"]
         game.objectives, game.counters, game.ending = [], {}, ""
-        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning"])
-        game.pending_tutorials = []
         self.assertEqual(get_known_tutorials(list_games=[game]), ["planning", "fatigue"])
         self.assertEqual(get_known_tutorials(list_games=[]), [])
 
@@ -652,7 +650,9 @@ class TestGoals(unittest.TestCase):
 
     def test_explanations_of_the_skills(self):
         # The numbers written in the explanations are the real ones
-        text = TEXT.tutorial["skills"]["text"]
+        text = TEXT.guides["skills_performance"] + TEXT.guides["skills_flames"]
+        self.assertTrue(all(
+            word in TEXT.tutorial["skills"]["text"] for word in re.findall(r"[\d.,]*\d", text)))
         for ratio in (WEIGHT_SPORT_PERFORMANCE, WEIGHT_STATS_PERFORMANCE):
             self.assertIn(f"{round(100 * ratio)}{TEXT.percent_unit}", text)
         self.assertEqual({generate_learning_rates() for _ in range(500)}, set(LEARNING_RATES))
