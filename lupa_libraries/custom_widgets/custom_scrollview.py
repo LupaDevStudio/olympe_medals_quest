@@ -93,3 +93,5 @@ class CustomScrollview(ScrollView):
         super().__init__(**kwargs)
     
     font_ratio = NumericProperty(1)
+    # Space above and below the vertical bar
+    bar_padding = NumericProperty(0)
