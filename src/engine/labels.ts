@@ -41,6 +41,7 @@ export function getTraitDescription(game: Game, trait: string): string {
     reputation: isKnown('reputation'),
     fatigue: isKnown('fatigue'),
     health_risk: isKnown('injury') || isKnown('illness'),
+    injury: isKnown('injury'),
   };
   const description = Object.entries(TEXT.data.traits[trait].description)
     .filter(([effect]) => known[effect] ?? true)

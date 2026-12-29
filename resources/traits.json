@@ -9,6 +9,6 @@
     "modest": {"salary": -0.15, "reputation": -0.25},
     "showman": {"reputation": 0.25, "deviation": 0.6},
     "metronome": {"deviation": -0.5, "experience": -0.05},
-    "daredevil": {"fight": 0.05, "health_risk": 0.5},
+    "daredevil": {"fight": 0.05, "injury": 0.5},
     "cautious": {"health_risk": -0.5, "fight": -0.02}
 }

@@ -327,7 +327,7 @@ export function playRound(game: Game, sportId: string, chosenTactics: Tactics = 
       Math.max(state.efforts[id] + TACTICS[tactic].effort, 0), MAX_EFFORT);
     if (athlete.nationality === COUNTRY_NAME && game.unlockedModes.includes('injury') &&
         !state.injured.includes(id) &&
-        random() < TACTICS[tactic].injury * athlete.getTraitFactor('health_risk')) {
+        random() < TACTICS[tactic].injury * athlete.injuryFactor) {
       state.injured.push(id);
     }
   }

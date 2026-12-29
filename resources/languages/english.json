@@ -1458,7 +1458,7 @@
             "name": "Daredevil",
             "description": {
                 "fight": "performance +5%",
-                "health_risk": "[HEALTH_RISK] +50%"
+                "injury": "injuries +50%"
             }
         },
         "cautious": {

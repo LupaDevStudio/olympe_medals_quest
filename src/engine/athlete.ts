@@ -322,9 +322,14 @@ export class Athlete {
     }
   }
 
+  /** Multiplier of the injuries: some traits do not have any influence on the illnesses. */
+  get injuryFactor(): number {
+    return this.getTraitFactor('health_risk') * this.getTraitFactor('injury');
+  }
+
   getProbabilityInjury(injuryRisk = this.injuryRisk, fatigue = this.fatigue): number {
     return injuryRisk * (0.5 + fatigue) * FACTOR_PROBABILITY_INJURY *
-      this.getTraitFactor('health_risk');
+      this.injuryFactor;
   }
 
   isInjuryLikely(injuryRisk: number, fatigue: number): boolean {

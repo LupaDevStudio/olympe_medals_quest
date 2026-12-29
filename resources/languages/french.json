@@ -1458,7 +1458,7 @@
             "name": "Casse-cou",
             "description": {
                 "fight": "performances +5 %",
-                "health_risk": "[HEALTH_RISK] +50 %"
+                "injury": "blessures +50 %"
             }
         },
         "cautious": {
