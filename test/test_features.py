@@ -24,6 +24,7 @@ import test
 from lupa_libraries import OlympeScreen
 from screens.athlete import AthleteScreen
 from screens.planification import PlanificationScreen
+from screens.schedule import ScheduleScreen
 from tools.competitions import (
     estimate_competition,
     get_competition_ranking,
@@ -149,6 +150,7 @@ from tools.olympe import (
     update_notifications
 )
 from tools.plannings import (
+    MAX_PLANNING_TEMPLATES,
     get_care_planning,
     TEMPLATES_DICT,
     apply_template,
@@ -2154,6 +2156,25 @@ class TestPlannings(unittest.TestCase):
         delete_template(GAME=game, template=list(game.planning_templates[0]))
         self.assertEqual(game.planning_templates, [])
         self.assertEqual(game.team[0].current_planning[1:], planning[1:])
+
+    def test_no_template_is_forgotten(self):
+        game = prepare_game()
+        activities = ["vacation", "basic_job", "interview"]
+        plannings = [
+            [first, second, third]
+            for first in activities for second in activities for third in activities]
+        screen = mock.Mock(GAME=game)
+        for planning in plannings[:MAX_PLANNING_TEMPLATES + 1]:
+            screen.athlete.current_planning = planning
+            with mock.patch("screens.schedule.USER_DATA"):
+                ScheduleScreen.save_planning(screen)
+        # The user is told to delete one of them
+        self.assertEqual(game.planning_templates, plannings[:MAX_PLANNING_TEMPLATES])
+        self.assertEqual(
+            screen.create_message_popup.call_args.kwargs["title"], TEXT.plannings["full_title"])
+        delete_template(GAME=game, template=plannings[0])
+        save_template(GAME=game, planning=planning)
+        self.assertEqual(game.planning_templates[-1], planning)
 
     def test_planning_is_given_back_after_an_injury(self):
         game = prepare_game()

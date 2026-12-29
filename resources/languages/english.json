@@ -1463,6 +1463,8 @@
         "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
     },
     "plannings": {
+        "full_title": "The list is full",
+        "full_text": "You already have @ templates. Delete one from the planning templates, in the planning, then save this one.",
         "delete_title": "Delete this template?",
         "delete_text": "[NAME]: [PLANNING]\n\nThe plannings already given to the athletes will not change.",
         "button": "Templates",

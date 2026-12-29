@@ -46,6 +46,8 @@ from tools.olympe import (
     get_reputation_label
 )
 from tools.plannings import (
+    MAX_PLANNING_TEMPLATES,
+    are_templates_full,
     can_save_template,
     save_template
 )
@@ -278,6 +280,11 @@ class ScheduleScreen(OlympeScreen):
         """
         planning = self.athlete.current_planning
         is_new = can_save_template(GAME=self.GAME, planning=planning)
+        if is_new and are_templates_full(GAME=self.GAME):
+            self.create_message_popup(
+                title=TEXT.plannings["full_title"],
+                text=TEXT.plannings["full_text"].replace("@", str(MAX_PLANNING_TEMPLATES)))
+            return
         if is_new:
             save_template(GAME=self.GAME, planning=planning)
             USER_DATA.save_changes()
