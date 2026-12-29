@@ -5299,7 +5299,13 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Me revoilà ! Narcisse nous confie 20 000 dollars, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
+            "text": "Me revoilà ! Narcisse a longuement discuté avec la banque. Toutes nos dettes sont effacées : nous ne devons plus un sou à personne ! Il préfère que nous ne demandions pas comment il a fait.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Et moi, je viens de signer une subvention exceptionnelle de 20 000 dollars ! J'ai juste dû renoncer à ma nouvelle chaise de bureau. Recrutez vite, et nous reviendrons en force !",
             "background": "sports_complex"
         },
         {
@@ -5495,7 +5501,13 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Me revoilà ! Narcisse nous confie 20 000 dollars, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
+            "text": "Me revoilà ! Narcisse a longuement discuté avec la banque. Toutes nos dettes sont effacées : nous ne devons plus un sou à personne ! Il préfère que nous ne demandions pas comment il a fait.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Et moi, je viens de signer une subvention exceptionnelle de 20 000 dollars ! J'ai juste dû renoncer à ma nouvelle chaise de bureau. Recrutez vite, et nous reviendrons en force !",
             "background": "sports_complex"
         },
         {

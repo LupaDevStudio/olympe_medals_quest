@@ -5299,7 +5299,13 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "I'm back! Narcisse is giving us 20,000 dollars, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
+            "text": "I'm back! Narcisse had a long talk with the bank. All our debts are erased: we don't owe anyone a penny anymore! He'd rather we didn't ask how he did it.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "And I've just signed an exceptional grant of 20,000 dollars! I only had to give up my new office chair. Recruit quickly, and we'll come back stronger!",
             "background": "sports_complex"
         },
         {
@@ -5495,7 +5501,13 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "I'm back! Narcisse is giving us 20,000 dollars, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
+            "text": "I'm back! Narcisse had a long talk with the bank. All our debts are erased: we don't owe anyone a penny anymore! He'd rather we didn't ask how he did it.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "And I've just signed an exceptional grant of 20,000 dollars! I only had to give up my new office chair. Recruit quickly, and we'll come back stronger!",
             "background": "sports_complex"
         },
         {
