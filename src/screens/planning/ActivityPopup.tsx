@@ -12,10 +12,10 @@ import type { Athlete } from '../../engine/athlete';
 import { getCompetitionText } from '../../engine/competitions';
 import type { Game } from '../../engine/game';
 import {
-  ActivityGroup, getActivityEffectsText, getActivityText, getDefaultGroup, getDefaultOption,
-  getFullActivitiesIds, groupActivities,
+  ActivityGroup, getActivityEffectsText, getActivityText, getFullActivitiesIds, groupActivities,
 } from '../../engine/labels';
 import { range } from '../../engine/math';
+import { suggestActivity } from '../../engine/suggestions';
 import { getUselessSkills } from '../../engine/trainings';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
@@ -142,9 +142,9 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
   });
 
   const chooseGroup = (newGroup: ActivityGroup) =>
-    setActivityId(getDefaultOption(athlete, newGroup, position));
-  const chooseCategory = (newCategory: ActivityCategory) => chooseGroup(getDefaultGroup(
-    game, athlete, groupActivities(activitiesByCategory.get(newCategory)!)));
+    setActivityId(suggestActivity(game, athlete, newGroup.options.map(({ id }) => id), position));
+  const chooseCategory = (newCategory: ActivityCategory) => setActivityId(
+    suggestActivity(game, athlete, activitiesByCategory.get(newCategory)!, position));
 
   const money = activity.getGain(athlete, position) - activity.price;
   const effects = [

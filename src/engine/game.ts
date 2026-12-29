@@ -445,6 +445,7 @@ export class Game {
     this.team.push(athlete);
     removeFrom(this.recrutableAthletes, athlete);
     this.updateAthletesBonus();
+    athlete.currentPlanning = getDefaultPlanning(this, athlete);
   }
 
   fireAthlete(id: string): void {

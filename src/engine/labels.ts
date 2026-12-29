@@ -1,6 +1,6 @@
 /** Texts describing the athletes, the activities and the report of the trimester. */
 import {
-  ACTIVITIES, Activity, LearnSportActivity, SecretActivity, SportsActivity, StatsActivity,
+  ACTIVITIES, Activity, LearnSportActivity, SecretActivity, StatsActivity,
   TribuneActivity, computeState,
 } from './activities';
 import type { Athlete } from './athlete';
@@ -8,7 +8,7 @@ import { REWARD_FIGHT } from './constants';
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { getGoalText } from './goals';
-import { clamp, minBy, round } from './math';
+import { clamp, round } from './math';
 import type { Reward, SportCategory } from './types';
 import { TEXT } from '../i18n/text';
 
@@ -214,45 +214,6 @@ export function groupActivities(activitiesIds: string[]): ActivityGroup[] {
       sportId: activity.sportId ?? '',
     };
   });
-}
-
-/** Choose the activities displayed first: the main sport or the weakest skill that it needs. */
-export function getDefaultGroup(
-  game: Game, athlete: Athlete, groups: ActivityGroup[],
-): ActivityGroup {
-  const mainSport = athlete.getMainSport(game.unlockedSports);
-  const stats: string[] = mainSport === '' ? [] : [...SPORTS[mainSport].stats].sort(
-    (first, second) => athlete.stats[first].points - athlete.stats[second].points);
-  return minBy(groups, group => {
-    const activity = ACTIVITIES[group.options[0].id];
-    if (activity instanceof StatsActivity) {
-      const index = stats.indexOf(activity.firstStat);
-      return index >= 0 ? index : stats.length;
-    }
-    return group.sportId === mainSport ? 0 : 1;
-  })!;
-}
-
-/** Choose the highest level which is still useful for the athlete. */
-export function getDefaultOption(
-  athlete: Athlete, group: ActivityGroup, position: number,
-): string {
-  const levels = group.options.filter(
-    option => option.text.startsWith(TEXT.data.general.short_level)).map(option => option.id);
-  if (levels.length === 0) {
-    return group.options[0].id;
-  }
-  const isUseful = (id: string) => {
-    const activity = ACTIVITIES[id];
-    if (activity instanceof SportsActivity) {
-      return (activity.getGainSports(athlete, position)[activity.sportId] ?? 0) > 0;
-    }
-    if (activity instanceof StatsActivity) {
-      return (activity.getGainStats(athlete, position)[activity.firstStat] ?? 0) > 0;
-    }
-    return true;
-  };
-  return [...levels].reverse().find(isUseful) ?? levels.at(-1)!;
 }
 
 function getInjuryEffectText(
