@@ -53,7 +53,9 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.athlete import AthleteScreen
 from screens.game import DIALOG_FIRST_TRIP, GameScreen
+from screens.planification import PlanificationScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
@@ -312,6 +314,37 @@ class TestTexts(unittest.TestCase):
                 with mock.patch("screens.recruit.IconOption"):
                     RecruitScreen.update_filters(screen)
                 self.assertEqual(screen.can_sort, number_athletes >= 2)
+
+    def test_trimester_without_any_athlete(self):
+        game = prepare_game(number_athletes=2, year=9)
+        game.trimester, game.money, game.notifications_list, game.dilemma = 1, 50000, [], {}
+        recruit, last_athlete = game.team
+        recruit.recruit_price = 10000
+        game.recrutable_athletes = [recruit]
+        for team, money, trimester, next_step in (
+                ([last_athlete], 50000, 1, "plan"), ([], 50000, 1, "recruit"),
+                ([], 50000, 4, "recruit"), ([], 500, 1, "plan")):
+            with self.subTest(team=len(team), money=money):
+                game.team, game.money, game.trimester = team, money, trimester
+                screen = mock.Mock(GAME=game, my_text=TEXT.game)
+                with mock.patch("screens.game.must_choose_sport", return_value=False):
+                    GameScreen.update_next_step(screen)
+                self.assertEqual(screen.next_step, next_step)
+                # The planning cannot be validated from its own screen either
+                screen = mock.Mock(GAME=game)
+                screen.check_waiting_character.return_value = False
+                screen.get_warnings.return_value = []
+                with mock.patch("screens.planification.must_choose_sport", return_value=False):
+                    PlanificationScreen.ask_validate_planning(screen)
+                self.assertEqual(screen.validate_planning.called, next_step == "plan")
+
+        # The last athlete cannot be fired
+        for team in ([last_athlete], [last_athlete, recruit]):
+            game.team = team
+            screen = mock.Mock(GAME=game, athlete=last_athlete)
+            AthleteScreen.ask_fire_athlete(screen)
+            self.assertEqual(screen.create_yes_no_popup.called, len(team) == 2)
+            self.assertEqual(screen.create_message_popup.called, len(team) == 1)
 
     def test_place_of_the_prodigy(self):
         game = prepare_game(number_athletes=4, year=9)

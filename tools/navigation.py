@@ -122,6 +122,18 @@ def must_choose_sport(GAME: Game) -> bool:
     return needs_research(GAME=GAME) and len(GAME.unlocked_sports) == 1
 
 
+def must_recruit(GAME: Game) -> bool:
+    """
+    Check that the team is empty and that the user has to recruit before the next trimester.
+
+    The game is not blocked if all the athletes available are too expensive, since Olympe helps the
+    team again during the next trimester.
+    """
+    return GAME.team == [] and GAME.fight_state == {} and \
+        "recruit" in GAME.unlocked_menus and \
+        any(GAME.can_recruit_athlete(athlete=athlete) for athlete in GAME.recrutable_athletes)
+
+
 def is_dialog_waiting_at_fight(GAME: Game) -> bool:
     """
     Check whether one of the next dialogs begins at the FIGHT, where the team still is.
@@ -266,7 +278,7 @@ def get_tasks(GAME: Game) -> list[dict]:
         add_task("tired", "planification", number_tired, is_urgent=True)
 
     # The competitions only take place once a year
-    if can_plan and GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
+    if can_plan and GAME.team != [] and GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
             ACTIVITIES[athlete.current_planning[0]].category == "competition"
             for athlete in GAME.team):
         add_task("season", "planification", is_urgent=True)

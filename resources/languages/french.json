@@ -1120,6 +1120,14 @@
             "title": "Dernière place",
             "text": "@ souhaite vous voir. Allez lui parler avant de donner la dernière place de l'équipe."
         },
+        "no_athlete": {
+            "title": "Équipe vide",
+            "text": "Impossible de passer au prochain trimestre sans athlète ! Recrutez quelqu'un pour reformer l'équipe."
+        },
+        "last_athlete": {
+            "title": "Dernier athlète",
+            "text": "C'est le dernier athlète de votre équipe ! Recrutez quelqu'un d'autre avant de le licencier."
+        },
         "waiting_character": {
             "title": "Quelqu'un vous attend",
             "text": "@ souhaite vous voir. Allez lui parler avant de vous occuper des plannings."

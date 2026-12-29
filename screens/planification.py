@@ -55,7 +55,8 @@ from tools.goals import (
     get_contracts_warnings
 )
 from tools.navigation import (
-    must_choose_sport
+    must_choose_sport,
+    must_recruit
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
@@ -374,6 +375,12 @@ class PlanificationScreen(OlympeScreen):
             self.create_message_popup(
                 code="choose_sport",
                 confirm_function=partial(self.go_to_next_screen, screen_name="sports_menu"))
+            return
+
+        if must_recruit(GAME=self.GAME):
+            self.create_message_popup(
+                code="no_athlete",
+                confirm_function=partial(self.go_to_next_screen, screen_name="recruit"))
             return
 
         # The team cannot get into debt to pay the activities

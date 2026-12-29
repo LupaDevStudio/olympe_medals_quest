@@ -280,6 +280,10 @@ class AthleteScreen(OlympeScreen):
             screen_name="schedule", current_dict_kwargs=kwargs, next_dict_kwargs=kwargs)
 
     def ask_fire_athlete(self):
+        # The team would be empty
+        if self.GAME.number_athletes <= 1:
+            self.create_message_popup(code="last_athlete")
+            return
         self.create_yes_no_popup(
             code="fire_athlete",
             confirm_function=self.fire_athlete

@@ -79,7 +79,8 @@ from tools.navigation import (
     get_waiting_character_name,
     is_character_known,
     is_dialog_waiting_at_fight,
-    must_choose_sport
+    must_choose_sport,
+    must_recruit
 )
 from tools.olympe import (
     delete_portrait,
@@ -194,6 +195,9 @@ class GameScreen(OlympeScreen):
         elif must_choose_sport(GAME=self.GAME):
             self.next_step = "choose_sport"
             label = self.my_text["choose_sport"]
+        elif must_recruit(GAME=self.GAME):
+            self.next_step = "recruit"
+            label = self.my_text["recruit"]
         elif self.main_action == "plan":
             self.next_step = "plan"
             label = self.my_text["plan"]
@@ -505,6 +509,8 @@ class GameScreen(OlympeScreen):
             self.go_to_next_screen(screen_name="planification")
         elif self.next_step == "choose_sport":
             self.go_to_next_screen(screen_name="sports_menu")
+        elif self.next_step == "recruit":
+            self.go_to_next_screen(screen_name="recruit")
         else:
             self.go_to_next_screen(screen_name="competition_" + self.next_step)
 

@@ -1120,6 +1120,14 @@
             "title": "Last place",
             "text": "@ would like to see you. Go and talk to them before giving away the last place in the team."
         },
+        "no_athlete": {
+            "title": "Empty team",
+            "text": "You cannot go to the next quarter without any athlete! Recruit someone to build the team again."
+        },
+        "last_athlete": {
+            "title": "Last athlete",
+            "text": "This is the last athlete of your team! Recruit someone else before firing them."
+        },
         "waiting_character": {
             "title": "Someone is waiting for you",
             "text": "@ wants to see you. Go and talk to them before dealing with the schedules."
