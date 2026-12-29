@@ -42,6 +42,8 @@ from tools.data_structures import (
     LEARNING_RATE_FLAME,
     MAX_TITLES,
     MAX_XP,
+    RANKS_TRAININGS,
+    get_rank_limits,
     PRICE_FIGHT_SELECTION,
     Athlete,
     COUNTRIES_STRENGTH,
@@ -341,6 +343,28 @@ class TestFight(unittest.TestCase):
         rivals_ids = [rival.id for rival in get_rivals(GAME=game, sport_id=sport_id)]
         for champion in champions:
             self.assertIn(champion["athlete"]["id"], rivals_ids)
+
+    def test_champions_of_the_first_fight_can_be_beaten(self):
+        rd.seed(2)
+        list_gold = []
+        for _ in range(10):
+            game = prepare_game(year=4)
+            sport_id = game.first_sport
+            game.trimester = 3
+            simulate_fight(GAME=game)
+            finish_fight(GAME=game)
+            game.year, game.trimester = 8, 3
+            prepare_rivals(GAME=game)
+            # Best level that can be reached in the first sports complex
+            athlete = game.team[0]
+            athlete.trait, athlete.fatigue = "", 0
+            max_points = get_rank_limits(*RANKS_TRAININGS[1])[1]
+            athlete.sports[sport_id]["points"] = max_points
+            for stat in SPORTS[sport_id].stats:
+                athlete.stats[stat]["points"] = max_points
+            list_gold.append(estimate_probabilities(
+                GAME=game, sport_id=sport_id, athlete=athlete)[1])
+        self.assertGreater(sum(list_gold) / len(list_gold), 0.6)
 
     def test_scouting(self):
         game = prepare_game(year=8)

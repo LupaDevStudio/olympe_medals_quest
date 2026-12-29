@@ -27,6 +27,7 @@ from tools.data_structures import (
     FATIGUE_FIGHT,
     INJURY,
     COUNTRY_ENEMY,
+    FACTORS_RIVALS_FIRST_EDITIONS,
     LEVELS_RIVALS_FIGHT,
     MAX_XP,
     NB_YEARS_BETWEEN_EDITION,
@@ -202,7 +203,8 @@ def update_champions(GAME: Game, sport_id: str, ranking: list[str]) -> None:
             points *= 0.9
         # A champion stays among the best athletes of the world
         strength = MAX_XP * COUNTRIES_STRENGTH[rival.nationality] * \
-            get_rivals_factor(GAME=GAME) * GAME.get_prestige_factor(sport_id=sport_id)
+            get_rivals_factor(GAME=GAME) * GAME.get_prestige_factor(sport_id=sport_id) * \
+            FACTORS_RIVALS_FIRST_EDITIONS.get(GAME.current_edition + 1, 1)
         points = min(
             max(points, strength * rd.uniform((min_level + max_level) / 2, max_level)),
             1.1 * strength * max_level, MAX_XP)

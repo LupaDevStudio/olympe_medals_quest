@@ -142,9 +142,9 @@ FACTOR_RIVALS_DIFFICULTY = {
     # The athletes of the user are already weaker in this mode
     "difficult": 0.97
 }
-# The other countries discover the first sport during the first edition, and the team of the user is
-# still very small during the second one
-FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.8}
+# The other countries discover the first sport during the first edition, then their level increases
+# with the one that the athletes of the user can reach in their sports complex
+FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.65, 3: 0.8, 4: 0.9}
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
 # Reinforcement of the rivals for the best medal of the user in the same sport during each of the
@@ -253,8 +253,9 @@ OLD_MAX_XP = 70
 OLD_LEARNING_RATES = {1.5: 1.25, 2: 1.5}
 # First and last ranks for which each level of training is useful
 RANKS_TRAININGS = {1: ("H", "D"), 2: ("F", "B"), 3: ("D", "A"), 4: ("B", "S")}
-# Gain of each level of training, with a factor of 1, for a beginner without any fatigue
-GAINS_TRAININGS = {1: 1.7, 2: 2.6, 3: 3.4, 4: 4}
+# Gain of each level of training, with a factor of 1, for a beginner without any fatigue. An athlete
+# has to reach the last rank of a level after the next sports complex becomes available
+GAINS_TRAININGS = {1: 1.1, 2: 2.2, 3: 3.8, 4: 4.6}
 # Gain of the activities without any level, such as the jobs and the competitions
 GAIN_NO_LEVEL = 2
 # The progress slows down until this number of points, which is more than the maximum so that it can
