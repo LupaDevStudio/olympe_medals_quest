@@ -6,7 +6,7 @@ import { Button } from '../../components/Button';
 import { Label } from '../../components/Label';
 import { SPONSORS } from '../../engine/data';
 import {
-  canSignContract, getGoalText, getTimeLeftText, MAX_CONTRACTS, signContract,
+  canSignContract, checkGoals, getGoalText, getTimeLeftText, MAX_CONTRACTS, signContract,
 } from '../../engine/goals';
 import type { Contract } from '../../engine/types';
 import { TEXT } from '../../i18n/text';
@@ -48,6 +48,8 @@ function OfferCard({ offer, index }: { offer: Contract; index: number }) {
         .replace('[TIME]', String(offer.duration))),
     onConfirm: () => {
       signContract(game, offer);
+      // The goal of the contract may be already reached
+      checkGoals(game);
       SESSION.save();
     },
   });

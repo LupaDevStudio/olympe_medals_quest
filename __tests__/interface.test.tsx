@@ -10,6 +10,7 @@ import * as effects from '../src/audio/effects';
 import { Button } from '../src/components/Button';
 import { Icon } from '../src/components/Icon';
 import { Money } from '../src/components/Money';
+import { SPONSORS } from '../src/engine/data';
 import { startFight } from '../src/engine/fight';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
@@ -130,6 +131,26 @@ describe('screens', () => {
     await press(TEXT.data.schedule.three_times);
     expect(athlete.currentPlanning).toEqual(['vacation', 'vacation', 'vacation']);
     expect(OVERLAYS.list).toHaveLength(0);
+  });
+
+  test('the reward of a contract already accomplished is received immediately', async () => {
+    const game = createGame();
+    game.sponsorOffers = [{
+      type: 'team_size', target: game.team.length, sponsor: Object.keys(SPONSORS)[0], duration: 4,
+      advance: 100, bonus: 1000, penalty: 50, baseline: 0, done: false,
+    }];
+    game.contracts = [];
+    game.objectives = [];
+    game.pendingRewards = [];
+    await openApp(game);
+    await goTo('sponsors');
+    const { objectives: texts, popup } = TEXT.data;
+    const { money } = game;
+    await press(texts.sign);
+    await press(popup.yes);
+    await press(texts.complete);
+    expect(game.money).toBe(money + 1100);
+    expect(game.contracts).toHaveLength(0);
   });
 
   test('a decision cannot be taken twice', async () => {

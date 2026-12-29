@@ -68,6 +68,8 @@ function RewardsCard({ isAboutSponsors }: { isAboutSponsors: boolean }) {
   }
   const claim = () => {
     const money = claimRewards(game, isAboutSponsors);
+    // This money may be enough to reach another goal
+    checkGoals(game);
     SESSION.save();
     playEffect('objective');
     openMessage({
@@ -97,13 +99,15 @@ export function GoalsScreen({ title, isAboutSponsors = false, children }: Props)
   const game = useGame();
   // Some goals can be reached during the trimester
   useState(() => checkGoals(game));
+  const numberRewards = getPendingRewards(game, isAboutSponsors).length;
   return (
     <Screen
       titleIcon="objectives" money={game.money} navigationId="objectives" tabs={TABS}
       onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => (
         <Card width={width} title={title} style={{ height }}>
-          <ScrollArea isMain>
+          {/* The new rewards are at the beginning of the list */}
+          <ScrollArea isMain resetKey={numberRewards}>
             <RewardsCard isAboutSponsors={isAboutSponsors} />
             {children}
           </ScrollArea>
