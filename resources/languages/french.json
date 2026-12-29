@@ -708,7 +708,7 @@
         },
         "charm_job_2": {
             "name": "Guide touristique",
-            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang A en charme."
+            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang C en charme."
         },
         "best_job": {
             "name": "Assistant administratif",

@@ -201,7 +201,7 @@
         ]
     },
     "charm_job_2": {
-        "condition": 70,
+        "condition": 50,
         "level_job": 2,
         "gain": 8000,
         "effects": [
