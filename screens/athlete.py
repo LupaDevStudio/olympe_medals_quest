@@ -25,6 +25,7 @@ from lupa_libraries import (
     MedalsCard,
     create_button_row
 )
+from lupa_libraries.custom_widgets.fatigue_bar import UNKNOWN_FATIGUE
 from tools.constants import (
     TEXT,
     UNKNOWN_VALUE,
@@ -53,7 +54,6 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
-    convert_ratio_to_percentage,
     get_potential_text,
     get_health_string
 )
@@ -171,9 +171,9 @@ class AthleteScreen(OlympeScreen):
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
                 "@", str(int(self.athlete.reputation)) if reputation_unlocked else UNKNOWN_VALUE),
-            fatigue=self.my_text["fatigue"].replace(
-                "@", convert_ratio_to_percentage(self.athlete.fatigue)
-                if fatigue_unlocked else UNKNOWN_VALUE),
+            fatigue_text=TEXT.general["fatigue"] if fatigue_unlocked else
+            self.my_text["fatigue"].replace("@", UNKNOWN_VALUE),
+            fatigue=self.athlete.fatigue if fatigue_unlocked else UNKNOWN_FATIGUE,
             health=get_health_string(athlete=self.athlete) if health_unlocked else
             self.my_text["health"].replace("@", UNKNOWN_VALUE),
             font_ratio=self.font_ratio,

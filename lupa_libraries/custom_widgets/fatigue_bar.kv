@@ -1,0 +1,60 @@
+#:kivy 2.2.1
+#:set FATIGUE_BAR_HEIGHT 9
+#:set FATIGUE_MARGIN 10
+
+<FatigueBar>:
+
+    canvas:
+        Color:
+            rgba: COLORS.track
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [self.height/2]
+        Color:
+            rgba: self.change_color if self.change_ratio > self.kept_ratio else COLORS.transparent
+        RoundedRectangle:
+            pos: self.pos
+            size: max(self.width*self.change_ratio, self.height), self.height
+            radius: [self.height/2]
+        Color:
+            rgba: self.kept_color if self.kept_ratio > 0 else COLORS.transparent
+        RoundedRectangle:
+            pos: self.pos
+            size: max(self.width*self.kept_ratio, self.height), self.height
+            radius: [self.height/2]
+
+<FatigueLabel>:
+
+    canvas.before:
+        Color:
+            rgba: COLORS.pill if self.has_background else COLORS.transparent
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [min(RADIUS*self.font_ratio, self.height/2)]
+
+    Label:
+        id: name_label
+        text: root.text
+        size_hint: (None, None)
+        width: self.texture_size[0] if not root.is_vertical and root.fatigue >= 0 else root.width
+        height: root.height/2 if root.is_vertical else root.height
+        x: 0 if root.is_vertical or root.fatigue < 0 else FATIGUE_MARGIN*root.font_ratio*root.has_background
+        y: root.height*0.44 if root.is_vertical else 0
+        text_size: (self.width, self.height) if root.is_vertical or root.fatigue < 0 else (None, None)
+        font_name: PATH_TEXT_FONT
+        font_size: root.font_size*root.font_ratio
+        color: COLORS.white
+        halign: "center"
+        valign: "middle"
+
+    FatigueBar:
+        fatigue: root.fatigue
+        new_fatigue: root.new_fatigue
+        opacity: 1 if root.fatigue >= 0 else 0
+        size_hint: (None, None)
+        height: FATIGUE_BAR_HEIGHT*root.font_ratio
+        x: FATIGUE_MARGIN*root.font_ratio if root.is_vertical else name_label.right + FATIGUE_MARGIN*root.font_ratio
+        width: max(0, root.width - self.x - FATIGUE_MARGIN*root.font_ratio*root.has_background)
+        y: root.height*0.2 if root.is_vertical else (root.height - self.height)/2

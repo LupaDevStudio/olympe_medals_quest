@@ -57,7 +57,6 @@ from tools.data_structures import (
     Athlete,
     LEARNING_RATE_DOUBLE_FLAME,
     LEARNING_RATE_FLAME,
-    MIN_FATIGUE_TIRED_PORTRAIT,
     SPORTS,
     convert_points_to_tier_rank
 )
@@ -94,6 +93,7 @@ from tools.path import (
 )
 from tools.sounds import play_effect
 from ._common import fit_text
+from .fatigue_bar import UNKNOWN_FATIGUE
 from .money_layout import MoneyLayout
 from .pressed_buttons import (
     IconPressedButton,
@@ -669,7 +669,8 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
     age = StringProperty()
     reputation = StringProperty()
     fire_text = StringProperty()
-    fatigue = StringProperty()
+    fatigue_text = StringProperty()
+    fatigue = NumericProperty(0)
     health = StringProperty()
 
     fire_unlocked = BooleanProperty(True)
@@ -864,9 +865,12 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
-    # Line at the bottom of the card, for the trait or the fatigue
+    # Line at the bottom of the card, for the trait and the salary
     information = StringProperty()
-    
+    # Bar above this line, hidden if the fatigue is unknown
+    fatigue_name = StringProperty()
+    fatigue = NumericProperty(UNKNOWN_FATIGUE)
+
     def get_information_height(self) -> float:
         if self.information == "":
             return 0
@@ -908,7 +912,8 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             main_sport=self.main_sport,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
-            y=(MARGIN + self.information_height) * self.font_ratio,
+            y=(MARGIN + self.information_height + (
+                INFORMATION_HEIGHT if self.fatigue != UNKNOWN_FATIGUE else 0)) * self.font_ratio,
             size_hint=(0.9, None),
             height=total_height
         )
@@ -1299,7 +1304,9 @@ class CompleteInscriptionCard(RelativeLayout):
     main_sport = StringProperty()
     image_source = StringProperty()
     best_medal_source = StringProperty()
-    fatigue_evolution = StringProperty()
+    fatigue_name = StringProperty()
+    fatigue = NumericProperty(0)
+    new_fatigue = NumericProperty(0)
     health = StringProperty()
     wound_risk = StringProperty()
     offset_labels = NumericProperty(0)
@@ -1391,12 +1398,13 @@ class SmallInscriptionCard(RelativeLayout):
 
 class AthleteStateRow(BoxLayout):
     """
-    Fatigue and injury risk of an athlete, in red when they are too high.
+    Bar of the fatigue and injury risk of an athlete, in red when they are too high.
     """
 
-    fatigue_text = StringProperty()
+    fatigue_name = StringProperty()
+    fatigue = NumericProperty(0)
+    new_fatigue = NumericProperty(0)
     injury_text = StringProperty()
-    is_tired = BooleanProperty(False)
     is_at_risk = BooleanProperty(False)
     font_ratio = NumericProperty(1)
 
@@ -1426,7 +1434,7 @@ class PlanificationCard(RelativeLayout):
         self.bind(athlete=self.update_card)
         self.update_card()
 
-    def get_state(self) -> dict[str, str | bool]:
+    def get_state(self) -> dict[str, str | float | bool]:
         """
         Get the properties of the row with the state of the athlete after the planning.
         """
@@ -1435,10 +1443,9 @@ class PlanificationCard(RelativeLayout):
         virtual_state = self.athlete.get_virtual_state_after_planning()
         fatigue, injury_risk = virtual_state["fatigue"], virtual_state["injury_risk"]
         state = {
-            "fatigue_text": TEXT.general["fatigue_evolution"].replace(
-                "@", convert_ratio_to_percentage(self.athlete.fatigue)).replace(
-                "€", convert_ratio_to_percentage(fatigue)),
-            "is_tired": fatigue >= MIN_FATIGUE_TIRED_PORTRAIT
+            "fatigue_name": TEXT.general["fatigue"],
+            "fatigue": self.athlete.fatigue,
+            "new_fatigue": fatigue
         }
         if self.injury_unlocked:
             state["injury_text"] = TEXT.planification["injury"].replace(

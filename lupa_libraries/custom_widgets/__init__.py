@@ -29,6 +29,7 @@ from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.calendar_animation import CalendarAnimation
 from lupa_libraries.custom_widgets.competition_animation import CompetitionAnimation
 from lupa_libraries.custom_widgets.pictogram import Pictogram
+from lupa_libraries.custom_widgets.fatigue_bar import FatigueBar, FatigueLabel
 from lupa_libraries.custom_widgets.olympe_widgets import (
     create_information_label,
     CharacterButtonWithIcon,

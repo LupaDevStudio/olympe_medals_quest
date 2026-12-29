@@ -81,9 +81,12 @@
 
         ### Fatigue, injury risk and reputation ###
 
-        SurroundedLabel:
+        FatigueLabel:
             id: fatigue
             text: root.fatigue_label
+            fatigue: root.current_fatigue
+            new_fatigue: root.new_fatigue
+            is_vertical: True
             font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
             size_hint: (0.255 if root.reputation_unlocked and root.injury_risk_unlocked else 0.425, None)

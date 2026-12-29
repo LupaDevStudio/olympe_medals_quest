@@ -33,6 +33,7 @@ from lupa_libraries.custom_widgets import (
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.fatigue_bar import FatigueBar
 from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
 from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
@@ -420,11 +421,25 @@ class TestWidgets(unittest.TestCase):
         Builder.load_string("\n".join(directives))
         list_files = [
             f"lupa_libraries/custom_widgets/{name}.kv" for name in (
-                "pressed_buttons", "money_layout", "surronded_label", "olympe_widgets")]
+                "pressed_buttons", "money_layout", "surronded_label", "fatigue_bar",
+                "olympe_widgets")]
         for file_name in list_files:
             path = str(PATH_PROJECT / file_name)
             Builder.load_file(path)
             self.addCleanup(Builder.unload_file, path)
+
+    def test_bar_of_the_fatigue(self):
+        for fatigue, color in ((0, COLORS.green_gain), (0.5, COLORS.gold), (0.7, COLORS.red)):
+            bar = FatigueBar(fatigue=fatigue)
+            self.assertEqual((bar.kept_ratio, bar.change_ratio), (fatigue, fatigue))
+            self.assertEqual(tuple(bar.kept_color), color)
+        # The variation is displayed after the current fatigue, or inside it
+        for new_fatigue, ratios, color in (
+                (0.6, (0.5, 0.6), COLORS.gold), (0.9, (0.5, 0.9), COLORS.red),
+                (0.2, (0.2, 0.5), COLORS.green_gain)):
+            bar = FatigueBar(fatigue=0.5, new_fatigue=new_fatigue)
+            self.assertEqual((bar.kept_ratio, bar.change_ratio), ratios)
+            self.assertEqual(tuple(bar.change_color), color)
 
     def test_hidden_parts_of_the_cards_are_not_created(self):
         self.load_graphics()

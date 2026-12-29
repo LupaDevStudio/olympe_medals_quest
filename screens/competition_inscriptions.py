@@ -71,7 +71,7 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     format_money,
-    get_fatigue_and_injury_labels,
+    get_injury_label,
     get_health_string,
     get_rewards_text
 )
@@ -257,11 +257,11 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         height = self.font_ratio * (
                             HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
 
-                    fatigue_label, injury_label = get_fatigue_and_injury_labels(
+                    new_fatigue = clamp(
+                        athlete.fatigue + FATIGUE_FIGHT * athlete.get_trait_factor("fatigue"))
+                    injury_label = get_injury_label(
                         athlete=athlete,
-                        fatigue=clamp(
-                            athlete.fatigue +
-                            FATIGUE_FIGHT * athlete.get_trait_factor("fatigue")),
+                        fatigue=new_fatigue,
                         injury_risk=athlete.injury_risk)
 
                     inscription_card = CompleteInscriptionCard(
@@ -274,7 +274,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         health=get_health_string(athlete=athlete),
                         size_hint=(1, None),
                         height=height,
-                        fatigue_evolution=fatigue_label,
+                        fatigue_name=TEXT.general["fatigue"],
+                        fatigue=athlete.fatigue,
+                        new_fatigue=new_fatigue,
                         # Hidden before the introduction of the injuries
                         wound_risk=injury_label if "injury" in self.GAME.unlocked_modes else "",
                         button_text=button_text,

@@ -17,7 +17,7 @@
         "previous": "Previous",
         "level": "Level",
         "short_level": "Lvl.",
-        "fatigue_evolution": "Fatigue: @% -> €%",
+        "fatigue": "Fatigue",
         "reputation_evolution": "Reputation: @ -> €",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
@@ -213,7 +213,6 @@
             "salary": "Salary",
             "reputation": "Reputation"
         },
-        "fatigue": "Fatigue @%",
         "available_in": "Unavailable"
     },
     "recruit": {
@@ -234,7 +233,7 @@
     },
     "athlete": {
         "fire": "Fire",
-        "fatigue": "Fatigue: @%",
+        "fatigue": "Fatigue: @",
         "health": "Health: @",
         "trait": "Personality trait",
         "plan": "Schedule"

@@ -131,7 +131,7 @@ from tools.olympe import (
     get_known_tutorials,
     generate_and_add_first_athlete,
     get_activity_effects_text,
-    get_fatigue_and_injury_labels,
+    get_injury_label,
     generate_rival,
     generate_age,
     generate_athlete,
@@ -1573,10 +1573,10 @@ class TestPlannings(unittest.TestCase):
         for activity_id in ("vacation", "convalescence_1"):
             athlete.current_planning = [activity_id] * 3
             state = athlete.get_virtual_state_after_planning()
-            list_labels.append(get_fatigue_and_injury_labels(
+            list_labels.append(get_injury_label(
                 athlete=athlete, fatigue=state["fatigue"], injury_risk=state["injury_risk"]))
         self.assertEqual(list_labels[0], list_labels[1])
-        self.assertIn("->", list_labels[0][1])
+        self.assertIn("->", list_labels[0])
 
     def test_real_injury_risk_of_the_activities(self):
         game = prepare_game()

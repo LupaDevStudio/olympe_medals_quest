@@ -203,9 +203,9 @@ def get_health_string(athlete: Athlete) -> str:
 def convert_ratio_to_percentage(ratio: float) -> str:
     return str(round(100 * ratio))
 
-def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk: float) -> tuple[str, str]:
+def get_injury_label(athlete: Athlete, fatigue: float, injury_risk: float) -> str:
     """
-    Build the labels showing how the health of the athlete will evolve.
+    Build the label showing how the probability to be injured will evolve.
 
     Parameters
     ----------
@@ -218,17 +218,13 @@ def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk:
 
     Returns
     -------
-    tuple[str, str]
-        Label for the fatigue and label for the probability to be injured.
+    str
+        Label with the current and the expected probabilities.
     """
-    fatigue_label = TEXT.general["fatigue_evolution"].replace(
-        "@", convert_ratio_to_percentage(athlete.fatigue)).replace(
-        "€", convert_ratio_to_percentage(fatigue))
-    injury_label = TEXT.general["injury_evolution"].replace(
+    return TEXT.general["injury_evolution"].replace(
         "@", convert_ratio_to_percentage(athlete.get_probability_injury())).replace(
         "€", convert_ratio_to_percentage(athlete.get_probability_injury(
             injury_risk=injury_risk, fatigue=fatigue)))
-    return fatigue_label, injury_label
 
 def get_reputation_label(reputation: float, new_reputation: float) -> str:
     """
