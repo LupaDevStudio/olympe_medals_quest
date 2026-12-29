@@ -1464,7 +1464,7 @@
         "cautious": {
             "name": "Prudent",
             "description": {
-                "health_risk": "[HEALTH_RISK] -50 %",
+                "injury": "blessures -50 %",
                 "fight": "performances -2 %"
             }
         }

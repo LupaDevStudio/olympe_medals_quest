@@ -1464,7 +1464,7 @@
         "cautious": {
             "name": "Cautious",
             "description": {
-                "health_risk": "[HEALTH_RISK] -50%",
+                "injury": "injuries -50%",
                 "fight": "performance -2%"
             }
         }
