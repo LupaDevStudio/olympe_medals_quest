@@ -111,15 +111,14 @@ export function PlanificationScreen() {
       )}>
       {area => (
         <Card width={area.width} title={planification.planification} style={{ height: area.height }}>
-          <ScrollArea isMain>
-            <ProgressiveList items={game.team} getKey={athlete => athlete.id}>
+          <ScrollArea isMain isLong>
+            <ProgressiveList isCached items={game.team} getKey={athlete => athlete.id}>
               {(athlete, index) => (
-
-                  <PlanningCard
-                    athlete={athlete} width={area.width - LIST_MARGINS * unit}
-                    isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
-                    guideId={index === 0 ? 'planning_card' : undefined}
-                  />
+                <PlanningCard
+                  athlete={athlete} width={area.width - LIST_MARGINS * unit}
+                  isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
+                  guideId={index === 0 ? 'planning_card' : undefined}
+                />
               )}
             </ProgressiveList>
           </ScrollArea>

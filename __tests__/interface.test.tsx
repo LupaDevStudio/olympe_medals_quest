@@ -15,6 +15,7 @@ import { startFight } from '../src/engine/fight';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
 import { TEXT } from '../src/i18n/text';
+import { getPortraitKey, PORTRAITS } from '../src/portraits/images';
 import {
   closeApp, createGame, find, findAll, getTexts, goTo, openApp, press, wait,
 } from './helpers/interface';
@@ -119,6 +120,19 @@ describe('screens', () => {
     expect(OVERLAYS.list).toHaveLength(0);
     expect(ROUTER.current.id).toBe('recruit');
     expect(SESSION.game.money).toBe(money);
+  });
+
+  test('the portraits are converted before the menus are opened', async () => {
+    const game = createGame();
+    await openApp(game);
+    // The portraits of the previous tests may be waiting too
+    for (let index = 0; index < 60 && PORTRAITS.getNext() !== null; index++) {
+      await wait(200);
+    }
+    expect(PORTRAITS.getNext()).toBeNull();
+    for (const { id, age, mood } of [...game.team, ...game.recrutableAthletes]) {
+      expect(PORTRAITS.get(getPortraitKey(id, age, mood))).toBe('data:image/png;base64,image');
+    }
   });
 
   test('an activity is chosen for the three months', async () => {

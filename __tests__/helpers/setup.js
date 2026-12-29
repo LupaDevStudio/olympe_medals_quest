@@ -75,3 +75,8 @@ jest.mock('react-native/Libraries/Utilities/BackHandler', () => {
     },
   };
 });
+
+// The portraits are immediately converted into images
+jest.mock('react-native-svg/lib/commonjs/fabric/NativeSvgViewModule', () => ({
+  __esModule: true, default: { toDataURL: (_tag, _options, callback) => callback('image') },
+}));

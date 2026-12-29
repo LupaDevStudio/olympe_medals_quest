@@ -3,6 +3,7 @@ import React, { ComponentRef, ReactNode, useEffect, useRef, useState } from 'rea
 import { Animated, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 
 import { GuideTargetId, HostView, setMainScroll, useGuideTarget } from '../guides/targets';
+import { PORTRAITS } from '../portraits/images';
 import { COLORS, SIZES, useUnit } from '../theme';
 
 /** Usual margins of the lists inside the cards, the bar being on the right. */
@@ -25,6 +26,8 @@ type Props = {
   barMargin?: number;
   /** Whether it is the main list of the screen, scrolled by the guides. */
   isMain?: boolean;
+  /** Whether the elements outside the visible part are not drawn at all. */
+  isLong?: boolean;
   /** The list goes back to its beginning when this value changes. */
   resetKey?: string | number;
   style?: StyleProp<ViewStyle>;
@@ -33,8 +36,8 @@ type Props = {
 };
 
 export function ScrollArea({
-  children, padding = LIST_PADDING, gap = SIZES.margin, barMargin = 8, isMain = false, resetKey, style,
-  contentStyle, guideId,
+  children, padding = LIST_PADDING, gap = SIZES.margin, barMargin = 8, isMain = false, isLong = false,
+  resetKey, style, contentStyle, guideId,
 }: Props) {
   const unit = useUnit();
   const guideTarget = useGuideTarget(guideId);
@@ -73,18 +76,30 @@ export function ScrollArea({
       onLayout={event => setViewHeight(event.nativeEvent.layout.height)}>
       <Animated.ScrollView
         ref={scrollView}
+        removeClippedSubviews={isLong}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: offset } } }], { useNativeDriver: true })}
-        onScrollBeginDrag={() => setScrolling(true)}
-        onScrollEndDrag={() => setScrolling(false)}
+        onScrollBeginDrag={() => {
+          PORTRAITS.pause(true);
+          setScrolling(true);
+        }}
+        onScrollEndDrag={() => {
+          PORTRAITS.pause(true);
+          setScrolling(false);
+        }}
+        onMomentumScrollEnd={() => PORTRAITS.pause(false)}
         onContentSizeChange={(_, height) => setContentHeight(height)}
         contentContainerStyle={[{
           paddingTop: top * unit, paddingBottom: bottom * unit, paddingLeft: left * unit,
           paddingRight: right * unit,
         }, contentStyle]}>
-        <View ref={content} collapsable={false} style={{ gap: gap * unit }}>{children}</View>
+        <View
+          ref={content} collapsable={false} removeClippedSubviews={isLong}
+          style={{ gap: gap * unit }}>
+          {children}
+        </View>
       </Animated.ScrollView>
       {hiddenHeight > 1 && (
         <Animated.View

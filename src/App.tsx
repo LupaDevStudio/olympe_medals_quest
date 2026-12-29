@@ -15,6 +15,7 @@ import { USER_DATA } from './engine/userData';
 import { GuideLayer } from './guides/GuideLayer';
 import { setRootView } from './guides/targets';
 import { TEXT } from './i18n/text';
+import { PortraitsFactory } from './portraits/PortraitsFactory';
 import { readSaves, writeSaves } from './storage/saves';
 import { COLORS, LayoutProvider } from './theme';
 
@@ -52,6 +53,7 @@ function MainApp() {
   return (
     <LayoutProvider>
       <MusicPlayer />
+      <PortraitsFactory />
       <OverlayHost><CurrentScreen /></OverlayHost>
       <GuideLayer />
       <AchievementNotifier />

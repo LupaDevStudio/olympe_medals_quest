@@ -78,12 +78,13 @@ function ReliefButton({
           <View
             style={[layer(pressed && !isDisabled ? offset : -offset), {
               backgroundColor: face, alignItems: 'center', justifyContent: 'center',
-              overflow: 'hidden',
             }]}>
             {!isDisabled && (
               <View
                 style={{
                   position: 'absolute', left: 0, right: 0, top: 0, height: height / 2,
+                  // Hiding what goes beyond the button would be slower to draw
+                  borderTopLeftRadius: borderRadius, borderTopRightRadius: borderRadius,
                   backgroundColor: LIGHT,
                 }}
               />

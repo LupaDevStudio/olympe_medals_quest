@@ -198,10 +198,10 @@ export function RecruitScreen() {
               </>
             )}
             <ScrollArea
-              isMain resetKey={`${order}${sportId}`}
+              isMain isLong resetKey={`${order}${sportId}`}
               style={{ marginTop: 13 * unit }}>
               {candidates.length === 0 && <Label>{texts.no_athlete}</Label>}
-              <ProgressiveList items={athletes} getKey={athlete => athlete.id}>
+              <ProgressiveList isCached items={athletes} getKey={athlete => athlete.id}>
                 {(athlete, index) => {
                   const AthleteCard = isUnfolded(athlete.id) ? CompleteCard : ReducedCard;
                   return (
