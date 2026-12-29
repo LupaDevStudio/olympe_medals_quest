@@ -11,7 +11,7 @@ import type { RankedAthlete } from '../../engine/fight';
 import { COLORS, FONT_SIZES, useUnit } from '../../theme';
 
 const ROW_HEIGHT = 30;
-const POINTS_WIDTH = 95;
+const POINTS_WIDTH = 88;
 
 type Props = RankedAthlete & {
   index: number;

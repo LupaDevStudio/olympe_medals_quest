@@ -41,7 +41,7 @@ function chooseLanguage(): void {
 
 export function HomeScreen() {
   useUserData();
-  const { width, height, unit, insets } = useLayout();
+  const { width, height, insets } = useLayout();
   const { home, accessibility } = TEXT.data;
   // The logo appears with a small bounce
   const [logoScale] = useState(() => new Animated.Value(0.6));

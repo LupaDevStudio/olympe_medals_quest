@@ -20,7 +20,7 @@ import { clamp } from '../../engine/math';
 import { TEXT } from '../../i18n/text';
 import { FONT_SIZES, SIZES, useUnit } from '../../theme';
 
-const MEDAL_RATIO = 0.35;
+const MEDAL_RATIO = 0.3;
 
 type Props = {
   athlete: Athlete;
@@ -47,7 +47,7 @@ export function InscriptionCard({ athlete, sportId, width, isFolded, onFold }: P
   const isSelected = game.isAthleteSelected(athlete, sportId);
   const price = PRICE_FIGHT_SELECTION[SPORTS[sportId].category];
   const priceText = price > 0 && !isFolded
-    ? ` (${TEXT.addCurrency(TEXT.formatShortMoney(price))})` : '';
+    ? ` (${TEXT.addCurrency(TEXT.formatNumber(price))})` : '';
   const button = {
     label: isSelected ? texts.unselect : texts.select + priceText,
     color: isSelected ? 'red' as const : 'blue' as const,

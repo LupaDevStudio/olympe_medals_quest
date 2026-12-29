@@ -5,6 +5,12 @@ import { Animated, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 import { GuideTargetId, HostView, setMainScroll, useGuideTarget } from '../guides/targets';
 import { COLORS, SIZES, useUnit } from '../theme';
 
+/** Usual margins of the lists inside the cards, the bar being on the right. */
+export const LIST_PADDING = { top: 5, left: 8.5, right: 18.5 };
+/** Space around the elements of these lists, with the borders of the card. */
+export const LIST_MARGINS = 30;
+/** Space above the lists. */
+const LIST_TOP = 8;
 const BAR_WIDTH = 5;
 const MIN_BAR_HEIGHT = 24;
 /** Space above an element shown by the guides. */
@@ -27,7 +33,7 @@ type Props = {
 };
 
 export function ScrollArea({
-  children, padding = {}, gap = SIZES.margin, barMargin = 8, isMain = false, resetKey, style,
+  children, padding = LIST_PADDING, gap = SIZES.margin, barMargin = 8, isMain = false, resetKey, style,
   contentStyle, guideId,
 }: Props) {
   const unit = useUnit();
@@ -63,7 +69,7 @@ export function ScrollArea({
   const { top = 0, bottom = SIZES.margin, left = 0, right = 0 } = padding;
   return (
     <View
-      ref={guideTarget} collapsable={guideId === undefined} style={[{ flex: 1 }, style]}
+      ref={guideTarget} collapsable={guideId === undefined} style={[{ flex: 1, marginTop: LIST_TOP * unit }, style]}
       onLayout={event => setViewHeight(event.nativeEvent.layout.height)}>
       <Animated.ScrollView
         ref={scrollView}

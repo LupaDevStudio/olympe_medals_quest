@@ -16,7 +16,7 @@ import { Pill } from '../components/Pill';
 import { FatigueBar } from '../components/Progress';
 import { Row } from '../components/Row';
 import { Screen } from '../components/Screen';
-import { ScrollArea } from '../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SkillsList } from '../components/Skills';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
@@ -132,10 +132,10 @@ export function AthleteScreen({ athlete }: ScreensParams['athlete']) {
     <Screen
       titleIcon="team" money={game.money} navigationId="team" onBack={() => ROUTER.goBack()}>
       {({ width, height }) => {
-        const cardWidth = width - 33 * unit;
+        const cardWidth = width - LIST_MARGINS * unit;
         return (
           <Card width={width} title={athlete.fullName} style={{ height }}>
-            <ScrollArea isMain padding={{ top: 5, left: 10, right: 20 }}>
+            <ScrollArea isMain>
               <MainInformation athlete={athlete} width={cardWidth} />
               {canPlan && (
                 <Button

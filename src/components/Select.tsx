@@ -138,7 +138,7 @@ export function Select<Id extends string>({
       }, style]}>
       <FittedLabel size={size} width={width - 46 * unit} height={0.9 * height}>{name}</FittedLabel>
       <Icon
-        name="right_arrow" size={12 * unit} color={isOpen ? COLORS.gold : COLORS.white}
+        name="right_arrow" size={15 * unit} color={isOpen ? COLORS.gold : COLORS.white}
         style={{ transform: [{ rotate: isOpen ? '-90deg' : '90deg' }] }}
       />
     </Pressable>

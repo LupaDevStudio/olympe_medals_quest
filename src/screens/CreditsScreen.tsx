@@ -56,7 +56,7 @@ function getLines(): Line[] {
 }
 
 export function CreditsScreen({ mode }: ScreensParams['credits']) {
-  const { width, height, unit, insets } = useLayout();
+  const { width, height, insets } = useLayout();
   const [textHeight, setTextHeight] = useState(0);
   const [isFinished, setFinished] = useState(false);
   const [progress] = useState(() => new Animated.Value(0));

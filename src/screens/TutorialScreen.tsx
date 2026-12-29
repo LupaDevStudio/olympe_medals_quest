@@ -73,7 +73,7 @@ export function TutorialScreen() {
                 />
               ))}
             </View>
-            <ScrollArea padding={{ left: 10, right: 20 }} resetKey={selectedId}>
+            <ScrollArea padding={{ left: 8.5, right: 18.5 }} resetKey={selectedId}>
               {selected === undefined && <Label>{settings.no_tutorial}</Label>}
               {selected?.tutorials.map(id => (
                 <StackCard key={id} backgroundColor={COLORS.cardInCard}>

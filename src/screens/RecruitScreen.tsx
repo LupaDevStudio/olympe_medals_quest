@@ -15,7 +15,7 @@ import { IconOption } from '../components/Options';
 import { Pill } from '../components/Pill';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
-import { ScrollArea } from '../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
 import { SkillsList } from '../components/Skills';
 import type { Athlete } from '../engine/athlete';
@@ -124,7 +124,7 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
             TEXT.replaceNumber(recruit.time_left, athlete.timeForRecruit)}
         </Label>
         <Button
-          label={`${general.recruit}${TEXT.addCurrency(TEXT.formatShortMoney(athlete.recruitPrice))}`}
+          label={`${general.recruit}${TEXT.addCurrency(TEXT.formatNumber(athlete.recruitPrice))}`}
           width={0.6 * width} height={SIZES.button * unit} style={{ alignSelf: 'center' }}
           isDisabled={!game.canRecruitAthlete(athlete)}
           onPress={() => askRecruitAthlete(game, athlete)}
@@ -175,7 +175,7 @@ export function RecruitScreen() {
       titleIcon="recruit" money={game.money} navigationId="team" tabs={TEAM_TABS}
       onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => {
-        const listWidth = width - 33 * unit;
+        const listWidth = width - LIST_MARGINS * unit;
         return (
           <Card
             width={width} style={{ height }}
@@ -193,8 +193,8 @@ export function RecruitScreen() {
               </>
             )}
             <ScrollArea
-              isMain resetKey={`${order}${sportId}`} padding={{ top: 5, left: 10, right: 20 }}
-              style={{ marginTop: 3 * unit }}>
+              isMain resetKey={`${order}${sportId}`}
+              style={{ marginTop: 13 * unit }}>
               {candidates.length === 0 && <Label>{texts.no_athlete}</Label>}
               <ProgressiveList items={athletes} getKey={athlete => athlete.id}>
                 {(athlete, index) => {

@@ -90,7 +90,7 @@ export function AchievementsScreen() {
     <Screen background="medals" titleIcon="achievements" onBack={() => ROUTER.navigate('home')}>
       {({ width, height }) => (
         <Card width={width} title={menu.title} style={{ height }}>
-          <ScrollArea padding={{ top: 5, left: 10, right: 20 }}>
+          <ScrollArea>
             <GoalRow
               text={menu.unlocked} progressText={`${number} / ${total}`} ratio={number / total}
             />

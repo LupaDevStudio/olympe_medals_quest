@@ -24,7 +24,7 @@ function Legend() {
   const { width, height, unit } = useLayout();
   const margin = SIZES.margin * unit;
   const itemWidth = (width - 6 * margin) / STATS.length;
-  const itemHeight = 0.3 * LEGEND_HEIGHT * height;
+  const itemHeight = 0.38 * LEGEND_HEIGHT * height;
   return (
     <View
       style={{
@@ -42,7 +42,7 @@ function Legend() {
             }}
           />
           <FittedLabel
-            size={FONT_SIZES.small} width={itemWidth} height={itemHeight * 1.2} align="center"
+            size={FONT_SIZES.small} width={itemWidth} height={itemHeight} align="center"
             maxLines={1}>
             {TEXT.data.stats[stat as StatId]}
           </FittedLabel>

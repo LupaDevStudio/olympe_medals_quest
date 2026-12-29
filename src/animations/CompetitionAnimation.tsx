@@ -275,9 +275,9 @@ export function CompetitionAnimation({
       onPress={press}
       style={{ flex: 1, backgroundColor: COLORS.darkBlue, paddingTop: insets.top }}>
       <Background name={getArena(sportId)} opacity={0.22} />
-      <View style={{ alignItems: 'center', marginTop: 0.045 * height }}>
+      <View style={{ alignItems: 'center', marginTop: 0.045 * height, gap: 5 * unit }}>
         <Pictogram sportId={sportId} width={pictogramSize} />
-        <Label font="title" size={21} color={COLORS.gold} align="center" style={{ marginTop: 6 * unit }}>
+        <Label font="title" size={21} color={COLORS.gold} align="center">
           {title}
         </Label>
         <Label size={FONT_SIZES.subtitle} align="center">{subtitle}</Label>

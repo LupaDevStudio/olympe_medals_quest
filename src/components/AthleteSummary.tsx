@@ -62,7 +62,7 @@ export function AthleteSummary({
   const portrait = usePortraitPart({
     athlete, onPress, guideId: guidePrefix && `${guidePrefix}_portrait`,
   });
-  const priceWidth = 0.27 * width;
+  const priceWidth = 0.33 * width;
   const right = onPress !== undefined
     ? { width: 14 * unit, element: <Icon name="right_arrow" size={14 * unit} /> }
     : {
@@ -90,11 +90,13 @@ export function AthleteSummary({
           />
         )}
         <Touchable guideId={guidePrefix && `${guidePrefix}_information`} style={{}}>
-          <Label
-            size={FONT_SIZES.small} color={COLORS.grayText}
-            style={{ lineHeight: SIZES.information * unit }}>
-            {information}
-          </Label>
+          <View
+            style={{
+              minHeight: information.split('\n').length * SIZES.information * unit,
+              justifyContent: 'center',
+            }}>
+            <Label size={FONT_SIZES.small} color={COLORS.grayText}>{information}</Label>
+          </View>
         </Touchable>
       </View>
     </Card>

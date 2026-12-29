@@ -40,7 +40,7 @@ export function SportsBar({ sports, index, onSelect }: Props) {
         borderBottomColor: COLORS.border,
       }}>
       <ScrollView
-        ref={scrollView} horizontal showsHorizontalScrollIndicator={false}
+        ref={scrollView} horizontal persistentScrollbar indicatorStyle="white"
         contentContainerStyle={{
           alignItems: 'center', gap: TAB_MARGIN * unit, paddingHorizontal: TAB_MARGIN * unit,
         }}>

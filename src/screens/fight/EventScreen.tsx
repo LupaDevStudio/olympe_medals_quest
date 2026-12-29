@@ -15,7 +15,7 @@ import { MEDALS_TYPES } from '../../components/Medal';
 import { SegmentedControl } from '../../components/Options';
 import { Row } from '../../components/Row';
 import { Screen } from '../../components/Screen';
-import { ScrollArea } from '../../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import type { Athlete } from '../../engine/athlete';
 import { COUNTRY_NAME, MIN_FATIGUE_TIRED } from '../../engine/constants';
 import {
@@ -221,7 +221,7 @@ export function EventScreen() {
         </>
       )}>
       {({ width, height }) => {
-        const listWidth = width - 33 * unit;
+        const listWidth = width - LIST_MARGINS * unit;
         return (
           <>
             {/* Sport and place of the event */}
@@ -246,7 +246,7 @@ export function EventScreen() {
               }}>
               <ScrollArea
                 isMain resetKey={`${sportId}${state.rounds.length}`}
-                padding={{ top: 5, left: 10, right: 20 }} guideId="ranking">
+                guideId="ranking">
                 {!isFinished && ourAthletes.map(({ athlete, position }, index) => (
                   <TacticCard
                     key={athlete.id} athlete={athlete} sportId={sportId} position={position}

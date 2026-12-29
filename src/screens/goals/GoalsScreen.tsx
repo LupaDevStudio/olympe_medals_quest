@@ -9,7 +9,7 @@ import { Card, StackCard } from '../../components/Card';
 import { Label } from '../../components/Label';
 import { GoalRow } from '../../components/Progress';
 import { Screen } from '../../components/Screen';
-import { ScrollArea } from '../../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import {
   checkGoals, claimRewards, getGoalProgress, getGoalProgressText, getGoalText, getPendingRewards,
   getRewardText,
@@ -23,7 +23,7 @@ import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../the
 export function useCardButtonWidth(): number {
   const { width, unit } = useLayout();
   // The list has its own margins and its bar
-  return RATIOS.cardWidth * width - (33 + 24) * unit;
+  return RATIOS.cardWidth * width - (LIST_MARGINS + 24) * unit;
 }
 
 const TABS: TabId[] = ['objectives', 'sponsors'];
@@ -103,7 +103,7 @@ export function GoalsScreen({ title, isAboutSponsors = false, children }: Props)
       onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => (
         <Card width={width} title={title} style={{ height }}>
-          <ScrollArea isMain padding={{ top: 5, left: 10, right: 20 }}>
+          <ScrollArea isMain>
             <RewardsCard isAboutSponsors={isAboutSponsors} />
             {children}
           </ScrollArea>

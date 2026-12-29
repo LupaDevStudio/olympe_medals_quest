@@ -2,7 +2,9 @@
 import React, { ReactNode } from 'react';
 import { StyleProp, Text, TextStyle } from 'react-native';
 
-import { COLORS, fitText, FONT_SIZES, FontId, FONTS, useUnit } from '../theme';
+import { COLORS, fitText, FONT_SIZES, FontId, FONTS, getLineHeight, useUnit } from '../theme';
+
+const ACCENT_RATIO = 0.2;
 
 type Props = {
   children: ReactNode;
@@ -23,6 +25,8 @@ export function Label({
   style, isHeader = false,
 }: Props) {
   const unit = useUnit();
+  // The accents of the capital letters go beyond the line, and must not be cut
+  const accentSpace = ACCENT_RATIO * size * unit;
   return (
     <Text
       allowFontScaling={false}
@@ -30,7 +34,8 @@ export function Label({
       numberOfLines={lines}
       style={[{
         color, fontFamily: FONTS[font], fontSize: size * unit, textAlign: align,
-        includeFontPadding: false,
+        includeFontPadding: false, lineHeight: getLineHeight(font, size * unit),
+        paddingTop: accentSpace, marginTop: -accentSpace,
       }, style]}>
       {children}
     </Text>
@@ -47,12 +52,14 @@ type FittedProps = Omit<Props, 'children' | 'lines'> & {
 
 /** Text whose size is reduced to be entirely visible in a given space. */
 export function FittedLabel({
-  children, width, height, maxLines, size = FONT_SIZES.label, font = 'text', ...props
+  children, width, height, maxLines, size = FONT_SIZES.label, font = 'text', style, ...props
 }: FittedProps) {
   const unit = useUnit();
   const fitted = fitText(children, { font, size: size * unit, width, height, maxLines });
   return (
-    <Label {...props} font={font} size={fitted.size / unit} lines={fitted.lines}>
+    <Label
+      {...props} font={font} size={fitted.size / unit} lines={fitted.lines}
+      style={[{ maxWidth: width }, style]}>
       {children}
     </Label>
   );

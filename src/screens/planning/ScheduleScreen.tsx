@@ -19,7 +19,7 @@ import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
 import type { Game } from '../../engine/game';
 import { getActivityText, getInjuryLabel, getReputationLabel } from '../../engine/labels';
-import { modulo } from '../../engine/math';
+import { modulo, sum } from '../../engine/math';
 import {
   areTemplatesFull, canSaveTemplate, MAX_PLANNING_TEMPLATES, saveTemplate,
 } from '../../engine/plannings';
@@ -29,6 +29,7 @@ import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../the
 import { ActivityPopup } from './ActivityPopup';
 
 const ARROW_WIDTH = 34;
+const INJURY_WEIGHT = 1.43;
 
 /** Write the name of an information above its value. */
 const splitLabel = (label: string) => label.replace(/\s*:\s*/, '\n');
@@ -72,8 +73,9 @@ function StateRow({ athlete, width }: { athlete: Athlete; width: number }) {
   const { fatigue, injury_risk: injuryRisk } = athlete.getStateAfterPlanning();
   const gap = SIZES.margin * unit;
   const height = SIZES.button * unit;
-  const number = 1 + Number(hasInjury) + Number(hasReputation);
-  const cellWidth = (width - (number - 1) * gap) / number;
+  // The text about the injuries is longer than the other ones
+  const weights = [1, ...hasInjury ? [hasReputation ? INJURY_WEIGHT : 1] : [], ...hasReputation ? [1] : []];
+  const cellWidth = (width - (weights.length - 1) * gap) / sum(weights);
   const size = { width: cellWidth, height, size: FONT_SIZES.small };
   return (
     <Row gap={SIZES.margin}>
@@ -82,7 +84,10 @@ function StateRow({ athlete, width }: { athlete: Athlete; width: number }) {
       </Touchable>
       {hasInjury && (
         <Touchable guideId="injury_risk" style={{}}>
-          <Pill text={splitLabel(getInjuryLabel(athlete, fatigue, injuryRisk))} {...size} />
+          <Pill
+            text={splitLabel(getInjuryLabel(athlete, fatigue, injuryRisk))} {...size}
+            width={weights[1] * cellWidth}
+          />
         </Touchable>
       )}
       {hasReputation && (

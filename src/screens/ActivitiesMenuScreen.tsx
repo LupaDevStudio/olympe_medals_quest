@@ -58,7 +58,7 @@ export function ActivitiesMenuScreen() {
                   width: 30 * unit,
                   element: <Icon name={`categories/${selectedId}`} size={30 * unit} />,
                 }}>
-                <ScrollArea isMain resetKey={selectedId} padding={{ top: 5, left: 10, right: 20 }}>
+                <ScrollArea isMain resetKey={selectedId}>
                   {activities.length === 0 && <Label>{texts.no_activity}</Label>}
                   {activities.map(id => (
                     <InformationRow

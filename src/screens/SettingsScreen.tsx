@@ -1,6 +1,6 @@
 /** Settings: language, sounds, guides and dialogs. */
 import React from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ROUTER } from '../app/router';
 import { SESSION, useUserData } from '../app/session';
@@ -51,12 +51,12 @@ function VolumeRow({ name, setting }: VolumeProps) {
       />
       <View
         accessible accessibilityLabel={`${name}${TEXT.colon}${level} / ${MAX_VOLUME}`}
-        style={{ flexDirection: 'row', gap: 5 * unit }}>
+        style={{ flexDirection: 'row', gap: 3 * unit }}>
         {range(MAX_VOLUME).map(index => (
           <View
             key={index}
             style={{
-              width: 6 * unit, height: 0.7 * size, borderRadius: 2 * unit,
+              width: 4.5 * unit, height: 0.7 * size, borderRadius: 2 * unit,
               backgroundColor: index < level ? COLORS.white : COLORS.track,
             }}
           />
@@ -77,12 +77,12 @@ export function SettingsScreen() {
   const padding = { padding: SIZES.margin * unit };
   const height = SIZES.button * unit;
   return (
-    <Screen titleIcon="settings" onBack={() => ROUTER.navigate('home')}>
+    <Screen background="office" titleIcon="settings" onBack={() => ROUTER.navigate('home')}>
       {({ width }) => {
         const halfWidth = (width - GAP * unit) / 2;
         const innerWidth = width - 2 * SIZES.margin * unit;
         return (
-          <ScrollArea gap={GAP} barMargin={-5}>
+          <ScrollArea gap={GAP} barMargin={-5} padding={{}} style={styles.list}>
             <Row gap={GAP}>
               <Card width={halfWidth} title={texts.language}>
                 <View style={padding}>
@@ -161,3 +161,5 @@ export function SettingsScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ list: { marginTop: 0 } });

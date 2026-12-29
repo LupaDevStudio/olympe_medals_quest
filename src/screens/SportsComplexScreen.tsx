@@ -13,7 +13,7 @@ import { FittedLabel, Label } from '../components/Label';
 import { Money } from '../components/Money';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
-import { ScrollArea } from '../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { Touchable } from '../components/Touchable';
 import type { Game } from '../engine/game';
 import { beginSponsors } from '../engine/goals';
@@ -211,7 +211,7 @@ export function SportsComplexScreen() {
       onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => (
         <Card width={width} title={texts.title} style={{ height }}>
-          <ScrollArea isMain padding={{ top: 5, left: 10, right: 20 }}>
+          <ScrollArea isMain>
             {hasNoRoom && !cards.some(({ isOwned }) => !isOwned) && <Label>{texts.no_room}</Label>}
             <ProgressiveList items={cards} getKey={({ id }) => id}>
               {(card, index) => {
@@ -221,7 +221,7 @@ export function SportsComplexScreen() {
                 return (
                   <>
                     <CardComponent
-                      card={card} width={width - 33 * unit}
+                      card={card} width={width - LIST_MARGINS * unit}
                       // The next level is displayed if it can already be bought
                       onBought={() => getRoomsCards(game).some(
                         ({ id, isOwned }) => id === card.id && isOwned) && fold(card.id)}

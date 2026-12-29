@@ -68,7 +68,7 @@ function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: Ro
           ))}
         </View>
         <FittedLabel
-          font="title" width={nameWidth - 14 * unit} height={height}
+          font="title" width={nameWidth - 11 * unit} height={height}
           style={{ width: nameWidth - 10 * unit }}>
           {name}
         </FittedLabel>
@@ -95,8 +95,8 @@ function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: Ro
               key={index}
               style={{
                 flex: 1, borderRadius: 2 * unit,
-                backgroundColor: index < current.level && !isLevelUp ? COLORS.white
-                  : index < next.level ? COLORS.gold : COLORS.track,
+                backgroundColor: index + 1 <= current.level && !isLevelUp ? COLORS.white
+                  : index + 1 <= next.level ? COLORS.gold : COLORS.track,
               }}
             />
           ))}

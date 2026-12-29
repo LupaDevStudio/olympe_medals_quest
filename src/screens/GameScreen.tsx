@@ -129,7 +129,7 @@ function Situation({ width, height }: { width: number; height: number }) {
           </Label>
           {game.medals.length > 0 && MEDALS_TYPES.map(type => (
             <Row key={type} gap={5}>
-              <Medal type={type} size={0.4 * height} />
+              <Medal type={type} size={0.31 * height} />
               <Label font="title">
                 {game.medals.filter(medal => medal.type_medal === type).length}
               </Label>
@@ -252,9 +252,8 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
           <Situation width={width} height={SITUATION_HEIGHT * windowHeight} />
           {/* As wide as the screen, so that the bar is in the margin and not on the cards */}
           <ScrollArea
-            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 8 }}
-            style={{ marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight }}
-            contentStyle={{ paddingHorizontal: sideMargin }}>
+            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 8, left: sideMargin / unit, right: sideMargin / unit }}
+            style={{ marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight }}>
             {numberDialogs > 0 && character !== null && (
               <TaskCard
                 image={(

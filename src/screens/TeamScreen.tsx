@@ -12,7 +12,7 @@ import { Card } from '../components/Card';
 import { Label } from '../components/Label';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
-import { ScrollArea } from '../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
@@ -83,7 +83,7 @@ export function TeamScreen() {
       titleIcon="team" money={game.money} navigationId="team" tabs={TEAM_TABS}
       onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => {
-        const listWidth = width - 33 * unit;
+        const listWidth = width - LIST_MARGINS * unit;
         const tileSize = (listWidth - (NUMBER_COLUMNS - 1) * GAP * unit) / NUMBER_COLUMNS - 0.1;
         return (
           <Card
@@ -109,8 +109,8 @@ export function TeamScreen() {
               </View>
             )}
             <ScrollArea
-              isMain resetKey={`${isGrid}${order}`} padding={{ top: 5, left: 10, right: 20 }}
-              style={{ marginTop: 3 * unit }}>
+              isMain resetKey={`${isGrid}${order}`}
+              style={{ marginTop: 13 * unit }}>
               {isGrid ? (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP * unit }}>
                   <ProgressiveList items={athletes} getKey={athlete => athlete.id}>

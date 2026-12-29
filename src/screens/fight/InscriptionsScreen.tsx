@@ -12,7 +12,7 @@ import { Label } from '../../components/Label';
 import { Money } from '../../components/Money';
 import { Pill } from '../../components/Pill';
 import { Screen } from '../../components/Screen';
-import { ScrollArea } from '../../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { MAX_ATHLETES_TO_SELECT } from '../../engine/constants';
 import { prepareRivals, simulateFight, startFight } from '../../engine/fight';
 import type { Game } from '../../engine/game';
@@ -110,7 +110,7 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
         </SportsFooter>
       )}>
       {({ width, height }) => {
-        const listWidth = width - 33 * unit;
+        const listWidth = width - LIST_MARGINS * unit;
         const labelSize = { width: 0.4 * width, height: 0.65 * SIZES.header * unit };
         return (
           <Card width={width} style={{ height }}>
@@ -128,7 +128,7 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
               />
               <Money amount={game.computeSelectionPrice(sportId)} {...labelSize} />
             </View>
-            <ScrollArea isMain resetKey={sportId} padding={{ top: 5, left: 10, right: 20 }}>
+            <ScrollArea isMain resetKey={sportId}>
               {/* The first FIGHT is as simple as possible */}
               {game.currentEdition > FIRST_EDITION && (
                 <RivalsCard sportId={sportId} width={listWidth} />

@@ -65,13 +65,12 @@ export const SportsTree = forwardRef<SportsTreeHandle, { width: number; height: 
     /** Number of half columns before the middle of the screen. */
     const [column, setColumn] = useState(
       () => Math.round((firstOffset.x + width / 2) / unit / (COLUMN_WIDTH / 2)));
-    useImperativeHandle(ref, () => ({
-      showSport: sportId => {
-        const { x, y } = getOffset(sportId);
-        horizontal.current?.scrollTo({ x, animated: false });
-        vertical.current?.scrollTo({ y, animated: false });
-      },
-    }));
+    const showSport = (sportId: string) => {
+      const { x, y } = getOffset(sportId);
+      horizontal.current?.scrollTo({ x, animated: false });
+      vertical.current?.scrollTo({ y, animated: false });
+    };
+    useImperativeHandle(ref, () => ({ showSport }));
 
     const middle = column * COLUMN_WIDTH / 2;
     return (
@@ -80,6 +79,7 @@ export const SportsTree = forwardRef<SportsTreeHandle, { width: number; height: 
         <ScrollView
           ref={horizontal} horizontal showsHorizontalScrollIndicator={false}
           contentOffset={{ x: firstOffset.x, y: 0 }} scrollEventThrottle={16}
+          onContentSizeChange={() => showSport(firstSport)}
           onScroll={({ nativeEvent: { contentOffset: { x } } }) =>
             setColumn(Math.round((x + width / 2) / unit / (COLUMN_WIDTH / 2)))}>
           <View

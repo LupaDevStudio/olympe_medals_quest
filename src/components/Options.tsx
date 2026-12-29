@@ -2,6 +2,7 @@
 import React from 'react';
 import { StyleProp, View, ViewStyle } from 'react-native';
 
+import { range } from '../engine/math';
 import type { GuideTargetId } from '../guides/targets';
 import { COLORS, FONT_SIZES, LINES, RADIUS, useUnit } from '../theme';
 import { StackCard } from './Card';
@@ -47,40 +48,45 @@ export function SegmentedControl<Id extends string>({
   const rowHeight = height ?? 38 * unit;
   const optionWidth = (width - 2 * gap - (columns - 1) * gap) / columns;
   const optionHeight = rowHeight - 2 * gap;
+  const rows = range(Math.ceil(options.length / columns)).map(
+    index => options.slice(index * columns, (index + 1) * columns));
   return (
     <Touchable
       guideId={guideId}
       style={[{
-        width, flexDirection: 'row', flexWrap: 'wrap', gap, padding: gap - border,
+        width, gap, padding: gap - border,
         borderWidth: border, borderColor: COLORS.border, backgroundColor: COLORS.segments,
         borderRadius: RADIUS.button * unit,
       }, style]}>
-      {options.map(({ id, name }) => {
-        const isSelected = id === selectedId;
-        return (
-          <Touchable
-            key={id}
-            role={role}
-            label={name}
-            guideId={getGuideId?.(id)}
-            state={{ selected: isSelected, checked: role === 'radio' ? isSelected : undefined, disabled: isDisabled }}
-            onPress={isSelected || isDisabled ? undefined : () => onSelect(id)}
-            style={{
-              // The rounding of the pixels must not move the last option to the next row
-              width: optionWidth - 0.1, height: optionHeight, alignItems: 'center',
-              justifyContent: 'center', borderRadius: (RADIUS.button - 3) * unit,
-              backgroundColor: isSelected ? COLORS.selected : undefined,
-              opacity: isDisabled ? 0.5 : 1,
-            }}
-            pressedStyle={{ backgroundColor: COLORS.border }}>
-            <FittedLabel
-              font="title" size={size} align="center" width={0.92 * optionWidth}
-              height={0.95 * optionHeight} color={isSelected ? COLORS.white : COLORS.grayText}>
-              {name}
-            </FittedLabel>
-          </Touchable>
-        );
-      })}
+      {rows.map((row, index) => (
+        <View key={index} style={{ flexDirection: 'row', gap }}>
+          {row.map(({ id, name }) => {
+            const isSelected = id === selectedId;
+            return (
+              <Touchable
+                key={id}
+                role={role}
+                label={name}
+                guideId={getGuideId?.(id)}
+                state={{ selected: isSelected, checked: role === 'radio' ? isSelected : undefined, disabled: isDisabled }}
+                onPress={isSelected || isDisabled ? undefined : () => onSelect(id)}
+                style={{
+                  width: optionWidth, height: optionHeight, alignItems: 'center',
+                  justifyContent: 'center', borderRadius: (RADIUS.button - 3) * unit,
+                  backgroundColor: isSelected ? COLORS.selected : undefined,
+                  opacity: isDisabled ? 0.5 : 1,
+                }}
+                pressedStyle={{ backgroundColor: COLORS.border }}>
+                <FittedLabel
+                  font="title" size={size} align="center" width={0.92 * optionWidth}
+                  height={0.95 * optionHeight} color={isSelected ? COLORS.white : COLORS.grayText}>
+                  {name}
+                </FittedLabel>
+              </Touchable>
+            );
+          })}
+        </View>
+      ))}
     </Touchable>
   );
 }
@@ -118,6 +124,7 @@ export function IconOption({
   const unit = useUnit();
   const color = isSelected ? COLORS.white : COLORS.grayText;
   const size = Math.min(width, height);
+  const hasColors = icon.startsWith('sports/');
   return (
     <Touchable
       role="radio" label={label} guideId={guideId}
@@ -130,7 +137,11 @@ export function IconOption({
         backgroundColor: isSelected ? COLORS.selected : COLORS.segments,
       }}
       pressedStyle={{ backgroundColor: COLORS.border }}>
-      <Icon name={icon} size={(hasText ? 0.44 : 0.62) * size} color={color} />
+      <Icon
+        name={icon} size={(hasText ? 0.44 : 0.62) * size}
+        // The icons of the sports have their own colors
+        {...hasColors ? { style: { opacity: isSelected ? 1 : 0.8 } } : { color }}
+      />
       {hasText && (
         <FittedLabel
           size={FONT_SIZES.small} width={0.94 * width} height={0.38 * height} maxLines={1}

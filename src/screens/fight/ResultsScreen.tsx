@@ -13,7 +13,7 @@ import { Card } from '../../components/Card';
 import { Label } from '../../components/Label';
 import { Medal, MEDALS_TYPES } from '../../components/Medal';
 import { Screen } from '../../components/Screen';
-import { ScrollArea } from '../../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { COUNTRY_NAME, REWARD_FIGHT } from '../../engine/constants';
 import { SPORTS } from '../../engine/data';
 import type { Athlete } from '../../engine/athlete';
@@ -39,7 +39,7 @@ function ResultRow({ athlete, index, sportId, width }: RowProps) {
   // Money won with the medals of the user
   const reward = isOurs && medal !== undefined
     ? '\n' + texts.reward.replace(
-      '@', TEXT.formatShortMoney(REWARD_FIGHT[SPORTS[sportId].category][medal])) : '';
+      '@', TEXT.formatNumber(REWARD_FIGHT[SPORTS[sportId].category][medal])) : '';
   return (
     <View
       accessible
@@ -108,11 +108,11 @@ export function ResultsScreen() {
       )}>
       {({ width, height }) => (
         <Card width={width} style={{ height }}>
-          <ScrollArea isMain resetKey={index} gap={4} padding={{ top: 5, left: 10, right: 20 }}>
+          <ScrollArea isMain resetKey={index} gap={4}>
             {rankings[index].map((athlete, position) => (
               <ResultRow
                 key={athlete.id} athlete={athlete} index={position} sportId={sports[index]}
-                width={width - 33 * unit}
+                width={width - LIST_MARGINS * unit}
               />
             ))}
           </ScrollArea>

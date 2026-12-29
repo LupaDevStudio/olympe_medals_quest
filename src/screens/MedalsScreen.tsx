@@ -11,7 +11,7 @@ import { FittedLabel, Label } from '../components/Label';
 import { Medal } from '../components/Medal';
 import { Row } from '../components/Row';
 import { Screen } from '../components/Screen';
-import { ScrollArea } from '../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { Touchable } from '../components/Touchable';
 import { SPORTS_IDS } from '../engine/data';
 import { getMedalYear, Medal as MedalData } from '../engine/game';
@@ -96,13 +96,13 @@ export function MedalsScreen() {
       tabs={SPORTS_TABS} onBack={() => ROUTER.navigate('game')}>
       {({ width, height }) => {
         const gap = SIZES.margin * unit;
-        const slotSize = (width - 33 * unit - (NUMBER_COLUMNS - 1) * gap) / NUMBER_COLUMNS - 0.1;
+        const slotSize = (width - LIST_MARGINS * unit - (NUMBER_COLUMNS - 1) * gap) / NUMBER_COLUMNS - 0.1;
         return (
           <Card
             width={width} style={{ height }}
             title={texts.title.replace('@', String(numberSports))
               .replace('€', String(SPORTS_IDS.length))}>
-            <ScrollArea isMain padding={{ top: 5, left: 10, right: 20 }}>
+            <ScrollArea isMain>
               {SPORTS_BY_LEVEL.map((ids, level) => (
                 <View key={level} style={{ gap }}>
                   <Label font="title" size={FONT_SIZES.subtitle} color={COLORS.gold} isHeader>

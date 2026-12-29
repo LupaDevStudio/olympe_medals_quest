@@ -1,6 +1,5 @@
 /** Plannings of all the team, and end of the trimester. */
 import React from 'react';
-import { View } from 'react-native';
 
 import { CalendarAnimation } from '../../animations/CalendarAnimation';
 import { Overlay, OVERLAYS } from '../../app/overlays';
@@ -11,7 +10,7 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ProgressiveList } from '../../components/ProgressiveList';
 import { Screen } from '../../components/Screen';
-import { ScrollArea } from '../../components/ScrollArea';
+import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { sum } from '../../engine/math';
 import type { Game } from '../../engine/game';
 import { launchNewPhase } from '../../engine/phases';
@@ -112,12 +111,12 @@ export function PlanificationScreen() {
       )}>
       {area => (
         <Card width={area.width} title={planification.planification} style={{ height: area.height }}>
-          <ScrollArea isMain padding={{ top: 5, left: 10, right: 20 }}>
+          <ScrollArea isMain>
             <ProgressiveList items={game.team} getKey={athlete => athlete.id}>
               {(athlete, index) => (
 
                   <PlanningCard
-                    athlete={athlete} width={area.width - 33 * unit}
+                    athlete={athlete} width={area.width - LIST_MARGINS * unit}
                     isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
                     guideId={index === 0 ? 'planning_card' : undefined}
                   />

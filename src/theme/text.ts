@@ -12,6 +12,8 @@ export const FONTS: Record<FontId, string> = {
 /** Sizes tried one after the other to display a whole text. */
 const FONT_RATIOS = [1, 0.92, 0.85, 0.78, 0.72];
 const DEFAULT_WIDTH = 0.55;
+/** Space between two lines needed to choose the size, higher than the one displayed. */
+const FIT_LINE_HEIGHT = 1.2;
 /** Security for the rounding of the positions of the letters. */
 const WIDTH_MARGIN = 1.01;
 
@@ -51,7 +53,7 @@ export function fitText(
 ): { size: number; lines: number } {
   const words = text.split(/[ \n]/);
   const getMaxLines = (ratio: number) => Math.max(
-    1, Math.min(maxLines, Math.floor(height / getLineHeight(font, size * ratio))));
+    1, Math.min(maxLines, Math.floor(height / (FIT_LINE_HEIGHT * size * ratio))));
   for (const ratio of FONT_RATIOS) {
     const isWordCut = words.some(word => getTextWidth(word, font, size * ratio) > width);
     if (!isWordCut && countLines(text, font, size * ratio, width) <= getMaxLines(ratio)) {
