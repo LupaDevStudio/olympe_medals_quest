@@ -24,6 +24,10 @@ export function getTextWidth(text: string, font: FontId, size: number): number {
   return Math.max(...lineWidths) * size * WIDTH_MARGIN;
 }
 
+/** Distance by which a text must go down so that its capital letters and its digits are centered. */
+export const getCenteringOffset = (font: FontId, size: number) =>
+  -fontMetrics[font].capitalsOffset * size;
+
 export const getLineHeight = (font: FontId, size: number) => fontMetrics[font].lineHeight * size;
 
 /** Number of lines of a text, whose words are never cut. */

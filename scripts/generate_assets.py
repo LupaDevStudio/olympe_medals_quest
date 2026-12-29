@@ -106,6 +106,9 @@ def write_font_metrics() -> None:
         header = font["hhea"]
         metrics[name] = {
             "lineHeight": round((header.ascent - header.descent) / unit, 4),
+            # Distance between the middle of the capital letters and the one of their line
+            "capitalsOffset": round(
+                (header.ascent + header.descent - font["OS/2"].sCapHeight) / 2 / unit, 4),
             "widths": {
                 chr(code): round(font["hmtx"][glyph][0] / unit, 4)
                 for code, glyph in sorted(font.getBestCmap().items())}}

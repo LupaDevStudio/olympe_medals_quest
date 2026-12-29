@@ -2,7 +2,7 @@
 import React, { ReactNode } from 'react';
 import { StyleProp, Text, TextStyle } from 'react-native';
 
-import { COLORS, fitText, FONT_SIZES, FontId, FONTS, getLineHeight, useUnit } from '../theme';
+import { COLORS, fitText, FONT_SIZES, FontId, FONTS, getCenteringOffset, getLineHeight, useUnit } from '../theme';
 
 const ACCENT_RATIO = 0.2;
 
@@ -27,6 +27,7 @@ export function Label({
   const unit = useUnit();
   // The accents of the capital letters go beyond the line, and must not be cut
   const accentSpace = ACCENT_RATIO * size * unit;
+  const offset = getCenteringOffset(font, size * unit);
   return (
     <Text
       allowFontScaling={false}
@@ -35,7 +36,7 @@ export function Label({
       style={[{
         color, fontFamily: FONTS[font], fontSize: size * unit, textAlign: align,
         includeFontPadding: false, lineHeight: getLineHeight(font, size * unit),
-        paddingTop: accentSpace, marginTop: -accentSpace,
+        paddingTop: accentSpace, marginTop: offset - accentSpace, marginBottom: -offset,
       }, style]}>
       {children}
     </Text>
