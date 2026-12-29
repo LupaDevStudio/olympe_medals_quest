@@ -56,18 +56,21 @@ function getLevelDetails(roomId: string, level: number): RoomDetail[] {
     }))];
 }
 
-export const getRoomDetails = (game: Game, roomId: string, level: number): RoomDetail[] =>
-  roomId === SPORTS_COMPLEX_ID ? getComplexDetails(game, level) : getLevelDetails(roomId, level);
+export type RoomLevelDetails = { level: number; details: RoomDetail[] };
 
-/** Everything which has been unlocked by a room already bought. */
-export function getOwnedRoomDetails(game: Game, roomId: string): RoomDetail[] {
-  if (roomId === SPORTS_COMPLEX_ID) {
-    // The rooms are already in the list
-    return getComplexDetails(game, game.sportsComplex.level).slice(0, 1);
+/** Content of each level of a room, from the one which can be bought or the current one. */
+export function getRoomLevels(game: Game, { id, level, isOwned }: RoomCard): RoomLevelDetails[] {
+  if (id === SPORTS_COMPLEX_ID) {
+    // The rooms already unlocked are in the list
+    return isOwned ? [{ level, details: getComplexDetails(game, level).slice(0, 1) }]
+      : [level, level - 1].map(value => ({ level: value, details: getComplexDetails(game, value) }));
   }
-  const currentLevel = game.getRoomLevel(roomId);
-  return range(1, currentLevel + 1).flatMap(level =>
-    getLevelDetails(roomId, level).filter(({ isEffect }) => level === currentLevel || !isEffect));
+  const currentLevel = isOwned ? level : level - 1;
+  return range(1, level + 1).reverse().map(value => ({
+    level: value,
+    // The effects of the previous levels are replaced by the ones of the current level
+    details: getLevelDetails(id, value).filter(({ isEffect }) => value >= currentLevel || !isEffect),
+  })).filter(({ details }) => details.length > 0);
 }
 
 function getIdsForSale(game: Game): string[] {

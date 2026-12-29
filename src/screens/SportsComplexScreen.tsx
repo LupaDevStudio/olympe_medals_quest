@@ -19,8 +19,7 @@ import type { Game } from '../engine/game';
 import { beginSponsors } from '../engine/goals';
 import { getGenericActivityText } from '../engine/labels';
 import {
-  getOwnedRoomDetails, getRoomDetails, getRoomLevelText, getRoomsCards, RoomCard, RoomDetail,
-  SPORTS_COMPLEX_ID,
+  getRoomLevels, getRoomLevelText, getRoomsCards, RoomCard, RoomDetail, SPORTS_COMPLEX_ID,
 } from '../engine/rooms';
 import { TEXT } from '../i18n/text';
 import { openMessage, openQuestion } from '../popups';
@@ -176,17 +175,14 @@ function UnfoldedCard({ card, width, onFold, onBought }: CardProps) {
           <ScrollView
             nestedScrollEnabled persistentScrollbar indicatorStyle="white"
             contentContainerStyle={{ padding: margin, gap: margin }}>
-            <Details
-              title={getLevelName(level)}
-              details={isOwned ? getOwnedRoomDetails(game, id) : getRoomDetails(game, id, level)}
-            />
-            {!isOwned && level > 1 && (
-              <>
-                <View style={{ height: LINES.thin * unit, backgroundColor: COLORS.border }} />
-                <Details
-                  title={getLevelName(level - 1)} details={getRoomDetails(game, id, level - 1)} />
-              </>
-            )}
+            {getRoomLevels(game, card).map(({ level: value, details }, index) => (
+              <React.Fragment key={value}>
+                {index > 0 && (
+                  <View style={{ height: LINES.thin * unit, backgroundColor: COLORS.border }} />
+                )}
+                <Details title={getLevelName(value)} details={details} />
+              </React.Fragment>
+            ))}
           </ScrollView>
         </View>
       </View>
