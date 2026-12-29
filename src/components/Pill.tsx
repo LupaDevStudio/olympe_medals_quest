@@ -13,10 +13,11 @@ type Props = {
   height: number;
   size?: number;
   font?: FontId;
+  color?: string;
   style?: StyleProp<ViewStyle>;
 };
 
-export function Pill({ text, width, height, size = FONT_SIZES.money, font, style }: Props) {
+export function Pill({ text, width, height, size = FONT_SIZES.money, font, color, style }: Props) {
   const unit = useUnit();
   return (
     <View
@@ -25,7 +26,7 @@ export function Pill({ text, width, height, size = FONT_SIZES.money, font, style
         borderRadius: Math.min(RADIUS.button * unit, height / 2), backgroundColor: COLORS.pill,
       }, style]}>
       <FittedLabel
-        size={size} font={font} width={width - MARGIN * unit} height={height} maxLines={2}
+        size={size} font={font} color={color} width={width - MARGIN * unit} height={height} maxLines={2}
         align="center">
         {text}
       </FittedLabel>

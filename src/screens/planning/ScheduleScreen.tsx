@@ -23,6 +23,7 @@ import { modulo, sum } from '../../engine/math';
 import {
   areTemplatesFull, canSaveTemplate, MAX_PLANNING_TEMPLATES, saveTemplate,
 } from '../../engine/plannings';
+import { getTooHardSkills } from '../../engine/trainings';
 import { TEXT } from '../../i18n/text';
 import { openMessage, openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
@@ -100,6 +101,21 @@ function StateRow({ athlete, width }: { athlete: Athlete; width: number }) {
         </Touchable>
       )}
     </Row>
+  );
+}
+
+type ActivityPillProps = { athlete: Athlete; position: number; width: number; height: number };
+
+/** Activity of a month, with a warning if it is a training without any effect. */
+function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
+  const activityId = athlete.currentPlanning[position];
+  const text = getActivityText(activityId);
+  const isTooHard = getTooHardSkills(athlete, activityId, position).length > 0;
+  return (
+    <Pill
+      text={isTooHard ? `${text}\n${TEXT.data.schedule.too_hard}` : text}
+      color={isTooHard ? COLORS.expense : undefined} width={width} height={height}
+    />
   );
 }
 
@@ -202,9 +218,8 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
                       style={{ width: 0.14 * width }}>
                       {month}
                     </Label>
-                    <Pill
-                      text={getActivityText(athlete.currentPlanning[position])}
-                      width={0.43 * width} height={rowHeight}
+                    <ActivityPill
+                      athlete={athlete} position={position} width={0.43 * width} height={rowHeight}
                     />
                     <Button
                       label={texts.change} width={0.3 * width} height={rowHeight}

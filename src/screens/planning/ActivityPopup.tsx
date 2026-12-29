@@ -16,11 +16,15 @@ import {
   getFullActivitiesIds, groupActivities,
 } from '../../engine/labels';
 import { range } from '../../engine/math';
+import { getTooHardSkills } from '../../engine/trainings';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
 import { TEXT } from '../../i18n/text';
 import { Popup } from '../../popups/Popup';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
+
+const getSkillName = (id: string): string =>
+  (TEXT.data.stats as Record<string, string>)[id] ?? TEXT.data.sports[id].name;
 
 const POPUP_HEIGHT = 600;
 const ICONS_GAP = 6;
@@ -204,6 +208,12 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
             ref={description as any} indicatorStyle="white" persistentScrollbar
             contentContainerStyle={{ gap: 8 * unit, paddingHorizontal: 8 * unit }}>
             <Label font="title" color={COLORS.gold}>{getActivityText(activityId)}</Label>
+            {getTooHardSkills(athlete, activityId, position).map(({ id, rank, requiredRank }) => (
+              <Label key={id} font="title" color={COLORS.expense}>
+                {schedule.too_hard_details.replace('[SKILL]', getSkillName(id))
+                  .replace('[RANK]', requiredRank).replace('[CURRENT_RANK]', rank)}
+              </Label>
+            ))}
             <Label>{effects}</Label>
             <Label size={FONT_SIZES.small} color={COLORS.grayText}>
               {getActivityText(activityId, 'description')}

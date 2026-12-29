@@ -1,9 +1,20 @@
 /** Problems displayed before the validation of the plannings. */
 import { TEXT } from '../i18n/text';
+import type { Athlete } from './athlete';
 import { MIN_FATIGUE_TIRED } from './constants';
 import type { Game } from './game';
 import { getContractsWarnings } from './goals';
-import { formatPercentage } from './labels';
+import { formatPercentage, getActivityText } from './labels';
+import { getTooHardSkills } from './trainings';
+
+/** Useless trainings of an athlete, each of them being mentioned once. */
+function getTrainingsWarnings(athlete: Athlete): string[] {
+  const warnings = athlete.currentPlanning.flatMap((activityId, position) =>
+    getTooHardSkills(athlete, activityId, position).slice(0, 1).map(({ requiredRank }) =>
+      TEXT.data.planification.warning_too_hard.replace('[NAME]', athlete.fullName)
+        .replace('[TRAINING]', getActivityText(activityId)).replace('[RANK]', requiredRank)));
+  return [...new Set(warnings)];
+}
 
 export function getPlanningsWarnings(game: Game): string[] {
   const texts = TEXT.data.planification;
@@ -19,6 +30,7 @@ export function getPlanningsWarnings(game: Game): string[] {
   }
   warnings.push(...getContractsWarnings(game, finalMoney));
   for (const athlete of game.team.filter(({ isHurt }) => !isHurt)) {
+    warnings.push(...getTrainingsWarnings(athlete));
     const { injury_risk: injuryRisk, fatigue } = athlete.getStateAfterPlanning();
     if (game.unlockedModes.includes('injury') && athlete.isInjuryLikely(injuryRisk, fatigue)) {
       warnings.push(texts.warning_injury.replace('@', athlete.fullName)
