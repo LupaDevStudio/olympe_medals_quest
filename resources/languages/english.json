@@ -1254,6 +1254,22 @@
             "name": "Hold the raisins",
             "description": "Let Theresa win the gratin contest."
         },
+        "sandcastle": {
+            "name": "Running water",
+            "description": "See Simon win the sandcastle contest."
+        },
+        "honour_bet": {
+            "name": "You missed a spot",
+            "description": "Make Midas clean some shoes."
+        },
+        "fake_athletes": {
+            "name": "The bowls club",
+            "description": "Fool Daphne with fake athletes."
+        },
+        "speech": {
+            "name": "It's not a joke",
+            "description": "Make Atlas's whole dinner laugh with an improvised speech."
+        },
         "icarus": {
             "name": "Eternal intern",
             "description": "Meet Icarus in his five jobs."

@@ -36,6 +36,7 @@ from tools.graphics import (
     FONTS_SIZES
 )
 from tools.olympe import (
+    DIALOGS_DILEMMAS,
     get_achievements_progress
 )
 
@@ -87,6 +88,10 @@ CATEGORIES_ACHIEVEMENTS = {
         "no_money": "achievements/no_money",
         "bad_potion": "achievements/bad_potion",
         "cooking_contest": "achievements/cooking_contest",
+        "sandcastle": "achievements/sandcastle",
+        "honour_bet": "achievements/honour_bet",
+        "fake_athletes": "achievements/fake_athletes",
+        "speech": "achievements/speech",
         "icarus": "categories/job",
         "secrets": "categories/secrets",
         "olympe_ending": "achievements/olympe_ending",
@@ -96,8 +101,8 @@ CATEGORIES_ACHIEVEMENTS = {
 }
 # Achievements whose description would reveal the story
 SECRET_ACHIEVEMENTS = [
-    "no_athletes", "no_money", "bad_potion", "cooking_contest", "icarus", "hurt_team", "secrets",
-    "olympe_ending", "ariane_ending"]
+    "no_athletes", "no_money", "bad_potion", "icarus", "hurt_team", "secrets", "olympe_ending",
+    "ariane_ending", *DIALOGS_DILEMMAS]
 # Achievements whose values are not meaningful for the user
 PERCENTAGE_ACHIEVEMENTS = ["rank_s", "from_zero", "reputation"]
 

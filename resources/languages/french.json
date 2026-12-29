@@ -1254,6 +1254,22 @@
             "name": "Sans raisins secs",
             "description": "Laisser Thérèse gagner le concours de gratin."
         },
+        "sandcastle": {
+            "name": "L'eau courante",
+            "description": "Voir Simon gagner le concours de châteaux de sable."
+        },
+        "honour_bet": {
+            "name": "Une petite tache sur le talon",
+            "description": "Faire nettoyer des chaussures à Midas."
+        },
+        "fake_athletes": {
+            "name": "Le club de pétanque",
+            "description": "Berner Daphnée avec de faux athlètes."
+        },
+        "speech": {
+            "name": "Ce n'est pas une blague",
+            "description": "Faire rire tout le dîner d'Atlas avec un discours improvisé."
+        },
         "icarus": {
             "name": "Stagiaire à vie",
             "description": "Croiser Icare dans ses cinq métiers."

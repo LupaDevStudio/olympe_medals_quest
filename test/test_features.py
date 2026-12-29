@@ -120,6 +120,7 @@ from tools.navigation import (
     get_tasks
 )
 from tools.olympe import (
+    DIALOGS_DILEMMAS,
     add_immediate_notifications,
     delete_portrait,
     finish_dialog,
@@ -1885,21 +1886,26 @@ class TestPlannings(unittest.TestCase):
             self.check_unlocked(
                 game, achievement_id, partial(game.seen_dialogs.append, dialog_id))
 
-    def test_achievement_of_the_cooking_contest(self):
-        game = prepare_game(year=8)
-        dilemma_id = "theresa_competition"
-        choice = next(
-            index for index, choice in enumerate(DILEMMAS_DICT[dilemma_id]["choices"])
-            if "probability" in choice)
-        user_data = mock.Mock(achievements=[], new_achievements=[], seen_dialogs=[])
-        with mock.patch("tools.olympe.USER_DATA", user_data), \
-                mock.patch("tools.dilemmas.USER_DATA", user_data):
-            # Theresa can lose, and tries again a few years later
-            for value, is_unlocked in ((0.99, False), (0, True)):
-                begin_dilemma(GAME=game, dilemma_id=dilemma_id)
-                with mock.patch("tools.dilemmas.rd.random", return_value=value):
-                    solve_dilemma(GAME=game, choice_index=choice)
-                self.assertEqual("cooking_contest" in user_data.new_achievements, is_unlocked)
+    def test_achievements_of_the_decisions(self):
+        dict_dialogs = {
+            get_dilemma_dialog(dilemma_id=dilemma_id, choice_index=index): (dilemma_id, index)
+            for dilemma_id, dilemma in DILEMMAS_DICT.items()
+            for index in range(len(dilemma["choices"]))}
+        for achievement_id, dialog_id in DIALOGS_DILEMMAS.items():
+            dilemma_id, choice_index = dict_dialogs[dialog_id]
+            choice = DILEMMAS_DICT[dilemma_id]["choices"][choice_index]
+            game = prepare_game(year=8)
+            user_data = mock.Mock(achievements=[], new_achievements=[], seen_dialogs=[])
+            with self.subTest(achievement_id=achievement_id), \
+                    mock.patch("tools.olympe.USER_DATA", user_data), \
+                    mock.patch("tools.dilemmas.USER_DATA", user_data):
+                # Nothing is won with a failure, but the same decision can come back later
+                for value in ([0.99] if "probability" in choice else []) + [0]:
+                    self.assertNotIn(achievement_id, user_data.new_achievements)
+                    begin_dilemma(GAME=game, dilemma_id=dilemma_id)
+                    with mock.patch("tools.dilemmas.rd.random", return_value=value):
+                        solve_dilemma(GAME=game, choice_index=choice_index)
+                self.assertIn(achievement_id, user_data.new_achievements)
 
     def test_levels_of_the_activities_are_grouped(self):
         self.addCleanup(TEXT.change_language, TEXT.language)

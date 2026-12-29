@@ -126,8 +126,14 @@ MIN_REST_LOST = 0.005
 MAX_YEARLY_RAISE = 0.5
 # Panic of Hector when the team is empty
 DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
-# Victory of Theresa, thanks to the decision of the user
-DIALOG_COOKING_CONTEST = "dilemma_theresa_competition_2"
+# Dialog following a successful decision, for each achievement which needs it
+DIALOGS_DILEMMAS = {
+    "cooking_contest": "dilemma_theresa_competition_2",
+    "sandcastle": "dilemma_simon_sand_3",
+    "honour_bet": "dilemma_midas_bet_2",
+    "fake_athletes": "dilemma_daphne_training_2",
+    "speech": "dilemma_atlas_invitation_2"
+}
 # Each one with a different job
 DIALOGS_ICARUS = (
     "icarus_lawyer", "icarus_cook", "icarus_journalist", "icarus_carpenter", "icarus_coach")
@@ -1631,7 +1637,9 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
             sum(dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_ICARUS),
             len(DIALOGS_ICARUS)),
         # The dialogs of the decisions are only saved for all the games
-        "cooking_contest": (int(DIALOG_COOKING_CONTEST in USER_DATA.seen_dialogs), 1),
+        **{
+            achievement_id: (int(dialog_id in USER_DATA.seen_dialogs), 1)
+            for achievement_id, dialog_id in DIALOGS_DILEMMAS.items()},
         "reputation": (max_reputation, 900),
         "rank_s": (max(list_points, default=0), RANKS.index("S") * POINTS_PER_RANK),
         "secrets": (int(GAME.has_cheated), 1),

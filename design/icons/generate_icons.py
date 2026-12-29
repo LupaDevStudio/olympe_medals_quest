@@ -491,6 +491,30 @@ ICONS: dict[str, list[tuple]] = {
         (CUT, line("M40 46 V60 M60 46 V60", 6)),
         (SECOND, fill("M24 73 H76 V88 Q76 92 72 92 H28 Q24 92 24 88Z", 3))
     ],
+    "achievements/sandcastle": [
+        (SECOND, fill("M4 92 C16 78 84 78 96 92Z", 4)),
+        (MAIN, line("M50 24 V6 L66 12 L50 18", 5) +
+         fill("M36 24 H44 V31 H56 V24 H64 V82 H36Z", 3) +
+         fill("M12 44 H19 V51 H27 V44 H36 V82 H12Z M64 44 H73 V51 H81 V44 H88 V82 H64Z", 3), 3),
+        (CUT, fill("M43 82 V68 C43 58 57 58 57 68 V82Z"))
+    ],
+    "achievements/honour_bet": [
+        (MAIN, fill("M10 34 C20 42 32 40 40 32 L58 52 C68 60 92 58 92 74 H8 C6 60 6 46 10 34Z", 5)),
+        (SECOND, box(5, 79, 90, 11, 5)),
+        (CUT, line("M47 50 L54 43 M56 58 L63 51", 5)),
+        (MAIN, star(76, 24, 17))
+    ],
+    "achievements/fake_athletes": [
+        (SECOND, disc(30, 60, 25)),
+        (MAIN, disc(68, 64, 27), 4),
+        (MAIN, disc(46, 21, 10)),
+        (CUT, line("M48 52 C60 60 76 60 88 52 M46 72 C60 80 76 80 90 72", 5))
+    ],
+    "achievements/speech": [
+        (MAIN, box(35, 6, 30, 52, 15)),
+        (CUT, line("M44 24 H56 M44 38 H56", 5)),
+        (SECOND, line("M21 44 C21 80 79 80 79 44 M50 72 V90 M32 92 H68", 8)),
+    ],
     "achievements/olympe_ending": [
         (MAIN, fill("M50 88 C20 66 8 50 8 33 C8 19 18 10 30 10 C39 10 46 15 50 23 C54 15 61 10 70 10 "
                     "C82 10 92 19 92 33 C92 50 80 66 50 88Z", 4)),
