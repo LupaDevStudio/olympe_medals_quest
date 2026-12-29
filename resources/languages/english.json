@@ -241,6 +241,12 @@
         "plan": "Schedule"
     },
     "settings": {
+        "dialogs": "Text of the dialogs",
+        "dialog_preview": "Hello!",
+        "dialog_small": "Small",
+        "dialog_normal": "Normal",
+        "dialog_large": "Large",
+        "dialog_very_large": "Very large",
         "language": "Language",
         "configuration": "Configuration",
         "music": "Music volume",

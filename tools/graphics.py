@@ -39,10 +39,14 @@ class FontSize():
         self.coins_count = 13
 
         self.dialog = 18
-        self.dialog_name = 19
+        self.dialog_name = 23
+        self.dialog_title = 17
 
 
 FONTS_SIZES = FontSize()
+
+# Multiplier of the size of the texts in the dialogs, for each option of the settings
+DIALOG_SIZES = {"small": 0.85, "normal": 1, "large": 1.15, "very_large": 1.3}
 
 ### Colors ###
 

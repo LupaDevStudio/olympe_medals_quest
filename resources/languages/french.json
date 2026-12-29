@@ -241,6 +241,12 @@
         "plan": "Emploi du temps"
     },
     "settings": {
+        "dialogs": "Texte des dialogues",
+        "dialog_preview": "Bonjour !",
+        "dialog_small": "Petit",
+        "dialog_normal": "Normal",
+        "dialog_large": "Grand",
+        "dialog_very_large": "Très grand",
         "language": "Langue",
         "configuration": "Configuration",
         "music": "Volume de la musique",

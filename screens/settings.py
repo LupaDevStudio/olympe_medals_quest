@@ -36,6 +36,7 @@ from tools.constants import (
 )
 from tools.graphics import (
     COLORS,
+    DIALOG_SIZES,
     SKILL_HEIGHT,
     MARGIN
 )
@@ -86,6 +87,15 @@ class SettingsScreen(OlympeScreen):
     tutorial_options = ListProperty([])
     tutorial_mode = StringProperty("on" if USER_DATA.settings["tutorial"] else "off")
 
+    ### Dialogs ###
+
+    dialogs_label = StringProperty()
+    dialog_preview_label = StringProperty()
+    dialog_options = ListProperty([])
+    dialog_size = StringProperty(USER_DATA.settings["dialog_size"])
+    # Multiplier of the size of the preview
+    dialog_ratio = NumericProperty(DIALOG_SIZES[USER_DATA.settings["dialog_size"]])
+
     ### Credits ###
 
     credits_label = StringProperty()
@@ -113,6 +123,9 @@ class SettingsScreen(OlympeScreen):
         self.see_tutorial_label = my_text["see_tutorial"]
         self.tutorial_options = [
             (mode, my_text[f"tutorial_{mode}"]) for mode in ("on", "off")]
+        self.dialogs_label = my_text["dialogs"]
+        self.dialog_preview_label = my_text["dialog_preview"]
+        self.dialog_options = [(size, my_text[f"dialog_{size}"]) for size in DIALOG_SIZES]
         self.credits_label = my_text["credits"]
         self.see_credits_label = my_text["see_credits"]
 
@@ -221,6 +234,15 @@ class SettingsScreen(OlympeScreen):
         """
         self.tutorial_mode = mode
         USER_DATA.settings["tutorial"] = mode == "on"
+        USER_DATA.save_changes()
+
+    def change_dialog_size(self, size: str) -> None:
+        """
+        Change the size of the texts in all the dialogs.
+        """
+        self.dialog_size = size
+        self.dialog_ratio = DIALOG_SIZES[size]
+        USER_DATA.settings["dialog_size"] = size
         USER_DATA.save_changes()
 
     def launch_tutorial(self):

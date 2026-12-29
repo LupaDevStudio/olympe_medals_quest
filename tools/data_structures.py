@@ -3214,7 +3214,8 @@ class UserData():
     def __init__(self) -> None:
         data = load_json_file(PATH_USER_DATA)
         # These settings do not exist in the old saves
-        self.settings = {"voice_volume": 0.5, "tutorial": True, **data["settings"]}
+        self.settings = {
+            "voice_volume": 0.5, "tutorial": True, "dialog_size": "normal", **data["settings"]}
         # The guides were only displayed once for all the games in the old saves
         old_guides = data.get("tutorial", {}).get("guides", [])
         for id_game in ("game_1", "game_2", "game_3"):

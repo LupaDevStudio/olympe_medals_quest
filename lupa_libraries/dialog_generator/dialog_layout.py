@@ -64,6 +64,8 @@ SHAKE_SOUND_MIXER = MusicMixer(shake_sound_dict)
 
 # Smallest number of lines in the bubble, and space around its text
 MIN_LINES_BUBBLE = 3
+# Strip with the name and the title of the character
+HEADER_HEIGHT = 64
 BUBBLE_PADDING = 12
 # Additional space below the text, for the arrow
 ARROW_SPACE = 7
@@ -214,6 +216,8 @@ class DialogLayout(RelativeLayout):
     is_image_mode = BooleanProperty(False)
     # Height of the rectangle containing the text
     bubble_height = NumericProperty(0)
+    # Height of the strip with the name and the title of the character
+    header_height = NumericProperty(0)
     # Arrival of a character who enters the room
     portrait_opacity = NumericProperty(1)
     portrait_offset = NumericProperty(0)
@@ -227,9 +231,11 @@ class DialogLayout(RelativeLayout):
     ### Fonts ###
 
     font_size_character_name = NumericProperty(FONTS_SIZES.dialog_name)
-    font_size_character_title = NumericProperty(FONTS_SIZES.label)
+    font_size_character_title = NumericProperty(FONTS_SIZES.dialog_title)
     font_size_text = NumericProperty(FONTS_SIZES.dialog)
     font_ratio = NumericProperty(1)
+    # Size of the texts chosen by the user
+    text_ratio = NumericProperty(1)
     font_name_title = StringProperty(PATH_TITLE_FONT)
     font_name_text = StringProperty(PATH_TEXT_FONT)
 
@@ -251,7 +257,9 @@ class DialogLayout(RelativeLayout):
         super().__init__(**kwargs)
         self.talking_text = TalkingText(
             on_update=self.update_label, on_end=self.show_end_of_text)
-        self.bind(width=self.update_bubble_height, font_ratio=self.update_bubble_height)
+        self.bind(
+            width=self.update_bubble_height, font_ratio=self.update_bubble_height,
+            text_ratio=self.update_bubble_height)
 
     def reload(
             self,
@@ -336,7 +344,7 @@ class DialogLayout(RelativeLayout):
         Its size only changes for the long texts, to stay stable during most of the dialogs.
         """
         label = CoreLabel(
-            font_size=self.font_size_text * self.font_ratio,
+            font_size=self.font_size_text * self.text_ratio * self.font_ratio,
             font_name=self.font_name_text,
             text_size=(max(self.width - 2 * BUBBLE_PADDING * self.font_ratio, 1), None))
         heights = []
@@ -346,6 +354,7 @@ class DialogLayout(RelativeLayout):
             heights.append(label.texture.height if label.texture is not None else 0)
         self.bubble_height = max(heights) + (
             2 * BUBBLE_PADDING + ARROW_SPACE) * self.font_ratio
+        self.header_height = HEADER_HEIGHT * self.text_ratio * self.font_ratio
 
     def update_label(self, number_letters: int):
         """

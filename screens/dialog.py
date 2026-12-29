@@ -39,7 +39,8 @@ from tools.path import (
     get_background_path
 )
 from tools.graphics import (
-    COLOR_THOUGHT
+    COLOR_THOUGHT,
+    DIALOG_SIZES
 )
 from lupa_libraries.dialog_generator.dialog_layout import (
     DialogLayout
@@ -130,6 +131,7 @@ class DialogScreen(OlympeScreen):
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout
+        dialog_layout.text_ratio = DIALOG_SIZES[USER_DATA.settings["dialog_size"]]
         dialog_layout.reload(
             talking_speed=TALKING_SPEED,
             on_dialog_end=self.on_dialog_end,

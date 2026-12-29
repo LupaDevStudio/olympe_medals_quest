@@ -62,7 +62,7 @@ from tools.constants import (
     TEXT
 )
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
-from tools.graphics import COLORS
+from tools.graphics import COLORS, DIALOG_SIZES
 from tools.olympe import generate_athlete, get_activity_name_or_description
 from tools.path import (
     BACKGROUND_FIGHT,
@@ -129,6 +129,24 @@ class TestTexts(unittest.TestCase):
             label.texture_update()
             last_words = [word.text for word in label._label._cached_lines[-1].words]
             self.assertIn("déjeuner.", "".join(last_words), width)
+
+    def test_size_of_the_dialogs(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        layout = DialogLayout(width=500, font_ratio=2)
+        layout.dialog_text = "Phil ! " * 40
+        list_heights = []
+        for size, ratio in DIALOG_SIZES.items():
+            for language in ("french", "english"):
+                TEXT.change_language(language)
+                self.assertIn(f"dialog_{size}", TEXT.settings)
+            layout.text_ratio = ratio
+            # The strip with the name follows the size of the text
+            list_heights.append((layout.bubble_height, layout.header_height))
+        self.assertEqual(list_heights, sorted(list_heights))
+        self.assertEqual(len(set(list_heights)), len(DIALOG_SIZES))
+        # The name and the title are as visible as the text
+        self.assertGreater(layout.font_size_character_name, layout.font_size_text)
+        self.assertGreaterEqual(layout.font_size_character_title, 0.9*layout.font_size_text)
 
     def test_badge_with_the_colors_of_the_sport(self):
         portrait = CharacterButtonWithIcon()

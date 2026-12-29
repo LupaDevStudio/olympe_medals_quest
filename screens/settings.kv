@@ -216,16 +216,58 @@
         font_ratio: root.font_ratio
         release_function: root.launch_tutorial
 
+    ### Dialogs ###
+
+    OlympeCard:
+        id: olympe_card_dialogs
+        header_mode: True
+        header_text: root.dialogs_label
+        size_hint: (SCROLLVIEW_WIDTH, None)
+        height: root.font_ratio*(HEADER_HEIGHT+BUTTON_HEIGHT+2*MARGIN)
+        pos_hint: {"center_x": 0.5}
+        y: olympe_card_tutorial.y - self.height - root.font_ratio*MARGIN
+        font_ratio: root.font_ratio
+
+    SegmentedControl:
+        id: dialog_size_control
+        options: root.dialog_options
+        selected_id: root.dialog_size
+        select_function: root.change_dialog_size
+        size_hint: (None, None)
+        height: BUTTON_HEIGHT*root.font_ratio
+        width: olympe_card_dialogs.width - 2*MARGIN*root.font_ratio
+        x: olympe_card_dialogs.x + MARGIN*root.font_ratio
+        y: olympe_card_dialogs.y + MARGIN*root.font_ratio
+        font_ratio: root.font_ratio
+
+    # Text with the size of the dialogs, on the right of the title
+    Label:
+        text: root.dialog_preview_label
+        size_hint: (None, None)
+        width: dialog_size_control.width
+        height: HEADER_HEIGHT*root.font_ratio
+        x: dialog_size_control.x
+        y: olympe_card_dialogs.top - self.height
+        text_size: self.size
+        halign: "right"
+        valign: "middle"
+        font_name: PATH_TEXT_FONT
+        font_size: FONTS_SIZES.dialog*root.dialog_ratio*root.font_ratio
+        color: COLORS.white
+
     ### Version ###
 
+    # On the right of the title of the configuration, to be visible on all the screens
     Label:
         text: root.version_label
-        size_hint: (1, None)
-        height: LABEL_HEIGHT*root.font_ratio
-        x: 0
-        y: olympe_card_tutorial.y - self.height - root.font_ratio*MARGIN
+        size_hint: (None, None)
+        width: olympe_card_configuration.width - 2*MARGIN*root.font_ratio
+        height: HEADER_HEIGHT*root.font_ratio
+        x: olympe_card_configuration.x + MARGIN*root.font_ratio
+        y: olympe_card_configuration.top - self.height
+        text_size: self.size
+        halign: "right"
+        valign: "middle"
         font_name: PATH_TEXT_FONT
         font_size: FONTS_SIZES.small_label*root.font_ratio
-        color: COLORS.white
-        outline_color: COLORS.dark_blue
-        outline_width: 2
+        color: COLORS.gray_text
