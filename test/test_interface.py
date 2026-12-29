@@ -8,13 +8,17 @@ Check the texts and the tools of the interface.
 
 ### Python imports ###
 
+import itertools
 import unittest
 from pathlib import Path
 from unittest import mock
 
 ### Kivy imports ###
 
+from kivy.base import EventLoop
 from kivy.lang import Builder
+from kivy.uix.image import Image
+from kivy.uix.label import Label
 from kivy.uix.widget import Widget
 
 ### Local imports ###
@@ -27,6 +31,8 @@ from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
 from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
+    CharacterSkillsLayout,
+    CharacterStats,
     OlympeCard,
     SportLabelButton
 )
@@ -276,6 +282,61 @@ class TestWidgets(unittest.TestCase):
         self.assertIs(card.children[0], content)
         card.icon_mode = False
         self.assertEqual(set(card.header_parts), {"button_mode"})
+
+    def test_long_titles_are_not_behind_the_buttons(self):
+        self.load_graphics()
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        sizes = set()
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            for room in TEXT.rooms.values():
+                title = TEXT.sports_complex["room"].replace("[ROOM]", room["name"]).replace(
+                    "[LEVEL]", TEXT.general["level"] + " 1")
+                # Same size as on a phone
+                card = OlympeCard(
+                    header_mode=True, header_text=title, icon_mode=True,
+                    size_hint=(None, None), size=(309, 300))
+                for _ in range(3):
+                    EventLoop.idle()
+                label = card.ids.label
+                sizes.add(card.title_ratio)
+                with self.subTest(title=title):
+                    self.assertGreater(label.width, 0)
+                    self.assertLessEqual(
+                        label.right, card.width - card.icon_width - 0.025 * card.width)
+                    self.assertLessEqual(label.height, card.header_height)
+        # Only the long ones are reduced
+        self.assertIn(1, sizes)
+        self.assertLess(min(sizes), 1)
+
+    def test_names_of_the_skills_do_not_cover_the_flames(self):
+        self.load_graphics()
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language, learning_rate, show_level_up in itertools.product(
+                ("french", "english"), (1, 1.5, 2), (True, False)):
+            TEXT.change_language(language)
+            # Same size as on the schedule of an athlete
+            layout = CharacterSkillsLayout(
+                skills_dict={
+                    sport_id: {"points": 25, "learning_rate": learning_rate}
+                    for sport_id in SPORTS},
+                show_level_up=show_level_up, size_hint=(None, None), size=(270, 30 * len(SPORTS)))
+            for _ in range(3):
+                EventLoop.idle()
+            labels = [child for child in layout.children if isinstance(child, Label)]
+            stats = [child for child in layout.children if isinstance(child, CharacterStats)]
+            self.assertEqual(len(labels), len(SPORTS))
+            for label, widget in zip(labels, stats):
+                first_icon = min(
+                    [widget.ids.rank_indicator.x] +
+                    [child.x for child in widget.children if isinstance(child, Image)])
+                with self.subTest(text=label.text, learning_rate=learning_rate):
+                    self.assertLess(label.right, widget.x + first_icon)
+                    self.assertLessEqual(label.texture_size[0], label.width + 1)
+                    # The whole name is visible
+                    self.assertFalse(fit_text(
+                        label.text, label.font_name, layout.font_size,
+                        label.width - label.padding[0], label.height)[1])
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):

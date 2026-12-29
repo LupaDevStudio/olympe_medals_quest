@@ -12,9 +12,21 @@ import os
 import re
 import unittest
 
+### Dependencies ###
+
+from PIL import (
+    Image,
+    ImageChops,
+    ImageStat
+)
+
 ### Local imports ###
 
 import test
+from design.create_room_thumbnails import (
+    create_thumbnail,
+    get_images
+)
 from lupa_libraries.dialog_generator.voices import (
     SAMPLE_RATE,
     create_speech,
@@ -42,6 +54,7 @@ from tools.olympe import (
 from tools.path import (
     CLOSEST_BACKGROUNDS,
     PATH_BACKGROUNDS,
+    PATH_THUMBNAILS,
     PATH_CHARACTERS_IMAGES,
     PATH_LANGUAGE,
     get_background_path
@@ -140,6 +153,17 @@ class TestContent(unittest.TestCase):
                         folder = DICT_IMAGES.get(character, character)
                         self.assertTrue(os.path.exists(
                             f"{PATH_CHARACTERS_IMAGES}{folder}/neutral.png"))
+
+    def test_thumbnails_of_rooms(self):
+        """
+        Launch design/create_room_thumbnails.py if a background has changed.
+        """
+        for name, path in get_images().items():
+            path_thumbnail = PATH_THUMBNAILS + name + ".jpg"
+            self.assertTrue(os.path.exists(path_thumbnail), name)
+            with Image.open(path_thumbnail) as image:
+                difference = ImageChops.difference(image, create_thumbnail(path=path))
+            self.assertLess(max(ImageStat.Stat(difference).mean), 10, name)
 
     def test_voices_of_all_characters(self):
         for characters in CHARACTERS_DICT.values():

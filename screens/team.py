@@ -47,12 +47,10 @@ from tools.olympe import (
     convert_ratio_to_percentage,
     get_potential_text
 )
-
-#################
-### Constants ###
-#################
-
-MIN_ATHLETES_TO_SORT = 4
+from tools.sorting import (
+    MIN_ATHLETES_TO_SORT,
+    sort_athletes
+)
 
 #############
 ### Class ###
@@ -92,23 +90,7 @@ class TeamScreen(OlympeScreen):
         self.team_title = str(number_athletes_current) + " / " + str(
             self.GAME.max_athletes) + my_text["athletes"]
 
-    def get_sorted_team(self) -> list[Athlete]:
-        """
-        Sort the athletes with the best, the most tired or the most expensive ones first.
-        """
-        if self.sort_key == "level":
-            def get_value(athlete: Athlete) -> float:
-                return max((
-                    skill["points"] for skill in athlete.get_best_sports().values()), default=0)
-        elif self.sort_key == "fatigue":
-            def get_value(athlete: Athlete) -> float:
-                return athlete.fatigue
-        else:
-            def get_value(athlete: Athlete) -> float:
-                return athlete.salary
-        return sorted(self.GAME.team, key=get_value, reverse=True)
-
-    def sort_team(self, sort_text: str) -> None:
+    def sort_athletes(self, sort_text: str) -> None:
         """
         Change the order of the athletes, from the text chosen in the list.
         """
@@ -192,7 +174,10 @@ class TeamScreen(OlympeScreen):
             return athlete_button
 
         self.fill_progressively(
-            list_items=self.get_sorted_team(), create_widget=create_athlete_button)
+            list_items=sort_athletes(
+                list_athletes=self.GAME.team, order=self.sort_key,
+                list_sports=self.GAME.unlocked_sports),
+            create_widget=create_athlete_button)
 
     def change_view_mode(self):
         self.grid_view = not self.grid_view

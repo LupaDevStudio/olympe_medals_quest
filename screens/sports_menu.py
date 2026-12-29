@@ -58,11 +58,11 @@ class SportsMenuScreen(OlympeScreen):
         super().reload_language()
         my_text = TEXT.sports_menu
         self.sports_menu_title = my_text["title"]
-        self.strength_label = TEXT.stats["strength"].upper()
-        self.speed_label = TEXT.stats["speed"].upper()
-        self.technique_label = TEXT.stats["technique"].upper()
-        self.precision_label = TEXT.stats["precision"].upper()
-        self.charm_label = TEXT.stats["charm"].upper()
+        self.strength_label = TEXT.stats["strength"]
+        self.speed_label = TEXT.stats["speed"]
+        self.technique_label = TEXT.stats["technique"]
+        self.precision_label = TEXT.stats["precision"]
+        self.charm_label = TEXT.stats["charm"]
 
     def on_pre_enter(self, *args):
         super().on_pre_enter(*args)

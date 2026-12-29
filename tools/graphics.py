@@ -154,11 +154,15 @@ SKILL_HEIGHT = 30
 # Line with the trait or the fatigue, and complete description of the trait
 INFORMATION_HEIGHT = 20
 TRAIT_HEIGHT = 50
+# Biggest reduction of the font for the long titles of the cards
+MIN_TITLE_RATIO = 0.8
 STATE_ROW_HEIGHT = 24
 MEDAL_HEIGHT = 45
 BUTTON_HEIGHT = 40
 BIG_BUTTON_HEIGHT = 65
 ROOM_HEIGHT = 150
+# Folded card of a room
+SMALL_ROOM_HEIGHT = 65
 SUBTITLE_HEIGHT = 25
 # Ratio of the height of the screen
 MAX_POPUP_HEIGHT = 0.85

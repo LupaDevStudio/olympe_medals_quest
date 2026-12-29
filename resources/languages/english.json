@@ -17,7 +17,7 @@
         "previous": "Previous",
         "level": "Level",
         "fatigue_evolution": "Fatigue: @% -> €%",
-        "injury_evolution": "Injury risk: @%",
+        "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
         "unlocked": "Unlocked",
         "unlocking": "In negotiation",
@@ -98,6 +98,8 @@
         "start": "Start"
     },
     "game": {
+        "objectives": "Missions",
+        "sponsors": "Sponsors",
         "team": "Team",
         "recruit": "Recruit",
         "sports_complex": "Premises",
@@ -111,8 +113,6 @@
         "fight_now": "Time for the FIGHT!",
         "fight_next_trimester": "FIGHT next quarter",
         "fight_in": "FIGHT in @ quarters",
-        "hurt": "@ unavailable",
-        "tired": "@ exhausted",
         "talk_to": "Talk to @",
         "talk_subtitle": "Someone would like to see you",
         "talk_number": "@ conversations are waiting for you",
@@ -181,7 +181,8 @@
         "category": "Category",
         "activity": "Activity",
         "take_all_trimester": "This activity will last the whole quarter.",
-        "effects": "Effects",
+        "effects_month": "Effects over 1 month",
+        "effects_trimester": "Effects over the 3 months",
         "no_effect": "No effect",
         "reputation": "Reputation",
         "fatigue": "Fatigue",
@@ -201,6 +202,7 @@
         "sort_by": "Sort by:",
         "sort": {
             "level": "Level",
+            "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salary"
         },
@@ -210,6 +212,14 @@
     "recruit": {
         "salary": "Salary: $[SALARY] per quarter",
         "time_left": "Leaves in @ quarter(s)",
+        "sort": {
+            "level": "Level",
+            "sport": "Sport",
+            "price": "Price",
+            "cheap_salary": "Salary",
+            "age": "Age",
+            "departure": "Departure"
+        },
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
@@ -997,11 +1007,11 @@
         },
         "objectives": {
             "title": "Olympe's missions",
-            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Goals menu.\n\nAs soon as a goal is reached, touch \"Complete the goals\" in this menu to receive your reward."
+            "text": "Olympe gives you three missions to accomplish before the next FIGHT. Each one earns you money, with a bonus if you succeed in all of them.\n\nFollow their progress in the Missions tab of the Goals menu.\n\nAs soon as a goal is reached, touch \"Complete the goals\" in this menu to receive your reward."
         },
         "contracts": {
             "title": "Sponsor contracts",
-            "text": "Sponsors offer you contracts in the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time. Touch \"Complete the goals\" to receive it.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
+            "text": "Sponsors offer you contracts in the Sponsors tab of the Goals menu. You receive an advance immediately, then a bonus if the goal is reached in time. Touch \"Complete the goals\" to receive it.\n\nIf you fail, you will have to pay back more than the advance! You can have two contracts at the same time."
         },
         "scouting": {
             "title": "Studying the rivals",
@@ -1306,7 +1316,6 @@
         "received_title": "Rewards received",
         "received_text": "You have earned $@!",
         "money": "+$@",
-        "title": "Goals",
         "missions": "Olympe's missions",
         "sponsors": "Sponsor contracts",
         "reward": "Reward: $@ per mission",
@@ -1316,7 +1325,6 @@
         "offers": "Sponsor offers",
         "no_contract": "No current contract.",
         "no_offer": "No offer at the moment. The sponsors make new ones at the beginning of each year.",
-        "locked": "The sponsors are not interested in your team yet.",
         "sign": "Sign",
         "advance": "Advance: $@",
         "bonus": "Bonus: $@",

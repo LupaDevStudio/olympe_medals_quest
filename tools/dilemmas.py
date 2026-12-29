@@ -24,7 +24,8 @@ from tools.data_structures import (
     Athlete,
     Game,
     ILLNESS,
-    MAX_RIVALS_MALUS
+    MAX_RIVALS_MALUS,
+    MIN_AGE_ATHLETE
 )
 from tools.olympe import (
     check_event_conditions,
@@ -248,7 +249,7 @@ def add_talented_recruit(GAME: Game, bonus: float) -> None:
         max_level=GAME.compute_average_level() + bonus,
         main_sport=rd.choice(GAME.unlocked_sports),
         recruit_price=0,
-        age=rd.randint(16, 21))
+        age=rd.randint(MIN_AGE_ATHLETE, 21))
     GAME.team.append(athlete)
     GAME.update_athletes_bonus()
 

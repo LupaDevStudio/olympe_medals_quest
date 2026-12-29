@@ -35,6 +35,7 @@ from tools.constants import (
 from tools.graphics import (
     SCROLLVIEW_WIDTH,
     HEADER_HEIGHT,
+    SMALL_ROOM_HEIGHT,
     BIG_BUTTON_HEIGHT,
     ROOM_HEIGHT,
     MARGIN
@@ -49,7 +50,8 @@ from tools.olympe import (
     get_generic_activity_name_or_description
 )
 from tools.path import (
-    PATH_BACKGROUNDS
+    PATH_BACKGROUNDS,
+    PATH_THUMBNAILS
 )
 
 #################
@@ -77,9 +79,14 @@ class SportsComplexScreen(OlympeScreen):
         SCREEN_MONEY_RIGHT : True
     }
     sports_complex_title = StringProperty()
-    # Cards displayed, and ids of the ones folded by the user
+    # Cards displayed, and ids of the ones unfolded by the user
     room_cards: dict[str, Widget] = {}
-    folded_cards: set[str] = set()
+    unfolded_cards: set[str] = set()
+
+    def on_pre_enter(self, *args):
+        # The cards with all the details are longer to load
+        self.unfolded_cards = set()
+        super().on_pre_enter(*args)
 
     def reload_language(self):
         super().reload_language()
@@ -200,34 +207,43 @@ class SportsComplexScreen(OlympeScreen):
         if card_id == ID_SPORTS_COMPLEX:
             level = self.GAME.sports_complex.current_level + 1
             title = TEXT.sports_complex["sports_complex"]
+            price = SPORTS_COMPLEX_EVOLUTION_DICT[str(level)]["price"]
+            image_name = f"sport_complex_{level}"
         else:
             level = self.GAME.available_rooms[card_id].current_level
             title = TEXT.rooms[card_id]["name"]
-        title += " - " + TEXT.general["level"] + " " + str(level)
+            price = ROOMS_EVOLUTION_DICT[card_id][str(level)]["price"]
+            image_name = card_id
+        level_text = TEXT.general["level"] + " " + str(level)
 
-        if card_id in self.folded_cards:
+        if card_id in self.unfolded_cards:
+            card = self.create_complete_card(
+                card_id=card_id, title=title + " - " + level_text, level=level, price=price)
+        else:
             card = SmallRoomCard(
                 font_ratio=self.font_ratio,
                 title_card=title,
+                level_text=level_text,
+                image_source=PATH_THUMBNAILS + image_name + ".jpg",
+                price=price,
+                is_affordable=price <= self.GAME.money,
+                release_function=partial(self.fold_or_unfold, card_id),
                 size_hint=(SCROLLVIEW_WIDTH, None),
-                height=HEADER_HEIGHT*self.font_ratio)
-        else:
-            card = self.create_complete_card(card_id=card_id, title=title, level=level)
+                height=SMALL_ROOM_HEIGHT*self.font_ratio)
         self.room_cards[card_id] = card
         return card
 
-    def create_complete_card(self, card_id: str, title: str, level: int) -> CompleteRoomCard:
+    def create_complete_card(
+            self, card_id: str, title: str, level: int, price: int) -> CompleteRoomCard:
         """
         Create the card with the details of the next level, and of the current one if there is one.
         """
         if card_id == ID_SPORTS_COMPLEX:
             get_details = self.get_info_from_sport_complex_level
-            price = SPORTS_COMPLEX_EVOLUTION_DICT[str(level)]["price"]
             image_source = PATH_BACKGROUNDS + f"sport_complex_{level}.jpg"
             room_details_function = self.open_expansion_popup
         else:
             get_details = partial(self.get_info_from_room_level, card_id)
-            price = ROOMS_EVOLUTION_DICT[card_id][str(level)]["price"]
             image_source = self.GAME.available_rooms[card_id].image
             room_details_function = partial(self.open_tutorial_popup_room, card_id)
 
@@ -259,13 +275,33 @@ class SportsComplexScreen(OlympeScreen):
         if card_id in self.get_list_cards():
             scrollview_layout.add_widget(self.create_card(card_id=card_id), index=index)
 
-    def ask_redraw(self, widget):
+    def ask_redraw(self, widget: Widget) -> None:
+        """
+        Fold a complete card.
+        """
         for card_id, card in self.room_cards.items():
             if card == widget:
-                # Fold or unfold the card
-                self.folded_cards ^= {card_id}
-                self.replace_card(card_id=card_id)
+                self.fold_or_unfold(card_id=card_id)
                 break
+
+    def fold_or_unfold(self, card_id: str) -> None:
+        """
+        Show or hide the details of a card, without moving the cards above it.
+        """
+        scrollview = self.ids.scrollview
+        layout = self.ids.scrollview_layout
+        hidden_height = (1 - scrollview.scroll_y) * max(layout.height - scrollview.height, 0)
+
+        self.unfolded_cards ^= {card_id}
+        self.replace_card(card_id=card_id)
+        layout.do_layout()
+
+        # Scroll only if the bottom of the card is not visible
+        card_bottom = layout.height - self.room_cards[card_id].y + layout.y + MARGIN * self.font_ratio
+        hidden_height = max(hidden_height, card_bottom - scrollview.height)
+        extra_height = layout.height - scrollview.height
+        scrollview.scroll_y = 1 if extra_height <= 0 else \
+            max(0, 1 - hidden_height / extra_height)
 
     ### Purchases ###
 
@@ -291,6 +327,8 @@ class SportsComplexScreen(OlympeScreen):
             for card in self.room_cards.values():
                 if isinstance(card, CompleteRoomCard):
                     card.disable_buy_button = card.price > self.GAME.money
+                else:
+                    card.is_affordable = card.price <= self.GAME.money
 
         # Someone may be waiting in the new room
         self.launch_immediate_dialog()

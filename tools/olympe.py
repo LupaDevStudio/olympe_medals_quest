@@ -56,6 +56,7 @@ from tools.data_structures import (
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
     MAX_REPUTATION,
+    MIN_AGE_ATHLETE,
     REWARD_FIGHT,
     COUNTRY_NAME
 )
@@ -206,7 +207,8 @@ def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk:
         "@", convert_ratio_to_percentage(athlete.fatigue)).replace(
         "€", convert_ratio_to_percentage(fatigue))
     injury_label = TEXT.general["injury_evolution"].replace(
-        "@", convert_ratio_to_percentage(athlete.get_probability_injury(
+        "@", convert_ratio_to_percentage(athlete.get_probability_injury())).replace(
+        "€", convert_ratio_to_percentage(athlete.get_probability_injury(
             injury_risk=injury_risk, fatigue=fatigue)))
     return fatigue_label, injury_label
 
@@ -474,7 +476,8 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     Returns
     -------
     str
-        Text with one effect on each line.
+        Text with one effect on each line, after a title giving the period concerned. Empty if there
+        is no effect.
     """
     list_effects = []
 
@@ -545,7 +548,12 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
             current_skills["fatigue"] + activity.get_gain_fatigue(athlete=athlete) < -MIN_REST_LOST:
         list_effects.append(TEXT.schedule["rest_lost"])
 
-    return "\n".join(list_effects)
+    if len(list_effects) == 0:
+        return ""
+
+    # The activities of one month and the ones of three months can only be compared with the period
+    period = "effects_trimester" if activity.all_trimester else "effects_month"
+    return "\n".join([TEXT.schedule[period] + TEXT.colon.rstrip()] + list_effects)
 
 ##########################
 ### Athlete generation ###
@@ -553,10 +561,10 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
 
 
 def generate_age() -> int:
-    # Probabilities for each age 16-19 / 20-24 / 25-29 / 30-35 / 36-40
-    weights = [1, 1.5, 2, 3] + [4, 5, 5, 5, 4] + [3.5, 3, 2.5, 2, 1.5] + [
+    # Probabilities for each age 18-19 / 20-24 / 25-29 / 30-35 / 36-40
+    weights = [3, 4] + [4, 5, 5, 5, 4] + [3.5, 3, 2.5, 2, 1.5] + [
         1] * 6 + [0.75, 0.75, 0.5, 0.5, 0.25]
-    age = rd.choices(range(16, 41), weights=weights)
+    age = rd.choices(range(MIN_AGE_ATHLETE, 41), weights=weights)
     return age[0]
 
 
@@ -841,7 +849,7 @@ def add_basic_recruits(
             main_sport=GAME.unlocked_sports[-1] if with_last_sport and index > 0 else
             GAME.first_sport,
             max_level=MIN_LEVEL_SPECIALIST,
-            age=rd.randint(16, 28),
+            age=rd.randint(MIN_AGE_ATHLETE, 28),
             time_for_recruit=4)
         if max_price is not None:
             athlete.set_recruit_price(min(athlete.recruit_price, max_price))
@@ -938,7 +946,7 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
 
     first_athlete = generate_athlete(
         GAME=GAME,
-        age=rd.randint(16, 22),
+        age=rd.randint(MIN_AGE_ATHLETE, 22),
         recruit_price=0,
         salary=SALARY_FIRST_ATHLETE,
         main_sport=main_sport,

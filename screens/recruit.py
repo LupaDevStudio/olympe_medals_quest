@@ -13,6 +13,8 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.properties import (
+    BooleanProperty,
+    ListProperty,
     StringProperty
 )
 from kivy.uix.label import Label
@@ -20,6 +22,7 @@ from kivy.uix.label import Label
 ### Local imports ###
 
 from lupa_libraries import (
+    IconOption,
     OlympeScreen,
     RecruitCard
 )
@@ -35,7 +38,15 @@ from tools.olympe import (
     get_potential_text
 )
 from tools.path import (
+    PATH_ICONS,
+    PATH_SPORTS_ICONS,
     PATH_TEXT_FONT
+)
+from tools.sorting import (
+    MIN_ATHLETES_TO_SORT,
+    filter_athletes,
+    get_sports_of_athletes,
+    sort_athletes
 )
 from tools.graphics import (
     MARGIN,
@@ -54,6 +65,13 @@ from tools.graphics import (
 from tools.data_structures import (
     Athlete
 )
+
+#################
+### Constants ###
+#################
+
+# Size of the icons of the sports
+FILTER_SIZE = 42
 
 #############
 ### Class ###
@@ -74,6 +92,13 @@ class RecruitScreen(OlympeScreen):
     }
     recruit_title = StringProperty()
     folded_dict = {}
+    sort_label = StringProperty()
+    sort_values = ListProperty([])
+    sort_text = StringProperty()
+    sort_key = StringProperty("level")
+    can_sort = BooleanProperty(False)
+    # Sport of the athletes to display, all of them if it is empty
+    sport_filter = StringProperty()
 
     def reload_language(self):
         super().reload_language()
@@ -82,6 +107,56 @@ class RecruitScreen(OlympeScreen):
         number_athletes_current = self.GAME.number_athletes
         self.recruit_title = str(number_athletes_current) + " / " + str(
             self.GAME.max_athletes) + my_text["athletes"]
+
+        self.sort_label = TEXT.team["sort_by"]
+        self.sort_values = list(my_text["sort"].values())
+        self.sort_text = my_text["sort"][self.sort_key]
+
+    ### Sorts and filters ###
+
+    def update_filters(self) -> None:
+        """
+        Create the icons of the sports practised by the candidates.
+        """
+        list_athletes = self.GAME.recrutable_athletes
+        list_sports = get_sports_of_athletes(list_athletes=list_athletes)
+        self.can_sort = len(list_athletes) >= MIN_ATHLETES_TO_SORT
+        if not self.can_sort or self.sport_filter not in list_sports:
+            self.sport_filter = ""
+
+        layout = self.ids.filters_layout
+        layout.clear_widgets()
+        for sport_id in ["", *list_sports]:
+            layout.add_widget(IconOption(
+                font_ratio=self.font_ratio,
+                icon_source=PATH_ICONS + "team.png" if sport_id == "" else
+                PATH_SPORTS_ICONS + sport_id + ".png",
+                size_hint=(None, 1),
+                width=FILTER_SIZE * self.font_ratio,
+                is_selected=sport_id == self.sport_filter,
+                release_function=partial(self.filter_sport, sport_id)))
+
+    def filter_sport(self, sport_id: str) -> None:
+        """
+        Only display the athletes who practise a sport, or all of them if it is empty.
+        """
+        self.sport_filter = sport_id
+        self.refresh_list()
+
+    def sort_athletes(self, sort_text: str) -> None:
+        """
+        Change the order of the athletes, from the text chosen in the list.
+        """
+        self.sort_key = next(
+            key for key, text in TEXT.recruit["sort"].items() if text == sort_text)
+        self.sort_text = sort_text
+        self.refresh_list()
+
+    def refresh_list(self) -> None:
+        self.ids.scrollview_layout.reset_scrollview()
+        self.fill_scrollview()
+
+    ### Content of the screen ###
 
     def add_no_athlete_to_recruit_label(self, scrollview_layout):
 
@@ -126,6 +201,7 @@ class RecruitScreen(OlympeScreen):
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
+        self.update_filters()
 
         # No athlete to recruit
         if len(self.GAME.recrutable_athletes) == 0:
@@ -162,7 +238,12 @@ class RecruitScreen(OlympeScreen):
             return character_card
 
         self.fill_progressively(
-            list_items=list(self.GAME.recrutable_athletes), create_widget=create_recruit_card)
+            list_items=sort_athletes(
+                list_athletes=filter_athletes(
+                    list_athletes=self.GAME.recrutable_athletes, sport_id=self.sport_filter),
+                order=self.sort_key, list_sports=self.GAME.unlocked_sports,
+                sport_id=self.sport_filter),
+            create_widget=create_recruit_card)
 
     def ask_redraw(self, widget):
         for athlete_id in self.folded_dict:
@@ -192,9 +273,7 @@ class RecruitScreen(OlympeScreen):
         self.GAME.recruit_athlete(athlete=athlete)
         USER_DATA.save_changes()
 
-        # Reset scrollview
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
+        self.refresh_list()
         self.reload_language()
 
         self.launch_immediate_dialog()

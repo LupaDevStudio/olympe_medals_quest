@@ -25,7 +25,8 @@ from tools.dilemmas import (
 )
 from tools.goals import (
     are_sponsors_unlocked,
-    can_sign_contract
+    can_sign_contract,
+    get_pending_rewards
 )
 
 #################
@@ -54,6 +55,8 @@ def is_menu_unlocked(GAME: Game, screen_name: str) -> bool:
         return True
     if screen_name == "objectives":
         return GAME.objectives != [] or are_sponsors_unlocked(GAME=GAME)
+    if screen_name == "sponsors":
+        return are_sponsors_unlocked(GAME=GAME)
     return screen_name in GAME.unlocked_menus
 
 
@@ -61,11 +64,24 @@ def get_number_offers(GAME: Game) -> int:
     return len(GAME.sponsor_offers) if can_sign_contract(GAME=GAME) else 0
 
 
-def get_number_goals_reached(GAME: Game) -> int:
+def get_number_goals_reached(GAME: Game, from_sponsors: bool | None = None) -> int:
     """
     Get the number of goals whose reward is waiting, without the bonus for all the missions.
     """
-    return sum(reward["goal"] is not None for reward in GAME.pending_rewards)
+    return sum(
+        reward["goal"] is not None
+        for reward in get_pending_rewards(GAME=GAME, from_sponsors=from_sponsors))
+
+
+def get_tab_badges(GAME: Game) -> dict[str, int]:
+    """
+    Get the number of things to see in the tabs which have some.
+    """
+    return {
+        "objectives": get_number_goals_reached(GAME=GAME, from_sponsors=False),
+        "sponsors": get_number_goals_reached(GAME=GAME, from_sponsors=True) +
+        get_number_offers(GAME=GAME)
+    }
 
 
 def get_number_affordable_rooms(GAME: Game) -> int:
@@ -123,7 +139,7 @@ def get_navigation_menus(GAME: Game) -> dict[str, int]:
         "team": 0,
         "sports_complex": 0,
         "sports_menu": int(needs_research(GAME=GAME)),
-        "objectives": get_number_offers(GAME=GAME) + get_number_goals_reached(GAME=GAME)
+        "objectives": sum(get_tab_badges(GAME=GAME).values())
     }
     return {
         screen_name: number for screen_name, number in badges.items()
@@ -169,7 +185,11 @@ def get_tasks(GAME: Game) -> list[dict]:
             "is_urgent": True})
 
     if get_number_goals_reached(GAME=GAME) > 0:
-        add_task("rewards", "objectives", get_number_goals_reached(GAME=GAME))
+        # The missions first, then the sponsors
+        has_missions = get_number_goals_reached(GAME=GAME, from_sponsors=False) > 0
+        add_task(
+            "rewards", "objectives" if has_missions else "sponsors",
+            get_number_goals_reached(GAME=GAME))
 
     # The planning is not useful during the FIGHT
     is_fight = GAME.get_main_action() != "plan"
@@ -197,7 +217,7 @@ def get_tasks(GAME: Game) -> list[dict]:
         add_task("recruit", "recruit", GAME.max_athletes - GAME.number_athletes)
 
     if get_number_offers(GAME=GAME) > 0:
-        add_task("offers", "objectives", get_number_offers(GAME=GAME))
+        add_task("offers", "sponsors", get_number_offers(GAME=GAME))
 
     if needs_research(GAME=GAME):
         add_task("research", "sports_menu")
