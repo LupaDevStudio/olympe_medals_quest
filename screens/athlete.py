@@ -38,8 +38,6 @@ from tools.graphics import (
     SCROLLVIEW_WIDTH,
     HEADER_HEIGHT,
     MARGIN,
-    CHARACTER_HEIGHT,
-    BUTTON_HEIGHT,
     LABEL_HEIGHT,
     MEDAL_HEIGHT,
     SKILL_HEIGHT,
@@ -180,9 +178,9 @@ class AthleteScreen(OlympeScreen):
             is_hurt=self.athlete.is_hurt,
             fire_athlete_function=self.ask_fire_athlete,
             size_hint=(SCROLLVIEW_WIDTH, None),
-            height=(MARGIN*3+BUTTON_HEIGHT+CHARACTER_HEIGHT) * self.font_ratio,
             fire_unlocked=fire_unlocked
         )
+        self.main_info_card.height = self.main_info_card.get_height()
         scrollview_layout.add_widget(self.main_info_card)
 
         ### Schedule ###
