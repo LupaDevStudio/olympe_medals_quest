@@ -171,6 +171,9 @@ class Text {
     return String(Math.floor(money));
   }
 
+  /** Text without the symbol of the money, which is unknown to the screen readers. */
+  spellCurrency = (text: string) => text.replaceAll(CURRENCY, 'elys');
+
   addCurrency(amount: string): string {
     return `${amount}${NO_BREAK_SPACE}${CURRENCY}`;
   }

@@ -100,7 +100,8 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
       </Animated.View>
       <View
         accessible accessibilityLiveRegion="polite"
-        accessibilityLabel={`${isNameHidden ? UNKNOWN_VALUE : name}, ${titleText}. ${text}`}
+        accessibilityLabel={
+          `${isNameHidden ? UNKNOWN_VALUE : name}, ${titleText}. ${TEXT.spellCurrency(text)}`}
         style={{
           borderRadius: RADIUS.card * unit, overflow: 'hidden', backgroundColor: COLORS.dialog,
           borderWidth: LINES.thin * 0.7 * unit, borderColor: COLORS.border,

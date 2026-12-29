@@ -151,7 +151,7 @@ export function DialogScreen({
         <Pressable
           testID="dialog" onPress={press} android_disableSound style={{ flex: 1 }}
           accessibilityRole="button" accessibilityHint={TEXT.data.general.touch_to_continue}
-          accessibilityLabel={text}>
+          accessibilityLabel={TEXT.spellCurrency(text)}>
           <Background
             name={frame.background === 'sports_complex'
               ? getComplexBackground(game) : frame.background}

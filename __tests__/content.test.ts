@@ -47,6 +47,14 @@ test('only the known codes are replaced in the dialogs', () => {
   expect(codes.filter(code => !CODES.includes(code))).toEqual([]);
 });
 
+test('the money is written with its symbol', () => {
+  // Its name is only given once, by Olympe, just after the symbol
+  for (const dialogs of Object.values(DIALOGS)) {
+    const texts = Object.values(dialogs).flat().map(({ text = '' }) => text);
+    expect(texts.filter(text => /\belys\b/i.test(text))).toEqual([dialogs.olympe_first_donation[12].text]);
+  }
+});
+
 test('only Phil is thinking', () => {
   for (const { text = '', character } of ALL_FRAMES.filter(frame => frame.text?.includes('('))) {
     expect(['phil', 'phil_coach']).toContain(character);

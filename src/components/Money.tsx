@@ -40,7 +40,7 @@ export function Money({
   return (
     <View
       accessible
-      accessibilityLabel={TEXT.addCurrency(text)}
+      accessibilityLabel={TEXT.spellCurrency(TEXT.addCurrency(text))}
       style={[{
         width, height, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
         gap: 3 * unit, borderRadius: Math.min(RADIUS.button * unit, height / 2),
