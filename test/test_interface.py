@@ -17,6 +17,7 @@ from unittest import mock
 ### Kivy imports ###
 
 from kivy.base import EventLoop
+from kivy.core.text import Label as CoreLabel
 from kivy.lang import Builder
 from kivy.uix.image import Image
 from kivy.uix.label import Label
@@ -30,7 +31,7 @@ from lupa_libraries.custom_widgets import (
     calendar_animation,
     competition_animation
 )
-from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets._common import fit_text, wrap_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
 from lupa_libraries.custom_widgets.fatigue_bar import FatigueBar
@@ -60,9 +61,9 @@ from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
-from tools.data_structures import EVENTS_DICT, SPORTS
+from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
 from tools.graphics import COLORS
-from tools.olympe import generate_athlete
+from tools.olympe import generate_athlete, get_activity_name_or_description
 from tools.path import (
     BACKGROUND_FIGHT,
     PATH_ICONS,
@@ -351,6 +352,28 @@ class TestTexts(unittest.TestCase):
         size, is_too_long = fit_text("Vitesse", PATH_TEXT_FONT, 14, 200, 30)
         self.assertEqual((size, is_too_long), (14, False))
         self.assertTrue(fit_text("Anticonstitutionnellement", PATH_TEXT_FONT, 20, 30, 30)[1])
+
+    def test_long_texts_on_two_lines(self):
+        for language in ("french", "english"):
+            self.addCleanup(TEXT.change_language, TEXT.language)
+            TEXT.change_language(language)
+            for activity_id in ACTIVITIES:
+                name = get_activity_name_or_description(activity_id)
+                for width in (90, 130, 300):
+                    size, text = wrap_text(name, PATH_TEXT_FONT, 17, width, 33)
+                    label = CoreLabel(font_name=PATH_TEXT_FONT, font_size=size)
+                    with self.subTest(name=name, width=width):
+                        lines = text.split("\n")
+                        self.assertLessEqual(len(lines), 2)
+                        for line in lines:
+                            self.assertLessEqual(label.get_extents(line)[0], width + 3)
+                        # The end is only hidden if there is not enough space
+                        if "..." not in text:
+                            self.assertEqual(text.replace("\n", " "), name)
+                        if width == 300:
+                            self.assertNotIn("...", text)
+        self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
+        self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
 
     def test_sort_of_the_team_by_reputation(self):
         game = prepare_game()
