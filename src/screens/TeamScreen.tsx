@@ -28,16 +28,23 @@ const GAP = 10;
 
 const goToAthlete = (athlete: Athlete) => ROUTER.navigate('athlete', { athlete });
 
+function getSortedValue(athlete: Athlete, order: AthletesOrder): string {
+  const { general } = TEXT.data;
+  if (order === 'reputation') {
+    return general.reputation.replace('@', TEXT.formatFollowers(athlete.reputation));
+  }
+  return order === 'old_age' ? general.age.replace('@', String(athlete.age))
+    : general.salary + TEXT.addCurrency(TEXT.formatShortMoney(athlete.salary));
+}
+
 function getInformation(game: Game, athlete: Athlete, order: AthletesOrder): string {
-  const { general, traits, team } = TEXT.data;
+  const { traits, team } = TEXT.data;
   const information = [
     ...athlete.isHurt ? [team.available_in] : [],
     // The first athlete does not have any trait before they are introduced
     ...athlete.trait !== '' ? [traits[athlete.trait].name] : [],
     // Display the value used to sort the athletes
-    order === 'reputation'
-      ? general.reputation.replace('@', TEXT.formatFollowers(athlete.reputation))
-      : general.salary + TEXT.addCurrency(TEXT.formatShortMoney(athlete.salary)),
+    getSortedValue(athlete, order),
   ].join('  -  ');
   // The effects of the age are on their own line
   const potential = athlete.getPhysicalPotential() < 1

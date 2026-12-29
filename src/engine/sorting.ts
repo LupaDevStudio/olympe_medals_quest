@@ -7,9 +7,10 @@ export const MIN_ATHLETES_TO_SORT = 4;
 
 export type AthletesOrder =
   | 'level' | 'sport' | 'fatigue' | 'salary' | 'reputation' | 'price' | 'cheap_salary' | 'age'
-  | 'departure';
+  | 'old_age' | 'seniority' | 'departure';
 /** Orders beginning with the highest values, contrary to the other ones. */
-const DECREASING_ORDERS: AthletesOrder[] = ['level', 'fatigue', 'salary', 'reputation'];
+const DECREASING_ORDERS: AthletesOrder[] = [
+  'level', 'fatigue', 'salary', 'reputation', 'old_age'];
 
 /** Points in a sport, the best one if it is not specified. */
 function getLevel(athlete: Athlete, sportId: string): number {
@@ -36,6 +37,9 @@ export function sortAthletes(
     reputation: athlete => athlete.reputation,
     price: athlete => athlete.recruitPrice,
     age: athlete => athlete.age,
+    old_age: athlete => athlete.age,
+    // The new athletes are always added at the end of the team
+    seniority: athlete => athletes.indexOf(athlete),
     departure: athlete => athlete.timeForRecruit,
   };
   const sign = DECREASING_ORDERS.includes(order) ? -1 : 1;

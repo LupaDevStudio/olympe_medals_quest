@@ -220,7 +220,9 @@
             "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salaire",
-            "reputation": "Followers"
+            "reputation": "Followers",
+            "old_age": "Âge",
+            "seniority": "Ancienneté"
         },
         "available_in": "Indisponible"
     },
