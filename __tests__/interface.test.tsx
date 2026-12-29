@@ -8,6 +8,8 @@ import { ROUTER, ScreenId } from '../src/app/router';
 import { SESSION } from '../src/app/session';
 import * as effects from '../src/audio/effects';
 import { Button } from '../src/components/Button';
+import { Icon } from '../src/components/Icon';
+import { Money } from '../src/components/Money';
 import { startFight } from '../src/engine/fight';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
@@ -64,6 +66,16 @@ describe('buttons', () => {
     expect(playEffect.mock.calls).toEqual([['refused']]);
     expect(props.accessibilityState).toEqual({ disabled: true });
   });
+});
+
+test('the coin always has the same size', async () => {
+  let money: ReactTestRenderer;
+  await act(async () => {
+    money = create(<View>{[20, 33, 75].map(height => <Money key={height} amount={1200} height={height} />)}</View>);
+  });
+  const sizes = money!.root.findAllByType(Icon).map(({ props }) => props.size);
+  expect(sizes).toHaveLength(3);
+  expect(new Set(sizes).size).toBe(1);
 });
 
 describe('screens', () => {

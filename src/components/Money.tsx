@@ -7,6 +7,9 @@ import { COLORS, FONT_SIZES, RADIUS, useUnit } from '../theme';
 import { Icon } from './Icon';
 import { Label } from './Label';
 
+/** The coin has the same size everywhere, whatever the height of its background. */
+const ICON_SIZE = 16;
+
 type Props = {
   amount: number;
   /** Money remaining after the expenses, displayed after an arrow. */
@@ -47,7 +50,7 @@ export function Money({
         backgroundColor: hasBackground ? COLORS.pill : undefined,
       }, style]}>
       <Label size={size} color={textColor} lines={1}>{text}</Label>
-      <Icon name="money" size={Math.min(0.42 * height, 17 * unit)} color={COLORS.gold} />
+      <Icon name="money" size={ICON_SIZE * unit} color={COLORS.gold} />
     </View>
   );
 }
