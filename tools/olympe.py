@@ -124,6 +124,8 @@ SALARY_FIRST_ATHLETE = 1200
 MIN_REST_LOST = 0.005
 # Limit of the raise of an athlete each year, the rest being asked the next year
 MAX_YEARLY_RAISE = 0.5
+# Effects of the dialogs making some athletes unavailable
+HARMFUL_EFFECTS = {"epidemic", "partial_epidemic", "injured_athlete"}
 # Panic of Hector when the team is empty
 DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
 # Dialog following a successful decision, for each achievement which needs it
@@ -1304,6 +1306,9 @@ def is_story_event_possible(GAME: Game, event_id: str) -> bool:
     Check that an event of the story has not been seen yet, and that its date is reached.
     """
     event_dict = EVENTS_DICT["story"][event_id]
+    # The events hurting some athletes wait for the end of the competitions or of the FIGHT
+    if GAME.is_protected_trimester() and not HARMFUL_EFFECTS.isdisjoint(event_dict["effects"]):
+        return False
     return event_id not in GAME.seen_dialogs and "year" in event_dict and \
         (GAME.year, GAME.trimester) >= (event_dict["year"], event_dict["trimester"])
 
@@ -1338,8 +1343,9 @@ def update_notifications(GAME: Game) -> None:
 
     ### For random events ###
 
-    # Only one random event at the same time, and only when the story is quiet
-    if list_events == []:
+    # Only one random event at the same time, and only when the story is quiet. There is not any of
+    # them during the competitions and the FIGHT
+    if list_events == [] and not GAME.is_protected_trimester():
         for event_id, event_dict in EVENTS_DICT["random_events"].items():
             if event_dict.get("only_once", False) and event_id in GAME.seen_dialogs:
                 continue

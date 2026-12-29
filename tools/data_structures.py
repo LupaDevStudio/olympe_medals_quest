@@ -2755,8 +2755,10 @@ class Game():
                 athlete.lose_points_injury()
                 self.add_to_report(
                     "injury_goes_on", NAME=athlete.full_name, POINTS=POINTS_LOST_INJURY)
-        # The athletes who have just recovered can enjoy at least one trimester
-        self.update_health_athletes(protected_ids=list(health_issues))
+        # The athletes who have just recovered can enjoy at least one trimester, and nobody misses
+        # the competitions or the FIGHT at the last moment. The injury risk is kept for later
+        if not self.is_before_protected_trimester():
+            self.update_health_athletes(protected_ids=list(health_issues))
         self.experience_bonus = 0
         self.update_athletes_bonus()
 
@@ -2962,6 +2964,16 @@ class Game():
 
     def are_competitions_unlocked(self) -> bool:
         return any("competition_" in activity_id for activity_id in self.unlocked_activities)
+
+    def is_before_protected_trimester(self) -> bool:
+        return self.trimester == TRIMESTER_COMPETITIONS - 1
+
+    def is_protected_trimester(self) -> bool:
+        """
+        Check whether the competitions or the FIGHT take place now, so that no random event can
+        make an athlete unavailable at the last moment.
+        """
+        return self.trimester == TRIMESTER_COMPETITIONS
 
     def is_competition_season(self) -> bool:
         """

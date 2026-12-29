@@ -75,6 +75,7 @@ from tools.dilemmas import (
     DILEMMAS_DICT,
     add_talented_recruit,
     begin_dilemma,
+    choose_dilemma,
     check_dilemma_conditions,
     get_choice_help,
     get_choice_label,
@@ -136,6 +137,7 @@ from tools.olympe import (
     generate_and_add_first_athlete,
     get_activity_effects_text,
     get_injury_label,
+    is_story_event_possible,
     generate_rival,
     generate_age,
     generate_athlete,
@@ -1021,6 +1023,37 @@ class TestStory(unittest.TestCase):
         raise_salaries(GAME=game)
         self.assertEqual(game.team[0].salary, 100000)
         self.assertEqual(game.team[1].salary, 150)
+
+    def test_no_random_event_during_the_competitions(self):
+        for year in (12, 13):
+            for trimester in (1, 2, 3, 4):
+                with self.subTest(year=year, trimester=trimester):
+                    game = prepare_game(year=year)
+                    game.trimester = trimester
+                    game.unlocked_modes += ["illness", "injury"]
+                    game.unlocked_characters += ["diana", "theresa", "narcisse"]
+                    # All the possible events of the story have already been seen
+                    game.seen_dialogs = list(EVENTS_DICT["story"])
+                    is_quiet = trimester == 3
+                    with mock.patch("tools.olympe.rd.random", return_value=0):
+                        update_notifications(GAME=game)
+                    self.assertEqual(game.notifications_list == [], is_quiet)
+                    game.notifications_list = []
+                    with mock.patch("tools.dilemmas.rd.random", return_value=0):
+                        choose_dilemma(GAME=game)
+                    self.assertEqual(game.dilemma == {}, is_quiet)
+                    # The illnesses and the injuries begin with the next trimester
+                    with mock.patch("tools.data_structures.rd.random", return_value=0):
+                        game.go_to_next_trimester(is_fight=(year, trimester) == (12, 3))
+                    self.assertEqual(
+                        any(athlete.is_hurt for athlete in game.team), trimester != 2)
+
+        # The scene of the first injury waits for the end of the competitions
+        game = prepare_game(year=9)
+        for trimester in (3, 4):
+            game.trimester = trimester
+            self.assertEqual(
+                is_story_event_possible(GAME=game, event_id="diana_massages"), trimester == 4)
 
     def test_first_massage(self):
         game = prepare_game(year=11)
@@ -2155,6 +2188,8 @@ class TestPlannings(unittest.TestCase):
 
     def test_no_relapse_just_after_the_recovery(self):
         game = prepare_game()
+        # There is not any illness just before the competitions
+        game.trimester = 3
         game.unlocked_modes += ["illness", "injury"]
         healed, healthy = game.team[:2]
         game.hurt_athlete(athlete=healed, health_type="illness", time_absent=1)

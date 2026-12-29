@@ -99,7 +99,7 @@ def get_probability_dilemma(GAME: Game) -> float:
 
 def choose_dilemma(GAME: Game) -> None:
     """
-    Choose randomly a dilemma, only when the story is quiet.
+    Choose randomly a dilemma, only when the story is quiet and without any competition.
 
     Parameters
     ----------
@@ -108,7 +108,7 @@ def choose_dilemma(GAME: Game) -> None:
     """
     GAME.dilemma = {}
     if GAME.year < YEAR_BEGIN_DILEMMAS or GAME.notifications_list != [] or \
-            GAME.get_main_action() != "plan" or rd.random() > get_probability_dilemma(GAME=GAME):
+            GAME.is_protected_trimester() or rd.random() > get_probability_dilemma(GAME=GAME):
         return
     possible_dilemmas = [
         dilemma_id for dilemma_id in DILEMMAS_DICT
