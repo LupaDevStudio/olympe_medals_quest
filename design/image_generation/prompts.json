@@ -722,6 +722,10 @@
             "kind": "background",
             "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. A gigantic futuristic stadium with white arches and spotlights dominates the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."
         },
+        "backgrounds/fight_reception.jpg": {
+            "kind": "background",
+            "prompt": "The grand reception hall of the building where the teams of all the nations are welcomed, next to a gigantic modern stadium. A bright, spacious and elegant lobby with a very high ceiling, white arches, a polished light floor with soft reflections, and a long curved white reception desk with golden edges on one side. Behind a huge glass wall, the white arches of the stadium in the morning sun. Rows of colourful flags without any symbol hang from the ceiling, a few sports bags and suitcases next to blue benches, tall green plants. The centre of the image is open and uncluttered. Nobody in the hall, a welcoming and exciting mood just before a great competition."
+        },
         "backgrounds/fight_desk.jpg": {
             "kind": "background",
             "prompt": "A registration desk in the entrance hall of a stadium, seen from the front of the queue. An old-fashioned wooden counter with a glass window, a big rubber stamp, a tall pile of forms and a steaming coffee mug. On the wall behind it, a large old map of the world with a round brown coffee stain in the middle of the ocean. A tall green potted plant on the right, red queue ropes, rows of colourful pennants on the ceiling, dull neon light."

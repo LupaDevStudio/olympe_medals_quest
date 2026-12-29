@@ -30,11 +30,13 @@ from lupa_libraries import (
     TaskCard
 )
 from tools.path import (
+    BACKGROUND_FIGHT,
     PATH_CHARACTERS_IMAGES,
     PATH_ICONS,
     PATH_BACKGROUNDS,
     PATH_FLAGS_IMAGES,
-    PATH_TITLE_FONT
+    PATH_TITLE_FONT,
+    get_background_path
 )
 from tools.constants import (
     TEXT,
@@ -365,7 +367,7 @@ class GameScreen(OlympeScreen):
         # The team is at the FIGHT, once the first trip has been told
         elif self.GAME.get_main_action() != "plan" and \
                 DIALOG_FIRST_TRIP not in self.GAME.notifications_list:
-            self.set_back_image_path(PATH_BACKGROUNDS + "stadium.jpg")
+            self.set_back_image_path(get_background_path(BACKGROUND_FIGHT))
 
     ### Content of the screen ###
 

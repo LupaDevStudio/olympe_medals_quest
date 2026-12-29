@@ -54,9 +54,11 @@ from tools.graphics import (
     FONTS_SIZES
 )
 from tools.path import (
+    BACKGROUND_FIGHT,
     PATH_FLAGS_IMAGES,
     PATH_MEDALS_IMAGES,
-    PATH_TITLE_FONT
+    PATH_TITLE_FONT,
+    get_background_path
 )
 from tools.data_structures import (
     Athlete,
@@ -121,6 +123,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
     left_label = StringProperty()
     # Sport to display first
     first_displayed_sport: str | None = None
+
+    def __init__(self, **kw):
+        super().__init__(back_image_path=get_background_path(BACKGROUND_FIGHT), **kw)
 
     def reload_kwargs(self, dict_kwargs: dict) -> None:
         self.first_displayed_sport = dict_kwargs.get("sport_id")

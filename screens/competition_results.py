@@ -58,7 +58,8 @@ from tools.olympe import (
 from tools.path import (
     PATH_TEXT_FONT,
     PATH_MEDALS_IMAGES,
-    PATH_FLAGS_IMAGES
+    PATH_FLAGS_IMAGES,
+    get_background_path
 )
 from tools.sounds import play_effect
 
@@ -79,6 +80,9 @@ class CompetitionResultsScreen(OlympeScreen):
     validate_label = StringProperty()
     list_sports = ListProperty([])
     selected_sport_id = NumericProperty(0)
+
+    def __init__(self, **kw):
+        super().__init__(back_image_path=get_background_path("fight_podium"), **kw)
 
     def reload_language(self):
         super().reload_language()

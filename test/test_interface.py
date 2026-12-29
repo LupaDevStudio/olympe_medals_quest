@@ -62,7 +62,12 @@ from tools.constants import (
 from tools.data_structures import EVENTS_DICT, SPORTS
 from tools.graphics import COLORS
 from tools.olympe import generate_athlete
-from tools.path import PATH_ICONS, PATH_TEXT_FONT
+from tools.path import (
+    BACKGROUND_FIGHT,
+    PATH_ICONS,
+    PATH_TEXT_FONT,
+    get_background_path
+)
 
 #################
 ### Constants ###
@@ -232,9 +237,11 @@ class TestTexts(unittest.TestCase):
 
     def test_background_of_the_main_menu(self):
         self.assertIn(DIALOG_FIRST_TRIP, EVENTS_DICT["story"])
+        # The closest image is used until this one is created
+        fight = Path(get_background_path(BACKGROUND_FIGHT)).stem
         for year, trimester, notifications, background in (
-                (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], "stadium"),
-                (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], "stadium"), (8, 4, [], None),
+                (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], fight),
+                (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], fight), (8, 4, [], None),
                 (9, 3, [], None)):
             with self.subTest(year=year, trimester=trimester, notifications=notifications):
                 game = prepare_game(year=year)
