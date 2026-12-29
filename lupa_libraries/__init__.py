@@ -63,6 +63,7 @@ from lupa_libraries.custom_widgets import (
     GoalRow,
     OlympeContentPopup,
     RowLayout,
+    FlatIconButton,
     SegmentedControl,
     SortControl,
     StackCard,

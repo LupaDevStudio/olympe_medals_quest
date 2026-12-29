@@ -1463,6 +1463,8 @@
         "sign_text": "Objectif : [GOAL], en [TIME] trimestres.\n\nVous recevez [ADVANCE] $ maintenant, puis [BONUS] $ en cas de succès. En cas d'échec, vous devrez [PENALTY] $."
     },
     "plannings": {
+        "delete_title": "Supprimer ce modèle ?",
+        "delete_text": "[NAME] : [PLANNING]\n\nLes plannings déjà donnés aux athlètes ne changeront pas.",
         "button": "Plannings types",
         "title": "Plannings types",
         "group": "Pour qui ?",

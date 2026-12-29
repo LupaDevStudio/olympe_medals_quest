@@ -152,6 +152,7 @@ from tools.plannings import (
     get_care_planning,
     TEMPLATES_DICT,
     apply_template,
+    delete_template,
     get_athletes_from_group,
     get_available_activities,
     get_group_templates,
@@ -2147,6 +2148,11 @@ class TestPlannings(unittest.TestCase):
         number_athletes = apply_template(
             GAME=game, list_athletes=game.team, template=game.planning_templates[0])
         self.assertEqual(number_athletes, 4)
+        self.assertEqual(game.team[0].current_planning[1:], planning[1:])
+
+        # It can be deleted, without any effect on the athletes
+        delete_template(GAME=game, template=list(game.planning_templates[0]))
+        self.assertEqual(game.planning_templates, [])
         self.assertEqual(game.team[0].current_planning[1:], planning[1:])
 
     def test_planning_is_given_back_after_an_injury(self):

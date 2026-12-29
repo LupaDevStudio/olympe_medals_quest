@@ -24,8 +24,10 @@ from lupa_libraries import (
     AutoLabel,
     CalendarAnimation,
     ChoiceCard,
+    FlatIconButton,
     OlympeScreen,
     PlanificationCard,
+    RowLayout,
     SegmentedControl
 )
 from tools.constants import (
@@ -56,9 +58,11 @@ from tools.olympe import (
     convert_ratio_to_percentage,
     launch_new_phase
 )
+from tools.path import PATH_ICONS
 from tools.plannings import (
     GROUPS,
     apply_template,
+    delete_template,
     get_athletes_from_group,
     get_group_templates,
     get_gain_from_planning,
@@ -70,6 +74,8 @@ from tools.plannings import (
 ### Constants ###
 #################
 
+# Button to delete a planning saved by the user
+DELETE_BUTTON_SIZE = 44
 # Problems displayed before the validation
 MAX_WARNINGS = 5
 
@@ -191,6 +197,7 @@ class PlanificationScreen(OlympeScreen):
             (group for group in GROUPS if get_athletes_from_group(GAME=self.GAME, group=group)),
             GROUPS[0])
         self.template_cards = {}
+        self.template_widgets = []
         self.preview_label = AutoLabel(font_ratio=self.font_ratio, color=COLORS.gold)
 
         self.templates_popup = self.create_content_popup(
@@ -215,8 +222,8 @@ class PlanificationScreen(OlympeScreen):
         Display the templates that the selected group can follow.
         """
         content_layout = self.templates_popup.ids.content_layout
-        for template_card in self.template_cards.values():
-            content_layout.remove_widget(template_card)
+        for widget in self.template_widgets:
+            content_layout.remove_widget(widget)
 
         self.templates_dict = {}
         for template in get_group_templates(GAME=self.GAME, group=self.selected_group):
@@ -237,8 +244,41 @@ class PlanificationScreen(OlympeScreen):
                 subtitle=description,
                 release_function=partial(self.select_template, template_id))
             for template_id, (_, name, description) in self.templates_dict.items()}
-        for template_card in self.template_cards.values():
-            content_layout.add_widget(template_card)
+        # The user can only delete the plannings which have been saved
+        self.template_widgets = [
+            template_card if isinstance(self.templates_dict[template_id][0], str) else
+            self.create_custom_row(template_id=template_id, template_card=template_card)
+            for template_id, template_card in self.template_cards.items()]
+        for widget in self.template_widgets:
+            content_layout.add_widget(widget)
+
+    def create_custom_row(self, template_id: str, template_card: ChoiceCard) -> RowLayout:
+        """
+        Add a button to delete a planning saved by the user, next to its card.
+        """
+        row = RowLayout(font_ratio=self.font_ratio)
+        row.add_widget(template_card)
+        row.add_widget(FlatIconButton(
+            font_ratio=self.font_ratio,
+            icon_source=PATH_ICONS + "delete.png",
+            size_hint=(None, None),
+            size=(DELETE_BUTTON_SIZE * self.font_ratio, DELETE_BUTTON_SIZE * self.font_ratio),
+            pos_hint={"center_y": 0.5},
+            release_function=partial(self.ask_delete_template, template_id)))
+        return row
+
+    def ask_delete_template(self, template_id: str) -> None:
+        template, name, description = self.templates_dict[template_id]
+        self.create_yes_no_popup(
+            title=TEXT.plannings["delete_title"],
+            text=TEXT.plannings["delete_text"].replace("[NAME]", name).replace(
+                "[PLANNING]", description),
+            confirm_function=partial(self.delete_template, template))
+
+    def delete_template(self, template: list[str]) -> None:
+        delete_template(GAME=self.GAME, template=template)
+        USER_DATA.save_changes()
+        self.select_group(self.selected_group)
 
     def select_group(self, group: str) -> None:
         self.selected_group = group

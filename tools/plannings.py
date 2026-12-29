@@ -358,3 +358,10 @@ def save_template(GAME: Game, planning: list[str]) -> None:
     if can_save_template(GAME=GAME, planning=planning):
         GAME.planning_templates.append(convert_planning_to_template(planning=planning))
         GAME.planning_templates = GAME.planning_templates[-MAX_PLANNING_TEMPLATES:]
+
+
+def delete_template(GAME: Game, template: list[str]) -> None:
+    """
+    Forget a planning saved by the user. The current plannings of the athletes do not change.
+    """
+    GAME.planning_templates.remove(template)
