@@ -1613,9 +1613,9 @@ class TestPlannings(unittest.TestCase):
                 athlete.sports[sport_id]["points"], athlete.stats["strength"]["points"],
                 athlete.stats["charm"]["points"]))
 
-        self.assertEqual(get_lost_points(treatment="vacation"), (6, 6, 0))
-        self.assertEqual(get_lost_points(treatment="reeducation_1"), (4, 4, 0))
-        self.assertEqual(get_lost_points(treatment="reeducation_2"), (2, 2, 0))
+        self.assertEqual(get_lost_points(treatment="vacation"), (9, 9, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_1"), (6, 6, 0))
+        self.assertEqual(get_lost_points(treatment="reeducation_2"), (3, 3, 0))
 
     def test_physiotherapy_of_the_old_saves(self):
         data = prepare_game(year=12).export_dict()

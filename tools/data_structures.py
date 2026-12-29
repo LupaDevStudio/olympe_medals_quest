@@ -215,7 +215,7 @@ BASE_PROBABILITY_ILLNESS = 0.025
 FATIGUE_PROBABILITY_ILLNESS = 0.12
 FACTOR_PROBABILITY_INJURY = 0.35
 # Points lost in all the skills except the charm, for each trimester of absence
-POINTS_LOST_INJURY = 2
+POINTS_LOST_INJURY = 3
 # Events of the report which only exist in the old saves
 OLD_REPORT_CODES = ("achievement", "competition_first", "competition_won", "competition_lost")
 # Characters met during the story, but who work for the rivals
