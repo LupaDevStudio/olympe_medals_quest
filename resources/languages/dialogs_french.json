@@ -2381,7 +2381,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil. Garde ce formulaire.",
+            "text": "Phil. Reprends ce formulaire.",
             "background": "fight_desk",
             "enters": true
         },
@@ -2619,7 +2619,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "C'est vrai que nous manquons de place. Hier, deux athlètes ont fait des pompes dans le placard. Tu pourrais construire une annexe ?",
+            "text": "C'est vrai que nous manquons de place. Hier, deux athlètes ont fait des tractions dans le placard. Tu pourrais construire une annexe ?",
             "background": "sports_complex"
         },
         {

@@ -2381,7 +2381,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil. Hold on to that form.",
+            "text": "Phil. Take that form back.",
             "background": "fight_desk",
             "enters": true
         },
@@ -2619,7 +2619,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "It's true that we're short of space. Yesterday, two athletes were doing push-ups in the cupboard. Could you build an extension?",
+            "text": "It's true that we're short of space. Yesterday, two athletes were doing pull-ups in the cupboard. Could you build an extension?",
             "background": "sports_complex"
         },
         {
