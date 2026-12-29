@@ -102,6 +102,16 @@ def gear(x: float, y: float, radius: float, depth: float, number_teeth: int = 8)
 def rotate(shapes: str, angle: float) -> str:
     return f'<g transform="rotate({angle} 50 50)">{shapes}</g>'
 
+def draw_medal(shapes: str) -> list[tuple]:
+    """
+    Get the layers of a medal with some shapes in the middle, instead of the star.
+    """
+    return [
+        (SECOND, fill("M16 7 H36 L56 42 L40 50Z", 4) + fill("M84 7 H64 L44 42 L60 50Z", 4)),
+        (MAIN, disc(50, 66, 29), 4),
+        (CUT, shapes)
+    ]
+
 ### Drawing ###
 
 
@@ -356,6 +366,135 @@ ICONS: dict[str, list[tuple]] = {
     "categories/others": [
         (MAIN, disc(27, 27, 20) + line("M73 55 V91 M55 73 H91", 11)),
         (SECOND, box(54, 8, 38, 38, 9) + fill("M27 57 L45 89 H9Z", 7))
+    ],
+
+    ### Achievements ###
+
+    "achievements/gold_1": draw_medal(line("M44 59 L52 53 V80", 7)),
+    "achievements/gold_2": draw_medal(
+        line("M41 60 Q41 53 50 53 Q59 53 59 61 Q59 66 41 80 H60", 6.5)),
+    "achievements/gold_3": [
+        (MAIN, fill("M12 32 L31 50 L50 18 L69 50 L88 32 L80 74 H20Z", 7) + disc(50, 13, 7) +
+         disc(10, 27, 6.5) + disc(90, 27, 6.5)),
+        (SECOND, box(17, 82, 66, 11, 5))
+    ],
+    "achievements/gold_all": [
+        (SECOND, "".join(
+            f'<ellipse cx="50" cy="8" rx="6" ry="11" fill="white" '
+            f'transform="rotate({side*angle} 50 50) rotate({side*65} 50 8)"/>'
+            for side in (-1, 1) for angle in (32, 62, 92, 122, 152))),
+        (MAIN, star(50, 48, 27, 5))
+    ],
+    "achievements/full_podium": [
+        (SECOND, box(5, 58, 28, 36, 6) + box(67, 66, 28, 28, 6)),
+        (MAIN, box(36, 46, 28, 48, 6)),
+        (MAIN, disc(50, 27, 13) + disc(19, 40, 12) + disc(81, 48, 12))
+    ],
+    "achievements/medals_sports": [
+        (SECOND, ellipse(32, 40, 12, 17) + ellipse(68, 40, 12, 17)),
+        (MAIN, ellipse(50, 32, 13, 19), 4),
+        (MAIN, fill("M10 54 H90 L80 86 Q78 92 72 92 H28 Q22 92 20 86Z", 6), 4),
+        (CUT, line("M30 66 L33 80 M50 66 V80 M70 66 L67 80", 6))
+    ],
+    "achievements/medals_athlete": [
+        (MAIN, disc(50, 24, 18) +
+         fill("M12 86 V78 C12 58 30 49 50 49 C70 49 88 58 88 78 V86 Q88 94 80 94 H20 Q12 94 12 86Z")),
+        (CUT, star(50, 73, 17))
+    ],
+    "achievements/enemy_beaten": [
+        (MAIN, fill("M58 6 L20 56 H46 L40 94 L80 42 H54Z", 8))
+    ],
+    "achievements/fourth_place": [
+        (SECOND, ring(50, 50, 41, 9)),
+        (MAIN, line("M55 75 V26 L31 60 H68", 9.5))
+    ],
+    "achievements/medals_50": [
+        (MAIN, fill("M50 8 L92 33 H8Z", 7)),
+        (SECOND, box(16, 44, 12, 34, 3) + box(44, 44, 12, 34, 3) + box(72, 44, 12, 34, 3)),
+        (MAIN, box(6, 82, 88, 12, 5)),
+        (CUT, disc(50, 24, 5.5))
+    ],
+    "achievements/world_tour": [
+        (SECOND, disc(50, 50, 43)),
+        (MAIN, ring(50, 50, 41, 8) + line("M10 50 H90", 7) +
+         '<ellipse cx="50" cy="50" rx="19" ry="41" fill="none" stroke="white" stroke-width="7"/>')
+    ],
+    "achievements/title_holder": [
+        (MAIN, fill("M50 7 L87 19 V48 C87 71 70 86 50 94 C30 86 13 71 13 48 V19Z", 6)),
+        (CUT, star(50, 49, 23))
+    ],
+    "achievements/team_20": [
+        (SECOND, disc(25, 20, 10) + disc(50, 16, 10) + disc(75, 20, 10) +
+         fill("M9 52 C9 40 17 35 25 35 C33 35 41 40 41 52Z M34 48 C34 36 42 31 50 31 C58 31 66 36 66 48Z "
+              "M59 52 C59 40 67 35 75 35 C83 35 91 40 91 52Z")),
+        (MAIN, disc(33, 55, 12) + disc(67, 55, 12) +
+         fill("M12 94 V89 C12 76 22 71 33 71 C44 71 48 76 50 80 C52 76 56 71 67 71 "
+              "C78 71 88 76 88 89 V94Z", 2), 4)
+    ],
+    "achievements/rank_s": [
+        (MAIN, box(8, 8, 84, 84, 20)),
+        (CUT, line("M66 35 C62 25 38 24 37 37 C36 51 66 47 65 63 C64 77 38 76 34 65", 11))
+    ],
+    "achievements/athlete_sports": [
+        (SECOND, fill("M26 52 L14 18 Q24 12 32 22 L40 52Z", 4) +
+         fill("M60 52 L68 22 Q76 10 88 16 L76 52Z", 4)),
+        (SECOND, line("M50 52 V20 M43 20 H57", 7)),
+        (MAIN, box(6, 54, 88, 32, 16), 4),
+        (CUT, line("M50 62 V78 M42 70 H58", 7))
+    ],
+    "achievements/retired_champion": [
+        (MAIN, box(18, 5, 64, 11, 5) + box(18, 84, 64, 11, 5)),
+        (SECOND, fill("M27 20 H73 C73 38 58 44 58 50 C58 56 73 62 73 80 H27 C27 62 42 56 42 50 "
+                      "C42 44 27 38 27 20Z", 3)),
+        (MAIN, fill("M34 34 H66 C63 40 54 44 50 48 C46 44 37 40 34 34Z M32 79 C34 68 44 66 50 62 "
+                    "C56 66 66 68 68 79Z"))
+    ],
+    "achievements/hurt_team": [
+        (SECOND, line("M50 6 V18", 7)),
+        (MAIN, fill("M50 18 L94 86 H6Z", 9)),
+        (CUT, line("M50 47 V77 M35 62 H65", 11))
+    ],
+    "achievements/sports_all": [
+        (SECOND, line("M50 20 L24 50 M50 20 L76 50 M24 50 L12 82 M24 50 L50 82 M76 50 L50 82 "
+                      "M76 50 L88 82", 6)),
+        (MAIN, disc(50, 17, 13) + disc(24, 50, 11) + disc(76, 50, 11) + disc(12, 84, 9) +
+         disc(50, 84, 9) + disc(88, 84, 9))
+    ],
+    "achievements/all_rooms": [
+        (MAIN, ring(30, 34, 20, 13) + line("M45 48 L85 87 M72 74 L83 62 M60 62 L68 53", 12))
+    ],
+    "achievements/contracts": [
+        (SECOND, box(14, 6, 58, 88, 10)),
+        (MAIN, line("M28 26 H58 M28 42 H58 M28 58 H44", 7.5)),
+        (MAIN, '<g transform="translate(24 0) rotate(38 51 60)">' + box(44, 30, 14, 50, 4) +
+         fill("M45 84 H57 L51 94Z", 2) + "</g>", 4)
+    ],
+    "achievements/no_athletes": [
+        (SECOND, disc(50, 24, 18) +
+         fill("M12 86 V78 C12 58 30 49 50 49 C70 49 88 58 88 78 V86 Q88 94 80 94 H20 Q12 94 12 86Z")),
+        (MAIN, line("M36 58 L64 84 M64 58 L36 84", 11), 4)
+    ],
+    "achievements/no_money": [
+        (SECOND, fill("M20 40 L6 24 L36 14 L50 32Z M80 40 L94 24 L64 14 L50 32Z", 5)),
+        (MAIN, fill("M15 44 H85 V84 Q85 92 77 92 H23 Q15 92 15 84Z", 4), 4),
+        (CUT, line("M50 44 V60", 13))
+    ],
+    "achievements/bad_potion": [
+        (MAIN, line("M36 9 H64", 10) + line(
+            "M41 12 V38 L16 78 Q10 91 24 91 H76 Q90 91 84 78 L59 38 V12", 8)),
+        (SECOND, fill("M33 58 H67 L78 77 Q82 85 74 85 H26 Q18 85 22 77Z")),
+        (MAIN, disc(42, 74, 6) + disc(59, 67, 4.5), 2.5)
+    ],
+    "achievements/olympe_ending": [
+        (MAIN, fill("M50 88 C20 66 8 50 8 33 C8 19 18 10 30 10 C39 10 46 15 50 23 C54 15 61 10 70 10 "
+                    "C82 10 92 19 92 33 C92 50 80 66 50 88Z", 4)),
+        (CUT, line("M24 34 C24 28 28 25 33 25", 6))
+    ],
+    "achievements/ariane_ending": [
+        (SECOND, fill("M80 34 H90 Q95 34 95 39 V80 Q95 91 85 91 H76Z")),
+        (MAIN, fill("M16 9 H72 Q80 9 80 17 V91 H18 Q6 91 6 79 V19 Q6 9 16 9Z"), 4),
+        (CUT, line("M20 26 H66", 9) + box(18, 42, 22, 24, 3) +
+         line("M51 46 H66 M51 62 H66 M20 78 H66", 6))
     ]
 }
 
@@ -364,6 +503,7 @@ ICONS: dict[str, list[tuple]] = {
 #################
 
 if __name__ == "__main__":
+    (PATH_EXPORT / "achievements").mkdir(exist_ok=True)
     for icon_id, icon_layers in ICONS.items():
         draw_icon(layers=icon_layers).save(PATH_EXPORT / f"{icon_id}.png", optimize=True)
     draw_cross().save(PATH_EXPORT / "hurt.png", optimize=True)

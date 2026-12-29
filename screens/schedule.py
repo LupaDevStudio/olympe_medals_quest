@@ -40,6 +40,7 @@ from tools.data_structures import (
     ACTIVITIES
 )
 from tools.olympe import (
+    group_activities,
     get_activity_name_or_description,
     get_fatigue_and_injury_labels,
     get_list_full_activity_ids
@@ -56,6 +57,8 @@ from tools.plannings import (
 # Height of the popup to choose an activity, and space added for the competitions
 PLANNING_POPUP_HEIGHT = 420
 COMPETITION_TEXT_HEIGHT = 60
+# Buttons to choose the level of the activity
+LEVEL_HEIGHT = 48
 
 #################
 ### Functions ###
@@ -221,6 +224,8 @@ class ScheduleScreen(OlympeScreen):
         height = PLANNING_POPUP_HEIGHT * self.font_ratio
         if "competition" in list_categories:
             height += COMPETITION_TEXT_HEIGHT * self.font_ratio
+        if any(len(group["options"]) > 1 for group in group_activities(list_full_ids_activities)):
+            height += LEVEL_HEIGHT * self.font_ratio
         month = TEXT.get_months(trimester=self.GAME.trimester)[number_activity]
 
         popup = OlympePlanificationPopup(

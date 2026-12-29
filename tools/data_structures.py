@@ -54,6 +54,8 @@ PRECISION = "precision"
 CHARM = "charm"
 
 COUNTRY_NAME = "our_country"
+# Country of Midas and Daphnée
+COUNTRY_ENEMY = "hesperia"
 
 # Character traits with a bonus and a flaw, associating each effect with its relative variation
 TRAITS: dict[str, dict[str, float]] = load_json_file(PATH_TRAITS)
@@ -128,6 +130,8 @@ MAX_LEVEL_RIVALS_COMPETITION = 0.95
 # Reinforcement of the rivals for each victory of the user in the same competition
 TITLE_PER_VICTORY = 0.02
 MAX_TITLES = 3
+# Between two ranks, from F to S
+POINTS_PER_RANK = 10
 # Number of trimesters without any victory to forget one of them
 # There is not any competition during the year of the FIGHT, so the title is kept for two years
 TIME_TITLE_FORGOTTEN = 9
@@ -886,7 +890,7 @@ class CompetitionActivity(Activity):
             game.get_title_factor(activity_id=self.id)
         return min_level * factor, max_level * factor
 
-    def get_result(self, athlete: "Athlete", game: "Game") -> int:
+    def simulate(self, athlete: "Athlete", game: "Game") -> tuple[float, list[float]]:
         """
         Simulate the competition.
 
@@ -899,19 +903,28 @@ class CompetitionActivity(Activity):
 
         Returns
         -------
-        int
-            Final position of the athlete, starting from 1.
+        tuple[float, list[float]]
+            Performance of the athlete, and performances of the rivals, the last one being the
+            favourite.
         """
         min_level, max_level = self.get_rivals_levels(game=game)
         list_levels = [
             rd.uniform(min_level, max_level) for _ in range(NUMBER_RIVALS - 1)]
         list_levels.append(rd.uniform(max_level, max_level * RATIO_FAVOURITE))
         performance = athlete.compute_performance(sport_id=self.sport_id)
-        return 1 + sum(
-            min(level, MAX_LEVEL_RIVALS_COMPETITION) > performance for level in list_levels)
+        return performance, [
+            min(level, MAX_LEVEL_RIVALS_COMPETITION) for level in list_levels]
+
+    def get_result(self, athlete: "Athlete", game: "Game") -> int:
+        """
+        Get the final position of the athlete in a new simulation, starting from 1.
+        """
+        performance, list_levels = self.simulate(athlete=athlete, game=game)
+        return 1 + sum(level > performance for level in list_levels)
 
     def apply_activity(self, athlete: "Athlete", game: "Game", activity_pos_in_planning: int = 0) -> None:
-        result = self.get_result(athlete=athlete, game=game)
+        performance, list_levels = self.simulate(athlete=athlete, game=game)
+        result = 1 + sum(level > performance for level in list_levels)
         super().apply_activity(athlete, game, activity_pos_in_planning)
 
         reward = REWARD_COMPETITION[self.type_competition][
@@ -937,6 +950,15 @@ class CompetitionActivity(Activity):
             SPORT=self.sport_id,
             POSITION=result,
             MONEY=reward)
+        # The results are revealed with an animation
+        game.competition_results.append({
+            "activity_id": self.id,
+            "athlete_id": athlete.id,
+            "performance": performance,
+            "rivals": list_levels,
+            "position": result,
+            "money": reward
+        })
 
 
 class SportsActivity(Activity):
@@ -1958,6 +1980,8 @@ class Game():
     experience_bonus: float
     # Events of the last trimester, waiting to be displayed
     trimester_report: list[dict]
+    # Competitions of the last trimester whose results have not been displayed yet
+    competition_results: list[dict]
     # Codes of the tutorials waiting to be displayed
     pending_tutorials: list[str]
     # Details of each notification, for example the athlete concerned
@@ -2099,6 +2123,7 @@ class Game():
         self.number_fight_participants = dict_to_load.get("number_fight_participants", 0)
         self.experience_bonus = dict_to_load.get("experience_bonus", 0)
         self.trimester_report = dict_to_load.get("trimester_report", [])
+        self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})
         self.dialogs_dates = dict_to_load.get("dialogs_dates", {})
@@ -2171,6 +2196,12 @@ class Game():
 
     def increase_counter(self, counter_id: str) -> None:
         self.counters[counter_id] = self.counters.get(counter_id, 0) + 1
+
+    def keep_best_counter(self, counter_id: str, value: int) -> None:
+        """
+        Keep the best value reached during the game, for the achievements.
+        """
+        self.counters[counter_id] = max(self.counters.get(counter_id, 0), value)
 
     def is_room_introduced(self, room_id: str, level: int = 1) -> bool:
         """
@@ -2549,6 +2580,7 @@ class Game():
             Main action of the new trimester.
         """
         self.trimester_report = []
+        self.competition_results = []
         self.update_athletes_bonus()
 
         active_athletes = self.team
@@ -2559,11 +2591,23 @@ class Game():
         # Update the amount of money due to salaries and activities, before the athletes progress
         self.money += sum(athlete.get_trimester_gained_money() for athlete in active_athletes)
 
+        # Remember the sports where the athletes were beginners, to reward their progress
+        for athlete in self.team:
+            for dict_sport in athlete.sports.values():
+                if dict_sport["points"] < POINTS_PER_RANK:
+                    dict_sport["is_beginner"] = True
+
+        # The user is told who recovers during the trimester, with a treatment or not
+        health_issues = {
+            athlete.id: athlete.health["type_injury"] for athlete in self.team if athlete.is_hurt}
+
         # Update the stats of the athletes and the game depending on the activities performed
         for athlete in active_athletes:
             for activity in athlete.get_effective_planning():
                 activity.apply_activity(athlete=athlete, game=self)
                 self.first_performers.setdefault(activity.id, athlete.id)
+        self.keep_best_counter(
+            "season_podiums", sum(result["money"] > 0 for result in self.competition_results))
 
         # Narcisse does his best to promote the sport in research
         researching_sport_id = self.get_current_unlocking_sport()
@@ -2578,6 +2622,11 @@ class Game():
         # Update the stats of the athletes according to their health
         for athlete in self.team:
             athlete.update_trimester_performance()
+            if athlete.id in health_issues and not athlete.is_hurt:
+                health_issue = health_issues[athlete.id]
+                self.add_to_report(
+                    health_issue.split("_")[0] + "_healed", NAME=athlete.full_name,
+                    HEALTH=health_issue)
             if athlete.is_injured:
                 athlete.lose_points_injury()
                 self.add_to_report(
@@ -2641,9 +2690,12 @@ class Game():
 
     def win_competition(self, activity_id: str) -> None:
         competition = self.get_competition(activity_id=activity_id)
+        old_titles = competition.get("titles", 0)
         competition["titles"] = min(
             self.get_number_titles(activity_id=activity_id) + 1, MAX_TITLES)
         competition["date"] = self.date
+        # Contrary to the titles, the victories are never forgotten
+        competition["victories"] = competition.get("victories", old_titles) + 1
 
     def is_competition_taken(self, activity_id: str, athlete: Athlete) -> bool:
         """
@@ -2972,6 +3024,7 @@ class Game():
             "number_fight_participants": self.number_fight_participants,
             "experience_bonus": self.experience_bonus,
             "trimester_report": self.trimester_report,
+            "competition_results": self.competition_results,
             "pending_tutorials": self.pending_tutorials,
             "notifications_data": self.notifications_data,
             "dialogs_dates": self.dialogs_dates,

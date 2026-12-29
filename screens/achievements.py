@@ -47,35 +47,59 @@ from tools.olympe import (
 CATEGORIES_ACHIEVEMENTS = {
     "fight": {
         "first_medal": "medals",
-        "gold_1": "medals",
-        "gold_2": "medals",
-        "gold_3": "medals",
+        "gold_1": "achievements/gold_1",
+        "gold_2": "achievements/gold_2",
+        "gold_3": "achievements/gold_3",
+        "gold_all": "achievements/gold_all",
+        "full_podium": "achievements/full_podium",
+        "medals_sports": "achievements/medals_sports",
+        "medals_athlete": "achievements/medals_athlete",
+        "enemy_beaten": "achievements/enemy_beaten",
+        "fourth_place": "achievements/fourth_place",
         "medals_10": "achievements",
-        "medals_50": "achievements"
+        "medals_50": "achievements/medals_50"
+    },
+    "competitions": {
+        "world_tour": "achievements/world_tour",
+        "title_holder": "achievements/title_holder",
+        "season_podiums": "categories/competition"
     },
     "team": {
         "team_5": "team",
-        "team_20": "team",
-        "rank_s": "level_up",
-        "reputation": "categories/press"
+        "team_20": "achievements/team_20",
+        "rank_s": "achievements/rank_s",
+        "from_zero": "level_up",
+        "athlete_sports": "achievements/athlete_sports",
+        "reputation": "categories/press",
+        "retired_champion": "achievements/retired_champion",
+        "hurt_team": "achievements/hurt_team"
     },
     "island": {
         "sports_10": "sports_menu",
-        "sports_all": "sports_menu",
+        "sports_all": "achievements/sports_all",
         "sports_complex": "sports_complex",
-        "money": "money"
+        "all_rooms": "achievements/all_rooms",
+        "money": "money",
+        "contracts": "achievements/contracts",
+        "all_objectives": "activities_menu"
     },
     "story": {
+        "no_athletes": "achievements/no_athletes",
+        "no_money": "achievements/no_money",
+        "bad_potion": "achievements/bad_potion",
+        "icarus": "categories/job",
         "secrets": "categories/secrets",
-        "olympe_ending": "achievements",
-        "ariane_ending": "achievements",
+        "olympe_ending": "achievements/olympe_ending",
+        "ariane_ending": "achievements/ariane_ending",
         "difficult": "flame"
     }
 }
 # Achievements whose description would reveal the story
-SECRET_ACHIEVEMENTS = ["secrets", "olympe_ending", "ariane_ending"]
+SECRET_ACHIEVEMENTS = [
+    "no_athletes", "no_money", "bad_potion", "icarus", "hurt_team", "secrets", "olympe_ending",
+    "ariane_ending"]
 # Achievements whose values are not meaningful for the user
-PERCENTAGE_ACHIEVEMENTS = ["rank_s", "reputation"]
+PERCENTAGE_ACHIEVEMENTS = ["rank_s", "from_zero", "reputation"]
 
 #################
 ### Functions ###
@@ -181,6 +205,7 @@ class AchievementsScreen(OlympeScreen):
             subtitle=TEXT.achievements_menu["secret"] if is_secret else
             TEXT.achievements[achievement_id]["description"],
             is_unlocked=is_unlocked,
-            progress_text="" if is_unlocked else get_progress_text(
+            # The steps of a secret achievement would reveal it
+            progress_text="" if is_unlocked or is_secret else get_progress_text(
                 achievement_id=achievement_id, value=value, target=target),
             progress=min(value / target, 1))

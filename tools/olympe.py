@@ -10,6 +10,7 @@ Module to handle all the backend of the game.
 
 import random as rd
 import os
+from collections import Counter, defaultdict
 from typing import Literal
 import copy
 if __name__ == "__main__":
@@ -52,6 +53,8 @@ from tools.data_structures import (
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
     MIN_LEVEL_BI_SPECIALIST,
+    POINTS_PER_RANK,
+    ROOMS_EVOLUTION_DICT,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
     TRAITS,
@@ -119,6 +122,11 @@ MAX_YEARLY_RAISE = 0.5
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
+# Panic of Hector when the team is empty
+DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
+# Each one with a different job
+DIALOGS_ICARUS = (
+    "icarus_lawyer", "icarus_cook", "icarus_journalist", "icarus_carpenter", "icarus_coach")
 
 #################
 ### Functions ###
@@ -398,6 +406,59 @@ def get_activity_name_or_description(full_activity_id: str, mode: Literal["name"
         text = TEXT.activities[full_activity_id][mode]
 
     return text
+
+def split_activity_name(full_activity_id: str) -> tuple[str, str]:
+    """
+    Split the name of an activity into its common part and its level, or type of competition.
+
+    Parameters
+    ----------
+    full_activity_id : str
+        Id of the activity.
+
+    Returns
+    -------
+    tuple[str, str]
+        For instance "Force" and "Niv. 2", the last one being empty without different levels.
+    """
+    name = get_activity_name_or_description(full_activity_id=full_activity_id)
+    if full_activity_id.startswith("competition_"):
+        _, type_competition, sport_id, _ = full_activity_id.split("_")
+        return TEXT.sports[sport_id]["name"], TEXT.competitions["types"][type_competition]
+    common_name, _, level = name.rpartition(" - ")
+    if common_name == "" or not level.startswith(TEXT.general["short_level"]):
+        return name, ""
+    return common_name, level
+
+def group_activities(list_full_ids: list[str]) -> list[dict]:
+    """
+    Gather the levels of the same activity, and the competitions of the same sport.
+
+    Parameters
+    ----------
+    list_full_ids : list[str]
+        Ids of the activities.
+
+    Returns
+    -------
+    list[dict]
+        "name" of each group, and its "options" with the ids of the activities and the texts to
+        choose between them. The name is complete if there is only one option.
+    """
+    dict_groups = {}
+    for activity_id in list_full_ids:
+        name, option = split_activity_name(full_activity_id=activity_id)
+        dict_groups.setdefault(name, []).append((activity_id, option))
+
+    order = {activity_id: index for index, activity_id in enumerate(ACTIVITIES)}
+    list_groups = []
+    for name, options in dict_groups.items():
+        # The current activity can be added at the end of the list
+        options.sort(key=lambda option: order[option[0]])
+        if len(options) == 1:
+            name = get_activity_name_or_description(full_activity_id=options[0][0])
+        list_groups.append({"name": name, "options": options})
+    return list_groups
 
 def get_generic_activity_name_or_description(activity_id: str, mode: Literal["name", "description"] = "name") -> str:
     """
@@ -1413,6 +1474,24 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     """
     gold_categories = [
         SPORTS[medal.sport_id].category for medal in GAME.medals if medal.type_medal == "gold"]
+    gold_sports = {medal.sport_id for medal in GAME.medals if medal.type_medal == "gold"}
+    # Types of medals won in each event, and sports with a medal in each edition
+    types_events, sports_editions = defaultdict(set), defaultdict(set)
+    for medal in GAME.medals:
+        types_events[(medal.edition, medal.sport_id)].add(medal.type_medal)
+        sports_editions[medal.edition].add(medal.sport_id)
+    medals_athletes = Counter(medal.athlete_id for medal in GAME.medals)
+
+    victories = {
+        activity_id: competition.get("victories", competition.get("titles", 0))
+        for activity_id, competition in GAME.competitions.items()}
+    types_victories = {
+        activity_id.split("_")[1] for activity_id, number in victories.items() if number > 0}
+
+    points_beginners = [
+        dict_sport["points"] for athlete in GAME.team for dict_sport in athlete.sports.values()
+        if dict_sport.get("is_beginner", False)]
+    number_objectives_done = sum(objective["done"] for objective in GAME.objectives)
     list_points = [
         skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
     max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
@@ -1422,15 +1501,40 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "gold_1": (gold_categories.count(1), 1),
         "gold_2": (gold_categories.count(2), 1),
         "gold_3": (gold_categories.count(3), 1),
+        "gold_all": (len(gold_sports), len(SPORTS)),
+        "full_podium": (int(any(len(types) == 3 for types in types_events.values())), 1),
+        "medals_sports": (max(map(len, sports_editions.values()), default=0), 5),
+        "medals_athlete": (max(medals_athletes.values(), default=0), 5),
+        "fourth_place": (min(GAME.counters.get("fourth_places", 0), 1), 1),
+        "enemy_beaten": (min(GAME.counters.get("enemy_beaten", 0), 1), 1),
+        "world_tour": (len(types_victories), 3),
+        "title_holder": (max(victories.values(), default=0), 3),
+        "season_podiums": (GAME.counters.get("season_podiums", 0), 5),
         "medals_10": (len(GAME.medals), 10),
         "medals_50": (len(GAME.medals), 50),
         "team_5": (GAME.number_athletes, 5),
         "team_20": (GAME.number_athletes, 20),
+        "from_zero": (max(points_beginners, default=0), 5 * POINTS_PER_RANK),
+        "athlete_sports": (max((len(athlete.sports) for athlete in GAME.team), default=0), 4),
+        "retired_champion": (int(any(
+            medals_athletes[athlete.id] > 0 for athlete in GAME.retired_team)), 1),
+        "hurt_team": (sum(athlete.is_hurt for athlete in GAME.team), 3),
+        "all_rooms": (len(GAME.sports_complex.rooms_bought), len(ROOMS_EVOLUTION_DICT)),
+        "contracts": (GAME.counters.get("contracts", 0), 5),
+        "all_objectives": (1, 1) if GAME.counters.get("all_objectives", 0) > 0 else
+        (number_objectives_done, max(len(GAME.objectives), 1)),
         "money": (max(GAME.money, 0), 1000000),
         "sports_10": (len(GAME.unlocked_sports), 10),
         "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),
         "sports_complex": (
             GAME.sports_complex.current_level, len(SPORTS_COMPLEX_EVOLUTION_DICT)),
+        "no_athletes": (int(any(
+            dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_NO_ATHLETES)), 1),
+        "no_money": (int("hector_no_money" in GAME.seen_dialogs), 1),
+        "bad_potion": (int("diana_potions_bad" in GAME.seen_dialogs), 1),
+        "icarus": (
+            sum(dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_ICARUS),
+            len(DIALOGS_ICARUS)),
         "reputation": (max_reputation, 900),
         "rank_s": (max(list_points, default=0), 60),
         "secrets": (int(GAME.has_cheated), 1),

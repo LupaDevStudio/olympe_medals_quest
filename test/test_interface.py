@@ -10,6 +10,7 @@ Check the texts and the tools of the interface.
 
 import itertools
 import unittest
+from functools import partial
 from pathlib import Path
 from unittest import mock
 
@@ -24,7 +25,7 @@ from kivy.uix.widget import Widget
 ### Local imports ###
 
 import test
-from lupa_libraries.custom_widgets import calendar_animation
+from lupa_libraries.custom_widgets import calendar_animation, competition_animation
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
@@ -44,6 +45,7 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
@@ -52,7 +54,7 @@ from tools.constants import (
 )
 from tools.data_structures import SPORTS
 from tools.graphics import COLORS
-from tools.olympe import get_report_text
+from tools.olympe import generate_athlete, get_report_text
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
 #################
@@ -130,6 +132,9 @@ class TestTexts(unittest.TestCase):
         list_ids = [
             achievement_id for icons in CATEGORIES_ACHIEVEMENTS.values() for achievement_id in icons]
         self.assertEqual(sorted(list_ids), sorted(TEXT.achievements))
+        list_icons = [
+            icon for icons in CATEGORIES_ACHIEVEMENTS.values() for icon in icons.values()]
+        self.assertEqual(len(list_icons), len(set(list_icons)))
         for icons in CATEGORIES_ACHIEVEMENTS.values():
             for icon in icons.values():
                 self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
@@ -179,6 +184,74 @@ class TestTexts(unittest.TestCase):
                 game.seen_dialogs.append(dialog_id)
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
+    def test_filters_of_the_recruits_do_not_disappear(self):
+        game = prepare_game(year=8)
+        athletes = [generate_athlete(GAME=game) for _ in range(4)]
+        layout = mock.Mock()
+        screen = mock.Mock(GAME=game, sport_filter="", font_ratio=1)
+        screen.ids.filters_layout = layout
+        for number_athletes in range(5):
+            with self.subTest(number_athletes=number_athletes):
+                game.recrutable_athletes = athletes[:number_athletes]
+                with mock.patch("screens.recruit.IconOption"):
+                    RecruitScreen.update_filters(screen)
+                self.assertEqual(screen.can_sort, number_athletes >= 2)
+
+    def test_rooms_already_bought_are_displayed(self):
+        game = prepare_game(year=8)
+        game.seen_dialogs = ["simon_first_rooms", "ariane_interviews"]
+        game.money = 10**6
+        screen = mock.Mock(GAME=game)
+        for name in ("get_cards_for_sale", "get_owned_cards", "get_info_from_room_level"):
+            method = getattr(SportsComplexScreen, name)
+            getattr(screen, name).side_effect = partial(method, screen)
+
+        # Each room is displayed only once, whether something can still be bought or not
+        def check_cards(for_sale: set[str], owned: set[str]) -> None:
+            self.assertEqual(set(screen.get_cards_for_sale()), for_sale)
+            self.assertEqual(set(screen.get_owned_cards()), owned)
+            list_cards = SportsComplexScreen.get_list_cards(screen)
+            self.assertEqual(len(list_cards), len(set(list_cards)))
+            self.assertLessEqual(for_sale | owned, set(list_cards))
+
+        rooms = set(game.available_rooms)
+        self.assertIn("conference_room", rooms)
+        check_cards(rooms, {"sports_complex"})
+        for room_id in sorted(rooms):
+            game.buy_sports_complex(room_id=room_id)
+        check_cards(set(), {"sports_complex"} | rooms)
+
+        # The next level is not in the same part of the list anymore
+        game.sports_complex.current_level = 2
+        self.assertIn("canteen", screen.get_cards_for_sale())
+        self.assertNotIn("canteen", screen.get_owned_cards())
+        self.assertEqual(SportsComplexScreen.get_level_text(
+            screen, "canteen", level=2, is_owned=False), "Niveau 1 -> 2")
+
+        # The activities of all the levels are described
+        game.buy_sports_complex(room_id="conference_room")
+        details = SportsComplexScreen.get_info_from_owned_room(screen, "conference_room")
+        self.assertEqual(len(details), 2)
+
+    def test_bars_of_a_competition_climb_until_their_points(self):
+        climb_duration = \
+            competition_animation.START_DURATION + competition_animation.CLIMB_DURATION
+        heights = [
+            competition_animation.get_climb_height(climb_duration * index / 100)
+            for index in range(101)]
+        self.assertEqual(heights, sorted(heights))
+        self.assertEqual((heights[0], heights[-1]), (0, 1))
+
+        # The final height and the points displayed during the climb use the same scale
+        animation = mock.Mock(min_points=412, max_points=718)
+        for points in (412, 500, 717, 718):
+            height = competition_animation.CompetitionAnimation.get_final_height(
+                animation, points)
+            self.assertLessEqual(height, 1)
+            self.assertAlmostEqual(
+                competition_animation.CompetitionAnimation.get_points(animation, height),
+                points, delta=1)
 
     def test_punctuation_stays_with_the_word(self):
         for frames in DIALOGS_DICT["french"].values():

@@ -26,6 +26,7 @@ from tools.data_structures import (
     FACTOR_RIVALS_ENDLESS,
     FATIGUE_FIGHT,
     INJURY,
+    COUNTRY_ENEMY,
     LEVELS_RIVALS_FIGHT,
     MAX_XP,
     NB_YEARS_BETWEEN_EDITION,
@@ -578,6 +579,27 @@ def simulate_fight(GAME: Game) -> None:
 ### Results ###
 
 
+def count_special_results(GAME: Game, ranking: list[str]) -> None:
+    """
+    Count the results rewarded by an achievement, that the medals do not tell.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    ranking : list[str]
+        Ids of the athletes of an event, sorted by position.
+    """
+    nationalities = [
+        GAME.get_athlete_from_id(athlete_id=athlete_id).nationality for athlete_id in ranking]
+    number_medals = len(TYPES_MEDALS)
+    if nationalities[number_medals:number_medals + 1] == [COUNTRY_NAME]:
+        GAME.increase_counter("fourth_places")
+    podium = nationalities[:number_medals]
+    if COUNTRY_NAME in podium and COUNTRY_ENEMY in podium[podium.index(COUNTRY_NAME):]:
+        GAME.increase_counter("enemy_beaten")
+
+
 def finish_fight(GAME: Game) -> None:
     """
     Give the medals and the rewards of the FIGHT, then go to the next trimester.
@@ -611,6 +633,7 @@ def finish_fight(GAME: Game) -> None:
                 GAME.money += list_rewards[-1]
                 athlete.add_reputation(
                     REPUTATION_FIGHT[category] * RATIO_REPUTATION_POSITION[position])
+        count_special_results(GAME=GAME, ranking=list_ids)
         update_champions(GAME=GAME, sport_id=sport_id, ranking=list_ids)
 
     for athlete in set_participants:

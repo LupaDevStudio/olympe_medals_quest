@@ -51,7 +51,8 @@ from tools.olympe import (
 )
 from tools.path import (
     PATH_BACKGROUNDS,
-    PATH_THUMBNAILS
+    PATH_THUMBNAILS,
+    get_background_path
 )
 
 #################
@@ -136,6 +137,34 @@ class SportsComplexScreen(OlympeScreen):
 
         return level_details
 
+    def get_info_from_owned_room(self, room_id: str) -> list[dict]:
+        """
+        List everything that a room already bought gives, or the sports complex.
+
+        Parameters
+        ----------
+        room_id : str
+            Id of the room or of the sports complex.
+
+        Returns
+        -------
+        list[dict]
+            Texts to display, with the function to call to have more details if there is one.
+        """
+        if room_id == ID_SPORTS_COMPLEX:
+            # The rooms are already in the list
+            return self.get_info_from_sport_complex_level(
+                self.GAME.sports_complex.current_level)[:1]
+
+        # The activities of the previous levels are kept, but not their effects
+        current_level = self.GAME.get_room_level(room_id=room_id)
+        level_details = []
+        for level in range(1, current_level + 1):
+            level_details += [
+                detail for detail in self.get_info_from_room_level(room_id, level)
+                if level == current_level or "release_function" in detail]
+        return level_details
+
     def get_info_from_room_level(self, room_id: str, room_level: int) -> list[dict]:
         """
         List the activities and the effects given by a level of a room.
@@ -178,9 +207,9 @@ class SportsComplexScreen(OlympeScreen):
 
     ### Cards ###
 
-    def get_list_cards(self) -> list[str]:
+    def get_cards_for_sale(self) -> list[str]:
         """
-        Get the ids of the cards to display: the sports complex, then the rooms that can be bought.
+        Get the ids of the sports complex and of the rooms whose next level can be bought.
         """
         list_cards = []
         # If the sports complex is not at its maximum level and if its extension has been introduced
@@ -189,12 +218,45 @@ class SportsComplexScreen(OlympeScreen):
             list_cards.append(ID_SPORTS_COMPLEX)
         return list_cards + list(self.GAME.available_rooms)
 
-    def fill_scrollview(self):
-        self.room_cards = {}
-        list_cards = self.get_list_cards()
+    def get_owned_cards(self) -> list[str]:
+        """
+        Get the ids of the sports complex and of the rooms bought, without any level to buy now.
+
+        The other ones are already displayed with their current level among the cards for sale.
+        """
+        cards_for_sale = self.get_cards_for_sale()
+        return [
+            card_id for card_id in [ID_SPORTS_COMPLEX] + list(
+                self.GAME.sports_complex.rooms_bought) if card_id not in cards_for_sale]
+
+    def get_list_cards(self) -> list[str]:
+        """
+        Get the ids of all the elements of the list: the cards for sale, then the other ones.
+        """
+        list_cards = self.get_cards_for_sale()
         if self.GAME.available_rooms == {}:
             list_cards.append(ID_NO_ROOM)
-        self.fill_progressively(list_items=list_cards, create_widget=self.create_card)
+        return list_cards + self.get_owned_cards()
+
+    def fill_scrollview(self):
+        self.room_cards = {}
+        self.fill_progressively(
+            list_items=self.get_list_cards(), create_widget=self.create_card)
+
+    def get_level_text(self, card_id: str, level: int, is_owned: bool) -> str:
+        """
+        Describe the current level of a room, and the next one if it can be bought.
+        """
+        level_name = TEXT.general["level"]
+        if not is_owned:
+            return TEXT.sports_complex["new_room"] if level == 1 else \
+                f"{level_name} {level - 1} -> {level}"
+        levels = SPORTS_COMPLEX_EVOLUTION_DICT if card_id == ID_SPORTS_COMPLEX else \
+            ROOMS_EVOLUTION_DICT[card_id]
+        text = f"{level_name} {level}"
+        if level == len(levels):
+            text += f" ({TEXT.sports_complex['max_level']})"
+        return text
 
     def create_card(self, card_id: str) -> Widget:
         """
@@ -204,29 +266,33 @@ class SportsComplexScreen(OlympeScreen):
             return create_information_label(
                 text=TEXT.sports_complex["no_room"], font_ratio=self.font_ratio)
 
+        # The next level is displayed if it can be bought, otherwise the current one
+        is_owned = card_id not in self.get_cards_for_sale()
         if card_id == ID_SPORTS_COMPLEX:
-            level = self.GAME.sports_complex.current_level + 1
+            level = self.GAME.sports_complex.current_level + (0 if is_owned else 1)
             title = TEXT.sports_complex["sports_complex"]
             price = SPORTS_COMPLEX_EVOLUTION_DICT[str(level)]["price"]
             image_name = f"sport_complex_{level}"
         else:
-            level = self.GAME.available_rooms[card_id].current_level
+            level = self.GAME.get_room_level(room_id=card_id) if is_owned else \
+                self.GAME.available_rooms[card_id].current_level
             title = TEXT.rooms[card_id]["name"]
             price = ROOMS_EVOLUTION_DICT[card_id][str(level)]["price"]
             image_name = card_id
-        level_text = TEXT.general["level"] + " " + str(level)
 
         if card_id in self.unfolded_cards:
             card = self.create_complete_card(
-                card_id=card_id, title=title + " - " + level_text, level=level, price=price)
+                card_id=card_id, title=f"{title} - {TEXT.general['level']} {level}",
+                level=level, price=price, is_owned=is_owned)
         else:
             card = SmallRoomCard(
                 font_ratio=self.font_ratio,
                 title_card=title,
-                level_text=level_text,
+                level_text=self.get_level_text(card_id=card_id, level=level, is_owned=is_owned),
                 image_source=PATH_THUMBNAILS + image_name + ".jpg",
                 price=price,
                 is_affordable=price <= self.GAME.money,
+                is_owned=is_owned,
                 release_function=partial(self.fold_or_unfold, card_id),
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=SMALL_ROOM_HEIGHT*self.font_ratio)
@@ -234,9 +300,12 @@ class SportsComplexScreen(OlympeScreen):
         return card
 
     def create_complete_card(
-            self, card_id: str, title: str, level: int, price: int) -> CompleteRoomCard:
+            self, card_id: str, title: str, level: int, price: int,
+            is_owned: bool) -> CompleteRoomCard:
         """
         Create the card with the details of the next level, and of the current one if there is one.
+
+        Only the current level is described if there is nothing to buy.
         """
         if card_id == ID_SPORTS_COMPLEX:
             get_details = self.get_info_from_sport_complex_level
@@ -244,8 +313,13 @@ class SportsComplexScreen(OlympeScreen):
             room_details_function = self.open_expansion_popup
         else:
             get_details = partial(self.get_info_from_room_level, card_id)
-            image_source = self.GAME.available_rooms[card_id].image
+            image_source = get_background_path(card_id)
             room_details_function = partial(self.open_tutorial_popup_room, card_id)
+
+        has_current_level = level > 1 and not is_owned
+        height = HEADER_HEIGHT + ROOM_HEIGHT + 2 * MARGIN
+        if not is_owned:
+            height += BIG_BUTTON_HEIGHT + MARGIN
 
         return CompleteRoomCard(
             font_ratio=self.font_ratio,
@@ -254,26 +328,30 @@ class SportsComplexScreen(OlympeScreen):
             button_text=TEXT.sports_complex["buy" if level == 1 else "expand"],
             image_source=image_source,
             size_hint=(SCROLLVIEW_WIDTH, None),
-            height=(HEADER_HEIGHT+BIG_BUTTON_HEIGHT+ROOM_HEIGHT+3*MARGIN)*self.font_ratio,
-            current_level_title="" if level == 1 else
-            TEXT.general["level"] + " " + str(level - 1),
-            current_level_details=[] if level == 1 else get_details(level - 1),
+            height=height*self.font_ratio,
+            is_owned=is_owned,
+            current_level_title=TEXT.general["level"] + " " + str(level - 1)
+            if has_current_level else "",
+            current_level_details=get_details(level - 1) if has_current_level else [],
             next_level_title=TEXT.general["level"] + " " + str(level),
-            next_level_details=get_details(level),
+            next_level_details=self.get_info_from_owned_room(card_id)
+            if is_owned else get_details(level),
             room_details_function=room_details_function,
             disable_buy_button=price > self.GAME.money,
             buy_function=partial(self.ask_buy_room, card_id, title, price))
 
     def replace_card(self, card_id: str) -> None:
         """
-        Create again only one card, or remove it if the room can not be bought anymore.
+        Create again only one card, and move it to the end if there is nothing to buy anymore.
         """
         scrollview_layout = self.ids.scrollview_layout
         previous_card = self.room_cards.pop(card_id)
         index = scrollview_layout.children.index(previous_card)
         scrollview_layout.remove_widget(previous_card)
-        if card_id in self.get_list_cards():
-            scrollview_layout.add_widget(self.create_card(card_id=card_id), index=index)
+        new_card = self.create_card(card_id=card_id)
+        if new_card.is_owned and not previous_card.is_owned:
+            index = 0
+        scrollview_layout.add_widget(new_card, index=index)
 
     def ask_redraw(self, widget: Widget) -> None:
         """
@@ -317,6 +395,8 @@ class SportsComplexScreen(OlympeScreen):
         USER_DATA.save_changes()
 
         self.reload_language()
+        if room_id not in self.get_cards_for_sale():
+            self.unfolded_cards.discard(room_id)
         if room_id == ID_SPORTS_COMPLEX or self.GAME.available_rooms == {}:
             # New rooms are available, or nothing is available anymore
             self.ids.scrollview_layout.reset_scrollview()

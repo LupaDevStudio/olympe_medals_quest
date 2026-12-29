@@ -357,7 +357,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "S'lut.",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -501,7 +502,8 @@
             "text": "C'est une catastrophe ! Une tragédie ! Une... une catastrophe !",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -552,7 +554,8 @@
             "character": "olympe",
             "expression": "surprised",
             "text": "Sans que j'apprenne quoi ?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -674,7 +677,8 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "Phil, j'ai une merveilleuse nouvelle ! J'ai débloqué 20 000 dollars pour que [NAME_ATHLETE] s'entraîne l'esprit tranquille jusqu'au FIGHT, où nous remporterons une belle médaille ! Et de nouveaux fonds, bien sûr !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -737,7 +741,8 @@
             "expression": "happy",
             "text": "Phil, Hector ! C'est le grand départ ! J'en rêve depuis plus d'un an et demi, et je n'ai pas dormi depuis mardi ! Voici 10 000 dollars pour inscrire [NAME_ATHLETE], au cas où vous auriez encore vidé les caisses. Je compte sur vous !",
             "background": "sports_complex",
-            "shake": "weak_no_sound"
+            "shake": "weak_no_sound",
+            "enters": true
         },
         {
             "character": "hector",
@@ -942,7 +947,8 @@
             "expression": "delighted",
             "text": "Bien sûr que nous avons un hymne ! Je l'ai composé ce matin dans le bateau ! Il a neuf couplets !",
             "background": "fight_desk",
-            "shake": "weak"
+            "shake": "weak",
+            "enters": true
         },
         {
             "character": "clerk",
@@ -1066,7 +1072,8 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Phil ! J'espère que tu as pu te reposer depuis la fin du FIGHT !",
-            "background": "corridor_office"
+            "background": "corridor_office",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1123,7 +1130,8 @@
             "character": "hector",
             "expression": "neutral",
             "text": "Pousse-toi un peu, Phil. Je m'assieds.",
-            "background": "elysia_island"
+            "background": "elysia_island",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1251,7 +1259,8 @@
             "character": "olympe",
             "expression": "neutral",
             "text": "Phil, une dernière chose ! J'ai quelqu'un à te présenter. Veux-tu bien me suivre dans mon bureau ?",
-            "background": "corridor_office"
+            "background": "corridor_office",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -1480,7 +1489,8 @@
             "character": "hector",
             "expression": "surprised",
             "text": "Phil ! Pourquoi mon nom est-il dans la colonne « repos » ?!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1507,7 +1517,8 @@
             "expression": "neutral",
             "text": "Bonjour...",
             "background": "sports_complex",
-            "music": "ariane"
+            "music": "ariane",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1669,7 +1680,8 @@
             "character": "olympe",
             "expression": "angry",
             "text": "Debout ?! C'est indigne d'une grande nation sportive ! Il nous faut une cantine ! Je connais justement la meilleure cuisinière d'Elysia : son gratin a fait pleurer deux ambassadeurs !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1711,7 +1723,8 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Excusez-moi... Quelqu'un aurait-il vu mon sandwich ? Je l'avais posé sur le banc de musculation.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "simon",
@@ -1725,7 +1738,8 @@
             "character": "hector",
             "expression": "sad",
             "text": "Phil...",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1777,7 +1791,8 @@
             "expression": "happy",
             "text": "Phil ! Phil ! Il faut que tu viennes ! Vite !",
             "background": "sports_complex",
-            "shake": "weak_no_sound"
+            "shake": "weak_no_sound",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -1931,7 +1946,8 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "Diane, tant d'enthousiasme, cela fait plaisir à voir ! Oh, Phil... Tu es là...",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2000,7 +2016,8 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Madame la Prési...",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -2060,7 +2077,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "M'dame la Présidente ?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -2106,7 +2124,8 @@
             "expression": "neutral",
             "text": "Phil, tu as une minute ? C'est à propos de [NAME_ATHLETE].",
             "background": "sports_complex",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2205,7 +2224,8 @@
             "expression": "happy",
             "text": "Hector ! Quelle joie ! Votre cousin vous salue. Il a même retrouvé votre prénom presque tout de suite.",
             "background": "fight_desk",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "hector",
@@ -2229,7 +2249,8 @@
             "character": "daphne",
             "expression": "happy",
             "text": "Et moi, Daphnée, conseillère d'Hesperia. Nous adorons Elysia ! C'est si... petit. On a envie de vous ranger dans une boîte à bijoux.",
-            "background": "fight_desk"
+            "background": "fight_desk",
+            "enters": true
         },
         {
             "character": "midas",
@@ -2259,7 +2280,8 @@
             "character": "narcisse",
             "expression": "neutral",
             "text": "Phil. Garde ce formulaire.",
-            "background": "fight_desk"
+            "background": "fight_desk",
+            "enters": true
         },
         {
             "character": "daphne",
@@ -2426,7 +2448,8 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Et moi ? Quelqu'un a une fiche sur moi ?",
-            "background": "fight_desk"
+            "background": "fight_desk",
+            "enters": true
         },
         {
             "character": "narcisse",
@@ -2476,7 +2499,8 @@
             "character": "simon",
             "expression": "happy",
             "text": "S'lut, Phil !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2546,7 +2570,8 @@
             "text": "Grand frère !",
             "background": "sports_complex",
             "shake": "weak_no_sound",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2671,7 +2696,8 @@
             "text": "Phil !",
             "background": "sports_complex",
             "shake": "weak",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2862,7 +2888,8 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Hum. J'ai entendu un « aaah » depuis le couloir. C'est sur rendez-vous ?",
-            "background": "massage_room"
+            "background": "massage_room",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -2895,7 +2922,8 @@
             "expression": "happy",
             "text": "Madame la Présidente, quel honneur ! Une petite signature ici, une autre là, et nos deux peuples seront amis pour toujours.",
             "background": "office",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -2907,7 +2935,8 @@
             "character": "narcisse",
             "expression": "neutral",
             "text": "Vous permettez ? Deux cent douze pages. Tu t'es surpassée, Daphnée.",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "daphne",
@@ -3081,7 +3110,8 @@
             "character": "hector",
             "expression": "neutral",
             "text": "Phil, il faut que nous parlions de l'équipe. Ferme la porte.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -3132,7 +3162,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "Phil ! Tiens-toi droit ! Nous recevons la visite surprise d'un inspecteur de la Fédération mondiale des haltères !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -3145,7 +3176,8 @@
             "expression": "neutral",
             "text": "Inspecteur Dimas, enchanté. Une simple visite de routine. Je viens vérifier que vos haltères sont bien... symétriques.",
             "background": "sports_complex",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "hector",
@@ -3169,7 +3201,8 @@
             "character": "narcisse",
             "expression": "neutral",
             "text": "... de ne rien dire sans son avocat, Phil.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "inspector",
@@ -3683,7 +3716,8 @@
             "expression": "happy",
             "text": "Phil ! Mon cher collègue ! Vous avez l'air reposé. C'est... surprenant.",
             "background": "stadium",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "daphne",
@@ -3939,7 +3973,8 @@
             "expression": "happy",
             "text": "Madame la Présidente ! J'ai eu une idée brillante, cette nuit !",
             "background": "office",
-            "music": "intrigue"
+            "music": "intrigue",
+            "enters": true
         },
         {
             "character": "olympe",
@@ -4045,7 +4080,8 @@
             "character": "ariane",
             "expression": "neutral",
             "text": "Simon m'a dit que je vous trouverais ici.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4168,7 +4204,8 @@
             "character": "ariane",
             "expression": "neutral",
             "text": "Vingt mille dollars.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4388,7 +4425,8 @@
             "text": "MOI, SI !",
             "background": "office",
             "shake": "medium",
-            "sound": "door_slam"
+            "sound": "door_slam",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4677,7 +4715,8 @@
             "expression": "embarrassed",
             "text": "Phil ? La porte était ouverte. Je ne vous dérange pas ?",
             "background": "pottery_studio",
-            "music": "ariane"
+            "music": "ariane",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4807,7 +4846,8 @@
             "expression": "sad",
             "text": "Phil, te voilà...",
             "background": "sports_complex",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4866,7 +4906,8 @@
             "text": "PHIL !",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4914,7 +4955,8 @@
             "text": "PHIL !",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -4952,7 +4994,8 @@
             "character": "diana",
             "expression": "surprised",
             "text": "Phil, ça va ?! Je t'ai entendu crier depuis la plage !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -4989,7 +5032,8 @@
             "character": "olympe",
             "expression": "surprised",
             "text": "Phil, Hector, que se passe-t-il ?! Diane est arrivée en courant dans mon bureau ! Elle a renversé l'ambassadeur !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -5107,7 +5151,8 @@
             "text": "PHIL !",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5145,7 +5190,8 @@
             "character": "simon",
             "expression": "thinking",
             "text": "Phil, ça va ?! J't'ai entendu crier d'puis l'toit !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -5182,7 +5228,8 @@
             "character": "olympe",
             "expression": "surprised",
             "text": "Phil, Hector, que se passe-t-il ?! Simon est arrivé dans mon bureau en courant ! Simon ! En courant !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -5377,7 +5424,8 @@
             "character": "narcisse",
             "expression": "neutral",
             "text": "Phil, te voilà ! J'étais derrière la porte.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "narcisse",
@@ -5495,7 +5543,8 @@
             "expression": "happy",
             "text": "Bonjour à tous ! J'ai préparé une nouvelle potion qui devrait redonner de l'énergie à toute l'équipe ! Tenez !",
             "background": "canteen",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5534,7 +5583,8 @@
             "expression": "happy",
             "text": "Bonjour à tous ! J'ai préparé une nouvelle potion qui devrait redonner de l'énergie à toute l'équipe ! Tenez !",
             "background": "canteen",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5579,7 +5629,8 @@
             "expression": "happy",
             "text": "Bonjour à tous ! J'ai préparé une nouvelle potion qui devrait redonner de l'énergie à toute l'équipe ! Tenez !",
             "background": "canteen",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5638,7 +5689,8 @@
             "text": "Phil, j'ai une mauvaise nouvelle... Et ce n'est même pas ma faute, cette fois !",
             "background": "sports_complex",
             "shake": "weak",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5701,7 +5753,8 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Quelqu'un pourrait-il éteindre cette musique affreuse ? J'essaie de parler d'argent avec Phil.",
-            "background": "canteen"
+            "background": "canteen",
+            "enters": true
         },
         {
             "character": "theresa",
@@ -5736,7 +5789,8 @@
             "text": "Phil, Phil ! Viens voir ! Thérèse et moi, on a préparé un banquet pour toute l'équipe !",
             "background": "canteen",
             "shake": "weak_no_sound",
-            "music": "canteen"
+            "music": "canteen",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5781,7 +5835,8 @@
             "character": "theresa",
             "expression": "happy",
             "text": "Encore un peu de gratin, mes petits ?",
-            "background": "canteen"
+            "background": "canteen",
+            "enters": true
         },
         {
             "character": "narcisse",
@@ -5827,7 +5882,8 @@
             "expression": "sad",
             "text": "Phil...",
             "background": "sports_complex",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5872,7 +5928,8 @@
             "expression": "sad",
             "text": "Phil, tu te souviens de mon idée de clinique de massage ?",
             "background": "sports_complex",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -5967,7 +6024,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "Phil ! Le comité a accepté [THE_SPORT_LEVEL_2] ! Notre premier savant mélange !",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -6241,7 +6299,8 @@
             "character": "diana",
             "expression": "happy",
             "text": "Attends, Phil ! Avant de signer ! J'ai sauvé ça de la boutique : ton tout premier vase !",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -6422,7 +6481,8 @@
             "expression": "neutral",
             "text": "Phil. Nous tenions à vous féliciter. Sincèrement.",
             "background": "fight_banquet",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "daphne",
@@ -6470,7 +6530,8 @@
             "character": "theresa",
             "expression": "angry",
             "text": "Empoisonné ?! MON gâteau ?! J'ai traversé la mer avec quatre étages sur les genoux ! Asseyez-vous, ma petite, et mangez.",
-            "background": "fight_banquet"
+            "background": "fight_banquet",
+            "enters": true
         },
         {
             "character": "daphne",
@@ -6527,7 +6588,8 @@
             "expression": "happy",
             "text": "Phil, je te cherchais ! Pourquoi as-tu quitté le banquet ? Il est en ton honneur ! J'ai déjà fait deux discours sans toi !",
             "background": "fight_night",
-            "music": "olympe_ending"
+            "music": "olympe_ending",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7008,7 +7070,8 @@
             "character": "icarus",
             "expression": "happy",
             "text": "Bonjour ! Vous êtes Monsieur Phil ? Icare, stagiaire en droit ! Je serai bientôt un grand avocat !",
-            "background": "corridor_office"
+            "background": "corridor_office",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7057,7 +7120,8 @@
             "expression": "angry",
             "text": "ICARE !",
             "background": "corridor_office",
-            "shake": "medium"
+            "shake": "medium",
+            "enters": true
         },
         {
             "character": "icarus",
@@ -7120,7 +7184,8 @@
             "character": "icarus",
             "expression": "happy",
             "text": "C'est moi qui l'ai faite, Monsieur Phil ! Vous vous souvenez de moi ?",
-            "background": "canteen"
+            "background": "canteen",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7212,7 +7277,8 @@
             "character": "icarus",
             "expression": "happy",
             "text": "Bonjour, Monsieur Phil ! Vous avez l'air en pleine forme !",
-            "background": "conference_room"
+            "background": "conference_room",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7342,7 +7408,8 @@
             "character": "icarus",
             "expression": "happy",
             "text": "Monsieur Phil ! Devinez qui est votre nouveau stagiaire !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7366,7 +7433,8 @@
             "character": "hector",
             "expression": "surprised",
             "text": "Phil ! Pourquoi toute l'équipe tourne-t-elle autour du stade depuis hier soir ?!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "icarus",
@@ -7440,7 +7508,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "Phil ! J'ai trouvé une perle rare ! Une prodige ! Un miracle avec des baskets !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7484,7 +7553,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "C'est signé ! Elle est à nous !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7589,7 +7659,8 @@
             "expression": "happy",
             "text": "Bonjour, bonjour ! Ne vous dérangez pas, je ne fais que passer. Avec un contrat.",
             "background": "sports_complex",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7619,7 +7690,8 @@
             "character": "narcisse",
             "expression": "malicious",
             "text": "Démarchage d'un athlète sous contrat, sur son lieu de travail, avec poster. Phil, laisse-le-moi. Je t'en prie. C'est bientôt mon anniversaire.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7683,7 +7755,8 @@
             "character": "simon",
             "expression": "happy",
             "text": "Au fait, m'sieur, j'ai réparé la porte. Vous voulez l'essayer ?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         }
     ],
     "dilemma_midas_poaching_2_failure": [
@@ -7692,7 +7765,8 @@
             "expression": "angry",
             "text": "PHIL ! Le casier de [NAME_ATHLETE] est vide ! Il n'y a plus que le poster !",
             "background": "sports_complex",
-            "shake": "medium"
+            "shake": "medium",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7777,7 +7851,8 @@
             "expression": "happy",
             "text": "Bonjour, Phil ! Quel charmant petit endroit. J'aime beaucoup les courants d'air.",
             "background": "sports_complex",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -7957,7 +8032,8 @@
             "character": "narcisse",
             "expression": "malicious",
             "text": "Phil, mon cher Phil. Que dirais-tu de gagner beaucoup d'argent en dormant ?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -8021,7 +8097,8 @@
             "character": "ariane",
             "expression": "angry",
             "text": "Narcisse ! C'est vous, ces horribles photos ?! Toute l'île ne parle que du filet de bave !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "narcisse",
@@ -8222,7 +8299,8 @@
             "expression": "happy",
             "text": "Phil ! J'ai inventé une nouvelle potion ! Contre la fatigue ! Elle est rose et elle fait des bulles !",
             "background": "sports_complex",
-            "music": "diana"
+            "music": "diana",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -8511,7 +8589,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "S'lut, Phil. Dis, t'as cinq minutes ? C'est pour l'toit. J'ai une bonne nouvelle et une mauvaise. La bonne, c'est qu'il est encore là.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -8660,7 +8739,8 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Phil ! J'ai une mission de la plus haute importance ! Demain, j'inaugure un rond-point !",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -8809,7 +8889,8 @@
             "expression": "sad",
             "text": "Phil, c'est horrible. C'est la guerre.",
             "background": "sports_complex",
-            "music": "panic"
+            "music": "panic",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -8865,7 +8946,8 @@
             "character": "ariane",
             "expression": "worry",
             "text": "Phil, trois de vos athlètes viennent de me donner une interview. Titre provisoire : « Cacao et trahison ».",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -9063,7 +9145,8 @@
             "text": "« LE SCANDALE DES CARNETS VOLÉS » ! Je l'ai lu dans le journal, Phil ! Dans MON journal !",
             "background": "office",
             "shake": "medium",
-            "sound": "door_slam"
+            "sound": "door_slam",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -9101,7 +9184,8 @@
             "character": "ariane",
             "expression": "happy",
             "text": "Phil ! Les autres équipes ne parlent que de votre honnêteté ! Je suis si fière de travailler avec vous !",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "narcisse",
@@ -9251,7 +9335,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "Phil ! J'ai trouvé pourquoi nous gagnons ! J'ai fait des calculs toute la nuit !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -9287,7 +9372,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "C'est ta chaussette, c't'odeur ?! J'croyais qu'c'était les tuyaux, moi ! J'les ai changés trois fois.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -9517,7 +9603,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "Phil. J'me suis trompé dans une commande. Trois fois rien.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -9541,7 +9628,8 @@
             "character": "diana",
             "expression": "happy",
             "text": "Phil ! Phil ! Il y a une dune sur le parking ! On a une DUNE !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "hector",
@@ -9573,7 +9661,8 @@
             "character": "hector",
             "expression": "surprised",
             "text": "Phil ! J'ai retrouvé mon rétroviseur !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         }
     ],
     "dilemma_simon_sand_1_failure": [
@@ -9890,7 +9979,8 @@
             "expression": "happy",
             "text": "Phil ! Une petite course amicale, vos champions contre les miens ! Avec un pari, pour le piquant !",
             "background": "sports_complex",
-            "music": "catch_it"
+            "music": "catch_it",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -10034,7 +10124,8 @@
             "character": "diana",
             "expression": "happy",
             "text": "Grand frère ! Devine qui va avoir des élèves ? C'est MOI !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -10158,7 +10249,8 @@
             "character": "hector",
             "expression": "surprised",
             "text": "Phil ! On nous assiège ! Il y a des tentes devant le complexe !",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "enters": true
         },
         {
             "character": "phil_coach",
@@ -10417,7 +10509,8 @@
             "character": "ariane",
             "expression": "angry",
             "text": "Des enfants s'entraînent pieds nus à l'autre bout de l'île, et vous vendez des baskets à des collectionneurs ?!",
-            "background": "office"
+            "background": "office",
+            "enters": true
         },
         {
             "character": "narcisse",

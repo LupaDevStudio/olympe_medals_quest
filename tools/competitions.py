@@ -9,6 +9,7 @@ Module to describe the rivals of the competitions organised every trimester.
 ### Python imports ###
 
 import random as rd
+import uuid
 from statistics import NormalDist
 
 ### Local imports ###
@@ -19,6 +20,7 @@ from tools.constants import (
 from tools.data_structures import (
     ACTIVITIES,
     COUNTRIES_STRENGTH,
+    COUNTRY_ENEMY,
     NUMBER_RIVALS,
     RANDOM_PERFORMANCE_DEVIATION,
     RATIO_FAVOURITE,
@@ -40,10 +42,15 @@ from tools.olympe import (
 # Number of trimesters during which the same athlete is the favourite
 CAREER_FAVOURITE = (12, 24)
 # Many favourites come from the main enemies of Elysia
-COUNTRY_ENEMY = "hesperia"
 PROBABILITY_ENEMY = 0.4
 # Number of performances considered to compute the chances
 NUMBER_QUANTILES = 41
+# Only for the portraits
+AGE_RIVALS = 25
+# Points given for a performance of 1
+MAX_POINTS = 1000
+# Number of athletes displayed during the animation of the results
+NUMBER_DISPLAYED = 6
 
 #################
 ### Functions ###
@@ -168,3 +175,117 @@ def get_competition_text(GAME: Game, activity_id: str, athlete: Athlete) -> str:
     if title_factor > 1:
         list_lines.append(my_text["title"].replace("@", str(round(100 * (title_factor - 1)))))
     return "\n".join(list_lines)
+
+
+def create_rival(country: str, name: tuple[str, str] | None = None) -> Athlete:
+    """
+    Create a rival of a competition, only to display the name and the portrait.
+
+    Parameters
+    ----------
+    country : str
+        Id of the country.
+    name : tuple[str, str] | None, optional (default is None)
+        First name and name, chosen randomly if not specified.
+
+    Returns
+    -------
+    Athlete
+        Rival, who always has the same portrait with the same name.
+    """
+    if name is None:
+        gender = rd.choice(["male", "female"])
+        name = (rd.choice(first_names_dict[country][gender]), rd.choice(names_dict[country]))
+    else:
+        gender = "female" if name[0] in first_names_dict[country]["female"] else "male"
+    return Athlete(dict_to_load={
+        "id": uuid.uuid5(uuid.NAMESPACE_DNS, " ".join(name)).hex,
+        "first_name": name[0],
+        "name": name[1],
+        "gender": gender,
+        "nationality": country,
+        "age": AGE_RIVALS
+    })
+
+
+def get_competition_ranking(GAME: Game, result: dict) -> list[tuple[Athlete, int]] | None:
+    """
+    Get the ranking of a competition of the last trimester.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    result : dict
+        One of the "competition_results" of the game.
+
+    Returns
+    -------
+    list[tuple[Athlete, int]] | None
+        Athletes with their points, from the first to the last one. None if the athlete of the
+        user has left the team since the competition.
+    """
+    our_athlete = next(
+        (athlete for athlete in GAME.team if athlete.id == result["athlete_id"]), None)
+    if our_athlete is None:
+        return None
+
+    # Only one athlete from each country, except in the national competitions
+    activity: CompetitionActivity = ACTIVITIES[result["activity_id"]]
+    favourite = GAME.get_competition(activity_id=activity.id).get("favourite")
+    number_rivals = len(result["rivals"])
+    if activity.type_competition == "national":
+        countries = [COUNTRY_NAME] * number_rivals
+    else:
+        countries = rd.sample(
+            [country for country in COUNTRIES_STRENGTH
+             if favourite is None or country != favourite["country"]], k=number_rivals)
+    rivals = [create_rival(country=country) for country in countries]
+    if favourite is not None:
+        first_name = max((
+            first_name for list_names in first_names_dict[favourite["country"]].values()
+            for first_name in list_names if favourite["name"].startswith(first_name + " ")),
+            key=len)
+        rivals[-1] = create_rival(
+            country=favourite["country"],
+            name=(first_name, favourite["name"][len(first_name) + 1:]))
+
+    # Our athlete is before the rivals with the same performance
+    competitors = [(our_athlete, result["performance"])] + list(zip(rivals, result["rivals"]))
+    competitors.sort(key=lambda competitor: competitor[1], reverse=True)
+
+    # The rounding must not create a tie
+    ranking = []
+    for athlete, performance in competitors:
+        points = round(MAX_POINTS * performance)
+        if ranking != []:
+            points = min(points, ranking[-1][1] - 1)
+        ranking.append((athlete, max(points, 0)))
+    return ranking
+
+
+def get_displayed_ranking(ranking: list[tuple[Athlete, int]], athlete_id: str) -> list[dict]:
+    """
+    Keep the best athletes and the one of the user, in a random order to keep the suspense.
+
+    Parameters
+    ----------
+    ranking : list[tuple[Athlete, int]]
+        Athletes with their points, from the first to the last one.
+    athlete_id : str
+        Id of the athlete of the user.
+
+    Returns
+    -------
+    list[dict]
+        "athlete", "points" and "position" of the athletes to display.
+    """
+    list_competitors = [
+        {"athlete": athlete, "points": points, "position": position}
+        for position, (athlete, points) in enumerate(ranking, start=1)]
+    is_ours = [competitor["athlete"].id == athlete_id for competitor in list_competitors]
+    rivals = [
+        competitor for competitor, ours in zip(list_competitors, is_ours) if not ours]
+    displayed = rivals[:NUMBER_DISPLAYED - 1] + [list_competitors[is_ours.index(True)]]
+    rd.shuffle(displayed)
+    return displayed

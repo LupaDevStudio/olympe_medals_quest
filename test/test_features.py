@@ -8,17 +8,22 @@ Check the rules of the events of the FIGHT, the goals, the dilemmas and the plan
 
 ### Python imports ###
 
+import copy
 import json
 import os
 import random as rd
 import unittest
 from collections.abc import Callable
+from functools import partial
+from unittest import mock
 
 ### Local imports ###
 
 import test
 from tools.competitions import (
     estimate_competition,
+    get_competition_ranking,
+    get_displayed_ranking,
     get_competition_text,
     get_favourite
 )
@@ -33,6 +38,7 @@ from tools.data_structures import (
     PRICE_FIGHT_SELECTION,
     Athlete,
     COUNTRIES_STRENGTH,
+    COUNTRY_NAME,
     MAX_PRESTIGE,
     PRESTIGE_MEDALS,
     RATIO_FAVOURITE,
@@ -43,6 +49,7 @@ from tools.data_structures import (
     ACTIVITIES,
     EVENTS_DICT,
     REWARD_FIGHT,
+    ROOMS_EVOLUTION_DICT,
     TRIMESTER_COMPETITIONS,
     SPORTS,
     WEIGHT_SPORT_PERFORMANCE,
@@ -64,6 +71,7 @@ from tools.fight import (
     PRICE_SCOUTING,
     NUMBER_ROUNDS,
     RISKY,
+    count_special_results,
     estimate_probabilities,
     finish_fight,
     get_next_event,
@@ -114,6 +122,10 @@ from tools.olympe import (
     generate_athlete,
     get_potential_text,
     get_report_text,
+    get_activity_name_or_description,
+    get_achievements_progress,
+    get_unlocked_achievements,
+    group_activities,
     get_rewards_text,
     launch_new_phase,
     raise_salaries,
@@ -1138,6 +1150,36 @@ class TestPlannings(unittest.TestCase):
                     self.assertLessEqual(goal["target"], seasons * game.number_athletes)
                 self.assertLess(game.objectives[0]["target"], 9)
 
+    def test_results_of_a_competition_are_revealed(self):
+        game, athlete, activity = self.prepare_competition()
+        favourite = get_favourite(GAME=game, activity=activity)
+        for _ in range(30):
+            game.competition_results = []
+            game.trimester_report = []
+            activity.apply_activity(athlete=athlete, game=game)
+            result = Game(game.export_dict()).competition_results[0]
+            self.assertEqual(
+                result["position"], game.trimester_report[0]["parameters"]["POSITION"])
+
+            # The ranking is the same as the one of the report, without any tie
+            ranking = get_competition_ranking(GAME=game, result=result)
+            self.assertEqual(ranking[result["position"] - 1][0].id, athlete.id)
+            points = [value for _, value in ranking]
+            self.assertEqual(points, sorted(set(points), reverse=True))
+            names = [competitor.full_name for competitor, _ in ranking]
+            self.assertIn(favourite["name"], names)
+
+            # The podium and our athlete are always displayed
+            displayed = get_displayed_ranking(ranking=ranking, athlete_id=athlete.id)
+            self.assertEqual(len(displayed), 6)
+            self.assertLessEqual(
+                {1, 2, 3, result["position"]},
+                {competitor["position"] for competitor in displayed})
+
+        # Nothing is displayed if the athlete has left the team
+        game.team.remove(athlete)
+        self.assertIsNone(get_competition_ranking(GAME=game, result=result))
+
     def test_chances_in_a_competition(self):
         game, athlete, activity = self.prepare_competition()
         list_podiums = []
@@ -1519,6 +1561,217 @@ class TestPlannings(unittest.TestCase):
             list_probabilities.append(athlete.get_probability_illness())
         self.assertEqual(list_probabilities, sorted(list_probabilities))
         self.assertLess(list_probabilities[-1], 0.2)
+
+    def test_achievements_of_the_empty_team_and_of_all_the_sports(self):
+        game = prepare_game()
+        game.medals = []
+        for number, sport_id in enumerate(SPORTS):
+            self.assertEqual(get_achievements_progress(game)["gold_all"], (number, len(SPORTS)))
+            self.assertNotIn("gold_all", get_unlocked_achievements(game))
+            # The same sport is only counted once, and the other medals are not enough
+            for type_medal in ("silver", "gold", "gold"):
+                game.win_medal(sport_id=sport_id, athlete_id="", type=type_medal, edition=1)
+        self.assertIn("gold_all", get_unlocked_achievements(game))
+
+        for dialog_id in ("hector_no_athletes", "hector_no_athletes_early"):
+            game.seen_dialogs = []
+            self.assertNotIn("no_athletes", get_unlocked_achievements(game))
+            game.seen_dialogs.append(dialog_id)
+            self.assertIn("no_athletes", get_unlocked_achievements(game))
+
+    def check_unlocked(self, game: Game, achievement_id: str, change: Callable) -> None:
+        """
+        Check that an achievement is only unlocked by a change of the game, and stays in the save.
+        """
+        with self.subTest(achievement_id=achievement_id):
+            self.assertNotIn(achievement_id, get_unlocked_achievements(game))
+            change()
+            self.assertIn(
+                achievement_id, get_unlocked_achievements(Game(copy.deepcopy(game.export_dict()))))
+
+    def test_achievements_of_the_fight(self):
+        game = prepare_game(year=8)
+        game.medals = []
+        sports = list(SPORTS)
+
+        def win(list_medals: list[tuple], athlete_id: str = "") -> None:
+            game.medals = []
+            for sport_id, type_medal, edition in list_medals:
+                game.win_medal(
+                    sport_id=sport_id, athlete_id=athlete_id, type=type_medal, edition=edition)
+
+        types = ("gold", "silver", "bronze")
+        win([(sports[0], type_medal, edition) for edition, type_medal in enumerate(types)])
+        self.check_unlocked(game, "full_podium", lambda: win([
+            (sports[0], type_medal, 1) for type_medal in types]))
+        win([(sport_id, "gold", edition) for edition, sport_id in enumerate(sports[:5])])
+        self.check_unlocked(game, "medals_sports", lambda: win([
+            (sport_id, "gold", 1) for sport_id in sports[:5]]))
+        win([(sports[0], "gold", edition) for edition in range(4)], athlete_id="a")
+        self.check_unlocked(game, "medals_athlete", lambda: win([
+            (sports[0], "gold", edition) for edition in range(5)], athlete_id="a"))
+
+        # The enemy must be below our athlete, on the podium
+        def count(nationalities: list[str]) -> None:
+            game.get_athlete_from_id = lambda athlete_id: mock.Mock(nationality=athlete_id)
+            count_special_results(GAME=game, ranking=nationalities)
+            del game.get_athlete_from_id
+
+        count(["hesperia", COUNTRY_NAME, "x", "y", COUNTRY_NAME])
+        count([COUNTRY_NAME, "x", "y", "hesperia"])
+        self.check_unlocked(
+            game, "enemy_beaten", lambda: count(["x", COUNTRY_NAME, "hesperia", "y"]))
+        self.check_unlocked(
+            game, "fourth_place", lambda: count(["x", "y", "z", COUNTRY_NAME]))
+
+    def test_achievements_of_the_competitions(self):
+        game, _, activity = self.prepare_competition()
+        game.competitions = {}
+        sport_id = activity.sport_id
+        ids = [f"competition_{name}_{sport_id}_1" for name in ("national", "continental", "world")]
+        for activity_id in ids[:2]:
+            game.win_competition(activity_id)
+        self.check_unlocked(game, "world_tour", lambda: game.win_competition(ids[2]))
+        # The victories are not forgotten, contrary to the titles
+        game.win_competition(ids[0])
+        game.year += 40
+        self.check_unlocked(game, "title_holder", lambda: game.win_competition(ids[0]))
+
+        self.check_unlocked(
+            game, "season_podiums", lambda: game.keep_best_counter("season_podiums", 5))
+        game.keep_best_counter("season_podiums", 2)
+        self.assertEqual(game.counters["season_podiums"], 5)
+
+    def test_achievements_of_the_team_and_of_the_island(self):
+        game = prepare_game(year=8)
+        athlete = game.team[0]
+        game.seen_dialogs, game.contracts, game.objectives = [], [], []
+        sport_id = game.first_sport
+
+        # Only the athletes who were beginners during the game are considered
+        athlete.sports = {sport_id: {"points": 55, "learning_rate": 1}}
+        self.assertEqual(get_achievements_progress(game)["from_zero"][0], 0)
+        athlete.sports[sport_id]["points"] = 5
+        game.go_to_next_trimester()
+        self.check_unlocked(
+            game, "from_zero", lambda: athlete.sports[sport_id].update(points=50))
+        self.check_unlocked(game, "athlete_sports", lambda: athlete.sports.update({
+            other_id: {"points": 1, "learning_rate": 1} for other_id in list(SPORTS)[-3:]}))
+
+        def hurt_team() -> None:
+            for hurt_athlete in game.team[:3]:
+                hurt_athlete.heal()
+                game.hurt_athlete(athlete=hurt_athlete, health_type="illness", time_absent=2)
+
+        while len(game.team) < 3:
+            game.team.append(Athlete(copy.deepcopy(athlete.export_dict())))
+        for other_athlete in game.team:
+            other_athlete.heal()
+        self.check_unlocked(game, "hurt_team", hurt_team)
+
+        def retire() -> None:
+            game.win_medal(
+                sport_id=sport_id, athlete_id=athlete.id, type="bronze", edition=1)
+            game.remove_from_team(athlete=athlete, new_team=game.retired_team)
+
+        self.check_unlocked(game, "retired_champion", retire)
+
+        def buy_rooms() -> None:
+            for room_id in ROOMS_EVOLUTION_DICT:
+                game.sports_complex.buy_room(room_id=room_id)
+
+        self.check_unlocked(game, "all_rooms", buy_rooms)
+
+        # The goals are counted when they are reached
+        goal = {"type": "money", "target": 10, "baseline": 0, "done": False}
+        game.money = 5
+        game.objectives = [dict(goal)]
+        game.contracts = [
+            {**goal, "sponsor": "mcduck", "deadline": 999, "bonus": 1, "penalty": 1, "advance": 1}
+            for _ in range(5)]
+
+        def reach_goals() -> None:
+            game.money = 20
+            check_goals(GAME=game)
+
+        self.check_unlocked(game, "all_objectives", reach_goals)
+        self.assertIn("contracts", get_unlocked_achievements(game))
+        # A new list of missions does not remove the progress
+        game.objectives = [dict(goal)]
+        self.assertIn("all_objectives", get_unlocked_achievements(game))
+
+    def test_achievements_of_the_story(self):
+        game = prepare_game(year=8)
+        game.seen_dialogs = [
+            "icarus_lawyer", "icarus_cook", "icarus_journalist", "icarus_carpenter"]
+        for achievement_id, dialog_id in (
+                ("icarus", "icarus_coach"), ("bad_potion", "diana_potions_bad"),
+                ("no_money", "hector_no_money")):
+            self.assertIn(dialog_id, DIALOGS_DICT["french"])
+            self.check_unlocked(
+                game, achievement_id, partial(game.seen_dialogs.append, dialog_id))
+
+    def test_levels_of_the_activities_are_grouped(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language in ("french", "english"):
+            TEXT.change_language(language)
+            game = prepare_game()
+            sport_id = game.first_sport
+            list_ids = [
+                "vacation", f"sports_1_{sport_id}_training_1", f"sports_1_{sport_id}_training_3",
+                "stats_strength_2", "stats_strength_speed", "charm_job_1", "charm_job_2",
+                f"competition_national_{sport_id}_1", f"competition_world_{sport_id}_1",
+                # The current activity is added at the end
+                f"sports_1_{sport_id}_training_2"]
+            groups = {
+                category: group_activities([
+                    activity_id for activity_id in list_ids
+                    if ACTIVITIES[activity_id].category == category])
+                for category in ("break", "sports", "stats", "job", "competition")}
+            get_name = get_activity_name_or_description
+
+            sport = TEXT.sports[sport_id]["name"]
+            self.assertEqual([group["name"] for group in groups["sports"]], [sport])
+            self.assertEqual(
+                [activity_id[-1] for activity_id, _ in groups["sports"][0]["options"]],
+                ["1", "2", "3"])
+            self.assertEqual([group["name"] for group in groups["competition"]], [sport])
+            self.assertEqual(
+                [text for _, text in groups["competition"][0]["options"]],
+                [TEXT.competitions["types"][name] for name in ("national", "world")])
+            # The level stays in the name when there is not any choice
+            self.assertEqual(
+                [group["name"] for group in groups["stats"]],
+                [get_name("stats_strength_2"), get_name("stats_strength_speed")])
+            self.assertEqual(len(groups["job"]), 2)
+            self.assertEqual(groups["break"][0]["name"], get_name("vacation"))
+
+    def test_report_mentions_the_athletes_who_recover(self):
+        for health_type, treatment in (("illness", "convalescence_2"), ("injury", "reeducation_2")):
+            # The last trimester of absence, a treatment, and an absence which goes on
+            for time_absent, activity_id, is_healed in (
+                    (1, "vacation", True), (2, treatment, True), (3, "vacation", False)):
+                with self.subTest(health_type=health_type, time_absent=time_absent):
+                    game = prepare_game()
+                    game.unlocked_modes = [
+                        mode for mode in game.unlocked_modes if mode not in ("illness", "injury")]
+                    athlete = game.team[0]
+                    game.hurt_athlete(
+                        athlete=athlete, health_type=health_type, time_absent=time_absent)
+                    health_issue = athlete.health["type_injury"]
+                    athlete.current_planning = [activity_id] * 3
+                    game.go_to_next_trimester()
+
+                    self.assertEqual(athlete.is_hurt, not is_healed)
+                    events = [
+                        event["parameters"] for event in game.trimester_report
+                        if event["code"] == f"{health_type}_healed"]
+                    self.assertEqual(events, [
+                        {"NAME": athlete.full_name, "HEALTH": health_issue}] * is_healed)
+                    if is_healed:
+                        text = get_report_text(GAME=game)
+                        self.assertIn(TEXT.injuries[health_issue].lower(), text)
+                        self.assertNotIn("[", text)
 
     def test_treatments_are_as_restful_as_holidays(self):
         holidays = ACTIVITIES["vacation"]

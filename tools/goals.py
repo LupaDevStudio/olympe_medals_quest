@@ -289,11 +289,13 @@ def check_goals(GAME: Game) -> None:
         add_reward(GAME=GAME, money=get_reward_objective(GAME=GAME), goal=objective)
         if all(other_objective["done"] for other_objective in GAME.objectives):
             add_reward(GAME=GAME, money=get_reward_all_objectives(GAME=GAME))
+            GAME.increase_counter("all_objectives")
 
     for contract in GAME.contracts.copy():
         if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
             add_reward(
                 GAME=GAME, money=contract["bonus"], goal=contract, sponsor=contract["sponsor"])
+            GAME.increase_counter("contracts")
             GAME.contracts.remove(contract)
 
 

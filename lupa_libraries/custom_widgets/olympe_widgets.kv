@@ -917,7 +917,7 @@
         color: COLORS.gray_text
         size_hint: (None, 0.4)
         x: title.x
-        width: price.x - self.x
+        width: (arrow.x if root.is_owned else price.x) - self.x
         pos_hint: {"y": 0.1}
         text_size: self.size
         halign: "left"
@@ -926,6 +926,7 @@
     MoneyLayout:
         id: price
         coins_count: root.price
+        opacity: 0 if root.is_owned else 1
         minus_mode: False
         color: COLORS.white if root.is_affordable else COLORS.red_expense
         font_ratio: root.font_ratio
@@ -972,6 +973,8 @@
 
 <CompleteRoomCard>:
 
+    buy_height: 0 if self.is_owned else BIG_BUTTON_HEIGHT + MARGIN
+
     # Background with title
     OlympeCard:
         header_mode: True
@@ -988,7 +991,7 @@
         id: image
         image_source: root.image_source
         pos_hint: {"x": 0.025}
-        y: root.y + root.font_ratio*(2*MARGIN+BIG_BUTTON_HEIGHT)
+        y: root.y + root.font_ratio*(MARGIN + root.buy_height)
         size_hint: (0.3, None)
         height: ROOM_HEIGHT*root.font_ratio
         font_ratio: root.font_ratio
@@ -1005,11 +1008,12 @@
         pos_hint: {"x": 0.025}
         release_function: root.buy_function
         font_ratio: root.font_ratio
-        disable_button: root.disable_buy_button
+        opacity: 0 if root.is_owned else 1
+        disable_button: root.disable_buy_button or root.is_owned
 
     FloatLayout:
         size_hint: (0.625, None)
-        height: root.font_ratio * (ROOM_HEIGHT + BIG_BUTTON_HEIGHT + MARGIN)
+        height: root.font_ratio * (ROOM_HEIGHT + root.buy_height)
         y: root.y + MARGIN*root.font_ratio
         pos_hint: {"right": 0.975}
         canvas.before:
