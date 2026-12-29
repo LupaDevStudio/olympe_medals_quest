@@ -50,7 +50,7 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
-from screens.game import GameScreen
+from screens.game import DIALOG_FIRST_TRIP, GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
@@ -59,7 +59,7 @@ from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
-from tools.data_structures import SPORTS
+from tools.data_structures import EVENTS_DICT, SPORTS
 from tools.graphics import COLORS
 from tools.olympe import generate_athlete
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
@@ -229,6 +229,22 @@ class TestTexts(unittest.TestCase):
             self.assertEqual(notifier.show.call_count, 3)
             self.assertIn("6", notifier.show.call_args.kwargs["title"])
             self.assertEqual(new_achievements, [])
+
+    def test_background_of_the_main_menu(self):
+        self.assertIn(DIALOG_FIRST_TRIP, EVENTS_DICT["story"])
+        for year, trimester, notifications, background in (
+                (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], "stadium"),
+                (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], "stadium"), (8, 4, [], None),
+                (9, 3, [], None)):
+            with self.subTest(year=year, trimester=trimester, notifications=notifications):
+                game = prepare_game(year=year)
+                game.trimester, game.notifications_list = trimester, notifications
+                screen = mock.Mock(GAME=game)
+                GameScreen.update_background(screen)
+                list_paths = [call.args[0] for call in screen.set_back_image_path.call_args_list]
+                self.assertEqual(
+                    [Path(path).stem for path in list_paths],
+                    [] if background is None else [background])
 
     def test_tutorials_are_not_displayed_in_popups(self):
         game = prepare_game(year=9)

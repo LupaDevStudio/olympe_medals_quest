@@ -94,6 +94,9 @@ from tools import (
 ### Constants ###
 #################
 
+# Departure of the team for its first FIGHT
+DIALOG_FIRST_TRIP = "olympe_first_trip"
+
 # Icon of each task displayed on the screen
 TASKS_ICONS = {
     "money": "money",
@@ -359,6 +362,10 @@ class GameScreen(OlympeScreen):
         if self.GAME.year == 3 and self.GAME.trimester == 1 and \
                 len(self.GAME.notifications_list) == 2:
             self.set_back_image_path(PATH_BACKGROUNDS + "office.jpg")
+        # The team is at the FIGHT, once the first trip has been told
+        elif self.GAME.get_main_action() != "plan" and \
+                DIALOG_FIRST_TRIP not in self.GAME.notifications_list:
+            self.set_back_image_path(PATH_BACKGROUNDS + "stadium.jpg")
 
     ### Content of the screen ###
 
