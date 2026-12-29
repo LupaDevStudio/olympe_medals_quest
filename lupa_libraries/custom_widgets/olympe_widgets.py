@@ -687,9 +687,33 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
 
     fire_athlete_function = ObjectProperty(lambda: 1 + 1)
 
-    def get_row_y(
-            self, position: int, height: float, reputation: str, fatigue_text: str,
-            health: str) -> float:
+    ### Sizes ###
+
+    # Same height for all the rows, whatever their number
+    row_height = NumericProperty((BUTTON_HEIGHT + CHARACTER_HEIGHT - 3 * MARGIN) / 5)
+
+    def get_number_rows(self) -> int:
+        """
+        Count the rows of information, the salary and the age being always displayed.
+        """
+        return 2 + sum(text != "" for text in (self.reputation, self.fatigue_text, self.health))
+
+    def get_height(self) -> float:
+        """
+        Compute the height of the card, which only depends on what is displayed.
+
+        Returns
+        -------
+        float
+            Height adapted to the portrait, the button and the rows of information.
+        """
+        portrait_height = CHARACTER_HEIGHT + 2 * MARGIN
+        if self.fire_unlocked:
+            portrait_height += BUTTON_HEIGHT + MARGIN
+        rows_height = self.get_number_rows() * (self.row_height + MARGIN) + MARGIN
+        return max(portrait_height, rows_height) * self.font_ratio
+
+    def get_row_y(self, position: int, height: float, *_) -> float:
         """
         Compute the position of a row of information, all of them being centered.
 
@@ -699,24 +723,18 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
             Position of the row, from the top.
         height : float
             Height of the card.
-        reputation : str
-            Text of the reputation, empty if it is hidden.
-        fatigue_text : str
-            Text of the fatigue, empty if it is hidden.
-        health : str
-            Text of the health, empty if it is hidden.
+        *_
+            Texts of the rows, only given to update the position when they change.
 
         Returns
         -------
         float
             Bottom of the row.
         """
-        margin = MARGIN * self.font_ratio
-        row_height = (height - 6 * margin) / 5
-        # The salary and the age are always displayed
-        number_rows = 2 + sum(text != "" for text in (reputation, fatigue_text, health))
-        bottom = (height - number_rows * row_height - (number_rows - 1) * margin) / 2
-        return bottom + (number_rows - 1 - position) * (row_height + margin)
+        step = (self.row_height + MARGIN) * self.font_ratio
+        number_rows = self.get_number_rows()
+        bottom = (height - number_rows * step + MARGIN * self.font_ratio) / 2
+        return bottom + (number_rows - 1 - position) * step
 
 
 class CharacterStats(RelativeLayout):

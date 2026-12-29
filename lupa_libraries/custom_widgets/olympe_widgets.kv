@@ -319,7 +319,7 @@
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: root.width - character.width - 3*MARGIN*root.font_ratio
-        height: (root.height-6*MARGIN*root.font_ratio)/5
+        height: root.row_height*root.font_ratio
         y: root.get_row_y(0, root.height, root.reputation, root.fatigue_text, root.health)
         x: MARGIN*2*root.font_ratio + character.width
 
