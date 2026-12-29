@@ -2258,6 +2258,16 @@ class TestPlannings(unittest.TestCase):
         # They are converted only once
         self.assertEqual(Game(game.export_dict()).team[0].stats, stats)
 
+    def test_decision_about_an_athlete_who_leaves(self):
+        game = prepare_game(year=9)
+        begin_dilemma(GAME=game, dilemma_id="athletes_quarrel")
+        concerned = game.get_athlete_from_id(athlete_id=game.dilemma["athlete_id"])
+        other = next(athlete for athlete in game.team if athlete is not concerned)
+        game.fire_athlete(athlete_id=other.id)
+        self.assertNotEqual(game.dilemma, {})
+        game.fire_athlete(athlete_id=concerned.id)
+        self.assertEqual(game.dilemma, {})
+
     def test_no_relapse_just_after_the_recovery(self):
         game = prepare_game()
         game.unlocked_modes += ["illness", "injury"]

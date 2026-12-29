@@ -191,3 +191,5 @@ cython_debug/
 # Ignore the images being generated
 design/image_generation/output
 design/sounds/output
+data_backup.json
+*.json.tmp

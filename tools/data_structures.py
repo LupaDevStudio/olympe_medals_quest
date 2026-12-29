@@ -2563,6 +2563,10 @@ class Game():
             athlete.heal()
             athlete.fatigue = 0
 
+        # The decision about this athlete is not useful anymore
+        if self.dilemma.get("athlete_id") == athlete.id:
+            self.dilemma = {}
+
         # Cancel the inscriptions of the athlete
         for selection in [self.selected_athletes_summer, self.selected_athletes_winter]:
             for sport_id in selection:

@@ -45,6 +45,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     SportBadge,
     SportLabelButton
 )
+from lupa_libraries.custom_widgets.olympe_popups import OlympeMessagePopup, OlympeYesNoPopup
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
 from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
@@ -328,6 +329,19 @@ class TestTexts(unittest.TestCase):
                 with mock.patch("screens.recruit.IconOption"):
                     RecruitScreen.update_filters(screen)
                 self.assertEqual(screen.can_sort, number_athletes >= 2)
+
+    def test_choices_are_applied_once(self):
+        # The popups are still displayed during the animation following the first touch
+        for popup_class, choice in (
+                (OlympeYesNoPopup, "confirm"), (OlympeYesNoPopup, "cancel"),
+                (OlympeMessagePopup, "confirm")):
+            with self.subTest(popup_class=popup_class.__name__, choice=choice):
+                popup = mock.Mock(is_closing=False)
+                popup.dismiss.side_effect = lambda: setattr(popup, "is_closing", True)
+                popup.close = partial(popup_class.close, popup)
+                for _ in range(2):
+                    getattr(popup_class, choice)(popup)
+                getattr(popup, f"{choice}_function").assert_called_once_with()
 
     def test_trimester_without_any_athlete(self):
         game = prepare_game(number_athletes=2, year=9)

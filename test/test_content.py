@@ -10,7 +10,10 @@ Check that the texts, the dialogs and the assets are consistent.
 
 import os
 import re
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 ### Dependencies ###
 
@@ -34,7 +37,9 @@ from lupa_libraries.dialog_generator.voices import (
     has_voice
 )
 from tools.basic_tools import (
-    load_json_file
+    load_json_file,
+    restore_json_file,
+    save_json_file
 )
 from tools.constants import (
     CHARACTERS_DICT,
@@ -89,6 +94,27 @@ def get_all_keys(content: dict, prefix: str = "") -> set[str]:
 ###############
 ### Classes ###
 ###############
+
+
+class TestSaves(unittest.TestCase):
+
+    def test_damaged_file_is_restored(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path, backup = f"{folder}/data.json", f"{folder}/data_backup.json"
+            # Nothing to restore during the first launch
+            self.assertFalse(restore_json_file(file_path=path, backup_path=backup))
+            save_json_file(path, {"money": 1})
+            self.assertTrue(restore_json_file(file_path=path, backup_path=backup))
+            # The application is closed in the middle of a save: the file is still complete
+            with mock.patch("tools.basic_tools.json.json.dump", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                save_json_file(path, {"money": 2})
+            self.assertEqual(load_json_file(path), {"money": 1})
+            # The backup replaces a file damaged by an older version
+            for content in ("", '{"money": '):
+                Path(path).write_text(content, encoding="utf-8")
+                self.assertTrue(restore_json_file(file_path=path, backup_path=backup))
+                self.assertEqual(load_json_file(path), {"money": 1})
 
 
 class TestContent(unittest.TestCase):

@@ -11,21 +11,19 @@ __version__ : str
 ### Imports ###
 ###############
 
-### Python imports ###
-
-import os
-
 ### Local imports ###
 
 from tools.path import (
     PATH_USER_DATA,
+    PATH_USER_DATA_BACKUP,
     PATH_LANGUAGE,
     PATH_TALKING_SPEED_DICT,
     PATH_CREDITS
 )
 from tools.basic_tools import (
     save_json_file,
-    load_json_file
+    load_json_file,
+    restore_json_file
 )
 from tools.data_structures import (
     UserData
@@ -50,8 +48,8 @@ MSAA_LEVEL = 2
 
 ### Data loading ###
 
-# Create the user data json if it does not exist
-if not os.path.exists(PATH_USER_DATA):
+# Create the user data json if it does not exist, or if it is damaged without any backup
+if not restore_json_file(file_path=PATH_USER_DATA, backup_path=PATH_USER_DATA_BACKUP):
     default_user_data = {
         "settings": {
             "sound_volume": 0.5,

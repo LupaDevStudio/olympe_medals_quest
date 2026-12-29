@@ -72,6 +72,9 @@ class OlympePopup(Popup):
     # Font ratio
     font_ratio = NumericProperty(1)
 
+    # Whether the user has already made a choice
+    is_closing = False
+
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
@@ -104,6 +107,35 @@ class OlympePopup(Popup):
     def on_open(self) -> None:
         play_effect("popup")
 
+    ### Closing ###
+
+    def open(self, *args, **kwargs) -> None:
+        self.is_closing = False
+        super().open(*args, **kwargs)
+
+    def dismiss(self, *args, **kwargs) -> None:
+        self.is_closing = True
+        super().dismiss(*args, **kwargs)
+
+    def close(self) -> bool:
+        """
+        Close the popup after a choice.
+
+        Returns
+        -------
+        bool
+            False if a choice has already been made, so that a double touch during the animation
+            does not apply it twice.
+        """
+        if self.is_closing:
+            return False
+        self.dismiss()
+        return True
+
+    def on_touch_down(self, touch) -> bool:
+        # Ignore the touches during the animation, for this popup and for the screen behind it
+        return True if self.is_closing else super().on_touch_down(touch)
+
     def press_back(self) -> None:
         """
         Handle the back button of the phone, without confirming anything.
@@ -132,7 +164,8 @@ class OlympeMessagePopup(OlympePopup):
         self.confirm()
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function()
 
 class OlympeYesNoPopup(OlympePopup):
@@ -156,11 +189,13 @@ class OlympeYesNoPopup(OlympePopup):
         self.cancel_button_text = TEXT.popup["no"]
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function()
 
     def cancel(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.cancel_function()
 
 class OlympeSpinnerPopup(OlympePopup):
@@ -189,7 +224,8 @@ class OlympeSpinnerPopup(OlympePopup):
         self.button_text = TEXT.popup["validate"]
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function(self.ids.spinner.text)
 
 class OlympeAthletePopup(OlympePopup):
@@ -237,5 +273,6 @@ class OlympeAthletePopup(OlympePopup):
         self.ids.popup_layout.add_widget(skills_card)
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function()

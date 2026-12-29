@@ -36,6 +36,8 @@ PATH_RESOURCES = "resources/"
 
 # Path for the user data
 PATH_USER_DATA = PATH_APP_FOLDER + "data.json"
+# Copy of the last readable data
+PATH_USER_DATA_BACKUP = PATH_APP_FOLDER + "data_backup.json"
 PATH_ATHLETES_IMAGES = PATH_APP_FOLDER + "athletes/"
 # Create the directory if it does not exist
 if not os.path.exists(PATH_ATHLETES_IMAGES):

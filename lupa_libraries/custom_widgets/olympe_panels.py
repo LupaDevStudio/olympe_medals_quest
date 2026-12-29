@@ -379,11 +379,13 @@ class OlympeContentPopup(OlympePopup):
             self.ids.content_layout.add_widget(widget)
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function()
 
     def cancel(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.cancel_function()
 
     def press_back(self):
