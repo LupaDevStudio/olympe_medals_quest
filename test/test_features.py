@@ -143,6 +143,7 @@ from tools.olympe import (
     generate_age,
     generate_athlete,
     get_potential_text,
+    get_trait_description,
     get_report_text,
     get_activity_name_or_description,
     get_achievements_progress,
@@ -165,6 +166,7 @@ from tools.plannings import (
     get_athletes_from_group,
     get_available_activities,
     get_group_templates,
+    get_groups,
     get_planning_from_template,
     get_unlocked_templates,
     save_template
@@ -2268,6 +2270,33 @@ class TestPlannings(unittest.TestCase):
         game.fire_athlete(athlete_id=concerned.id)
         self.assertEqual(game.dilemma, {})
 
+    def test_unknown_information_is_hidden(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        TEXT.change_language("french")
+        game = prepare_game(year=17)
+        words = {
+            "reputation": "followers", "fatigue": "atigue", "illness": "aladies",
+            "injury": "lessures"}
+        list_modes = []
+        for mode in [None, *words]:
+            list_modes += [mode] if mode is not None else []
+            game.unlocked_modes = list(list_modes)
+            for trait in TRAITS:
+                description = get_trait_description(GAME=game, trait=trait)
+                for word_mode, word in words.items():
+                    if word_mode not in list_modes:
+                        self.assertNotIn(word, description, (trait, list_modes))
+        # Everything is known at the end
+        self.assertEqual(
+            get_trait_description(GAME=game, trait="cautious").replace("\u00a0", " "),
+            "Blessures et maladies -50 %, mais performances -2 %")
+
+        self.assertEqual(get_groups(GAME=game)["hurt"], "Malades ou blessés")
+        game.unlocked_modes = ["fatigue", "illness"]
+        self.assertEqual(get_groups(GAME=game)["hurt"], "Malades")
+        game.unlocked_modes = ["fatigue"]
+        self.assertNotIn("hurt", get_groups(GAME=game))
+
     def test_no_relapse_just_after_the_recovery(self):
         game = prepare_game()
         game.unlocked_modes += ["illness", "injury"]
@@ -2438,6 +2467,7 @@ class TestNavigation(unittest.TestCase):
         # The first time that the money is missing, Hector explains what to do
         game = prepare_game(number_athletes=1, year=3)
         game.trimester, game.money, game.dilemma = 3, 0, {}
+        game.unlocked_modes.append("fatigue")
         athlete = game.team[0]
         athlete.fatigue = 0.95
         for notifications, dilemma, character_id in (
@@ -2467,6 +2497,7 @@ class TestNavigation(unittest.TestCase):
     def test_tasks(self):
         game = prepare_game()
         game.recrutable_athletes = []
+        game.unlocked_modes.append("fatigue")
         game.team[0].fatigue = 0.95
         game.dilemma = {"id": "athletes_quarrel", "athlete_id": game.team[0].id}
         tasks = {task["id"]: task for task in get_tasks(GAME=game)}

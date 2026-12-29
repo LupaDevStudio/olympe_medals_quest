@@ -274,7 +274,7 @@ def get_tasks(GAME: Game) -> list[dict]:
     number_tired = sum(
         athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
         for athlete in GAME.team)
-    if number_tired > 0 and can_plan:
+    if number_tired > 0 and can_plan and "fatigue" in GAME.unlocked_modes:
         add_task("tired", "planification", number_tired, is_urgent=True)
 
     # The competitions only take place once a year

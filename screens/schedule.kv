@@ -57,7 +57,8 @@
 
         OlympeCard:
             pos_hint: {"center_x":0.5}
-            y: 8*MARGIN*root.font_ratio + 3*first_activity.height + fatigue.height
+            # The place of the fatigue is empty before its introduction
+            y: 6*MARGIN*root.font_ratio + 3*first_activity.height + (2*MARGIN*root.font_ratio + fatigue.height if root.fatigue_unlocked else 0)
             size_hint: (SCROLLVIEW_WIDTH, None)
             height: self.parent.height - HEADER_HEIGHT*root.font_ratio - self.y - 2*MARGIN*root.font_ratio
             header_mode: True
@@ -89,7 +90,7 @@
             is_vertical: True
             font_size: FONTS_SIZES.small_label
             font_ratio: root.font_ratio
-            size_hint: (0.255 if root.reputation_unlocked and root.injury_risk_unlocked else 0.425, None)
+            size_hint: (0.255 if root.reputation_unlocked and root.injury_risk_unlocked else 0.425 if root.reputation_unlocked or root.injury_risk_unlocked else 0.9, None)
             pos_hint: {"x": 0.05}
             height: first_activity.height
             y: 6*MARGIN*root.font_ratio + 3*first_activity.height

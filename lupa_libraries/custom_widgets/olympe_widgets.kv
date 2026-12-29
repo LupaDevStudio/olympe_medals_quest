@@ -320,7 +320,7 @@
         size_hint: (None, None)
         width: root.width - character.width - 3*MARGIN*root.font_ratio
         height: (root.height-6*MARGIN*root.font_ratio)/5
-        y: 5*MARGIN*root.font_ratio + 4*self.height
+        y: root.get_row_y(0, root.height, root.reputation, root.fatigue_text, root.health)
         x: MARGIN*2*root.font_ratio + character.width
 
     SurroundedLabel:
@@ -329,8 +329,7 @@
         size_hint: (None, None)
         width: salary_label.width
         height: salary_label.height
-        pos_hint: {"y": 0.05*4 + 3*0.14}
-        y: 4*MARGIN*root.font_ratio + 3*self.height
+        y: root.get_row_y(1, root.height, root.reputation, root.fatigue_text, root.health)
         x: salary_label.x
 
     FatigueLabel:
@@ -341,8 +340,8 @@
         size_hint: (None, None)
         width: salary_label.width
         height: salary_label.height
-        pos_hint: {"y": 0.05*3 + 2*0.14}
-        y: 3*MARGIN*root.font_ratio + 2*self.height
+        y: root.get_row_y(2, root.height, root.reputation, root.fatigue_text, root.health)
+        opacity: 1 if root.fatigue_text != "" else 0
         x: salary_label.x
 
     SurroundedLabel:
@@ -351,8 +350,8 @@
         size_hint: (None, None)
         width: salary_label.width
         height: salary_label.height
-        pos_hint: {"y": 0.05*2 + 0.14}
-        y: 2*MARGIN*root.font_ratio + self.height
+        y: root.get_row_y(2 + (root.fatigue_text != ""), root.height, root.reputation, root.fatigue_text, root.health)
+        opacity: 1 if root.reputation != "" else 0
         x: salary_label.x
 
     SurroundedLabel:
@@ -361,8 +360,8 @@
         size_hint: (None, None)
         width: salary_label.width
         height: salary_label.height
-        pos_hint: {"y": 0.05}
-        y: MARGIN*root.font_ratio
+        y: root.get_row_y(2 + (root.fatigue_text != "") + (root.reputation != ""), root.height, root.reputation, root.fatigue_text, root.health)
+        opacity: 1 if root.health != "" else 0
         x: salary_label.x
 
 <StatBar>:
@@ -484,6 +483,8 @@
         font_ratio: root.font_ratio
 
 <CompleteRecruitCard>:
+    # Center the two other labels when the reputation is hidden
+    offset_labels: 0 if self.reputation != "" else -self.character_height/6
 
     # Background with title
     OlympeCard:
@@ -520,7 +521,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: root.width * (1 - 0.05*3) - character.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + 2*root.character_height/3 + 6)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.offset_labels + 2*root.character_height/3 + 6)
 
     SurroundedLabel:
         text: root.age
@@ -529,7 +530,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: salary_label.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.character_height/3 + 4)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.offset_labels + root.character_height/3 + 4)
 
     SurroundedLabel:
         text: root.reputation
@@ -539,6 +540,7 @@
         width: salary_label.width
         x: root.width * 0.05 * 2 + character.width
         y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + 2)
+        opacity: 1 if root.reputation != "" else 0
 
     # Recruit button
     TextMoneyLayoutPressedButton:
@@ -568,8 +570,9 @@
 
 
 <CompleteInscriptionCard>:
-    # Center the two other labels when the injury risk is hidden
-    offset_labels: 0 if self.wound_risk != "" else -self.character_height/6
+    # Center the health and the fatigue when the injury risk is hidden, the fatigue being alone in
+    # the middle before the introduction of the illnesses
+    offset_labels: 0 if self.wound_risk != "" or self.health == "" else -self.character_height/6
 
     # Background with title
     OlympeCard:
@@ -603,6 +606,7 @@
     SurroundedLabel:
         id: health_label
         text: root.health
+        opacity: 1 if root.health != "" else 0
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio

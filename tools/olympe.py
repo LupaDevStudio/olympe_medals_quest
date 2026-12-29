@@ -202,6 +202,36 @@ def get_health_string(athlete: Athlete) -> str:
 
     return health
 
+def get_trait_description(GAME: Game, trait: str) -> str:
+    """
+    Describe the effects of a trait, without the ones on something not introduced yet.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    trait : str
+        Id of the trait.
+
+    Returns
+    -------
+    str
+        Effects of the trait, empty if none of them is known.
+    """
+    my_text = TEXT.traits_effects
+    are_injuries_known = "injury" in GAME.unlocked_modes
+    dict_known = {
+        "reputation": "reputation" in GAME.unlocked_modes,
+        "fatigue": "fatigue" in GAME.unlocked_modes,
+        "health_risk": are_injuries_known or "illness" in GAME.unlocked_modes
+    }
+    description = my_text["separator"].join(
+        text for effect_id, text in TEXT.traits[trait]["description"].items()
+        if dict_known.get(effect_id, True))
+    description = description.replace(
+        "[HEALTH_RISK]", my_text["all_health_risks" if are_injuries_known else "illness_risk"])
+    return description[:1].upper() + description[1:]
+
 def convert_ratio_to_percentage(ratio: float) -> str:
     return str(round(100 * ratio))
 
@@ -1513,7 +1543,7 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
                     "trait_revealed",
                     NAME=athlete.full_name,
                     TRAIT=TEXT.traits[athlete.trait]["name"],
-                    DESCRIPTION=TEXT.traits[athlete.trait]["description"])
+                    DESCRIPTION=get_trait_description(GAME=GAME, trait=athlete.trait))
 
         elif key_effect == "min_raise":
             raise_salaries(GAME=GAME, min_raise=value_effect)

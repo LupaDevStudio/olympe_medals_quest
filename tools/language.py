@@ -126,6 +126,7 @@ class Text():
         self.popup = data["popup"]
 
         self.traits = data["traits"]
+        self.traits_effects = data["traits_effects"]
         self.goals = data["goals"]
         self.dilemmas = data["dilemmas"]
         self.plannings = data["plannings"]

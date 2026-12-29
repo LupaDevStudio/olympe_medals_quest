@@ -41,7 +41,8 @@ from tools.navigation import (
     get_waiting_character_name
 )
 from tools.olympe import (
-    get_potential_text
+    get_potential_text,
+    get_trait_description
 )
 from tools.path import (
     PATH_ICONS,
@@ -233,6 +234,7 @@ class RecruitScreen(OlympeScreen):
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=height,
                 reputation_unlocked=reputation_unlocked,
+                trait_description=get_trait_description(GAME=self.GAME, trait=athlete.trait),
                 potential_text="" if athlete.get_physical_potential() == 1 else
                 get_potential_text(GAME=self.GAME, athlete=athlete, mode="short"),
                 is_folded=self.folded_dict[athlete.id][0],

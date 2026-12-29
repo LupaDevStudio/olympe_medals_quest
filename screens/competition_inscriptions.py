@@ -274,7 +274,8 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         image_source=athlete.image,
                         main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                         image_release_function=partial(self.go_to_athlete, athlete),
-                        health=get_health_string(athlete=athlete),
+                        health=get_health_string(athlete=athlete)
+                        if {"illness", "injury"} & set(self.GAME.unlocked_modes) else "",
                         size_hint=(1, None),
                         height=height,
                         fatigue_name=TEXT.general["fatigue"],

@@ -69,6 +69,7 @@ from tools.plannings import (
     delete_template,
     get_athletes_from_group,
     get_group_templates,
+    get_groups,
     get_gain_from_planning,
     get_planning_from_template,
     get_template_text,
@@ -211,7 +212,7 @@ class PlanificationScreen(OlympeScreen):
                 SegmentedControl(
                     font_ratio=self.font_ratio,
                     font_size_buttons=FONTS_SIZES.small_label,
-                    options=[(group, TEXT.plannings["groups"][group]) for group in GROUPS],
+                    options=list(get_groups(GAME=self.GAME).items()),
                     selected_id=self.selected_group,
                     select_function=self.select_group),
                 self.preview_label,

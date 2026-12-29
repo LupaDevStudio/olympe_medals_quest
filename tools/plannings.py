@@ -277,6 +277,28 @@ def apply_template(GAME: Game, list_athletes: list[Athlete], template: str | lis
     return number_athletes
 
 
+def get_groups(GAME: Game) -> dict[str, str]:
+    """
+    Get the name of the groups of athletes, without the ones not introduced yet.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    dict[str, str]
+        Name of each group.
+    """
+    dict_groups = {group: TEXT.plannings["groups"][group] for group in GROUPS}
+    if "injury" not in GAME.unlocked_modes:
+        dict_groups["hurt"] = TEXT.plannings["groups"]["ill"]
+        if "illness" not in GAME.unlocked_modes:
+            del dict_groups["hurt"]
+    return dict_groups
+
+
 def get_athletes_from_group(GAME: Game, group: Literal["fit", "tired", "hurt"]) -> list[Athlete]:
     """
     Get the athletes concerned by a group of the planning popup.

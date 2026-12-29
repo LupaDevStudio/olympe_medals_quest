@@ -670,11 +670,11 @@
         },
         "interview": {
             "name": "Interview",
-            "description": "Le moment où vous devez impressionner les médias et prouver que vous êtes le sportif idéal. Avec un peu de charme, vous pourriez même booster votre réputation, même si vous êtes un peu fatigué ou blessé !"
+            "description": "Le moment où vous devez impressionner les médias et prouver que vous êtes le sportif idéal. Avec un peu de charme, vous pourriez même booster votre réputation, même si vous êtes un peu fatigué !"
         },
         "sponsor": {
             "name": "Sponsor",
-            "description": "Le moment où vous aidez à attirer des sponsors pour votre équipe. Plus vous êtes célèbre, plus les investisseurs sont généreux, même si vous êtes un peu fatigué ou blessé.\n\nLe gain dépend uniquement de la réputation de l'athlète."
+            "description": "Le moment où vous aidez à attirer des sponsors pour votre équipe. Plus vous êtes célèbre, plus les investisseurs sont généreux, même si vous êtes un peu fatigué.\n\nLe gain dépend uniquement de la réputation de l'athlète."
         },
         "basic_job": {
             "name": "Serveur chez McDuck",
@@ -898,7 +898,7 @@
         },
         "start_new_sport": {
             "name": "Apprendre [THE_SPORT]",
-            "description": "Lancez-vous dans une nouvelle aventure sportive. Préparez-vous à vous fatiguer et à risquer quelques blessures, mais la récompense est garantie !\n\nLe niveau dans le nouveau sport appris sera basé sur le niveau de l'athlète dans les compétences liées au sport, à partir du rang D."
+            "description": "Lancez-vous dans une nouvelle aventure sportive. Préparez-vous à vous fatiguer, mais la récompense est garantie !\n\nLe niveau dans le nouveau sport appris sera basé sur le niveau de l'athlète dans les compétences liées au sport, à partir du rang D."
         },
         "transfer_sport": {
             "name": "Transfert - [SPORT]",
@@ -978,7 +978,7 @@
         },
         "fatigue": {
             "title": "Fatigue",
-            "text": "Chaque activité fatigue vos athlètes. Un athlète fatigué progresse moins vite, réalise de moins bonnes performances au FIGHT et tombe plus facilement malade.\n\nLes congés font baisser la fatigue. Pensez à reposer vos athlètes juste avant le FIGHT !"
+            "text": "Chaque activité fatigue vos athlètes. Un athlète fatigué progresse moins vite et réalise de moins bonnes performances au FIGHT.\n\nLes congés font baisser la fatigue. Pensez à reposer vos athlètes juste avant le FIGHT !"
         },
         "recruit": {
             "title": "Recruter des athlètes",
@@ -1370,54 +1370,95 @@
         "Moyen": "medium",
         "Difficile": "difficult"
     },
+    "traits_effects": {
+        "separator": ", mais ",
+        "all_health_risks": "blessures et maladies",
+        "illness_risk": "maladies"
+    },
     "traits": {
         "party_animal": {
             "name": "Fêtard",
-            "description": "Gains de followers +30 %, mais fatigue +15 %"
+            "description": {
+                "reputation": "gains de followers +30 %",
+                "fatigue": "fatigue +15 %"
+            }
         },
         "perfectionist": {
             "name": "Perfectionniste",
-            "description": "Expérience +15 %, mais fatigue +15 %"
+            "description": {
+                "experience": "expérience +15 %",
+                "fatigue": "fatigue +15 %"
+            }
         },
         "crystal": {
             "name": "Talent de cristal",
-            "description": "Expérience +20 %, mais blessures et maladies +50 %"
+            "description": {
+                "experience": "expérience +20 %",
+                "health_risk": "[HEALTH_RISK] +50 %"
+            }
         },
         "tireless": {
             "name": "Infatigable",
-            "description": "Fatigue -20 %, mais expérience -8 %"
+            "description": {
+                "fatigue": "fatigue -20 %",
+                "experience": "expérience -8 %"
+            }
         },
         "competitor": {
             "name": "Compétiteur",
-            "description": "Performances +4 %, mais salaire +15 %"
+            "description": {
+                "fight": "performances +4 %",
+                "salary": "salaire +15 %"
+            }
         },
         "anxious": {
             "name": "Anxieux",
-            "description": "Expérience +10 %, mais performances -4 %"
+            "description": {
+                "experience": "expérience +10 %",
+                "fight": "performances -4 %"
+            }
         },
         "greedy": {
             "name": "Âpre au gain",
-            "description": "Gains des jobs et sponsors +30 %, mais salaire +20 %"
+            "description": {
+                "money": "gains des jobs et sponsors +30 %",
+                "salary": "salaire +20 %"
+            }
         },
         "modest": {
             "name": "Modeste",
-            "description": "Salaire -15 %, mais gains de followers -25 %"
+            "description": {
+                "salary": "salaire -15 %",
+                "reputation": "gains de followers -25 %"
+            }
         },
         "showman": {
             "name": "Flamboyant",
-            "description": "Gains de followers +25 %, mais performances très irrégulières"
+            "description": {
+                "reputation": "gains de followers +25 %",
+                "deviation": "performances très irrégulières"
+            }
         },
         "metronome": {
             "name": "Métronome",
-            "description": "Performances très régulières, mais expérience -5 %"
+            "description": {
+                "deviation": "performances très régulières",
+                "experience": "expérience -5 %"
+            }
         },
         "daredevil": {
             "name": "Casse-cou",
-            "description": "Performances +5 %, mais blessures et maladies +50 %"
+            "description": {
+                "fight": "performances +5 %",
+                "health_risk": "[HEALTH_RISK] +50 %"
+            }
         },
         "cautious": {
             "name": "Prudent",
-            "description": "Blessures et maladies -50 %, mais performances -2 %"
+            "description": {
+                "health_risk": "[HEALTH_RISK] -50 %",
+                "fight": "performances -2 %"
+            }
         }
     },
     "goals": {
@@ -1512,7 +1553,8 @@
         "groups": {
             "fit": "En forme",
             "tired": "Épuisés",
-            "hurt": "Malades ou blessés"
+            "hurt": "Malades ou blessés",
+            "ill": "Malades"
         },
         "templates": {
             "sport": {

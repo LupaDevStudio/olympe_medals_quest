@@ -670,11 +670,11 @@
         },
         "interview": {
             "name": "Interview",
-            "description": "The moment to impress the media and prove that you are the ideal athlete. With a bit of charm, you could even boost your reputation, even if you're a little tired or injured!"
+            "description": "The moment to impress the media and prove that you are the ideal athlete. With a bit of charm, you could even boost your reputation, even if you're a little tired!"
         },
         "sponsor": {
             "name": "Sponsor",
-            "description": "The moment to help attract sponsors to your team. The more famous you are, the more generous the investors, even if you're a little tired or injured.\n\nThe income only depends on the athlete's reputation."
+            "description": "The moment to help attract sponsors to your team. The more famous you are, the more generous the investors, even if you're a little tired.\n\nThe income only depends on the athlete's reputation."
         },
         "basic_job": {
             "name": "Waiter at McDuck",
@@ -898,7 +898,7 @@
         },
         "start_new_sport": {
             "name": "Learn [THE_SPORT]",
-            "description": "Embark on a new sporting adventure. Get ready to tire yourself out and risk a few injuries, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it, from rank D."
+            "description": "Embark on a new sporting adventure. Get ready to tire yourself out, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it, from rank D."
         },
         "transfer_sport": {
             "name": "Transfer - [SPORT]",
@@ -978,7 +978,7 @@
         },
         "fatigue": {
             "title": "Fatigue",
-            "text": "Every activity tires your athletes. A tired athlete improves more slowly, performs worse at the FIGHT and falls ill more easily.\n\nHolidays reduce fatigue. Remember to rest your athletes just before the FIGHT!"
+            "text": "Every activity tires your athletes. A tired athlete improves more slowly and performs worse at the FIGHT.\n\nHolidays reduce fatigue. Remember to rest your athletes just before the FIGHT!"
         },
         "recruit": {
             "title": "Recruiting athletes",
@@ -1370,54 +1370,95 @@
         "Medium": "medium",
         "Difficult": "difficult"
     },
+    "traits_effects": {
+        "separator": ", but ",
+        "all_health_risks": "injuries and illnesses",
+        "illness_risk": "illnesses"
+    },
     "traits": {
         "party_animal": {
             "name": "Party animal",
-            "description": "Followers gained +30%, but fatigue +15%"
+            "description": {
+                "reputation": "followers gained +30%",
+                "fatigue": "fatigue +15%"
+            }
         },
         "perfectionist": {
             "name": "Perfectionist",
-            "description": "Experience +15%, but fatigue +15%"
+            "description": {
+                "experience": "experience +15%",
+                "fatigue": "fatigue +15%"
+            }
         },
         "crystal": {
             "name": "Fragile talent",
-            "description": "Experience +20%, but injuries and illnesses +50%"
+            "description": {
+                "experience": "experience +20%",
+                "health_risk": "[HEALTH_RISK] +50%"
+            }
         },
         "tireless": {
             "name": "Tireless",
-            "description": "Fatigue -20%, but experience -8%"
+            "description": {
+                "fatigue": "fatigue -20%",
+                "experience": "experience -8%"
+            }
         },
         "competitor": {
             "name": "Competitor",
-            "description": "Performance +4%, but salary +15%"
+            "description": {
+                "fight": "performance +4%",
+                "salary": "salary +15%"
+            }
         },
         "anxious": {
             "name": "Anxious",
-            "description": "Experience +10%, but performance -4%"
+            "description": {
+                "experience": "experience +10%",
+                "fight": "performance -4%"
+            }
         },
         "greedy": {
             "name": "Greedy",
-            "description": "Job and sponsor income +30%, but salary +20%"
+            "description": {
+                "money": "job and sponsor income +30%",
+                "salary": "salary +20%"
+            }
         },
         "modest": {
             "name": "Modest",
-            "description": "Salary -15%, but followers gained -25%"
+            "description": {
+                "salary": "salary -15%",
+                "reputation": "followers gained -25%"
+            }
         },
         "showman": {
             "name": "Flamboyant",
-            "description": "Followers gained +25%, but very irregular performance"
+            "description": {
+                "reputation": "followers gained +25%",
+                "deviation": "very irregular performance"
+            }
         },
         "metronome": {
             "name": "Metronome",
-            "description": "Very regular performance, but experience -5%"
+            "description": {
+                "deviation": "very regular performance",
+                "experience": "experience -5%"
+            }
         },
         "daredevil": {
             "name": "Daredevil",
-            "description": "Performance +5%, but injuries and illnesses +50%"
+            "description": {
+                "fight": "performance +5%",
+                "health_risk": "[HEALTH_RISK] +50%"
+            }
         },
         "cautious": {
             "name": "Cautious",
-            "description": "Injuries and illnesses -50%, but performance -2%"
+            "description": {
+                "health_risk": "[HEALTH_RISK] -50%",
+                "fight": "performance -2%"
+            }
         }
     },
     "goals": {
@@ -1512,7 +1553,8 @@
         "groups": {
             "fit": "Fit",
             "tired": "Exhausted",
-            "hurt": "Ill or injured"
+            "hurt": "Ill or injured",
+            "ill": "Ill"
         },
         "templates": {
             "sport": {

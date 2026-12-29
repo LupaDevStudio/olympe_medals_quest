@@ -108,7 +108,7 @@
     },
     "hector_sock": {
         "character": "hector",
-        "conditions": {"min_year": 6, "unlocked_menus": ["recruit"], "unlocked_characters": ["simon"], "min_number_athletes": 2},
+        "conditions": {"min_year": 6, "unlocked_modes": ["illness"], "unlocked_menus": ["recruit"], "unlocked_characters": ["simon"], "min_number_athletes": 2},
         "choices": [
             {"effects": {"fatigue": -0.08, "reputation": 10}},
             {"probability": 0.55, "effects": {"experience_bonus": 0.15}, "failure": {"ill_athlete": 1}},
