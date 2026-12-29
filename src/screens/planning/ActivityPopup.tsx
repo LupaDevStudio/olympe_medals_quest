@@ -16,7 +16,7 @@ import {
   getFullActivitiesIds, groupActivities,
 } from '../../engine/labels';
 import { range } from '../../engine/math';
-import { getTooHardSkills } from '../../engine/trainings';
+import { getUselessSkills } from '../../engine/trainings';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
 import { TEXT } from '../../i18n/text';
@@ -208,10 +208,10 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
             ref={description as any} indicatorStyle="white" persistentScrollbar
             contentContainerStyle={{ gap: 8 * unit, paddingHorizontal: 8 * unit }}>
             <Label font="title" color={COLORS.gold}>{getActivityText(activityId)}</Label>
-            {getTooHardSkills(athlete, activityId, position).map(({ id, rank, requiredRank }) => (
+            {getUselessSkills(athlete, activityId, position).map(({ id, problem, rank, limitRank }) => (
               <Label key={id} font="title" color={COLORS.expense}>
-                {schedule.too_hard_details.replace('[SKILL]', getSkillName(id))
-                  .replace('[RANK]', requiredRank).replace('[CURRENT_RANK]', rank)}
+                {schedule[`${problem}_details`].replace('[SKILL]', getSkillName(id))
+                  .replace('[RANK]', limitRank).replace('[CURRENT_RANK]', rank)}
               </Label>
             ))}
             <Label>{effects}</Label>

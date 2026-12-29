@@ -5,14 +5,17 @@ import { MIN_FATIGUE_TIRED } from './constants';
 import type { Game } from './game';
 import { getContractsWarnings } from './goals';
 import { formatPercentage, getActivityText } from './labels';
-import { getTooHardSkills } from './trainings';
+import { getTrainingProblem } from './trainings';
 
 /** Useless trainings of an athlete, each of them being mentioned once. */
 function getTrainingsWarnings(athlete: Athlete): string[] {
-  const warnings = athlete.currentPlanning.flatMap((activityId, position) =>
-    getTooHardSkills(athlete, activityId, position).slice(0, 1).map(({ requiredRank }) =>
-      TEXT.data.planification.warning_too_hard.replace('[NAME]', athlete.fullName)
-        .replace('[TRAINING]', getActivityText(activityId)).replace('[RANK]', requiredRank)));
+  const warnings = athlete.currentPlanning.flatMap((activityId, position) => {
+    const training = getTrainingProblem(athlete, activityId, position);
+    return training === null ? [] : [
+      TEXT.data.planification[`warning_${training.problem}`].replace('[NAME]', athlete.fullName)
+        .replace('[TRAINING]', getActivityText(activityId))
+        .replace('[RANK]', training.limitRank)];
+  });
   return [...new Set(warnings)];
 }
 

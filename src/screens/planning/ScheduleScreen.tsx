@@ -23,7 +23,7 @@ import { modulo, sum } from '../../engine/math';
 import {
   areTemplatesFull, canSaveTemplate, MAX_PLANNING_TEMPLATES, saveTemplate,
 } from '../../engine/plannings';
-import { getTooHardSkills } from '../../engine/trainings';
+import { getTrainingProblem } from '../../engine/trainings';
 import { TEXT } from '../../i18n/text';
 import { openMessage, openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
@@ -110,11 +110,13 @@ type ActivityPillProps = { athlete: Athlete; position: number; width: number; he
 function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
   const activityId = athlete.currentPlanning[position];
   const text = getActivityText(activityId);
-  const isTooHard = getTooHardSkills(athlete, activityId, position).length > 0;
+  const training = getTrainingProblem(athlete, activityId, position);
+  if (training === null) {
+    return <Pill text={text} width={width} height={height} />;
+  }
   return (
     <Pill
-      text={isTooHard ? `${text}\n${TEXT.data.schedule.too_hard}` : text}
-      color={isTooHard ? COLORS.expense : undefined} maxLines={isTooHard ? 3 : undefined}
+      text={`${text}\n${TEXT.data.schedule[training.problem]}`} color={COLORS.expense} maxLines={3}
       width={width} height={height}
     />
   );
