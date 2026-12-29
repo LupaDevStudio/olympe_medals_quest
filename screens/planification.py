@@ -349,9 +349,7 @@ class PlanificationScreen(OlympeScreen):
             if athlete.is_hurt:
                 continue
             virtual_state = athlete.get_virtual_state_after_planning()
-            # Nobody is injured just before the competitions or the FIGHT
             if "injury" in self.GAME.unlocked_modes and \
-                    not self.GAME.is_before_protected_trimester() and \
                     athlete.is_injury_likely(
                         injury_risk=virtual_state["injury_risk"],
                         fatigue=virtual_state["fatigue"]):

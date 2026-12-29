@@ -1030,7 +1030,7 @@ class TestStory(unittest.TestCase):
                 with self.subTest(year=year, trimester=trimester):
                     game = prepare_game(year=year)
                     game.trimester = trimester
-                    game.unlocked_modes += ["illness", "injury"]
+                    game.unlocked_modes.append("illness")
                     game.unlocked_characters += ["diana", "theresa", "narcisse"]
                     # All the possible events of the story have already been seen
                     game.seen_dialogs = list(EVENTS_DICT["story"])
@@ -1042,11 +1042,6 @@ class TestStory(unittest.TestCase):
                     with mock.patch("tools.dilemmas.rd.random", return_value=0):
                         choose_dilemma(GAME=game)
                     self.assertEqual(game.dilemma == {}, is_quiet)
-                    # The illnesses and the injuries begin with the next trimester
-                    with mock.patch("tools.data_structures.rd.random", return_value=0):
-                        game.go_to_next_trimester(is_fight=(year, trimester) == (12, 3))
-                    self.assertEqual(
-                        any(athlete.is_hurt for athlete in game.team), trimester != 2)
 
         # The scene of the first injury waits for the end of the competitions
         game = prepare_game(year=9)
@@ -2188,8 +2183,6 @@ class TestPlannings(unittest.TestCase):
 
     def test_no_relapse_just_after_the_recovery(self):
         game = prepare_game()
-        # There is not any illness just before the competitions
-        game.trimester = 3
         game.unlocked_modes += ["illness", "injury"]
         healed, healthy = game.team[:2]
         game.hurt_athlete(athlete=healed, health_type="illness", time_absent=1)
