@@ -5,7 +5,7 @@ The symbol of the elys replaces the generic sign of the currencies "¤", so that
 in any text. The license of Oxanium does not allow a modified version to keep its name.
 
 Launch it from the root folder with `python design/fonts/generate_fonts.py`, after
-`pip install fonttools`.
+`pip install fonttools skia-pathops`.
 """
 
 ###############
@@ -19,6 +19,10 @@ from pathlib import Path
 
 ### Dependencies ###
 
+import pathops
+from fontTools.misc.transform import Transform
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
@@ -35,80 +39,82 @@ SYMBOL = "¤"
 RATIO_DIAMETER = 1.16
 # Space on each side of the coin
 MARGIN = 45
-# Control points of a circle made of 8 quadratic curves
-NUMBER_CURVES = 8
+# Precision of the conversion of the curves, in units of the font
+MAX_ERROR = 0.5
 
-# Letter in the middle of the coin, on a grid of 100 x 100 with the top at 0. Each corner has the
-# radius of its rounding
-LETTER = [
-    ((31, 24), 9), ((69, 24), 5), ((69, 35), 5), ((43, 35), 2), ((43, 44.5), 2), ((64, 44.5), 5),
-    ((64, 55.5), 5), ((43, 55.5), 2), ((43, 65), 2), ((69, 65), 5), ((69, 76), 5), ((31, 76), 9)
+# Coin on a grid of 100 x 100, with the top at 0, as in design/icons/generate_icons.py
+CENTER = 50
+RADIUS_COIN, RADIUS_INSIDE, RADIUS_HUB = 47, 39, 5
+# Two curves for each blade of the propeller, from the center
+BLADE = [
+    ((34.6, 45.8), (27.6, 24.8), (44.4, 17.1)),
+    ((61.2, 15), (66.8, 33.2), (50, 50))
 ]
+NUMBER_BLADES = 3
+# Distance of the control points to draw a quarter of circle
+RATIO_CIRCLE = 0.5523
 
 #################
 ### Functions ###
 #################
 
 
-def get_rounded_corners() -> list[tuple[tuple, tuple, tuple]]:
-    """
-    Get the beginning, the control point and the end of the curve of each corner of the letter.
-    """
-    corners = []
-    for index, (corner, radius) in enumerate(LETTER):
-        points = []
-        for neighbour, _ in (LETTER[index - 1], LETTER[(index + 1) % len(LETTER)]):
-            length = abs(neighbour[0] - corner[0]) + abs(neighbour[1] - corner[1])
-            points.append(tuple(
-                corner[axis] + (neighbour[axis] - corner[axis]) * radius / length
-                for axis in (0, 1)))
-        corners.append((points[0], corner, points[1]))
-    return corners
+def draw_disc(radius: float) -> pathops.Path:
+    path = pathops.Path()
+    pen = path.getPen()
+    control = radius * RATIO_CIRCLE
+    points = [(0, -radius), (radius, 0), (0, radius), (-radius, 0)]
+    pen.moveTo((CENTER, CENTER - radius))
+    for index, (x, y) in enumerate(points):
+        next_x, next_y = points[(index + 1) % len(points)]
+        # The tangents are perpendicular to the radius
+        pen.curveTo(*[(CENTER + point_x, CENTER + point_y) for point_x, point_y in (
+            (x - y * control / radius, y + x * control / radius),
+            (next_x + next_y * control / radius, next_y - next_x * control / radius),
+            (next_x, next_y))])
+    pen.closePath()
+    return path
+
+
+def draw_blade(angle: float) -> pathops.Path:
+    path = pathops.Path()
+    pen = TransformPen(path.getPen(), Transform().translate(CENTER, CENTER).rotate(
+        angle).translate(-CENTER, -CENTER))
+    pen.moveTo(BLADE[-1][-1])
+    for curve in BLADE:
+        pen.curveTo(*curve)
+    pen.closePath()
+    return path
 
 
 def draw_coin(font: TTFont) -> None:
     """
-    Replace the glyph of the currency by a coin.
+    Replace the glyph of the currency by a coin with a propeller.
     """
+    propeller = pathops.Path()
+    for index in range(NUMBER_BLADES):
+        propeller = pathops.op(
+            propeller, draw_blade(angle=2 * math.pi * index / NUMBER_BLADES),
+            pathops.PathOp.UNION)
+    coin = pathops.op(
+        draw_disc(RADIUS_COIN), draw_disc(RADIUS_INSIDE), pathops.PathOp.DIFFERENCE)
+    coin = pathops.op(coin, propeller, pathops.PathOp.UNION)
+    coin = pathops.op(coin, draw_disc(RADIUS_HUB), pathops.PathOp.DIFFERENCE)
+
     height = font["OS/2"].sCapHeight
     radius = RATIO_DIAMETER * height / 2
-    center_x, center_y = radius + MARGIN, height / 2
-    glyph_name = font.getBestCmap()[ord(SYMBOL)]
+    scale = radius / RADIUS_COIN
     pen = TTGlyphPen(None)
+    coin.draw(TransformPen(
+        Cu2QuPen(pen, max_err=MAX_ERROR, reverse_direction=False),
+        # The vertical axis of the fonts goes up
+        (scale, 0, 0, -scale, radius + MARGIN - CENTER * scale, height / 2 + CENTER * scale)))
 
-    def get_circle_point(position: float, distance: float) -> tuple[int, int]:
-        angle = 2 * math.pi * position / NUMBER_CURVES
-        return (
-            round(center_x + distance * math.sin(angle)),
-            round(center_y + distance * math.cos(angle)))
-
-    # The filled part is drawn clockwise, and the hole counterclockwise
-    pen.moveTo(get_circle_point(0, radius))
-    for index in range(NUMBER_CURVES):
-        pen.qCurveTo(
-            get_circle_point(index + 0.5, radius / math.cos(math.pi / NUMBER_CURVES)),
-            get_circle_point(index + 1, radius))
-    pen.closePath()
-
-    def convert_point(point: tuple[float, float]) -> tuple[int, int]:
-        return (
-            round(center_x + (point[0] - 50) * radius / 46),
-            round(center_y - (point[1] - 50) * radius / 46))
-
-    corners = [
-        [convert_point(point) for point in reversed(corner)]
-        for corner in reversed(get_rounded_corners())]
-    pen.moveTo(corners[0][0])
-    for index, (begin, control, end) in enumerate(corners):
-        if index > 0:
-            pen.lineTo(begin)
-        pen.qCurveTo(control, end)
-    pen.closePath()
-
+    glyph_name = font.getBestCmap()[ord(SYMBOL)]
     glyph = pen.glyph()
     font["glyf"][glyph_name] = glyph
     glyph.recalcBounds(font["glyf"])
-    font["hmtx"][glyph_name] = (round(2 * center_x), glyph.xMin)
+    font["hmtx"][glyph_name] = (round(2 * (radius + MARGIN)), glyph.xMin)
 
 
 def rename_font(font: TTFont) -> None:
