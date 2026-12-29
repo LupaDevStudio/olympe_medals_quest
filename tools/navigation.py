@@ -10,6 +10,7 @@ Module to know which menus are available, and what the user should do in each of
 
 from tools.constants import (
     CHARACTERS_DICT,
+    DIALOGS_DICT,
     SHARED_DATA,
     TEXT,
     UNKNOWN_VALUE
@@ -119,6 +120,15 @@ def must_choose_sport(GAME: Game) -> bool:
     The first recruits are looking for a second sport, so the story needs this choice.
     """
     return needs_research(GAME=GAME) and len(GAME.unlocked_sports) == 1
+
+
+def is_dialog_waiting_at_fight(GAME: Game) -> bool:
+    """
+    Check whether one of the next dialogs begins at the FIGHT, where the team still is.
+    """
+    return any(
+        DIALOGS_DICT[TEXT.language][dialog_id][0].get("background", "").startswith("fight_")
+        for dialog_id in GAME.notifications_list if dialog_id in DIALOGS_DICT[TEXT.language])
 
 
 def get_waiting_character(GAME: Game) -> str | None:

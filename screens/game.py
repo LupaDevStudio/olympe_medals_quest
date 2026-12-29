@@ -78,6 +78,7 @@ from tools.navigation import (
     get_waiting_character,
     get_waiting_character_name,
     is_character_known,
+    is_dialog_waiting_at_fight,
     must_choose_sport
 )
 from tools.olympe import (
@@ -365,9 +366,11 @@ class GameScreen(OlympeScreen):
         if self.GAME.year == 3 and self.GAME.trimester == 1 and \
                 len(self.GAME.notifications_list) == 2:
             self.set_back_image_path(PATH_BACKGROUNDS + "office.jpg")
-        # The team is at the FIGHT, once the first trip has been told
-        elif self.GAME.get_main_action() != "plan" and \
-                DIALOG_FIRST_TRIP not in self.GAME.notifications_list:
+        # The team is at the FIGHT once the first trip has been told, and until the dialogs following
+        # the last event
+        elif DIALOG_FIRST_TRIP not in self.GAME.notifications_list and (
+                self.GAME.get_main_action() != "plan" or
+                is_dialog_waiting_at_fight(GAME=self.GAME)):
             self.set_back_image_path(get_background_path(BACKGROUND_FIGHT))
 
     ### Content of the screen ###

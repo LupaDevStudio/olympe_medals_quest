@@ -266,6 +266,8 @@ class TestTexts(unittest.TestCase):
         for year, trimester, notifications, background in (
                 (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], fight),
                 (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], fight), (8, 4, [], None),
+                (4, 4, ["olympe_post_fight_gold", "olympe_medals_pavilion"], fight),
+                (4, 4, ["olympe_medals_pavilion"], None),
                 (9, 3, [], None)):
             with self.subTest(year=year, trimester=trimester, notifications=notifications):
                 game = prepare_game(year=year)
