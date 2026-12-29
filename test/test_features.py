@@ -108,6 +108,7 @@ from tools.goals import (
     begin_sponsors,
     check_goals,
     claim_rewards,
+    generate_goal,
     get_contracts_warnings,
     get_reward_text,
     get_goal_text,
@@ -1314,6 +1315,18 @@ class TestPlannings(unittest.TestCase):
         self.assertIn("basic_job", game.first_performers)
         self.assertIn(activity.id, game.first_performers)
         self.assertNotEqual(ACTIVITIES[athlete.current_planning[0]].category, "competition")
+
+    def test_goals_about_the_size_of_the_team(self):
+        # The first missions only ask for a small team
+        for level, number_athletes, target in (
+                (1, 1, 3), (1, 2, 3), (1, 3, 4), (1, 4, 5), (2, 4, 7), (2, 9, 10)):
+            with self.subTest(level=level, number_athletes=number_athletes):
+                game = prepare_game(number_athletes=1)
+                game.sports_complex.current_level = level
+                game.team = game.team * number_athletes
+                self.assertTrue(is_goal_available(GAME=game, type_goal="team_size"))
+                goal = generate_goal(GAME=game, type_goal="team_size", difficulty=2)
+                self.assertEqual(goal["target"], target)
 
     def test_goals_about_podiums_stay_possible(self):
         rd.seed(3)
