@@ -193,6 +193,8 @@ class IconOption(ButtonBehavior, RelativeLayout):
 
     font_ratio = NumericProperty(1)
     icon_source = StringProperty()
+    # Optional name below the icon
+    text = StringProperty()
     is_selected = BooleanProperty(False)
     release_function = ObjectProperty(lambda: 1 + 1)
 

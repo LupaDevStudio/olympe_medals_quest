@@ -255,6 +255,14 @@
         "voices": "Voices volume",
         "tutorial": "Tutorial",
         "no_tutorial": "The explanations will appear here as you progress in the game.",
+        "tutorial_categories": {
+            "planning": "Planning",
+            "athletes": "Athletes",
+            "sports": "Sports",
+            "fight": "FIGHT",
+            "money": "Money",
+            "facilities": "Facilities"
+        },
         "tutorial_on": "On",
         "tutorial_off": "Off",
         "see_tutorial": "Read the tutorial",
@@ -954,7 +962,7 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank H to rank S."
+            "text": "Each athlete does three activities per quarter, one per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank H to rank S."
         },
         "skills": {
             "title": "Reading the skills",
@@ -1751,7 +1759,7 @@
         "objectives": "Goals"
     },
     "guides": {
-        "planning_months": "A quarter lasts three months: one activity per month. I have already filled in her schedule, with training.",
+        "planning_months": "One activity per month: that's the whole art of planning! I have already filled in her quarter, with training.",
         "planning_budget": "Here is today's money, then the money at the end of the quarter. In between, there are the salaries. Alas.",
         "skills_flames": "A flame shows a talent: the athlete improves 1.25 times faster. With two flames, 1.5 times. I looked for mine. In vain.",
         "skills_performance": "At the FIGHT, the level in the sport counts for 60%, and the skills it requires for 40%. You have to train both!",

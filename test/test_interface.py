@@ -59,6 +59,7 @@ from screens.planification import PlanificationScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
+from screens.tutorial import CATEGORIES_TUTORIALS, TutorialScreen
 from test.test_features import LEARNING_RATES, prepare_game
 from tools.constants import (
     DIALOGS_DICT,
@@ -169,6 +170,19 @@ class TestTexts(unittest.TestCase):
 
         # The ranks do not use the colors of the skills
         self.assertTrue(set(COLORS.tier_ranks.values()).isdisjoint(COLORS.stats.values()))
+
+    def test_categories_of_the_tutorials(self):
+        list_ids = [
+            tutorial_id for _, tutorials in CATEGORIES_TUTORIALS.values() for tutorial_id in tutorials]
+        self.assertEqual(sorted(list_ids), sorted(TEXT.tutorial))
+        self.assertEqual(set(CATEGORIES_TUTORIALS), set(TEXT.settings["tutorial_categories"]))
+        for icon, _ in CATEGORIES_TUTORIALS.values():
+            self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
+        # The categories which are still unknown are hidden
+        with mock.patch("screens.tutorial.get_known_tutorials", return_value=["fatigue", "money"]):
+            self.assertEqual(
+                TutorialScreen.get_categories(mock.Mock()),
+                {"planning": ["fatigue"], "money": ["money"]})
 
     def test_achievements_screen(self):
         list_ids = [

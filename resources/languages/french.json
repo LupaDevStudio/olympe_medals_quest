@@ -254,6 +254,14 @@
         "sound_effects": "Volume des bruitages",
         "voices": "Volume des voix",
         "tutorial": "Tutoriel",
+        "tutorial_categories": {
+            "planning": "Planification",
+            "athletes": "Athlètes",
+            "sports": "Sports",
+            "fight": "FIGHT",
+            "money": "Argent",
+            "facilities": "Locaux"
+        },
         "tutorial_on": "Activé",
         "tutorial_off": "Désactivé",
         "see_tutorial": "Lire le tutoriel",
@@ -954,7 +962,7 @@
     "tutorial": {
         "planning": {
             "title": "Planifier les activités",
-            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang H au rang S."
+            "text": "Chaque athlète pratique trois activités par trimestre, une par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang H au rang S."
         },
         "skills": {
             "title": "Lire les compétences",
@@ -1751,7 +1759,7 @@
         "objectives": "Objectifs"
     },
     "guides": {
-        "planning_months": "Un trimestre dure trois mois : une activité par mois. J'ai déjà rempli son planning, avec de l'entraînement.",
+        "planning_months": "Une activité par mois : c'est tout l'art de la planification ! J'ai déjà rempli son trimestre, avec de l'entraînement.",
         "planning_budget": "Ici, l'argent d'aujourd'hui, puis celui de la fin du trimestre. Entre les deux, il y a les salaires. Hélas.",
         "skills_flames": "Une flamme signale un talent : l'athlète progresse 1,25 fois plus vite. Avec deux flammes, 1,5 fois. Moi, j'ai cherché la mienne. En vain.",
         "skills_performance": "Au FIGHT, le niveau dans le sport compte pour 60 %, et les compétences qu'il demande pour 40 %. Il faut entraîner les deux !",
