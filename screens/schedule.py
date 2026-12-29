@@ -55,7 +55,7 @@ from tools.plannings import (
 #################
 
 # Height of the popup to choose an activity
-PLANNING_POPUP_HEIGHT = 540
+PLANNING_POPUP_HEIGHT = 600
 
 #################
 ### Functions ###
