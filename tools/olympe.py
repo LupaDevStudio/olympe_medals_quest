@@ -1256,7 +1256,7 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
         elif key == "without_cheating":
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":
-            is_satisfied = not GAME.has_been_bankrupt
+            is_satisfied = (not GAME.has_been_bankrupt) == value
         elif key == "before_ending":
             is_satisfied = (GAME.ending == "") == value
         elif key == "performed_activities":

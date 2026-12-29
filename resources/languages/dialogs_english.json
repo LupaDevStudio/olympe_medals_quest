@@ -5327,6 +5327,72 @@
             "background": "sports_complex"
         }
     ],
+    "hector_no_athletes_again": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "PHIL! AGAIN?!",
+            "background": "sports_complex",
+            "shake": "strong",
+            "music": "panic",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "I can explain everything...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Explain what?! The changing rooms are empty, the lockers are empty, and so is my patience! Losing your whole team once is an accident! Doing it again is a method!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(For once, he's not wrong. That's what worries me the most.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "No need to scream. The whole harbour already knows.",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "I've just left the bank. We don't owe anyone anything anymore, and here are 20,000 elys to start again. As the false ceiling is empty, I had to lift the floor.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Thank you, Narcisse! I promise you that...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Don't promise, Phil. Count. The salaries on one side, the income on the other. A six-year-old can do it. I dare hope that a potter can try.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "And recruit quickly, before I have to run myself!",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(I'm going to recruit very, very quickly.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_no_athletes_early": [
         {
             "character": "hector",

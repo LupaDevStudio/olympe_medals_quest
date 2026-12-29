@@ -5327,6 +5327,72 @@
             "background": "sports_complex"
         }
     ],
+    "hector_no_athletes_again": [
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "PHIL ! ENCORE ?!",
+            "background": "sports_complex",
+            "shake": "strong",
+            "music": "panic",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Je peux tout expliquer...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Expliquer quoi ?! Les vestiaires sont vides, les casiers sont vides, et ma patience aussi ! Perdre toute son équipe une fois, c'est un accident ! Recommencer, c'est une méthode !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Pour une fois, il n'a pas tort. C'est ce qui m'inquiète le plus.)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Inutile de hurler. Tout le port est déjà au courant.",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Je sors de la banque. Nous ne devons plus rien à personne, et voici 20 000 elys pour repartir. Le faux plafond étant vide, j'ai dû soulever le plancher.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Merci, Narcisse ! Je vous promets que...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Ne promets pas, Phil. Compte. Les salaires d'un côté, les recettes de l'autre. Un enfant de six ans y arrive. J'ose espérer qu'un potier peut essayer.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "hector",
+            "expression": "angry",
+            "text": "Et recrute vite, avant que je ne sois obligé de courir moi-même !",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Je vais recruter très, très vite.)",
+            "background": "sports_complex"
+        }
+    ],
     "hector_no_athletes_early": [
         {
             "character": "hector",

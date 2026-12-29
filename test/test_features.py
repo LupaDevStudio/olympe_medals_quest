@@ -1123,6 +1123,18 @@ class TestStory(unittest.TestCase):
         self.assertNotIn("hector_no_athletes_early", game.notifications_list)
         self.assertIn("hector_no_athletes", game.notifications_list)
 
+        # The scene is shorter all the next times, with the same help
+        for dialog_id in ("hector_no_athletes", *["hector_no_athletes_again"] * 2):
+            game.team, game.recrutable_athletes, game.money = [], [], -25000
+            update_notifications(GAME=game)
+            self.assertEqual([
+                notification for notification in game.notifications_list
+                if "no_athletes" in notification], [dialog_id])
+            finish_dialog(GAME=game, dialog_code=dialog_id)
+            self.assertEqual(game.money, 20000)
+            self.assertEqual(len(game.recrutable_athletes), 3)
+            self.assertTrue(game.has_been_bankrupt)
+
     def test_registration_to_the_first_fight(self):
         game = prepare_game(year=4)
         game.trimester = 3
