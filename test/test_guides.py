@@ -8,6 +8,7 @@ Check the guides of the first trimesters.
 
 ### Python imports ###
 
+import copy
 import os
 import re
 import unittest
@@ -24,7 +25,7 @@ from lupa_libraries.guide.guide_overlay import (
 )
 from test.test_features import prepare_game
 from tools.basic_tools import load_json_file
-from tools.data_structures import EVENTS_DICT, SPORTS
+from tools.data_structures import EVENTS_DICT, SPORTS, Game, UserData
 from tools.guides import (
     FIRST_MEETING,
     MENU_GUIDES,
@@ -61,13 +62,13 @@ class TestGuides(unittest.TestCase):
     def test_only_the_first_meeting_is_explained(self):
         game = self.prepare_guide(date=(3, 1), dialog="introduction")
         game.notifications_list = [FIRST_MEETING, "hector_sports_activities"]
-        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "talk")
+        self.assertEqual(get_current_guide(GAME=game), "talk")
         game.notifications_list = ["hector_sports_activities"]
-        self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+        self.assertIsNone(get_current_guide(GAME=game))
         # The planning is explained after the last dialog
         game.notifications_list = []
         game.seen_dialogs.append("hector_sports_activities")
-        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "training")
+        self.assertEqual(get_current_guide(GAME=game), "training")
 
     def test_popup_replaced_by_a_guide(self):
         date = MENU_GUIDES["templates"]["date"]
@@ -77,9 +78,36 @@ class TestGuides(unittest.TestCase):
                 ("templates", date[1] + 1, [], False),
                 ("templates", date[1] + 1, ["templates"], True),
                 ("recruit", date[1], ["recruit"], False)):
-            game.trimester = trimester
-            self.assertEqual(is_tutorial_replaced(
-                GAME=game, tutorial_id=tutorial_id, finished_guides=finished_guides), is_replaced)
+            game.trimester, game.finished_guides = trimester, finished_guides
+            self.assertEqual(
+                is_tutorial_replaced(GAME=game, tutorial_id=tutorial_id), is_replaced)
+
+    def test_guides_of_each_game(self):
+        date, dialog = PLANNING_GUIDES["skills"]["date"], PLANNING_GUIDES["skills"]["dialog"]
+        first_game = self.prepare_guide(date=date, dialog=dialog)
+        manager = GuideManager()
+        manager.GAME, manager.guide_id = first_game, "skills"
+        with mock.patch("lupa_libraries.guide.guide_manager.USER_DATA"):
+            manager.finish_guide(guide_id="skills")
+        first_game = Game(copy.deepcopy(first_game.export_dict()))
+        self.assertIsNone(get_current_guide(GAME=first_game))
+        # The guides are displayed again in another game
+        self.assertEqual(
+            get_current_guide(GAME=self.prepare_guide(date=date, dialog=dialog)), "skills")
+
+        # The games already started with an old version do not display them again
+        old_game = first_game.export_dict()
+        del old_game["finished_guides"]
+        data = {
+            "settings": {}, "tutorial": {"guides": ["talk", "skills"]}, "game_1": old_game,
+            "game_2": {**old_game, "finished_guides": []}}
+        with mock.patch("tools.data_structures.load_json_file", return_value=data), \
+                mock.patch.object(UserData, "save_changes"):
+            user_data = UserData()
+        self.assertEqual(user_data.game_1.finished_guides, ["talk", "skills"])
+        self.assertEqual(user_data.game_2.finished_guides, [])
+        user_data.start_new_game(difficulty="medium")
+        self.assertEqual(user_data.game_3.finished_guides, [])
 
     def test_dates_of_the_dialogs(self):
         self.assertIn(FIRST_MEETING, EVENTS_DICT["story"])
@@ -91,14 +119,16 @@ class TestGuides(unittest.TestCase):
         for guide_id, guide in PLANNING_GUIDES.items():
             with self.subTest(guide_id=guide_id):
                 game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
-                self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
-                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[guide_id]))
+                self.assertEqual(get_current_guide(GAME=game), guide_id)
+                game.finished_guides = [guide_id]
+                self.assertIsNone(get_current_guide(GAME=game))
+                game.finished_guides = []
                 # The characters come first, and an athlete who is hurt cannot follow the guide
                 game.notifications_list = ["hector_fatigue"]
-                self.assertNotEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+                self.assertNotEqual(get_current_guide(GAME=game), guide_id)
                 game.notifications_list = []
                 game.hurt_athlete(game.team[0], "injury")
-                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+                self.assertIsNone(get_current_guide(GAME=game))
 
     def test_instructions_of_the_plannings(self):
         athlete = prepare_game(number_athletes=1).team[0]
@@ -125,11 +155,11 @@ class TestGuides(unittest.TestCase):
     def test_menus(self):
         for guide_id, guide in MENU_GUIDES.items():
             game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
-            self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+            self.assertEqual(get_current_guide(GAME=game), guide_id)
             # The new menus are shown before the next conversation
             game.notifications_list = ["ariane_reputation"]
             self.assertEqual(
-                get_current_guide(GAME=game, finished_guides=[]),
+                get_current_guide(GAME=game),
                 guide_id if "menu" in guide else None)
 
     def test_messages_of_all_the_steps(self):
@@ -254,10 +284,11 @@ class TestExplanation(unittest.TestCase):
     def test_sponsors_explained_after_the_purchase(self):
         game = prepare_game(number_athletes=1)
         game.notifications_list = ["ariane_reputation"]
-        self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+        self.assertIsNone(get_current_guide(GAME=game))
         game.pending_guides = ["sponsors"]
-        self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), "sponsors")
-        self.assertIsNone(get_current_guide(GAME=game, finished_guides=["sponsors"]))
+        self.assertEqual(get_current_guide(GAME=game), "sponsors")
+        game.finished_guides = ["sponsors"]
+        self.assertIsNone(get_current_guide(GAME=game))
 
         manager = GuideManager()
         manager.guide_id = "sponsors"

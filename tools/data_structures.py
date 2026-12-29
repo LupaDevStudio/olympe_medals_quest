@@ -2030,6 +2030,8 @@ class Game():
     competition_results: list[dict]
     # Codes of the tutorials waiting to be displayed
     pending_tutorials: list[str]
+    # Guides already followed during this game
+    finished_guides: list[str]
     # Guides which do not depend on the date of a dialog
     pending_guides: list[str]
     # Details of each notification, for example the athlete concerned
@@ -2184,6 +2186,7 @@ class Game():
             if event["code"] not in OLD_REPORT_CODES]
         self.competition_results = dict_to_load.get("competition_results", [])
         self.pending_tutorials = dict_to_load.get("pending_tutorials", [])
+        self.finished_guides = dict_to_load.get("finished_guides", [])
         self.pending_guides = dict_to_load.get("pending_guides", [])
         self.notifications_data = dict_to_load.get("notifications_data", {})
         self.dialogs_dates = dict_to_load.get("dialogs_dates", {})
@@ -3172,6 +3175,7 @@ class Game():
             "trimester_report": self.trimester_report,
             "competition_results": self.competition_results,
             "pending_tutorials": self.pending_tutorials,
+            "finished_guides": self.finished_guides,
             "pending_guides": self.pending_guides,
             "notifications_data": self.notifications_data,
             "dialogs_dates": self.dialogs_dates,
@@ -3203,7 +3207,11 @@ class UserData():
         data = load_json_file(PATH_USER_DATA)
         # The volume of the voices does not exist in the old saves
         self.settings = {"voice_volume": 0.5, **data["settings"]}
-        self.tutorial = data.get("tutorial", {})
+        # The guides were only displayed once for all the games in the old saves
+        old_guides = data.get("tutorial", {}).get("guides", [])
+        for id_game in ("game_1", "game_2", "game_3"):
+            if data.get(id_game) is not None:
+                data[id_game].setdefault("finished_guides", list(old_guides))
         self.seen_dialogs = data.get("seen_dialogs", [])
         self.achievements = data.get("achievements", [])
         # Achievements whose notification has not been displayed yet
@@ -3287,7 +3295,6 @@ class UserData():
         # Create the dictionary of data
         data = {
             "settings": self.settings,
-            "tutorial": self.tutorial,
             "game_1": self.game_1.export_dict() if self.game_1 is not None else None,
             "game_2": self.game_2.export_dict() if self.game_2 is not None else None,
             "game_3": self.game_3.export_dict() if self.game_3 is not None else None,

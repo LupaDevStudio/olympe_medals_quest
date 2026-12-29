@@ -160,18 +160,13 @@ class GuideManager:
         if GAME is not self.GAME:
             self.explained_messages = set()
         self.GAME = GAME
-        self.guide_id = get_current_guide(
-            GAME=GAME, finished_guides=self.finished_guides) if GAME is not None else None
+        self.guide_id = get_current_guide(GAME=GAME) if GAME is not None else None
         if previous_guide_id in STATE_GUIDES and previous_guide_id != self.guide_id:
             self.finish_guide(guide_id=previous_guide_id)
 
-    @property
-    def finished_guides(self) -> list[str]:
-        return USER_DATA.tutorial.setdefault("guides", [])
-
     def finish_guide(self, guide_id: str) -> None:
-        if guide_id not in self.finished_guides:
-            self.finished_guides.append(guide_id)
+        if guide_id not in self.GAME.finished_guides:
+            self.GAME.finished_guides.append(guide_id)
             USER_DATA.save_changes()
         self.guide_id = None
 

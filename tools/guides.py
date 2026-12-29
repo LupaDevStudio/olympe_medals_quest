@@ -91,7 +91,7 @@ def is_planning_ready(guide_id: str, athlete: Athlete) -> bool:
         any(list_matches)
 
 
-def is_tutorial_replaced(GAME: Game, tutorial_id: str, finished_guides: list[str]) -> bool:
+def is_tutorial_replaced(GAME: Game, tutorial_id: str) -> bool:
     """
     Check whether the popup of a tutorial is replaced by a guide.
 
@@ -101,8 +101,6 @@ def is_tutorial_replaced(GAME: Game, tutorial_id: str, finished_guides: list[str
         Current game.
     tutorial_id : str
         Id of the tutorial.
-    finished_guides : list[str]
-        Ids of the guides that the user has already followed.
 
     Returns
     -------
@@ -110,20 +108,18 @@ def is_tutorial_replaced(GAME: Game, tutorial_id: str, finished_guides: list[str
         False if the guide will never be displayed, since its dialog has been seen too late.
     """
     return tutorial_id in TUTORIALS_WITH_GUIDE and (
-        tutorial_id in finished_guides or
+        tutorial_id in GAME.finished_guides or
         MENU_GUIDES[tutorial_id]["date"] == (GAME.year, GAME.trimester))
 
 
-def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
+def get_current_guide(GAME: Game) -> str | None:
     """
-    Find the guide to display, according to the state of the game.
+    Find the guide to display, according to the state of the game. Each game has its own guides.
 
     Parameters
     ----------
     GAME : Game
         Current game.
-    finished_guides : list[str]
-        Ids of the guides that the user has already followed, even during another game.
 
     Returns
     -------
@@ -160,4 +156,4 @@ def get_current_guide(GAME: Game, finished_guides: list[str]) -> str | None:
         candidates += GAME.pending_guides
 
     return next(
-        (guide_id for guide_id in candidates if guide_id not in finished_guides), None)
+        (guide_id for guide_id in candidates if guide_id not in GAME.finished_guides), None)
