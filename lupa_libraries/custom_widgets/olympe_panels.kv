@@ -80,6 +80,14 @@
             size_hint: (None, None)
             size: (46*root.font_ratio, 46*root.font_ratio) if root.portrait_mode else (28*root.font_ratio, 28*root.font_ratio)
             opacity: 1 if root.image_source != "" else 0
+            color: COLORS.dark_blue if root.is_hidden else COLORS.white
+            canvas.before:
+                Color:
+                    rgba: COLORS.gray_disable if root.is_hidden else COLORS.transparent
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [RADIUS_PORTRAIT*root.font_ratio]
 
     BoxLayout:
         id: texts

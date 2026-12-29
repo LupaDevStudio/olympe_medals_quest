@@ -70,10 +70,10 @@ from tools.memory import (
 )
 from tools.navigation import (
     NAVIGATION_ICONS,
-    get_character_name,
     get_navigation_menus,
     get_tab_badges,
     get_waiting_character,
+    get_waiting_character_name,
     is_menu_unlocked
 )
 from tools.olympe import add_immediate_notifications
@@ -374,13 +374,12 @@ class OlympeScreen(ImprovedScreen):
         bool
             Whether a character is waiting, so the current action must be cancelled.
         """
-        character_id = get_waiting_character(GAME=self.GAME)
-        if character_id is None:
+        if get_waiting_character(GAME=self.GAME) is None:
             return False
         self.create_message_popup(
             title=TEXT.popup["waiting_character"]["title"],
             text=TEXT.popup["waiting_character"]["text"].replace(
-                "@", get_character_name(character_id=character_id)),
+                "@", get_waiting_character_name(GAME=self.GAME)),
             confirm_function=partial(self.go_to_next_screen, screen_name="game"))
         return True
 

@@ -121,6 +121,7 @@ from tools.navigation import (
     get_navigation_menus,
     get_tab_badges,
     get_waiting_character,
+    get_waiting_character_name,
     is_menu_unlocked,
     must_choose_sport,
     get_tasks
@@ -2280,6 +2281,19 @@ class TestNavigation(unittest.TestCase):
         finish_dialog(GAME=game, dialog_code="hector_hesperia")
         self.assertIn("midas", game.unlocked_characters)
         self.assertEqual(game.allies, allies)
+
+    def test_new_characters_are_not_revealed(self):
+        game = prepare_game(number_athletes=1, year=5)
+        game.unlocked_characters, game.seen_dialogs = ["hector"], []
+        for dialog_id in ("ariane_interviews", "diana_hospital", "icarus_lawyer"):
+            with self.subTest(dialog_id=dialog_id):
+                game.notifications_list = [dialog_id]
+                self.assertEqual(get_waiting_character_name(GAME=game), "???")
+                finish_dialog(GAME=game, dialog_code=dialog_id)
+                game.notifications_list = [dialog_id]
+                self.assertNotEqual(get_waiting_character_name(GAME=game), "???")
+        game.notifications_list = ["hector_fire"]
+        self.assertEqual(get_waiting_character_name(GAME=game), "Hector")
 
     def test_characters_before_the_planning(self):
         # The first time that the money is missing, Hector explains what to do

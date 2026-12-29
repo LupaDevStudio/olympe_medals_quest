@@ -11,7 +11,8 @@ Module to know which menus are available, and what the user should do in each of
 from tools.constants import (
     CHARACTERS_DICT,
     SHARED_DATA,
-    TEXT
+    TEXT,
+    UNKNOWN_VALUE
 )
 from tools.data_structures import (
     ACTIVITIES,
@@ -169,6 +170,36 @@ def get_navigation_menus(GAME: Game) -> dict[str, int]:
 
 def get_character_name(character_id: str) -> str:
     return CHARACTERS_DICT[TEXT.language][character_id]["name"]
+
+
+def is_character_known(GAME: Game, character_id: str) -> bool:
+    """
+    Check that the user has already met a character, to avoid revealing who is arriving.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    character_id : str
+        Id of the character.
+
+    Returns
+    -------
+    bool
+        Whether the character has been introduced, or has already led a dialog.
+    """
+    return character_id in GAME.unlocked_characters or any(
+        dialog_id.split("_")[0] == character_id for dialog_id in GAME.seen_dialogs)
+
+
+def get_waiting_character_name(GAME: Game) -> str:
+    """
+    Get the name of the character who is waiting, hidden before the first meeting.
+    """
+    character_id = get_waiting_character(GAME=GAME)
+    if not is_character_known(GAME=GAME, character_id=character_id):
+        return UNKNOWN_VALUE
+    return get_character_name(character_id=character_id)
 
 
 def get_tasks(GAME: Game) -> list[dict]:

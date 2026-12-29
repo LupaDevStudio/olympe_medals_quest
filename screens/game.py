@@ -74,9 +74,10 @@ from tools.graphics import (
 )
 from tools.guides import EXPLANATIONS, POPUP_TUTORIALS
 from tools.navigation import (
-    get_character_name,
     get_tasks,
     get_waiting_character,
+    get_waiting_character_name,
+    is_character_known,
     must_choose_sport
 )
 from tools.olympe import (
@@ -185,7 +186,7 @@ class GameScreen(OlympeScreen):
         if self.GAME.notifications_list != []:
             self.next_step = "dialog"
             label = self.my_text["talk_to"].replace(
-                "@", get_character_name(character_id=self.get_dialog_character()))
+                "@", get_waiting_character_name(GAME=self.GAME))
         elif self.GAME.dilemma != {}:
             self.next_step = "dilemma"
             label = self.my_text["solve_dilemma"]
@@ -382,7 +383,8 @@ class GameScreen(OlympeScreen):
                 font_ratio=self.font_ratio,
                 image_source=PATH_CHARACTERS_IMAGES + character_id + "/neutral.png",
                 portrait_mode=True,
-                title=get_character_name(character_id=character_id),
+                is_hidden=not is_character_known(GAME=self.GAME, character_id=character_id),
+                title=get_waiting_character_name(GAME=self.GAME),
                 subtitle=self.my_text["talk_subtitle"] if number_dialogs == 1 else
                 self.my_text["talk_number"].replace("@", str(number_dialogs)),
                 accent_color=COLORS.gold,
