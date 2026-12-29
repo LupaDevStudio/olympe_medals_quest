@@ -17,6 +17,8 @@ test('the money is short', () => {
 
 test('the punctuation stays with the word', () => {
   expect(protectPunctuation('Quoi ? Rien !', 'french')).toBe('Quoi\u00A0? Rien\u00A0!');
+  expect(protectPunctuation('« Voici 3 000 ¤ »', 'french'))
+    .toBe('«\u00A0Voici 3\u00A0000\u00A0¤\u00A0»');
 });
 
 test('the texts are reduced to be entirely visible', () => {

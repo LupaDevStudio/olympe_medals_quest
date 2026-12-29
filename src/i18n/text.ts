@@ -62,11 +62,11 @@ export type GameTexts = Omit<
   guides: Dictionary;
 };
 
-/** Never put a line break before a double punctuation mark, or between an amount and its unit. */
+/** Never put a line break before a double punctuation mark, inside a number or before its unit. */
 export function protectPunctuation<T>(content: T, language: Language): T {
   if (typeof content === 'string') {
-    const pattern = language === 'french' ? /(«) | (?=[!?:;»%¤])/g : /() (?=¤)/g;
-    return content.replace(pattern, `$1${NO_BREAK_SPACE}`) as T;
+    const pattern = language === 'french' ? /(«) | (?=[!?:;»%¤])|(?<=\d) (?=\d{3}(?!\d))/g : /() (?=¤)/g;
+    return content.replace(pattern, (_, quote = '') => quote + NO_BREAK_SPACE) as T;
   }
   if (Array.isArray(content)) {
     return content.map(element => protectPunctuation(element, language)) as T;
