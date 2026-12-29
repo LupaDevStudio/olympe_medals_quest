@@ -21,6 +21,8 @@ from unittest import mock
 ### Local imports ###
 
 import test
+from lupa_libraries import OlympeScreen
+from screens.athlete import AthleteScreen
 from screens.planification import PlanificationScreen
 from tools.competitions import (
     estimate_competition,
@@ -2245,8 +2247,14 @@ class TestNavigation(unittest.TestCase):
                 self.assertEqual("money" in tasks, character_id is None)
                 self.assertEqual("tired" in tasks, character_id is None)
 
-                # The planning can be read from other menus, but not validated
+                # The planning cannot be changed from other menus, or validated
                 screen = mock.Mock(GAME=game)
+                screen.check_waiting_character = partial(
+                    OlympeScreen.check_waiting_character, screen)
+                AthleteScreen.go_to_schedule(screen)
+                self.assertEqual(screen.go_to_next_screen.called, character_id is None)
+                self.assertEqual(screen.create_message_popup.called, character_id is not None)
+                screen.create_message_popup.reset_mock()
                 screen.get_warnings.return_value = []
                 PlanificationScreen.ask_validate_planning(screen)
                 self.assertEqual(screen.validate_planning.called, character_id is None)

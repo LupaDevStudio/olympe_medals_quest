@@ -70,8 +70,10 @@ from tools.memory import (
 )
 from tools.navigation import (
     NAVIGATION_ICONS,
+    get_character_name,
     get_navigation_menus,
     get_tab_badges,
+    get_waiting_character,
     is_menu_unlocked
 )
 from tools.olympe import add_immediate_notifications
@@ -362,6 +364,25 @@ class OlympeScreen(ImprovedScreen):
             popup_size_hint=popup_size_hint
         )
         popup.open()
+
+    def check_waiting_character(self) -> bool:
+        """
+        Remind the user to listen to the characters before planning anything.
+
+        Returns
+        -------
+        bool
+            Whether a character is waiting, so the current action must be cancelled.
+        """
+        character_id = get_waiting_character(GAME=self.GAME)
+        if character_id is None:
+            return False
+        self.create_message_popup(
+            title=TEXT.popup["waiting_character"]["title"],
+            text=TEXT.popup["waiting_character"]["text"].replace(
+                "@", get_character_name(character_id=character_id)),
+            confirm_function=partial(self.go_to_next_screen, screen_name="game"))
+        return True
 
     def create_yes_no_popup(self, code: str | None = None, title: str | None = None, text: str | None = None, confirm_function = lambda: 1 + 1, cancel_function = lambda: 1 + 1):
         if code is not None:

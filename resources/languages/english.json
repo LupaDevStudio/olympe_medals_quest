@@ -1110,7 +1110,7 @@
         },
         "waiting_character": {
             "title": "Someone is waiting for you",
-            "text": "@ wants to see you. Go and talk to them before going to the next quarter."
+            "text": "@ wants to see you. Go and talk to them before dealing with the schedules."
         },
         "choose_sport": {
             "title": "Choose a sport",

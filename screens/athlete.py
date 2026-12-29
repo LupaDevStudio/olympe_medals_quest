@@ -273,6 +273,8 @@ class AthleteScreen(OlympeScreen):
             self.GAME.get_main_action() == "plan" and self.athlete in self.GAME.team
 
     def go_to_schedule(self) -> None:
+        if self.check_waiting_character():
+            return
         kwargs = {"athlete": self.athlete}
         self.go_to_next_screen(
             screen_name="schedule", current_dict_kwargs=kwargs, next_dict_kwargs=kwargs)
