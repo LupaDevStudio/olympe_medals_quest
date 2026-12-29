@@ -8,7 +8,7 @@
         "salary": "Salary: ",
         "recruit": "Recruit: ",
         "age": "Age: @ years",
-        "reputation": "Reputation: @",
+        "reputation": "Followers: @",
         "skills": "Skills",
         "medals": "Medals",
         "validate": "Validate",
@@ -18,7 +18,7 @@
         "level": "Level",
         "short_level": "Lvl.",
         "fatigue": "Fatigue",
-        "reputation_evolution": "Reputation: @ -> €",
+        "reputation_evolution": "Followers: @ -> €",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
         "unlocked": "Unlocked",
@@ -213,7 +213,7 @@
             "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salary",
-            "reputation": "Reputation"
+            "reputation": "Followers"
         },
         "available_in": "Unavailable"
     },
@@ -323,7 +323,7 @@
             "continental": "Continental",
             "world": "World"
         },
-        "reputation": "Reputation: +@ if victory, -€ off the podium",
+        "reputation": "Followers: +@ if victory, -€ off the podium",
         "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",
@@ -1001,7 +1001,7 @@
         },
         "reputation": {
             "title": "Reputation",
-            "text": "Interviews, competition victories and medals increase an athlete's reputation. It slowly decreases over time and after a defeat.\n\nA good reputation attracts generous sponsors, but it also raises the salary they ask for!"
+            "text": "An athlete's reputation is measured by their number of followers. Interviews, competition victories and medals increase it. It slowly decreases over time and after a defeat.\n\nA good reputation attracts generous sponsors, but it also raises the salary they ask for!"
         },
         "salary": {
             "title": "Salaries and ageing",
@@ -1137,7 +1137,7 @@
     },
     "report": {
         "fight_rewards": "Medals won at the FIGHT: [NUMBER]. Rewards: $[MONEY]!",
-        "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
+        "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] followers.",
         "competitions_money": "Your athletes have won a total of $[MONEY] in competitions!",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
@@ -1317,7 +1317,7 @@
         },
         "reputation": {
             "name": "Superstar",
-            "description": "Bring an athlete to the height of their fame."
+            "description": "Have an athlete followed by 900 k people."
         },
         "rank_s": {
             "name": "Rank S",
@@ -1352,7 +1352,7 @@
     "traits": {
         "party_animal": {
             "name": "Party animal",
-            "description": "Reputation +30%, but fatigue +15%"
+            "description": "Followers gained +30%, but fatigue +15%"
         },
         "perfectionist": {
             "name": "Perfectionist",
@@ -1380,11 +1380,11 @@
         },
         "modest": {
             "name": "Modest",
-            "description": "Salary -15%, but reputation -25%"
+            "description": "Salary -15%, but followers gained -25%"
         },
         "showman": {
             "name": "Flamboyant",
-            "description": "Reputation +25%, but very irregular performance"
+            "description": "Followers gained +25%, but very irregular performance"
         },
         "metronome": {
             "name": "Metronome",
@@ -1434,7 +1434,7 @@
             "text": "Have $@ in the coffers"
         },
         "reputation": {
-            "text": "Have an athlete with a reputation of @"
+            "text": "Have an athlete with @ followers"
         },
         "skill_rank": {
             "text": "Reach rank @ in a skill"
@@ -1561,7 +1561,7 @@
             "nothing": "no consequence",
             "money": "$@",
             "fatigue": "@% fatigue for each athlete",
-            "reputation": "@ reputation for each athlete",
+            "reputation": "@ followers for each athlete",
             "experience_bonus": "@% experience this quarter",
             "rivals_malus": "@% for the rivals at the FIGHT",
             "cheating": "dishonest action",
@@ -1569,7 +1569,7 @@
             "talent": "a prodigy with a double flame joins the team",
             "ill_athlete": "an athlete falls ill",
             "athlete_fatigue": "@% fatigue for the athlete",
-            "athlete_reputation": "@ reputation for the athlete",
+            "athlete_reputation": "@ followers for the athlete",
             "athlete_salary": "@% salary for the athlete",
             "athlete_leaves": "the athlete leaves the team"
         },
@@ -1758,12 +1758,12 @@
         "transfer_links": "A level 2 sport combines two level 1 sports. Follow the lines: both have to be unlocked first.",
         "transfer_category": "The transfer is here! The athlete keeps 60% of their level in the better of the two sports, and 20% of the other. I checked.",
         "official_sports_links": "At the very top, the official sports! We need the Hall of Champions, and the two sports linked just below. Can you imagine, Phil?",
-        "reputation_gain": "Here is the reputation! Interviews, victories and medals increase it. Time and defeats wear it down.",
-        "reputation_effects": "It attracts generous sponsors! But it also raises the salary they ask for...",
+        "reputation_gain": "Here are the followers, the athlete's reputation! Interviews, victories and medals bring some. Time and defeats drive some away.",
+        "reputation_effects": "They attract generous sponsors! But they also raise the salary they ask for...",
         "salary_raise": "The salary is renegotiated every year, depending on the level and the reputation. No one has ever renegotiated mine.",
         "salary_age": "After the age of 30, this potential drops every year, and the level in each sport with it. Prepare the next generation!",
         "competitions_category": "My competitions! They are here, every summer, except in the year of the FIGHT. Choose this category, just to see.",
-        "competitions_details": "Here you can see the chances of a podium, the athlete to beat and the reputation at stake. Only the podium is rewarded.",
+        "competitions_details": "Here you can see the chances of a podium, the athlete to beat and the followers at stake. Only the podium is rewarded.",
         "competitions_unique": "Only one of our athletes per competition, and it takes their whole quarter. Choose the best one. Or the least bad.",
         "illness_risk": "Keep an eye on the fatigue, Phil! The higher it gets, the more an athlete risks falling ill.",
         "illness_cure": "As soon as we have a hospital, convalescence will cure the sick faster. And it is as restful as time off!",

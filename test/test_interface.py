@@ -63,7 +63,11 @@ from tools.constants import (
 )
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
 from tools.graphics import COLORS, DIALOG_SIZES
-from tools.olympe import generate_athlete, get_activity_name_or_description
+from tools.olympe import (
+    generate_athlete,
+    get_activity_name_or_description,
+    get_reputation_label
+)
 from tools.path import (
     BACKGROUND_FIGHT,
     PATH_ICONS,
@@ -392,6 +396,20 @@ class TestTexts(unittest.TestCase):
                             self.assertNotIn("...", text)
         self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
         self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
+
+    def test_number_of_followers(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language, separator in (("french", ","), ("english", ".")):
+            TEXT.change_language(language)
+            for reputation, text in (
+                    (0, "0"), (0.4, "400"), (0.9999, "1 k"), (8.42, f"8{separator}4 k"), (84.3, "84 k"),
+                    (321.4, "321 k"), (999.8, "1 M"), (1000, "1 M"), (-5, "-5 k")):
+                with self.subTest(language=language, reputation=reputation):
+                    self.assertEqual(
+                        TEXT.format_followers(reputation).replace("\u00a0", " "), text)
+            # The small variations stay visible
+            self.assertIn(f"99{separator}2", get_reputation_label(99.2, 99.4))
+            self.assertNotIn(separator, get_reputation_label(99.2, 105))
 
     def test_sort_of_the_team_by_reputation(self):
         game = prepare_game()

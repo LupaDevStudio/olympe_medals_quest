@@ -1719,13 +1719,13 @@
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "Each athlete has a reputation with the public, and interviews help it grow. [NAME_ATHLETE] already got noticed at the FIGHT: I counted eleven articles, three of which spell the name correctly!",
+            "text": "An athlete's reputation is their number of followers, and interviews bring in new ones. [NAME_ATHLETE] already got noticed at the FIGHT: I counted eleven articles, three of which spell the name correctly!",
             "background": "sports_complex"
         },
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "The success of an interview depends on the athlete's charm, of course. And with a good enough reputation, we'll attract sponsors! Olympe advised me to discuss it with a certain Narcisse. Do you know him?",
+            "text": "The success of an interview depends on the athlete's charm, of course. And with enough followers, we'll attract sponsors! Olympe advised me to discuss it with a certain Narcisse. Do you know him?",
             "background": "sports_complex"
         },
         {
