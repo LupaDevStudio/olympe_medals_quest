@@ -1024,6 +1024,17 @@ class TestStory(unittest.TestCase):
         self.assertEqual(game.team[0].salary, 100000)
         self.assertEqual(game.team[1].salary, 150)
 
+    def test_hector_waits_for_the_debts(self):
+        for year, trimester, money, is_worried in (
+                (9, 1, -1, True), (9, 1, 0, False), (9, 1, 500, False), (8, 3, -1, False),
+                (8, 4, -1, True)):
+            with self.subTest(year=year, trimester=trimester, money=money):
+                game = prepare_game(year=year)
+                game.trimester, game.money = trimester, money
+                self.assertGreater(game.total_salaries, 500)
+                update_notifications(GAME=game)
+                self.assertEqual("hector_no_money" in game.notifications_list, is_worried)
+
     def test_no_random_event_during_the_competitions(self):
         for year in (12, 13):
             for trimester in (1, 2, 3, 4):

@@ -1257,7 +1257,7 @@
         },
         "no_money": {
             "name": "Le carton d'Hector",
-            "description": "Ne plus avoir de quoi payer les salaires."
+            "description": "Se retrouver avec les caisses dans le négatif."
         },
         "bad_potion": {
             "name": "Mauvais cocktail",

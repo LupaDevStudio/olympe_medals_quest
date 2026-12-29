@@ -1235,7 +1235,7 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
         elif key == "min_age":
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":
-            is_satisfied = (GAME.money < GAME.total_salaries) == value
+            is_satisfied = (GAME.money < 0) == value
         elif key == "first_fight_medals":
             medals = GAME.get_medals_from_edition(edition=1)
             is_satisfied = (medals[0].type_medal if medals != [] else None) in value

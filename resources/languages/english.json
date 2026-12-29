@@ -1257,7 +1257,7 @@
         },
         "no_money": {
             "name": "Hector's cardboard box",
-            "description": "No longer have enough money to pay the salaries."
+            "description": "End up with a negative balance."
         },
         "bad_potion": {
             "name": "Bad cocktail",

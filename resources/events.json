@@ -728,6 +728,7 @@
             "order": 3,
             "conditions": {
                 "lack_of_money": true,
+                "min_trimesters_before_fight": 1,
                 "min_number_athletes": 1
             },
             "effects": {
