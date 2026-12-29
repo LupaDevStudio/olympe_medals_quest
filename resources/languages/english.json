@@ -688,23 +688,23 @@
         },
         "strength_job": {
             "name": "Mover",
-            "description": "A job that requires showing off your muscles. Ideal for those who like lifting heavy things and earning a bit of money!\n\nAvailable from rank C in strength."
+            "description": "A job that requires showing off your muscles. Ideal for those who like lifting heavy things and earning a bit of money!\n\nAvailable from rank E in strength."
         },
         "speed_job": {
             "name": "Courier",
-            "description": "For lovers of speed and races against the clock. Run like the wind while filling your wallet.\n\nAvailable from rank C in speed."
+            "description": "For lovers of speed and races against the clock. Run like the wind while filling your wallet.\n\nAvailable from rank E in speed."
         },
         "technique_job": {
             "name": "Gardener",
-            "description": "If you excel in technique and have green fingers, this job is for you. Prune, plant, mow, and be rewarded for your budding talents as a landscape gardener!\n\nAvailable from rank C in technique."
+            "description": "If you excel in technique and have green fingers, this job is for you. Prune, plant, mow, and be rewarded for your budding talents as a landscape gardener!\n\nAvailable from rank E in technique."
         },
         "precision_job": {
             "name": "Ceramist",
-            "description": "Put your eagle eye and your precision to good use to create ceramic works of art. Each refined piece will bring you tangible rewards.\n\nAvailable from rank C in precision."
+            "description": "Put your eagle eye and your precision to good use to create ceramic works of art. Each refined piece will bring you tangible rewards.\n\nAvailable from rank E in precision."
         },
         "charm_job_1": {
             "name": "Host",
-            "description": "Put your charm to work by welcoming visitors with elegance and earn some money. An excellent starting point to shine in the world of glamour, with just the right amount of smiles and finesse.\n\nAvailable from rank C in charm."
+            "description": "Put your charm to work by welcoming visitors with elegance and earn some money. An excellent starting point to shine in the world of glamour, with just the right amount of smiles and finesse.\n\nAvailable from rank E in charm."
         },
         "charm_job_2": {
             "name": "Tour Guide",

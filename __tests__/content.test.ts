@@ -9,6 +9,7 @@ import { ACTIVITIES } from '../src/engine/activities';
 import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { getDilemmaDialog } from '../src/engine/dilemmas';
 import { EXPLANATIONS } from '../src/engine/guides';
+import { getRank } from '../src/engine/skills';
 import { DialogFrame, TEXT } from '../src/i18n/text';
 import { getBackground } from '../src/components/Background';
 import { getCharacterImage, splitThoughts } from '../src/screens/dialog/frames';
@@ -101,5 +102,18 @@ test('the sports and the activities have a name and an icon', () => {
   for (const { category } of Object.values(ACTIVITIES)) {
     expect(category in french.activity_categories).toBe(true);
     expect(ICONS[`categories/${category}`]).toBeDefined();
+  }
+});
+
+test('the descriptions of the jobs give the rank which is really required', () => {
+  const jobs = Object.values(ACTIVITIES).filter(
+    ({ category, condition }) => category === 'job' && condition !== null);
+  expect(jobs).toHaveLength(6);
+  for (const { id, condition } of jobs) {
+    const { rank } = getRank(condition!);
+    expect(french.activities[id as keyof typeof french.activities].description)
+      .toContain(`à partir du rang ${rank} en`);
+    expect(english.activities[id as keyof typeof english.activities].description)
+      .toContain(`from rank ${rank} in`);
   }
 });
