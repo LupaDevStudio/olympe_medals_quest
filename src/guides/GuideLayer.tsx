@@ -1,6 +1,6 @@
 /** Darken everything, except what the user has to use or to look at, with the message to read. */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { useOverlays } from '../app/overlays';
 import { useCurrentVisit } from '../app/router';
@@ -8,7 +8,7 @@ import { useUserData } from '../app/session';
 import { CHARACTERS } from '../assets/images';
 import { Label } from '../components/Label';
 import { TEXT } from '../i18n/text';
-import { COLORS, FONT_SIZES, RADIUS, useLayout } from '../theme';
+import { COLORS, FONT_SIZES, RADIUS, useFullSize, useLayout } from '../theme';
 import { enlarge, getDarkBoxes, getMessageTop } from './geometry';
 import { GUIDES, GuideStep } from './steps';
 import { Box, measureTarget } from './targets';
@@ -31,7 +31,7 @@ type Display = { step: GuideStep; holes: Box[] };
 
 /** The elements move when the screen is updated or scrolled, so they are measured regularly. */
 function useDisplay(margin: number): Display | null {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useFullSize();
   const [display, setDisplay] = useState<Display | null>(null);
   const content = useRef('');
   const update = useCallback(async () => {
@@ -87,7 +87,7 @@ function HoleBorder({ hole }: { hole: Box }) {
 
 function Message({ step, holes }: Display) {
   const { unit } = useLayout();
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useFullSize();
   const [messageHeight, setMessageHeight] = useState(0);
   const padding = PADDING * unit;
   const portraitSize = PORTRAIT_SIZE * unit;
@@ -126,7 +126,7 @@ function Message({ step, holes }: Display) {
 
 export function GuideLayer() {
   const { unit } = useLayout();
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useFullSize();
   const display = useDisplay(HOLE_MARGIN * unit);
   const start = useRef(0);
   const messageId = display?.step.messageId;

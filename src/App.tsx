@@ -13,6 +13,7 @@ import { loadEffects } from './audio/effects';
 import { MusicPlayer } from './audio/MusicPlayer';
 import { USER_DATA } from './engine/userData';
 import { GuideLayer } from './guides/GuideLayer';
+import { setRootView } from './guides/targets';
 import { TEXT } from './i18n/text';
 import { readSaves, writeSaves } from './storage/saves';
 import { COLORS, LayoutProvider } from './theme';
@@ -67,7 +68,7 @@ export function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" />
-      <View style={styles.container}>
+      <View ref={setRootView} collapsable={false} style={styles.container}>
         {isLoaded ? <MainApp /> : (
           <Image
             source={require('../resources/images/opening.jpg')} resizeMode="cover"

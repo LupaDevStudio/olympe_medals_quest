@@ -56,6 +56,7 @@ jest.mock('react-native-in-app-review', () => ({
 
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaProvider: ({ children }) => children,
+  useSafeAreaFrame: () => ({ x: 0, y: 0, width: 384, height: 797 }),
   useSafeAreaInsets: () => ({ top: 24, bottom: 16, left: 0, right: 0 }),
 }));
 

@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleProp, View, ViewStyle } from 'react-native'
 
 import { Overlay, OVERLAYS, useOverlays } from '../app/overlays';
 import { playEffect } from '../audio/effects';
-import { HostView } from '../guides/targets';
+import { HostView, measureInApp } from '../guides/targets';
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, LINES, RADIUS, useLayout, useUnit } from '../theme';
 import { Icon } from './Icon';
@@ -24,7 +24,7 @@ type ListProps<Id extends string> = {
   selectedId: Id;
   size: number;
   onSelect: (id: Id) => void;
-  /** Position of the button in the window. */
+  /** Position of the button in the application. */
   button: Position;
   overlay: Overlay;
 };
@@ -108,7 +108,10 @@ export function Select<Id extends string>({
   const name = options.find(option => option.id === selectedId)?.name ?? '';
   const open = () => {
     playEffect('click');
-    button.current?.measureInWindow((x, y, buttonWidth, buttonHeight) => {
+    if (button.current === null) {
+      return;
+    }
+    measureInApp(button.current, (x, y, buttonWidth, buttonHeight) => {
       list.current = OVERLAYS.open({
         isMenu: true,
         onBack: overlay => overlay.close(),

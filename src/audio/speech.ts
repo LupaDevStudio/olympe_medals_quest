@@ -104,6 +104,10 @@ export function getSyllables(text: string): Syllable[] {
 
 type Phrase = { start: number; end: number; mark: string };
 
+/** Whether a character is a letter or a digit, only the letters having two cases. */
+const isSpoken = (character: string) =>
+  character.toLowerCase() !== character.toUpperCase() || (character >= '0' && character <= '9');
+
 /** Parts of the text between two punctuation marks. */
 export function getPhrases(text: string): Phrase[] {
   const letters = [...text];
@@ -115,7 +119,7 @@ export function getPhrases(text: string): Phrase[] {
       return;
     }
     const end = isMark ? index : index + 1;
-    if (letters.slice(start, end).some(character => /[\p{L}\p{N}]/u.test(character))) {
+    if (letters.slice(start, end).some(character => isSpoken(character))) {
       // The last mark is the most expressive one, for example in "?!"
       const mark = letters.slice(end, end + 4).join('').trim().split(' ')[0];
       phrases.push({ start, end, mark: mark.includes('?') ? '?' : mark.slice(0, 1) });

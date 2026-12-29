@@ -1,7 +1,7 @@
 /** Size of the screen, and unit used by all the elements of the interface. */
 import React, { createContext, ReactNode, useContext, useMemo } from 'react';
-import { PixelRatio, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { PixelRatio } from 'react-native';
+import { useSafeAreaFrame, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /** Width of the screen, in units, on the phones. */
 const PHONE_WIDTH = 362;
@@ -29,7 +29,7 @@ function computeUnit(width: number, height: number): number {
 }
 
 export function LayoutProvider({ children }: { children: ReactNode }) {
-  const window = useWindowDimensions();
+  const window = useSafeAreaFrame();
   const { top, bottom, left, right } = useSafeAreaInsets();
   const layout = useMemo(() => {
     const width = window.width - left - right;
@@ -42,4 +42,11 @@ export function LayoutProvider({ children }: { children: ReactNode }) {
 }
 
 export const useLayout = () => useContext(LayoutContext);
+/** Size of the whole application, including the space below the system bars. */
+export function useFullSize(): { width: number; height: number } {
+  const { width, height, insets } = useLayout();
+  return {
+    width: width + insets.left + insets.right, height: height + insets.top + insets.bottom,
+  };
+}
 export const useUnit = () => useLayout().unit;
