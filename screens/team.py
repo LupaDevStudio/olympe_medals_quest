@@ -126,7 +126,8 @@ class TeamScreen(OlympeScreen):
                 TEXT.general["reputation"].replace("@", TEXT.format_followers(athlete.reputation)))
         else:
             list_information.append(
-                TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
+                TEXT.general["salary"] +
+                TEXT.add_currency(TEXT.format_short_money(athlete.salary)))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
         information = "  -  ".join(list_information)

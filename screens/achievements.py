@@ -139,7 +139,8 @@ def get_progress_text(achievement_id: str, value: float, target: float) -> str:
     if achievement_id in PERCENTAGE_ACHIEVEMENTS:
         return TEXT.achievements_menu["percentage"].replace("@", str(int(100 * value / target)))
     if achievement_id == "money":
-        return TEXT.format_short_money(value) + " / " + TEXT.format_short_money(target)
+        return TEXT.format_short_money(value) + " / " + \
+            TEXT.add_currency(TEXT.format_short_money(target))
     if achievement_id == "reputation":
         return TEXT.format_followers(value) + " / " + TEXT.format_followers(target)
     return f"{int(value)} / {int(target)}"

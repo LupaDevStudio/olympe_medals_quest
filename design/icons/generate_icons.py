@@ -301,9 +301,10 @@ ICONS: dict[str, list[tuple]] = {
 
     ### Information ###
 
+    # Coin of Elysia, also drawn in the fonts by design/fonts/generate_fonts.py
     "money": [
-        (MAIN, line("M31 40 V25 Q31 12 44 12 H68 Q82 12 82 26 V74 Q82 88 68 88 H44 Q31 88 31 75 "
-                    "V40", 13) + line("M11 41 H54 M11 59 H54", 10))
+        (MAIN, disc(50, 50, 46)),
+        (CUT, fill("M36 29 H64 V30 H38 V49.5 H59 V50.5 H38 V70 H64 V71 H36Z", 10))
     ],
     "flame": [
         (MAIN, fill("M51 4 C54 24 84 36 84 63 C84 83 69 97 50 97 C31 97 16 83 16 63 "

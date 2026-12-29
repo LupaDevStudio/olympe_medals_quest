@@ -426,7 +426,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Il n'y a pas de mais, Hector ! Voici 3 000 dollars, que j'ai réunis ces dernières semaines pour vous aider à démarrer sereinement et à payer décemment notre merveilleuse athlète ! Sur ce, je vous laisse, j'ai un pays à diriger !",
+            "text": "Il n'y a pas de mais, Hector ! Voici 3 000 elys, que j'ai réunis ces dernières semaines pour vous aider à démarrer sereinement et à payer décemment notre merveilleuse athlète ! Sur ce, je vous laisse, j'ai un pays à diriger !",
             "background": "sports_complex",
             "shake": "weak"
         },
@@ -709,7 +709,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Phil, j'ai une merveilleuse nouvelle ! J'ai débloqué 20 000 dollars pour que [NAME_ATHLETE] s'entraîne l'esprit tranquille jusqu'au FIGHT, où nous remporterons une belle médaille ! Et de nouveaux fonds, bien sûr !",
+            "text": "Phil, j'ai une merveilleuse nouvelle ! J'ai débloqué 20 000 elys pour que [NAME_ATHLETE] s'entraîne l'esprit tranquille jusqu'au FIGHT, où nous remporterons une belle médaille ! Et de nouveaux fonds, bien sûr !",
             "background": "sports_complex",
             "enters": true
         },
@@ -772,7 +772,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Phil, Hector ! C'est le grand départ ! J'en rêve depuis plus d'un an et demi, et je n'ai pas dormi depuis mardi ! Voici 10 000 dollars pour inscrire [NAME_ATHLETE], au cas où vous auriez encore vidé les caisses. Je compte sur vous !",
+            "text": "Phil, Hector ! C'est le grand départ ! J'en rêve depuis plus d'un an et demi, et je n'ai pas dormi depuis mardi ! Voici 10 000 elys pour inscrire [NAME_ATHLETE], au cas où vous auriez encore vidé les caisses. Je compte sur vous !",
             "background": "sports_complex",
             "shake": "weak_no_sound",
             "enters": true
@@ -1929,7 +1929,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Elles ont lieu chaque été, sauf l'année du FIGHT. L'inscription coûte bien moins cher, et les gains montent jusqu'à 60 000 dollars ! Tu devrais y inscrire [NAME_ATHLETE] ! Et si nous perdons, personne ne nous regardera. C'est merveilleux !",
+            "text": "Elles ont lieu chaque été, sauf l'année du FIGHT. L'inscription coûte bien moins cher, et les gains montent jusqu'à 60 000 elys ! Tu devrais y inscrire [NAME_ATHLETE] ! Et si nous perdons, personne ne nous regardera. C'est merveilleux !",
             "background": "sports_complex"
         }
     ],
@@ -3117,7 +3117,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Un don de 15 000 dollars d'Hesperia aux petites nations sportives. Il n'y en a qu'une. C'est nous.",
+            "text": "Un don de 15 000 elys d'Hesperia aux petites nations sportives. Il n'y en a qu'une. C'est nous.",
             "background": "office"
         },
         {
@@ -3547,7 +3547,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Tu as travaillé à chacun de tes anniversaires depuis ton arrivée. Avec les majorations et les intérêts de retard, cela fait 20 000 dollars. J'ai envoyé la facture au comité du FIGHT.",
+            "text": "Tu as travaillé à chacun de tes anniversaires depuis ton arrivée. Avec les majorations et les intérêts de retard, cela fait 20 000 elys. J'ai envoyé la facture au comité du FIGHT.",
             "background": "canteen_birthday"
         },
         {
@@ -4305,7 +4305,7 @@
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "Vingt mille dollars.",
+            "text": "Vingt mille elys.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -5305,7 +5305,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Et pour repartir, Narcisse nous confie 20 000 dollars, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
+            "text": "Et pour repartir, Narcisse nous confie 20 000 elys, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
             "background": "sports_complex"
         },
         {
@@ -5507,7 +5507,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Et pour repartir, Narcisse nous confie 20 000 dollars, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
+            "text": "Et pour repartir, Narcisse nous confie 20 000 elys, qu'il gardait « au cas où » dans un faux plafond ! Quelle prévoyance ! Il préfère que nous ne demandions pas d'où ils viennent. Bref, recrutez vite, et nous reviendrons en force !",
             "background": "sports_complex"
         },
         {
@@ -6049,13 +6049,13 @@
         {
             "character": "theresa",
             "expression": "happy",
-            "text": "Je suis un peu sourde, mon petit, c'est très pratique. Vous manquez d'argent ? Il fallait le dire ! Tenez, ma cagnotte. Il y a 15 000 dollars, dans la boîte à biscuits. Je les gardais pour la jeunesse qui transpire.",
+            "text": "Je suis un peu sourde, mon petit, c'est très pratique. Vous manquez d'argent ? Il fallait le dire ! Tenez, ma cagnotte. Il y a 15 000 elys, dans la boîte à biscuits. Je les gardais pour la jeunesse qui transpire.",
             "background": "canteen"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "15 000 dollars ?! Thérèse, c'est... Merci infiniment ! Vous êtes sûre ?",
+            "text": "15 000 elys ?! Thérèse, c'est... Merci infiniment ! Vous êtes sûre ?",
             "background": "canteen"
         },
         {

@@ -9,6 +9,7 @@ Check the texts and the tools of the interface.
 ### Python imports ###
 
 import itertools
+import re
 import unittest
 from functools import partial
 from pathlib import Path
@@ -63,6 +64,7 @@ from tools.constants import (
 )
 from tools.dilemmas import check_dilemma_conditions
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
+from tools.goals import get_goal_text
 from tools.graphics import COLORS, DIALOG_SIZES
 from tools.olympe import (
     generate_athlete,
@@ -73,6 +75,7 @@ from tools.path import (
     BACKGROUND_FIGHT,
     PATH_ICONS,
     PATH_TEXT_FONT,
+    PATH_TITLE_FONT,
     get_background_path
 )
 
@@ -416,6 +419,27 @@ class TestTexts(unittest.TestCase):
                             self.assertNotIn("...", text)
         self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
         self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
+
+    def test_symbol_of_the_money(self):
+        for language in ("french", "english"):
+            for name in (language, f"dialogs_{language}"):
+                content = (PATH_PROJECT / f"resources/languages/{name}.json").read_text(
+                    encoding="utf-8")
+                self.assertNotIn("$", content)
+                self.assertNotIn("dollar", content)
+                # The symbol is always after the amount
+                self.assertIsNone(re.search(r"¤[\d@€\[]", content))
+        self.assertEqual(TEXT.add_currency("9,4 k"), "9,4 k\u00a0¤")
+        self.assertIn("\u00a0¤", TEXT.objectives["advance"])
+        self.assertEqual(
+            get_goal_text({"type": "money", "target": 150000}),
+            "Avoir 150\u00a0000\u00a0¤ dans les caisses")
+        # The coin only exists in the fonts of the game
+        for path in (PATH_TEXT_FONT, PATH_TITLE_FONT):
+            coin = CoreLabel(font_name=path, font_size=50).get_extents("¤")
+            old_path = path.replace("ElysiaSans", "Oxanium")
+            self.assertNotEqual(
+                coin, CoreLabel(font_name=old_path, font_size=50).get_extents("¤"))
 
     def test_number_of_followers(self):
         self.addCleanup(TEXT.change_language, TEXT.language)

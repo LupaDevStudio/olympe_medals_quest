@@ -103,8 +103,8 @@ PATH_SPONSORS = PATH_RESOURCES + "sponsors.json"
 PATH_LANGUAGE = PATH_RESOURCES + "languages/"
 
 # Path for the fonts
-PATH_TEXT_FONT = PATH_FONTS + "Oxanium-Bold.ttf"
-PATH_TITLE_FONT = PATH_FONTS + "Oxanium-ExtraBold.ttf"
+PATH_TEXT_FONT = PATH_FONTS + "ElysiaSans-Bold.ttf"
+PATH_TITLE_FONT = PATH_FONTS + "ElysiaSans-ExtraBold.ttf"
 
 # Path for the credits
 PATH_LICENSES_FOLDER = "licenses/"

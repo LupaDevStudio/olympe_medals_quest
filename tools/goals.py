@@ -229,7 +229,7 @@ def generate_goal(
 
 def format_goal_value(type_goal: str, value: int) -> str:
     if type_goal == "money":
-        return TEXT.format_number(value)
+        return TEXT.add_currency(TEXT.format_number(value))
     if type_goal == "skill_rank":
         return convert_points_to_tier_rank(points=value)[0]
     if type_goal == "reputation":

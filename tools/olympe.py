@@ -311,7 +311,7 @@ def get_report_text(GAME: Game) -> str:
                 value = get_goal_text(goal=value)
             elif key == "RAISES":
                 value = "\n".join(
-                    f"  {name} : {format_money(previous)} -> {format_money(new)} $"
+                    f"  {name} : {format_money(previous)} -> {TEXT.add_currency(format_money(new))}"
                     for name, previous, new in value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)

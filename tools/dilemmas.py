@@ -222,8 +222,7 @@ def get_effects_text(GAME: Game, effects: dict) -> str:
             sign = "-"
         number = TEXT.format_followers(abs(value)) if effect_id in REPUTATION_EFFECTS else \
             TEXT.format_number(abs(value))
-        # The sign is always before the currency
-        list_effects.append(text.replace("$@", sign + "$" + number).replace("@", sign + number))
+        list_effects.append(text.replace("@", sign + number))
     if list_effects == []:
         list_effects = [TEXT.dilemmas["effects"]["nothing"]]
     return ", ".join(list_effects)

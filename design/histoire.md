@@ -32,7 +32,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 ## Acte I : une athlète, un hangar, une médaille (années 3 et 4)
 
 - Le « complexe sportif » est un vieux hangar rénové par Simon, avec un ballon dégonflé et un vélo hors d'usage. L'équipe compte une seule athlète.
-- Hector apprend à Phil à planifier les entraînements, puis panique : les caisses sont vides. Pour payer l'athlète, Olympe propose de l'envoyer travailler chez McDuck, puis débloque 20 000 $.
+- Hector apprend à Phil à planifier les entraînements, puis panique : les caisses sont vides. Pour payer l'athlète, Olympe propose de l'envoyer travailler chez McDuck, puis débloque 20 000 elys.
 - Épuisée, l'athlète s'endort au feu rouge. Phil découvre la fatigue et les congés.
 - **La traversée (année 4)** : l'équipe part pour le FIGHT à bord du « Majestueux », un bateau de pêche dont Simon a bouché la coque avec un vase de Phil. À l'arrivée, le stade est plus grand que leur île.
 - **L'inscription (année 4)** : au guichet 12, l'agent Argus ne trouve pas Elysia sur sa carte. L'île est cachée sous une tache de café.
@@ -65,7 +65,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 Midas et Daphnée tentent un mauvais coup à chaque rencontre, et l'équipe le retourne contre eux.
 
 - **Le formulaire (année 8, au FIGHT)** : tout en compliments, Daphnée propose de déposer l'inscription d'Elysia. Narcisse découvre qu'elle a inscrit l'équipe comme simples spectateurs, en places debout. Ces deux-là se connaissent, mais aucun n'explique comment, et Phil n'insiste pas.
-- **Le traité d'amitié (année 11)** : Olympe est prête à signer 212 pages qui prêtent tous ses athlètes à Hesperia. Narcisse fait signer à Daphnée une version corrigée : un don de 15 000 $. Cette fois, Phil insiste, et Narcisse raconte le mémoire de fin d'études que Daphnée a rendu sous son propre nom.
+- **Le traité d'amitié (année 11)** : Olympe est prête à signer 212 pages qui prêtent tous ses athlètes à Hesperia. Narcisse fait signer à Daphnée une version corrigée : un don de 15 000 elys. Cette fois, Phil insiste, et Narcisse raconte le mémoire de fin d'études que Daphnée a rendu sous son propre nom.
 - **Les fiches de Narcisse (année 12, au FIGHT)** : Narcisse reproche à Phil d'inscrire encore ses athlètes « à l'instinct ». Il a étudié tous les adversaires, jusqu'à leur petit déjeuner, et vend ses fiches. Celle d'Hector, la même dans tous les pays, tient en un mot : « Inoffensif ». Hector en est touché.
 - **L'inspecteur Dimas (année 14)** : un inspecteur à moustache interroge Phil sur ses entraînements. Narcisse l'interrompt et livre une « méthode secrète » : sauter à reculons en chantant, une casserole sur la tête. Il suffit ensuite de mélanger les lettres de « Dimas ».
 - **L'hôtel (année 16, au FIGHT)** : Hesperia a réservé à l'équipe un hôtel bruyant. Pour une fois alliés, Ariane et Narcisse ont annulé et trouvé une pension au bord du lac. Puis toute l'équipe d'Hesperia entre en piste avec des casseroles.
@@ -73,7 +73,7 @@ Midas et Daphnée tentent un mauvais coup à chaque rencontre, et l'équipe le r
 
 ## L'anniversaire de Phil (année 13)
 
-Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 $, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « le patient le plus patient que j'aie jamais eu ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
+Toute l'équipe chuchote et Phil croit à son licenciement. C'est une fête surprise organisée par Diane à la cantine, avec toute l'équipe : une étagère de Simon trop large pour la porte, les articles reliés d'Ariane, une plante verte d'Hector assez haute pour deux. Narcisse a fait ajouter au contrat de Phil des anniversaires chômés et payés, avec effet rétroactif : le comité du FIGHT verse 20 000 elys, que Phil met dans la caisse de l'équipe. Diane lui offre le bol raté dans lequel ils plantaient une bougie quand ils n'étaient que deux. Brisé par l'inondation, elle l'a recollé à la peinture dorée : « le patient le plus patient que j'aie jamais eu ». Thérèse garde une part de gâteau à Narcisse. La scène demande que la cantine soit ouverte.
 
 ## Les années de maturité (années 19 à 22)
 
@@ -109,7 +109,7 @@ Après la fin de l'histoire, si Elysia a gagné l'or dans **tous les sports**, O
 
 - **Les potions de Diane** : revigorantes, insipides ou toxiques pour toute l'équipe.
 - **Le banquet de Thérèse** : il motive les athlètes.
-- **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 $.
+- **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 elys.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
 - **Les décisions** : vingt-deux scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
 - **Icare, l'éternel stagiaire** : tous les trois ans (années 9, 12, 15, 18 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, charpentier et entraîneur. Il rate tout avec le sourire, et personne n'explique ses changements de métier. À la fin, il avoue à Phil qu'il a tout essayé, puis trouve sa voie : conseiller d'orientation.

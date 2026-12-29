@@ -229,7 +229,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                     button_text = TEXT.competition_inscriptions["select"]
                     price = PRICE_FIGHT_SELECTION[sport.category]
                     if price > 0 and not self.athlete_folded_dict[athlete.id][0]:
-                        button_text += f" ({format_money(price)} $)"
+                        button_text += f" ({TEXT.add_currency(format_money(price))})"
                     button_color = COLORS.blue_olympe
                     button_pressed_color = COLORS.blue_pressed_olympe
                 disable_button = not selection_information["can_select"]
