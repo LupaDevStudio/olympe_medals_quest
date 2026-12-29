@@ -75,6 +75,9 @@ from tools.olympe import (
     get_health_string,
     get_rewards_text
 )
+from tools.goals import (
+    get_contracts_warnings
+)
 from tools.fight import (
     PRICE_SCOUTING,
     can_scout,
@@ -497,9 +500,13 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         USER_DATA.save_changes()
         number_athletes = sum(
             len(list_ids) for list_ids in self.GAME.selected_athletes_summer.values())
+        # A contract may end just after the FIGHT
+        list_warnings = get_contracts_warnings(GAME=self.GAME)
         if number_athletes == 0:
+            my_text = TEXT.popup["no_inscription"]
             self.create_yes_no_popup(
-                code="no_inscription",
+                title=my_text["title"],
+                text="\n\n".join([my_text["text"]] + list_warnings),
                 confirm_function=self.launch_fight)
             return
         text = TEXT.competition_inscriptions["launch_text"].replace(
@@ -510,6 +517,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             for athlete_id in list_ids}
         if len(set_participants) < self.GAME.number_athletes:
             text += "\n\n" + TEXT.competition_inscriptions["supporters"]
+        text = "\n\n".join([text] + list_warnings)
         self.create_yes_no_popup(
             title=TEXT.competition_inscriptions["launch_title"],
             text=text,

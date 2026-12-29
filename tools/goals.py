@@ -580,6 +580,43 @@ def get_time_left_text(GAME: Game, contract: dict) -> str:
         "@", str(time_left))
 
 
+def get_contracts_warnings(GAME: Game, final_money: int | None = None) -> list[str]:
+    """
+    List the contracts which have to be fulfilled before the next trimester.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    final_money : int | None, optional (default is None)
+        Money expected at the end of the trimester, None if it cannot be known.
+
+    Returns
+    -------
+    list[str]
+        Penalty of each contract, and debt that they would cause.
+    """
+    my_text = TEXT.planification
+    list_contracts = [
+        contract for contract in GAME.contracts
+        if GAME.date + 1 >= contract["deadline"] and
+        get_goal_progress(GAME=GAME, goal=contract) < contract["target"]]
+    list_warnings = [
+        my_text["warning_contract"].replace(
+            "[SPONSOR]", SPONSORS_DICT[contract["sponsor"]]["name"]).replace(
+            "[GOAL]", get_goal_progress_text(GAME=GAME, goal=contract)).replace(
+            "[PENALTY]", TEXT.format_number(contract["penalty"]))
+        for contract in list_contracts]
+    if final_money is None:
+        return list_warnings
+    # A debt without the penalties is already announced
+    final_money_penalties = final_money - sum(contract["penalty"] for contract in list_contracts)
+    if final_money_penalties < 0 <= final_money:
+        list_warnings.append(my_text["warning_penalty_debt"].replace(
+            "@", TEXT.format_number(final_money_penalties)))
+    return list_warnings
+
+
 def begin_sponsors(GAME: Game) -> None:
     """
     Create the first offers, as soon as the room of the sponsors is extended.

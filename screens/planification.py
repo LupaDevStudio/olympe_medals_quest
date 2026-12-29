@@ -51,6 +51,9 @@ from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
     Athlete
 )
+from tools.goals import (
+    get_contracts_warnings
+)
 from tools.navigation import (
     must_choose_sport
 )
@@ -334,7 +337,14 @@ class PlanificationScreen(OlympeScreen):
         List the bad consequences of the plannings that the user may have missed.
         """
         my_text = TEXT.planification
+        # The money concerns the whole team, so it is displayed first
         list_warnings = []
+        final_money = self.GAME.money + self.GAME.get_trimester_gained_total_money()
+        if final_money < 0:
+            list_warnings.append(my_text["warning_debt"].replace(
+                "@", TEXT.format_number(final_money)))
+        list_warnings += get_contracts_warnings(GAME=self.GAME, final_money=final_money)
+
         for athlete in self.GAME.team:
             if athlete.is_hurt:
                 continue
@@ -351,11 +361,6 @@ class PlanificationScreen(OlympeScreen):
             elif "fatigue" in self.GAME.unlocked_modes and \
                     virtual_state["fatigue"] >= MIN_FATIGUE_TIRED_PORTRAIT:
                 list_warnings.append(my_text["warning_tired"].replace("@", athlete.full_name))
-
-        final_money = self.GAME.money + self.GAME.get_trimester_gained_total_money()
-        if final_money < 0:
-            list_warnings.append(my_text["warning_debt"].replace(
-                "@", TEXT.format_number(final_money)))
         return list_warnings
 
     def ask_validate_planning(self):

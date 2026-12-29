@@ -177,6 +177,8 @@
         "warning_tired": "@ : épuisé(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",
         "warning_debt": "Vous finirez le trimestre avec @ $.",
+        "warning_contract": "Contrat [SPONSOR] : dernier trimestre, objectif à [GOAL]. Pénalité en cas d'échec : [PENALTY] $",
+        "warning_penalty_debt": "Avec cette pénalité, vous seriez à @ $.",
         "warning_question": "Valider quand même ce trimestre ?",
         "locked": "Modifiable à partir du prochain trimestre."
     },

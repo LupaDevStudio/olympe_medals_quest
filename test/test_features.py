@@ -107,6 +107,7 @@ from tools.goals import (
     begin_sponsors,
     check_goals,
     claim_rewards,
+    get_contracts_warnings,
     get_reward_text,
     get_goal_text,
     get_goal_value,
@@ -1244,6 +1245,29 @@ class TestPlannings(unittest.TestCase):
                     # One podium for each athlete and each season at most
                     self.assertLessEqual(goal["target"], seasons * game.number_athletes)
                 self.assertLess(game.objectives[0]["target"], 9)
+
+    def test_warning_before_the_penalty_of_a_contract(self):
+        game = prepare_game()
+        contract = {
+            "type": "podiums", "target": 9, "baseline": 0, "done": False, "sponsor": "mcduck",
+            "bonus": 1000, "penalty": 25000, "advance": 20000, "deadline": game.date + 2}
+        game.contracts = [contract]
+        self.assertEqual(get_contracts_warnings(GAME=game, final_money=0), [])
+        contract["deadline"] = game.date + 1
+        for money, number_warnings in ((None, 1), (30000, 1), (10000, 2), (-5000, 1)):
+            with self.subTest(money=money):
+                list_warnings = get_contracts_warnings(GAME=game, final_money=money)
+                self.assertEqual(len(list_warnings), number_warnings)
+                self.assertIn(TEXT.format_number(25000), list_warnings[0])
+                self.assertNotIn("[", "".join(list_warnings))
+        # The contract really ends at this moment, unless it is fulfilled
+        money = game.money
+        game.trimester += 1
+        update_contracts(GAME=game)
+        self.assertEqual(game.money, money - 25000)
+        contract.update({"deadline": game.date + 1, "target": 0})
+        game.contracts = [contract]
+        self.assertEqual(get_contracts_warnings(GAME=game, final_money=0), [])
 
     def test_money_of_all_the_competitions(self):
         rd.seed(2)
