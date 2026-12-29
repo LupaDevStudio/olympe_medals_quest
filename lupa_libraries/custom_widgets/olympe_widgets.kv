@@ -1,7 +1,9 @@
 #:kivy 2.2.1
+#:set MONTH_WIDTH 44
 #:import fit_text lupa_libraries.custom_widgets._common.fit_text
 #:set CHARACTER_LINE_OFFSET_HORIZONTAL 5
 #:set CHARACTER_NAME_HEIGHT_HINT 0.3
+#:set SIZE_PORTRAIT_WITH_BADGE 0.92
 
 <CharacterButtonWithIcon>:
     # Background, the image is cut to the shape of the frame
@@ -32,7 +34,8 @@
             radius: [RADIUS_PORTRAIT*self.font_ratio]
         StencilPop
         Color:
-            rgba: self.line_color
+            # The white frame shows the portraits that can be pressed
+            rgba: self.line_color if self.can_be_pressed else COLORS.border
         Line:
             rounded_rectangle: (self.x, self.y, self.width, self.height, RADIUS_PORTRAIT*self.font_ratio)
             width: self.line_width * self.font_ratio
@@ -42,22 +45,24 @@
         id: image
         source: root.image_source
         pos_hint: {"center_x": 0.5, "y": 0}
-        size_hint: root.size_hint_character
+        # With this size, the badge on the corner does not hide anything
+        size_hint: root.size_hint_character if root.main_sport == "" else (None, SIZE_PORTRAIT_WITH_BADGE)
         width: root.width
-        # width: self.height
-        fit_mode: "cover"
+        fit_mode: "cover" if root.main_sport == "" else "contain"
 
     # Icon
     Image:
         id: icon
         source: root.icon_source
         color: root.icon_color
-        pos_hint: root.icon_position
+        # Below the badge if there is one
+        pos_hint: root.icon_position if root.main_sport == "" else {"right": 0.97, "y": 0.03}
         size_hint: (None, 0.3)
         width: self.height
         opacity: 1 if root.icon_mode else 0
 
 <OlympeCard>:
+    icon_width: 0.65*min(root.header_height, HEADER_HEIGHT)*root.font_ratio
 
     canvas.before:
         # Background
@@ -80,52 +85,12 @@
             points: [self.line_offset_vertical*self.font_ratio, self.height - self.header_height*self.font_ratio, self.width - self.line_offset_vertical*self.font_ratio, self.height - self.font_ratio * self.header_height]
             width: LARGE_LINE_WIDTH*root.font_ratio
 
-    CharacterButtonWithIcon:
-        id: character_image
-        image_source: root.image_source
-        pos_hint: {"x": 0.025}
-        size_hint: (None, None)
-        height: 0.8*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        width: self.height
-        opacity: 1 if root.image_mode else 0
-        icon_mode: root.has_icon_in_image
-        icon_source: root.icon_in_image_source
-        icon_position: root.icon_in_image_position
-        release_function: root.image_release_function
-        font_ratio: root.font_ratio
-        line_width: root.line_width
-
-    Image:
-        id: first_icon
-        source: root.first_icon_source
-        pos_hint: {"x": 0.025}
-        size_hint: (None, None)
-        height: 0.6*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        width: self.height
-        color: root.first_icon_color
-        opacity: 1 if root.first_icon_source else 0
-
-    SurroundedLabel:
-        text: root.left_label
-        font_ratio: root.font_ratio
-        size_hint: (0.4, None)
-        height: root.header_height*0.65*root.font_ratio
-        pos_hint: {"x": 0.025}
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        line_width: root.line_width
-        font_size: root.font_size
-        text_font_name: root.text_font_name
-        opacity: 1 if root.left_surrounded_label_mode else 0
-
     Label:
         id: label
         text: root.header_text
         font_size: root.font_ratio * root.font_size
         font_name: root.text_font_name
-        # pos_hint: {"x": 0.025} if not root.image_mode and not root.first_icon_mode else {"x": 0.025*2 + character_image.width/(root.width+1)} if not root.first_icon_mode else {"x": 0.025*2 + first_icon.width/(root.width+1)}
-        x: MARGIN*root.font_ratio if not root.image_mode and not root.first_icon_mode else 2*MARGIN*root.font_ratio + character_image.width if not root.first_icon_mode else 2*MARGIN*root.font_ratio + first_icon.width
+        x: MARGIN*root.font_ratio if not root.image_mode and not root.first_icon_mode else 2*MARGIN*root.font_ratio + (0.6 if root.first_icon_mode else 0.8)*root.header_height*root.font_ratio
         y: root.height - root.header_height//2*root.font_ratio - self.height//2
         shorten: False if not root.right_surrounded_label_mode else True
         size_hint: (None, None)
@@ -135,60 +100,97 @@
         valign: "middle"
         color: root.font_color
 
-    MoneyLayout:
-        id: money_frame
-        coins_count: root.money_amount
-        font_ratio: root.font_ratio
-        size_hint: (root.money_size_hint[0], None)
-        height: root.money_size_hint[1]*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        pos_hint: {"right": 0.95 - icon.width/(root.width+1)} if root.icon_mode else {"right": 0.95}
-        opacity: 1 if root.money_mode else 0
-        line_width: root.line_width
-        minus_mode: root.money_minus_mode
-        plus_mode: root.money_plus_mode
+### Optional parts of the header of a card, only created when they are displayed ###
 
-    PressedButton:
-        id: button
-        text: root.button_text
-        size_hint: (0.35, None)
-        font_ratio: root.font_ratio
-        height: 0.5*root.header_height*root.font_ratio
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        pos_hint: {"right": 0.95 - icon.width/(root.width+1)}
-        disable_button: root.button_disable_button and root.button_mode
-        release_function: root.button_release_function
-        opacity: 1 if root.button_mode else 0
-        background_color: root.button_color
-        pressed_color: root.button_pressed_color
+<HeaderPortrait>:
+    image_source: root.card.image_source
+    main_sport: root.card.main_sport
+    pos_hint: {"x": 0.025}
+    size_hint: (None, None)
+    height: 0.8*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    width: self.height
+    icon_mode: root.card.has_icon_in_image
+    icon_source: root.card.icon_in_image_source
+    icon_position: root.card.icon_in_image_position
+    release_function: root.card.image_release_function
+    font_ratio: root.card.font_ratio
+    line_width: root.card.line_width
 
-    SurroundedLabel:
-        text: root.right_label
-        font_ratio: root.font_ratio
-        size_hint: (0.3, None)
-        height: root.header_height * 0.65*root.font_ratio
-        x: root.width*0.95 - icon.width - self.width
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        line_width: root.line_width
-        font_size: FONTS_SIZES.label
-        text_font_name: root.text_font_name
-        opacity: 1 if root.right_surrounded_label_mode else 0
+<HeaderImage>:
+    source: root.card.first_icon_source
+    pos_hint: {"x": 0.025}
+    size_hint: (None, None)
+    height: 0.6*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    width: self.height
+    color: root.card.first_icon_color
 
-    IconPressedButton:
-        id: icon
-        icon_source: root.icon_source
-        size_hint_y_icon: root.size_hint_y_icon
-        size_hint: (None, None)
-        height: HEADER_HEIGHT*0.65*root.font_ratio if root.header_height > HEADER_HEIGHT else root.header_height*0.65*root.font_ratio
-        width: self.height
-        pos_hint: {"right": 0.975}
-        y: root.height - root.header_height//2*root.font_ratio - self.height//2
-        font_ratio: root.font_ratio
-        release_function: root.icon_function
-        opacity: 1 if root.icon_mode else 0
-        radius: RADIUS_SMALL
-        background_color: root.icon_button_color
-        pressed_color: root.icon_button_color_pressed
+<HeaderLeftLabel>:
+    text: root.card.left_label
+    font_ratio: root.card.font_ratio
+    size_hint: (0.4, None)
+    height: root.card.header_height*0.65*root.card.font_ratio
+    pos_hint: {"x": 0.025}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    line_width: root.card.line_width
+    font_size: root.card.font_size
+    text_font_name: root.card.text_font_name
+
+<HeaderMoney>:
+    coins_count: root.card.money_amount
+    font_ratio: root.card.font_ratio
+    size_hint: (root.card.money_size_hint[0], None)
+    height: root.card.money_size_hint[1]*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    pos_hint: {"right": 0.95 - root.card.icon_width/(root.card.width+1)} if root.card.icon_mode else {"right": 0.95}
+    line_width: root.card.line_width
+    minus_mode: root.card.money_minus_mode
+    plus_mode: root.card.money_plus_mode
+
+<HeaderArrow>:
+    source: PATH_ICONS + "right_arrow.png"
+    size_hint: (None, None)
+    size: 14*root.card.font_ratio, 14*root.card.font_ratio
+    pos_hint: {"right": 0.97}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+
+<HeaderButton>:
+    text: root.card.button_text
+    size_hint: (0.35, None)
+    font_ratio: root.card.font_ratio
+    height: 0.5*root.card.header_height*root.card.font_ratio
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    pos_hint: {"right": 0.95 - root.card.icon_width/(root.card.width+1)}
+    disable_button: root.card.button_disable_button
+    release_function: root.card.button_release_function
+    background_color: root.card.button_color
+    pressed_color: root.card.button_pressed_color
+
+<HeaderRightLabel>:
+    text: root.card.right_label
+    font_ratio: root.card.font_ratio
+    size_hint: (0.3, None)
+    height: root.card.header_height*0.65*root.card.font_ratio
+    x: root.card.width*0.95 - root.card.icon_width - self.width
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    line_width: root.card.line_width
+    font_size: FONTS_SIZES.label
+    text_font_name: root.card.text_font_name
+
+<HeaderIconButton>:
+    icon_source: root.card.icon_source
+    size_hint_y_icon: root.card.size_hint_y_icon
+    size_hint: (None, None)
+    height: root.card.icon_width
+    width: self.height
+    pos_hint: {"right": 0.975}
+    y: root.card.height - root.card.header_height//2*root.card.font_ratio - self.height//2
+    font_ratio: root.card.font_ratio
+    release_function: root.card.icon_function
+    radius: RADIUS_SMALL
+    background_color: root.card.icon_button_color
+    pressed_color: root.card.icon_button_color_pressed
 
 <SeparationLine>:
 
@@ -208,7 +210,7 @@
         pos_hint: {"center_x": 0.5, "center_y": 0.5}
         color: root.line_color
         line_width: root.line_width
-        background_color: COLORS.blue_olympe if root.is_selected else COLORS.pill
+        background_color: COLORS.selected if root.is_selected else COLORS.segments
         font_size: root.font_size
         text_font_name: root.text_font_name
 
@@ -246,12 +248,13 @@
 
     CharacterButtonWithIcon:
         image_source: root.image_source
+        main_sport: root.main_sport
         icon_source: root.icon_source
         icon_mode: root.icon_mode
         icon_position: {"right": 0.95, "y": 0.05}
-        size_hint: (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.15)) if not root.subtitle_mode else (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.3))
+        size_hint: (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.12)) if not root.subtitle_mode else (None, (1-CHARACTER_NAME_HEIGHT_HINT-0.3))
         width: self.height
-        pos_hint: {"center_x": 0.5, "y": 0.07} if not root.subtitle_mode else {"center_x": 0.5, "y": 0.2}
+        pos_hint: {"center_x": 0.5, "y": 0.04} if not root.subtitle_mode else {"center_x": 0.5, "y": 0.2}
         font_ratio: root.font_ratio
         release_function: root.release_function
         line_width: root.line_width
@@ -280,12 +283,14 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         icon_source: PATH_ICONS + "hurt.png"
         icon_mode: root.is_hurt
         icon_position: {"right": 0.95, "y": 0.05}
         size_hint: (None, None)
         x: MARGIN*root.font_ratio
-        y: (2*MARGIN+BUTTON_HEIGHT)*root.font_ratio
+        # Centered as long as there is no button below
+        y: (2*MARGIN+BUTTON_HEIGHT)*root.font_ratio if root.fire_unlocked else (root.height - self.height) / 2
         height: CHARACTER_HEIGHT * root.font_ratio
         width: self.height
         font_ratio: root.font_ratio
@@ -293,7 +298,8 @@
         disable_button: True
 
     PressedButton:
-        text: root.fire_text if root.fire_unlocked else "???"
+        text: root.fire_text
+        opacity: 1 if root.fire_unlocked else 0
         size_hint: (None, None)
         height: BUTTON_HEIGHT * root.font_ratio
         width: character.width
@@ -329,7 +335,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.fatigue if root.fatigue_unlocked else "???"
+        text: root.fatigue
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -339,7 +345,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.reputation if root.reputation_unlocked else "???"
+        text: root.reputation
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -349,7 +355,7 @@
         x: salary_label.x
 
     SurroundedLabel:
-        text: root.health if root.health_unlocked else "???"
+        text: root.health
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -372,24 +378,6 @@
 
     height: self.width / 7.9 # Set the ratio of the bar
 
-    # Learning flame 1
-    Image:
-        id: learning_flame_1
-        source: PATH_ICONS + "flame.png"
-        pos_hint: {"x":0,"center_y":0.5}
-        size_hint: (0.09, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.learning_rate == 2 else 0
-    
-    # Learning flame 2
-    Image:
-        id: learning_flame_2
-        source: PATH_ICONS + "flame.png"
-        pos_hint: {"x":0.09,"center_y":0.5}
-        size_hint: (0.09, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.learning_rate >= 1.5 else 0
-    
     # Rank indicator
     Label:
         id: rank_indicator
@@ -407,15 +395,6 @@
                 pos: self.pos
                 size: self.size
                 radius: [root.radius*root.font_ratio]
-    
-    # Level up image
-    Image:
-        id: level_up
-        source: PATH_ICONS + "level_up.png"
-        pos_hint: {"x":0.9,"center_y":0.5}
-        size_hint: (0.1, 1)
-        fit_mode: "contain"
-        opacity: 1 if root.will_level_up else 0
 
 <CharacterSkillsLayout>:
 
@@ -436,6 +415,8 @@
 
     # Background with title
     OlympeCard:
+        id: card
+        arrow_mode: root.arrow_mode
         header_mode: True
         header_text: root.title_card
         header_height: root.header_height
@@ -443,8 +424,10 @@
         image_mode: True
         has_icon_in_image: root.is_hurt
         image_source: root.image_source
+        main_sport: root.main_sport
         image_release_function: root.image_release_function
-        money_mode: True
+        # Leave the space to the name, the salary being written in the information too
+        money_mode: not root.arrow_mode
         money_amount: root.salary
         money_size_hint: (0.35, 0.5)
         foldable_mode: root.foldable_mode
@@ -504,6 +487,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
@@ -534,7 +518,7 @@
         y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + (root.recruit_button_height + TRAIT_HEIGHT) + root.character_height/3 + 4)
 
     SurroundedLabel:
-        text: root.reputation if root.reputation_unlocked else "???"
+        text: root.reputation
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
@@ -570,6 +554,8 @@
 
 
 <CompleteInscriptionCard>:
+    # Center the two other labels when the injury risk is hidden
+    offset_labels: 0 if self.wound_risk != "" else -self.character_height/6
 
     # Background with title
     OlympeCard:
@@ -587,6 +573,7 @@
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
@@ -597,7 +584,7 @@
         y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height)
         font_ratio: root.font_ratio
         line_width: root.line_width
-        disable_button: True
+        release_function: root.image_release_function
 
     SurroundedLabel:
         id: health_label
@@ -607,7 +594,7 @@
         height: root.character_height*root.font_ratio / 3 - 8*root.font_ratio
         width: root.width * (1 - 0.05*3) - character.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + 2*root.character_height/3 + 6)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.offset_labels + 2*root.character_height/3 + 6)
 
     SurroundedLabel:
         text: root.fatigue_evolution
@@ -616,10 +603,11 @@
         height: health_label.height
         width: health_label.width
         x: root.width * 0.05 * 2 + character.width
-        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.character_height/3 + 4)
+        y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.offset_labels + root.character_height/3 + 4)
 
     SurroundedLabel:
         text: root.wound_risk
+        opacity: 1 if root.wound_risk != "" else 0
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: health_label.height
@@ -629,6 +617,7 @@
 
     # Send button
     PressedButton:
+        id: select_button
         text: root.button_text
         size_hint: (0.5, None)
         height: root.button_height*root.font_ratio
@@ -646,13 +635,15 @@
     OlympeCard:
         header_mode: True
         header_text: root.title_card
-        header_height: root.height
+        header_height: root.height/root.font_ratio
         font_size: FONTS_SIZES.label
         image_mode: True
         has_icon_in_image: root.best_medal_source != ""
         icon_in_image_source: root.best_medal_source
         icon_in_image_position: {"right": 0.975, "y": 0.025}
         image_source: root.image_source
+        main_sport: root.main_sport
+        image_release_function: root.image_release_function
         button_mode: True
         button_text: root.button_text
         button_disable_button: root.disable_button
@@ -679,17 +670,32 @@
         line_width: root.line_width
         font_ratio: root.font_ratio
 
+    AthleteStateRow:
+        fatigue_text: root.state.get("fatigue_text", "")
+        injury_text: root.state.get("injury_text", "")
+        is_tired: root.state.get("is_tired", False)
+        is_at_risk: root.state.get("is_at_risk", False)
+        font_ratio: root.font_ratio
+        size_hint: (0.9, None)
+        height: STATE_ROW_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: root.height - HEADER_HEIGHT*root.font_ratio - self.height - 3*root.font_ratio
+        opacity: 1 if root.state else 0
+
     CharacterButtonWithIcon:
         id: character
         image_source: root.image_source
+        main_sport: root.main_sport
         size_hint: (None, None)
         height: root.character_height*root.font_ratio
         width: self.height
         pos_hint: {"x": 0.05}
+        icon_source: PATH_ICONS + "hurt.png"
         icon_mode: root.is_hurt
         y: root.font_ratio * (MARGIN * 2 + SKILL_HEIGHT)
         font_ratio: root.font_ratio
         line_width: root.line_width
+        release_function: root.image_release_function
 
     MoneyLayout:
         coins_count: root.total_price
@@ -707,9 +713,9 @@
         text: root.list_activities[0]
         font_ratio: root.font_ratio
         size_hint: (None, None)
-        width: root.width*0.85 - character.width
+        width: root.width*0.85 - character.width - MONTH_WIDTH*root.font_ratio
         height: (character.height - 2*MARGIN*root.font_ratio)/3
-        x: 0.1*root.width + character.width
+        x: 0.1*root.width + character.width + MONTH_WIDTH*root.font_ratio
         y: second_activity.y + second_activity.height + MARGIN*root.font_ratio
 
     SurroundedLabel:
@@ -719,7 +725,7 @@
         size_hint: (None, None)
         width: first_activity.width
         height: first_activity.height
-        x: 0.1*root.width + character.width
+        x: first_activity.x
         y: third_activity.y + third_activity.height + MARGIN*root.font_ratio
 
     SurroundedLabel:
@@ -729,21 +735,72 @@
         size_hint: (None, None)
         width: first_activity.width
         height: first_activity.height
-        x: 0.1*root.width + character.width
+        x: first_activity.x
         y: MARGIN*root.font_ratio + planning_button.height + planning_button.y
 
     # Planning button
     PressedButton:
         id: planning_button
-        text: root.planning_text if root.planification_unlocked else "???"
+        text: root.planning_text
         size_hint: (None, None)
-        width: first_activity.width
+        width: root.width*0.85 - character.width
         height: SKILL_HEIGHT * root.font_ratio
+        opacity: 1 if root.planification_unlocked else 0
         font_ratio: root.font_ratio
         x: 0.1*root.width + character.width
         y: MARGIN*root.font_ratio
         release_function: root.release_function
         disable_button: not root.planification_unlocked
+
+    # The planning cannot be changed at the very beginning of the game
+    Label:
+        text: root.locked_text
+        opacity: 0 if root.planification_unlocked else 1
+        size_hint: (None, None)
+        size: planning_button.size
+        pos: planning_button.pos
+        text_size: self.size
+        font_name: PATH_TEXT_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.small_label*root.font_ratio, self.width, self.height)[0]
+        color: COLORS.gray_text
+        halign: "left"
+        valign: "middle"
+
+    ### Months ###
+
+    MonthLabel:
+        text: root.list_months[0]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: first_activity.y
+        height: first_activity.height
+
+    MonthLabel:
+        text: root.list_months[1]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: second_activity.y
+        height: first_activity.height
+
+    MonthLabel:
+        text: root.list_months[2]
+        font_ratio: root.font_ratio
+        x: 0.1*root.width + character.width
+        y: third_activity.y
+        height: first_activity.height
+
+# Month of an activity
+<MonthLabel@Label>:
+
+    font_ratio: 1
+    size_hint: (None, None)
+    width: MONTH_WIDTH*self.font_ratio
+    text_size: self.size
+    font_name: PATH_TITLE_FONT
+    font_size: FONTS_SIZES.small_label*self.font_ratio
+    color: COLORS.gold
+    halign: "left"
+    valign: "middle"
 
 <SmallPlanificationCard>:
 
@@ -755,6 +812,8 @@
         font_size: FONTS_SIZES.label
         image_mode: True
         image_source: root.image_source
+        main_sport: root.main_sport
+        image_release_function: root.image_release_function
         has_icon_in_image: root.is_hurt
         icon_in_image_source: PATH_ICONS + "hurt.png"
         foldable_mode: True
@@ -770,13 +829,49 @@
         line_width: root.line_width
         font_ratio: root.font_ratio
 
+    AthleteStateRow:
+        fatigue_text: root.state.get("fatigue_text", "")
+        injury_text: root.state.get("injury_text", "")
+        is_tired: root.state.get("is_tired", False)
+        is_at_risk: root.state.get("is_at_risk", False)
+        font_ratio: root.font_ratio
+        size_hint: (0.9, None)
+        height: STATE_ROW_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: 5*root.font_ratio
+        opacity: 1 if root.state else 0
+
+<AthleteStateRow>:
+
+    orientation: "horizontal"
+
+    StateLabel:
+        text: root.fatigue_text
+        font_ratio: root.font_ratio
+        color: COLORS.red_expense if root.is_tired else COLORS.white
+        halign: "left"
+
+    StateLabel:
+        text: root.injury_text
+        font_ratio: root.font_ratio
+        color: COLORS.red_expense if root.is_at_risk else COLORS.white
+        halign: "right"
+
+<StateLabel@Label>:
+
+    font_ratio: 1
+    text_size: self.size
+    font_name: PATH_TEXT_FONT
+    font_size: FONTS_SIZES.small_label*self.font_ratio
+    valign: "middle"
+
 <SmallRoomCard>:
 
     # Background with title
     OlympeCard:
         header_mode: True
         header_text: root.title_card
-        header_height: root.height
+        header_height: root.height/root.font_ratio
         font_size: root.font_size
         foldable_mode: True
         is_folded: True
@@ -877,48 +972,48 @@
                 spacing: (10*root.font_ratio, 10*root.font_ratio)
                 padding: (10*root.font_ratio, 0, 20*root.font_ratio, 5*root.font_ratio)
 
-<CompleteMedalsCard>:
+<MedalSlot>:
 
-    # Background with title
-    OlympeCard:
-        header_mode: True
-        header_text: root.title_card
-        first_icon_mode: root.icon_mode
-        first_icon_source: root.icon_source
-        font_size: root.font_size
-        foldable_mode: True
-        is_folded: False
-        pos: root.pos
-        size_hint: (1, 1)
-        line_width: root.line_width
-        font_ratio: root.font_ratio
+    canvas.before:
+        Color:
+            rgba: COLORS.transparent if self.number_medals == 0 else COLORS.blue_pressed_olympe if self.state == "down" else COLORS.card_in_card
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS_PORTRAIT*self.font_ratio]
+        Color:
+            rgba: COLORS.border
+        Line:
+            rounded_rectangle: (0, 0, self.width, self.height, RADIUS_PORTRAIT*self.font_ratio)
+            width: BUTTON_LINE_WIDTH*self.font_ratio
 
-    GridLayout:
-        id: grid_layout
-        size_hint: (1, None)
-        pos: root.pos
-        height: root.height-HEADER_HEIGHT*root.font_ratio
-        cols: 3
-        spacing: MARGIN*root.font_ratio
-        padding: MARGIN*root.font_ratio
+    # The empty slots contain the shape of a medal
+    Image:
+        source: root.medal_source if root.number_medals > 0 else PATH_ICONS + "medals.png"
+        color: COLORS.white if root.number_medals > 0 else COLORS.track
+        size_hint: (None, 0.56)
+        width: self.height
+        pos_hint: {"center_x": 0.5, "top": 0.95}
 
-<SmallMedalsCard>:
+    Label:
+        text: "x" + str(int(root.number_medals))
+        opacity: 1 if root.number_medals > 1 else 0
+        size_hint: (0.3, 0.2)
+        pos_hint: {"right": 0.97, "top": 0.97}
+        font_name: PATH_TITLE_FONT
+        font_size: FONTS_SIZES.label*root.font_ratio
+        color: COLORS.gold
 
-    # Background with title
-    OlympeCard:
-        header_mode: True
-        header_text: root.title_card
-        first_icon_mode: root.icon_mode
-        first_icon_source: root.icon_source
-        right_surrounded_label_mode: True
-        right_label: root.label
-        font_size: root.font_size
-        foldable_mode: True
-        is_folded: True
-        pos: root.pos
-        size_hint: (1, 1)
-        line_width: root.line_width
-        font_ratio: root.font_ratio
+    Label:
+        text: root.sport_name
+        size_hint: (0.92, 0.34)
+        pos_hint: {"center_x": 0.5, "y": 0.02}
+        font_name: PATH_TEXT_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.small_label*root.font_ratio, self.width, self.height)[0]
+        text_size: self.size
+        halign: "center"
+        valign: "middle"
+        color: COLORS.white if root.number_medals > 0 else COLORS.gray_text
 
 <SaveCard>:
 

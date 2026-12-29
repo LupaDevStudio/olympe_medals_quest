@@ -65,6 +65,12 @@ from lupa_libraries.custom_widgets import (
     CharacterSkillsLayout
 )
 
+#################
+### Constants ###
+#################
+
+POPUP_PADDING = 12
+
 ###############
 ### Classes ###
 ###############
@@ -87,7 +93,10 @@ class OlympePopup(Popup):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        
+
+        # The default margin of Kivy depends on the density of the screen of the phone
+        self.children[0].padding = POPUP_PADDING * self.font_ratio
+
         self.black_background = OlympeCard(
             font_ratio=self.font_ratio,
             header_mode=True,

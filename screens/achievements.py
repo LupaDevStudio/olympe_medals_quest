@@ -15,11 +15,14 @@ from kivy.properties import (
 ### Local imports ###
 
 from lupa_libraries import (
-    OlympeScreen,
-    create_information_label
+    AchievementCard,
+    AutoLabel,
+    GoalRow,
+    OlympeScreen
 )
 from tools.path import (
     PATH_BACKGROUNDS,
+    PATH_ICONS,
     PATH_TITLE_FONT
 )
 from tools.constants import (
@@ -28,13 +31,87 @@ from tools.constants import (
     SCREEN_TITLE_ICON,
     USER_DATA
 )
+from tools.graphics import (
+    COLORS,
+    FONTS_SIZES
+)
+from tools.olympe import (
+    get_achievements_progress
+)
 
 #################
 ### Constants ###
 #################
 
-TITLE_COLOR = "7fd4f0"
-LOCKED_TITLE_COLOR = "bed0dc"
+# Achievements of each category, with their icon
+CATEGORIES_ACHIEVEMENTS = {
+    "fight": {
+        "first_medal": "medals",
+        "gold_1": "medals",
+        "gold_2": "medals",
+        "gold_3": "medals",
+        "medals_10": "achievements",
+        "medals_50": "achievements"
+    },
+    "team": {
+        "team_5": "team",
+        "team_20": "team",
+        "rank_s": "level_up",
+        "reputation": "categories/press"
+    },
+    "island": {
+        "sports_10": "sports_menu",
+        "sports_all": "sports_menu",
+        "sports_complex": "sports_complex",
+        "money": "money"
+    },
+    "story": {
+        "secrets": "categories/secrets",
+        "olympe_ending": "achievements",
+        "ariane_ending": "achievements",
+        "difficult": "flame"
+    }
+}
+# Achievements whose description would reveal the story
+SECRET_ACHIEVEMENTS = ["secrets", "olympe_ending", "ariane_ending"]
+# Achievements whose values are not meaningful for the user
+PERCENTAGE_ACHIEVEMENTS = ["rank_s", "reputation"]
+
+#################
+### Functions ###
+#################
+
+
+def get_best_progress() -> dict[str, tuple[float, float]]:
+    """
+    Get the best progress of each achievement among all the games of the user.
+
+    Returns
+    -------
+    dict[str, tuple[float, float]]
+        Current value and value to reach, for each id of achievement. Empty without any game.
+    """
+    best_progress = {}
+    for game in (USER_DATA.game_1, USER_DATA.game_2, USER_DATA.game_3):
+        if game is None:
+            continue
+        for achievement_id, progress in get_achievements_progress(GAME=game).items():
+            best_progress[achievement_id] = max(
+                progress, best_progress.get(achievement_id, progress))
+    return best_progress
+
+
+def get_progress_text(achievement_id: str, value: float, target: float) -> str:
+    """
+    Describe the progress of an achievement, with an empty text if there are no steps.
+    """
+    if target == 1:
+        return ""
+    if achievement_id in PERCENTAGE_ACHIEVEMENTS:
+        return TEXT.achievements_menu["percentage"].replace("@", str(int(100 * value / target)))
+    if achievement_id == "money":
+        return TEXT.format_short_money(value) + " / " + TEXT.format_short_money(target)
+    return f"{int(value)} / {int(target)}"
 
 #############
 ### Class ###
@@ -48,34 +125,62 @@ class AchievementsScreen(OlympeScreen):
 
     dict_type_screen = {
         SCREEN_TITLE_ICON: "achievements",
-        SCREEN_BACK_ARROW: "settings"
+        SCREEN_BACK_ARROW: "home"
     }
     card_title = StringProperty()
 
     def __init__(self, **kw):
         super().__init__(
-            back_image_path=PATH_BACKGROUNDS + "office.jpg",
+            back_image_path=PATH_BACKGROUNDS + "medals.jpg",
             **kw)
 
     def reload_language(self):
         super().reload_language()
-        number_unlocked = len(USER_DATA.achievements)
-        self.card_title = f"{number_unlocked} / {len(TEXT.achievements)}"
+        self.card_title = TEXT.achievements_menu["title"]
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
+        self.best_progress = get_best_progress()
 
-        # The achievements already unlocked are displayed first
-        list_achievements = sorted(
-            TEXT.achievements,
-            key=lambda achievement_id: achievement_id not in USER_DATA.achievements)
+        ### Global progress ###
 
-        for achievement_id in list_achievements:
-            is_unlocked = achievement_id in USER_DATA.achievements
-            achievement = TEXT.achievements[achievement_id]
-            label = create_information_label(
-                text=f"[font={PATH_TITLE_FONT}][color={TITLE_COLOR if is_unlocked else LOCKED_TITLE_COLOR}]{achievement['name']}[/color][/font]\n{achievement['description']}",
-                font_ratio=self.font_ratio)
-            label.markup = True
-            label.opacity = 1 if is_unlocked else 0.75
-            scrollview_layout.add_widget(label)
+        number_unlocked = sum(
+            achievement_id in USER_DATA.achievements for achievement_id in TEXT.achievements)
+        number_achievements = len(TEXT.achievements)
+        scrollview_layout.add_widget(GoalRow(
+            font_ratio=self.font_ratio,
+            text=TEXT.achievements_menu["unlocked"],
+            progress_text=f"{number_unlocked} / {number_achievements}",
+            progress=number_unlocked / number_achievements,
+            is_done=number_unlocked == number_achievements))
+
+        ### Categories ###
+
+        for category, icons in CATEGORIES_ACHIEVEMENTS.items():
+            scrollview_layout.add_widget(AutoLabel(
+                text=TEXT.achievements_menu["categories"][category],
+                font_ratio=self.font_ratio,
+                label_font=PATH_TITLE_FONT,
+                label_size=FONTS_SIZES.subtitle,
+                color=COLORS.gold))
+            for achievement_id, icon in icons.items():
+                scrollview_layout.add_widget(
+                    self.create_achievement_card(achievement_id=achievement_id, icon=icon))
+
+    def create_achievement_card(self, achievement_id: str, icon: str) -> AchievementCard:
+        """
+        Create the card of an achievement, with the progress if it is still locked.
+        """
+        is_unlocked = achievement_id in USER_DATA.achievements
+        value, target = self.best_progress.get(achievement_id, (0, 1))
+        is_secret = achievement_id in SECRET_ACHIEVEMENTS and not is_unlocked
+        return AchievementCard(
+            font_ratio=self.font_ratio,
+            icon_source=PATH_ICONS + icon + ".png",
+            title=TEXT.achievements[achievement_id]["name"],
+            subtitle=TEXT.achievements_menu["secret"] if is_secret else
+            TEXT.achievements[achievement_id]["description"],
+            is_unlocked=is_unlocked,
+            progress_text="" if is_unlocked else get_progress_text(
+                achievement_id=achievement_id, value=value, target=target),
+            progress=min(value / target, 1))

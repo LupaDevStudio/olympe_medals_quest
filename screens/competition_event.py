@@ -88,6 +88,8 @@ class CompetitionEventScreen(OlympeScreen):
     round_label = StringProperty()
     main_label = StringProperty()
     skip_label = StringProperty()
+    # The user has to play the first FIGHT
+    can_skip = BooleanProperty(False)
     is_finished = BooleanProperty(False)
     has_next_event = BooleanProperty(True)
     sport_id: str | None = None
@@ -107,6 +109,7 @@ class CompetitionEventScreen(OlympeScreen):
 
     def on_enter(self, *args):
         super().on_enter(*args)
+        music_mixer.play("fight", loop=True)
 
         # Explain the tactics the first time
         if "event" not in self.GAME.counters:
@@ -120,6 +123,7 @@ class CompetitionEventScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         self.skip_label = TEXT.competition_event["skip"]
+        self.can_skip = self.GAME.current_edition > 1
         if self.sport_id is not None:
             self.update_labels()
 
@@ -253,7 +257,6 @@ class CompetitionEventScreen(OlympeScreen):
             font_ratio=self.font_ratio,
             options=[(tactic, TEXT.competition_event["tactics"][tactic]) for tactic in TACTICS],
             selected_id=self.tactics[athlete.id],
-            selected_color=COLORS.gold,
             is_disabled=is_injured,
             select_function=partial(self.choose_tactic, athlete.id)))
         return card

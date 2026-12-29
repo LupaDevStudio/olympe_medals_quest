@@ -6,12 +6,15 @@ Module to create the tree of sports.
 ### Imports ###
 ###############
 
-# Python imports #
-
-from typing import Literal
-
 # Kivy imports #
 
+from kivy.graphics import (
+    Color,
+    Line,
+    Rectangle
+)
+from kivy.uix.image import Image
+from kivy.uix.label import Label
 from kivy.uix.widget import Widget
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.scrollview import ScrollView
@@ -19,8 +22,8 @@ from kivy.properties import (
     StringProperty,
     NumericProperty,
     ColorProperty,
-    ObjectProperty,
-    BooleanProperty
+    BooleanProperty,
+    ObjectProperty
 )
 
 # Local imports #
@@ -37,7 +40,8 @@ from tools.graphics import (
 from tools.data_structures import (
     PRICE_FIGHT_SELECTION,
     SPORTS,
-    Sport
+    Sport,
+    clamp
 )
 from tools.constants import (
     TEXT,
@@ -48,9 +52,14 @@ from tools.olympe import (
     format_money,
     unlock_official_sport
 )
-from ._common import hide_widget
+from .custom_progress_bar import CustomProgressBar
+from .custom_scrollview import ExactScrollEffect
 from .olympe_panels import AutoLabel
 from .pictogram import Pictogram
+from .pressed_buttons import (
+    IconPressedButton,
+    PressedButton
+)
 
 #################
 ### Constants ###
@@ -61,6 +70,10 @@ Y_SPACING_SPORT_CARDS = 30
 X_SIZE_SPORT_CARD = 200
 Y_SIZE_SPORT_CARD = 120
 PICTOGRAM_HEIGHT = 200
+# Height of the colors of the skills, compared to the card
+SKILLS_HEIGHT_HINT = 0.12
+# The user begins in the middle, and never reaches the ends
+NUMBER_LOOPS = 41
 
 #################
 ### Functions ###
@@ -76,6 +89,16 @@ def compute_sport_card_position(sport_class_id: int, sport_id_in_class: int, fon
     return x * font_ratio, y * font_ratio
 
 
+def get_sports_by_level() -> list[list[str]]:
+    """
+    Get the sports of each level of the tree, in the order in which they are displayed.
+    """
+    levels = [[], [], []]
+    for sport_id, sport in SPORTS.items():
+        levels[sport.category - 1].append(sport_id)
+    return levels
+
+
 def get_sport_state(sport_id):
     if sport_id not in SHARED_DATA.GAME.sports_unlocking_progress:
         unlocking_progress = 0
@@ -86,16 +109,47 @@ def get_sport_state(sport_id):
     elif unlocking_progress > 0:
         return "in_research"
     else:
-        # List the requirements
-        requirements = SPORTS[sport_id].requirements
-        for requirement in requirements:
-            if requirement not in SHARED_DATA.GAME.sports_unlocking_progress or SHARED_DATA.GAME.sports_unlocking_progress[requirement] < 1:
-                return "unknown"
-        return "locked"
+        return "locked" if SHARED_DATA.GAME.is_sport_available(sport_id=sport_id) else "unknown"
 
 ###############
 ### Classes ###
 ###############
+
+
+class SportCardPart:
+    """
+    Part of a sport card, whose properties come from the card.
+    """
+
+    card = ObjectProperty()
+
+
+class SportIcon(SportCardPart, Image):
+    pass
+
+
+class SportInfoButton(SportCardPart, IconPressedButton):
+    pass
+
+
+class SportUnlockButton(SportCardPart, PressedButton):
+    pass
+
+
+class SportStateLabel(SportCardPart, Label):
+    pass
+
+
+class SportProgressBar(SportCardPart, CustomProgressBar):
+    pass
+
+
+# Widgets displayed for each state of a sport
+PARTS_STATES = {
+    "locked": [SportIcon, SportInfoButton, SportUnlockButton],
+    "unlocked": [SportIcon, SportInfoButton, SportStateLabel],
+    "in_research": [SportIcon, SportInfoButton, SportStateLabel, SportProgressBar]
+}
 
 
 class SportCard(RelativeLayout):
@@ -106,13 +160,13 @@ class SportCard(RelativeLayout):
     sport_id: str
     state = StringProperty()
     sport_skills: list
-    sport_class = NumericProperty()
-    first_skill_color = ColorProperty(COLORS.blue_olympe)
-    second_skill_color = ColorProperty(COLORS.blue_olympe)
-    third_skill_color = ColorProperty(COLORS.blue_olympe)
+    # The name of the most advanced sports is hidden
+    is_known = BooleanProperty(False)
     sport_icon_source = StringProperty()
     research_progress = NumericProperty()
     unlock_sport_mode = BooleanProperty(True)
+    # The official sports need a room, whose name is given in the information
+    can_be_unlocked = BooleanProperty(True)
 
     # Text
     unlock_button_text = StringProperty()
@@ -138,24 +192,32 @@ class SportCard(RelativeLayout):
         # Store the parameters
         self.sport_id = sport_id
         self.sport_skills = sport_skills
-        self.sport_class: Literal[1, 2, 3] = len(sport_skills)
+        self.parts: list[Widget] = []
+        self.draw_skills()
 
-        # Set the colors for the skill rectangles
-        self.first_skill_color = COLORS.__getattribute__(
-            f"stats_{sport_skills[0]}")
-        if self.sport_class >= 2:
-            self.second_skill_color = COLORS.__getattribute__(
-                f"stats_{sport_skills[1]}")
-        if self.sport_class == 3:
-            self.third_skill_color = COLORS.__getattribute__(
-                f"stats_{sport_skills[2]}")
-
-        self.unlock_button_text = TEXT.general["unlock"]
+        # The official sports do not need any negotiation
+        self.unlock_button_text = TEXT.general["unlock"] if SPORTS[sport_id].category == 3 \
+            else TEXT.sports_menu["negotiate"]
         self.unlocked_text = TEXT.general["unlocked"]
         self.unlocking_text = TEXT.general["unlocking"]
         self.sport_icon_source = PATH_SPORTS_ICONS + sport_id + ".png"
 
         self.update_display()
+
+    def draw_skills(self) -> None:
+        """
+        Draw the colors of the skills at the bottom of the card.
+        """
+        width = self.width / len(self.sport_skills)
+        height = self.height * SKILLS_HEIGHT_HINT
+        with self.canvas:
+            for index, skill in enumerate(self.sport_skills):
+                Color(rgba=COLORS.stats[skill])
+                Rectangle(pos=(index * width, 0), size=(width, height))
+                Color(rgba=COLORS.dark_blue)
+                Line(
+                    rectangle=(index * width, 0, width, height),
+                    width=self.line_width * self.font_ratio)
 
     def get_current_screen(self):
         screen_manager = self.get_root_window().children[0]
@@ -166,13 +228,8 @@ class SportCard(RelativeLayout):
 
         # The official sports do not need any lobbying
         if SPORTS[self.sport_id].category == 3:
-            if GAME.can_unlock_official_sports():
-                unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
-                self.parent.update_all_sports_cards()
-            else:
-                self.get_current_screen().create_message_popup(
-                    title=TEXT.sports[self.sport_id]["name"],
-                    text=TEXT.sports_menu["official_locked"])
+            unlock_official_sport(GAME=GAME, sport_id=self.sport_id)
+            self.refresh_screen()
             return
 
         # Check if a sport is already in research
@@ -193,20 +250,21 @@ class SportCard(RelativeLayout):
         if sport_in_research is not None:
             del SHARED_DATA.GAME.sports_unlocking_progress[sport_in_research]
         SHARED_DATA.GAME.sports_unlocking_progress[self.sport_id] = 0.001
-        self.parent.update_all_sports_cards()
+        self.refresh_screen()
         USER_DATA.save_changes()
+
+    def refresh_screen(self) -> None:
+        """
+        Update the cards, and the number of things to do in the navigation bar.
+        """
+        self.parent.update_all_sports_cards()
+        self.get_current_screen().update_navigation()
 
     def update_display(self):
         self.update_state()
         self.update_research_progress()
-        self.update_sport_name_text()
-        self.update_display_buttons()
-
-    def update_sport_name_text(self):
-        if self.state == "unknown" or (not self.unlock_sport_mode and self.state != "unlocked"):
-            self.sport_name_text = "???"
-        else:
-            self.sport_name_text = TEXT.sports[self.sport_id]["name"]
+        self.sport_name_text = TEXT.sports[self.sport_id]["name"] if self.is_known else "???"
+        self.update_parts()
 
     def update_research_progress(self):
         if self.sport_id in SHARED_DATA.GAME.sports_unlocking_progress:
@@ -216,19 +274,23 @@ class SportCard(RelativeLayout):
 
     def update_state(self):
         self.state = get_sport_state(self.sport_id)
+        self.can_be_unlocked = SPORTS[self.sport_id].category != 3 or \
+            SHARED_DATA.GAME.can_unlock_official_sports()
+        self.is_known = self.state == "unlocked" or \
+            (self.state != "unknown" and self.unlock_sport_mode)
 
-    def update_display_buttons(self):
-        if self.state == "unknown" or (not self.unlock_sport_mode and self.state != "unlocked"):
-            hide_widget(self.ids.unlock_button, do_hide=True)
-            hide_widget(self.ids.info_button, do_hide=True)
-            hide_widget(self.ids.sport_icon, do_hide=True)
-        else:
-            if self.state == "unlocked" or self.state == "in_research":
-                hide_widget(self.ids.unlock_button, do_hide=True)
-            else:
-                hide_widget(self.ids.unlock_button, do_hide=False)
-            hide_widget(self.ids.info_button, do_hide=False)
-            hide_widget(self.ids.sport_icon, do_hide=False)
+    def update_parts(self) -> None:
+        """
+        Replace the widgets if the state of the sport has changed.
+        """
+        list_classes = PARTS_STATES[self.state] if self.is_known else []
+        if [type(part) for part in self.parts] == list_classes:
+            return
+        for part in self.parts:
+            self.remove_widget(part)
+        self.parts = [part_class(card=self) for part_class in list_classes]
+        for part in self.parts:
+            self.add_widget(part)
 
     def open_info(self):
         sport: Sport = SPORTS[self.sport_id]
@@ -243,6 +305,9 @@ class SportCard(RelativeLayout):
                 TEXT.sports[sport_id]["name"] for sport_id in sport.requirements]
             list_lines.append(TEXT.sports_menu["requirements"].replace(
                 "[SPORTS]", ", ".join(list_requirements)))
+
+        if self.state == "locked" and not self.can_be_unlocked:
+            list_lines.append(TEXT.sports_menu["official_locked"])
 
         price = PRICE_FIGHT_SELECTION[sport.category]
         if price > 0:
@@ -273,128 +338,116 @@ class SportCardLink(Widget):
 
 class SportsScrollView(ScrollView):
     """
-    Class containing the scrollview to scroll over the tree.
+    Class to scroll over the tree of sports in both directions.
     """
 
-    sports_unlocking_progress = ObjectProperty({})
-    font_ratio = NumericProperty(1)
-
     def __init__(self, **kwargs):
-
+        kwargs.setdefault("effect_cls", ExactScrollEffect)
         super().__init__(**kwargs)
-        self.bar_color = COLORS.blue_olympe
-        # The bar is always clearly visible, to show that the tree continues
-        self.bar_inactive_color = COLORS.light_blue_olympe
 
     def reset_scrollview(self):
-        list_widgets = self.children[:]
-        for element in list_widgets:
-            self.remove_widget(element)
+        self.clear_widgets()
+
 
 class SportsTreeContent(Widget):
-    sports_unlocking_progress = ObjectProperty({})
+    """
+    Tree of the sports, which forms a loop.
+
+    There is only one card per sport: the cards leaving one side of the screen come back on the
+    other side. The widget is therefore much wider than the tree.
+    """
+
     font_ratio = NumericProperty(1)
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
     unlock_sport_mode = BooleanProperty(True)
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.size_hint = (None, None)
+        self.sport_cards_dict: dict[str, SportCard] = {}
+        # Cards with their links, and their position in the first loop
+        self.columns: list[dict] = []
+        self.loop_width = 1.
+
+    def build_tree(self) -> None:
+        """
+        Create the cards of all the sports, and their links with the sports of the next level.
+        """
+        self.clear_widgets()
         self.sport_cards_dict = {}
+        self.columns = []
+        step = (X_SIZE_SPORT_CARD + X_SPACING_SPORT_CARDS) * self.font_ratio
+        card_size = (X_SIZE_SPORT_CARD * self.font_ratio, Y_SIZE_SPORT_CARD * self.font_ratio)
 
-    def build_tree(self, sports_unlocking_progress: dict):
-        self.sport_cards_dict = {}
-        self.sports_unlocking_progress = sports_unlocking_progress
-
-        # Iterate over the sports to divide them in the categories
-        sport_classes = [[]]
-        for sport in SPORTS:
-            if len(SPORTS[sport].requirements) == 0:
-                sport_classes[0].append(sport)
-            else:
-                requirement = SPORTS[sport].requirements[0]
-                for i in range(len(sport_classes)):
-                    if requirement in sport_classes[i]:
-                        class_id = i + 1
-                if class_id > len(sport_classes) - 1:
-                    sport_classes.append([])
-                sport_classes[class_id].append(sport)
-
-        # Duplicate the first and last sport of each category except the last one
-        for i in range(len(sport_classes) - 1):
-            sport_classes[i].append(sport_classes[i][0])
-
-        # Create the sport cards
-        for i in range(len(sport_classes)):
-            for j, sport in enumerate(sport_classes[i]):
-                if sport not in self.sport_cards_dict:
-                    self.sport_cards_dict[sport] = []
-                pos = compute_sport_card_position(i, j, self.font_ratio)
-                size = (X_SIZE_SPORT_CARD * self.font_ratio,
-                        Y_SIZE_SPORT_CARD * self.font_ratio)
-
-                # Create the widget and add it
-                current_sport_card = SportCard(
-                    sport_skills=SPORTS[sport].stats,
-                    pos=pos,
-                    size=size,
+        levels = get_sports_by_level()
+        self.loop_width = step * len(levels[0])
+        for level, list_sports in enumerate(levels):
+            for index, sport_id in enumerate(list_sports):
+                x, y = compute_sport_card_position(
+                    sport_class_id=level, sport_id_in_class=index, font_ratio=self.font_ratio)
+                card = SportCard(
+                    sport_skills=SPORTS[sport_id].stats,
+                    pos=(x, y),
+                    size=card_size,
                     font_ratio=self.font_ratio,
-                    sport_id=sport,
-                    unlock_sport_mode=self.unlock_sport_mode
-                )
-                self.sport_cards_dict[sport].append(current_sport_card)
-                self.add_widget(current_sport_card)
-
-                # Add the links if needed
-                if i != len(sport_classes) - 1:
-                    if not (len(sport_classes[i]) != len(sport_classes[i + 1]) and j == len(sport_classes[i]) - 1):
-                        right_link = SportCardLink(
+                    sport_id=sport_id,
+                    unlock_sport_mode=self.unlock_sport_mode)
+                self.sport_cards_dict[sport_id] = card
+                widgets = [card]
+                if level < len(levels) - 1:
+                    widgets += [
+                        SportCardLink(
                             font_ratio=self.font_ratio,
-                            pos=(pos[0] + X_SIZE_SPORT_CARD*self.font_ratio /
-                                 2, pos[1] + Y_SIZE_SPORT_CARD*self.font_ratio),
-                            size=(
-                                (X_SPACING_SPORT_CARDS + X_SIZE_SPORT_CARD)*self.font_ratio / 2, Y_SPACING_SPORT_CARDS*self.font_ratio)
-                        )
-                        self.add_widget(right_link)
-                    if j != 0:
-                        left_link = SportCardLink(
-                            font_ratio=self.font_ratio,
-                            mode="left",
-                            pos=(pos[0] - X_SPACING_SPORT_CARDS*self.font_ratio /
-                                 2, pos[1] + Y_SIZE_SPORT_CARD*self.font_ratio),
-                            size=(
-                                (X_SPACING_SPORT_CARDS + X_SIZE_SPORT_CARD)*self.font_ratio / 2, Y_SPACING_SPORT_CARDS*self.font_ratio)
-                        )
-                        self.add_widget(left_link)
+                            mode=mode,
+                            pos=(link_x, y + card_size[1]),
+                            size=(step / 2, Y_SPACING_SPORT_CARDS * self.font_ratio))
+                        for mode, link_x in (
+                            ("right", card.center_x), ("left", card.center_x - step / 2))]
+                self.columns.append({
+                    "loop": 0,
+                    "center_x": card.center_x,
+                    "widgets": [(widget, widget.x) for widget in widgets]})
+                for widget in widgets:
+                    self.add_widget(widget)
 
-        # Set the size of the widget
-        x_size, _ = compute_sport_card_position(
-            sport_class_id=0, sport_id_in_class=len(sport_classes[0]), font_ratio=self.font_ratio)
-        _, y_size = compute_sport_card_position(
-            sport_class_id=len(sport_classes), sport_id_in_class=0, font_ratio=self.font_ratio)
-        self.size = (x_size + (X_SIZE_SPORT_CARD +
-                     X_SPACING_SPORT_CARDS) * self.font_ratio / 2, y_size - Y_SPACING_SPORT_CARDS * self.font_ratio / 2)
+        _, height = compute_sport_card_position(
+            sport_class_id=len(levels), sport_id_in_class=0, font_ratio=self.font_ratio)
+        self.size = (NUMBER_LOOPS * self.loop_width, height)
+
+    def on_parent(self, _, scrollview: ScrollView | None) -> None:
+        if scrollview is not None:
+            scrollview.bind(scroll_x=self.update_loop, width=self.update_loop)
+
+    def update_loop(self, *_) -> None:
+        """
+        Put each card in the loop which is the closest to the middle of the screen.
+        """
+        if self.parent is None:
+            return
+        middle = self.parent.scroll_x * (self.width - self.parent.width) + self.parent.width / 2
+        for column in self.columns:
+            loop = round((middle - column["center_x"]) / self.loop_width)
+            if loop != column["loop"]:
+                column["loop"] = loop
+                for widget, x in column["widgets"]:
+                    widget.x = x + loop * self.loop_width
+
+    def show_sport(self, sport_id: str) -> None:
+        """
+        Scroll to put a sport in the middle of the screen.
+        """
+        if self.parent is None or sport_id not in self.sport_cards_dict:
+            return
+        card = self.sport_cards_dict[sport_id]
+        column = next(
+            column for column in self.columns if column["widgets"][0][0] is card)
+        x = column["center_x"] + NUMBER_LOOPS // 2 * self.loop_width
+        self.parent.scroll_x = (x - self.parent.width / 2) / (self.width - self.parent.width)
+        hidden_height = self.height - self.parent.height
+        if hidden_height > 0:
+            self.parent.scroll_y = clamp(
+                (card.center_y - self.parent.height / 2) / hidden_height)
+        self.update_loop()
 
     def update_all_sports_cards(self):
-        for sport_id in self.sport_cards_dict:
-            # When there are several cards for the same sport (extremities sports like cheese-rolling)
-            for card in self.sport_cards_dict[sport_id]:
-                card.update_display()
-
-
-class SportTree(Widget):
-    """
-    Class to create the entire sports tree.
-    """
-
-    sports_unlocking_progress: dict
-
-    # Font
-    font_size = FONTS_SIZES.button
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-    font_ratio = NumericProperty(1)
-
-    def __init__(self, sports_unlocking_progress: dict, **kwargs):
-        super().__init__(**kwargs)
-        self.sports_unlocking_progress = sports_unlocking_progress
+        for card in self.sport_cards_dict.values():
+            card.update_display()

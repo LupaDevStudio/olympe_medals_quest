@@ -64,6 +64,13 @@ from tools.olympe import (
     get_events_dict
 )
 
+#################
+### Constants ###
+#################
+
+# The instructions are only displayed during this dialog
+FIRST_DIALOG = "introduction"
+
 #############
 ### Class ###
 #############
@@ -112,10 +119,8 @@ class DialogScreen(OlympeScreen):
         # Reset the variables and start the dialog
         self.dialog_frame_counter = -1
         # The original content must not be modified, since it depends on the game
-        # Some characters only take part in the dialog if they have already been met
-        self.dialog_content_list = [
-            copy.deepcopy(frame) for frame in DIALOGS_DICT[TEXT.language][self.dialog_code]
-            if frame.get("needs_character") in [None, *self.GAME.unlocked_characters]]
+        self.dialog_content_list = copy.deepcopy(
+            DIALOGS_DICT[TEXT.language][self.dialog_code])
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout
@@ -129,8 +134,26 @@ class DialogScreen(OlympeScreen):
             talking_speed_dict=TALKING_SPEED_DICT,
             sound_mixer=sound_mixer,
             music_mixer=music_mixer,
-            voice_volume=USER_DATA.settings["voice_volume"]
+            voice_volume=USER_DATA.settings["voice_volume"],
+            hint_text=TEXT.general["touch_to_continue"]
+            if self.dialog_code == FIRST_DIALOG else ""
         )
+
+    def on_touch_down(self, touch) -> bool:
+        """
+        Continue the dialog with a touch anywhere on the screen.
+        """
+        if self.can_skip and self.ids.skip_dialog_button.collide_point(*touch.pos):
+            return super().on_touch_down(touch)
+        if not touch.is_mouse_scrolling:
+            self.ids.dialog_layout.pass_current_frame()
+        return True
+
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        self.ids.dialog_layout.stop_scrolling()
+        self.ids.dialog_layout.hide_end_of_text()
+        music_mixer.fade_volume(music_mixer.default_volume)
 
     def post_treat_dialog_text(self):
         """
@@ -144,8 +167,18 @@ class DialogScreen(OlympeScreen):
             "[THE_NEW_SPORT_CAPITALIZE]": the_name[0].upper() + the_name[1:],
             "[A_NEW_SPORT]": first_sport_text["a_name"],
             "[SKILL_NEW_SPORT]": TEXT.stats[first_sport.stats[0]].lower(),
+            "[THE_LAST_SPORT]": TEXT.sports[self.GAME.unlocked_sports[-1]]["the_name"],
             "[NAME_ATHLETE]": self.name_athlete
         }
+
+        # First sport of the second level, and the two sports it is made of
+        for sport_id in self.GAME.unlocked_sports:
+            sport: Sport = SPORTS[sport_id]
+            if sport.category == 2:
+                dict_codes["[THE_SPORT_LEVEL_2]"] = TEXT.sports[sport_id]["the_name"]
+                for index, origin_id in enumerate(sport.requirements, start=1):
+                    dict_codes[f"[THE_ORIGIN_{index}]"] = TEXT.sports[origin_id]["the_name"]
+                break
 
         for frame in self.dialog_content_list:
             if "text" in frame:
@@ -241,7 +274,6 @@ class DialogScreen(OlympeScreen):
     def skip_dialog(self):
         self.ids.dialog_layout.stop_scrolling()
         sound_mixer.stop()
-        music_mixer.change_volume(music_mixer.default_volume)
         self.ids.dialog_layout.on_dialog_end()
 
     def create_first_athlete_popup(self):

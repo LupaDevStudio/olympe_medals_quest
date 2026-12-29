@@ -14,6 +14,8 @@ from functools import partial
 ### Kivy imports ###
 
 from kivy.clock import Clock
+from kivy.core.text import Label as CoreLabel
+from kivy.core.window import Window
 from kivy.properties import (
     StringProperty,
     NumericProperty,
@@ -45,29 +47,40 @@ from tools.constants import (
     SHARED_DATA
 )
 from tools.graphics import (
+    BUTTON_HEIGHT,
+    FONTS_SIZES,
+    HEADER_HEIGHT,
+    MARGIN,
+    MAX_POPUP_HEIGHT,
     NAVIGATION_BAR_HEIGHT,
     SCROLLVIEW_WIDTH,
     TABS_HEIGHT,
     TOP_BAR_HEIGHT
 )
 from tools.path import (
-    PATH_ICONS
+    PATH_ICONS,
+    PATH_TEXT_FONT
 )
 from tools.data_structures import (
     Game
+)
+from tools.memory import (
+    TIME_BEFORE_CHECK,
+    delete_old_objects
 )
 from tools.navigation import (
     NAVIGATION_ICONS,
     get_navigation_menus,
     is_menu_unlocked
 )
+from tools.olympe import add_immediate_notifications
 
 #################
 ### Constants ###
 #################
 
 # Widgets of the long lists created before the screen is displayed
-NUMBER_FIRST_WIDGETS = 5
+NUMBER_FIRST_WIDGETS = 3
 
 #############
 ### Class ###
@@ -95,6 +108,8 @@ class OlympeScreen(ImprovedScreen):
     # Space available for the content, between the bars
     # Widgets of a long list which are still to create
     filling_event = None
+    # Deletion of the widgets of the previous menus
+    memory_event = None
     content_y = NumericProperty(0.025)
     content_height = NumericProperty(0.95 - TOP_BAR_HEIGHT)
     GAME = Game()
@@ -214,6 +229,7 @@ class OlympeScreen(ImprovedScreen):
             "icon_source": PATH_ICONS + NAVIGATION_ICONS[screen_name] + ".png",
             "text": TEXT.navigation[screen_name],
             "is_selected": screen_name == self.navigation_id,
+            "is_current_screen": screen_name == self.name,
             "badge": number_things,
             "release_function": partial(self.go_to_menu, screen_name)
         } for screen_name, number_things in get_navigation_menus(GAME=self.GAME).items()])
@@ -244,6 +260,27 @@ class OlympeScreen(ImprovedScreen):
     def go_to_menu(self, screen_name: str) -> None:
         if screen_name != self.name:
             self.go_to_next_screen(screen_name=screen_name)
+
+    def launch_immediate_dialog(self) -> None:
+        """
+        Launch the dialog caused by the last action of the user, before coming back here.
+
+        If there are several ones, the others are available on the main screen.
+        """
+        list_dialogs = add_immediate_notifications(GAME=self.GAME)
+        if list_dialogs == []:
+            return
+        USER_DATA.save_changes()
+        dialog_id = list_dialogs[0]
+        self.go_to_next_screen(
+            screen_name="dialog",
+            next_dict_kwargs={
+                "dialog_code": dialog_id,
+                "name_athlete": self.GAME.notifications_data.get(
+                    dialog_id, {}).get("name_athlete", ""),
+                "next_screen": self.name,
+                "next_dict_kwargs": {}
+            })
 
     def press_back(self) -> bool:
         """
@@ -292,17 +329,16 @@ class OlympeScreen(ImprovedScreen):
 
     def get_popup_size_hint(self, text: str) -> tuple[float, float]:
         """
-        Choose the size of a popup depending on the length of its text.
+        Choose the size of a popup, to have just enough space for its text.
         """
-        # Each paragraph takes at least one line
-        length = sum(max(len(line), 45) for line in text.split("\n"))
-        if length > 450:
-            return (SCROLLVIEW_WIDTH, 0.8)
-        if length > 300:
-            return (SCROLLVIEW_WIDTH, 0.6)
-        if length > 135:
-            return (SCROLLVIEW_WIDTH, 0.4)
-        return (SCROLLVIEW_WIDTH, 0.3)
+        text_width = 0.98 * SCROLLVIEW_WIDTH * Window.width - 8 * self.font_ratio
+        label = CoreLabel(
+            text=text, font_size=FONTS_SIZES.label * self.font_ratio, font_name=PATH_TEXT_FONT,
+            text_size=(text_width, None))
+        label.refresh()
+        height = label.texture.height + self.font_ratio * (
+            HEADER_HEIGHT + BUTTON_HEIGHT + 5 * MARGIN)
+        return (SCROLLVIEW_WIDTH, min(height / Window.height, MAX_POPUP_HEIGHT))
 
     def create_message_popup(self, code: str | None = None, confirm_function = lambda: 1 + 1, title: str | None = None, text: str | None = None):
         if text is None:
@@ -416,8 +452,17 @@ class OlympeScreen(ImprovedScreen):
             self.filling_event.cancel()
             self.filling_event = None
 
+    def on_enter(self, *args):
+        super().on_enter(*args)
+        # The text of the dialogs is moving
+        if self.name != "dialog":
+            self.memory_event = Clock.schedule_once(delete_old_objects, TIME_BEFORE_CHECK)
+
     def on_leave(self, *args):
         super().on_leave(*args)
+        if self.memory_event is not None:
+            self.memory_event.cancel()
+            self.memory_event = None
         self.cancel_filling()
 
         # Reset scrollview if it exists

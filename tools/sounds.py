@@ -36,7 +36,8 @@ REPORT_EFFECTS = {
     "objectives_all_done": "objective",
     "objective_done": "objective",
     "contract_done": "objective",
-    "sport_unlocked": "objective"
+    "sport_unlocked": "objective",
+    "first_sport_unlocked": "objective"
 }
 
 #################

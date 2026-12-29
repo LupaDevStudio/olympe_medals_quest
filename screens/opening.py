@@ -22,6 +22,7 @@ from kivy.uix.label import Label
 from lupa_libraries import (
     ImprovedScreen
 )
+from tools.memory import ignore_loaded_objects
 from tools.path import (
     PATH_IMAGES
 )
@@ -101,5 +102,7 @@ class OpeningScreen(ImprovedScreen):
             temp_screen = self.screens_class_dict[screen_name](
                 name=screen_name)
             self.manager.add_widget(temp_screen)
+
+        ignore_loaded_objects()
 
         Clock.schedule_once(self.switch_to_menu)

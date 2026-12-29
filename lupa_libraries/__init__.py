@@ -12,6 +12,8 @@ from lupa_libraries.screen_manager import (
 ### Custom widgets ###
 
 from lupa_libraries.custom_widgets import (
+    CalendarAnimation,
+    IconOption,
     LoadingPopup,
     PressedButton,
     IconPressedButton,
@@ -23,6 +25,8 @@ from lupa_libraries.custom_widgets import (
     CharacterWithNameLayout,
     CharacterWithMainInfoFireLayout,
     CharacterInfoWithMainSportsLayout,
+    CharacterInfoButton,
+    CharacterNameButton,
     CharacterSkillsLayout,
     SurroundedLabel,
     OlympeCard,
@@ -36,8 +40,7 @@ from lupa_libraries.custom_widgets import (
     SportLabelButton,
     SmallRoomCard,
     CompleteRoomCard,
-    CompleteMedalsCard,
-    SmallMedalsCard,
+    MedalSlot,
     SaveCard,
     StatBar,
     OlympePopup,
@@ -53,6 +56,7 @@ from lupa_libraries.custom_widgets import (
     AutoLabel,
     ChoiceCard,
     CustomScrollview,
+    AchievementCard,
     GoalRow,
     OlympeContentPopup,
     RowLayout,

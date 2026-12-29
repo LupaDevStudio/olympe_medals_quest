@@ -22,13 +22,14 @@
         },
         "2": {
             "unlocked_activities": [
-                "therapeutic_massage"
+                "therapeutic_massage",
+                "reeducation_1"
             ],
             "price": 40000
         },
         "3": {
             "unlocked_activities": [
-                "reeducation"
+                "reeducation_2"
             ],
             "price": 100000
         }

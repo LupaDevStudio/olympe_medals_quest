@@ -19,6 +19,14 @@
             [
                 "illness",
                 "heal_one_trimester"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",
@@ -31,6 +39,14 @@
             [
                 "illness",
                 "heal_all"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",
@@ -42,6 +58,10 @@
         "effects": [
             [
                 "fatigue",
+                -0.25
+            ],
+            [
+                "injury_risk",
                 -0.2
             ]
         ],
@@ -52,21 +72,49 @@
         "effects": [
             [
                 "fatigue",
-                -0.2
+                -0.3
             ],
             [
                 "injury_risk",
-                -0.2
+                -0.4
             ]
         ],
         "category": "break",
         "price": 5000
     },
-    "reeducation": {
+    "reeducation_1": {
+        "effects": [
+            [
+                "injury",
+                "heal_one_trimester"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
+            ]
+        ],
+        "category": "break",
+        "all_trimester": true,
+        "can_be_done_when_hurt": true,
+        "price": 3000
+    },
+    "reeducation_2": {
         "effects": [
             [
                 "injury",
                 "heal_all"
+            ],
+            [
+                "fatigue",
+                -0.45
+            ],
+            [
+                "injury_risk",
+                -0.3
             ]
         ],
         "category": "break",
@@ -188,7 +236,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.2
+                -0.45
             ]
         ],
         "category": "break",
@@ -198,7 +246,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.4
+                -0.7
             ]
         ],
         "category": "break",
@@ -208,7 +256,7 @@
         "effects": [
             [
                 "fatigue",
-                -0.8
+                -1
             ]
         ],
         "category": "break",

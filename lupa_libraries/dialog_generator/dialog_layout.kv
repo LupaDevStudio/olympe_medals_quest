@@ -1,105 +1,125 @@
 #:kivy 2.2.1
-#:set OFFSET 10
-#:set WIDTH_HINT_TOP 0.775
-#:set CHARACTER_HEIGHT_HINT 0.275
+#:import fit_text lupa_libraries.custom_widgets._common.fit_text
+#:set OFFSET 12
+#:set PORTRAIT_SIZE 235
+#:set PANEL_HEADER_HEIGHT 56
+#:set PANEL_BOTTOM 30
+#:set END_ARROW_WIDTH 13
+#:set END_ARROW_HEIGHT 7
 
 <DialogLayout>:
 
+    # Character standing behind the panel. Phil is on the left, and the others on the right
+    Image:
+        id: portrait
+        source: root.character_image
+        opacity: 0 if root.is_image_mode else root.portrait_opacity
+        fit_mode: "contain"
+        size_hint: (None, None)
+        size: (PORTRAIT_SIZE*root.font_ratio, PORTRAIT_SIZE*root.font_ratio)
+        x: root.portrait_offset + (OFFSET*root.font_ratio if root.is_left else root.width - self.width - OFFSET*root.font_ratio)
+        y: panel.top - 2*root.font_ratio
+
+    # Only the background is displayed when the dialog stops on an image
     RelativeLayout:
-        # Only the background is displayed when the dialog stops on an image
+        id: panel
         opacity: 0 if root.is_image_mode else 1
-        size_hint: (1, 1-0.14)
-        pos_hint: {"center_x": 0.5}
-        y: next_button.height + OFFSET * root.font_ratio
+        size_hint: (1, None)
+        height: root.bubble_height + PANEL_HEADER_HEIGHT*root.font_ratio
+        y: PANEL_BOTTOM*root.font_ratio
 
         canvas.before:
             Color:
                 rgba: root.background_color
-            # Top rectangle
-            RoundedRectangle:
-                pos: 0, (1-CHARACTER_HEIGHT_HINT)*self.height - 2*OFFSET*root.font_ratio
-                size: WIDTH_HINT_TOP*self.width, (CHARACTER_HEIGHT_HINT)*self.height + 2*OFFSET*root.font_ratio
-                radius: [RADIUS_CARD*root.font_ratio]
-            # Bottom rectangle
             RoundedRectangle:
                 pos: 0, 0
-                size: self.width, (1-CHARACTER_HEIGHT_HINT)*self.height - 3*OFFSET*root.font_ratio
+                size: self.size
                 radius: [RADIUS_CARD*root.font_ratio]
+            # Strip with the name of the character
+            Color:
+                rgba: COLORS.dialog_header
+            RoundedRectangle:
+                pos: 0, root.bubble_height
+                size: self.width, PANEL_HEADER_HEIGHT*root.font_ratio
+                radius: [RADIUS_CARD*root.font_ratio, RADIUS_CARD*root.font_ratio, 0, 0]
+            Color:
+                rgba: COLORS.gold
+            Rectangle:
+                pos: 0, root.bubble_height
+                size: self.width, 1.5*root.font_ratio
             Color:
                 rgba: COLORS.border
             Line:
-                rounded_rectangle: 0, 0, self.width, (1-CHARACTER_HEIGHT_HINT)*self.height - 3*OFFSET*root.font_ratio, RADIUS_CARD*root.font_ratio
-                width: BUTTON_LINE_WIDTH*root.font_ratio
-            Line:
-                rounded_rectangle: 0, (1-CHARACTER_HEIGHT_HINT)*self.height - 2*OFFSET*root.font_ratio, WIDTH_HINT_TOP*self.width, (CHARACTER_HEIGHT_HINT)*self.height + 2*OFFSET*root.font_ratio, RADIUS_CARD*root.font_ratio
-                width: BUTTON_LINE_WIDTH*root.font_ratio
+                rounded_rectangle: 0, 0, self.width, self.height, RADIUS_CARD*root.font_ratio
+                width: LARGE_LINE_WIDTH
 
-        # Image of the character
-        CharacterButtonWithIcon:
-            id: image
-            image_source: root.character_image
-            size_hint_character: (None, 1)
-            line_color: root.frame_color
-            line_width: root.frame_width
-            font_ratio: root.font_ratio
-            disable_button: True
-            x: OFFSET*root.font_ratio
-            y: (1-CHARACTER_HEIGHT_HINT)*self.parent.height - OFFSET*root.font_ratio
-            size_hint: (None, CHARACTER_HEIGHT_HINT)
-            width: self.height
-        
         # Name of the character
         Label:
             text: root.character_name
-            y: (1-CHARACTER_HEIGHT_HINT/2)*self.parent.height
-            x: 2*OFFSET*root.font_ratio + image.width
             size_hint: (None, None)
-            width: WIDTH_HINT_TOP*self.parent.width - self.x - OFFSET*root.font_ratio
-            height: CHARACTER_HEIGHT_HINT/2*self.parent.height - 3*OFFSET*root.font_ratio
+            size: (self.parent.width - 2*OFFSET*root.font_ratio, 26*root.font_ratio)
+            x: OFFSET*root.font_ratio
+            y: root.bubble_height + 26*root.font_ratio
             font_name: root.font_name_title
             font_size: root.font_ratio*root.font_size_character_name
             color: COLORS.gold
             text_size: self.size
-            halign: "left"
+            halign: "left" if root.is_left else "right"
             valign: "middle"
 
         # Title of the character
         Label:
             text: root.character_title
-            x: 2*OFFSET*root.font_ratio + image.width
-            y: (1-CHARACTER_HEIGHT_HINT)*self.parent.height-OFFSET*root.font_ratio
             size_hint: (None, None)
-            width: WIDTH_HINT_TOP*self.parent.width - self.x - OFFSET*root.font_ratio
-            height: 2*CHARACTER_HEIGHT_HINT/3*self.parent.height
-            font_name: root.font_name_title
-            font_size: root.font_ratio*root.font_size_character_title
-            color: root.font_color
+            size: (self.parent.width - 2*OFFSET*root.font_ratio, 20*root.font_ratio)
+            x: OFFSET*root.font_ratio
+            y: root.bubble_height + 7*root.font_ratio
+            font_name: root.font_name_text
+            font_size: fit_text(self.text, self.font_name, root.font_ratio*root.font_size_character_title, self.width, self.height)[0]
+            color: COLORS.gray_text
             text_size: self.size
-            halign: "left"
+            halign: "left" if root.is_left else "right"
             valign: "middle"
 
         # Dialog content
         Label:
             text: root.text
             x: OFFSET*root.font_ratio
-            y: OFFSET*root.font_ratio
+            # With a fixed height, the last line would disappear because of the rounding
+            y: root.bubble_height - OFFSET*root.font_ratio - self.height
             size_hint: (None, None)
             width: self.parent.width - 2*OFFSET*root.font_ratio
-            height: (1-CHARACTER_HEIGHT_HINT)*self.parent.height - 5*OFFSET*root.font_ratio
+            height: self.texture_size[1]
             font_name: root.font_name_text
             font_size: root.font_ratio*root.font_size_text
             color: root.font_color
-            text_size: self.size
+            text_size: (self.width, None)
             halign: "left"
             valign: "top"
             markup: True
 
-    IconPressedButton:
-        id: next_button
-        icon_source: PATH_ICONS + "right_arrow.png"
-        size_hint: (None, 0.14)
-        width: self.height
-        pos_hint: {"right": 1, "y": 0}
-        font_ratio: root.font_ratio
-        effect: ""
-        release_function: root.pass_current_frame
+        # Arrow in the margin below the text, once it is completely displayed
+        Widget:
+            opacity: root.arrow_opacity
+            size_hint: (None, None)
+            size: (END_ARROW_WIDTH*root.font_ratio, END_ARROW_HEIGHT*root.font_ratio)
+            x: self.parent.width - self.width - OFFSET*root.font_ratio
+            y: (2 + 3*root.arrow_offset)*root.font_ratio
+            canvas:
+                Color:
+                    rgba: COLORS.gold
+                SmoothTriangle:
+                    points: self.x, self.top, self.right, self.top, self.center_x, self.y
+
+    # Explanation displayed below the panel during the first dialog
+    Label:
+        text: root.hint_text
+        opacity: root.hint_opacity
+        size_hint: (1, None)
+        height: PANEL_BOTTOM*root.font_ratio
+        y: 0
+        font_name: root.font_name_title
+        font_size: FONTS_SIZES.label*root.font_ratio
+        color: COLORS.white
+        outline_color: COLORS.dark_blue
+        outline_width: 2

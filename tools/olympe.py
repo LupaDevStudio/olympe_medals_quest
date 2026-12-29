@@ -108,6 +108,12 @@ FIRST_PERFORMERS = {
     "first_massaged_athlete": MASSAGES,
     "first_briber": ["secret_bribe"]
 }
+# The first donations of Olympe depend on it: the coffers must be empty after two trimesters
+SALARY_FIRST_ATHLETE = 1200
+# Part of the reduction of the fatigue which is useless, from which the user is warned
+MIN_REST_LOST = 0.005
+# Limit of the raise of an athlete each year, the rest being asked the next year
+MAX_YEARLY_RAISE = 0.5
 # Events of the report about the competitions
 REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
 MAX_COMPETITIONS_REPORT = 3
@@ -136,6 +142,31 @@ def compute_salary(athlete: Athlete, game_difficulty: Literal["easy", "medium", 
     salary = base_salary + ((arithmetic_factor_salary * score_athlete) ** geometric_factor_salary)*1000
 
     return int(salary * athlete.get_trait_factor("salary"))
+
+def raise_salaries(GAME: Game, min_raise: float = 0) -> None:
+    """
+    Raise the salaries of the team according to the level of the athletes, and tell it to the user.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    min_raise : float, optional (default is 0)
+        Smallest raise of all the athletes, compared to their current salary.
+    """
+    list_raises = []
+    for athlete in GAME.team:
+        previous_salary = athlete.salary
+        new_salary = compute_salary(athlete=athlete, game_difficulty=GAME.difficulty)
+        # The athletes never accept a lower salary
+        new_salary = min(
+            max(new_salary, round(previous_salary * (1 + min_raise))),
+            round(previous_salary * (1 + MAX_YEARLY_RAISE)))
+        if new_salary > previous_salary:
+            athlete.set_salary(salary=new_salary)
+            list_raises.append([athlete.full_name, previous_salary, new_salary])
+    if list_raises != []:
+        GAME.add_to_report("salary_raises", RAISES=list_raises)
 
 def get_health_string(athlete: Athlete) -> str:
     is_hurt = athlete.is_hurt
@@ -255,6 +286,10 @@ def get_report_text(GAME: Game) -> str:
                 value = format_money(value)
             elif key == "GOAL":
                 value = get_goal_text(goal=value)
+            elif key == "RAISES":
+                value = "\n".join(
+                    f"  {name} : {format_money(previous)} -> {format_money(new)} $"
+                    for name, previous, new in value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)
     return "\n\n".join(list_lines)
@@ -377,6 +412,40 @@ def get_generic_activity_name_or_description(activity_id: str, mode: Literal["na
     return get_activity_name_or_description(
         full_activity_id=activity_id, mode=mode)
 
+def get_injury_effect_text(athlete: Athlete, activity: Activity, fatigue: float, injury_risk: float) -> str:
+    """
+    Describe how an activity changes the probability to be injured at the end of the trimester.
+
+    Parameters
+    ----------
+    athlete : Athlete
+        Athlete who would perform the activity.
+    activity : Activity
+        Activity to describe.
+    fatigue : float
+        Fatigue of the athlete before the activity.
+    injury_risk : float
+        Injury risk of the athlete before the activity.
+
+    Returns
+    -------
+    str
+        Probabilities before and after the activity, empty if they are the same.
+    """
+    probabilities = [
+        100 * athlete.get_probability_injury(injury_risk=injury_risk, fatigue=fatigue),
+        100 * athlete.get_probability_injury(
+            injury_risk=clamp(injury_risk + activity.get_gain_injury_risk(athlete=athlete)),
+            fatigue=clamp(fatigue + activity.get_gain_fatigue(athlete=athlete)))]
+    # The small variations are only visible with a decimal
+    texts = [str(round(probability)) for probability in probabilities]
+    if texts[0] == texts[1]:
+        texts = [TEXT.format_decimal(probability) for probability in probabilities]
+    if texts[0] == texts[1]:
+        return ""
+    return TEXT.schedule["injury_evolution"].replace("@", texts[0]).replace("€", texts[1])
+
+
 def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, activity_pos_in_planning: int) -> str:
     """
     Describe the effects of an activity on an athlete.
@@ -438,8 +507,11 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         add_effect(
             TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)), "%")
     if "injury" in GAME.unlocked_modes:
-        add_effect(
-            TEXT.schedule["injury_risk"], round(100*activity.get_gain_injury_risk(athlete=athlete)), "%")
+        injury_text = get_injury_effect_text(
+            athlete=athlete, activity=activity, fatigue=current_skills["fatigue"],
+            injury_risk=current_skills["injury_risk"])
+        if injury_text != "":
+            list_effects.append(injury_text)
 
     # Progress of the research of a sport and level of the rivals during the next FIGHT
     research_progress = 0
@@ -452,7 +524,14 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
     add_effect(TEXT.schedule["research"], round(100*research_progress), "%")
 
     if activity.healed_health_type is not None:
-        list_effects.append(TEXT.schedule["healing"])
+        list_effects.append(TEXT.schedule[
+            "healing_injury" if activity.healed_health_type == "injury" else "healing"])
+
+    # The fatigue can not be negative, so a better rest is sometimes useless. The rest is not the
+    # purpose of the treatments
+    elif "fatigue" in GAME.unlocked_modes and \
+            current_skills["fatigue"] + activity.get_gain_fatigue(athlete=athlete) < -MIN_REST_LOST:
+        list_effects.append(TEXT.schedule["rest_lost"])
 
     return "\n".join(list_effects)
 
@@ -726,9 +805,11 @@ def generate_athlete(
 
     return athlete
 
-def add_basic_recruits(GAME: Game, number: int, max_price: int | None = None) -> None:
+def add_basic_recruits(
+        GAME: Game, number: int, max_price: int | None = None,
+        with_last_sport: bool = False) -> None:
     """
-    Add recrutable athletes with a basic level, practicing the first sport.
+    Add recrutable athletes with a basic level, practicing the first sport by default.
 
     Parameters
     ----------
@@ -738,12 +819,15 @@ def add_basic_recruits(GAME: Game, number: int, max_price: int | None = None) ->
         Number of athletes to add.
     max_price : int | None, optional (default is None)
         Highest recruit price accepted by the athletes.
+    with_last_sport : bool, optional (default is False)
+        Whether all the athletes except one practice the last sport accepted at the FIGHT.
     """
     new_athletes_list = []
-    for _ in range(number):
+    for index in range(number):
         athlete = generate_athlete(
             GAME=GAME,
-            main_sport=GAME.first_sport,
+            main_sport=GAME.unlocked_sports[-1] if with_last_sport and index > 0 else
+            GAME.first_sport,
             max_level=MIN_LEVEL_SPECIALIST,
             age=rd.randint(16, 28),
             time_for_recruit=4)
@@ -845,10 +929,11 @@ def generate_and_add_first_athlete(GAME: Game, main_sport: str) -> None:
         GAME=GAME,
         age=rd.randint(16, 22),
         recruit_price=0,
-        salary=3500,
+        salary=SALARY_FIRST_ATHLETE,
         main_sport=main_sport,
         second_sport=None,
         gender=gender,
+        # Revealed when the traits are introduced
         trait=""
     )
 
@@ -913,6 +998,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = set(value) <= set(GAME.unlocked_modes)
         elif key == "min_room_level":
             is_satisfied = GAME.get_room_level(room_id=value[0]) >= value[1]
+        elif key == "min_sports_complex_level":
+            is_satisfied = GAME.sports_complex.current_level >= value
         elif key == "max_room_level":
             is_satisfied = GAME.get_room_level(room_id=value[0]) <= value[1]
         elif key == "seen_dialog":
@@ -932,6 +1019,8 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = len(GAME.medals) >= value
         elif key == "researching_sport":
             is_satisfied = (GAME.get_current_unlocking_sport() is not None) == value
+        elif key == "min_number_sports":
+            is_satisfied = len(GAME.unlocked_sports) >= value
         elif key == "min_age":
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":
@@ -943,11 +1032,14 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
             is_satisfied = any(
                 SPORTS[medal.sport_id].category == value[0] and medal.type_medal in value[1]
                 for medal in GAME.medals)
-        elif key == "available_sport_category":
-            # All the requirements of at least one sport are unlocked
-            is_satisfied = any(
-                sport.category == value and set(sport.requirements) <= set(GAME.unlocked_sports)
-                for sport in SPORTS.values())
+        elif key == "gold_all_sports":
+            gold_sports = {
+                medal.sport_id for medal in GAME.medals if medal.type_medal == "gold"}
+            is_satisfied = (gold_sports >= set(SPORTS)) == value
+        elif key == "min_number_sports_category":
+            is_satisfied = sum(
+                SPORTS[sport_id].category == value[0]
+                for sport_id in GAME.unlocked_sports) >= value[1]
         elif key == "without_cheating":
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":
@@ -1000,6 +1092,14 @@ def choose_athlete_event(GAME: Game, mode: str) -> Athlete | None:
             GAME.team, key=lambda athlete: (not athlete.is_hurt, athlete.fatigue))
     return GAME.get_first_athlete()
 
+def is_story_event_possible(GAME: Game, event_id: str) -> bool:
+    """
+    Check that an event of the story has not been seen yet, and that its date is reached.
+    """
+    event_dict = EVENTS_DICT["story"][event_id]
+    return event_id not in GAME.seen_dialogs and "year" in event_dict and \
+        (GAME.year, GAME.trimester) >= (event_dict["year"], event_dict["trimester"])
+
 def update_notifications(GAME: Game) -> None:
     """
     Choose the events that occur during the current trimester.
@@ -1014,9 +1114,7 @@ def update_notifications(GAME: Game) -> None:
     ### For story events ###
 
     for event_id, event_dict in EVENTS_DICT["story"].items():
-        if event_id in GAME.seen_dialogs or "year" not in event_dict:
-            continue
-        if (GAME.year, GAME.trimester) < (event_dict["year"], event_dict["trimester"]):
+        if not is_story_event_possible(GAME=GAME, event_id=event_id):
             continue
         # Some events are the direct continuation of another one of the same trimester
         conditions = event_dict.get("conditions", {}).copy()
@@ -1063,13 +1161,44 @@ def update_notifications(GAME: Game) -> None:
     GAME.notifications_list = [event_id for _, event_id in list_events]
     GAME.notifications_data = {}
     for event_id in GAME.notifications_list:
-        mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
-        athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
-        if athlete is not None:
-            GAME.notifications_data[event_id] = {
-                "athlete_id": athlete.id,
-                "name_athlete": athlete.full_name
-            }
+        choose_notification_data(GAME=GAME, event_id=event_id)
+
+def choose_notification_data(GAME: Game, event_id: str) -> None:
+    """
+    Save the athlete concerned by an event, if there is one.
+    """
+    mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
+    athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
+    if athlete is not None:
+        GAME.notifications_data[event_id] = {
+            "athlete_id": athlete.id,
+            "name_athlete": athlete.full_name
+        }
+
+def add_immediate_notifications(GAME: Game) -> list[str]:
+    """
+    Add the events caused by a decision of the user, without waiting for the next trimester.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    list[str]
+        Ids of the new events.
+    """
+    list_events = [
+        event_id for event_id, event_dict in EVENTS_DICT["story"].items()
+        if event_dict.get("immediate", False) and
+        event_id not in GAME.notifications_list and
+        is_story_event_possible(GAME=GAME, event_id=event_id) and
+        check_event_conditions(GAME=GAME, conditions=event_dict.get("conditions", {}))]
+    GAME.notifications_list += list_events
+    for event_id in list_events:
+        choose_notification_data(GAME=GAME, event_id=event_id)
+    return list_events
 
 def add_new_elements(list_to_update: list, new_elements: list) -> None:
     for element in new_elements:
@@ -1149,6 +1278,17 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
             GAME.update_athletes_bonus()
             GAME.add_to_report("experience_bonus", BONUS=int(100*value_effect))
 
+        elif key_effect == "reveal_traits":
+            for athlete in GAME.reveal_traits():
+                GAME.add_to_report(
+                    "trait_revealed",
+                    NAME=athlete.full_name,
+                    TRAIT=TEXT.traits[athlete.trait]["name"],
+                    DESCRIPTION=TEXT.traits[athlete.trait]["description"])
+
+        elif key_effect == "min_raise":
+            raise_salaries(GAME=GAME, min_raise=value_effect)
+
         elif key_effect == "rivals_malus":
             GAME.rivals_malus = min(GAME.rivals_malus + value_effect, MAX_RIVALS_MALUS)
             GAME.add_to_report("rivals_malus", MALUS=round(100*value_effect))
@@ -1205,9 +1345,9 @@ def finish_dialog(GAME: Game, dialog_code: str) -> None:
 ### Achievements ###
 ####################
 
-def get_unlocked_achievements(GAME: Game) -> list[str]:
+def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     """
-    Compute the achievements satisfied by the current state of the game.
+    Compute the progress of all the achievements in a game.
 
     Parameters
     ----------
@@ -1216,35 +1356,46 @@ def get_unlocked_achievements(GAME: Game) -> list[str]:
 
     Returns
     -------
-    list[str]
-        Ids of the achievements.
+    dict[str, tuple[float, float]]
+        Current value and value to reach, for each id of achievement.
     """
     gold_categories = [
         SPORTS[medal.sport_id].category for medal in GAME.medals if medal.type_medal == "gold"]
-    list_skills = [
-        skill for athlete in GAME.team for skill in athlete.get_skills().values()]
+    list_points = [
+        skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
+    max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
 
-    conditions = {
-        "first_medal": len(GAME.medals) >= 1,
-        "gold_1": 1 in gold_categories,
-        "gold_2": 2 in gold_categories,
-        "gold_3": 3 in gold_categories,
-        "medals_10": len(GAME.medals) >= 10,
-        "medals_50": len(GAME.medals) >= 50,
-        "team_5": GAME.number_athletes >= 5,
-        "team_20": GAME.number_athletes >= 20,
-        "money": GAME.money >= 1000000,
-        "sports_10": len(GAME.unlocked_sports) >= 10,
-        "sports_all": len(GAME.unlocked_sports) == len(SPORTS),
-        "sports_complex": GAME.sports_complex.current_level == len(SPORTS_COMPLEX_EVOLUTION_DICT),
-        "reputation": any(athlete.reputation >= 900 for athlete in GAME.team),
-        "rank_s": any(skill["points"] >= 60 for skill in list_skills),
-        "secrets": GAME.has_cheated,
-        "olympe_ending": GAME.ending == "olympe",
-        "ariane_ending": GAME.ending == "ariane",
-        "difficult": GAME.ending != "" and GAME.difficulty == "difficult"
+    return {
+        "first_medal": (len(GAME.medals), 1),
+        "gold_1": (gold_categories.count(1), 1),
+        "gold_2": (gold_categories.count(2), 1),
+        "gold_3": (gold_categories.count(3), 1),
+        "medals_10": (len(GAME.medals), 10),
+        "medals_50": (len(GAME.medals), 50),
+        "team_5": (GAME.number_athletes, 5),
+        "team_20": (GAME.number_athletes, 20),
+        "money": (max(GAME.money, 0), 1000000),
+        "sports_10": (len(GAME.unlocked_sports), 10),
+        "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),
+        "sports_complex": (
+            GAME.sports_complex.current_level, len(SPORTS_COMPLEX_EVOLUTION_DICT)),
+        "reputation": (max_reputation, 900),
+        "rank_s": (max(list_points, default=0), 60),
+        "secrets": (int(GAME.has_cheated), 1),
+        "olympe_ending": (int(GAME.ending == "olympe"), 1),
+        "ariane_ending": (int(GAME.ending == "ariane"), 1),
+        "difficult": (int(GAME.ending != "" and GAME.difficulty == "difficult"), 1)
     }
-    return [achievement_id for achievement_id in conditions if conditions[achievement_id]]
+
+
+def get_unlocked_achievements(GAME: Game) -> list[str]:
+    """
+    Get the ids of the achievements satisfied by the current state of the game.
+    """
+    return [
+        achievement_id for achievement_id, (value, target)
+        in get_achievements_progress(GAME=GAME).items() if value >= target]
+
 
 def update_achievements(GAME: Game) -> None:
     """
@@ -1326,10 +1477,7 @@ def launch_new_phase(GAME: Game, participants_fight: Sequence[str] | None = None
 
     # Update the salaries at the beginning of the year
     if "salary_augmentation" in GAME.unlocked_modes and GAME.trimester == 1:
-        for athlete in GAME.team:
-            new_salary = compute_salary(athlete=athlete, game_difficulty=GAME.difficulty)
-            # The athletes never accept a lower salary
-            athlete.set_salary(salary=max(new_salary, athlete.salary))
+        raise_salaries(GAME=GAME)
 
     # Update the missions of Olympe and the contracts of the sponsors
     update_objectives(GAME=GAME)

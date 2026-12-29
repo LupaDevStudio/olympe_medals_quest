@@ -87,6 +87,15 @@ def needs_research(GAME: Game) -> bool:
             for sport_id in GAME.get_all_sports_from_current_category_or_less())
 
 
+def must_choose_sport(GAME: Game) -> bool:
+    """
+    Check that the user has to choose the first sport to negotiate before the next trimester.
+
+    The first recruits are looking for a second sport, so the story needs this choice.
+    """
+    return needs_research(GAME=GAME) and len(GAME.unlocked_sports) == 1
+
+
 def get_navigation_menus(GAME: Game) -> dict[str, int]:
     """
     Get the items of the navigation bar, with their number of things to see.

@@ -6,40 +6,58 @@ Module to create the medals screen.
 ### Imports ###
 ###############
 
+### Python imports ###
+
+from functools import partial
+
 ### Kivy imports ###
 
-from kivy.properties import (
-    StringProperty,
-    BooleanProperty
-)
 from kivy.core.window import Window
+from kivy.properties import StringProperty
+from kivy.uix.gridlayout import GridLayout
+from kivy.uix.image import Image
 
 ### Local imports ###
 
 from lupa_libraries import (
+    AutoLabel,
+    CharacterButtonWithIcon,
+    MedalSlot,
     OlympeScreen,
-    CompleteMedalsCard,
-    SmallMedalsCard,
-    create_information_label
+    RowLayout
+)
+from lupa_libraries.custom_widgets.sports_tree import (
+    get_sport_state,
+    get_sports_by_level
 )
 from tools.constants import (
-    TEXT,
     SCREEN_BACK_ARROW,
     SCREEN_MONEY_RIGHT,
-    SCREEN_TITLE_ICON
-)
-from tools.graphics import (
-    SCROLLVIEW_WIDTH,
-    HEADER_HEIGHT,
-    MARGIN
+    SCREEN_TITLE_ICON,
+    SHARED_DATA,
+    TEXT,
+    UNKNOWN_VALUE
 )
 from tools.data_structures import (
-    Medal,
-    SPORTS
+    SPORTS,
+    Medal
+)
+from tools.graphics import (
+    COLORS,
+    FONTS_SIZES,
+    MARGIN
 )
 from tools.path import (
-    PATH_BACKGROUNDS
+    PATH_BACKGROUNDS,
+    PATH_TITLE_FONT
 )
+
+#################
+### Constants ###
+#################
+
+NUMBER_COLUMNS = 3
+HEIGHT_MEDAL_ROW = 46
 
 #############
 ### Class ###
@@ -48,20 +66,17 @@ from tools.path import (
 
 class MedalsScreen(OlympeScreen):
     """
-    Class to manage the medals screen of the game.
+    Class to manage the medals screen of the game, with a slot for each sport.
     """
 
     navigation_id = "sports_menu"
-    list_tabs = ["sports_menu", "activities_menu", "medals"]
+    list_tabs = ["sports_menu", "medals"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "medals",
         SCREEN_BACK_ARROW : "game",
         SCREEN_MONEY_RIGHT : True
     }
     medals_title = StringProperty()
-    sports_view = BooleanProperty(True)
-    medals_per_sport_folded_dict = {}
-    medals_per_edition_folded_dict = {}
 
     def __init__(self, **kw):
         super().__init__(
@@ -70,184 +85,88 @@ class MedalsScreen(OlympeScreen):
 
     def reload_language(self):
         super().reload_language()
-        my_text = TEXT.medals
-        self.medals_title = my_text["title"]
+        sports_with_medal = {medal.sport_id for medal in self.GAME.medals}
+        self.medals_title = TEXT.medals["title"].replace(
+            "@", str(len(sports_with_medal))).replace("€", str(len(SPORTS)))
 
-    def get_medal_content(self, medal: Medal, label: str) -> dict[str, str]:
-        """
-        Build the content of the card of a medal.
-        """
-        athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
-        if athlete is None:
-            name, image = TEXT.general["retired"], medal.image
-        else:
-            name, image = athlete.first_name, athlete.image
-        return {
-            "title": name,
-            "image": image,
-            "icon": medal.image,
-            "label": label
-        }
+    ### Slots ###
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
+        margin = MARGIN * self.font_ratio
+        for title, list_sports in zip(TEXT.medals["levels"], get_sports_by_level()):
+            scrollview_layout.add_widget(AutoLabel(
+                text=title,
+                font_ratio=self.font_ratio,
+                label_font=PATH_TITLE_FONT,
+                label_size=FONTS_SIZES.subtitle,
+                color=COLORS.gold))
 
-        card_width = (Window.size[0]*(SCROLLVIEW_WIDTH**2) - \
-            4*MARGIN*self.font_ratio - \
-            (scrollview_layout.padding[2]-scrollview_layout.padding[0])/2) / 3
-        card_height = 1.25*card_width
+            grid_layout = GridLayout(cols=NUMBER_COLUMNS, spacing=margin, size_hint=(1, None))
+            for sport_id in list_sports:
+                grid_layout.add_widget(self.create_medal_slot(sport_id=sport_id))
+            # The slots are squares
+            number_rows = -(-len(list_sports) // NUMBER_COLUMNS)
+            grid_layout.bind(width=partial(self.update_height_grid, number_rows))
+            self.update_height_grid(number_rows, grid_layout, grid_layout.width)
+            scrollview_layout.add_widget(grid_layout)
 
-        ### Sports view ###
+    def update_height_grid(self, number_rows: int, grid_layout: GridLayout, width: float) -> None:
+        margin = MARGIN * self.font_ratio
+        size_slot = (width - (NUMBER_COLUMNS - 1) * margin) / NUMBER_COLUMNS
+        grid_layout.height = number_rows * size_slot + (number_rows - 1) * margin
 
-        if self.sports_view:
+    def is_name_known(self, sport_id: str) -> bool:
+        """
+        Check that the name of a sport is already displayed in the tree of the sports.
+        """
+        state = get_sport_state(sport_id)
+        can_unlock = SHARED_DATA.god_mode or "unlock_sports" in self.GAME.unlocked_modes
+        return state == "unlocked" or (state != "unknown" and can_unlock)
 
-            for sport_id in self.GAME.unlocked_sports:
+    def create_medal_slot(self, sport_id: str) -> MedalSlot:
+        """
+        Create the slot with the best medal of a sport.
+        """
+        medal = self.GAME.get_best_medal_from_sport(sport_id=sport_id)
+        return MedalSlot(
+            font_ratio=self.font_ratio,
+            sport_name=TEXT.sports[sport_id]["name"]
+            if medal is not None or self.is_name_known(sport_id=sport_id) else UNKNOWN_VALUE,
+            medal_source="" if medal is None else medal.image,
+            number_medals=len(self.GAME.get_medals_from_sport(sport_id=sport_id)),
+            release_function=partial(self.open_medals_popup, sport_id))
 
-                # Initialisation of the folded dictionary
-                if sport_id not in self.medals_per_sport_folded_dict:
-                    self.medals_per_sport_folded_dict[sport_id] = [False, None]
+    ### Details of a sport ###
 
-                # Build the list of medals obtained for each sport
-                list_medals = self.GAME.get_medals_from_sport(sport_id=sport_id)
-                number_medals = len(list_medals)
+    def open_medals_popup(self, sport_id: str) -> None:
+        """
+        Display all the medals won in a sport, with the athletes.
+        """
+        list_medals = self.GAME.get_medals_from_sport(sport_id=sport_id)
+        height = (HEIGHT_MEDAL_ROW + MARGIN) * len(list_medals) + 140
+        self.create_content_popup(
+            title=TEXT.sports[sport_id]["name"],
+            list_widgets=[self.create_medal_row(medal=medal) for medal in list_medals],
+            popup_height=min(max(height * self.font_ratio / Window.height, 0.3), 0.8),
+            confirm_button_text=TEXT.popup["close"])
 
-                if self.medals_per_sport_folded_dict[sport_id][0]:
-                    if number_medals > 1:
-                        label = TEXT.medals["medals"].replace("@", str(number_medals))
-                    else:
-                        label = TEXT.medals["medal"].replace("@", str(number_medals))
-                    medals_card = SmallMedalsCard(
-                        title_card=TEXT.sports[sport_id]["name"],
-                        icon_mode=True,
-                        icon_source=SPORTS[sport_id].icon,
-                        font_ratio=self.font_ratio,
-                        size_hint=(SCROLLVIEW_WIDTH, None),
-                        height=HEADER_HEIGHT*self.font_ratio,
-                        label=label
-                    )
+    def create_medal_row(self, medal: Medal) -> RowLayout:
+        size = HEIGHT_MEDAL_ROW * self.font_ratio
+        row = RowLayout(font_ratio=self.font_ratio)
+        row.add_widget(Image(source=medal.image, size_hint=(None, None), size=(size, size)))
 
-                else:
-                    list_content = []
-                    medal: Medal
-                    for medal in list_medals:
-                        list_content.append(self.get_medal_content(
-                            medal=medal,
-                            label=TEXT.general["edition"].replace(
-                                "@", str(medal.edition))))
-
-                    number_lines = (number_medals-1) // 3 + 1
-                    height = self.font_ratio * (
-                        HEADER_HEIGHT + \
-                        MARGIN * (number_lines + 1)
-                    ) + card_height * number_lines
-
-                    # Without any medal, only the title is displayed
-                    if number_medals == 0:
-                        height = self.font_ratio * HEADER_HEIGHT
-
-                    medals_card = CompleteMedalsCard(
-                        title_card=TEXT.sports[sport_id]["name"],
-                        icon_mode=True,
-                        icon_source=SPORTS[sport_id].icon,
-                        medals_list=list_content,
-                        font_ratio=self.font_ratio,
-                        size_hint=(SCROLLVIEW_WIDTH, None),
-                        height=height,
-                        card_height=card_height,
-                        card_width=card_width
-                    )
-
-                self.medals_per_sport_folded_dict[sport_id][1] = medals_card
-                scrollview_layout.add_widget(medals_card)
-
-        ### Editions view ###
-
-        else:
-
-            # The current edition is displayed only when it is finished
-            last_edition = max(
-                [medal.edition for medal in self.GAME.medals] + [self.GAME.current_edition - 1])
-            if last_edition == 0:
-                scrollview_layout.add_widget(create_information_label(
-                    text=TEXT.medals["no_medal"], font_ratio=self.font_ratio))
-
-            for edition in range(last_edition, 0, -1):
-
-                # Initialisation of the folded dictionary
-                if edition not in self.medals_per_edition_folded_dict:
-                    self.medals_per_edition_folded_dict[edition] = [False, None]
-
-                # Build the list of medals obtained for each edition
-                list_medals = self.GAME.get_medals_from_edition(edition=edition)
-                number_medals = len(list_medals)
-
-                if self.medals_per_edition_folded_dict[edition][0]:
-                    if number_medals > 1:
-                        label = TEXT.medals["medals"].replace("@", str(number_medals))
-                    else:
-                        label = TEXT.medals["medal"].replace("@", str(number_medals))
-                    medals_card = SmallMedalsCard(
-                        title_card=TEXT.general["edition"].replace(
-                            "@", str(edition)),
-                        font_ratio=self.font_ratio,
-                        size_hint=(SCROLLVIEW_WIDTH, None),
-                        height=HEADER_HEIGHT*self.font_ratio,
-                        label=label
-                    )
-
-                else:
-                    list_content = []
-                    medal: Medal
-                    for medal in list_medals:
-                        list_content.append(self.get_medal_content(
-                            medal=medal,
-                            label=TEXT.sports[medal.sport_id]["name"]))
-
-                    number_lines = (number_medals-1) // 3 + 1
-                    height = self.font_ratio * (
-                        HEADER_HEIGHT + \
-                        MARGIN * (number_lines + 1)
-                    ) + card_height * number_lines
-
-                    # Without any medal, only the title is displayed
-                    if number_medals == 0:
-                        height = self.font_ratio * HEADER_HEIGHT
-
-                    medals_card = CompleteMedalsCard(
-                        title_card=TEXT.general["edition"].replace(
-                            "@", str(edition)),
-                        medals_list=list_content,
-                        font_ratio=self.font_ratio,
-                        size_hint=(SCROLLVIEW_WIDTH, None),
-                        height=height,
-                        card_height=card_height,
-                        card_width=card_width
-                    )
-
-                self.medals_per_edition_folded_dict[edition][1] = medals_card
-                scrollview_layout.add_widget(medals_card)
-
-
-    def change_view_mode(self):
-        self.sports_view = not self.sports_view
-
-        # Reset scrollview
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
-
-    def ask_redraw(self, widget):
-        if self.sports_view:
-            for sport_id in self.medals_per_sport_folded_dict:
-                if widget == self.medals_per_sport_folded_dict[sport_id][1]:
-                    self.medals_per_sport_folded_dict[sport_id][0] = not self.medals_per_sport_folded_dict[sport_id][0]
-                    break
-
-        else:
-            for edition in self.medals_per_edition_folded_dict:
-                if widget == self.medals_per_edition_folded_dict[edition][1]:
-                    self.medals_per_edition_folded_dict[edition][0] = not self.medals_per_edition_folded_dict[edition][0]
-                    break
-        
-        # Rebuild scrollview
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
+        # The athletes who have left the team are not always known
+        athlete = self.GAME.get_athlete_from_id(athlete_id=medal.athlete_id)
+        if athlete is not None:
+            row.add_widget(CharacterButtonWithIcon(
+                image_source=athlete.image,
+                size_hint=(None, None),
+                size=(size, size),
+                font_ratio=self.font_ratio))
+        date = TEXT.medals["date"].replace("@", str(medal.edition)).replace("€", str(medal.year))
+        row.add_widget(AutoLabel(
+            text=(TEXT.general["retired"] if athlete is None else athlete.full_name) + "\n" + date,
+            font_ratio=self.font_ratio,
+            pos_hint={"center_y": 0.5}))
+        return row

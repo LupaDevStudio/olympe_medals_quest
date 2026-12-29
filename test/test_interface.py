@@ -9,18 +9,51 @@ Check the texts and the tools of the interface.
 ### Python imports ###
 
 import unittest
+from pathlib import Path
+from unittest import mock
+
+### Kivy imports ###
+
+from kivy.lang import Builder
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
 import test
+from lupa_libraries.custom_widgets import calendar_animation
 from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
+from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
+from lupa_libraries.custom_widgets.olympe_widgets import (
+    CharacterButtonWithIcon,
+    OlympeCard,
+    SportLabelButton
+)
+from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
+from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
+from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
+from screens.achievements import (
+    CATEGORIES_ACHIEVEMENTS,
+    get_best_progress,
+    get_progress_text
+)
+from screens.sports_complex import SportsComplexScreen
 from test.test_features import prepare_game
 from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
+from tools.data_structures import SPORTS
+from tools.graphics import COLORS
 from tools.olympe import get_report_text
-from tools.path import PATH_TEXT_FONT
+from tools.path import PATH_ICONS, PATH_TEXT_FONT
+
+#################
+### Constants ###
+#################
+
+PATH_PROJECT = Path(__file__).resolve().parents[1]
 
 ###############
 ### Classes ###
@@ -47,6 +80,100 @@ class TestTexts(unittest.TestCase):
         TEXT.change_language("english")
         self.assertEqual(TEXT.replace_number("@ place(s)", number=0), "0 places")
 
+    def test_dialogs_display_their_last_line(self):
+        root = Path(test.__file__).resolve().parent.parent
+        directives = [
+            line for line in (root / "main.kv").read_text(encoding="utf-8").splitlines()
+            if line.startswith("#:import")]
+        Builder.load_string("\n".join(directives))
+        path = str(root / "lupa_libraries" / "dialog_generator" / "dialog_layout.kv")
+        Builder.load_file(path)
+        self.addCleanup(Builder.unload_file, path)
+
+        layout = DialogLayout()
+        layout.color_thought = "ffffff"
+        # The label of the text is the only one with tags
+        label = next(
+            widget for widget in layout.ids.panel.children if getattr(widget, "markup", False))
+        for width in range(440, 800, 9):
+            layout.width = width
+            layout.font_ratio = width / 254
+            layout.ids.panel.width = width
+            layout.dialog_text = "Heureusement, je travaille, moi. Voici mes fiches sur nos " \
+                "adversaires. Points forts, points faibles, petit déjeuner."
+            layout.format_text()
+            layout.update_bubble_height()
+            layout.text = layout.dialog_text
+            label.texture_update()
+            last_words = [word.text for word in label._label._cached_lines[-1].words]
+            self.assertIn("déjeuner.", "".join(last_words), width)
+
+    def test_badge_with_the_colors_of_the_sport(self):
+        portrait = CharacterButtonWithIcon()
+        self.assertIsNone(portrait.sport_badge)
+        for sport_id, sport in SPORTS.items():
+            portrait.main_sport = sport_id
+            self.assertEqual(len(portrait.sport_badge.arcs), len(sport.stats))
+        portrait.main_sport = ""
+        self.assertIsNone(portrait.sport_badge)
+
+        # The ranks do not use the colors of the skills
+        self.assertTrue(set(COLORS.tier_ranks.values()).isdisjoint(COLORS.stats.values()))
+
+    def test_achievements_screen(self):
+        list_ids = [
+            achievement_id for icons in CATEGORIES_ACHIEVEMENTS.values() for achievement_id in icons]
+        self.assertEqual(sorted(list_ids), sorted(TEXT.achievements))
+        for icons in CATEGORIES_ACHIEVEMENTS.values():
+            for icon in icons.values():
+                self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
+
+        # The best progress of all the games is displayed
+        first_game, second_game = prepare_game(year=8), prepare_game(year=8)
+        first_game.money, second_game.money = 250000, 1000
+        first_game.medals = []
+        for edition in range(1, 4):
+            second_game.win_medal(
+                sport_id=second_game.first_sport, athlete_id="", type="silver", edition=edition)
+        with mock.patch("screens.achievements.USER_DATA", mock.Mock(
+                game_1=first_game, game_2=None, game_3=second_game)):
+            progress = get_best_progress()
+        self.assertEqual(progress["money"], (250000, 1000000))
+        self.assertEqual(progress["medals_10"][0], len(second_game.medals))
+        self.assertEqual(get_progress_text("first_medal", 0, 1), "")
+        self.assertEqual(get_progress_text("medals_10", 3, 10), "3 / 10")
+
+    def test_arrow_at_the_end_of_the_text(self):
+        layout = DialogLayout()
+        layout.talking_text = mock.Mock(is_talking=True)
+        layout.sound_mixer = mock.Mock()
+        layout.dialog_text = "Phil!"
+        self.assertEqual(layout.arrow_opacity, 0)
+        # The first touch displays all the text, the second one goes to the next frame
+        layout.pass_current_frame()
+        self.assertEqual((layout.text, layout.arrow_opacity), ("Phil!", 1))
+        layout.hide_end_of_text()
+        self.assertEqual((layout.arrow_opacity, layout.arrow_offset), (0, 0))
+
+    def test_rooms_are_hidden_before_their_introduction(self):
+        game = prepare_game(year=8)
+        screen = mock.Mock(GAME=game)
+
+        def get_text() -> str:
+            return "\n".join(
+                detail["text"] for detail in
+                SportsComplexScreen.get_info_from_sport_complex_level(screen, 2))
+
+        game.seen_dialogs = ["simon_first_rooms", "ariane_interviews"]
+        for room_id, dialog_id in (
+                ("massage_room", "diana_massages"), ("secret_affairs_room", "narcisse_lobbying")):
+            with self.subTest(room_id=room_id):
+                name = TEXT.rooms[room_id]["name"]
+                self.assertNotIn(name, get_text())
+                game.seen_dialogs.append(dialog_id)
+                self.assertIn(name, get_text())
+        self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
+
     def test_punctuation_stays_with_the_word(self):
         for frames in DIALOGS_DICT["french"].values():
             for frame in frames:
@@ -72,6 +199,126 @@ class TestTexts(unittest.TestCase):
         self.assertIn("N1 (1), N2 (2), N3 (3)", text)
         self.assertEqual(len(text.split("\n\n")), 2)
         self.assertNotIn("[", text)
+
+    def test_months_of_the_trimesters(self):
+        self.assertEqual(TEXT.get_months(trimester=3), ["Juillet", "Août", "Septembre"])
+        self.assertEqual(TEXT.get_months(trimester=4, is_short=True), ["Oct.", "Nov.", "Déc."])
+
+
+class TestWidgets(unittest.TestCase):
+
+    def test_lists_stop_exactly_at_their_ends(self):
+        for velocity, end in ((3000, 0), (-3000, -900)):
+            for fps in (20, 60):
+                with self.subTest(end=end, fps=fps):
+                    # The limits of the vertical lists are in this order
+                    effect = ExactScrollEffect(min=0, max=-900, value=-450, velocity=velocity)
+                    for _ in range(10 * fps):
+                        effect.update_velocity(1 / fps)
+                    self.assertEqual(effect.value, end)
+
+    def test_spinner_only_confirms_the_changes(self):
+        confirm = mock.Mock()
+        spinner = PressedSpinner(text="a", values=["a", "b"], confirm_function=confirm)
+        spinner.select_value(spinner.dropdown, "a")
+        confirm.assert_not_called()
+        spinner.select_value(spinner.dropdown, "b")
+        confirm.assert_called_once_with("b")
+        self.assertEqual(spinner.text, "b")
+
+    def release(self, widget) -> None:
+        """
+        Release a widget as if the user had touched its center.
+        """
+        widget.last_touch = mock.Mock(x=widget.center_x, y=widget.center_y)
+        widget.on_release()
+
+    @mock.patch("lupa_libraries.custom_widgets.framed_image.play_effect")
+    @mock.patch("lupa_libraries.custom_widgets.olympe_widgets.play_effect")
+    def test_images_without_function_are_not_buttons(self, play_portrait, play_image):
+        for widget_class, play_effect in (
+                (CharacterButtonWithIcon, play_portrait), (FramedImage, play_image)):
+            with self.subTest(widget_class=widget_class.__name__):
+                self.release(widget_class())
+                play_effect.assert_not_called()
+                function = mock.Mock()
+                self.release(widget_class(release_function=function))
+                play_effect.assert_called_once_with("click")
+                function.assert_called_once_with()
+
+    def load_graphics(self) -> None:
+        """
+        Load the description of the cards, only for the current test.
+        """
+        # The constants are imported by the main file, which also creates the screens
+        directives = [
+            line for line in (PATH_PROJECT / "main.kv").read_text(encoding="utf-8").splitlines()
+            if line.startswith("#:")]
+        Builder.load_string("\n".join(directives))
+        list_files = [
+            f"lupa_libraries/custom_widgets/{name}.kv" for name in (
+                "pressed_buttons", "money_layout", "surronded_label", "olympe_widgets")]
+        for file_name in list_files:
+            path = str(PATH_PROJECT / file_name)
+            Builder.load_file(path)
+            self.addCleanup(Builder.unload_file, path)
+
+    def test_hidden_parts_of_the_cards_are_not_created(self):
+        self.load_graphics()
+        card = OlympeCard(header_mode=True, header_text="title")
+        self.assertEqual(card.header_parts, {})
+        # The parts follow the properties of the card, below its content
+        card.icon_mode = True
+        content = Widget()
+        card.add_widget(content)
+        card.button_mode = True
+        self.assertEqual(set(card.header_parts), {"icon_mode", "button_mode"})
+        self.assertIs(card.children[0], content)
+        card.icon_mode = False
+        self.assertEqual(set(card.header_parts), {"button_mode"})
+
+    def test_selected_options_do_nothing(self):
+        for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):
+            with self.subTest(widget_class=widget_class.__name__):
+                function = mock.Mock()
+                self.release(widget_class(is_selected=True, release_function=function))
+                function.assert_not_called()
+                self.release(widget_class(is_selected=False, release_function=function))
+                function.assert_called_once_with()
+
+    def test_tree_of_sports_is_a_loop(self):
+        levels = get_sports_by_level()
+        for level, list_sports in enumerate(levels):
+            # The levels have the same length, to come back together
+            self.assertEqual(len(list_sports), len(levels[0]))
+            for index, sport_id in enumerate(list_sports):
+                requirements = SPORTS[sport_id].requirements
+                if level > 0:
+                    # Each sport is linked to the two closest ones below it
+                    previous = levels[level - 1]
+                    self.assertEqual(
+                        set(requirements),
+                        {previous[index], previous[(index + 1) % len(previous)]})
+
+    def test_calendar_shows_all_the_months_and_finishes_once(self):
+        for trimester, days in enumerate(((31, 28, 31), (30, 31, 30), (31, 31, 30), (31, 30, 31))):
+            with self.subTest(trimester=trimester + 1):
+                self.check_calendar(first_month=3 * trimester, days=days)
+
+    def check_calendar(self, first_month: int, days: tuple[int, int, int]) -> None:
+        on_finish = mock.Mock()
+        months = ["first", "second", "third", "next"]
+        pages = [mock.Mock(x=0, y=0, width=1, height=1, day=1) for _ in months]
+        calendar = mock.Mock(
+            months=months, first_month=first_month, pages=pages, index_month=0, time_month=0, is_finished=False,
+            on_finish=on_finish)
+        calendar.finish = lambda: calendar_animation.CalendarAnimation.finish(calendar)
+        with mock.patch.object(calendar_animation, "Animation"), \
+                mock.patch.object(calendar_animation, "play_effect"):
+            for _ in range(60):
+                calendar_animation.CalendarAnimation.update(calendar, 0.05)
+        self.assertEqual([page.day for page in pages], [*days, 1])
+        on_finish.assert_called_once_with()
 
 
 if __name__ == "__main__":

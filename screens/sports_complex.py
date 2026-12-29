@@ -15,6 +15,7 @@ from functools import partial
 from kivy.properties import (
     StringProperty
 )
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -51,6 +52,14 @@ from tools.path import (
     PATH_BACKGROUNDS
 )
 
+#################
+### Constants ###
+#################
+
+ID_SPORTS_COMPLEX = "sports_complex"
+# Text displayed when there is nothing to buy
+ID_NO_ROOM = "no_room"
+
 #############
 ### Class ###
 #############
@@ -68,15 +77,31 @@ class SportsComplexScreen(OlympeScreen):
         SCREEN_MONEY_RIGHT : True
     }
     sports_complex_title = StringProperty()
-    rooms_folded_dict = {}
+    # Cards displayed, and ids of the ones folded by the user
+    room_cards: dict[str, Widget] = {}
+    folded_cards: set[str] = set()
 
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.sports_complex
         self.sports_complex_title = my_text["title"]
 
-    def get_info_from_sport_complex_level(self, sports_complex_level: int):
+    def get_info_from_sport_complex_level(self, sports_complex_level: int) -> list[dict]:
+        """
+        List the number of athletes and the rooms given by a level of the sports complex.
 
+        The rooms that no character has introduced yet are hidden.
+
+        Parameters
+        ----------
+        sports_complex_level : int
+            Level of the sports complex.
+
+        Returns
+        -------
+        list[dict]
+            Texts to display, with the function to call to have more details if there is one.
+        """
         level_details = []
         max_number_athletes = TEXT.sports_complex["max_number_athletes"].replace(
             "[NB_ATHLETES]", str(SPORTS_COMPLEX_EVOLUTION_DICT[
@@ -89,6 +114,8 @@ class SportsComplexScreen(OlympeScreen):
         for element in SPORTS_COMPLEX_EVOLUTION_DICT[str(sports_complex_level)]["rooms_unlocked"]:
             room_id = element[0]
             room_level = element[1]
+            if not self.GAME.is_room_introduced(room_id=room_id, level=room_level):
+                continue
             text = TEXT.sports_complex["room"].replace(
                 "[ROOM]", TEXT.rooms[room_id]["name"])
             text = text.replace("[LEVEL]", str(room_level))
@@ -142,151 +169,136 @@ class SportsComplexScreen(OlympeScreen):
 
         return level_details
 
+    ### Cards ###
+
+    def get_list_cards(self) -> list[str]:
+        """
+        Get the ids of the cards to display: the sports complex, then the rooms that can be bought.
+        """
+        list_cards = []
+        # If the sports complex is not at its maximum level and if its extension has been introduced
+        if self.GAME.sports_complex.current_level != len(SPORTS_COMPLEX_EVOLUTION_DICT) and \
+                self.GAME.is_room_introduced(ID_SPORTS_COMPLEX):
+            list_cards.append(ID_SPORTS_COMPLEX)
+        return list_cards + list(self.GAME.available_rooms)
+
     def fill_scrollview(self):
-        scrollview_layout = self.ids["scrollview_layout"]
+        self.room_cards = {}
+        list_cards = self.get_list_cards()
+        if self.GAME.available_rooms == {}:
+            list_cards.append(ID_NO_ROOM)
+        self.fill_progressively(list_items=list_cards, create_widget=self.create_card)
 
-        ### Sports complex ###
+    def create_card(self, card_id: str) -> Widget:
+        """
+        Create the card of the sports complex or of a room, folded or not.
+        """
+        if card_id == ID_NO_ROOM:
+            return create_information_label(
+                text=TEXT.sports_complex["no_room"], font_ratio=self.font_ratio)
 
-        sports_complex_level = self.GAME.sports_complex.current_level
+        if card_id == ID_SPORTS_COMPLEX:
+            level = self.GAME.sports_complex.current_level + 1
+            title = TEXT.sports_complex["sports_complex"]
+        else:
+            level = self.GAME.available_rooms[card_id].current_level
+            title = TEXT.rooms[card_id]["name"]
+        title += " - " + TEXT.general["level"] + " " + str(level)
 
-        # If the sports complex is not at its maximum level
-        # and if its extension has been introduced
-        if sports_complex_level != len(SPORTS_COMPLEX_EVOLUTION_DICT) and \
-                self.GAME.is_room_introduced("sports_complex"):
+        if card_id in self.folded_cards:
+            card = SmallRoomCard(
+                font_ratio=self.font_ratio,
+                title_card=title,
+                size_hint=(SCROLLVIEW_WIDTH, None),
+                height=HEADER_HEIGHT*self.font_ratio)
+        else:
+            card = self.create_complete_card(card_id=card_id, title=title, level=level)
+        self.room_cards[card_id] = card
+        return card
 
-            # Init the folded dictionary
-            if "sports_complex" not in self.rooms_folded_dict:
-                self.rooms_folded_dict["sports_complex"] = [False, None]
+    def create_complete_card(self, card_id: str, title: str, level: int) -> CompleteRoomCard:
+        """
+        Create the card with the details of the next level, and of the current one if there is one.
+        """
+        if card_id == ID_SPORTS_COMPLEX:
+            get_details = self.get_info_from_sport_complex_level
+            price = SPORTS_COMPLEX_EVOLUTION_DICT[str(level)]["price"]
+            image_source = PATH_BACKGROUNDS + f"sport_complex_{level}.jpg"
+            room_details_function = self.open_expansion_popup
+        else:
+            get_details = partial(self.get_info_from_room_level, card_id)
+            price = ROOMS_EVOLUTION_DICT[card_id][str(level)]["price"]
+            image_source = self.GAME.available_rooms[card_id].image
+            room_details_function = partial(self.open_tutorial_popup_room, card_id)
 
-            next_level = sports_complex_level + 1
-            sports_complex_title = TEXT.sports_complex[
-                "sports_complex"] + " - " + TEXT.general[
-                    "level"] + " " + str(next_level)
-            
-            # Small view
-            if self.rooms_folded_dict["sports_complex"][0]:
+        return CompleteRoomCard(
+            font_ratio=self.font_ratio,
+            title_card=title,
+            price=price,
+            button_text=TEXT.sports_complex["buy" if level == 1 else "expand"],
+            image_source=image_source,
+            size_hint=(SCROLLVIEW_WIDTH, None),
+            height=(HEADER_HEIGHT+BIG_BUTTON_HEIGHT+ROOM_HEIGHT+3*MARGIN)*self.font_ratio,
+            current_level_title="" if level == 1 else
+            TEXT.general["level"] + " " + str(level - 1),
+            current_level_details=[] if level == 1 else get_details(level - 1),
+            next_level_title=TEXT.general["level"] + " " + str(level),
+            next_level_details=get_details(level),
+            room_details_function=room_details_function,
+            disable_buy_button=price > self.GAME.money,
+            buy_function=partial(self.ask_buy_room, card_id, title, price))
 
-                sports_complex_card = SmallRoomCard(
-                    font_ratio=self.font_ratio,
-                    title_card=sports_complex_title,
-                    size_hint=(SCROLLVIEW_WIDTH, None),
-                    height=HEADER_HEIGHT*self.font_ratio
-                )
-
-            # Complete view
-            else:
-
-                # Details of the current level of the sports complex
-                current_level_details = self.get_info_from_sport_complex_level(
-                    sports_complex_level=sports_complex_level
-                )
-
-                # Details of the next level of the sports complex
-                next_level_details = self.get_info_from_sport_complex_level(
-                    sports_complex_level=next_level
-                )
-                price = SPORTS_COMPLEX_EVOLUTION_DICT[str(next_level)]["price"]
-
-                sports_complex_card = CompleteRoomCard(
-                    font_ratio=self.font_ratio,
-                    title_card=sports_complex_title,
-                    price=price,
-                    button_text=TEXT.sports_complex["expand"],
-                    image_source=PATH_BACKGROUNDS + f"sport_complex_{next_level}.jpg",
-                    size_hint=(SCROLLVIEW_WIDTH, None),
-                    height=(HEADER_HEIGHT+BIG_BUTTON_HEIGHT+ROOM_HEIGHT+3*MARGIN)*self.font_ratio,
-                    current_level_title=TEXT.general["level"] + " " + str(sports_complex_level),
-                    current_level_details=current_level_details,
-                    next_level_title=TEXT.general["level"] + " " + str(next_level),
-                    next_level_details=next_level_details,
-                    disable_buy_button=price>self.GAME.money,
-                    buy_function=partial(self.buy_room, "sports_complex")
-                )
-
-            self.rooms_folded_dict["sports_complex"][1] = sports_complex_card
-            scrollview_layout.add_widget(sports_complex_card)
-
-        ### Rooms ###
-
-        # Add the unlocked rooms not bought in the scrollview
-        available_rooms = self.GAME.available_rooms
-        if available_rooms == {}:
-            scrollview_layout.add_widget(create_information_label(
-                text=TEXT.sports_complex["no_room"], font_ratio=self.font_ratio))
-
-        for room_id in available_rooms:
-
-            # Init the folded dictionary
-            if room_id not in self.rooms_folded_dict:
-                self.rooms_folded_dict[room_id] = [False, None]
-
-            room: Room = available_rooms[room_id]
-            room_title: str = TEXT.rooms[room_id]["name"] + " - " + TEXT.general[
-                "level"] + " " + str(room.current_level)
-            
-            if self.rooms_folded_dict[room_id][0]:
-                room_card = SmallRoomCard(
-                    font_ratio=self.font_ratio,
-                    title_card=room_title,
-                    size_hint=(SCROLLVIEW_WIDTH, None),
-                    height=HEADER_HEIGHT*self.font_ratio
-                )
-            else:
-                button_text = TEXT.sports_complex["buy"]
-                current_level_details = []
-                current_level_title = ""
-                next_level = room.current_level
-
-                if next_level > 1:
-                    button_text = TEXT.sports_complex["expand"]
-                    current_level_title = TEXT.general["level"] + " " + str(next_level-1)
-                    current_level_details = self.get_info_from_room_level(
-                        room_id=room_id, room_level=next_level-1)
-
-                # Fill next details
-                next_level_title = TEXT.general["level"] + " " + str(next_level)
-                next_level_details = self.get_info_from_room_level(
-                    room_id=room_id, room_level=next_level)
-
-                price = ROOMS_EVOLUTION_DICT[room_id][str(next_level)]["price"]
-                room_card = CompleteRoomCard(
-                    font_ratio=self.font_ratio,
-                    title_card=room_title,
-                    price=price,
-                    button_text=button_text,
-                    image_source=room.image,
-                    size_hint=(SCROLLVIEW_WIDTH, None),
-                    height=(HEADER_HEIGHT+BIG_BUTTON_HEIGHT+ROOM_HEIGHT+3*MARGIN)*self.font_ratio,
-                    current_level_title=current_level_title,
-                    current_level_details=current_level_details,
-                    next_level_title=next_level_title,
-                    next_level_details=next_level_details,
-                    room_details_function=partial(self.open_tutorial_popup_room, room_id),
-                    disable_buy_button=price>self.GAME.money,
-                    buy_function=partial(self.buy_room, room_id)
-                )
-
-            self.rooms_folded_dict[room_id][1] = room_card
-            scrollview_layout.add_widget(room_card)
+    def replace_card(self, card_id: str) -> None:
+        """
+        Create again only one card, or remove it if the room can not be bought anymore.
+        """
+        scrollview_layout = self.ids.scrollview_layout
+        previous_card = self.room_cards.pop(card_id)
+        index = scrollview_layout.children.index(previous_card)
+        scrollview_layout.remove_widget(previous_card)
+        if card_id in self.get_list_cards():
+            scrollview_layout.add_widget(self.create_card(card_id=card_id), index=index)
 
     def ask_redraw(self, widget):
-        for room_id in self.rooms_folded_dict:
-            if widget == self.rooms_folded_dict[room_id][1]:
-                self.rooms_folded_dict[room_id][0] = not self.rooms_folded_dict[room_id][0]
+        for card_id, card in self.room_cards.items():
+            if card == widget:
+                # Fold or unfold the card
+                self.folded_cards ^= {card_id}
+                self.replace_card(card_id=card_id)
                 break
-        
-        # Rebuild scrollview
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
+
+    ### Purchases ###
+
+    def ask_buy_room(self, room_id: str, title: str, price: int) -> None:
+        self.create_yes_no_popup(
+            title=TEXT.sports_complex["buy_title"],
+            text=TEXT.sports_complex["buy_text"].replace("[ROOM]", title).replace(
+                "[PRICE]", TEXT.format_number(price)),
+            confirm_function=partial(self.buy_room, room_id))
 
     def buy_room(self, room_id: str):
         self.GAME.buy_sports_complex(room_id=room_id)
         USER_DATA.save_changes()
 
-        # Reset scrollview
         self.reload_language()
-        self.ids.scrollview_layout.reset_scrollview()
-        self.fill_scrollview()
+        if room_id == ID_SPORTS_COMPLEX or self.GAME.available_rooms == {}:
+            # New rooms are available, or nothing is available anymore
+            self.ids.scrollview_layout.reset_scrollview()
+            self.ids.scrollview.scroll_y = 1
+            self.fill_scrollview()
+        else:
+            self.replace_card(card_id=room_id)
+            for card in self.room_cards.values():
+                if isinstance(card, CompleteRoomCard):
+                    card.disable_buy_button = card.price > self.GAME.money
+
+        # Someone may be waiting in the new room
+        self.launch_immediate_dialog()
+
+    def open_expansion_popup(self) -> None:
+        self.create_message_popup(
+            title=TEXT.sports_complex["sports_complex"],
+            text=TEXT.sports_complex["expansion_description"])
 
     def open_tutorial_popup_room(self, room_id: str):
         self.create_message_popup(

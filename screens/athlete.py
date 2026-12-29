@@ -27,6 +27,7 @@ from lupa_libraries import (
 )
 from tools.constants import (
     TEXT,
+    UNKNOWN_VALUE,
     SCREEN_BACK_ARROW,
     SCREEN_MONEY_RIGHT,
     SCREEN_TITLE_ICON,
@@ -91,7 +92,8 @@ class AthleteScreen(OlympeScreen):
     def get_information_skills_card(self):
 
         if not self.skills_folded:
-            athlete_skills = self.athlete.get_skills()
+            athlete_skills = self.athlete.get_skills(
+                main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports))
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + MARGIN*2 + SKILL_HEIGHT * len(athlete_skills))
@@ -162,23 +164,23 @@ class AthleteScreen(OlympeScreen):
 
         self.main_info_card = CharacterWithMainInfoFireLayout(
             image_source=self.athlete.image,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             salary=self.athlete.salary,
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
-                "@", str(int(self.athlete.reputation))),
+                "@", str(int(self.athlete.reputation)) if reputation_unlocked else UNKNOWN_VALUE),
             fatigue=self.my_text["fatigue"].replace(
-                "@", convert_ratio_to_percentage(self.athlete.fatigue)),
-            health=get_health_string(athlete=self.athlete),
+                "@", convert_ratio_to_percentage(self.athlete.fatigue)
+                if fatigue_unlocked else UNKNOWN_VALUE),
+            health=get_health_string(athlete=self.athlete) if health_unlocked else
+            self.my_text["health"].replace("@", UNKNOWN_VALUE),
             font_ratio=self.font_ratio,
             fire_text=self.my_text["fire"],
             is_hurt=self.athlete.is_hurt,
             fire_athlete_function=self.ask_fire_athlete,
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=(MARGIN*3+BUTTON_HEIGHT+CHARACTER_HEIGHT) * self.font_ratio,
-            fire_unlocked=fire_unlocked,
-            reputation_unlocked=reputation_unlocked,
-            health_unlocked=health_unlocked,
-            fatigue_unlocked=fatigue_unlocked
+            fire_unlocked=fire_unlocked
         )
         scrollview_layout.add_widget(self.main_info_card)
 
@@ -193,7 +195,7 @@ class AthleteScreen(OlympeScreen):
 
         ### Trait ###
 
-        # The first athlete does not have any trait
+        # The first athlete does not have any trait before they are introduced
         if self.athlete.trait != "":
             trait_card = StackCard(
                 font_ratio=self.font_ratio,
@@ -237,6 +239,7 @@ class AthleteScreen(OlympeScreen):
             size_hint=(SCROLLVIEW_WIDTH, None),
             height=height,
             skills_dict=athlete_skills,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             is_folded=self.skills_folded
         )
         scrollview_layout.add_widget(self.skills_card)

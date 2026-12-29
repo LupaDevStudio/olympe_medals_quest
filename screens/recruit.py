@@ -66,7 +66,7 @@ class RecruitScreen(OlympeScreen):
     """
 
     navigation_id = "team"
-    list_tabs = ["team", "recruit"]
+    list_tabs = ["team", "recruit", "activities_menu"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "recruit",
         SCREEN_BACK_ARROW : "game",
@@ -146,6 +146,7 @@ class RecruitScreen(OlympeScreen):
 
             character_card = RecruitCard(
                 athlete=athlete,
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=height,
                 reputation_unlocked=reputation_unlocked,
@@ -171,6 +172,12 @@ class RecruitScreen(OlympeScreen):
                 self.update_recruit_card(athlete=athlete)
                 break
 
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        # Only remember which cards are folded
+        for value in self.folded_dict.values():
+            value[1] = None
+
     def ask_recruit_athlete(self, athlete: Athlete):
         self.create_yes_no_popup(
             title=TEXT.popup["recruit_athlete"]["title"],
@@ -189,3 +196,5 @@ class RecruitScreen(OlympeScreen):
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
         self.reload_language()
+
+        self.launch_immediate_dialog()

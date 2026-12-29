@@ -16,6 +16,7 @@ from kivy.properties import (
     StringProperty,
     BooleanProperty
 )
+from kivy.uix.image import Image
 
 ### Local imports ###
 
@@ -23,6 +24,7 @@ from lupa_libraries import (
     AutoLabel,
     GoalRow,
     OlympeScreen,
+    RowLayout,
     StackCard,
     TaskCard
 )
@@ -50,9 +52,11 @@ from tools.fight import (
     is_fight_finished
 )
 from tools.goals import (
+    SPONSORS_DICT,
     get_goal_progress,
     get_goal_progress_text,
-    get_goal_text
+    get_goal_text,
+    get_time_left_text
 )
 from tools.graphics import (
     COLORS,
@@ -60,7 +64,8 @@ from tools.graphics import (
 )
 from tools.navigation import (
     get_character_name,
-    get_tasks
+    get_tasks,
+    must_choose_sport
 )
 from tools.olympe import (
     generate_and_add_first_athlete,
@@ -168,6 +173,9 @@ class GameScreen(OlympeScreen):
         elif self.GAME.dilemma != {}:
             self.next_step = "dilemma"
             label = self.my_text["solve_dilemma"]
+        elif must_choose_sport(GAME=self.GAME):
+            self.next_step = "choose_sport"
+            label = self.my_text["choose_sport"]
         elif self.main_action == "plan":
             self.next_step = "plan"
             label = self.my_text["plan"]
@@ -205,7 +213,12 @@ class GameScreen(OlympeScreen):
         """
         Open one after the other the effects of the last decision, the report of the last
         trimester and the new tutorials.
+
+        The report waits for the dialogs which would lose their surprise.
         """
+        is_report_delayed = any(
+            get_events_dict(dialog_code=dialog_id).get("before_report", False)
+            for dialog_id in self.GAME.notifications_list)
         if self.dilemma_effects != "":
             text, self.dilemma_effects = self.dilemma_effects, ""
             self.create_message_popup(
@@ -213,7 +226,7 @@ class GameScreen(OlympeScreen):
                 text=text,
                 confirm_function=self.display_pending_popups)
             return
-        if self.GAME.trimester_report != []:
+        if self.GAME.trimester_report != [] and not is_report_delayed:
             text = get_report_text(GAME=self.GAME)
             play_report_effect(report=self.GAME.trimester_report)
             self.GAME.trimester_report = []
@@ -277,32 +290,65 @@ class GameScreen(OlympeScreen):
         tasks = get_tasks(GAME=self.GAME)
         for task in tasks:
             scrollview_layout.add_widget(self.create_task_card(task=task))
-        if tasks == [] and number_dialogs == 0 and self.next_step == "plan":
-            information_card = StackCard(font_ratio=self.font_ratio)
-            information_card.add_widget(AutoLabel(
-                text=self.my_text["all_good"], font_ratio=self.font_ratio))
-            scrollview_layout.add_widget(information_card)
 
-        # Progress of the missions and of the contracts
-        list_goals = self.GAME.objectives + self.GAME.contracts
-        if list_goals != []:
-            goals_card = StackCard(
-                font_ratio=self.font_ratio,
-                release_function=partial(self.go_to_menu, "objectives"))
-            goals_card.add_widget(AutoLabel(
-                text=TEXT.objectives["title"],
-                font_ratio=self.font_ratio,
-                label_font=PATH_TITLE_FONT,
-                label_size=FONTS_SIZES.subtitle))
-            for goal in list_goals:
-                progress = get_goal_progress(GAME=self.GAME, goal=goal)
-                goals_card.add_widget(GoalRow(
+        # Progress of the missions of Olympe, then of the contracts of the sponsors
+        for title, list_goals in (
+                (TEXT.objectives["missions"], self.GAME.objectives),
+                (TEXT.objectives["sponsors"], self.GAME.contracts)):
+            if list_goals != []:
+                scrollview_layout.add_widget(
+                    self.create_goals_card(title=title, list_goals=list_goals))
+
+    def create_goals_card(self, title: str, list_goals: list[dict]) -> StackCard:
+        """
+        Create the card with the progress of several goals, which opens the menu of the goals.
+
+        Parameters
+        ----------
+        title : str
+            Title of the card.
+        list_goals : list[dict]
+            Missions of Olympe or contracts of the sponsors.
+
+        Returns
+        -------
+        StackCard
+            Card to add in the scrollview.
+        """
+        goals_card = StackCard(
+            font_ratio=self.font_ratio,
+            release_function=partial(self.go_to_menu, "objectives"))
+        header = RowLayout(font_ratio=self.font_ratio)
+        header.add_widget(AutoLabel(
+            text=title,
+            font_ratio=self.font_ratio,
+            label_font=PATH_TITLE_FONT,
+            label_size=FONTS_SIZES.subtitle))
+        # Same arrow as the other cards which can be pressed
+        header.add_widget(Image(
+            source=PATH_ICONS + "right_arrow.png",
+            size_hint=(None, None),
+            size=(14 * self.font_ratio, 14 * self.font_ratio),
+            pos_hint={"center_y": 0.5}))
+        goals_card.add_widget(header)
+
+        for goal in list_goals:
+            # Name of the sponsor and time left
+            if "sponsor" in goal:
+                goals_card.add_widget(AutoLabel(
+                    text=SPONSORS_DICT[goal["sponsor"]]["name"] + "  -  " +
+                    get_time_left_text(GAME=self.GAME, contract=goal),
                     font_ratio=self.font_ratio,
-                    text=get_goal_text(goal=goal),
-                    progress_text=get_goal_progress_text(GAME=self.GAME, goal=goal),
-                    progress=progress / goal["target"],
-                    is_done=progress >= goal["target"]))
-            scrollview_layout.add_widget(goals_card)
+                    label_size=FONTS_SIZES.small_label,
+                    color=COLORS.gray_text))
+            progress = get_goal_progress(GAME=self.GAME, goal=goal)
+            goals_card.add_widget(GoalRow(
+                font_ratio=self.font_ratio,
+                text=get_goal_text(goal=goal),
+                progress_text=get_goal_progress_text(GAME=self.GAME, goal=goal),
+                progress=progress / goal["target"],
+                is_done=progress >= goal["target"]))
+        return goals_card
 
     def create_task_card(self, task: dict) -> TaskCard:
         """
@@ -345,6 +391,8 @@ class GameScreen(OlympeScreen):
             self.launch_dilemma()
         elif self.next_step == "plan":
             self.go_to_next_screen(screen_name="planification")
+        elif self.next_step == "choose_sport":
+            self.go_to_next_screen(screen_name="sports_menu")
         else:
             self.go_to_next_screen(screen_name="competition_" + self.next_step)
 

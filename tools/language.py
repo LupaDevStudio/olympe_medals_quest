@@ -112,10 +112,9 @@ class Text():
         self.activity_categories = data["activity_categories"]
         self.difficulty = data["difficulty"]
 
-        self.fight = data["fight"]
-
         self.report = data["report"]
         self.achievements = data["achievements"]
+        self.achievements_menu = data["achievements_menu"]
         self.tutorial = data["tutorial"]
         self.popup = data["popup"]
 
@@ -123,8 +122,16 @@ class Text():
         self.goals = data["goals"]
         self.dilemmas = data["dilemmas"]
         self.plannings = data["plannings"]
+        self.guides = data["guides"]
         self.objectives = data["objectives"]
         self.competition_event = data["competition_event"]
+
+    def get_months(self, trimester: int, is_short: bool = False) -> list[str]:
+        """
+        Get the names of the three months of a trimester.
+        """
+        months = self.general["short_months" if is_short else "months"]
+        return months[3 * (trimester - 1):3 * trimester]
 
     def format_number(self, number: int) -> str:
         """
@@ -143,6 +150,13 @@ class Text():
         text = f"{number:,}"
         # Non-breaking space, to keep the number on one line
         return text.replace(",", "\u00a0") if self.language == "french" else text
+
+    def format_decimal(self, number: float) -> str:
+        """
+        Write a number with at most one decimal, with the separator of the language.
+        """
+        text = f"{round(number, 1):g}"
+        return text.replace(".", ",") if self.language == "french" else text
 
     def format_short_money(self, money: float) -> str:
         """

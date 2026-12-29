@@ -41,6 +41,7 @@ import screens.opening
 from lupa_libraries import (
     LoadingPopup
 )
+from lupa_libraries.guide import GuideManager
 
 #################
 ### Constants ###
@@ -141,6 +142,10 @@ class MainApp(App, Widget):
 
         Clock.schedule_once(
             self.root_window.children[0].get_screen("opening").launch_thread)
+
+        # Show the user what to do during the first trimesters
+        self.guide_manager = GuideManager()
+        self.guide_manager.start()
 
         # Handle the back button of the phone
         Window.bind(on_keyboard=self.press_key)

@@ -1,0 +1,133 @@
+"""
+Check the guides of the first trimesters.
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import os
+import re
+import unittest
+
+### Local imports ###
+
+import test
+from lupa_libraries.guide.guide_overlay import (
+    get_dark_boxes,
+    get_message_y
+)
+from test.test_features import prepare_game
+from tools.basic_tools import load_json_file
+from tools.data_structures import EVENTS_DICT
+from tools.guides import (
+    MENU_GUIDES,
+    PLANNING_GUIDES,
+    get_current_guide,
+    is_planning_ready
+)
+from tools.path import PATH_LANGUAGE
+
+#################
+### Constants ###
+#################
+
+PATH_GUIDE_MANAGER = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "lupa_libraries", "guide", "guide_manager.py")
+
+###############
+### Classes ###
+###############
+
+
+class TestGuides(unittest.TestCase):
+
+    def prepare_guide(self, date: tuple[int, int], dialog: str):
+        game = prepare_game(number_athletes=1, year=date[0])
+        game.trimester = date[1]
+        game.notifications_list = []
+        game.seen_dialogs.append(dialog)
+        return game
+
+    def test_dates_of_the_dialogs(self):
+        for guide_id, guide in {**PLANNING_GUIDES, **MENU_GUIDES}.items():
+            event = EVENTS_DICT["story"][guide["dialog"]]
+            self.assertEqual((event["year"], event["trimester"]), guide["date"], guide_id)
+
+    def test_plannings(self):
+        for guide_id, guide in PLANNING_GUIDES.items():
+            with self.subTest(guide_id=guide_id):
+                game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
+                self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[guide_id]))
+                # The characters come first, and an athlete who is hurt cannot follow the guide
+                game.notifications_list = ["hector_fatigue"]
+                self.assertNotEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+                game.notifications_list = []
+                game.hurt_athlete(game.team[0], "injury")
+                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+
+    def test_instructions_of_the_plannings(self):
+        athlete = prepare_game(number_athletes=1).team[0]
+        training = athlete.current_planning[0]
+        for guide_id, planning, is_ready in (
+                ("training", [training] * 3, True),
+                ("skills", [training] * 3, False),
+                ("skills", [training, "stats_speed_1", training], True),
+                ("job", [training, training, "basic_job"], True),
+                ("vacation", ["vacation", training, training], False),
+                ("vacation", ["vacation"] * 3, True)):
+            athlete.current_planning = planning
+            self.assertEqual(
+                is_planning_ready(guide_id=guide_id, athlete=athlete), is_ready, planning)
+
+    def test_menus(self):
+        for guide_id, guide in MENU_GUIDES.items():
+            game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
+            self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+
+    def test_messages_of_all_the_steps(self):
+        with open(PATH_GUIDE_MANAGER, encoding="utf-8") as file:
+            code = file.read()
+        texts = load_json_file(f"{PATH_LANGUAGE}french.json")["guides"]
+        self.assertEqual(
+            set(texts), set(load_json_file(f"{PATH_LANGUAGE}english.json")["guides"]))
+        for message_id in re.findall(r"\], \"(\w+)\"", code):
+            self.assertIn(message_id, texts)
+        for guide_id in ("talk", *PLANNING_GUIDES, "inscription", "sport"):
+            self.assertIn(f"{guide_id}_begin", texts)
+        for guide_id, guide in PLANNING_GUIDES.items():
+            for step in ("end",) if guide["category"] is None else (
+                    "end", "month", "category", "confirm"):
+                self.assertIn(f"{guide_id}_{step}", texts)
+        for guide_id, guide in MENU_GUIDES.items():
+            for step in ("menu", "tab") if "tab" in guide else (
+                    ("menu",) if "menu" in guide else ("begin", "button")):
+                self.assertIn(f"{guide_id}_{step}", texts)
+
+
+class TestOverlay(unittest.TestCase):
+
+    def test_everything_is_dark_except_the_holes(self):
+        holes = [(10, 10, 40, 30), (50, 20, 90, 60)]
+        boxes = get_dark_boxes(holes=holes, width=100, height=100)
+        for x in range(1, 100, 4):
+            for y in range(1, 100, 4):
+                number = sum(
+                    left < x < right and bottom < y < top for left, bottom, right, top in boxes)
+                is_hole = any(
+                    left < x < right and bottom < y < top for left, bottom, right, top in holes)
+                self.assertEqual(number, 0 if is_hole else 1, (x, y))
+
+    def test_message_does_not_hide_the_button(self):
+        for hole in ((0, 0, 100, 60), (0, 300, 100, 340), (0, 740, 100, 800)):
+            y = get_message_y(holes=[hole], message_height=100, height=800, gap=10)
+            self.assertTrue(y >= hole[3] or y + 100 <= hole[1])
+            self.assertTrue(0 <= y <= 700)
+
+
+if __name__ == "__main__":
+    unittest.main()

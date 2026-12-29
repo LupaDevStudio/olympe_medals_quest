@@ -24,8 +24,8 @@ from kivy.uix.widget import Widget
 
 from lupa_libraries import (
     OlympeScreen,
-    CharacterWithNameLayout,
-    CharacterInfoWithMainSportsLayout
+    CharacterInfoButton,
+    CharacterNameButton
 )
 from tools.constants import (
     TEXT,
@@ -65,7 +65,7 @@ class TeamScreen(OlympeScreen):
     """
 
     navigation_id = "team"
-    list_tabs = ["team", "recruit"]
+    list_tabs = ["team", "recruit", "activities_menu"]
     dict_type_screen = {
         SCREEN_TITLE_ICON : "team",
         SCREEN_BACK_ARROW : "game",
@@ -73,7 +73,9 @@ class TeamScreen(OlympeScreen):
     }
     team_title = StringProperty()
     grid_view = BooleanProperty(False) # detailed view by default
-    sort_options = ListProperty([])
+    sort_label = StringProperty()
+    sort_values = ListProperty([])
+    sort_text = StringProperty()
     sort_key = StringProperty("level")
     can_sort = BooleanProperty(False)
 
@@ -82,7 +84,9 @@ class TeamScreen(OlympeScreen):
         my_text = TEXT.team
 
         self.can_sort = self.GAME.number_athletes >= MIN_ATHLETES_TO_SORT
-        self.sort_options = list(my_text["sort"].items())
+        self.sort_label = my_text["sort_by"]
+        self.sort_values = list(my_text["sort"].values())
+        self.sort_text = my_text["sort"][self.sort_key]
 
         number_athletes_current = self.GAME.number_athletes
         self.team_title = str(number_athletes_current) + " / " + str(
@@ -104,8 +108,13 @@ class TeamScreen(OlympeScreen):
                 return athlete.salary
         return sorted(self.GAME.team, key=get_value, reverse=True)
 
-    def sort_team(self, sort_key: str) -> None:
-        self.sort_key = sort_key
+    def sort_team(self, sort_text: str) -> None:
+        """
+        Change the order of the athletes, from the text chosen in the list.
+        """
+        self.sort_key = next(
+            key for key, text in TEXT.team["sort"].items() if text == sort_text)
+        self.sort_text = sort_text
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
 
@@ -114,7 +123,7 @@ class TeamScreen(OlympeScreen):
         Get the line summarizing the state and the trait of an athlete.
         """
         list_information = []
-        # The first athlete does not have any trait
+        # The first athlete does not have any trait before they are introduced
         if athlete.trait != "":
             list_information.append(TEXT.traits[athlete.trait]["name"])
         list_information.append(
@@ -143,8 +152,9 @@ class TeamScreen(OlympeScreen):
                 width = (Window.size[0]*SCROLLVIEW_WIDTH - \
                     2*scrollview_layout.spacing[0] - \
                     2*scrollview_layout.padding[0]) / 3
-                athlete_button = CharacterWithNameLayout(
+                athlete_button = CharacterNameButton(
                     image_source=athlete.image,
+                    main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                     icon_mode=athlete.is_hurt,
                     character_name=athlete.first_name,
                     size_hint=(None, None),
@@ -163,8 +173,10 @@ class TeamScreen(OlympeScreen):
                     BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 +
                     number_lines * INFORMATION_HEIGHT)
 
-                athlete_button = CharacterInfoWithMainSportsLayout(
+                athlete_button = CharacterInfoButton(
                     image_source=athlete.image,
+                    main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
+                    image_release_function=partial(self.go_to_athlete, athlete),
                     is_hurt=athlete.is_hurt,
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
@@ -173,7 +185,8 @@ class TeamScreen(OlympeScreen):
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),
                     height=height,
-                    image_release_function=partial(self.go_to_athlete, athlete)
+                    arrow_mode=True,
+                    release_function=partial(self.go_to_athlete, athlete)
                 )
             
             return athlete_button

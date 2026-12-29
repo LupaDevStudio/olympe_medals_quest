@@ -8,6 +8,7 @@ Module to create the schedule screen.
 
 ### Kivy imports ###
 
+from kivy.core.window import Window
 from kivy.properties import (
     StringProperty,
     NumericProperty,
@@ -29,6 +30,8 @@ from tools.constants import (
     USER_DATA
 )
 from tools.graphics import (
+    MAX_POPUP_HEIGHT,
+    SCROLLVIEW_WIDTH,
     SKILL_HEIGHT
 )
 from tools.data_structures import (
@@ -45,6 +48,14 @@ from tools.plannings import (
     can_save_template,
     save_template
 )
+
+#################
+### Constants ###
+#################
+
+# Height of the popup to choose an activity, and space added for the competitions
+PLANNING_POPUP_HEIGHT = 420
+COMPETITION_TEXT_HEIGHT = 60
 
 #################
 ### Functions ###
@@ -84,8 +95,10 @@ class ScheduleScreen(OlympeScreen):
     fatigue_label = StringProperty()
     injury_label = StringProperty()
     activities_ids_list = ListProperty([])
+    list_months = ListProperty(["", "", ""])
 
     fatigue_unlocked = BooleanProperty(False)
+    templates_unlocked = BooleanProperty(False)
     injury_risk_unlocked = BooleanProperty(False)
 
     def reload_kwargs(self, dict_kwargs):
@@ -95,11 +108,13 @@ class ScheduleScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.schedule
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = my_text["back"]
         self.save_label = my_text["save_template"]
         self.has_other_athletes = self.GAME.number_athletes > 1
+        self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes
         self.progression_label = my_text["progression"]
         self.change_text = my_text["change"]
+        self.list_months = TEXT.get_months(trimester=self.GAME.trimester, is_short=True)
 
     def reload_info(self):
         # Money
@@ -116,7 +131,8 @@ class ScheduleScreen(OlympeScreen):
 
         ### Stats ###
 
-        athlete_skills = self.athlete.get_skills()
+        athlete_skills = self.athlete.get_skills(
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports))
 
         # Reset scrollview
         self.ids.stats_scrollview_layout.reset_scrollview()
@@ -157,6 +173,7 @@ class ScheduleScreen(OlympeScreen):
 
         skills_layout = CharacterSkillsLayout(
             skills_dict=athlete_skills,
+            main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             gain_skills_dict=gain_skills_dict,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
@@ -200,8 +217,16 @@ class ScheduleScreen(OlympeScreen):
             if any(ACTIVITIES[activity_id].category == category
                    for activity_id in list_full_ids_activities)]
 
+        # The effects of a competition also describe the rivals
+        height = PLANNING_POPUP_HEIGHT * self.font_ratio
+        if "competition" in list_categories:
+            height += COMPETITION_TEXT_HEIGHT * self.font_ratio
+        month = TEXT.get_months(trimester=self.GAME.trimester)[number_activity]
+
         popup = OlympePlanificationPopup(
-            title=self.athlete.full_name,
+            title=f"{self.athlete.first_name} - {month}",
+            popup_size_hint=(
+                SCROLLVIEW_WIDTH, min(height / Window.height, MAX_POPUP_HEIGHT)),
             GAME=self.GAME,
             athlete=self.athlete,
             category_title=TEXT.schedule["category"],

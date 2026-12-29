@@ -6,14 +6,31 @@ Module to create a custom scrollview with appropriate colors and size.
 ### Import ###
 ##############
 
+### Python imports ###
+
+from itertools import islice
+from typing import Iterator
+
 ### Kivy imports ###
 
 from kivy.clock import Clock
+from kivy.graphics import (
+    Color,
+    Ellipse,
+    Line,
+    PopMatrix,
+    PushMatrix,
+    Rectangle,
+    RoundedRectangle,
+    Translate
+)
 from kivy.uix.behaviors import ButtonBehavior
+from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.image import Image
 from kivy.uix.relativelayout import RelativeLayout
 from kivy.uix.floatlayout import FloatLayout
+from kivy.uix.widget import Widget
 from kivy.core.window import Window
 from kivy.properties import (
     AliasProperty,
@@ -29,14 +46,19 @@ from kivy.properties import (
 
 from tools.constants import (
     FPS,
-    TEXT
+    TEXT,
+    UNKNOWN_VALUE
 )
 from tools.data_structures import (
     Medal,
     Athlete,
+    MIN_FATIGUE_TIRED_PORTRAIT,
+    MIN_INJURY_RISK_WARNING,
+    SPORTS,
     convert_points_to_tier_rank
 )
 from tools.olympe import (
+    convert_ratio_to_percentage,
     get_activity_name_or_description
 )
 from tools.graphics import (
@@ -62,15 +84,32 @@ from tools.path import (
     PATH_TITLE_FONT,
     PATH_TEXT_FONT,
     PATH_ICONS,
+    PATH_SPORTS_ICONS,
     PATH_CHARACTERS_IMAGES
 )
 from tools.sounds import play_effect
+from .money_layout import MoneyLayout
+from .pressed_buttons import (
+    IconPressedButton,
+    PressedButton
+)
+from .surronded_label import SurroundedLabel
 
 #################
 ### Constants ###
 #################
 
 MAX_LENGTH_SKILL_LABEL = 18
+RADIUS_STAT_BAR = 2
+# Size of the badge with the best sport, compared to the portrait
+SIZE_SPORT_BADGE = 0.4
+# Position of its center, so that it partly goes out of the portrait and does not hide the athlete
+POSITION_SPORT_BADGE = 0.92
+# Colors of the skills on the left of their names: width, and space until the name
+WIDTH_COLOR_SKILL = 4
+OFFSET_COLOR_SKILL = 10
+# Opacity of the skills which are useless in the best sport of the athlete
+OPACITY_USELESS_SKILL = 0.5
 
 #################
 ### Functions ###
@@ -114,15 +153,57 @@ def create_information_label(text: str, font_ratio: float) -> Label:
 #######################
 
 
+class SportBadge(RelativeLayout):
+    """
+    Icon of a sport, surrounded by the colors of the skills that it needs.
+    """
+
+    def __init__(self, sport_id: str, **kwargs) -> None:
+        kwargs.setdefault("size_hint", (SIZE_SPORT_BADGE, SIZE_SPORT_BADGE))
+        kwargs.setdefault(
+            "pos_hint", {"center_x": POSITION_SPORT_BADGE, "center_y": POSITION_SPORT_BADGE})
+        super().__init__(**kwargs)
+
+        stats = SPORTS[sport_id].stats
+        with self.canvas.before:
+            Color(rgba=COLORS.dark_blue)
+            self.background = Ellipse()
+            self.arcs = []
+            for stat in stats:
+                Color(rgba=COLORS.stats[stat])
+                self.arcs.append(Line(cap="none"))
+        self.add_widget(Image(
+            source=PATH_SPORTS_ICONS + sport_id + ".png",
+            size_hint=(0.7, 0.7),
+            pos_hint={"center_x": 0.5, "center_y": 0.5}))
+        self.bind(size=self.update_canvas)
+        self.update_canvas()
+
+    def update_canvas(self, *_) -> None:
+        size = min(self.size)
+        line_width = 0.045 * size
+        radius = size / 2 - line_width
+        center = (self.width / 2, self.height / 2)
+        self.background.pos = (center[0] - size / 2, center[1] - size / 2)
+        self.background.size = (size, size)
+        # One arc for each skill, beginning at the top
+        angle = 360 / len(self.arcs)
+        for index, arc in enumerate(self.arcs):
+            arc.width = line_width
+            arc.circle = (*center, radius, index * angle, (index + 1) * angle)
+
+
 class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
     """
-    A button with a character on it.
+    A portrait, which is a button only if it has a function.
     """
 
     ### Image settings ###
 
     image_source = StringProperty()
 
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     ### Icon settings ###
 
     icon_mode = BooleanProperty(False)
@@ -138,7 +219,13 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
 
     ### Button behavior ###
 
-    release_function = ObjectProperty(lambda: 1 + 1)
+    release_function = ObjectProperty(None, allownone=True)
+
+    def get_can_be_pressed(self) -> bool:
+        return self.release_function is not None and not self.disable_button
+
+    can_be_pressed = AliasProperty(
+        get_can_be_pressed, None, bind=["release_function", "disable_button"])
     disable_button = BooleanProperty(False)
 
     size_hint_character = ObjectProperty((None, 0.9))
@@ -147,7 +234,29 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
 
     def __init__(self, **kwargs):
         self.always_release = True
+        self.sport_badge: SportBadge | None = None
         super().__init__(**kwargs)
+        self.bind(pos=self.update_badge_position)
+        self.update_badge_position()
+
+    def on_main_sport(self, *_) -> None:
+        # The badge is only created for the athletes
+        if self.sport_badge is not None:
+            self.remove_widget(self.sport_badge)
+            self.sport_badge = None
+        if self.main_sport != "":
+            self.sport_badge = SportBadge(sport_id=self.main_sport)
+            # Drawn after the frame, which cuts everything that goes out of it
+            with self.canvas.after:
+                PushMatrix()
+                self.badge_position = Translate(*self.pos)
+            self.add_widget(self.sport_badge, canvas="after")
+            with self.canvas.after:
+                PopMatrix()
+
+    def update_badge_position(self, *_) -> None:
+        if self.sport_badge is not None:
+            self.badge_position.xy = self.pos
 
     def trigger_icon_flashing(self):
         if not self.icon_mode:
@@ -183,19 +292,77 @@ class CharacterButtonWithIcon(ButtonBehavior, RelativeLayout):
         pass
 
     def on_release(self):
-        if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.disable_button:
+        if self.collide_point(self.last_touch.x, self.last_touch.y) and self.can_be_pressed:
             self.stop_icon_flashing()
             play_effect("click")
             self.release_function()
 
 
+class HeaderPart:
+    """
+    Optional part of the header of a card, whose properties come from the card.
+    """
+
+    card = ObjectProperty()
+
+
+class HeaderPortrait(HeaderPart, CharacterButtonWithIcon):
+    pass
+
+
+class HeaderImage(HeaderPart, Image):
+    pass
+
+
+class HeaderLeftLabel(HeaderPart, SurroundedLabel):
+    pass
+
+
+class HeaderMoney(HeaderPart, MoneyLayout):
+    pass
+
+
+class HeaderArrow(HeaderPart, Image):
+    pass
+
+
+class HeaderButton(HeaderPart, PressedButton):
+    pass
+
+
+class HeaderRightLabel(HeaderPart, SurroundedLabel):
+    pass
+
+
+class HeaderIconButton(HeaderPart, IconPressedButton):
+    pass
+
+
 class OlympeCard(RelativeLayout):
+    """
+    Card with a header, whose optional parts are only created when they are needed.
+    """
+
+    # Property displaying each part of the header
+    HEADER_PARTS = {
+        "image_mode": HeaderPortrait,
+        "first_icon_mode": HeaderImage,
+        "left_surrounded_label_mode": HeaderLeftLabel,
+        "money_mode": HeaderMoney,
+        "arrow_mode": HeaderArrow,
+        "button_mode": HeaderButton,
+        "right_surrounded_label_mode": HeaderRightLabel,
+        "icon_mode": HeaderIconButton
+    }
+
 
     header_mode = BooleanProperty(False)
     icon_mode = BooleanProperty(False)
     foldable_mode = BooleanProperty(False)
     image_mode = BooleanProperty(False)
     money_mode = BooleanProperty(False)
+    # Arrow on the right, for the cards that can be pressed
+    arrow_mode = BooleanProperty(False)
     button_mode = BooleanProperty(False)
     left_surrounded_label_mode = BooleanProperty(False)
     first_icon_mode = BooleanProperty(False)
@@ -209,15 +376,18 @@ class OlympeCard(RelativeLayout):
     icon_button_color = ColorProperty(COLORS.blue_olympe)
     icon_button_color_pressed = ColorProperty(COLORS.blue_pressed_olympe)
     size_hint_y_icon = NumericProperty(0.6)
+    icon_width = NumericProperty()
 
     is_folded = BooleanProperty(False)
     keep_line_folded = BooleanProperty(False)
 
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     has_icon_in_image = BooleanProperty(False)
-    icon_in_image_source = StringProperty()
+    icon_in_image_source = StringProperty(PATH_ICONS + "hurt.png")
     icon_in_image_position = ObjectProperty({"x": 0.05, "top": 0.95})
-    image_release_function = ObjectProperty(lambda: 1 + 1)
+    image_release_function = ObjectProperty(None, allownone=True)
 
     money_amount = NumericProperty()
     money_size_hint = ObjectProperty((0.25, 0.5))
@@ -249,13 +419,27 @@ class OlympeCard(RelativeLayout):
     font_color = ColorProperty(COLORS.white)
 
     def __init__(self, **kw):
+        self.header_parts = {}
         super().__init__(**kw)
-
+        for mode in self.HEADER_PARTS:
+            self.fbind(mode, self.update_header_part, mode)
+            self.update_header_part(mode)
         self.bind(foldable_mode=self.apply_foldable_mode)
         self.bind(is_folded=self.apply_foldable_mode)
 
         # The parents are only known just before the next frame
         Clock.schedule_once(self.lighten_if_inside_card, -1)
+
+    def update_header_part(self, mode: str, *_) -> None:
+        """
+        Create or remove a part of the header, below the content of the card.
+        """
+        is_displayed = getattr(self, mode)
+        if is_displayed and mode not in self.header_parts:
+            self.header_parts[mode] = self.HEADER_PARTS[mode](card=self)
+            self.add_widget(self.header_parts[mode], index=len(self.children))
+        elif not is_displayed and mode in self.header_parts:
+            self.remove_widget(self.header_parts.pop(mode))
 
     def lighten_if_inside_card(self, *args) -> None:
         """
@@ -274,10 +458,10 @@ class OlympeCard(RelativeLayout):
         if self.foldable_mode:
             self.icon_mode = True
             if self.is_folded:
-                self.icon_source = PATH_ICONS + "plus.png"
+                self.icon_source = PATH_ICONS + "unfold.png"
                 self.size_hint_y_icon = 0.5
             else:
-                self.icon_source = PATH_ICONS + "minus.png"
+                self.icon_source = PATH_ICONS + "fold.png"
                 self.size_hint_y_icon = 0.5
             self.icon_function = self.parent.ask_redraw
 
@@ -305,7 +489,8 @@ class SportLabelButton(ButtonBehavior, RelativeLayout):
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
-        if self.collide_point(self.last_touch.x, self.last_touch.y):
+        # Nothing to do if this sport is already displayed
+        if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.is_selected:
             play_effect("click")
             self.release_function()
 
@@ -326,9 +511,10 @@ class LabelWithTutorial(RelativeLayout):
 
 
 class StatBar(RelativeLayout):
+
     color = ColorProperty((0, 0, 0, 1))
     font_ratio = NumericProperty(1)
-    radius = NumericProperty(2)
+    radius = NumericProperty(RADIUS_STAT_BAR)
 
 
 #########################
@@ -340,6 +526,8 @@ class CharacterWithNameLayout(RelativeLayout):
 
     icon_mode = BooleanProperty(False)
     icon_source = StringProperty(PATH_ICONS + "hurt.png")
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
 
     ### Name of the character ###
@@ -360,13 +548,15 @@ class CharacterWithNameLayout(RelativeLayout):
     line_color = ColorProperty(COLORS.white)
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
-    release_function = ObjectProperty(lambda: 1 + 1)
+    release_function = ObjectProperty(None, allownone=True)
     font_ratio = NumericProperty(1)
 
 
 class CharacterWithMainInfoFireLayout(RelativeLayout):
 
     is_hurt = BooleanProperty(False)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
 
     ### Information on the character ###
@@ -379,9 +569,6 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
     health = StringProperty()
 
     fire_unlocked = BooleanProperty(True)
-    reputation_unlocked = BooleanProperty(True)
-    health_unlocked = BooleanProperty(True)
-    fatigue_unlocked = BooleanProperty(True)
 
     ### Colors ###
 
@@ -431,20 +618,42 @@ class CharacterStats(RelativeLayout):
         self.rank_letter = self.expected_rank
         self.rank_color = COLORS.tier_ranks[self.expected_rank]
 
-        for i in range(1, 11):
-            if i <= self.current_level and not self.will_level_up:
-                color = COLORS.white
-            elif i <= self.expected_level:
-                color = COLORS.gold
-            else:
-                color = COLORS.track
-            current_bar = StatBar(
-                pos_hint={"center_x": 0.35 + 0.05 * i, "center_y": 0.5},
-                size_hint=(0.1, 1),
-                color=color,
-                font_ratio=self.font_ratio
-            )
-            self.add_widget(current_bar)
+        ### Images, only if they are needed ###
+
+        if self.learning_rate == 2:
+            self.add_icon(name="flame", x=0, width=0.09)
+        if self.learning_rate >= 1.5:
+            self.add_icon(name="flame", x=0.09, width=0.09)
+        if self.will_level_up:
+            self.add_icon(name="level_up", x=0.9, width=0.1)
+
+        ### Bars of the level, drawn directly because there are many of them ###
+
+        self.list_bars = []
+        with self.canvas:
+            for i in range(1, 11):
+                if i <= self.current_level and not self.will_level_up:
+                    Color(rgba=COLORS.white)
+                elif i <= self.expected_level:
+                    Color(rgba=COLORS.gold)
+                else:
+                    Color(rgba=COLORS.track)
+                self.list_bars.append(RoundedRectangle(
+                    radius=[RADIUS_STAT_BAR * self.font_ratio], segments=4))
+        self.bind(size=self.update_bars)
+        self.update_bars()
+
+    def add_icon(self, name: str, x: float, width: float) -> None:
+        self.add_widget(Image(
+            source=PATH_ICONS + name + ".png",
+            pos_hint={"x": x, "center_y": 0.5},
+            size_hint=(width, 1),
+            fit_mode="contain"))
+
+    def update_bars(self, *_) -> None:
+        for index, bar in enumerate(self.list_bars):
+            bar.pos = ((0.35 + 0.05 * index) * self.width, 0.15 * self.height)
+            bar.size = (0.032 * self.width, 0.7 * self.height)
 
 
 class CharacterSkillsLayout(RelativeLayout):
@@ -453,6 +662,8 @@ class CharacterSkillsLayout(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     gain_skills_dict = ObjectProperty({})
+    # The skills which are useless in this sport are discreet
+    main_sport = StringProperty()
     show_level_up = BooleanProperty(False)
 
     font_size = NumericProperty(FONTS_SIZES.label)
@@ -490,6 +701,7 @@ class CharacterSkillsLayout(RelativeLayout):
                 color=COLORS.white,
                 size_hint=(0.5, None),
                 height=(self.skill_height - 5) * self.font_ratio,
+                padding=(OFFSET_COLOR_SKILL * self.font_ratio, 0, 0, 0),
                 pos_hint={"x": 0, "center_y": pos_y},
                 halign="left",
                 valign="middle"
@@ -511,7 +723,26 @@ class CharacterSkillsLayout(RelativeLayout):
                 font_ratio=self.font_ratio
             )
             self.add_widget(skill_widget)
+            if self.main_sport != "" and skill in TEXT.stats and \
+                    skill not in SPORTS[self.main_sport].stats:
+                skill_label.opacity = OPACITY_USELESS_SKILL
+                skill_widget.opacity = OPACITY_USELESS_SKILL
+            self.draw_colors(skill=skill, index=idx, opacity=skill_label.opacity)
             idx += 1
+
+    def draw_colors(self, skill: str, index: int, opacity: float) -> None:
+        """
+        Draw the color of a skill, or of all the skills used by a sport, before its name.
+        """
+        stats = [skill] if skill in TEXT.stats else SPORTS[skill].stats
+        height = (self.skill_height - 13) * self.font_ratio / len(stats)
+        bottom = (index * self.skill_height + 6.5) * self.font_ratio
+        with self.canvas:
+            for index_stat, stat in enumerate(reversed(stats)):
+                Color(rgba=(*COLORS.stats[stat][:3], opacity))
+                Rectangle(
+                    pos=(0, bottom + index_stat * height),
+                    size=(WIDTH_COLOR_SKILL * self.font_ratio, height))
 
 
 class CharacterInfoWithMainSportsLayout(RelativeLayout):
@@ -530,10 +761,13 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
     information_height = AliasProperty(get_information_height, None, bind=["information"])
     foldable_mode = BooleanProperty(False)
+    arrow_mode = BooleanProperty(False)
     is_folded = BooleanProperty(True)
     is_hurt = BooleanProperty(False)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
-    image_release_function = ObjectProperty(lambda: 1 + 1)
+    image_release_function = ObjectProperty(None, allownone=True)
     salary = NumericProperty()
     header_height = NumericProperty(BIG_HEADER_HEIGHT)
 
@@ -558,6 +792,7 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
 
         character_skills_layout = CharacterSkillsLayout(
             skills_dict=self.skills_dict,
+            main_sport=self.main_sport,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
             y=(MARGIN + self.information_height) * self.font_ratio,
@@ -574,6 +809,55 @@ class CharacterInfoWithMainSportsLayout(RelativeLayout):
             screen = self.get_root_window().children[0].get_screen(
                 current_screen_name)
             screen.ask_redraw(self)
+
+
+class CardButtonBehavior(ButtonBehavior):
+    """
+    Make a whole card behave as a single button, whatever the widgets inside it.
+    """
+
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        play_effect("click")
+        self.release_function()
+
+
+class IgnoreChildrenTouch:
+    """
+    Do not transmit the touches to the widgets inside the card, some of them being buttons.
+    """
+
+    def on_touch_down(self, touch) -> bool:
+        return False
+
+    def on_touch_move(self, touch) -> bool:
+        return False
+
+    def on_touch_up(self, touch) -> bool:
+        return False
+
+
+class CharacterNameButton(CardButtonBehavior, IgnoreChildrenTouch, CharacterWithNameLayout):
+    """
+    Portrait with a name, which can be pressed anywhere.
+    """
+
+    def on_state(self, _, state: str) -> None:
+        self.background_color = \
+            COLORS.blue_pressed_olympe if state == "down" else COLORS.card_in_card
+
+
+class CharacterInfoButton(
+        CardButtonBehavior, IgnoreChildrenTouch, CharacterInfoWithMainSportsLayout):
+    """
+    Card with the main sports of an athlete, which can be pressed anywhere.
+    """
+
+    def on_state(self, _, state: str) -> None:
+        self.ids.card.background_color = \
+            COLORS.blue_pressed_olympe if state == "down" else COLORS.card_in_card
+
 
 class MedalsCard(RelativeLayout):
 
@@ -664,6 +948,8 @@ class SkillsCard(RelativeLayout):
     ### Information on the skills ###
 
     skills_dict = ObjectProperty({})
+    # The skills which are useless in this sport are discreet
+    main_sport = StringProperty()
     title_card = StringProperty()
     is_folded = BooleanProperty(False)
 
@@ -697,6 +983,7 @@ class SkillsCard(RelativeLayout):
                 len(self.skills_dict) * self.font_ratio
             self.character_skills_layout = CharacterSkillsLayout(
                 skills_dict=self.skills_dict,
+            main_sport=self.main_sport,
                 font_ratio=self.font_ratio,
                 pos_hint={"x": 0.05},
                 y=MARGIN * self.font_ratio,
@@ -718,6 +1005,8 @@ class SkillsCard(RelativeLayout):
 class RecruitCard(RelativeLayout):
 
     athlete: Athlete = ObjectProperty(None)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     reputation_unlocked = BooleanProperty(True)
     can_recruit_athlete = BooleanProperty(True)
     recruit_release_function = ObjectProperty(lambda: 1 + 1)
@@ -750,6 +1039,7 @@ class RecruitCard(RelativeLayout):
                 2*INFORMATION_HEIGHT)
             self.reduced_recruit_card = CharacterInfoWithMainSportsLayout(
                     image_source=self.athlete.image,
+                main_sport=self.main_sport,
                     is_hurt=self.athlete.is_hurt,
                     title_card=self.athlete.first_name + "\n" + self.athlete.name,
                     # The money needed now, the salary being written below
@@ -757,8 +1047,7 @@ class RecruitCard(RelativeLayout):
                     information=TEXT.general["age"].replace("@", str(self.athlete.age)) +
                     "  -  " + TEXT.traits[self.athlete.trait]["name"] +
                     ("  -  " + self.potential_text if self.potential_text != "" else "") + "\n" +
-                    TEXT.recruit["costs"].replace(
-                        "[PRICE]", TEXT.format_number(self.athlete.recruit_price)).replace(
+                    TEXT.recruit["salary"].replace(
                         "[SALARY]", TEXT.format_number(self.athlete.salary)),
                     skills_dict=athlete_skills,
                     font_ratio=self.font_ratio,
@@ -774,7 +1063,7 @@ class RecruitCard(RelativeLayout):
             if self.reduced_recruit_card is not None:
                 self.remove_widget(self.reduced_recruit_card)
 
-            athlete_skills = self.athlete.get_skills()
+            athlete_skills = self.athlete.get_skills(main_sport=self.main_sport)
             if len(athlete_skills) > 0:
                 height = self.font_ratio * (
                     HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*4 + BUTTON_HEIGHT + TRAIT_HEIGHT + SKILL_HEIGHT * len(athlete_skills))
@@ -784,6 +1073,7 @@ class RecruitCard(RelativeLayout):
 
             self.complete_recruit_card = CompleteRecruitCard(
                 image_source=self.athlete.image,
+                main_sport=self.main_sport,
                 size_hint=(1, None),
                 height=height,
                 font_ratio=self.font_ratio,
@@ -794,9 +1084,9 @@ class RecruitCard(RelativeLayout):
                 trait=TEXT.traits[self.athlete.trait]["name"] + " : " +
                 TEXT.traits[self.athlete.trait]["description"],
                 reputation=TEXT.general["reputation"].replace(
-                    "@", str(int(self.athlete.reputation))),
+                    "@", str(int(self.athlete.reputation))
+                    if self.reputation_unlocked else UNKNOWN_VALUE),
                 recruit_price=self.athlete.recruit_price,
-                reputation_unlocked=self.reputation_unlocked,
                 disable_button=not(self.can_recruit_athlete),
                 recruit_release_function=self.recruit_release_function,
                 ask_redraw_function=self.ask_redraw
@@ -815,11 +1105,12 @@ class CompleteRecruitCard(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     age = StringProperty()
     trait = StringProperty()
     reputation = StringProperty()
-    reputation_unlocked = BooleanProperty(True)
     salary = NumericProperty()
     recruit_price = NumericProperty()
 
@@ -852,6 +1143,7 @@ class CompleteRecruitCard(RelativeLayout):
 
         character_skills_layout = CharacterSkillsLayout(
             skills_dict=self.skills_dict,
+            main_sport=self.main_sport,
             font_ratio=self.font_ratio,
             pos_hint={"x": 0.05},
             y=(MARGIN * 2 + self.recruit_button_height + TRAIT_HEIGHT) * self.font_ratio,
@@ -880,11 +1172,15 @@ class CompleteInscriptionCard(RelativeLayout):
 
     skills_dict = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     best_medal_source = StringProperty()
     fatigue_evolution = StringProperty()
     health = StringProperty()
     wound_risk = StringProperty()
+    offset_labels = NumericProperty(0)
 
     font_size = NumericProperty(FONTS_SIZES.label)
     text_font_name = StringProperty(PATH_TEXT_FONT)
@@ -936,6 +1232,9 @@ class SmallInscriptionCard(RelativeLayout):
     ### Information on the athlete ###
 
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     best_medal_source = StringProperty()
 
@@ -968,12 +1267,30 @@ class SmallInscriptionCard(RelativeLayout):
 #############################
 
 
+class AthleteStateRow(BoxLayout):
+    """
+    Fatigue and injury risk of an athlete, in red when they are too high.
+    """
+
+    fatigue_text = StringProperty()
+    injury_text = StringProperty()
+    is_tired = BooleanProperty(False)
+    is_at_risk = BooleanProperty(False)
+    font_ratio = NumericProperty(1)
+
+
 class PlanificationCard(RelativeLayout):
 
     athlete: Athlete = ObjectProperty(None)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     planification_unlocked = BooleanProperty(False)
+    fatigue_unlocked = BooleanProperty(False)
+    injury_unlocked = BooleanProperty(False)
+    trimester = NumericProperty(1)
     planification_release_function = ObjectProperty(lambda: 1 + 1)
 
+    image_release_function = ObjectProperty(None, allownone=True)
     is_folded = BooleanProperty(True)
     font_ratio = NumericProperty(1)
 
@@ -986,6 +1303,27 @@ class PlanificationCard(RelativeLayout):
         self.bind(is_folded=self.update_card)
         self.bind(athlete=self.update_card)
         self.update_card()
+
+    def get_state(self) -> dict[str, str | bool]:
+        """
+        Get the properties of the row with the state of the athlete after the planning.
+        """
+        if not self.fatigue_unlocked:
+            return {}
+        virtual_state = self.athlete.get_virtual_state_after_planning()
+        fatigue, injury_risk = virtual_state["fatigue"], virtual_state["injury_risk"]
+        state = {
+            "fatigue_text": TEXT.general["fatigue_evolution"].replace(
+                "@", convert_ratio_to_percentage(self.athlete.fatigue)).replace(
+                "€", convert_ratio_to_percentage(fatigue)),
+            "is_tired": fatigue >= MIN_FATIGUE_TIRED_PORTRAIT
+        }
+        if self.injury_unlocked:
+            state["injury_text"] = TEXT.planification["injury"].replace(
+                "@", convert_ratio_to_percentage(self.athlete.get_probability_injury(
+                    injury_risk=injury_risk, fatigue=fatigue)))
+            state["is_at_risk"] = injury_risk >= MIN_INJURY_RISK_WARNING
+        return state
 
     def update_card(self, *args):
         trimester_gain = self.athlete.get_trimester_gained_money()
@@ -1001,10 +1339,13 @@ class PlanificationCard(RelativeLayout):
                 header_height=BIG_HEADER_HEIGHT,
                 title_card=self.athlete.first_name + "\n" + self.athlete.name,
                 image_source=self.athlete.image,
+                main_sport=self.main_sport,
+                image_release_function=self.image_release_function,
                 is_hurt=self.athlete.is_hurt,
                 total_price=abs(trimester_gain),
                 minus_mode=trimester_gain < 0,
-                ask_redraw_function=self.ask_redraw
+                ask_redraw_function=self.ask_redraw,
+                state=self.get_state()
             )
             self.add_widget(self.small_planification_card)
         
@@ -1022,14 +1363,19 @@ class PlanificationCard(RelativeLayout):
                 size_hint=(1, 1),
                 title_card=self.athlete.full_name,
                 image_source=self.athlete.image,
+                main_sport=self.main_sport,
+                image_release_function=self.image_release_function,
                 is_hurt=self.athlete.is_hurt,
                 total_price=abs(trimester_gain),
                 minus_mode=trimester_gain < 0,
                 planning_text=TEXT.planification["planning"],
                 list_activities=list_activities_label,
+                list_months=TEXT.get_months(is_short=True, trimester=self.trimester),
+                locked_text=TEXT.planification["locked"],
                 release_function=self.planification_release_function,
                 planification_unlocked=self.planification_unlocked,
-                ask_redraw_function=self.ask_redraw
+                ask_redraw_function=self.ask_redraw,
+                state=self.get_state()
             )
             self.add_widget(self.complete_planification_card)
 
@@ -1043,14 +1389,22 @@ class CompletePlanificationCard(RelativeLayout):
 
     ### Information on the athlete ###
 
+    # Properties of the row with the fatigue and the injury risk, empty before their introduction
+    state = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     is_hurt = BooleanProperty()
     total_price = NumericProperty(0)
     minus_mode = BooleanProperty()
     planning_text = StringProperty()
     planification_unlocked = BooleanProperty(True)
+    # Explanation displayed instead of the button
+    locked_text = StringProperty()
     list_activities = ListProperty([])
+    list_months = ListProperty(["", "", ""])
 
     font_size = NumericProperty(FONTS_SIZES.label)
     text_font_name = StringProperty(PATH_TEXT_FONT)
@@ -1084,7 +1438,12 @@ class SmallPlanificationCard(RelativeLayout):
 
     ### Information on the athlete ###
 
+    # Properties of the row with the fatigue and the injury risk, empty before their introduction
+    state = ObjectProperty({})
     title_card = StringProperty()
+    image_release_function = ObjectProperty(None, allownone=True)
+    # Best sport of the athlete, displayed on the portrait
+    main_sport = StringProperty()
     image_source = StringProperty()
     is_hurt = BooleanProperty()
     total_price = NumericProperty()
@@ -1138,6 +1497,10 @@ class SmallRoomCard(RelativeLayout):
         screen.ask_redraw(self)
 
 
+# Number of lines created immediately in the card of a room, the other ones being outside of it
+NUMBER_VISIBLE_DETAILS = 7
+
+
 class CompleteRoomCard(FloatLayout):
 
     title_card = StringProperty()
@@ -1151,7 +1514,7 @@ class CompleteRoomCard(FloatLayout):
     next_level_title = StringProperty()
     next_level_details = ListProperty()
 
-    room_details_function = ObjectProperty(lambda: 1 + 1)
+    room_details_function = ObjectProperty(None, allownone=True)
 
     font_size = NumericProperty(FONTS_SIZES.subtitle)
     text_font_name = StringProperty(PATH_TITLE_FONT)
@@ -1173,76 +1536,69 @@ class CompleteRoomCard(FloatLayout):
         """
         widget.text_size = (value[0], None)
 
-    def fill_scrollview_level_content(self, scrollview_layout, title, list_content):
-
-        ### Title ###
-
-        title = Label(
-            text=title,
+    def create_title(self, text: str) -> Label:
+        return Label(
+            text=text,
             font_name=PATH_TITLE_FONT,
             font_size=FONTS_SIZES.subtitle * self.font_ratio,
             size_hint=(1, None),
-            height=self.font_ratio * SUBTITLE_HEIGHT
-        )
-        scrollview_layout.add_widget(title)
+            height=self.font_ratio * SUBTITLE_HEIGHT)
 
-        ### Content ###
+    def create_detail(self, element: dict) -> Widget:
+        """
+        Create the line of a detail, with a button if there are more explanations.
+        """
+        text = "  - " + element["text"]
+        if "release_function" in element:
+            return LabelWithTutorial(
+                text=text,
+                size_hint=(1, None),
+                height=self.font_ratio * LABEL_HEIGHT,
+                release_function=element["release_function"],
+                font_ratio=self.font_ratio)
 
-        for element in list_content:
-            text = "  - " + element["text"]
-            if "release_function" in element:
-                release_function = element["release_function"]
-                content = LabelWithTutorial(
-                    text=text,
-                    size_hint=(1, None),
-                    height=self.font_ratio * LABEL_HEIGHT,
-                    release_function=release_function,
-                    font_ratio=self.font_ratio
-                )
+        label = Label(
+            text=text,
+            font_name=PATH_TEXT_FONT,
+            font_size=FONTS_SIZES.small_label * self.font_ratio,
+            size_hint=(1, None),
+            height=self.font_ratio * LABEL_HEIGHT,
+            halign="left",
+            valign="middle")
+        label.bind(size=self.set_label_text_width)
+        return label
 
-            else:
-                content = Label(
-                    text=text,
-                    font_name=PATH_TEXT_FONT,
-                    font_size=FONTS_SIZES.small_label * self.font_ratio,
-                    size_hint=(1, None),
-                    height=self.font_ratio * LABEL_HEIGHT,
-                    halign="left",
-                    valign="middle"
-                )
-                content.bind(size=self.set_label_text_width)
-
-            scrollview_layout.add_widget(content)
-
-    def fill_scrollview(self, *args):
-        scrollview_layout = self.ids["scrollview_layout_2"]
-
-        ### Next level ###
-
-        self.fill_scrollview_level_content(
-            scrollview_layout=scrollview_layout,
-            title=self.next_level_title,
-            list_content=self.next_level_details
-        )
+    def create_list_widgets(self) -> Iterator[Widget]:
+        """
+        Create one by one the widgets describing the next level, then the current one.
+        """
+        yield self.create_title(text=self.next_level_title)
+        for element in self.next_level_details:
+            yield self.create_detail(element=element)
 
         if self.current_level_details != []:
+            yield SeparationLine(size_hint=(1, None), height=0, font_ratio=self.font_ratio)
+            yield self.create_title(text=self.current_level_title)
+            for element in self.current_level_details:
+                yield self.create_detail(element=element)
 
-            ### Separation line ###
+    def fill_scrollview(self, *args):
+        """
+        Create the lines visible in the card, then the other ones little by little.
+        """
+        scrollview_layout = self.ids["scrollview_layout_2"]
+        list_widgets = self.create_list_widgets()
+        for widget in islice(list_widgets, NUMBER_VISIBLE_DETAILS):
+            scrollview_layout.add_widget(widget)
 
-            separation_line = SeparationLine(
-                size_hint=(1, None),
-                height=0,
-                font_ratio=self.font_ratio
-            )
-            scrollview_layout.add_widget(separation_line)
+        def add_next_widget(*_) -> bool:
+            widget = next(list_widgets, None)
+            if widget is None:
+                return False
+            scrollview_layout.add_widget(widget)
+            return True
 
-            ### Current level ###
-
-            self.fill_scrollview_level_content(
-                scrollview_layout=scrollview_layout,
-                title=self.current_level_title,
-                list_content=self.current_level_details
-            )
+        Clock.schedule_interval(add_next_widget, 0)
 
     def ask_redraw(self):
         current_screen_name = self.get_root_window().children[0].current
@@ -1255,74 +1611,25 @@ class CompleteRoomCard(FloatLayout):
 ######################
 
 
-class CompleteMedalsCard(FloatLayout):
+class MedalSlot(ButtonBehavior, RelativeLayout):
+    """
+    Slot of a sport with its best medal, or empty if nothing has been won yet.
 
-    title_card = StringProperty()
-    icon_mode = BooleanProperty(False)
-    icon_source = StringProperty()
+    Only the slots with a medal have a background and can be pressed.
+    """
 
-    medals_list = ListProperty([])
-
-    font_size = NumericProperty(FONTS_SIZES.subtitle)
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-
-    card_width = NumericProperty(1)
-    card_height = NumericProperty(1)
-
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
+    sport_name = StringProperty()
+    medal_source = StringProperty()
+    # Number of medals won in this sport
+    number_medals = NumericProperty(0)
     font_ratio = NumericProperty(1)
+    release_function = ObjectProperty(None, allownone=True)
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def on_release(self):
+        if self.number_medals > 0 and self.release_function is not None:
+            play_effect("click")
+            self.release_function()
 
-        self.fill_card()
-
-    def fill_card(self):
-        grid_layout = self.ids.grid_layout
-
-        for medal_dict in self.medals_list:
-            medal_card = CharacterWithNameLayout(
-                font_ratio=self.font_ratio,
-                subtitle_mode=True,
-                icon_mode=True,
-                icon_source=medal_dict["icon"],
-                image_source=medal_dict["image"],
-                character_name=medal_dict["title"],
-                subtitle_text=medal_dict["label"],
-                size_hint=(None, None),
-                height=self.card_height,
-                width=self.card_width
-            )
-            grid_layout.add_widget(medal_card)
-
-    def ask_redraw(self):
-        current_screen_name = self.get_root_window().children[0].current
-        screen = self.get_root_window().children[0].get_screen(
-            current_screen_name)
-        screen.ask_redraw(self)
-
-
-class SmallMedalsCard(FloatLayout):
-
-    title_card = StringProperty()
-    icon_mode = BooleanProperty(False)
-    icon_source = StringProperty()
-
-    label = StringProperty()
-
-    font_size = NumericProperty(FONTS_SIZES.subtitle)
-    text_font_name = StringProperty(PATH_TITLE_FONT)
-    font_color = ColorProperty(COLORS.white)
-
-    line_width = NumericProperty(BUTTON_LINE_WIDTH)
-    font_ratio = NumericProperty(1)
-
-    def ask_redraw(self):
-        current_screen_name = self.get_root_window().children[0].current
-        screen = self.get_root_window().children[0].get_screen(
-            current_screen_name)
-        screen.ask_redraw(self)
 
 ####################
 ### Save widgets ###

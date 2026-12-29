@@ -8,6 +8,7 @@ Module to create a custom scrollview with appropriate colors and size.
 
 ### Kivy imports ###
 
+from kivy.effects.dampedscroll import DampedScrollEffect
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.relativelayout import RelativeLayout
@@ -30,6 +31,24 @@ from tools.path import (
 #############
 ### Class ###
 #############
+
+class ExactScrollEffect(DampedScrollEffect):
+    """
+    Bounce at the ends of a list, which stops exactly there.
+
+    With the effect of Kivy, a vertical list goes a little too far after the bounce, so its last
+    line stays partly hidden.
+    """
+
+    def update_velocity(self, dt: float) -> None:
+        previous_overscroll = self.overscroll
+        super().update_velocity(dt)
+        # The sign changes when the list comes back inside its limits
+        if not self.is_manual and previous_overscroll * self.overscroll <= 0 \
+                and previous_overscroll != 0:
+            limits = (self.min, self.max)
+            self.velocity = 0
+            self.value = max(limits) if previous_overscroll > 0 else min(limits)
 
 class MyScrollViewLayout(GridLayout):
     """
@@ -68,5 +87,9 @@ class MyScrollViewVerticalLayout(GridLayout):
             self.remove_widget(element)
 
 class CustomScrollview(ScrollView):
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("effect_cls", ExactScrollEffect)
+        super().__init__(**kwargs)
     
     font_ratio = NumericProperty(1)

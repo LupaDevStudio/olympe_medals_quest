@@ -38,6 +38,9 @@ class FontSize():
 
         self.coins_count = 13
 
+        self.dialog = 18
+        self.dialog_name = 19
+
 
 FONTS_SIZES = FontSize()
 
@@ -72,6 +75,18 @@ class Colors():
         self.transparent_black = (12 / 255, 28 / 255, 44 / 255, 0.8)
         self.card_in_card = (150 / 255, 195 / 255, 225 / 255, 0.1)
         self.popup = (14 / 255, 32 / 255, 50 / 255, 0.98)
+        # Dialogs
+        self.dialog = (8 / 255, 20 / 255, 33 / 255, 0.93)
+        self.dialog_header = (24 / 255, 52 / 255, 76 / 255, 1)
+
+        # Options to choose: background, and color of the current choice everywhere in the game
+        self.segments = (6 / 255, 16 / 255, 27 / 255, 0.85)
+        self.selected = self.blue_olympe
+
+        # Lists of choices
+        self.spinner = (28 / 255, 58 / 255, 82 / 255, 1)
+        self.spinner_pressed = (20 / 255, 44 / 255, 64 / 255, 1)
+        self.spinner_border = (1, 1, 1, 0.35)
         self.overlay = (4 / 255, 10 / 255, 18 / 255, 0.72)
 
         self.navigation = (8 / 255, 20 / 255, 33 / 255, 0.96)
@@ -83,13 +98,14 @@ class Colors():
         self.track = (1, 1, 1, 0.16)
         self.portrait = (58 / 255, 104 / 255, 132 / 255, 1)
 
-        self.tier_rank_s = (255 / 255, 126 / 255, 126 / 255, 1)
-        self.tier_rank_a = (254 / 255, 191 / 255, 127 / 255, 1)
-        self.tier_rank_b = (254 / 255, 254 / 255, 129 / 255, 1)
-        self.tier_rank_c = (189 / 255, 254 / 255, 129 / 255, 1)
-        self.tier_rank_d = (125 / 255, 254 / 255, 130 / 255, 1)
-        self.tier_rank_e = (126 / 255, 254 / 255, 255 / 255, 1)
-        self.tier_rank_f = (127 / 255, 191 / 255, 253 / 255, 1)
+        # The other colors are reserved to the skills
+        self.tier_rank_s = self.gold
+        self.tier_rank_a = self.white
+        self.tier_rank_b = self.white
+        self.tier_rank_c = (214 / 255, 226 / 255, 235 / 255, 1)
+        self.tier_rank_d = (214 / 255, 226 / 255, 235 / 255, 1)
+        self.tier_rank_e = (168 / 255, 189 / 255, 205 / 255, 1)
+        self.tier_rank_f = (168 / 255, 189 / 255, 205 / 255, 1)
 
         self.tier_ranks = {
             "S": self.tier_rank_s,
@@ -117,7 +133,7 @@ class Colors():
 
 
 COLORS = Colors()
-COLOR_THOUGHT = "999999"
+COLOR_THOUGHT = "b4c3d1"
 
 ### Sizes ###
 
@@ -138,11 +154,14 @@ SKILL_HEIGHT = 30
 # Line with the trait or the fatigue, and complete description of the trait
 INFORMATION_HEIGHT = 20
 TRAIT_HEIGHT = 34
+STATE_ROW_HEIGHT = 24
 MEDAL_HEIGHT = 45
 BUTTON_HEIGHT = 40
 BIG_BUTTON_HEIGHT = 65
 ROOM_HEIGHT = 150
 SUBTITLE_HEIGHT = 25
+# Ratio of the height of the screen
+MAX_POPUP_HEIGHT = 0.85
 LABEL_HEIGHT = 25
 
 # Radius

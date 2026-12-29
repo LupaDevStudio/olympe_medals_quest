@@ -22,6 +22,7 @@ from kivy.properties import (
 
 from lupa_libraries import (
     AutoLabel,
+    CalendarAnimation,
     ChoiceCard,
     OlympeScreen,
     PlanificationCard,
@@ -41,21 +42,27 @@ from tools.graphics import (
     CHARACTER_HEIGHT,
     HEADER_HEIGHT,
     SKILL_HEIGHT,
+    STATE_ROW_HEIGHT,
     MARGIN
 )
 from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
+    MIN_INJURY_RISK_WARNING,
     Athlete
 )
+from tools.navigation import must_choose_sport
 from tools.olympe import (
+    convert_ratio_to_percentage,
     launch_new_phase
 )
 from tools.plannings import (
+    GROUPS,
     apply_template,
     get_athletes_from_group,
+    get_group_templates,
     get_gain_from_planning,
     get_planning_from_template,
-    get_template_text
+    get_template_text,
 )
 
 #################
@@ -63,7 +70,6 @@ from tools.plannings import (
 #################
 
 # Problems displayed before the validation
-MIN_INJURY_RISK_WARNING = 0.5
 MAX_WARNINGS = 5
 
 #############
@@ -82,7 +88,7 @@ class PlanificationScreen(OlympeScreen):
     }
     validate_label = StringProperty()
     templates_label = StringProperty()
-    planification_unlocked = BooleanProperty(False)
+    templates_unlocked = BooleanProperty(False)
     spent_coins = NumericProperty()
     header_text = StringProperty()
     folded_dict = {}
@@ -90,19 +96,21 @@ class PlanificationScreen(OlympeScreen):
     def reload_language(self):
         super().reload_language()
         my_text = TEXT.planification
-        self.validate_label = TEXT.general["validate"]
+        self.validate_label = my_text["validate"]
         self.templates_label = TEXT.plannings["button"]
-        self.planification_unlocked = "planification" in self.GAME.unlocked_modes
+        self.templates_unlocked = "planning_templates" in self.GAME.unlocked_modes
         self.header_text = my_text["planification"]
 
     def get_information_planification_card(self, athlete: Athlete):
 
+        # The fatigue and the injury risk are displayed once the user knows them
+        state_height = STATE_ROW_HEIGHT if "fatigue" in self.GAME.unlocked_modes else 0
         if self.folded_dict[athlete.id][0]:
-            height = self.font_ratio * BIG_HEADER_HEIGHT
+            height = self.font_ratio * (BIG_HEADER_HEIGHT + state_height)
 
         else:
             height = self.font_ratio * (
-                HEADER_HEIGHT + CHARACTER_HEIGHT + SKILL_HEIGHT + 3*MARGIN)
+                HEADER_HEIGHT + CHARACTER_HEIGHT + SKILL_HEIGHT + 3*MARGIN + state_height)
 
         return height
 
@@ -129,8 +137,13 @@ class PlanificationScreen(OlympeScreen):
                 height=height,
                 is_folded=self.folded_dict[athlete.id][0],
                 athlete=athlete,
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
                 planification_unlocked="planification" in self.GAME.unlocked_modes,
-                planification_release_function=partial(self.open_schedule_screen, athlete)
+                fatigue_unlocked="fatigue" in self.GAME.unlocked_modes,
+                injury_unlocked="injury" in self.GAME.unlocked_modes,
+                trimester=self.GAME.trimester,
+                planification_release_function=partial(self.open_schedule_screen, athlete),
+                image_release_function=partial(self.go_to_athlete, athlete)
             )
 
             self.folded_dict[athlete.id][1] = athlete_card
@@ -153,6 +166,15 @@ class PlanificationScreen(OlympeScreen):
             next_dict_kwargs={"athlete": athlete}
         )
 
+    def go_to_athlete(self, athlete: Athlete) -> None:
+        self.go_to_next_screen(screen_name="athlete", next_dict_kwargs={"athlete": athlete})
+
+    def on_leave(self, *args):
+        super().on_leave(*args)
+        # Only remember which cards are folded
+        for value in self.folded_dict.values():
+            value[1] = None
+
     def rebuild_cards(self) -> None:
         self.ids.scrollview_layout.reset_scrollview()
         self.fill_scrollview()
@@ -163,50 +185,64 @@ class PlanificationScreen(OlympeScreen):
         """
         Give the same type of planning to several athletes in one time.
         """
-        self.selected_group = "all"
-        self.selected_template = "auto"
-
-        # Templates of the game, then the ones saved by the user
-        self.templates_dict = {
-            template: (template, texts["name"], texts["description"])
-            for template, texts in TEXT.plannings["templates"].items()}
-        for index, template in enumerate(self.GAME.planning_templates):
-            self.templates_dict[f"custom_{index}"] = (
-                template,
-                TEXT.plannings["custom"].replace("@", str(index + 1)),
-                get_template_text(template=template))
-
-        self.template_cards = {
-            template_id: ChoiceCard(
-                font_ratio=self.font_ratio,
-                title=name,
-                subtitle=description,
-                is_selected=template_id == self.selected_template,
-                release_function=partial(self.select_template, template_id))
-            for template_id, (_, name, description) in self.templates_dict.items()}
+        # Begin with a group which contains athletes
+        self.selected_group = next(
+            (group for group in GROUPS if get_athletes_from_group(GAME=self.GAME, group=group)),
+            GROUPS[0])
+        self.template_cards = {}
         self.preview_label = AutoLabel(font_ratio=self.font_ratio, color=COLORS.gold)
 
-        self.create_content_popup(
+        self.templates_popup = self.create_content_popup(
             title=TEXT.plannings["title"],
             list_widgets=[
                 AutoLabel(text=TEXT.plannings["group"], font_ratio=self.font_ratio),
                 SegmentedControl(
                     font_ratio=self.font_ratio,
                     font_size_buttons=FONTS_SIZES.small_label,
-                    options=list(TEXT.plannings["groups"].items()),
+                    options=[(group, TEXT.plannings["groups"][group]) for group in GROUPS],
                     selected_id=self.selected_group,
                     select_function=self.select_group),
                 self.preview_label,
-                AutoLabel(text=TEXT.plannings["template"], font_ratio=self.font_ratio),
-                *self.template_cards.values()],
+                AutoLabel(text=TEXT.plannings["template"], font_ratio=self.font_ratio)],
             cancel_button_text=TEXT.general["cancel"],
             confirm_button_text=TEXT.plannings["apply"],
             confirm_function=self.apply_selected_template)
-        self.update_preview()
+        self.select_group(self.selected_group)
+
+    def fill_template_cards(self) -> None:
+        """
+        Display the templates that the selected group can follow.
+        """
+        content_layout = self.templates_popup.ids.content_layout
+        for template_card in self.template_cards.values():
+            content_layout.remove_widget(template_card)
+
+        self.templates_dict = {}
+        for template in get_group_templates(GAME=self.GAME, group=self.selected_group):
+            if isinstance(template, str):
+                texts = TEXT.plannings["templates"][template]
+                self.templates_dict[template] = (template, texts["name"], texts["description"])
+            else:
+                index = self.GAME.planning_templates.index(template)
+                self.templates_dict[f"custom_{index}"] = (
+                    template,
+                    TEXT.plannings["custom"].replace("@", str(index + 1)),
+                    get_template_text(template=template))
+
+        self.template_cards = {
+            template_id: ChoiceCard(
+                font_ratio=self.font_ratio,
+                title=name,
+                subtitle=description,
+                release_function=partial(self.select_template, template_id))
+            for template_id, (_, name, description) in self.templates_dict.items()}
+        for template_card in self.template_cards.values():
+            content_layout.add_widget(template_card)
 
     def select_group(self, group: str) -> None:
         self.selected_group = group
-        self.update_preview()
+        self.fill_template_cards()
+        self.select_template(next(iter(self.templates_dict)))
 
     def select_template(self, template_id: str) -> None:
         self.selected_template = template_id
@@ -225,6 +261,8 @@ class PlanificationScreen(OlympeScreen):
             for athlete in get_athletes_from_group(GAME=self.GAME, group=self.selected_group)]
         list_plannings = [
             (athlete, planning) for athlete, planning in list_plannings if planning is not None]
+        # Nothing to do for an empty group
+        self.templates_popup.can_confirm = list_plannings != []
         gain = sum(
             get_gain_from_planning(athlete=athlete, planning=planning)
             for athlete, planning in list_plannings)
@@ -264,7 +302,9 @@ class PlanificationScreen(OlympeScreen):
                     virtual_state["injury_risk"] >= MIN_INJURY_RISK_WARNING:
                 list_warnings.append(my_text["warning_injury"].replace(
                     "@", athlete.full_name).replace(
-                    "€", str(round(100 * virtual_state["injury_risk"]))))
+                    "€", convert_ratio_to_percentage(athlete.get_probability_injury(
+                        injury_risk=virtual_state["injury_risk"],
+                        fatigue=virtual_state["fatigue"]))))
             elif "fatigue" in self.GAME.unlocked_modes and \
                     virtual_state["fatigue"] >= MIN_FATIGUE_TIRED_PORTRAIT:
                 list_warnings.append(my_text["warning_tired"].replace("@", athlete.full_name))
@@ -276,6 +316,13 @@ class PlanificationScreen(OlympeScreen):
         return list_warnings
 
     def ask_validate_planning(self):
+        # This screen can also be opened with the shortcuts
+        if must_choose_sport(GAME=self.GAME):
+            self.create_message_popup(
+                code="choose_sport",
+                confirm_function=partial(self.go_to_next_screen, screen_name="sports_menu"))
+            return
+
         # The team cannot get into debt to pay the activities
         price_activities = sum(
             athlete.get_trimester_price_activities() for athlete in self.GAME.team)
@@ -297,7 +344,17 @@ class PlanificationScreen(OlympeScreen):
         )
 
     def validate_planning(self):
+        title = f"{TEXT.general['year']} {self.GAME.year} - " \
+            f"{TEXT.general['trimester']} {self.GAME.trimester}"
+        months = TEXT.get_months(trimester=self.GAME.trimester)
+        first_month = 3 * (self.GAME.trimester - 1)
         launch_new_phase(GAME=self.GAME)
-        self.go_to_next_screen(
-            screen_name="game"
-        )
+
+        # Show that the time goes by, before the news of the next trimester
+        CalendarAnimation(
+            title=title,
+            months=months + TEXT.get_months(trimester=self.GAME.trimester)[:1],
+            first_month=first_month,
+            on_finish=partial(self.go_to_next_screen, screen_name="game"),
+            font_ratio=self.font_ratio
+        ).open()

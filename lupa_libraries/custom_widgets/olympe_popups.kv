@@ -18,7 +18,7 @@
         id: popup_layout
         size_hint: root.popup_size_hint
 
-        ScrollView:
+        CustomScrollview:
             size_hint: (None, None)
             width: root.width*root.text_filling_ratio
             pos_hint: {"center_x": 0.5}
@@ -64,8 +64,9 @@
         Label:
             id: popup_label
             text: root.text
-            size_hint: (1, None)
-            pos_hint: {"center_x": 0.5}
+            size_hint: (None, None)
+            width: root.width
+            x: root.x
             height: root.height - cancel_button.height - 4*MARGIN*root.font_ratio - HEADER_HEIGHT*root.font_ratio
             y: cancel_button.y + cancel_button.height + 2*MARGIN*root.font_ratio
             font_size: root.font_size_text * root.font_ratio
@@ -288,6 +289,7 @@
 
         # Same activity for the whole trimester
         PressedButton:
+            id: confirm_all_button
             text: root.confirm_all_button_text
             size_hint: (None, None)
             width: cancel_button.width
@@ -298,6 +300,7 @@
             release_function: root.confirm_all
 
         PressedButton:
+            id: confirm_button
             text: root.confirm_button_text
             background_color: COLORS.gold
             pressed_color: COLORS.gold_pressed

@@ -1,0 +1,94 @@
+#:kivy 2.2.1
+#:set CALENDAR_WIDTH 210
+#:set CALENDAR_HEIGHT 230
+#:set CALENDAR_HEADER_HEIGHT 62
+
+<CalendarPage>:
+
+    size_hint: (None, None)
+    size: (CALENDAR_WIDTH*self.font_ratio, CALENDAR_HEIGHT*self.font_ratio)
+
+    canvas.before:
+        PushMatrix
+        Rotate:
+            angle: self.angle
+            origin: (self.width, self.height)
+    canvas:
+        # Paper
+        Color:
+            rgba: (0.8, 0.78, 0.73, self.opacity)
+        RoundedRectangle:
+            pos: (0, -3*self.font_ratio)
+            size: self.size
+            radius: [RADIUS_CARD*self.font_ratio]
+        Color:
+            rgba: (0.98, 0.97, 0.94, 1)
+        RoundedRectangle:
+            pos: (0, 0)
+            size: self.size
+            radius: [RADIUS_CARD*self.font_ratio]
+        # Name of the month
+        Color:
+            rgba: COLORS.red
+        RoundedRectangle:
+            pos: (0, self.height - CALENDAR_HEADER_HEIGHT*self.font_ratio)
+            size: (self.width, CALENDAR_HEADER_HEIGHT*self.font_ratio)
+            radius: [RADIUS_CARD*self.font_ratio, RADIUS_CARD*self.font_ratio, 0, 0]
+    canvas.after:
+        PopMatrix
+
+    Label:
+        text: root.month
+        size_hint: (1, None)
+        height: CALENDAR_HEADER_HEIGHT*root.font_ratio
+        y: root.height - self.height
+        font_name: PATH_TITLE_FONT
+        font_size: 26*root.font_ratio
+        color: COLORS.white
+
+    Label:
+        text: str(int(root.day))
+        size_hint: (1, None)
+        height: root.height - CALENDAR_HEADER_HEIGHT*root.font_ratio
+        y: 0
+        font_name: PATH_TITLE_FONT
+        font_size: 96*root.font_ratio
+        color: COLORS.dark_blue
+
+<CalendarAnimation>:
+
+    size_hint: (1, 1)
+    auto_dismiss: False
+    background: ""
+    background_color: COLORS.transparent
+    overlay_color: (*COLORS.overlay[:3], 0.92)
+
+    FloatLayout:
+
+        Label:
+            text: root.title
+            size_hint: (1, None)
+            height: 40*root.font_ratio
+            y: calendar.y + calendar.height + 40*root.font_ratio
+            font_name: PATH_TITLE_FONT
+            font_size: 22*root.font_ratio
+            color: COLORS.gold
+
+        RelativeLayout:
+            id: calendar
+            size_hint: (None, None)
+            size: (CALENDAR_WIDTH*root.font_ratio, CALENDAR_HEIGHT*root.font_ratio)
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+            # Rings
+            canvas.after:
+                Color:
+                    rgba: COLORS.gray_text
+                RoundedRectangle:
+                    pos: (self.x + self.width*0.25 - 5*root.font_ratio, self.top - 12*root.font_ratio)
+                    size: (10*root.font_ratio, 30*root.font_ratio)
+                    radius: [5*root.font_ratio]
+                RoundedRectangle:
+                    pos: (self.x + self.width*0.75 - 5*root.font_ratio, self.top - 12*root.font_ratio)
+                    size: (10*root.font_ratio, 30*root.font_ratio)
+                    radius: [5*root.font_ratio]

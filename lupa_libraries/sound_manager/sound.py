@@ -203,6 +203,7 @@ class CrossfadeMusicMixer(DynamicMusicMixer):
         self.duration = duration
         self.current_music = ""
         self.current_volume = volume
+        self.target_volume = volume
         # Part of the volume of each music being played, between 0 and 1
         self.levels: dict[str, float] = {}
 
@@ -256,8 +257,11 @@ class CrossfadeMusicMixer(DynamicMusicMixer):
                 if self.levels[name] <= 0:
                     self.musics[name].stop()
                     del self.levels[name]
+        gap = self.target_volume - self.current_volume
+        self.current_volume += max(-change, min(change, gap))
         self.update_volumes()
-        return self.levels != {self.current_music: 1}
+        return self.levels not in ({}, {self.current_music: 1}) or \
+            self.current_volume != self.target_volume
 
     def update_volumes(self) -> None:
         for name, level in self.levels.items():
@@ -265,7 +269,16 @@ class CrossfadeMusicMixer(DynamicMusicMixer):
 
     def change_volume(self, new_volume: float) -> None:
         self.current_volume = new_volume
+        self.target_volume = new_volume
         self.update_volumes()
+
+    def fade_volume(self, new_volume: float) -> None:
+        """
+        Go gradually to another volume.
+        """
+        self.target_volume = new_volume
+        Clock.unschedule(self.update_transition)
+        Clock.schedule_interval(self.update_transition, 1 / FPS)
 
     def is_playing(self, name: str) -> bool:
         """

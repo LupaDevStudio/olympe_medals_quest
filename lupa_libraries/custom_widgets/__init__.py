@@ -26,6 +26,7 @@ from lupa_libraries.custom_widgets.pressed_buttons import (
 
 from lupa_libraries.custom_widgets.money_layout import MoneyLayout
 from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.calendar_animation import CalendarAnimation
 from lupa_libraries.custom_widgets.pictogram import Pictogram
 from lupa_libraries.custom_widgets.olympe_widgets import (
     create_information_label,
@@ -34,11 +35,12 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     SportLabelButton,
     SmallRoomCard,
     CompleteRoomCard,
-    CompleteMedalsCard,
-    SmallMedalsCard,
+    MedalSlot,
     CharacterWithNameLayout,
     CharacterWithMainInfoFireLayout,
     CharacterInfoWithMainSportsLayout,
+    CharacterInfoButton,
+    CharacterNameButton,
     CharacterSkillsLayout,
     MedalsCard,
     SkillsCard,
@@ -68,7 +70,10 @@ from lupa_libraries.custom_widgets.olympe_popups import (
 from lupa_libraries.custom_widgets.olympe_panels import (
     AutoLabel,
     ChoiceCard,
+    FlatIconButton,
+    AchievementCard,
     GoalRow,
+    IconOption,
     NavigationBar,
     OlympeContentPopup,
     RowLayout,

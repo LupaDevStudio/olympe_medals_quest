@@ -130,6 +130,21 @@ class GoalRow(BoxLayout):
     is_done = BooleanProperty(False)
 
 
+class AchievementCard(BoxLayout):
+    """
+    Achievement with its icon, on a golden disc once it is unlocked. It can not be pressed.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    title = StringProperty()
+    subtitle = StringProperty()
+    is_unlocked = BooleanProperty(False)
+    # Hidden if there is no text
+    progress_text = StringProperty()
+    progress = NumericProperty(0)
+
+
 class ChoiceCard(StackCard):
     """
     Possible answer to a question, with its consequences.
@@ -141,8 +156,56 @@ class ChoiceCard(StackCard):
     is_disabled = BooleanProperty(False)
 
     def on_release(self):
-        if not self.is_disabled:
+        if not self.is_disabled and not self.is_selected:
             super().on_release()
+
+
+class SegmentOption(ButtonBehavior, Label):
+    """
+    Option of a segmented control. It is flat, unlike the buttons launching an action.
+    """
+
+    font_ratio = NumericProperty(1)
+    option_font_size = NumericProperty(FONTS_SIZES.label)
+    is_selected = BooleanProperty(False)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.is_selected:
+            play_effect("click")
+            self.release_function()
+
+
+class IconOption(ButtonBehavior, RelativeLayout):
+    """
+    Option with an icon, which looks like the ones of a segmented control.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    is_selected = BooleanProperty(False)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.is_selected:
+            play_effect("click")
+            self.release_function()
+
+
+class FlatIconButton(ButtonBehavior, RelativeLayout):
+    """
+    Flat arrow to browse a list, unlike the buttons leaving the screen or launching an action.
+    """
+
+    font_ratio = NumericProperty(1)
+    icon_source = StringProperty()
+    disable_button = BooleanProperty(False)
+    release_function = ObjectProperty(lambda: 1 + 1)
+
+    def on_release(self):
+        if not self.disable_button:
+            play_effect("click")
+            self.release_function()
 
 
 class SegmentedControl(BoxLayout):
@@ -155,7 +218,6 @@ class SegmentedControl(BoxLayout):
     # Ids and texts of the options
     options = ListProperty([])
     selected_id = StringProperty()
-    selected_color = ColorProperty(COLORS.light_blue_olympe)
     is_disabled = BooleanProperty(False)
     # Function called with the id of the option
     select_function = ObjectProperty(lambda option_id: 1 + 1)
@@ -175,16 +237,12 @@ class SegmentedControl(BoxLayout):
         self.clear_widgets()
         for option_id, text in self.options:
             is_selected = option_id == self.selected_id
-            self.add_widget(PressedButton(
+            self.add_widget(SegmentOption(
                 text=text,
                 font_ratio=self.font_ratio,
-                font_size=self.font_size_buttons,
-                text_filling_ratio=0.96,
-                background_color=self.selected_color if is_selected else COLORS.pill,
-                pressed_color=COLORS.blue_pressed_olympe,
-                font_color=COLORS.dark_blue if is_selected and
-                self.selected_color == COLORS.gold else COLORS.white,
-                disable_button=self.is_disabled,
+                option_font_size=self.font_size_buttons,
+                is_selected=is_selected,
+                disabled=self.is_disabled,
                 release_function=partial(self.select, option_id)))
 
     def select(self, option_id: str) -> None:
@@ -204,13 +262,16 @@ class NavigationItem(ButtonBehavior, RelativeLayout):
     icon_source = StringProperty()
     text = StringProperty()
     is_selected = BooleanProperty(False)
+    # The current screen can be a detail of the menu, which can still be opened in this case
+    is_current_screen = BooleanProperty(False)
     # Number displayed in a red circle, hidden if equal to 0
     badge = NumericProperty(0)
     release_function = ObjectProperty(lambda: 1 + 1)
 
     def on_release(self):
-        play_effect("click")
-        self.release_function()
+        if not self.is_current_screen:
+            play_effect("click")
+            self.release_function()
 
 
 class NavigationBar(BoxLayout):

@@ -41,7 +41,7 @@ from tools.language import (
 
 ### Version ###
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 
 ### Mode ###
 
@@ -55,8 +55,8 @@ if not os.path.exists(PATH_USER_DATA):
     default_user_data = {
         "settings": {
             "sound_volume": 0.5,
-            "music_volume": 0.6,
-            "voice_volume": 0.5,
+            "music_volume": 0.4,
+            "voice_volume": 0.7,
             "language": "english"
         }
     }
@@ -106,6 +106,8 @@ DICT_LANGUAGE_NAME_TO_CODE = {
 }
 LANGUAGES_LIST = tuple(DICT_LANGUAGE_CODE_TO_NAME.values())
 TEXT = Text(language=USER_DATA.settings["language"])
+# Displayed instead of the information which is not unlocked yet
+UNKNOWN_VALUE = "???"
 
 ### Game data ###
 

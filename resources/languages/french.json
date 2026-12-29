@@ -27,7 +27,36 @@
         "later": "Plus tard",
         "all": "Tout",
         "continue": "Continuer",
-        "apply": "Appliquer"
+        "apply": "Appliquer",
+        "months": [
+            "Janvier",
+            "Février",
+            "Mars",
+            "Avril",
+            "Mai",
+            "Juin",
+            "Juillet",
+            "Août",
+            "Septembre",
+            "Octobre",
+            "Novembre",
+            "Décembre"
+        ],
+        "short_months": [
+            "Janv.",
+            "Févr.",
+            "Mars",
+            "Avril",
+            "Mai",
+            "Juin",
+            "Juil.",
+            "Août",
+            "Sept.",
+            "Oct.",
+            "Nov.",
+            "Déc."
+        ],
+        "touch_to_continue": "Touchez l'écran pour continuer"
     },
     "home": {
         "play": "Jouer"
@@ -89,7 +118,6 @@
         "talk_number": "@ conversations vous attendent",
         "solve_dilemma": "Prendre une décision",
         "todo": "À faire",
-        "all_good": "Tout est en ordre, vous pouvez planifier le trimestre.",
         "resume_fight": "Reprendre le FIGHT",
         "todo_dilemma": "@ attend votre réponse",
         "todo_hurt": "@ indisponible(s)",
@@ -105,7 +133,8 @@
         "todo_offers": "Offres des sponsors",
         "todo_offers_help": "@ contrat(s) à signer",
         "todo_money": "Budget dans le rouge",
-        "todo_money_help": "Les dépenses prévues dépassent vos moyens"
+        "todo_money_help": "Les dépenses prévues dépassent vos moyens",
+        "choose_sport": "Choisir un sport"
     },
     "sports_complex": {
         "sports_category": "Sports de catégorie [CATEGORY]",
@@ -121,19 +150,26 @@
         "less_fatigue": "Fatigue accumulée : -[VALUE] %",
         "more_experience": "Expérience gagnée : +[VALUE] %",
         "official_sports": "Accès aux sports officiels du FIGHT",
+        "buy_title": "Achat",
+        "buy_text": "[ROOM]\n\nVoulez-vous dépenser [PRICE] $ ?",
+        "expansion_description": "Chaque agrandissement permet d'accueillir plus d'athlètes, d'acheter de nouvelles salles et d'augmenter la subvention annuelle de l'île.",
         "no_room": "Aucune nouvelle salle n'est disponible pour le moment."
     },
     "planification": {
         "planification": "Planification",
         "planning": "Emploi du temps",
+        "validate": "Passer au trimestre suivant",
+        "injury": "Blessure : @%",
         "warning_title": "Avant de valider",
         "warning_tired": "@ : trop fatigué(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",
         "warning_debt": "Vous finirez le trimestre avec @ $.",
-        "warning_question": "Valider quand même ce trimestre ?"
+        "warning_question": "Valider quand même ce trimestre ?",
+        "locked": "Modifiable à partir du prochain trimestre."
     },
     "schedule": {
         "progression": "Progression",
+        "back": "Retour au planning",
         "change": "Modifier",
         "category": "Catégorie",
         "activity": "Activité",
@@ -142,8 +178,10 @@
         "no_effect": "Aucun effet",
         "reputation": "Réputation",
         "fatigue": "Fatigue",
-        "injury_risk": "Risque de blessure",
+        "injury_evolution": "Risque de blessure : @% -> €%",
         "healing": "Accélère la guérison",
+        "healing_injury": "Raccourcit l'absence et la perte de compétences",
+        "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
         "research": "Recherche en cours",
         "rivals": "Niveau des rivaux",
         "three_times": "Les 3 mois",
@@ -153,6 +191,7 @@
         "athlete": " athlète",
         "athletes": " athlètes",
         "recruit": "Recruter",
+        "sort_by": "Trier par :",
         "sort": {
             "level": "Niveau",
             "fatigue": "Fatigue",
@@ -162,7 +201,7 @@
         "available_in": "Indisponible"
     },
     "recruit": {
-        "costs": "Recrutement : [PRICE] $  -  Salaire : [SALARY] $",
+        "salary": "Salaire : [SALARY] $ par trimestre",
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",
@@ -171,6 +210,7 @@
     "athlete": {
         "fire": "Licencier",
         "fatigue": "Fatigue : @ %",
+        "health": "Santé : @",
         "trait": "Trait de caractère",
         "plan": "Emploi du temps"
     },
@@ -180,12 +220,10 @@
         "music": "Volume de la musique",
         "sound_effects": "Volume des bruitages",
         "voices": "Volume des voix",
-        "achievements": "Accomplissements",
         "tutorial": "Tutoriel",
         "see_tutorial": "Lire le tutoriel",
         "credits": "Crédits",
-        "see_credits": "Voir le générique",
-        "see_achievements": "Voir la liste"
+        "see_credits": "Voir le générique"
     },
     "credits": {
         "title": "Olympe's Medals Quest",
@@ -199,7 +237,6 @@
         "sports_complex_4": "Complexe sportif 4",
         "sports_complex_5": "Complexe sportif 5",
         "stadium": "Stade pour la cérémonie du FIGHT",
-        "icons": "Icônes",
         "sound_effects": "Effets sonores",
         "sound_effects_text": "La Sonothèque créée par Joseph Sardin",
         "musics": "Musiques",
@@ -215,6 +252,7 @@
         "cancel_research_text": "Une recherche est déjà en cours, souhaitez-vous l'annuler pour rechercher @ ?",
         "progress": "Avancement du lobbying : [PROGRESS] %",
         "start_research": "Lancer la recherche",
+        "negotiate": "Négocier",
         "official_locked": "Ce sport officiel du FIGHT sera accessible dès que le Hall des Champions aura été construit.",
         "requirements": "Sports requis : [SPORTS]",
         "price_inscription": "Inscription au FIGHT : [PRICE] $ par athlète",
@@ -225,10 +263,13 @@
         "no_activity": "Aucune activité de cette catégorie n'est débloquée pour le moment."
     },
     "medals": {
-        "title": "Médailles",
-        "medal": "@ médaille",
-        "medals": "@ médailles",
-        "no_medal": "Aucune médaille n'a encore été gagnée durant cette édition."
+        "title": "Sports médaillés : @ / €",
+        "levels": [
+            "Niveau 1",
+            "Niveau 2",
+            "Sports officiels"
+        ],
+        "date": "Édition @ - Année €"
     },
     "shop": {
         "title": "Boutique"
@@ -239,7 +280,7 @@
     "competitions": {
         "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
         "favourite": "À battre : [NAME] ([COUNTRY])",
-        "title": "Titre à défendre : rivaux + @ %"
+        "title": "Titre à défendre : rivaux plus forts de @ %"
     },
     "potential": {
         "name": "Potentiel physique : [POTENTIAL] %",
@@ -256,12 +297,14 @@
         "scout": "Étudier les rivaux\n(@ $)",
         "champions": "Grands favoris",
         "no_champion": "Aucun champion connu dans ce sport.",
-        "prestige": "Vos médailles d'or attirent de meilleurs rivaux : + @ % de niveau.",
+        "prestige": "Vos dernières médailles attirent de meilleurs rivaux : + @ % de niveau.",
         "rivals_level": "Niveau des rivaux",
         "our_chances": "Vos chances estimées",
         "chance": "[NAME] : médaille [MEDAL] %, or [GOLD] %",
-        "scout_text": "Pour @ $, Hector étudie les rivaux et estime les chances de vos athlètes.",
+        "scout_title": "Étudier les rivaux",
+        "scout_text": "Pour @ $, Narcisse étudie les rivaux et estime les chances de vos athlètes dans ce sport.\n\nVoulez-vous continuer ?",
         "edition": "@e édition",
+        "launch": "Lancer le FIGHT",
         "launch_title": "Que le FIGHT commence !",
         "launch_text": "Athlètes inscrits : @\nCoût total : € $\n\nLes inscriptions ne pourront plus être modifiées.",
         "years": "ans",
@@ -557,9 +600,13 @@
             "name": "Massage Thérapeutique",
             "description": "Un massage qui fait plus que vous détendre : il vous aide à récupérer. C'est comme un petit miracle en plus d'un massage."
         },
-        "reeducation": {
-            "name": "Rééducation",
-            "description": "Quand la blessure ne veut pas partir, il est temps de faire appel à la rééducation. Un retour à la normale, pour un prix démesuré néanmoins ; la santé à tout prix, n'est-ce-pas ?"
+        "reeducation_1": {
+            "name": "Rééducation - Niv. 1",
+            "description": "Quelques exercices pour remettre le corps en route. L'absence dure un trimestre de moins, et l'athlète perd donc moins de compétences."
+        },
+        "reeducation_2": {
+            "name": "Rééducation - Niv. 2",
+            "description": "Quand la blessure ne veut pas partir, un programme complet s'impose. L'athlète guérit en un trimestre, et cesse de perdre des compétences. Un prix démesuré, mais la santé n'a pas de prix, n'est-ce pas ?"
         },
         "interview": {
             "name": "Interview",
@@ -855,7 +902,11 @@
     "tutorial": {
         "planning": {
             "title": "Planifier les activités",
-            "text": "Chaque trimestre, vous choisissez trois activités pour chacun de vos athlètes. Les salaires sont versés à la fin du trimestre. Pendant le FIGHT, les athlètes qui n'y participent pas suivent leur planning habituel.\n\nLes entraînements sportifs font progresser dans un sport, les entraînements des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
+            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
+        },
+        "templates": {
+            "title": "Plannings types",
+            "text": "Depuis la planification, le bouton « Plannings types » donne le même genre de planning à plusieurs athlètes à la fois : entraînement, repos, petits boulots... Il s'adapte au sport de chacun.\n\nVous pouvez aussi enregistrer vos propres plannings depuis l'emploi du temps d'un athlète."
         },
         "money": {
             "title": "Gagner de l'argent",
@@ -867,7 +918,7 @@
         },
         "recruit": {
             "title": "Recruter des athlètes",
-            "text": "De nouveaux athlètes se présentent régulièrement dans le menu Équipe. Chacun a un prix de recrutement, puis un salaire à verser chaque trimestre.\n\nLes athlètes disponibles ne vous attendront pas éternellement, et le nombre de places dépend de la taille du complexe sportif."
+            "text": "De nouveaux athlètes se présentent régulièrement dans le menu Équipe. Chacun a un prix de recrutement, puis un salaire à verser chaque trimestre.\n\nLes athlètes disponibles ne vous attendront pas éternellement, et le nombre de places dépend de la taille du complexe sportif.\n\nLa pastille sur chaque portrait montre le meilleur sport de l'athlète. Ses couleurs sont celles des compétences à entraîner pour ce sport : on les retrouve devant leurs noms et dans l'arbre des sports."
         },
         "research": {
             "title": "Rechercher de nouveaux sports",
@@ -876,6 +927,10 @@
         "transfer": {
             "title": "Sports de niveau 2",
             "text": "Les sports de niveau 2 combinent deux sports de niveau 1 que vous avez déjà débloqués.\n\nUn athlète qui maîtrise l'un d'eux peut apprendre le nouveau sport avec l'activité Transfert, dans la catégorie Autres : il conservera une partie de son expérience."
+        },
+        "transfer_steps": {
+            "title": "Transférer un sport",
+            "text": "Pour apprendre un sport de niveau 2, un athlète doit déjà pratiquer l'un des deux sports de niveau 1 qui le composent.\n\n1. Ouvrez le planning de cet athlète et modifiez l'un des mois.\n2. Choisissez la catégorie « Autres », puis l'activité « Transfert ».\n\nIl garde 60 % de son niveau dans le meilleur des deux sports, et 20 % de l'autre s'il le pratique aussi. Le transfert dure tout le trimestre et fatigue beaucoup.\n\nDans l'arbre des sports, les traits relient chaque sport à ceux qui le composent."
         },
         "official_sports": {
             "title": "Sports officiels du FIGHT",
@@ -895,15 +950,15 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nLes chances de votre athlète et le nom du rival à battre sont affichés avant l'inscription. Chaque victoire motive les rivaux de cette compétition, qui oublient peu à peu si vous ne la gagnez plus."
+            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nUn seul athlète par trimestre peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nUne compétition est toujours moins difficile que le FIGHT dans le même sport. Mais plus le niveau du sport est élevé, plus les rivaux sont forts.\n\nAvant l'inscription, vous voyez les chances de votre athlète et le nom de son principal rival.\n\nChaque fois que vous gagnez une compétition, vos adversaires y seront un peu plus forts la fois suivante. Si vous cessez de la gagner, leur niveau redescend peu à peu."
         },
         "illness": {
             "title": "Maladies",
-            "text": "Un athlète malade ne peut plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent, et la convalescence à l'hôpital accélère sa guérison."
+            "text": "Plus un athlète est fatigué, plus il risque de tomber malade. Il ne peut alors plus s'entraîner pendant un ou plusieurs trimestres. Les congés le reposent. La convalescence à l'hôpital le repose tout autant, et accélère sa guérison."
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains et lui fait perdre des compétences.\n\nLes massages diminuent ce risque, et la rééducation accélère la guérison."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages bien davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. La cryothérapie, elle, enlève surtout la fatigue.\n\nLa rééducation raccourcit l'absence, et donc la perte de points."
         },
         "expansion": {
             "title": "Agrandissement",
@@ -928,6 +983,10 @@
         "contracts": {
             "title": "Contrats des sponsors",
             "text": "Des sponsors vous proposent des contrats dans le menu Objectifs. Vous recevez une avance immédiatement, puis une prime si l'objectif est atteint à temps.\n\nEn cas d'échec, vous devrez rembourser davantage que l'avance ! Vous pouvez avoir deux contrats en même temps."
+        },
+        "scouting": {
+            "title": "Étudier les rivaux",
+            "text": "Quand vous inscrivez vos athlètes au FIGHT, le bouton « Étudier les rivaux » révèle les chances de chacun d'eux dans le sport choisi : gagner une médaille, et gagner l'or.\n\nPrix pour un sport :\nNiveau 1 : 3 000 $\nNiveau 2 : 10 000 $\nSport officiel : 25 000 $\n\nL'étude n'est valable que pour ce FIGHT. Elle coûte bien moins cher qu'une inscription inutile !"
         },
         "event": {
             "title": "Les épreuves du FIGHT",
@@ -996,26 +1055,23 @@
         "no_athlete": {
             "title": "Équipe vide",
             "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
+        },
+        "choose_sport": {
+            "title": "Choisissez un sport",
+            "text": "Narcisse attend votre décision ! Avant de passer au prochain trimestre, choisissez dans le menu Sports celui qu'il doit faire accepter au FIGHT."
         }
     },
     "injuries": {
         "": "En forme",
         "illness_flu": "Grippe",
         "illness_gastroenteritis": "Gastro-entérite",
+        "illness_bronchitis": "Bronchite",
         "illness_mononucleosis": "Mononucléose",
         "injury_sprain": "Entorse",
         "injury_tendinitis": "Tendinite",
         "injury_muscle_tear": "Déchirure musculaire",
         "injury_fracture": "Fracture"
     },
-    "fight": [
-        "Les athlètes se tiennent prêts, muscles tendus, le regard acéré comme celui d'un aigle fixant sa proie.",
-        "Le souffle court, ils sentent l'adrénaline monter, chaque battement de cœur résonnant comme un tambour de guerre.",
-        "Les supporters retiennent leur respiration, l'atmosphère est électrique, chargée d'une tension palpable.",
-        "Quand le moment décisif arrive, chaque athlète se lance avec une puissance et une conviction inébranlables, conscient que l'heure de faire ses preuves est venue.",
-        "Les épreuves s'enchaînent, chacune apportant son lot de drames et de triomphes, les spectateurs captivés par ce défilé ininterrompu de prouesses.",
-        "Puis vient le verdict final. La cérémonie de clôture de cette extraordinaire édition du FIGHT."
-    ],
     "report": {
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
         "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
@@ -1024,8 +1080,10 @@
         "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",
         "new_sport_learned": "[NAME] maîtrise désormais les bases d'un nouveau sport : [SPORT].",
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
+        "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",
         "illness": "[NAME] est malade ([HEALTH]). Durée prévue, en trimestres : [TIME].",
-        "injury": "[NAME] s'est fait mal ([HEALTH]) et perd quelques compétences. Durée prévue, en trimestres : [TIME].",
+        "injury": "[NAME] s'est fait mal ([HEALTH]) et perd [POINTS] points dans ses sports et ses compétences, sauf le charme. Durée prévue, en trimestres : [TIME].",
+        "injury_goes_on": "La blessure de [NAME] lui fait encore perdre [POINTS] points dans ses sports et ses compétences.",
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",
         "retirement": "À [AGE] ans, [NAME] prend une retraite bien méritée.",
         "experience_bonus": "Vos athlètes sont motivés : ils ont gagné [BONUS] % d'expérience supplémentaire ce trimestre.",
@@ -1036,8 +1094,22 @@
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
         "contract_done": "Contrat rempli avec [SPONSOR] : vous recevez une prime de [MONEY] $ !",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
+        "trait_revealed": "Vous connaissez mieux [NAME]. Son trait de caractère : [TRAIT] ([DESCRIPTION]).",
+        "salary_raises": "Nouveaux salaires, par trimestre :\n[RAISES]",
         "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT.",
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
+    },
+    "achievements_menu": {
+        "title": "Accomplissements",
+        "unlocked": "Débloqués",
+        "percentage": "@ %",
+        "secret": "Secret : à découvrir au fil de l'histoire.",
+        "categories": {
+            "fight": "Le FIGHT",
+            "team": "L'équipe",
+            "island": "L'île",
+            "story": "L'histoire"
+        }
     },
     "achievements": {
         "first_medal": {
@@ -1185,6 +1257,9 @@
             "text": "Faire @ interviews ou tribunes",
             "one": "Faire une interview ou une tribune"
         },
+        "complex_level": {
+            "text": "Agrandir le complexe sportif au niveau @"
+        },
         "rooms": {
             "text": "Améliorer @ fois les locaux",
             "one": "Acheter ou améliorer une salle"
@@ -1210,6 +1285,7 @@
     "objectives": {
         "title": "Objectifs",
         "missions": "Missions d'Olympe",
+        "sponsors": "Contrats des sponsors",
         "reward": "Récompense : @ $ par mission",
         "reward_all": "et @ $ de plus pour les trois",
         "no_mission": "Olympe vous confiera ses premières missions après votre premier FIGHT.",
@@ -1246,15 +1322,11 @@
         "save_text": "Ce planning est enregistré : vous pourrez le donner à d'autres athlètes depuis la planification. Les entraînements s'adapteront au sport de chacun.",
         "already_saved": "Ce planning est déjà enregistré, ou ne peut pas convenir à d'autres athlètes.",
         "groups": {
-            "all": "Toute l'équipe",
-            "fit": "Athlètes en forme",
-            "tired": "Athlètes fatigués"
+            "fit": "En forme",
+            "tired": "Fatigués",
+            "hurt": "Malades ou blessés"
         },
         "templates": {
-            "auto": {
-                "name": "Automatique",
-                "description": "Entraînement pour les athlètes en forme, repos pour les autres"
-            },
             "sport": {
                 "name": "Sport principal",
                 "description": "Trois entraînements dans le meilleur sport"
@@ -1278,6 +1350,10 @@
             "rest": {
                 "name": "Repos",
                 "description": "Trois périodes de congés"
+            },
+            "care": {
+                "name": "Soins",
+                "description": "Le traitement adapté à chacun, ou des congés s'il est inutile ou trop cher"
             }
         },
         "main_sport": "Sport principal"
@@ -1290,14 +1366,14 @@
         "play": "Lancer la manche",
         "next_event": "Épreuve suivante",
         "results": "Cérémonie",
-        "skip": "Simuler la suite",
+        "skip": "Terminer automatiquement",
         "points": "pts",
         "injured": "Blessé",
         "exhausted": "Épuisé",
         "effort": "Essoufflé",
         "fresh": "En forme",
-        "skip_title": "Simuler la suite",
-        "skip_text": "Toutes les épreuves restantes seront jouées avec une tactique équilibrée. Voulez-vous continuer ?",
+        "skip_title": "Terminer automatiquement",
+        "skip_text": "Toutes les manches restantes seront jouées automatiquement, avec la tactique « Normal », et vous verrez directement les résultats.\n\nVoulez-vous continuer ?",
         "tactics": {
             "careful": "Prudent",
             "balanced": "Normal",
@@ -1491,5 +1567,37 @@
         "sports_complex": "Locaux",
         "sports_menu": "Sports",
         "objectives": "Objectifs"
+    },
+    "guides": {
+        "talk_begin": "Phil ! Touche ce bouton quand tu es prêt à m'écouter. Et tu es prêt.",
+        "training_begin": "Un nouveau trimestre commence. Voyons ce que notre athlète va faire de ses journées.",
+        "training_end": "J'ai déjà rempli son planning : de l'entraînement pendant trois mois. Tu n'as plus qu'à passer au trimestre suivant.",
+        "skills_begin": "Il est temps de varier l'entraînement ! Va dans la planification.",
+        "schedule": "Ouvre son emploi du temps pour le modifier.",
+        "skills_month": "Un mois sur deux, cela suffira. Change l'activité du deuxième mois.",
+        "skills_category": "Choisis la catégorie « Entraînement des compétences ».",
+        "skills_confirm": "Choisis la compétence à travailler, puis valide.",
+        "schedule_validate": "Parfait. Tout est noté, retourne au planning.",
+        "skills_end": "Tout est prêt. Passe au trimestre suivant !",
+        "job_begin": "Les caisses sont vides : il faut l'envoyer travailler. Va dans la planification.",
+        "job_month": "Remplace un mois d'entraînement par un petit boulot.",
+        "job_category": "Choisis la catégorie « Métiers ».",
+        "job_confirm": "Aucun diplôme demandé, et ça rapporte ! Valide ce petit boulot.",
+        "job_end": "Voilà de quoi payer son salaire. Passe au trimestre suivant.",
+        "vacation_begin": "Elle est épuisée. Accorde-lui des congés dans la planification.",
+        "vacation_month": "Commence par modifier son premier mois.",
+        "vacation_category": "Choisis la catégorie « Repos ».",
+        "vacation_confirm": "« Les 3 mois » donne la même activité à tout le trimestre. Pratique !",
+        "vacation_end": "Trois mois de congés. J'en serais presque jaloux. Passe au trimestre suivant.",
+        "inscription_begin": "Le FIGHT commence ! Va inscrire notre athlète.",
+        "inscription_athlete": "Inscris notre athlète à son épreuve.",
+        "inscription_validate": "Elle est inscrite. Lance les épreuves, et que le FIGHT commence... ou finisse vite.",
+        "sport_begin": "J'attends ta décision, Phil. Choisis le sport que je dois défendre.",
+        "sport_choice": "Fais glisser l'arbre dans tous les sens, puis touche « Négocier » sous le sport de ton choix.",
+        "recruit_menu": "Les candidats attendent dans le menu Équipe.",
+        "recruit_tab": "C'est ici que tu pourras les recruter.",
+        "templates_begin": "L'tableau est accroché dans la planification. Viens voir.",
+        "templates_button": "Y a tout là. Un planning, et hop, pour toute l'équipe.",
+        "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !"
     }
 }

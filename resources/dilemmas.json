@@ -143,7 +143,7 @@
         ]
     },
     "ariane_rumor": {
-        "character": "ariane", "athlete": "random",
+        "character": "ariane", "athlete": "random", "athlete_gender": "male",
         "conditions": {"min_year": 8, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "narcisse"], "min_number_athletes": 3},
         "choices": [
             {"effects": {"athlete_reputation": 20, "reputation": 5}},

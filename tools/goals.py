@@ -26,6 +26,7 @@ from tools.data_structures import (
     Game,
     NB_YEARS_BETWEEN_EDITION,
     SPORTS,
+    SPORTS_COMPLEX_EVOLUTION_DICT,
     convert_points_to_tier_rank
 )
 from tools.path import (
@@ -40,6 +41,8 @@ SPONSORS_DICT: dict[str, dict] = load_json_file(PATH_SPONSORS)
 
 # Goals counted from the moment when they are given, contrary to the other ones
 CUMULATIVE_GOALS = ["medals", "gold", "podiums", "interviews", "rooms", "sports"]
+# Reputation from which another goal of reputation would be almost impossible or already reached
+MAX_REPUTATION_GOAL = 900
 
 ### Missions of Olympe ###
 
@@ -64,7 +67,6 @@ FACTORS_GOALS = {
     "gold": 1.5,
     "podiums": 0.8,
     "interviews": 0.5,
-    "rooms": 0.8,
     "sports": 1,
     "team_size": 0.4,
     "money": 0.7,
@@ -103,6 +105,9 @@ def get_goal_value(GAME: Game, type_goal: str) -> int:
         return sum(medal.type_medal == "gold" for medal in GAME.medals)
     if type_goal in ["podiums", "interviews"]:
         return GAME.counters.get(type_goal, 0)
+    if type_goal == "complex_level":
+        return GAME.sports_complex.current_level
+    # Only in the old saves
     if type_goal == "rooms":
         return GAME.sports_complex.current_level + sum(
             room.current_level for room in GAME.sports_complex.rooms_bought.values())
@@ -137,10 +142,14 @@ def is_goal_available(GAME: Game, type_goal: str) -> bool:
     """
     if type_goal == "podiums":
         return any("competition_" in activity_id for activity_id in GAME.unlocked_activities)
-    if type_goal in ["interviews", "reputation"]:
+    if type_goal == "interviews":
         return "interview" in GAME.unlocked_activities
-    if type_goal == "rooms":
-        return "sports_complex" in GAME.unlocked_menus
+    if type_goal == "reputation":
+        return "interview" in GAME.unlocked_activities and \
+            get_goal_value(GAME=GAME, type_goal=type_goal) < MAX_REPUTATION_GOAL
+    if type_goal == "complex_level":
+        return GAME.is_room_introduced(room_id="sports_complex") and \
+            GAME.sports_complex.current_level < len(SPORTS_COMPLEX_EVOLUTION_DICT)
     if type_goal == "team_size":
         return "recruit" in GAME.unlocked_menus and GAME.number_athletes < GAME.max_athletes
     if type_goal == "sports":
@@ -178,8 +187,8 @@ def generate_goal(GAME: Game, type_goal: str, difficulty: float = 1) -> dict:
         target = math.ceil(max(2, GAME.number_athletes // 3) * difficulty)
     elif type_goal == "interviews":
         target = math.ceil(max(3, GAME.number_athletes) * difficulty)
-    elif type_goal == "rooms":
-        target = max(1, round(3 * difficulty))
+    elif type_goal == "complex_level":
+        target = value + 1
     elif type_goal == "sports":
         target = 1
     elif type_goal == "team_size":
@@ -251,7 +260,7 @@ def generate_objectives(GAME: Game) -> None:
     first_type = rd.choice(["medals", "gold"]) if has_gold else "medals"
     other_types = [
         type_goal for type_goal in [
-            "podiums", "interviews", "rooms", "sports", "team_size", "money", "reputation", "skill_rank"]
+            "podiums", "interviews", "complex_level", "sports", "team_size", "money", "reputation", "skill_rank"]
         if is_goal_available(GAME=GAME, type_goal=type_goal)]
     list_types = [first_type] + rd.sample(
         other_types, k=min(NUMBER_OBJECTIVES - 1, len(other_types)))
@@ -260,6 +269,18 @@ def generate_objectives(GAME: Game) -> None:
         generate_goal(GAME=GAME, type_goal=type_goal, difficulty=2) for type_goal in list_types]
 
     GAME.objectives_edition = get_next_edition(GAME=GAME)
+
+
+def replace_old_objectives(GAME: Game) -> None:
+    """
+    Replace the missions about the rooms of the old saves, which could be impossible.
+    """
+    if not is_goal_available(GAME=GAME, type_goal="complex_level"):
+        return
+    GAME.objectives = [
+        generate_goal(GAME=GAME, type_goal="complex_level")
+        if objective["type"] == "rooms" and not objective["done"] else objective
+        for objective in GAME.objectives]
 
 
 def update_objectives(GAME: Game) -> None:
@@ -272,6 +293,9 @@ def update_objectives(GAME: Game) -> None:
         Current game.
     """
     if GAME.year < YEAR_BEGIN_OBJECTIVES:
+        return
+    # The first missions come after the trimester when the second sport and the recruits arrive
+    if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
         return
 
     for objective in GAME.objectives:
@@ -287,6 +311,7 @@ def update_objectives(GAME: Game) -> None:
             GAME.money += reward
             GAME.add_to_report("objectives_all_done", MONEY=reward)
 
+    replace_old_objectives(GAME=GAME)
     if GAME.objectives_edition != get_next_edition(GAME=GAME):
         if GAME.objectives == []:
             GAME.pending_tutorials.append("objectives")
@@ -393,6 +418,15 @@ def update_contracts(GAME: Game) -> None:
     # The offers of the first year are created when the sponsors are introduced
     if are_sponsors_unlocked(GAME=GAME) and GAME.trimester == 1:
         generate_sponsor_offers(GAME=GAME)
+
+
+def get_time_left_text(GAME: Game, contract: dict) -> str:
+    """
+    Describe the number of trimesters left to fulfil a contract.
+    """
+    time_left = contract["deadline"] - GAME.date
+    return TEXT.objectives["time_left_one" if time_left <= 1 else "time_left"].replace(
+        "@", str(time_left))
 
 
 def begin_sponsors(GAME: Game) -> None:
