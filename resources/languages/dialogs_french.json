@@ -3931,8 +3931,20 @@
         },
         {
             "character": "midas",
+            "expression": "happy",
+            "text": "Évidemment ! À vingt-deux, on se blesse !",
+            "background": "stadium"
+        },
+        {
+            "character": "daphne",
+            "expression": "disinterested",
+            "text": "Midas. Regarde-les. Eux n'ont pas de casseroles.",
+            "background": "stadium"
+        },
+        {
+            "character": "midas",
             "expression": "angry",
-            "text": "... Vous n'avez pas de casseroles. Vous n'en avez JAMAIS eu ! Vous m'avez roulé !",
+            "text": "... Vous m'avez ROULÉ ?!",
             "background": "stadium",
             "shake": "medium"
         },
@@ -3940,6 +3952,19 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Je devrais avoir honte. J'essaierai demain.)",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Attends, Phil... L'inspecteur des haltères, c'était LUI ?!",
+            "background": "stadium",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Mais alors... il ne pensait pas un mot de ses félicitations ?",
             "background": "stadium"
         }
     ],

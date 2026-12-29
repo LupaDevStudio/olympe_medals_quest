@@ -3931,8 +3931,20 @@
         },
         {
             "character": "midas",
+            "expression": "happy",
+            "text": "Of course! At twenty-two, you get hurt!",
+            "background": "stadium"
+        },
+        {
+            "character": "daphne",
+            "expression": "disinterested",
+            "text": "Midas. Look at them. They don't have any saucepans.",
+            "background": "stadium"
+        },
+        {
+            "character": "midas",
             "expression": "angry",
-            "text": "... You don't have any saucepans. You NEVER had any! You tricked me!",
+            "text": "... You TRICKED me?!",
             "background": "stadium",
             "shake": "medium"
         },
@@ -3940,6 +3952,19 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(I should be ashamed. I'll try tomorrow.)",
+            "background": "stadium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Wait, Phil... The dumbbell inspector, that was HIM?!",
+            "background": "stadium",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "But then... he didn't mean a word of his congratulations?",
             "background": "stadium"
         }
     ],
