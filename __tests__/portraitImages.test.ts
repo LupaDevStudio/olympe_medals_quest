@@ -1,5 +1,5 @@
 /** Queue of the portraits converted into images. */
-import { getPortraitKey, PortraitRequest, PORTRAITS } from '../src/portraits/images';
+import { getPortraitKey, PortraitRequest, PAUSE_MOVING, PAUSE_STOPPED, PORTRAITS } from '../src/portraits/images';
 
 const createRequest = (id: string): PortraitRequest => ({
   key: getPortraitKey(id, 20, 'normal'), id, gender: 'female', age: 20, mood: 'normal' });
@@ -26,8 +26,8 @@ test('the portraits are converted one after the other, only once', () => {
 });
 
 test('nothing is converted while a list is moving', () => {
-  PORTRAITS.pause(true);
+  PORTRAITS.pause(PAUSE_MOVING);
   expect(PORTRAITS.getPause()).toBeGreaterThan(1000);
-  PORTRAITS.pause(false);
+  PORTRAITS.pause(PAUSE_STOPPED);
   expect(PORTRAITS.getPause()).toBeLessThan(1000);
 });

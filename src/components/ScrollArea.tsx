@@ -3,7 +3,7 @@ import React, { ComponentRef, ReactNode, useEffect, useRef, useState } from 'rea
 import { Animated, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 
 import { GuideTargetId, HostView, setMainScroll, useGuideTarget } from '../guides/targets';
-import { PORTRAITS } from '../portraits/images';
+import { PAUSE_MOVING, PAUSE_STOPPED, PORTRAITS } from '../portraits/images';
 import { COLORS, SIZES, useUnit } from '../theme';
 
 /** Usual margins of the lists inside the cards, the bar being on the right. */
@@ -82,14 +82,14 @@ export function ScrollArea({
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: offset } } }], { useNativeDriver: true })}
         onScrollBeginDrag={() => {
-          PORTRAITS.pause(true);
+          PORTRAITS.pause(PAUSE_MOVING);
           setScrolling(true);
         }}
         onScrollEndDrag={() => {
-          PORTRAITS.pause(true);
+          PORTRAITS.pause(PAUSE_MOVING);
           setScrolling(false);
         }}
-        onMomentumScrollEnd={() => PORTRAITS.pause(false)}
+        onMomentumScrollEnd={() => PORTRAITS.pause(PAUSE_STOPPED)}
         onContentSizeChange={(_, height) => setContentHeight(height)}
         contentContainerStyle={[{
           paddingTop: top * unit, paddingBottom: bottom * unit, paddingLeft: left * unit,

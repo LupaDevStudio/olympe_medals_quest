@@ -12,8 +12,8 @@ import { getAgeStage } from './features';
 export type PortraitRequest = { key: string; id: string; gender: Gender; age: number; mood: Mood };
 
 /** Time without any conversion while a list is moving, then once it stops, in milliseconds. */
-const PAUSE_MOVING = 3000;
-const PAUSE_STOPPED = 300;
+export const PAUSE_MOVING = 3000;
+export const PAUSE_STOPPED = 300;
 
 export const getPortraitKey = (id: string, age: number, mood: Mood) =>
   `${id}_${getAgeStage(age)}_${mood}`;
@@ -56,9 +56,9 @@ class PortraitImages {
     this.notify();
   }
 
-  /** The lists must be smooth while the user is scrolling them. */
-  pause(isMoving: boolean): void {
-    this.endPause = Date.now() + (isMoving ? PAUSE_MOVING : PAUSE_STOPPED);
+  /** The lists being scrolled and the animations must be smooth, the duration is in milliseconds. */
+  pause(duration: number): void {
+    this.endPause = Date.now() + duration;
   }
   getPause = (): number => Math.max(this.endPause - Date.now(), 0);
 

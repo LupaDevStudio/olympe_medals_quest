@@ -13,6 +13,8 @@ const IMAGE_SIZE = 300;
 const EXPORT_DELAY = 150;
 /** Time after which a portrait which can not be converted is skipped. */
 const MAX_DURATION = 3000;
+/** Time between two checks of the end of a pause. */
+const MAX_WAIT = 500;
 
 export function PortraitsFactory() {
   const game = useOptionalGame();
@@ -35,7 +37,8 @@ export function PortraitsFactory() {
     const convert = () => {
       const pause = PORTRAITS.getPause();
       if (pause > 0) {
-        timer = setTimeout(convert, pause);
+        // The pause may be shortened
+        timer = setTimeout(convert, Math.min(pause, MAX_WAIT));
         return;
       }
       timer = setTimeout(() => PORTRAITS.finish(key, null), MAX_DURATION);
