@@ -21,9 +21,7 @@ import {
   getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
 } from '../../engine/labels';
 import { modulo, sum } from '../../engine/math';
-import {
-  canLoadPlanning, canSavePlanning, getNextPlanning, isPlanningSaved, loadPlanning, savePlanning,
-} from '../../engine/plannings';
+import { getNextPlanning } from '../../engine/plannings';
 import { TEXT } from '../../i18n/text';
 import { openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
@@ -43,33 +41,6 @@ function getGains(athlete: Athlete): Record<string, number> {
   const newPoints: Record<string, number> = { ...state.stats, ...state.sports };
   return Object.fromEntries(athlete.getSkills().flatMap(([id, { points }]) =>
     id in newPoints && newPoints[id] !== points ? [[id, newPoints[id] - points]] : []));
-}
-
-type SavedPlanningProps = { athlete: Athlete; width: number; height: number };
-
-/** Buttons keeping the usual planning of the athlete, and going back to it with a single touch. */
-function SavedPlanningRow({ athlete, width, height }: SavedPlanningProps) {
-  const unit = useUnit();
-  const game = useGame();
-  const { schedule: texts } = TEXT.data;
-  const gap = SIZES.margin * unit;
-  const size = { width: (width - gap) / 2, height, size: FONT_SIZES.label };
-  const change = (action: () => void) => () => {
-    action();
-    SESSION.save();
-  };
-  return (
-    <Touchable guideId="saved_planning" style={{ flexDirection: 'row', gap }}>
-      <Button
-        label={isPlanningSaved(athlete) ? texts.planning_saved : texts.save_planning} {...size}
-        isDisabled={!canSavePlanning(athlete)} onPress={change(() => savePlanning(athlete))}
-      />
-      <Button
-        label={texts.load_planning} {...size} isDisabled={!canLoadPlanning(game, athlete)}
-        onPress={change(() => loadPlanning(game, athlete))}
-      />
-    </Touchable>
-  );
 }
 
 /** Illness or injury of an absent athlete, and time before their return with this planning. */
@@ -169,7 +140,6 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const { schedule: texts, accessibility } = TEXT.data;
   const mainSport = athlete.getMainSport(game.unlockedSports);
   const money = athlete.getTrimesterMoney();
-  const canSave = game.unlockedModes.includes('planning_templates');
   const hasOthers = game.team.length > 1;
 
   const goToAthlete = (offset: number) => {
@@ -246,10 +216,6 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
               </Card>
               <StateRow athlete={athlete} width={contentWidth} />
               <View style={{ gap: SIZES.margin * unit }}>
-                {/* The planning of an absent athlete can not be saved */}
-                {canSave && !athlete.isHurt && (
-                  <SavedPlanningRow athlete={athlete} width={contentWidth} height={rowHeight} />
-                )}
                 {TEXT.getMonths(game.trimester, true).map((month, position) => (
                   <Row key={month} gap={0} style={{ width: contentWidth, justifyContent: 'space-between' }}>
                     <Label

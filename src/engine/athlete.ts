@@ -1,5 +1,5 @@
 /** Athlete of the user, or rival. */
-import { ACTIVITIES, Activity, computeState } from './activities';
+import { ACTIVITIES, Activity, computeState, LearnSportActivity } from './activities';
 import {
   ACTIVITIES_PER_TRIMESTER, AGE_BEGIN_GROW_OLD, BASE_PROBABILITY_ILLNESS, COUNTRY_NAME,
   DEFAULT_HEALTH, FACTOR_PROBABILITY_INJURY, FATIGUE_PERFORMANCE_FACTOR,
@@ -35,10 +35,8 @@ export class Athlete {
   sports: Skills;
   currentPlanning: string[];
   /** Planning to restore once the athlete is healed. */
-  /** Planning followed before an absence. */
+  /** Usual planning, to restore after an absence or a competition. */
   previousPlanning: string[];
-  /** Usual planning, saved by the user, empty if there is not any. */
-  savedPlanning: string[];
   /** Id of the character trait, empty if the athlete does not have any. */
   trait: string;
   /** Bonus given by the rooms and the events, updated by the game. */
@@ -66,9 +64,10 @@ export class Athlete {
     // The athletes of the old saves do not have any trait
     this.trait = data.trait ?? this.chooseTrait(Object.keys(TRAITS));
 
-    this.previousPlanning = data.previous_planning ?? [];
     this.currentPlanning = data.current_planning ?? [];
-    this.savedPlanning = data.saved_planning ?? [];
+    // The user could save a planning in the version 1.1.2
+    this.previousPlanning = data.previous_planning?.length > 0
+      ? data.previous_planning : data.saved_planning ?? [];
     this.replaceActivities(ids => ids.map(id => OLD_ACTIVITIES[id] ?? id));
     if (this.currentPlanning.length !== ACTIVITIES_PER_TRIMESTER ||
         this.currentPlanning.some(id => !(id in ACTIVITIES))) {
@@ -95,7 +94,6 @@ export class Athlete {
       sports: this.sports,
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
-      saved_planning: this.savedPlanning,
       trait: this.trait,
     };
   }
@@ -130,7 +128,6 @@ export class Athlete {
   replaceActivities(replace: (ids: string[]) => string[]): void {
     this.currentPlanning = replace(this.currentPlanning);
     this.previousPlanning = replace(this.previousPlanning);
-    this.savedPlanning = replace(this.savedPlanning);
   }
 
   generateDefaultPlanning(): string[] {
@@ -152,10 +149,21 @@ export class Athlete {
   }
 
   /** The default planning replaces an activity that lasted all the trimester. */
+  /** Remember the current planning if it can be repeated, unlike a competition or a treatment. */
+  private rememberPlanning(): void {
+    const isUsual = this.currentPlanning.map(id => ACTIVITIES[id]).every(activity =>
+      activity.category !== 'competition' && !(activity instanceof LearnSportActivity) &&
+      activity.healedHealthType === null);
+    if (!this.isHurt && isUsual) {
+      this.previousPlanning = [...this.currentPlanning];
+    }
+  }
+
   changeActivity(
     position: number, activityId: string, defaultPlanning = this.generateDefaultPlanning(),
   ): void {
     if (ACTIVITIES[activityId].allTrimester) {
+      this.rememberPlanning();
       this.currentPlanning = Array(ACTIVITIES_PER_TRIMESTER).fill(activityId);
       return;
     }
@@ -298,6 +306,7 @@ export class Athlete {
   }
 
   makeUnavailable(typeInjury: string, timeAbsent: number): void {
+    this.rememberPlanning();
     this.health = { is_hurt: true, type_injury: typeInjury, time_absent: timeAbsent };
     // The planning is given back to the athlete once healed
     if (this.previousPlanning.length === 0) {
@@ -308,7 +317,7 @@ export class Athlete {
 
   heal(): void {
     this.health = { ...DEFAULT_HEALTH };
-    const planning = this.savedPlanning.length > 0 ? this.savedPlanning : this.previousPlanning;
+    const planning = this.previousPlanning;
     if (planning.length > 0 && planning.every(id => id in ACTIVITIES)) {
       this.currentPlanning = [...planning];
     }

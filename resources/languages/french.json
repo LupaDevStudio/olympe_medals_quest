@@ -222,10 +222,7 @@
         "rivals": "Niveau des rivaux",
         "start_new_sport": "Apprendre",
         "transfer_sport": "Transfert",
-        "three_times": "Les 3 mois",
-        "save_planning": "Enregistrer",
-        "planning_saved": "Enregistré",
-        "load_planning": "Charger"
+        "three_times": "Les 3 mois"
     },
     "team": {
         "athlete": " athlète",
@@ -1011,7 +1008,7 @@
         },
         "templates": {
             "title": "Planning habituel",
-            "text": "Chaque athlète peut avoir un planning habituel : préparez son emploi du temps, puis touchez « Enregistrer ».\n\nAprès une compétition, une maladie ou une blessure, il le reprend tout seul. Si vous l'avez modifié pour une autre raison, « Charger » le remet en place.\n\nVous pouvez le remplacer à tout moment en enregistrant un nouveau planning."
+            "text": "Après une compétition, une maladie, une blessure ou l'apprentissage d'un sport, chaque athlète reprend tout seul son planning habituel, celui d'avant. Vous n'avez rien à refaire !\n\nSi ce planning n'est plus possible, l'athlète reçoit un entraînement adapté à son niveau."
         },
         "money": {
             "title": "Gagner de l'argent",
@@ -1864,8 +1861,6 @@
         "sponsors_tab": "Olympe d'un côté, les millions de l'autre. Ouvre l'onglet Sponsors.",
         "sponsors_offer": "Une avance tout de suite, puis une prime si l'objectif est atteint à temps. Sinon, il faudra rembourser plus que l'avance. Lis les petites lignes !",
         "sponsors_number": "Tu peux signer deux contrats à la fois, pas davantage. Choisis avec goût.",
-        "templates_save": "« Enregistrer », et l'planning d'c't'athlète est noté au tableau. C'est l'sien, y bouge plus.",
-        "templates_load": "Si tu l'changes pour un trimestre, « Charger » l'remet comme avant. Après une compétition, y r'vient tout seul.",
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."

@@ -264,9 +264,6 @@
                 ]
             },
             "effects": {
-                "unlocked_modes": [
-                    "planning_templates"
-                ],
                 "tutorials": [
                     "templates"
                 ]

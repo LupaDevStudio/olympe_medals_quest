@@ -4,9 +4,7 @@ import { TRIMESTER_COMPETITIONS } from '../src/engine/constants';
 import { SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { addFirstAthlete } from '../src/engine/generation';
-import {
-  canLoadPlanning, canSavePlanning, getDefaultPlanning, loadPlanning, savePlanning,
-} from '../src/engine/plannings';
+import { getDefaultPlanning } from '../src/engine/plannings';
 import { getRankLimits } from '../src/engine/skills';
 import { startResearch } from '../src/engine/sportsMenu';
 import { createGame } from './helpers/interface';
@@ -76,7 +74,7 @@ describe('tribune', () => {
     });
     expect(game.unlockedActivities).toEqual(['interview', 'tribune']);
     expect(game.team[0].currentPlanning).toEqual(Array(3).fill('tribune'));
-    expect(game.team[0].savedPlanning).toEqual(Array(3).fill('tribune'));
+    expect(game.team[0].previousPlanning).toEqual(Array(3).fill('tribune'));
   });
 });
 
@@ -84,53 +82,64 @@ describe('usual planning', () => {
   const USUAL = [`sports_1_${SPORT}_training_1`, 'vacation', 'basic_job'];
 
   /** Athlete of rank D, whose usual planning is not the one chosen by the game. */
-  function createSavedAthlete() {
+  function createUsualAthlete() {
     const { game, athlete } = createAthlete('D');
     game.unlockedActivities.push('vacation', 'basic_job', 'competition_national_1');
     athlete.currentPlanning = [...USUAL];
-    savePlanning(athlete);
     return { game, athlete };
   }
 
-  test('it is saved then loaded with a single action', () => {
-    const { game, athlete } = createSavedAthlete();
-    expect(canSavePlanning(athlete)).toBe(false);
-    expect(canLoadPlanning(game, athlete)).toBe(false);
+  test('the athlete goes back to it after a competition, even in a loaded save', () => {
+    const { game, athlete } = createUsualAthlete();
+    athlete.changeActivity(0, COMPETITION);
+    expect(athlete.currentPlanning).toEqual(Array(3).fill(COMPETITION));
+    // Another competition does not replace it
+    athlete.changeActivity(0, COMPETITION);
+    const loadedGame = new Game(JSON.parse(JSON.stringify(game.export())));
+    for (const currentGame of [game, loadedGame]) {
+      currentGame.cleanPlannings();
+      expect(currentGame.team[0].currentPlanning).toEqual(USUAL);
+    }
+  });
+
+  test('the last planning is the usual one', () => {
+    const { game, athlete } = createUsualAthlete();
+    athlete.changeActivity(0, COMPETITION);
+    game.cleanPlannings();
     athlete.changeActivity(1, 'basic_job');
-    expect(athlete.savedPlanning).toEqual(USUAL);
-    expect(canLoadPlanning(game, athlete)).toBe(true);
-    loadPlanning(game, athlete);
-    expect(athlete.currentPlanning).toEqual(USUAL);
-    // The save contains it
-    const [loaded] = new Game(JSON.parse(JSON.stringify(game.export()))).team;
-    expect(loaded.savedPlanning).toEqual(USUAL);
-  });
-
-  test('the athlete goes back to it after a competition', () => {
-    const { game, athlete } = createSavedAthlete();
-    athlete.currentPlanning = Array(3).fill(COMPETITION);
-    expect(canSavePlanning(athlete)).toBe(false);
+    const planning = [USUAL[0], 'basic_job', 'basic_job'];
+    athlete.changeActivity(0, COMPETITION);
     game.cleanPlannings();
-    expect(athlete.currentPlanning).toEqual(USUAL);
+    expect(athlete.currentPlanning).toEqual(planning);
   });
 
-  test('the athlete goes back to it once healed', () => {
-    const { game, athlete } = createSavedAthlete();
-    athlete.currentPlanning = Array(3).fill('basic_job');
-    athlete.makeUnavailable('illness_flu', 1);
-    expect(canSavePlanning(athlete)).toBe(false);
-    expect(canLoadPlanning(game, athlete)).toBe(false);
-    athlete.heal();
-    game.cleanPlannings();
-    expect(athlete.currentPlanning).toEqual(USUAL);
+  test('the athlete goes back to it once healed, even after a competition', () => {
+    for (const hasCompetition of [false, true]) {
+      const { game, athlete } = createUsualAthlete();
+      if (hasCompetition) {
+        athlete.changeActivity(0, COMPETITION);
+      }
+      athlete.makeUnavailable('illness_flu', 2);
+      athlete.changeActivity(0, 'convalescence_1');
+      athlete.heal();
+      game.cleanPlannings();
+      expect(athlete.currentPlanning).toEqual(USUAL);
+    }
   });
 
-  test('an impossible planning is not loaded', () => {
-    const { game, athlete } = createSavedAthlete();
+  test('an impossible planning is not given back', () => {
+    const { game, athlete } = createUsualAthlete();
     game.unlockedActivities = game.unlockedActivities.filter(id => id !== 'basic_job');
-    athlete.currentPlanning = Array(3).fill(COMPETITION);
-    expect(canLoadPlanning(game, athlete)).toBe(false);
+    athlete.changeActivity(0, COMPETITION);
     game.cleanPlannings();
     expect(athlete.currentPlanning).toEqual(getDefaultPlanning(game, athlete));
+  });
+
+  test('the planning saved in the version 1.1.2 is kept', () => {
+    const { game, athlete } = createUsualAthlete();
+    const data = { ...athlete.export(), saved_planning: USUAL, previous_planning: [] };
+    const [loaded] = new Game({ ...game.export(), team: [data] }).team;
+    expect(loaded.previousPlanning).toEqual(USUAL);
+    expect('saved_planning' in loaded.export()).toBe(false);
   });
 });

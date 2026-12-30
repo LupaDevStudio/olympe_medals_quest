@@ -222,10 +222,7 @@
         "rivals": "Level of the rivals",
         "start_new_sport": "Learn",
         "transfer_sport": "Transfer",
-        "three_times": "All 3 months",
-        "save_planning": "Save",
-        "planning_saved": "Saved",
-        "load_planning": "Load"
+        "three_times": "All 3 months"
     },
     "team": {
         "athlete": " athlete",
@@ -1011,7 +1008,7 @@
         },
         "templates": {
             "title": "Usual Schedule",
-            "text": "Each athlete can have a usual schedule: prepare their timetable, then touch \"Save\".\n\nAfter a competition, an illness or an injury, they go back to it on their own. If you have changed it for another reason, \"Load\" puts it back.\n\nYou can replace it at any time by saving a new schedule."
+            "text": "After a competition, an illness, an injury or the learning of a sport, each athlete goes back to their usual schedule on their own, the one they had before. You have nothing to do again!\n\nIf this schedule is not possible anymore, the athlete is given a training suited to their level."
         },
         "money": {
             "title": "Earning money",
@@ -1864,8 +1861,6 @@
         "sponsors_tab": "Olympe on one side, millions on the other. Open the Sponsors tab.",
         "sponsors_offer": "An advance right away, then a bonus if the goal is reached in time. Otherwise, you will have to pay back more than the advance. Read the small print!",
         "sponsors_number": "You can sign two contracts at a time, no more. Choose with taste.",
-        "templates_save": "\"Save\", and this athlete's schedule goes on the board. It's theirs, it stays put.",
-        "templates_load": "Change it for a quarter if you want, \"Load\" puts it back. After a competition, it comes back by itself.",
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."

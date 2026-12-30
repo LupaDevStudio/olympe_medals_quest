@@ -93,11 +93,6 @@ export const EXPLANATIONS: Record<string, Explanation> = {
       ['recruit_price', 'recruit_price'], ['recruit_sport', 'recruit_portrait'],
       ['recruit_trait', 'recruit_information'], ['recruit_places', 'recruit_card']],
   },
-  templates: {
-    place: 'schedule',
-    character: 'simon',
-    steps: [['templates_save', 'saved_planning'], ['templates_load', 'saved_planning']],
-  },
   transfer: {
     place: 'sports_menu',
     character: 'narcisse',

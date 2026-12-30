@@ -1,5 +1,5 @@
-/** Plannings of the athletes: usual one, saved by the user, and one chosen by the game. */
-import { ACTIVITIES, Activity, CompetitionActivity, LearnSportActivity, SportsActivity } from './activities';
+/** Plannings chosen by the game, after a competition for instance, and groups of athletes. */
+import { ACTIVITIES, Activity, SportsActivity } from './activities';
 import type { Athlete } from './athlete';
 import { ACTIVITIES_PER_TRIMESTER } from './constants';
 import type { Game } from './game';
@@ -41,53 +41,15 @@ export function getDefaultPlanning(game: Game, athlete: Athlete): string[] {
     ? athlete.generateDefaultPlanning() : Array(ACTIVITIES_PER_TRIMESTER).fill(training.id);
 }
 
-/* Usual planning */
-
-const isSamePlanning = (first: string[], second: string[]) => first.join() === second.join();
-
-/** The competitions, the new sports and the treatments can not be repeated at each trimester. */
-const isUsualActivity = (id: string): boolean => {
-  const activity = ACTIVITIES[id];
-  return !(activity instanceof CompetitionActivity) &&
-    !(activity instanceof LearnSportActivity) && activity.healedHealthType === null;
-};
-
-/** Whether the current planning of an athlete is the one which has been saved. */
-export const isPlanningSaved = (athlete: Athlete): boolean =>
-  isSamePlanning(athlete.savedPlanning, athlete.currentPlanning);
-
-export function canSavePlanning(athlete: Athlete): boolean {
-  return !athlete.isHurt && !isPlanningSaved(athlete) &&
-    athlete.currentPlanning.every(isUsualActivity);
-}
-
-/** Replace the usual planning of an athlete with the current one. */
-export function savePlanning(athlete: Athlete): void {
-  if (canSavePlanning(athlete)) {
-    athlete.savedPlanning = [...athlete.currentPlanning];
-  }
-}
-
-/** Whether an athlete has an usual planning, which can be followed now. */
-function canFollowSavedPlanning(game: Game, athlete: Athlete): boolean {
+/** Planning of an athlete whose activity is finished: the previous one if it is still possible. */
+export function getNextPlanning(game: Game, athlete: Athlete): string[] {
+  const { previousPlanning } = athlete;
   const availableIds = getAvailableActivities(game, athlete).map(({ id }) => id);
-  return athlete.savedPlanning.length > 0 &&
-    athlete.savedPlanning.every(id => availableIds.includes(id));
+  return previousPlanning.length > 0 && previousPlanning.every(id => availableIds.includes(id))
+    ? [...previousPlanning] : getDefaultPlanning(game, athlete);
 }
 
-export const canLoadPlanning = (game: Game, athlete: Athlete): boolean =>
-  !isPlanningSaved(athlete) && canFollowSavedPlanning(game, athlete);
-
-export function loadPlanning(game: Game, athlete: Athlete): void {
-  if (canLoadPlanning(game, athlete)) {
-    athlete.currentPlanning = [...athlete.savedPlanning];
-  }
-}
-
-/** Planning of an athlete whose activity is finished, for instance after a competition. */
-export const getNextPlanning = (game: Game, athlete: Athlete): string[] =>
-  (canFollowSavedPlanning(game, athlete)
-    ? [...athlete.savedPlanning] : getDefaultPlanning(game, athlete));
+/* Absent athletes */
 
 /**
  * Choose the best treatment of an absent athlete, and rest once it is not useful anymore.

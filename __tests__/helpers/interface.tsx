@@ -20,7 +20,7 @@ export function createGame(data: Data = {}): Game {
     difficulty: 'medium', money: 99999, year: 8, trimester: 2,
     unlocked_menus: ['recruit', 'sports_complex', 'medals', 'team', 'sports_menu'],
     unlocked_modes: [
-      'planification', 'planning_templates', 'fatigue', 'injury', 'illness', 'unlock_sports',
+      'planification', 'fatigue', 'injury', 'illness', 'unlock_sports',
       'reputation', 'fire'],
     ...data,
   });
