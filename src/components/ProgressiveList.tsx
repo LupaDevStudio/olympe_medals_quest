@@ -2,8 +2,12 @@
 import React, { Fragment, memo, ReactNode, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { getMoveTime } from './movingList';
+
 /** Elements created before the screen is displayed. */
 const FIRST_ELEMENTS = 4;
+/** Time between two checks while another list is moving, in milliseconds. */
+const MAX_WAIT = 100;
 
 type ElementProps<T> = {
   item: T;
@@ -33,8 +37,22 @@ export function ProgressiveList<T>({ items, getKey, isCached = false, children }
     if (isComplete) {
       return undefined;
     }
-    const request = requestAnimationFrame(() => setNumber(number + 1));
-    return () => cancelAnimationFrame(request);
+    let request: number;
+    let timer: ReturnType<typeof setTimeout>;
+    const add = () => {
+      const time = getMoveTime();
+      if (time === 0) {
+        setNumber(number + 1);
+      } else {
+        // The user may stop before
+        timer = setTimeout(add, Math.min(time, MAX_WAIT));
+      }
+    };
+    request = requestAnimationFrame(add);
+    return () => {
+      cancelAnimationFrame(request);
+      clearTimeout(timer);
+    };
   }, [number, isComplete]);
   return items.slice(0, number).map((item, index) => {
     const element = <ListElement item={item} index={index} render={children} />;
