@@ -234,7 +234,8 @@ export const LAST_RANK_JOBS = 'A';
 
 /* Reputation */
 
-export const FACTOR_SPONSOR_REPUTATION = 45;
+/** Money won with the sponsors during a trimester, for each thousand of followers. */
+export const FACTOR_SPONSOR_REPUTATION = 90;
 export const MAX_REPUTATION = 1000;
 export const MIN_GAIN_REPUTATION_INTERVIEW = 2;
 export const MAX_GAIN_REPUTATION_INTERVIEW = 30;
