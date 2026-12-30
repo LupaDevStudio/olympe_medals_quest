@@ -1,6 +1,6 @@
 /** Athletes who would like to join the team. */
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { ROUTER } from '../app/router';
 import { useRememberedState, useToggledIds } from '../app/screenMemory';
@@ -11,13 +11,13 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Label } from '../components/Label';
 import { Money } from '../components/Money';
-import { IconOption } from '../components/Options';
 import { Pill } from '../components/Pill';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
 import { SkillsList } from '../components/Skills';
+import { SportsFilter } from '../components/SportsFilter';
 import type { Athlete } from '../engine/athlete';
 import { STATS } from '../engine/constants';
 import { isLastPlaceReserved } from '../engine/dilemmas';
@@ -34,8 +34,6 @@ import { FONT_SIZES, SIZES, useUnit } from '../theme';
 import { launchImmediateDialog } from './immediateDialogs';
 import { TEAM_TABS } from './TeamScreen';
 
-/** Size of the icons of the sports. */
-const FILTER_SIZE = 42;
 /** The filters must not disappear as soon as the user recruits a few athletes. */
 const MIN_RECRUITS_TO_SORT = 2;
 
@@ -137,27 +135,6 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
 }
 
 /* Screen */
-
-function SportsFilter({ sports, selectedId, onSelect }: {
-  sports: string[]; selectedId: string; onSelect: (id: string) => void;
-}) {
-  const unit = useUnit();
-  const size = FILTER_SIZE * unit;
-  return (
-    <ScrollView
-      horizontal showsHorizontalScrollIndicator={false}
-      style={{ flexGrow: 0, marginHorizontal: 10 * unit, marginTop: 8 * unit }}
-      contentContainerStyle={{ gap: 6 * unit }}>
-      {['', ...sports].map(id => (
-        <IconOption
-          key={id} icon={id === '' ? 'team' : `sports/${id}`}
-          label={id === '' ? TEXT.data.accessibility.all_sports : TEXT.data.sports[id].name}
-          isSelected={id === selectedId} onPress={() => onSelect(id)} width={size} height={size}
-        />
-      ))}
-    </ScrollView>
-  );
-}
 
 export function RecruitScreen() {
   const unit = useUnit();

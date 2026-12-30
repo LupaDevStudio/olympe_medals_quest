@@ -10,8 +10,10 @@ import * as effects from '../src/audio/effects';
 import { Button } from '../src/components/Button';
 import { Icon } from '../src/components/Icon';
 import { Money } from '../src/components/Money';
+import type { Athlete } from '../src/engine/athlete';
 import { SPONSORS } from '../src/engine/data';
 import { startFight } from '../src/engine/fight';
+import { generateAthlete } from '../src/engine/generation';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
 import { TEXT } from '../src/i18n/text';
@@ -120,6 +122,27 @@ describe('screens', () => {
     expect(OVERLAYS.list).toHaveLength(0);
     expect(ROUTER.current.id).toBe('recruit');
     expect(SESSION.game.money).toBe(money);
+  });
+
+  test('the athletes of the team are filtered by state', async () => {
+    const game = createGame();
+    game.team.push(generateAthlete(game));
+    const [hurt, tired, ...fit] = game.team;
+    hurt.makeUnavailable('illness_flu', 2);
+    tired.fatigue = 1;
+    await openApp(game);
+    await goTo('team');
+    const isDisplayed = ({ fullName }: Athlete) =>
+      findAll(new RegExp(`^${fullName}\\.`)).length > 0;
+    expect(game.team.every(isDisplayed)).toBe(true);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.hurt}`));
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    // The illness is displayed without opening the page of the athlete
+    expect(getTexts()).toContain(TEXT.data.injuries.illness_flu);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.tired}`));
+    expect(game.team.filter(isDisplayed)).toEqual([tired]);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.fit}`));
+    expect(game.team.filter(isDisplayed)).toEqual(fit);
   });
 
   test('the portraits are converted before the menus are opened', async () => {

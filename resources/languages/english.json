@@ -226,7 +226,8 @@
             "old_age": "Age",
             "seniority": "Seniority"
         },
-        "available_in": "Unavailable"
+        "all": "All",
+        "no_result": "No athlete matches these filters."
     },
     "recruit": {
         "salary": "Salary: [SALARY] ¤ per quarter",

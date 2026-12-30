@@ -10,21 +10,28 @@ import { AthleteSummary } from '../components/AthleteSummary';
 import { IconButton } from '../components/Button';
 import { Card } from '../components/Card';
 import { Label } from '../components/Label';
+import { SegmentedControl } from '../components/Options';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
+import { SportsFilter } from '../components/SportsFilter';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
 import type { Game } from '../engine/game';
-import { getPotentialText } from '../engine/labels';
-import { AthletesOrder, MIN_ATHLETES_TO_SORT, sortAthletes } from '../engine/sorting';
+import { getHealthText, getPotentialText } from '../engine/labels';
+import { getAthletesFromGroup, getGroups, GroupId } from '../engine/plannings';
+import {
+  AthletesOrder, filterAthletes, getSportsOfAthletes, MIN_ATHLETES_TO_SORT, sortAthletes,
+} from '../engine/sorting';
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, LINES, RADIUS, SIZES, useUnit } from '../theme';
 
 export const TEAM_TABS: TabId[] = ['team', 'recruit', 'activities_menu'];
 const NUMBER_COLUMNS = 3;
 const GAP = 10;
+/** Filter on the state of the athletes. */
+const GROUPS_HEIGHT = 36;
 
 const goToAthlete = (athlete: Athlete) => ROUTER.navigate('athlete', { athlete });
 
@@ -38,9 +45,8 @@ function getSortedValue(athlete: Athlete, order: AthletesOrder): string {
 }
 
 function getInformation(game: Game, athlete: Athlete, order: AthletesOrder): string {
-  const { traits, team } = TEXT.data;
+  const { traits } = TEXT.data;
   const information = [
-    ...athlete.isHurt ? [team.available_in] : [],
     // The first athlete does not have any trait before they are introduced
     ...athlete.trait !== '' ? [traits[athlete.trait].name] : [],
     // Display the value used to sort the athletes
@@ -84,7 +90,18 @@ export function TeamScreen() {
     order => !['reputation', 'fatigue'].includes(order) || game.unlockedModes.includes(order));
   // This order may come from another game
   const order = (orders as string[]).includes(chosenOrder) ? chosenOrder : 'level';
-  const athletes = sortAthletes(game.team, order, game.unlockedSports);
+  const [chosenSport, setSport] = useRememberedState('team_sport', '');
+  const [chosenGroup, setGroup] = useRememberedState<GroupId | 'all'>('team_group', 'all');
+  const sports = getSportsOfAthletes(game.team);
+  const sportId = canSort && sports.includes(chosenSport) ? chosenSport : '';
+  // The groups depend on the fatigue
+  const hasGroups = canSort && game.unlockedModes.includes('fatigue');
+  const groups = getGroups(game).map(({ id, name }) => ({
+    id, name: `${name} (${filterAthletes(getAthletesFromGroup(game, id), sportId).length})` }));
+  const group = hasGroups && groups.some(({ id }) => id === chosenGroup) ? chosenGroup : 'all';
+  const athletes = sortAthletes(
+    filterAthletes(group === 'all' ? game.team : getAthletesFromGroup(game, group), sportId),
+    order, game.unlockedSports, sportId);
   const buttonSize = 0.65 * SIZES.header * unit;
   return (
     <Screen
@@ -108,17 +125,28 @@ export function TeamScreen() {
               ),
             }}>
             {canSort && (
-              <View style={{ alignItems: 'center', marginTop: 5 * unit }}>
-                <SortControl
-                  options={orders.map(id => ({ id, name: texts.sort[id] }))}
-                  selectedId={order as keyof typeof texts.sort} onSelect={setOrder}
-                  width={width - 20 * unit}
-                />
-              </View>
+              <>
+                <View style={{ alignItems: 'center', marginTop: 5 * unit }}>
+                  <SortControl
+                    options={orders.map(id => ({ id, name: texts.sort[id] }))}
+                    selectedId={order as keyof typeof texts.sort} onSelect={setOrder}
+                    width={width - 20 * unit}
+                  />
+                </View>
+                <SportsFilter sports={sports} selectedId={sportId} onSelect={setSport} />
+              </>
+            )}
+            {hasGroups && (
+              <SegmentedControl<GroupId | 'all'>
+                options={[{ id: 'all', name: texts.all }, ...groups]} selectedId={group}
+                onSelect={setGroup} width={width - 20 * unit} height={GROUPS_HEIGHT * unit}
+                size={FONT_SIZES.small} style={{ alignSelf: 'center', marginTop: 8 * unit }}
+              />
             )}
             <ScrollArea
-              isMain resetKey={`${isGrid}${order}`}
+              isMain resetKey={`${isGrid}${order}${sportId}${group}`}
               style={{ marginTop: 13 * unit }}>
+              {athletes.length === 0 && <Label>{texts.no_result}</Label>}
               {isGrid ? (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP * unit }}>
                   <ProgressiveList items={athletes} getKey={athlete => athlete.id}>
@@ -131,6 +159,7 @@ export function TeamScreen() {
                     <AthleteSummary
                       athlete={athlete} width={listWidth}
                       information={getInformation(game, athlete, order)}
+                      alert={athlete.isHurt ? getHealthText(athlete) : undefined}
                       // The time of absence is more important than the fatigue
                       hasFatigue={game.unlockedModes.includes('fatigue') && !athlete.isHurt}
                       onPress={() => goToAthlete(athlete)}

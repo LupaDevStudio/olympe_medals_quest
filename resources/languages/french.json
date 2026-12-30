@@ -226,7 +226,8 @@
             "old_age": "Âge",
             "seniority": "Ancienneté"
         },
-        "available_in": "Indisponible"
+        "all": "Tous",
+        "no_result": "Aucun athlète ne correspond à ces filtres."
     },
     "recruit": {
         "salary": "Salaire : [SALARY] ¤ par trimestre",

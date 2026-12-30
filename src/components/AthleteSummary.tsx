@@ -45,6 +45,8 @@ type Props = {
   athlete: Athlete;
   width: number;
   information: string;
+  /** Problem displayed before the other information. */
+  alert?: string;
   /** Skill displayed before the best sports. */
   statId?: StatId;
   /** Whether the fatigue is displayed. */
@@ -59,13 +61,14 @@ type Props = {
 };
 
 export function AthleteSummary({
-  athlete, width, information, statId, hasFatigue = false, onPress, onFold, price, guideId, guidePrefix,
+  athlete, width, information, alert, statId, hasFatigue = false, onPress, onFold, price, guideId, guidePrefix,
 }: Props) {
   const unit = useUnit();
   const portrait = usePortraitPart({
     athlete, onPress, guideId: guidePrefix && `${guidePrefix}_portrait`,
   });
   const priceWidth = 0.33 * width;
+  const numberLines = information.split('\n').length + Number(alert !== undefined);
   // Displayed from the last one to the first one
   const skills: [string, Skill][] = [
     ...athlete.getBestSports(),
@@ -84,7 +87,7 @@ export function AthleteSummary({
     <Card
       width={width} title={getShortTitle(athlete)} titleSize={FONT_SIZES.label}
       headerHeight={SIZES.bigHeader} left={portrait} right={right} isFolded hasLine
-      onFold={onFold} onPress={onPress} label={onPress && `${athlete.fullName}. ${information}`}
+      onFold={onFold} onPress={onPress} label={onPress && [athlete.fullName, alert, information].filter(Boolean).join('. ')}
       guideId={guideId}>
       <View
         style={{
@@ -99,9 +102,12 @@ export function AthleteSummary({
         <Touchable guideId={guidePrefix && `${guidePrefix}_information`} style={{}}>
           <View
             style={{
-              minHeight: information.split('\n').length * SIZES.information * unit,
-              justifyContent: 'center',
+              minHeight: numberLines * SIZES.information * unit, justifyContent: 'center',
+              gap: 3 * unit,
             }}>
+            {alert !== undefined && (
+              <Label size={FONT_SIZES.small} color={COLORS.expense}>{alert}</Label>
+            )}
             <Label size={FONT_SIZES.small} color={COLORS.grayText}>{information}</Label>
           </View>
         </Touchable>
