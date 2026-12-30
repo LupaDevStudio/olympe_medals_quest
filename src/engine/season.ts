@@ -1,6 +1,7 @@
 /** Registrations to the yearly competitions, before the plannings of the other athletes. */
 import { ACTIVITIES, CompetitionActivity } from './activities';
 import type { Athlete } from './athlete';
+import { updateAutomaticPlannings } from './automation';
 import { estimateCompetition } from './competitions';
 import { REWARD_COMPETITION } from './constants';
 import { SPORTS } from './data';
@@ -61,6 +62,7 @@ export function register(athlete: Athlete, activity: CompetitionActivity): void 
 /** Give back to an athlete the planning followed before the registration. */
 export function cancelRegistration(game: Game, athlete: Athlete): void {
   athlete.currentPlanning = getNextPlanning(game, athlete);
+  updateAutomaticPlannings(game, [athlete]);
 }
 
 /** Money won on average with a competition. */

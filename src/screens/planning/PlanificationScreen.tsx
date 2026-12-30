@@ -12,16 +12,21 @@ import { ProgressiveList } from '../../components/ProgressiveList';
 import { Screen } from '../../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import type { Athlete } from '../../engine/athlete';
+import {
+  AUTOMATIONS, getAutomaticAthletes, getAutomationRoom, isPlanningAutomatic,
+} from '../../engine/automation';
 import { sum } from '../../engine/math';
 import type { Game } from '../../engine/game';
 import { launchNewPhase } from '../../engine/phases';
 import { getRegisteredAthletes, isSeasonOpen } from '../../engine/season';
 import { mustChooseSport, mustRecruit } from '../../engine/tasks';
 import { getPlanningsWarnings } from '../../engine/warnings';
+import type { AutomationId } from '../../engine/types';
 import { TEXT } from '../../i18n/text';
 import { openMessage, openQuestion } from '../../popups';
 import { RATIOS, useLayout } from '../../theme';
 import { checkWaitingCharacter } from '../immediateDialogs';
+import { BalanceDetails } from './BalanceDetails';
 import { PlanningCard } from './PlanningCard';
 import { PlanningGroup } from './PlanningGroup';
 
@@ -83,13 +88,20 @@ function askFinishTrimester(game: Game): void {
   });
 }
 
-type Group = { id: 'competitions'; athletes: Athlete[] };
+type Group = { id: 'competitions' | AutomationId; athletes: Athlete[] };
 /** Card of an athlete, or header of a group. */
 type Item = { key: string; athlete?: Athlete; group?: Group };
 
+const getGroupName = (id: Group['id']): string => id === 'competitions'
+  ? TEXT.data.planification.group_competitions : TEXT.data.rooms[getAutomationRoom(id)].name;
+
 /** The athletes whose planning has to be chosen come first, then the groups of the other ones. */
 function getItems(game: Game, isGroupOpen: (id: string) => boolean): Item[] {
-  const groups: Group[] = [{ id: 'competitions', athletes: getRegisteredAthletes(game) }];
+  const groups: Group[] = [
+    { id: 'competitions', athletes: getRegisteredAthletes(game) },
+    ...AUTOMATIONS.map(id => ({
+      id, athletes: getAutomaticAthletes(game, id).filter(isPlanningAutomatic) })),
+  ];
   const createItem = (athlete: Athlete): Item => ({ key: athlete.id, athlete });
   const others = game.team.filter(
     athlete => !groups.some(({ athletes }) => athletes.includes(athlete)));
@@ -133,10 +145,11 @@ export function PlanificationScreen() {
                   />
                 ) : (
                   <PlanningGroup
-                    title={planification[`group_${group!.id}`]} athletes={group!.athletes}
+                    title={getGroupName(group!.id)} athletes={group!.athletes}
                     width={width} isFolded={!isGroupOpen(group!.id)}
-                    onFold={() => toggleGroup(group!.id)}
-                  />
+                    onFold={() => toggleGroup(group!.id)}>
+                    {group!.id !== 'competitions' && <BalanceDetails id={group!.id} />}
+                  </PlanningGroup>
                 )}
               </ProgressiveList>
             </ScrollArea>

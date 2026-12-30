@@ -1,5 +1,6 @@
 /** Problems displayed before the validation of the plannings. */
 import { TEXT } from '../i18n/text';
+import { isPlanningAutomatic } from './automation';
 import { getActivityProblem, getTrainingProblem } from './activityProblems';
 import type { Athlete } from './athlete';
 import { MIN_FATIGUE_TIRED } from './constants';
@@ -48,7 +49,8 @@ export function getPlanningsWarnings(game: Game): string[] {
     }
   }
   warnings.push(...getContractsWarnings(game, finalMoney));
-  for (const athlete of game.team.filter(({ isHurt }) => !isHurt)) {
+  for (const athlete of game.team.filter(
+    other => !other.isHurt && !isPlanningAutomatic(other))) {
     warnings.push(...getActivitiesWarnings(game, athlete));
     const { injury_risk: injuryRisk, fatigue } = athlete.getStateAfterPlanning();
     if (game.unlockedModes.includes('injury') && athlete.isInjuryLikely(injuryRisk, fatigue)) {

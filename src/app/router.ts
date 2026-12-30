@@ -4,11 +4,14 @@ import { useSyncExternalStore } from 'react';
 import type { Athlete } from '../engine/athlete';
 import type { GroupId } from '../engine/plannings';
 import type { MenuId } from '../engine/tasks';
+import type { AutomationId } from '../engine/types';
 
 export type TeamFilters = {
   /** Empty for all the sports. */
   sportId: string;
   group: GroupId | 'all';
+  /** Way to choose the plannings. */
+  mode?: AutomationId | 'manual' | 'all';
 };
 
 type NoParams = Record<string, never>;

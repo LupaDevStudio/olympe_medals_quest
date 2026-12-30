@@ -1,8 +1,9 @@
 /** State of a game, and rules of the trimesters. */
 import { ACTIVITIES, getActivityCategory } from './activities';
 import { Athlete } from './athlete';
+import { rememberBalances, updateAutomaticPlannings } from './automation';
 import {
-  AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DIALOGS_UNLOCKING_ROOMS,
+  AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DEFAULT_MAX_FATIGUE, DIALOGS_UNLOCKING_ROOMS,
   DIALOGS_UNLOCKING_ROOM_LEVELS, DIALOG_OBJECTIVES, DIALOG_SPORTS_CATEGORY_2,
   HERITAGE_EXPERIENCE, HERITAGE_NETWORK, ILLNESSES, INJURIES, LEVEL_SPONSORS,
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
@@ -23,7 +24,7 @@ import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
 import type {
-  ActivityCategory, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
+  ActivityCategory, AutomationBalance, AutomationId, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
   Difficulty, Ending, FightEvent, Goal, HealthType, Heritage, MedalType, NotificationData,
   ReportEvent, Reward,
 } from './types';
@@ -120,6 +121,10 @@ const createSimpleFields = () => ({
   fightRivals: {} as Record<string, string[]>,
   /** Sports whose rivals have been studied before the FIGHT. */
   scoutedSports: [] as string[],
+  /** Fatigue above which the athletes of the job agency have to rest. */
+  agencyMaxFatigue: DEFAULT_MAX_FATIGUE,
+  /** Balance of the last trimesters of each building choosing the plannings. */
+  automationBalances: {} as Partial<Record<AutomationId, AutomationBalance[]>>,
   /** Progress of the events of the current FIGHT. */
   fightState: {} as Record<string, FightEvent>,
 });
@@ -694,6 +699,8 @@ export class Game {
       addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
     }
     this.updateAthletesBonus();
+    // The new room may offer better activities
+    updateAutomaticPlannings(this);
   }
 
   /* Medals */
@@ -801,6 +808,9 @@ export class Game {
     this.trimesterReport = [];
     this.competitionResults = [];
     this.updateAthletesBonus();
+    if (!isFight) {
+      rememberBalances(this);
+    }
     const activeAthletes = isFight ? [] : [...this.team];
 
     // Update the money due to salaries and activities, before the athletes progress
@@ -969,6 +979,7 @@ export class Game {
     }
     // The money left depends on the plannings of the other athletes
     this.team.forEach(athlete => updateTreatment(this, athlete));
+    updateAutomaticPlannings(this);
   }
 
   /** Points won by the first athlete in each skill during the last trimester. */

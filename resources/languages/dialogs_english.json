@@ -1601,6 +1601,93 @@
             "background": "sports_complex"
         }
     ],
+    "simon_agency": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Eight athletes, eight schedules, every three months. I recite them in my sleep. Badly, too.)",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Hello! I'd like to find a job for one of my athletes.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Again? That's the fifth time this week.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Simon?! You work at the job agency?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "I came to fix the door. They were lookin' for someone.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Tell me... would you have a solution for those who go from one odd job to the next? It takes up all my evenings.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Leave me their files. I'll find 'em the best-paid job, send 'em to bed when they're noddin' off, and to the doctor when they cough.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "You'd do that? For each of them?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "All you've got is one button to push, in their schedule. And if you want one for a competition, take 'em. I'll put 'em back to work after.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "An agency that takes care of everything? Sign me up right now!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "What can you do?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Er... preside? A little? In the morning?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "I'll put \"rest\".",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Eight fewer files on my desk. And a ninth one, in Hector's name, that Simon never managed to place.)",
+            "background": "job_room"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

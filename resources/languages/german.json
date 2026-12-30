@@ -1105,6 +1105,10 @@
         "endless": {
             "title": "Endlosmodus",
             "text": "Die Geschichte ist zu Ende, aber der FIGHT geht weiter! Du kannst spielen, so lange du willst. Deine Rivalen werden mit jeder Ausgabe stärker.\n\nDu kannst auch ein neues Spiel mit einem Erbe deiner Wahl beginnen."
+        },
+        "agency": {
+            "title": "Agentur Andiarbeit",
+            "text": "Vertraue einen Athleten über seinen Zeitplan der Agentur an: Er übt von allein den bestbezahlten Beruf aus, Sponsoren inbegriffen, und erholt oder kuriert sich, wenn es sich lohnt.\n\nDu kannst ihn weiterhin zu Wettkämpfen und zum FIGHT anmelden. Die Einstellungen der Agentur, im Menü Gebäude, legen die Erschöpfung fest, die nicht überschritten werden darf."
         }
     },
     "popup": {
@@ -1859,7 +1863,8 @@
         "sponsors_number": "Du kannst zwei Verträge gleichzeitig unterschreiben, mehr nicht. Wähle mit Geschmack.",
         "sports_complex_menu": "Neue Räume kauft man im Menü Gebäude. Kommen Sie und sehen Sie selbst!",
         "sports_complex_room": "Das ist Elysia News! Jeder Raum schaltet neue Aktivitäten frei oder hilft dem ganzen Team.",
-        "sports_complex_extension": "Und wenn Sie den Komplex ausbauen, haben Sie mehr Plätze für Ihre Athleten und neue Räume zu kaufen."
+        "sports_complex_extension": "Und wenn Sie den Komplex ausbauen, haben Sie mehr Plätze für Ihre Athleten und neue Räume zu kaufen.",
+        "agency_button": "Mit dem Knopf gibst du mir deinen Athleten. Ich kümmer' mich um Arbeit, Erholung und Pflege."
     },
     "accessibility": {
         "back": "Zurück",
@@ -1891,5 +1896,26 @@
         "no_sport": "Keiner deiner Athleten übt eine Sportart mit Wettkämpfen aus.",
         "empty_title": "Keine Anmeldung",
         "empty_text": "Kein Athlet ist zu den Wettkämpfen angemeldet, und sie finden nur einmal im Jahr statt.\n\nTrotzdem fortfahren?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Der Agentur anvertrauen"
+        },
+        "stop": "Selbst übernehmen",
+        "filters": {
+            "all": "Alle",
+            "manual": "Zu planen",
+            "agency": "Agentur"
+        },
+        "settings": "Einstellungen",
+        "max_fatigue": "Maximale Erschöpfung",
+        "settings_text": {
+            "agency": "Die Agentur wählt selbst die lohnendsten Berufe, Erholungen und Behandlungen, ohne je diese Erschöpfung zu überschreiten. Ein erschöpfter Athlet wird öfter krank."
+        },
+        "income": "Einnahmen",
+        "expenses": "Aktivitäten und Pflege",
+        "salaries": "Gehälter",
+        "total": "Bilanz des Quartals",
+        "past": "(Letztes Quartal|Letzte @ Quartale)"
     }
 }

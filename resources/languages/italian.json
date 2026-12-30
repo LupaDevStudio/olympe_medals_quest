@@ -1105,6 +1105,10 @@
         "endless": {
             "title": "Modalità infinita",
             "text": "La storia è finita, ma il FIGHT continua! Puoi giocare finché vuoi. I tuoi rivali saranno più forti a ogni nuova edizione.\n\nPuoi anche iniziare una nuova partita con un'eredità a tua scelta."
+        },
+        "agency": {
+            "title": "Agenzia Allavorho",
+            "text": "Dal suo programma, affida un atleta all'agenzia: farà da solo il lavoro meglio pagato, sponsor compresi, e riposerà o si curerà quando conviene.\n\nPuoi sempre iscriverlo alle gare e al FIGHT. Il pulsante Impostazioni dell'agenzia, nelle strutture, fissa la fatica da non superare."
         }
     },
     "popup": {
@@ -1859,7 +1863,8 @@
         "sponsors_number": "Puoi firmare due contratti alla volta, non di più. Scegli con gusto.",
         "sports_complex_menu": "Le nuove sale si comprano nel menu Strutture. Venga a vedere!",
         "sports_complex_room": "Ecco Elysia News! Ogni sala sblocca nuove attività o aiuta tutta la squadra.",
-        "sports_complex_extension": "E ampliando il complesso avrà più posti per i suoi atleti e nuove sale da comprare."
+        "sports_complex_extension": "E ampliando il complesso avrà più posti per i suoi atleti e nuove sale da comprare.",
+        "agency_button": "Con 'sto bottone mi affidi l'atleta. Penso io a lavoro, riposo e cure."
     },
     "accessibility": {
         "back": "Indietro",
@@ -1891,5 +1896,26 @@
         "no_sport": "Nessuno dei tuoi atleti pratica uno sport con delle gare.",
         "empty_title": "Nessuna iscrizione",
         "empty_text": "Nessun atleta è iscritto alle gare, e si svolgono solo una volta all'anno.\n\nContinuare lo stesso?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Affida all'agenzia"
+        },
+        "stop": "Riprendi il controllo",
+        "filters": {
+            "all": "Tutti",
+            "manual": "Da pianificare",
+            "agency": "Agenzia"
+        },
+        "settings": "Impostazioni",
+        "max_fatigue": "Fatica massima",
+        "settings_text": {
+            "agency": "L'agenzia sceglie da sola i lavori, i riposi e le cure più convenienti, senza mai superare questa fatica. Un atleta stanco si ammala più spesso."
+        },
+        "income": "Entrate",
+        "expenses": "Attività e cure",
+        "salaries": "Stipendi",
+        "total": "Bilancio del trimestre",
+        "past": "(Trimestre precedente|@ trimestri precedenti)"
     }
 }

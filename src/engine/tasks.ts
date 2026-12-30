@@ -1,4 +1,5 @@
 /** Unlocked menus, and tasks that the user should not forget. */
+import { isPlanningAutomatic } from './automation';
 import { MIN_FATIGUE_TIRED } from './constants';
 import { DILEMMAS, EVENTS, MAX_COMPLEX_LEVEL, SPORTS_COMPLEX_LEVELS } from './data';
 import type { Game } from './game';
@@ -173,13 +174,16 @@ export function getTasks(game: Game): Task[] {
       addTask('money', 'planification', 0, true);
     }
     const numberTired = count(
-      game.team, athlete => athlete.fatigue >= MIN_FATIGUE_TIRED && !athlete.isHurt);
+      game.team, athlete => athlete.fatigue >= MIN_FATIGUE_TIRED && !athlete.isHurt &&
+        !isPlanningAutomatic(athlete));
     if (numberTired > 0 && game.unlockedModes.includes('fatigue')) {
       addTask('tired', 'planification', numberTired, true);
     }
   }
 
-  const numberHurt = count(game.team, athlete => athlete.isHurt);
+  // The buildings take care of their own athletes
+  const numberHurt = count(
+    game.team, athlete => athlete.isHurt && !isPlanningAutomatic(athlete));
   if (numberHurt > 0) {
     addTask('hurt', 'team', numberHurt, true);
   }

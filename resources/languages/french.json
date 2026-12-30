@@ -1105,6 +1105,10 @@
         "endless": {
             "title": "Mode sans fin",
             "text": "L'histoire est terminée, mais le FIGHT continue ! Vous pouvez jouer aussi longtemps que vous le souhaitez. Vos rivaux seront plus forts à chaque nouvelle édition.\n\nVous pouvez aussi commencer une nouvelle partie avec un héritage de votre choix."
+        },
+        "agency": {
+            "title": "Agence Oboulo",
+            "text": "Depuis son emploi du temps, confiez un athlète à l'agence : il exercera tout seul le métier le mieux payé, sponsors compris, et se reposera ou se soignera quand c'est rentable.\n\nVous pouvez toujours l'inscrire aux compétitions et au FIGHT. Le bouton Réglages de l'agence, dans les locaux, fixe la fatigue à ne pas dépasser."
         }
     },
     "popup": {
@@ -1859,7 +1863,8 @@
         "sponsors_number": "Tu peux signer deux contrats à la fois, pas davantage. Choisis avec goût.",
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
-        "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."
+        "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter.",
+        "agency_button": "Tu m'confies ton athlète avec c'bouton. J'm'occupe du boulot, du repos et des soins."
     },
     "accessibility": {
         "back": "Retour",
@@ -1891,5 +1896,26 @@
         "no_sport": "Aucun de vos athlètes ne pratique un sport avec des compétitions.",
         "empty_title": "Aucune inscription",
         "empty_text": "Aucun athlète n'est inscrit aux compétitions, et elles n'ont lieu qu'une fois par an.\n\nContinuer quand même ?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Confier à l'agence"
+        },
+        "stop": "Reprendre la main",
+        "filters": {
+            "all": "Tous",
+            "manual": "À planifier",
+            "agency": "Agence"
+        },
+        "settings": "Réglages",
+        "max_fatigue": "Fatigue maximale",
+        "settings_text": {
+            "agency": "L'agence choisit seule les métiers, les repos et les soins les plus rentables, sans jamais dépasser cette fatigue. Un athlète fatigué tombe plus souvent malade."
+        },
+        "income": "Gains",
+        "expenses": "Activités et soins",
+        "salaries": "Salaires",
+        "total": "Bilan du trimestre",
+        "past": "(Trimestre précédent|@ trimestres précédents)"
     }
 }

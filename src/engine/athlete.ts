@@ -11,7 +11,9 @@ import {
 import { SPORTS, TRAITS } from './data';
 import { clamp, crc32, maxBy, round, sum } from './math';
 import { gauss, generateId } from './random';
-import type { AthleteState, Data, Gender, Health, HealthType, Mood, Skill, Skills, StatId } from './types';
+import type {
+  AthleteState, AutomationId, Data, Gender, Health, HealthType, Mood, Skill, Skills, StatId,
+} from './types';
 
 const REST: string[] = Array(ACTIVITIES_PER_TRIMESTER).fill('vacation');
 
@@ -34,9 +36,10 @@ export class Athlete {
   stats: Record<StatId, Skill>;
   sports: Skills;
   currentPlanning: string[];
-  /** Planning to restore once the athlete is healed. */
   /** Usual planning, to restore after an absence or a competition. */
   previousPlanning: string[];
+  /** Building choosing the plannings, `null` if it is the user. */
+  automation: AutomationId | null;
   /** Id of the character trait, empty if the athlete does not have any. */
   trait: string;
   /** Bonus given by the rooms and the events, updated by the game. */
@@ -68,6 +71,7 @@ export class Athlete {
     // The user could save a planning in the version 1.1.2
     this.previousPlanning = data.previous_planning?.length > 0
       ? data.previous_planning : data.saved_planning ?? [];
+    this.automation = data.automation ?? null;
     this.replaceActivities(ids => ids.map(id => OLD_ACTIVITIES[id] ?? id));
     if (this.currentPlanning.length !== ACTIVITIES_PER_TRIMESTER ||
         this.currentPlanning.some(id => !(id in ACTIVITIES))) {
@@ -94,6 +98,7 @@ export class Athlete {
       sports: this.sports,
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
+      automation: this.automation,
       trait: this.trait,
     };
   }
@@ -148,17 +153,23 @@ export class Athlete {
     return activities[0].allTrimester ? [activities[0]] : activities;
   }
 
-  /** The default planning replaces an activity that lasted all the trimester. */
   /** Remember the current planning if it can be repeated, unlike a competition or a treatment. */
   private rememberPlanning(): void {
     const isUsual = this.currentPlanning.map(id => ACTIVITIES[id]).every(activity =>
       activity.category !== 'competition' && !(activity instanceof LearnSportActivity) &&
       activity.healedHealthType === null);
-    if (!this.isHurt && isUsual) {
+    // The usual planning of the user is given back when the building stops choosing it
+    if (!this.isHurt && isUsual && this.automation === null) {
       this.previousPlanning = [...this.currentPlanning];
     }
   }
 
+  startAutomation(id: AutomationId): void {
+    this.rememberPlanning();
+    this.automation = id;
+  }
+
+  /** The default planning replaces an activity that lasted all the trimester. */
   changeActivity(
     position: number, activityId: string, defaultPlanning = this.generateDefaultPlanning(),
   ): void {
@@ -309,7 +320,7 @@ export class Athlete {
     this.rememberPlanning();
     this.health = { is_hurt: true, type_injury: typeInjury, time_absent: timeAbsent };
     // The planning is given back to the athlete once healed
-    if (this.previousPlanning.length === 0) {
+    if (this.previousPlanning.length === 0 && this.automation === null) {
       this.previousPlanning = [...this.currentPlanning];
     }
     this.currentPlanning = this.generateDefaultPlanning();
@@ -317,6 +328,9 @@ export class Athlete {
 
   heal(): void {
     this.health = { ...DEFAULT_HEALTH };
+    if (this.automation !== null) {
+      return;
+    }
     const planning = this.previousPlanning;
     if (planning.length > 0 && planning.every(id => id in ACTIVITIES)) {
       this.currentPlanning = [...planning];
@@ -360,8 +374,8 @@ export class Athlete {
       MIN_PROBABILITY_INJURY_WARNING;
   }
 
-  getProbabilityIllness(): number {
-    return (BASE_PROBABILITY_ILLNESS + this.fatigue * FATIGUE_PROBABILITY_ILLNESS) *
+  getProbabilityIllness(fatigue = this.fatigue): number {
+    return (BASE_PROBABILITY_ILLNESS + fatigue * FATIGUE_PROBABILITY_ILLNESS) *
       this.getTraitFactor('health_risk');
   }
 

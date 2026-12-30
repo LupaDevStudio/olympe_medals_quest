@@ -18,6 +18,7 @@ import { SortControl } from '../components/Select';
 import { SportsFilter } from '../components/SportsFilter';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
+import { AUTOMATIONS, getAutomaticAthletes } from '../engine/automation';
 import { STATS } from '../engine/constants';
 import type { Game } from '../engine/game';
 import { getHealthText, getPotentialText } from '../engine/labels';
@@ -88,7 +89,7 @@ function AthleteTile({ athlete, size }: { athlete: Athlete; size: number }) {
 export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) {
   const unit = useUnit();
   const game = useGame();
-  const { team: texts, accessibility } = TEXT.data;
+  const { team: texts, accessibility, automation } = TEXT.data;
   const [isGrid, setGrid] = useRememberedState('team_grid', false);
   const [chosenOrder, setOrder] = useRememberedState<AthletesOrder>('team_order', 'level');
   const canSort = game.team.length >= MIN_ATHLETES_TO_SORT;
@@ -115,8 +116,13 @@ export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) 
   const groups = getGroups(game).map(({ id, name }) => ({
     id, name: `${name} (${filterAthletes(getAthletesFromGroup(game, id), sportId).length})` }));
   const group = hasGroups && groups.some(({ id }) => id === filters.group) ? filters.group : 'all';
+  // The athletes entrusted to a building can be hidden
+  const modes = canSort ? AUTOMATIONS.filter(id => getAutomaticAthletes(game, id).length > 0) : [];
+  const modesOptions = modes.length === 0 ? ['all' as const] : ['all', 'manual', ...modes] as const;
+  const mode = modesOptions.find(id => id === filters.mode) ?? 'all';
   const athletes = sortAthletes(
-    filterAthletes(group === 'all' ? game.team : getAthletesFromGroup(game, group), sportId),
+    filterAthletes(group === 'all' ? game.team : getAthletesFromGroup(game, group), sportId)
+      .filter(({ automation: id }) => mode === 'all' || (id ?? 'manual') === mode),
     order, game.unlockedSports, sportId);
   const buttonSize = 0.65 * SIZES.header * unit;
   return (
@@ -158,8 +164,16 @@ export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) 
                 size={FONT_SIZES.small} style={{ alignSelf: 'center', marginTop: 8 * unit }}
               />
             )}
+            {modes.length > 0 && (
+              <SegmentedControl
+                options={modesOptions.map(id => ({ id, name: automation.filters[id] }))}
+                selectedId={mode} onSelect={id => changeFilters({ mode: id })}
+                width={width - 20 * unit} height={GROUPS_HEIGHT * unit} size={FONT_SIZES.small}
+                style={{ alignSelf: 'center', marginTop: 8 * unit }}
+              />
+            )}
             <ScrollArea
-              isMain resetKey={`${isGrid}${order}${sportId}${group}`}
+              isMain resetKey={`${isGrid}${order}${sportId}${group}${mode}`}
               style={{ marginTop: 13 * unit }}>
               {athletes.length === 0 && <Label>{texts.no_result}</Label>}
               {isGrid ? (

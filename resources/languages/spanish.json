@@ -1105,6 +1105,10 @@
         "endless": {
             "title": "Modo sin fin",
             "text": "La historia ha terminado, ¡pero el FIGHT continúa! Puedes jugar todo el tiempo que quieras. Tus rivales serán más fuertes en cada edición.\n\nTambién puedes empezar una nueva partida con la herencia que elijas."
+        },
+        "agency": {
+            "title": "Agencia Alkurro",
+            "text": "Desde su horario, confía un atleta a la agencia: hará por su cuenta el trabajo mejor pagado, patrocinadores incluidos, y descansará o se tratará cuando salga a cuenta.\n\nPuedes seguir inscribiéndolo en las competiciones y en el FIGHT. El botón Ajustes de la agencia, en los locales, fija el cansancio que no debe superarse."
         }
     },
     "popup": {
@@ -1859,7 +1863,8 @@
         "sponsors_number": "Puedes firmar dos contratos a la vez, ni uno más. Elige con gusto.",
         "sports_complex_menu": "Las nuevas salas se compran en el menú Locales. ¡Venga a verlo!",
         "sports_complex_room": "¡Esto es Elysia News! Cada sala desbloquea nuevas actividades o ayuda a todo el equipo.",
-        "sports_complex_extension": "Y si amplía el complejo, tendrá más plazas para sus atletas y nuevas salas que comprar."
+        "sports_complex_extension": "Y si amplía el complejo, tendrá más plazas para sus atletas y nuevas salas que comprar.",
+        "agency_button": "Con este botón me dejas a tu atleta. Yo m'encargo del trabajo, el descanso y los cuidaos."
     },
     "accessibility": {
         "back": "Volver",
@@ -1891,5 +1896,26 @@
         "no_sport": "Ninguno de tus atletas practica un deporte con competiciones.",
         "empty_title": "Ninguna inscripción",
         "empty_text": "No hay ningún atleta inscrito en las competiciones, y solo se celebran una vez al año.\n\n¿Continuar de todas formas?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Confiar a la agencia"
+        },
+        "stop": "Recuperar el control",
+        "filters": {
+            "all": "Todos",
+            "manual": "Por planificar",
+            "agency": "Agencia"
+        },
+        "settings": "Ajustes",
+        "max_fatigue": "Cansancio máximo",
+        "settings_text": {
+            "agency": "La agencia elige por sí sola los trabajos, descansos y cuidados más rentables, sin superar nunca este cansancio. Un atleta cansado enferma más a menudo."
+        },
+        "income": "Ingresos",
+        "expenses": "Actividades y cuidados",
+        "salaries": "Salarios",
+        "total": "Balance del trimestre",
+        "past": "(Trimestre anterior|@ trimestres anteriores)"
     }
 }

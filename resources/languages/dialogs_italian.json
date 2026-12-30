@@ -1601,6 +1601,93 @@
             "background": "sports_complex"
         }
     ],
+    "simon_agency": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Otto atleti, otto programmi, ogni tre mesi. Li recito nel sonno. Male, tra l'altro.)",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Buongiorno! Vorrei trovare lavoro per uno dei miei atleti.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ancora? È la quinta volta 'sta settimana.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Simone?! Lavori all'agenzia di collocamento?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ero venuto a riparar la porta. Cercavano qualcuno.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Dimmi... non avresti una soluzione per chi passa da un lavoretto all'altro? Ci perdo tutte le serate.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Lasciami le schede. Gli trovo il lavoro meglio pagato, li mando a letto quando gli cala la palpebra, e dal dottore quando tossiscono.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Lo faresti davvero? Per ognuno di loro?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Tu devi solo premere 'n bottone, nel loro programma. E se ne vuoi uno per 'na gara, te lo prendi. Dopo lo rimetto a lavorare.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Un'agenzia che si occupa di tutto? Mi iscriva subito!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "E Lei che sa fare?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Ehm... presiedere? Un po'? La mattina?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Scrivo «riposo».",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Otto schede in meno sulla mia scrivania. E una nona, a nome di Ettore, che Simone non è mai riuscito a piazzare.)",
+            "background": "job_room"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

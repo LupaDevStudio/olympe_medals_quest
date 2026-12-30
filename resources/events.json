@@ -269,6 +269,30 @@
                 ]
             }
         },
+        "simon_agency": {
+            "immediate": true,
+            "year": 5,
+            "trimester": 2,
+            "order": 1,
+            "conditions": {
+                "min_number_athletes": 8,
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "simon"
+                ]
+            },
+            "effects": {
+                "unlocked_modes": [
+                    "agency"
+                ],
+                "tutorials": [
+                    "agency"
+                ]
+            }
+        },
         "hector_transfer": {
             "year": 5,
             "trimester": 2,

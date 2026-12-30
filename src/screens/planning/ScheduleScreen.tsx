@@ -19,6 +19,9 @@ import { SkillsList } from '../../components/Skills';
 import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
 import {
+  AUTOMATIONS, isAutomationUnlocked, isPlanningAutomatic, startAutomation, stopAutomation,
+} from '../../engine/automation';
+import {
   getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
 } from '../../engine/labels';
 import { modulo, sum } from '../../engine/math';
@@ -132,6 +135,41 @@ function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
   );
 }
 
+/** Buttons to entrust an athlete to a building, or to choose the activities again. */
+function AutomationButtons({ athlete, width }: { athlete: Athlete; width: number }) {
+  const unit = useUnit();
+  const game = useGame();
+  const { automation: texts } = TEXT.data;
+  const available = AUTOMATIONS.filter(id => isAutomationUnlocked(game, id));
+  const gap = SIZES.margin * unit;
+  const size = { height: SIZES.skill * unit, size: FONT_SIZES.small, guideId: 'automation' };
+  if (athlete.automation !== null) {
+    return (
+      <Button
+        {...size} label={texts.stop} width={width}
+        onPress={() => {
+          stopAutomation(game, athlete);
+          SESSION.save();
+        }}
+      />
+    );
+  }
+  return available.length === 0 ? null : (
+    <View style={{ flexDirection: 'row', gap }}>
+      {available.map(id => (
+        <Button
+          key={id} {...size} label={texts.start[id]}
+          width={(width - (available.length - 1) * gap) / available.length}
+          onPress={() => {
+            startAutomation(game, athlete, id);
+            SESSION.save();
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
 export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const layout = useLayout();
   const { unit } = layout;
@@ -139,6 +177,7 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const { schedule: texts } = TEXT.data;
   const mainSport = athlete.getMainSport(game.unlockedSports);
   const money = athlete.getTrimesterMoney();
+  const isAutomatic = isPlanningAutomatic(athlete);
 
   const goToAthlete = (offset: number) => {
     const { team } = game;
@@ -212,20 +251,24 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
                       {month}
                     </Label>
                     <ActivityPill
-                      athlete={athlete} position={position} width={0.43 * width} height={rowHeight}
+                      athlete={athlete} position={position} height={rowHeight}
+                      width={(isAutomatic ? 0.75 : 0.43) * width}
                     />
-                    <Button
-                      label={texts.change} width={0.3 * width} height={rowHeight}
-                      guideId={`activity_${position}`}
-                      onPress={() => openPopup(overlay => (
-                        <ActivityPopup
-                          overlay={overlay} game={game} athlete={athlete} position={position}
-                          onConfirm={changeActivity}
-                        />
-                      ), () => {})}
-                    />
+                    {!isAutomatic && (
+                      <Button
+                        label={texts.change} width={0.3 * width} height={rowHeight}
+                        guideId={`activity_${position}`}
+                        onPress={() => openPopup(overlay => (
+                          <ActivityPopup
+                            overlay={overlay} game={game} athlete={athlete} position={position}
+                            onConfirm={changeActivity}
+                          />
+                        ), () => {})}
+                      />
+                    )}
                   </Row>
                 ))}
+                <AutomationButtons athlete={athlete} width={contentWidth} />
               </View>
             </View>
           </Card>

@@ -1601,6 +1601,93 @@
             "background": "sports_complex"
         }
     ],
+    "simon_agency": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Huit athlètes, huit plannings, tous les trois mois. Je les récite en dormant. Mal, d'ailleurs.)",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Bonjour ! Je voudrais trouver du travail pour l'un de mes athlètes.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Encore ? C'est la cinquième fois c'te s'maine.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Simon ?! Tu travailles à l'agence pour l'emploi ?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'étais v'nu réparer la porte. Y cherchaient quelqu'un.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Dis-moi... tu n'aurais pas une solution pour ceux qui enchaînent les petits boulots ? J'y passe mes soirées.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Laisse-moi leurs fiches. J'leur trouve l'métier l'mieux payé, j'les envoie au lit quand y piquent du nez, et chez l'docteur quand y toussent.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Tu ferais ça ? Pour chacun d'eux ?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Toi, t'as juste un bouton à pousser, dans leur emploi du temps. Et si t'en veux un pour une compétition, tu l'prends. J'le r'mets au boulot après.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Une agence qui s'occupe de tout ? Inscrivez-moi tout de suite !",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "T'sais faire quoi ?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Euh... présider ? Un peu ? Le matin ?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'mets « repos ».",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Huit fiches de moins sur mon bureau. Et une neuvième, au nom d'Hector, que Simon n'a jamais réussi à placer.)",
+            "background": "job_room"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

@@ -15,6 +15,7 @@ import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { Touchable } from '../components/Touchable';
+import { AUTOMATIONS, getAutomationRoom, isAutomationUnlocked } from '../engine/automation';
 import { ROOM_SECRETS } from '../engine/constants';
 import type { Game } from '../engine/game';
 import { beginSponsors } from '../engine/goals';
@@ -26,6 +27,7 @@ import { TEXT } from '../i18n/text';
 import { openMessage, openQuestion } from '../popups';
 import { COLORS, FONT_SIZES, LINES, RADIUS, SIZES, useUnit } from '../theme';
 import { launchImmediateDialog } from './immediateDialogs';
+import { openAutomationSettings } from './planning/AutomationSettings';
 
 const BUTTON_WIDTH = 0.3;
 
@@ -83,6 +85,10 @@ function buyRoom(game: Game, { id, title, level, price }: RoomCard, onBought: ()
   });
 }
 
+/** Automation of the plannings made by a room, once the user knows it. */
+const getAutomation = (game: Game, roomId: string) => AUTOMATIONS.find(
+  id => getAutomationRoom(id) === roomId && isAutomationUnlocked(game, id));
+
 type CardProps = {
   card: RoomCard;
   width: number;
@@ -97,7 +103,11 @@ function FoldedCard({ card, width, onFold }: CardProps) {
   const imageSize = 0.8 * height;
   const priceWidth = card.isOwned ? 0 : 0.2 * width;
   const buttonSize = 0.65 * SIZES.header * unit;
-  const textWidth = width - imageSize - priceWidth - buttonSize - 46 * unit;
+  const automationId = getAutomation(game, card.id);
+  // The price takes the place of this button, which is still displayed once unfolded
+  const hasSettings = automationId !== undefined && card.isOwned;
+  const textWidth = width - imageSize - priceWidth - buttonSize - 46 * unit -
+    (hasSettings ? buttonSize + 9 * unit : 0);
   const levelText = getRoomLevelText(card);
   return (
     <Touchable
@@ -130,10 +140,18 @@ function FoldedCard({ card, width, onFold }: CardProps) {
           color={card.price <= game.money ? COLORS.white : COLORS.expense}
         />
       )}
-      <IconButton
-        icon="unfold" label={card.title} size={buttonSize} radius={RADIUS.small} onPress={onFold}
-        style={{ marginLeft: 'auto' }}
-      />
+      <View style={{ flexDirection: 'row', gap: 9 * unit, marginLeft: 'auto' }}>
+        {hasSettings && (
+          <IconButton
+            icon="settings" label={`${TEXT.data.automation.settings}, ${card.title}`}
+            size={buttonSize} radius={RADIUS.small}
+            onPress={() => openAutomationSettings(automationId!)}
+          />
+        )}
+        <IconButton
+          icon="unfold" label={card.title} size={buttonSize} radius={RADIUS.small} onPress={onFold}
+        />
+      </View>
     </Touchable>
   );
 }
@@ -145,7 +163,9 @@ function UnfoldedCard({ card, width, onFold, onBought }: CardProps) {
   const { id, title, level, price, isOwned, image } = card;
   const imageWidth = BUTTON_WIDTH * width;
   const margin = SIZES.margin * unit;
-  const height = (SIZES.room + (isOwned ? 0 : SIZES.bigButton + SIZES.margin)) * unit;
+  const automationId = getAutomation(game, id);
+  const height = (SIZES.room + (isOwned ? 0 : SIZES.bigButton + SIZES.margin) +
+    (automationId === undefined ? 0 : SIZES.button + SIZES.margin)) * unit;
   const getLevelName = (value: number) => `${general.level} ${value}`;
   return (
     <Card
@@ -171,6 +191,12 @@ function UnfoldedCard({ card, width, onFold, onBought }: CardProps) {
               label={level === 1 ? texts.buy : texts.expand} price={price} width={imageWidth}
               height={SIZES.bigButton * unit} isDisabled={price > game.money}
               onPress={() => buyRoom(game, card, onBought)}
+            />
+          )}
+          {automationId !== undefined && (
+            <Button
+              label={TEXT.data.automation.settings} width={imageWidth} height={SIZES.button * unit}
+              size={FONT_SIZES.small} onPress={() => openAutomationSettings(automationId)}
             />
           )}
         </View>

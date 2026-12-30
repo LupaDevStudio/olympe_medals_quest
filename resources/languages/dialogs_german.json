@@ -1601,6 +1601,93 @@
             "background": "sports_complex"
         }
     ],
+    "simon_agency": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Acht Athleten, acht Zeitpläne, alle drei Monate. Ich sage sie im Schlaf auf. Schlecht übrigens.)",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Guten Tag! Ich suche Arbeit für einen meiner Athleten.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Schon wieder? Is' das fünfte Mal diese Woche.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Simon?! Du arbeitest bei der Jobagentur?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ich wollt' nur die Tür reparieren. Die ham jemand gesucht.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Sag mal ... hättest du nicht eine Lösung für alle, die einen Job nach dem anderen machen? Das kostet mich jeden Abend.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Lass mir ihre Karten da. Ich such' denen den bestbezahlten Job, schick' sie ins Bett, wenn sie einnicken, und zum Arzt, wenn sie husten.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Das würdest du tun? Für jeden von ihnen?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Du drückst nur 'nen Knopf, in ihrem Zeitplan. Und wenn du einen für 'nen Wettkampf willst, nimmst du ihn. Danach schick' ich ihn wieder arbeiten.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Eine Agentur, die sich um alles kümmert? Melden Sie mich sofort an!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Was könn'n Sie denn?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Äh ... präsidieren? Ein bisschen? Vormittags?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ich schreib' „Erholung“.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Acht Karten weniger auf meinem Schreibtisch. Und eine neunte, auf den Namen Hektor, die Simon nie vermitteln konnte.)",
+            "background": "job_room"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

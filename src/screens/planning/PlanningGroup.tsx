@@ -16,7 +16,7 @@ type Props = {
   width: number;
   isFolded: boolean;
   onFold: () => void;
-  /** Details displayed even if the athletes are hidden. */
+  /** Details displayed with the athletes. */
   children?: ReactNode;
 };
 
@@ -37,10 +37,8 @@ export function PlanningGroup({ title, athletes, width, isFolded, onFold, childr
           />
         ),
       }}>
-      {children !== undefined && (
-        <View style={{ paddingHorizontal: 0.05 * width, paddingBottom: SIZES.margin * unit }}>
-          {children}
-        </View>
+      {!isFolded && children !== undefined && (
+        <View style={{ paddingHorizontal: 0.05 * width }}>{children}</View>
       )}
     </Card>
   );

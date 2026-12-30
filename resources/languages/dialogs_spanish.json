@@ -1601,6 +1601,93 @@
             "background": "sports_complex"
         }
     ],
+    "simon_agency": [
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Ocho atletas, ocho horarios, cada tres meses. Los recito dormido. Y mal, por cierto.)",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "¡Buenos días! Quisiera encontrar trabajo para uno de mis atletas.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "¿Otra vez? Es la quinta vez d'esta semana.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "¿¡Simón!? ¿Trabajas en la agencia de empleo?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Vine a arreglar la puerta. Andaban buscando a alguien.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Dime... ¿no tendrías una solución para los que encadenan un trabajillo tras otro? Se me van todas las tardes en eso.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Déjame sus fichas. Les busco el trabajo mejor pagao, los mando a la cama cuando den cabezadas, y al médico cuando tosan.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "¿Harías eso? ¿Por cada uno de ellos?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Tú solo tienes que darle a un botón, en su horario. Y si quieres a uno pa una competición, te lo llevas. Luego lo pongo otra vez a trabajar.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "¿Una agencia que se ocupa de todo? ¡Inscríbame ahora mismo!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "¿Y usté qué sabe hacer?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Eh... ¿presidir? ¿Un poco? ¿Por las mañanas?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Pongo «descanso».",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Ocho fichas menos en mi mesa. Y una novena, a nombre de Héctor, que Simón nunca consiguió colocar.)",
+            "background": "job_room"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

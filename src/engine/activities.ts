@@ -221,9 +221,10 @@ export class JobActivity extends Activity {
   }
 
   canBePerformed(athlete: Athlete): boolean {
-    if (!super.canBePerformed(athlete)) {
-      return false;
-    }
+    return super.canBePerformed(athlete) && this.hasRequiredSkill(athlete);
+  }
+
+  hasRequiredSkill(athlete: Athlete): boolean {
     return this.stat === null || this.condition === null ||
       athlete.stats[this.stat].points >= this.condition;
   }

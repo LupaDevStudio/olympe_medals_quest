@@ -1105,6 +1105,10 @@
         "endless": {
             "title": "Endless mode",
             "text": "The story is over, but the FIGHT goes on! You can play for as long as you like. Your rivals will be stronger at each new edition.\n\nYou can also start a new game with a heritage of your choice."
+        },
+        "agency": {
+            "title": "Oboulo Agency",
+            "text": "From their schedule, entrust an athlete to the agency: they will do the best-paid job on their own, sponsors included, and rest or get treated when it pays off.\n\nYou can still enter them in the competitions and the FIGHT. The agency's Settings button, in the facilities, sets the fatigue not to exceed."
         }
     },
     "popup": {
@@ -1859,7 +1863,8 @@
         "sponsors_number": "You can sign two contracts at a time, no more. Choose with taste.",
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
-        "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."
+        "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy.",
+        "agency_button": "You leave me your athlete with this button. I'll handle work, rest and care."
     },
     "accessibility": {
         "back": "Back",
@@ -1891,5 +1896,26 @@
         "no_sport": "None of your athletes practises a sport with competitions.",
         "empty_title": "No registration",
         "empty_text": "No athlete is entered in the competitions, and they only take place once a year.\n\nContinue anyway?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Entrust to the agency"
+        },
+        "stop": "Take back control",
+        "filters": {
+            "all": "All",
+            "manual": "To plan",
+            "agency": "Agency"
+        },
+        "settings": "Settings",
+        "max_fatigue": "Maximum fatigue",
+        "settings_text": {
+            "agency": "The agency chooses the most profitable jobs, rest and care on its own, without ever exceeding this fatigue. A tired athlete falls ill more often."
+        },
+        "income": "Income",
+        "expenses": "Activities and care",
+        "salaries": "Salaries",
+        "total": "Balance of the quarter",
+        "past": "(Previous quarter|Previous @ quarters)"
     }
 }

@@ -11,6 +11,8 @@ export const COUNTRY_ENEMY = 'hesperia';
 
 /** Fatigue from which the athletes look tired on their portrait. */
 export const MIN_FATIGUE_TIRED = 0.7;
+/** Default fatigue above which the athletes of the buildings have to rest. */
+export const DEFAULT_MAX_FATIGUE = 0.5;
 /** Probability to be injured, as displayed, from which the user is warned. */
 export const MIN_PROBABILITY_INJURY_WARNING = 0.15;
 

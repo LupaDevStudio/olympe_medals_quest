@@ -57,7 +57,7 @@ export function getNextPlanning(game: Game, athlete: Athlete): string[] {
  * The other activities, such as the interviews, have been chosen by the user.
  */
 export function updateTreatment(game: Game, athlete: Athlete): void {
-  const canChange = athlete.currentPlanning.every(
+  const canChange = athlete.automation === null && athlete.currentPlanning.every(
     id => id === 'vacation' || ACTIVITIES[id].healedHealthType !== null);
   if (athlete.isHurt && canChange) {
     const treatment = getBestTreatment(game, athlete);
