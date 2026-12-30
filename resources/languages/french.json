@@ -142,7 +142,8 @@
         "todo_money": "Budget dans le rouge",
         "todo_money_help": "Les dépenses prévues dépassent vos moyens",
         "choose_sport": "Choisir un sport",
-        "season_inscriptions": "Inscrire aux compétitions"
+        "season_inscriptions": "Inscrire aux compétitions",
+        "distribution": "Répartition"
     },
     "sports_complex": {
         "honest_secret_room": "La pièce secrète de Narcisse, revue par Phil : de jolies lettres, des compliments et des pizzas fraîches. Aucun scandale possible.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Académie Sentrène",
             "text": "Depuis son emploi du temps, envoyez un athlète à l'académie et choisissez un sport : il s'entraîne tout seul dans ce sport et ses compétences, se repose et se soigne.\n\nIl ne participe pas aux compétitions d'été, mais vous pouvez l'inscrire au FIGHT. Il revient quand plus aucun entraînement ne le fait progresser. Le bouton Réglages de l'académie, dans les locaux, fixe le mode et le budget."
+        },
+        "distribution": {
+            "title": "Répartition des sports",
+            "text": "Dans le menu Équipe, l'onglet Répartition montre tous vos sports, avec le rang de votre meilleur athlète et le nombre d'athlètes qui le pratiquent. Les sports en rouge n'ont personne.\n\nTouchez un sport pour voir ses athlètes, ou les candidats au recrutement si personne ne le pratique."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter.",
         "agency_button": "Tu m'confies ton athlète avec c'bouton. J'm'occupe du boulot, du repos et des soins.",
-        "center_button": "Ce bouton envoie ton athlète à l'académie : il s'y entraîne tout seul ! Mais il rate mes compétitions d'été. Je ne pleure pas, c'est la poussière."
+        "center_button": "Ce bouton envoie ton athlète à l'académie : il s'y entraîne tout seul ! Mais il rate mes compétitions d'été. Je ne pleure pas, c'est la poussière.",
+        "distribution_tile": "Voici mon tableau. Touche un sport pour retrouver ses athlètes. Et commence donc par le rouge, il me fait mal aux yeux."
     },
     "accessibility": {
         "back": "Retour",
@@ -1999,5 +2005,12 @@
             "mole": "Grain de beauté",
             "scar": "Cicatrice"
         }
+    },
+    "distribution": {
+        "title": "@ / € sports pratiqués",
+        "nobody": "Personne",
+        "candidates": "@ candidat(s)",
+        "athletes": "@ athlète(s)",
+        "nobody_text": "Personne ne pratique ce sport dans l'équipe, ni parmi les candidats au recrutement.\n\nUn de vos athlètes peut l'apprendre depuis son emploi du temps, dans la catégorie Autres."
     }
 }

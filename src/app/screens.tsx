@@ -7,6 +7,7 @@ import { CreditsScreen } from '../screens/CreditsScreen';
 import { CustomAthletesScreen } from '../screens/custom/CustomAthletesScreen';
 import { CustomEditorScreen } from '../screens/custom/CustomEditorScreen';
 import { DialogScreen } from '../screens/dialog/DialogScreen';
+import { DistributionScreen } from '../screens/DistributionScreen';
 import { EventScreen } from '../screens/fight/EventScreen';
 import { InscriptionsScreen } from '../screens/fight/InscriptionsScreen';
 import { ResultsScreen } from '../screens/fight/ResultsScreen';
@@ -40,6 +41,7 @@ const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
   dialog: DialogScreen,
   team: TeamScreen,
   recruit: RecruitScreen,
+  distribution: DistributionScreen,
   athlete: AthleteScreen,
   planification: PlanificationScreen,
   schedule: ScheduleScreen,

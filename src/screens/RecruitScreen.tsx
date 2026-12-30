@@ -2,7 +2,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { ROUTER } from '../app/router';
+import { ROUTER, ScreensParams } from '../app/router';
 import { useRememberedState, useToggledIds } from '../app/screenMemory';
 import { SESSION, useGame } from '../app/session';
 import { AthletePortrait } from '../components/AthletePortrait';
@@ -152,7 +152,7 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
 
 /* Screen */
 
-export function RecruitScreen() {
+export function RecruitScreen({ sportId: shortcutSport }: ScreensParams['recruit']) {
   const unit = useUnit();
   const game = useGame();
   const texts = TEXT.data.recruit;
@@ -162,7 +162,10 @@ export function RecruitScreen() {
     .map(([id, name]) => ({ id: id as AthletesOrder, name }));
   // The skill used to sort the athletes is displayed on their cards
   const statId = STATS.find(id => id === order);
-  const [chosenSport, setSport] = useRememberedState('recruit_sport', '');
+  const [rememberedSport, setRememberedSport] = useRememberedState('recruit_sport', '');
+  const chosenSport = shortcutSport ?? rememberedSport;
+  const setSport = (id: string) => shortcutSport === undefined
+    ? setRememberedSport(id) : ROUTER.updateParams({ sportId: id });
   const [isUnfolded, toggle] = useToggledIds('recruit_unfolded');
   const sports = getSportsOfAthletes(candidates);
   const canSort = candidates.length >= MIN_RECRUITS_TO_SORT;

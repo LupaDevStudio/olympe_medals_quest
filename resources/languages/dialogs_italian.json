@@ -1688,6 +1688,81 @@
             "background": "job_room"
         }
     ],
+    "narcisse_distribution": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Fammi i complimenti, Phil. La nostra isola possiede ormai una gran bella collezione di sport riconosciuti dal FIGHT.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Complimenti, Narciso!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Grazie, che spontaneità. Una domanda, per semplice curiosità: chi li pratica?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Be'... degli atleti.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Quali? E per quali sport? Per ottenerne alcuni ho cenato tre anni con il comitato, Phil. Tre anni di soufflé al sedano.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Conosco ogni atleta come le mie tasche. Ma se si parte dagli sport, sono perso.)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Proprio quello che temevo. Ho quindi fatto preparare un tabellone di ripartizione: tutti i nostri sport, con il nostro miglior atleta per ognuno. E in rosso, quelli di cui non si occupa nessuno.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Oh, che bel tabellone! Perché c'è così tanto rosso?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "È esattamente la domanda che ponevo io, Ettore.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Lo appendo accanto alla lista della squadra. Mi basterà toccare uno sport per ritrovare i suoi atleti, o dei candidati da ingaggiare.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "E se ridipingessimo il rosso di verde? Si farebbe prima!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Il rosso è rimasto. Ettore si è tenuto il pennello, non si sa mai.)",
+            "background": "office"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

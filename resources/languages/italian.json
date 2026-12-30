@@ -142,7 +142,8 @@
         "todo_money": "Budget in rosso",
         "todo_money_help": "Le spese previste superano i tuoi mezzi",
         "choose_sport": "Scegli uno sport",
-        "season_inscriptions": "Iscrivi alle gare"
+        "season_inscriptions": "Iscrivi alle gare",
+        "distribution": "Ripartizione"
     },
     "sports_complex": {
         "honest_secret_room": "La stanza segreta di Narciso, rivista da Phil: belle lettere, complimenti e pizze fresche. Nessuno scandalo possibile.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Accademia Dassolo",
             "text": "Dal suo programma, manda un atleta all'accademia e scegli uno sport: si allena da solo in questo sport e nelle sue abilità, riposa e si cura.\n\nNon partecipa alle gare estive, ma puoi iscriverlo al FIGHT. Torna quando nessun allenamento lo fa più progredire. Il pulsante Impostazioni dell'accademia, nelle strutture, fissa la modalità e il budget."
+        },
+        "distribution": {
+            "title": "Ripartizione degli sport",
+            "text": "Nel menu Squadra, la scheda Ripartizione mostra tutti i tuoi sport, con il rango del tuo miglior atleta e il numero di atleti che li praticano. Gli sport in rosso non hanno nessuno.\n\nTocca uno sport per vedere i suoi atleti, o i candidati se nessuno lo pratica."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "Ecco Elysia News! Ogni sala sblocca nuove attività o aiuta tutta la squadra.",
         "sports_complex_extension": "E ampliando il complesso avrà più posti per i suoi atleti e nuove sale da comprare.",
         "agency_button": "Con 'sto bottone mi affidi l'atleta. Penso io a lavoro, riposo e cure.",
-        "center_button": "Questo pulsante manda il tuo atleta all'accademia: lì si allena da solo! Ma si perde le mie gare estive. Non sto piangendo, è la polvere."
+        "center_button": "Questo pulsante manda il tuo atleta all'accademia: lì si allena da solo! Ma si perde le mie gare estive. Non sto piangendo, è la polvere.",
+        "distribution_tile": "Ecco il mio tabellone. Tocca uno sport per ritrovare i suoi atleti. E comincia pure dal rosso, mi ferisce gli occhi."
     },
     "accessibility": {
         "back": "Indietro",
@@ -1999,5 +2005,12 @@
             "mole": "Neo",
             "scar": "Cicatrice"
         }
+    },
+    "distribution": {
+        "title": "@ / € sport praticati",
+        "nobody": "Nessuno",
+        "candidates": "@ (candidato|candidati)",
+        "athletes": "@ (atleta|atleti)",
+        "nobody_text": "Nessuno pratica questo sport in squadra, né tra i candidati.\n\nUno dei tuoi atleti può impararlo dal suo programma, nella categoria «Altro»."
     }
 }

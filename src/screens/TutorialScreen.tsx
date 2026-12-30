@@ -31,7 +31,8 @@ const CATEGORIES: { id: Category; icon: string; tutorials: string[] }[] = [
   },
   {
     id: 'sports', icon: 'sports_menu',
-    tutorials: ['learn_sport', 'research', 'transfer', 'transfer_steps', 'official_sports'],
+    tutorials: ['learn_sport', 'research', 'transfer', 'transfer_steps', 'official_sports',
+      'distribution'],
   },
   { id: 'fight', icon: 'medals', tutorials: ['event', 'competitions', 'scouting', 'endless'] },
   {

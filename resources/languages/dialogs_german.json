@@ -1688,6 +1688,81 @@
             "background": "job_room"
         }
     ],
+    "narcisse_distribution": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Gratuliere mir, Phil. Unsere Insel besitzt nun eine recht hübsche Sammlung von Sportarten, die der FIGHT anerkennt.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Herzlichen Glückwunsch, Narziss!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Danke, wie spontan. Eine Frage, aus reiner Neugier: Wer übt sie aus?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Nun ja ... Athleten.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Welche? Und in welchen Sportarten? Für manche davon habe ich drei Jahre lang mit dem Komitee zu Abend gegessen, Phil. Drei Jahre Sellerie-Soufflé.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Ich kenne jeden Athleten in- und auswendig. Aber wenn man bei den Sportarten anfängt, bin ich verloren.)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Genau das habe ich befürchtet. Ich habe also eine Tafel mit der Verteilung anfertigen lassen: alle unsere Sportarten, mit unserem besten Athleten für jede. Und in Rot die, um die sich niemand kümmert.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Oh, eine hübsche Tafel! Warum ist da so viel Rot?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Genau das war meine Frage, Hektor.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Ich hänge sie neben die Liste des Teams. Ich muss nur eine Sportart antippen, um ihre Athleten zu finden, oder Kandidaten zum Anwerben.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Und wenn wir das Rot grün überstreichen? Das ginge schneller!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Das Rot ist geblieben. Hektor hat den Pinsel behalten, für alle Fälle.)",
+            "background": "office"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

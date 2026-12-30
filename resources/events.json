@@ -290,6 +290,28 @@
                 ]
             }
         },
+        "narcisse_distribution": {
+            "year": 5,
+            "trimester": 3,
+            "order": 3,
+            "conditions": {
+                "min_number_sports": 5,
+                "unlocked_menus": [
+                    "recruit"
+                ],
+                "unlocked_characters": [
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "unlocked_menus": [
+                    "distribution"
+                ],
+                "tutorials": [
+                    "distribution"
+                ]
+            }
+        },
         "hector_transfer": {
             "year": 5,
             "trimester": 2,

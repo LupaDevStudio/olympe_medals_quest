@@ -142,7 +142,8 @@
         "todo_money": "Budget in the red",
         "todo_money_help": "The planned expenses exceed your means",
         "choose_sport": "Choose a sport",
-        "season_inscriptions": "Enter the competitions"
+        "season_inscriptions": "Enter the competitions",
+        "distribution": "Distribution"
     },
     "sports_complex": {
         "honest_secret_room": "Narcisse's secret room, reviewed by Phil: lovely letters, compliments and fresh pizzas. No scandal possible.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Onitzone Academy",
             "text": "From their schedule, send an athlete to the academy and choose a sport: they train on their own in this sport and its skills, rest and get treated.\n\nThey do not take part in the summer competitions, but you can enter them in the FIGHT. They come back when no training makes them progress anymore. The academy's Settings button, in the facilities, sets the mode and the budget."
+        },
+        "distribution": {
+            "title": "Distribution of the sports",
+            "text": "In the Team menu, the Distribution tab shows all your sports, with the rank of your best athlete and the number of athletes who practise them. The sports in red have nobody.\n\nTouch a sport to see its athletes, or the candidates for recruitment if nobody practises it."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy.",
         "agency_button": "You leave me your athlete with this button. I'll handle work, rest and care.",
-        "center_button": "This button sends your athlete to the academy, to train on their own! But they miss my summer competitions. I'm not crying, it's the dust."
+        "center_button": "This button sends your athlete to the academy, to train on their own! But they miss my summer competitions. I'm not crying, it's the dust.",
+        "distribution_tile": "Here is my board. Touch a sport to find its athletes. And do start with the red, it hurts my eyes."
     },
     "accessibility": {
         "back": "Back",
@@ -1999,5 +2005,12 @@
             "mole": "Beauty spot",
             "scar": "Scar"
         }
+    },
+    "distribution": {
+        "title": "@ / € sports practised",
+        "nobody": "Nobody",
+        "candidates": "@ candidate(s)",
+        "athletes": "@ athlete(s)",
+        "nobody_text": "Nobody practises this sport in the team, nor among the candidates for recruitment.\n\nOne of your athletes can learn it from their schedule, in the Others category."
     }
 }

@@ -1688,6 +1688,81 @@
             "background": "job_room"
         }
     ],
+    "narcisse_distribution": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Congratulate me, Phil. Our island now owns quite a lovely collection of sports recognised by the FIGHT.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Congratulations, Narcisse!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Thank you, how spontaneous. One question, out of mere curiosity: who practises them?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Well... athletes.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Which ones? And for which sports? I dined with the committee for three years to obtain some of them, Phil. Three years of celery soufflé.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(I know every athlete like the back of my hand. But starting from the sports, I'm lost.)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Just as I feared. So I had a distribution board drawn up: all our sports, with our best athlete for each of them. And in red, the ones nobody takes care of.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Oh, a pretty board! Why is there so much red?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "That is precisely the question I was asking, Hector.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "I'll hang it next to the list of the team. I'll only have to touch a sport to find its athletes, or candidates to recruit.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "What if we painted the red in green? It would be quicker!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(We kept the red. Hector kept the brush, just in case.)",
+            "background": "office"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",

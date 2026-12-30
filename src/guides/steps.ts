@@ -21,7 +21,7 @@ const GUIDE_CHARACTERS: Record<string, string> = {
   objectives: 'olympe', sponsors: 'narcisse',
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
-  'game', 'planification', 'schedule', 'team', 'recruit', 'sports_menu', 'sports_complex',
+  'game', 'planification', 'schedule', 'team', 'recruit', 'distribution', 'sports_menu', 'sports_complex',
   'competition_inscriptions', 'season_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
 
 export type GuideStep = {

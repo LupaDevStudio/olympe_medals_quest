@@ -142,6 +142,11 @@ export const EXPLANATIONS: Record<string, Explanation> = {
     character: 'diana',
     steps: [['illness_risk', 'fatigue'], ['illness_cure', 'fatigue']],
   },
+  distribution: {
+    place: 'distribution',
+    character: 'narcisse',
+    steps: [['distribution_tile', 'distribution_tile']],
+  },
   official_sports: {
     place: 'sports_menu',
     character: 'olympe',

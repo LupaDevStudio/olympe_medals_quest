@@ -142,7 +142,8 @@
         "todo_money": "Budget in den roten Zahlen",
         "todo_money_help": "Die geplanten Ausgaben übersteigen deine Mittel",
         "choose_sport": "Sportart wählen",
-        "season_inscriptions": "Zu Wettkämpfen anmelden"
+        "season_inscriptions": "Zu Wettkämpfen anmelden",
+        "distribution": "Verteilung"
     },
     "sports_complex": {
         "honest_secret_room": "Narziss' Geheimzimmer, überarbeitet von Phil: schöne Briefe, Komplimente und frische Pizza. Kein Skandal möglich.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Akademie Vonallain",
             "text": "Schicke einen Athleten über seinen Zeitplan in die Akademie und wähle eine Sportart: Er trainiert von allein diese Sportart und ihre Fähigkeiten, erholt und kuriert sich.\n\nEr nimmt nicht an den Wettkämpfen im Sommer teil, aber du kannst ihn zum FIGHT anmelden. Er kommt zurück, sobald ihn kein Training mehr weiterbringt. Die Einstellungen der Akademie, im Menü Gebäude, legen den Modus und das Budget fest."
+        },
+        "distribution": {
+            "title": "Verteilung der Sportarten",
+            "text": "Im Menü Team zeigt der Reiter Verteilung alle deine Sportarten, mit dem Rang deines besten Athleten und der Anzahl der Athleten, die sie ausüben. Bei den roten Sportarten fehlt jemand.\n\nTippe auf eine Sportart, um ihre Athleten zu sehen, oder die Kandidaten, wenn sie niemand ausübt."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "Das ist Elysia News! Jeder Raum schaltet neue Aktivitäten frei oder hilft dem ganzen Team.",
         "sports_complex_extension": "Und wenn Sie den Komplex ausbauen, haben Sie mehr Plätze für Ihre Athleten und neue Räume zu kaufen.",
         "agency_button": "Mit dem Knopf gibst du mir deinen Athleten. Ich kümmer' mich um Arbeit, Erholung und Pflege.",
-        "center_button": "Dieser Knopf schickt deinen Athleten in die Akademie: Dort trainiert er von allein! Aber er verpasst meine Wettkämpfe im Sommer. Ich weine nicht, das ist der Staub."
+        "center_button": "Dieser Knopf schickt deinen Athleten in die Akademie: Dort trainiert er von allein! Aber er verpasst meine Wettkämpfe im Sommer. Ich weine nicht, das ist der Staub.",
+        "distribution_tile": "Hier ist meine Tafel. Tippe auf eine Sportart, um ihre Athleten zu finden. Und fang mit dem Rot an, es tut mir in den Augen weh."
     },
     "accessibility": {
         "back": "Zurück",
@@ -1999,5 +2005,12 @@
             "mole": "Muttermal",
             "scar": "Narbe"
         }
+    },
+    "distribution": {
+        "title": "@ / € Sportarten besetzt",
+        "nobody": "Niemand",
+        "candidates": "@ (Kandidat|Kandidaten)",
+        "athletes": "@ (Athlet|Athleten)",
+        "nobody_text": "Niemand übt diese Sportart im Team aus, und auch keiner der Kandidaten.\n\nEiner deiner Athleten kann sie über seinen Zeitplan lernen, in der Kategorie „Sonstiges“."
     }
 }

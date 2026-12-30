@@ -142,7 +142,8 @@
         "todo_money": "Presupuesto en números rojos",
         "todo_money_help": "Los gastos previstos superan tus medios",
         "choose_sport": "Elegir un deporte",
-        "season_inscriptions": "Inscribir en competiciones"
+        "season_inscriptions": "Inscribir en competiciones",
+        "distribution": "Reparto"
     },
     "sports_complex": {
         "honest_secret_room": "El cuarto secreto de Narciso, revisado por Phil: bonitas cartas, cumplidos y pizzas recién hechas. Ningún escándalo posible.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Academia Asudhar",
             "text": "Desde su horario, envía un atleta a la academia y elige un deporte: entrena por su cuenta ese deporte y sus habilidades, descansa y se trata.\n\nNo participa en las competiciones de verano, pero puedes inscribirlo en el FIGHT. Vuelve cuando ningún entrenamiento le hace progresar. El botón Ajustes de la academia, en los locales, fija el modo y el presupuesto."
+        },
+        "distribution": {
+            "title": "Reparto de los deportes",
+            "text": "En el menú Equipo, la pestaña Reparto muestra todos tus deportes, con el rango de tu mejor atleta y el número de atletas que los practican. Los deportes en rojo no tienen a nadie.\n\nToca un deporte para ver a sus atletas, o a los candidatos si nadie lo practica."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "¡Esto es Elysia News! Cada sala desbloquea nuevas actividades o ayuda a todo el equipo.",
         "sports_complex_extension": "Y si amplía el complejo, tendrá más plazas para sus atletas y nuevas salas que comprar.",
         "agency_button": "Con este botón me dejas a tu atleta. Yo m'encargo del trabajo, el descanso y los cuidaos.",
-        "center_button": "Este botón envía a tu atleta a la academia: ¡allí entrena él solo! Pero se pierde mis competiciones de verano. No lloro, es el polvo."
+        "center_button": "Este botón envía a tu atleta a la academia: ¡allí entrena él solo! Pero se pierde mis competiciones de verano. No lloro, es el polvo.",
+        "distribution_tile": "Este es mi tablero. Toca un deporte para encontrar a sus atletas. Y empieza por el rojo, me hace daño a la vista."
     },
     "accessibility": {
         "back": "Volver",
@@ -1999,5 +2005,12 @@
             "mole": "Lunar",
             "scar": "Cicatriz"
         }
+    },
+    "distribution": {
+        "title": "@ / € deportes practicados",
+        "nobody": "Nadie",
+        "candidates": "@ candidato(s)",
+        "athletes": "@ atleta(s)",
+        "nobody_text": "Nadie practica este deporte en el equipo, ni entre los candidatos.\n\nUno de tus atletas puede aprenderlo desde su horario, en la categoría «Otros»."
     }
 }

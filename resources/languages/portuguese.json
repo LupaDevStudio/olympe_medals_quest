@@ -142,7 +142,8 @@
         "todo_money": "Orçamento no vermelho",
         "todo_money_help": "Os gastos previstos superam seus recursos",
         "choose_sport": "Escolher um esporte",
-        "season_inscriptions": "Inscrever nas competições"
+        "season_inscriptions": "Inscrever nas competições",
+        "distribution": "Distribuição"
     },
     "sports_complex": {
         "honest_secret_room": "A sala secreta de Narciso, revista por Phil: cartas bonitas, elogios e pizzas fresquinhas. Nenhum escândalo possível.",
@@ -1122,6 +1123,10 @@
         "center": {
             "title": "Academia Nosuor",
             "text": "Pela agenda dele, mande um atleta para a academia e escolha um esporte: ele treina sozinho esse esporte e suas habilidades, descansa e se trata.\n\nEle não participa das competições de verão, mas você pode inscrevê-lo no FIGHT. Ele volta quando nenhum treino o faz mais progredir. O botão Configurações da academia, nas instalações, define o modo e o orçamento."
+        },
+        "distribution": {
+            "title": "Distribuição dos esportes",
+            "text": "No menu Equipe, a aba Distribuição mostra todos os seus esportes, com a classe do seu melhor atleta e o número de atletas que os praticam. Os esportes em vermelho não têm ninguém.\n\nToque em um esporte para ver os atletas dele, ou os candidatos se ninguém o pratica."
         }
     },
     "popup": {
@@ -1879,7 +1884,8 @@
         "sports_complex_room": "Esta é a Elysia News! Cada sala desbloqueia novas atividades ou ajuda toda a equipe.",
         "sports_complex_extension": "E, ampliando o complexo, o senhor terá mais vagas para seus atletas e novas salas para comprar.",
         "agency_button": "Com esse botão ocê deixa seu atleta comigo. Eu cuido do trabalho, do descanso e do tratamento.",
-        "center_button": "Este botão manda seu atleta para a academia: lá ele treina sozinho! Mas perde minhas competições de verão. Não estou chorando, é a poeira."
+        "center_button": "Este botão manda seu atleta para a academia: lá ele treina sozinho! Mas perde minhas competições de verão. Não estou chorando, é a poeira.",
+        "distribution_tile": "Aqui está meu quadro. Toque em um esporte para achar os atletas dele. E comece pelo vermelho, ele me dói nos olhos."
     },
     "accessibility": {
         "back": "Voltar",
@@ -1999,5 +2005,12 @@
             "mole": "Pinta",
             "scar": "Cicatriz"
         }
+    },
+    "distribution": {
+        "title": "@ / € esportes praticados",
+        "nobody": "Ninguém",
+        "candidates": "@ candidato(s)",
+        "athletes": "@ atleta(s)",
+        "nobody_text": "Ninguém pratica este esporte na equipe, nem entre os candidatos.\n\nUm dos seus atletas pode aprendê-lo pela agenda dele, na categoria \"Outros\"."
     }
 }

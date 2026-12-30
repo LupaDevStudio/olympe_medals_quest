@@ -30,7 +30,7 @@ import {
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, LINES, RADIUS, SIZES, useUnit } from '../theme';
 
-export const TEAM_TABS: TabId[] = ['team', 'recruit'];
+export const TEAM_TABS: TabId[] = ['team', 'recruit', 'distribution'];
 const NUMBER_COLUMNS = 3;
 const GAP = 10;
 /** Filter on the state of the athletes. */

@@ -1688,6 +1688,81 @@
             "background": "job_room"
         }
     ],
+    "narcisse_distribution": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Dê-me os parabéns, Phil. Nossa ilha possui agora uma bela coleção de esportes reconhecidos pelo FIGHT.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Parabéns, Narciso!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Obrigado, que espontâneo. Uma pergunta, por simples curiosidade: quem os pratica?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Bom... atletas.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Quais? E em quais esportes? Jantei três anos com o comitê para conseguir alguns deles, Phil. Três anos de suflê de aipo.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Conheço cada atleta como a palma da minha mão. Mas, se começar pelos esportes, eu me perco.)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Era o que eu temia. Por isso mandei fazer um quadro de distribuição: todos os nossos esportes, com o nosso melhor atleta em cada um. E, em vermelho, aqueles de que ninguém cuida.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Ah, que quadro bonito! Por que tem tanto vermelho?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "É precisamente a pergunta que eu fazia, Heitor.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Vou pendurá-lo ao lado da lista da equipe. Basta tocar em um esporte para achar os atletas dele, ou candidatos para contratar.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "E se a gente pintasse o vermelho de verde? Seria mais rápido!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(O vermelho ficou. Heitor ficou com o pincel, por via das dúvidas.)",
+            "background": "office"
+        }
+    ],
     "ariane_interviews": [
         {
             "character": "ariane",
