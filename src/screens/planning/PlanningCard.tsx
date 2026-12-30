@@ -15,7 +15,7 @@ import { FatigueBar } from '../../components/Progress';
 import { Row } from '../../components/Row';
 import type { Athlete } from '../../engine/athlete';
 import { formatPercentage, getActivityText } from '../../engine/labels';
-import { getTrainingProblem } from '../../engine/trainings';
+import { getActivityProblem } from '../../engine/activityProblems';
 import type { GuideTargetId } from '../../guides/targets';
 import { TEXT } from '../../i18n/text';
 import { COLORS, FONT_SIZES, SIZES, useUnit } from '../../theme';
@@ -109,8 +109,9 @@ export function PlanningCard({ athlete, width, isFolded, onFold, guideId }: Prop
                 </Label>
                 <Pill
                   text={getActivityText(athlete.currentPlanning[index])} height={rowHeight}
-                  color={getTrainingProblem(athlete, athlete.currentPlanning[index], index) === null
-                    ? undefined : COLORS.expense}
+                  color={getActivityProblem(
+                    game, athlete, athlete.currentPlanning[index], index,
+                  ) === null ? undefined : COLORS.expense}
                   width={planningWidth - MONTH_WIDTH * unit}
                 />
               </Row>

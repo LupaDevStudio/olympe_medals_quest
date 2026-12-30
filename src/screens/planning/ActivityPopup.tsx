@@ -16,7 +16,7 @@ import {
 } from '../../engine/labels';
 import { range } from '../../engine/math';
 import { suggestActivity } from '../../engine/suggestions';
-import { getUselessSkills } from '../../engine/trainings';
+import { getUselessSkills, isRestLost } from '../../engine/activityProblems';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
 import { TEXT } from '../../i18n/text';
@@ -211,6 +211,9 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
                   .replace('[RANK]', limitRank).replace('[CURRENT_RANK]', rank)}
               </Label>
             ))}
+            {isRestLost(game, athlete, activityId, position) && (
+              <Label font="title" color={COLORS.expense}>{schedule.rest_lost}</Label>
+            )}
             <Label>{effects}</Label>
             <Label size={FONT_SIZES.small} color={COLORS.grayText}>
               {getActivityText(activityId, 'description')}

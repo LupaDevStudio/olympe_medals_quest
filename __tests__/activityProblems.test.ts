@@ -1,10 +1,12 @@
-/** Trainings which do not suit the rank of the athletes. */
+/** Activities which are almost useless for the athletes. */
 import { ACTIVITIES, SportsActivity, StatsActivity } from '../src/engine/activities';
 import { Game } from '../src/engine/game';
 import { addFirstAthlete } from '../src/engine/generation';
 import { MAX_XP, RANKS_TRAININGS } from '../src/engine/constants';
 import { getRankLimits } from '../src/engine/skills';
-import { getTrainingProblem, getUselessSkills } from '../src/engine/trainings';
+import {
+  getActivityProblem, getTrainingProblem, getUselessSkills, isRestLost,
+} from '../src/engine/activityProblems';
 import { getPlanningsWarnings } from '../src/engine/warnings';
 import { SPORTS_IDS } from '../src/engine/data';
 
@@ -77,4 +79,39 @@ test('the user is warned once before the validation', () => {
   const warnings = getPlanningsWarnings(game).filter(text => text.includes(athlete.fullName));
   expect(warnings).toHaveLength(1);
   expect(warnings[0]).toContain('F');
+});
+
+describe('rest', () => {
+  const createTiredAthlete = (fatigue: number, injuryRisk = 0) => {
+    const { game, athlete } = createAthlete(0);
+    game.unlockedModes = ['fatigue', 'injury'];
+    athlete.fatigue = fatigue;
+    athlete.injuryRisk = injuryRisk;
+    athlete.currentPlanning = Array(3).fill('massage');
+    return { game, athlete };
+  };
+
+  test('it is useless if the athlete is hardly tired', () => {
+    const { game, athlete } = createTiredAthlete(0.1);
+    expect(getActivityProblem(game, athlete, 'massage', 0)).toBe('low_fatigue');
+    expect(getPlanningsWarnings(game).filter(text => text.includes(athlete.fullName)))
+      .toHaveLength(1);
+  });
+
+  test('a small part can be lost', () => {
+    const { game, athlete } = createTiredAthlete(0.2);
+    expect(isRestLost(game, athlete, 'massage', 0)).toBe(true);
+    expect(getActivityProblem(game, athlete, 'massage', 0)).toBeNull();
+    // The first massage is enough
+    expect(getActivityProblem(game, athlete, 'massage', 1)).toBe('low_fatigue');
+  });
+
+  test('it is still useful to avoid an injury, or for the absent athletes', () => {
+    const { game, athlete } = createTiredAthlete(0, 0.2);
+    expect(getActivityProblem(game, athlete, 'massage', 0)).toBeNull();
+    athlete.injuryRisk = 0;
+    expect(getActivityProblem(game, athlete, 'vacation', 0)).toBe('low_fatigue');
+    athlete.makeUnavailable('injury_1', 2);
+    expect(getActivityProblem(game, athlete, 'vacation', 0)).toBeNull();
+  });
 });

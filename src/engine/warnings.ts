@@ -1,20 +1,20 @@
 /** Problems displayed before the validation of the plannings. */
 import { TEXT } from '../i18n/text';
+import { getActivityProblem, getTrainingProblem } from './activityProblems';
 import type { Athlete } from './athlete';
 import { MIN_FATIGUE_TIRED } from './constants';
 import type { Game } from './game';
 import { getContractsWarnings } from './goals';
 import { formatPercentage, getActivityText } from './labels';
-import { getTrainingProblem } from './trainings';
 
-/** Useless trainings of an athlete, each of them being mentioned once. */
-function getTrainingsWarnings(athlete: Athlete): string[] {
+/** Useless activities of an athlete, each of them being mentioned once. */
+function getActivitiesWarnings(game: Game, athlete: Athlete): string[] {
   const warnings = athlete.currentPlanning.flatMap((activityId, position) => {
-    const training = getTrainingProblem(athlete, activityId, position);
-    return training === null ? [] : [
-      TEXT.data.planification[`warning_${training.problem}`].replace('[NAME]', athlete.fullName)
-        .replace('[TRAINING]', getActivityText(activityId))
-        .replace('[RANK]', training.limitRank)];
+    const problem = getActivityProblem(game, athlete, activityId, position);
+    return problem === null ? [] : [
+      TEXT.data.planification[`warning_${problem}`].replace('[NAME]', athlete.fullName)
+        .replace('[ACTIVITY]', getActivityText(activityId))
+        .replace('[RANK]', getTrainingProblem(athlete, activityId, position)?.limitRank ?? '')];
   });
   return [...new Set(warnings)];
 }
@@ -49,7 +49,7 @@ export function getPlanningsWarnings(game: Game): string[] {
   }
   warnings.push(...getContractsWarnings(game, finalMoney));
   for (const athlete of game.team.filter(({ isHurt }) => !isHurt)) {
-    warnings.push(...getTrainingsWarnings(athlete));
+    warnings.push(...getActivitiesWarnings(game, athlete));
     const { injury_risk: injuryRisk, fatigue } = athlete.getStateAfterPlanning();
     if (game.unlockedModes.includes('injury') && athlete.isInjuryLikely(injuryRisk, fatigue)) {
       warnings.push(texts.warning_injury.replace('@', athlete.fullName)

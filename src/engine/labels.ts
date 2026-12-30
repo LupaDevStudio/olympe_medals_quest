@@ -12,9 +12,6 @@ import { clamp, round } from './math';
 import type { Reward, SportCategory } from './types';
 import { TEXT } from '../i18n/text';
 
-/** Part of the reduction of the fatigue which is useless, from which the user is warned. */
-const MIN_REST_LOST = 0.005;
-
 type TextMode = 'name' | 'description';
 
 /* Athletes */
@@ -293,11 +290,6 @@ export function getActivityEffectsText(
   if (activity.healedHealthType !== null) {
     effects.push(
       activity.healedHealthType === 'injury' ? schedule.healing_injury : schedule.healing);
-  } else if (isKnown('fatigue') &&
-      state.fatigue + activity.getGainFatigue(athlete) < -MIN_REST_LOST) {
-    // The fatigue can not be negative, so a better rest is sometimes useless. The rest is not the
-    // purpose of the treatments
-    effects.push(schedule.rest_lost);
   }
   if (effects.length === 0) {
     return '';

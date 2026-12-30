@@ -1,8 +1,14 @@
-/** Trainings which do not suit the rank of the athletes, and thus have no effect on their skills. */
-import { ACTIVITIES, computeState, SportsActivity, StatsActivity } from './activities';
+/** Activities which are almost useless: trainings of another rank, and rest without any fatigue. */
+import { ACTIVITIES, Activity, computeState, SportsActivity, StatsActivity } from './activities';
 import type { Athlete } from './athlete';
 import { MAX_XP, RANKS_TRAININGS } from './constants';
+import type { Game } from './game';
 import { getRank, getRankLimits } from './skills';
+
+/** Part of the rest which is lost, from which the user is told about it. */
+const MIN_REST_LOST = 0.005;
+/** Part of the rest which has to be useful. */
+const MIN_RATIO_REST = 0.5;
 
 export type UselessSkill = {
   /** Skill or sport which is trained in vain. */
@@ -60,3 +66,47 @@ export function getTrainingProblem(
   const activity = ACTIVITIES[activityId] as SportsActivity | StatsActivity;
   return skills.length === getTrainedSkills(activity).length ? skills[0] : null;
 }
+
+/* Rest */
+
+/** State of the athlete just before an activity of the planning. */
+const getStateBefore = (athlete: Athlete, activity: Activity, position: number) =>
+  computeState(athlete, activity.allTrimester ? 0 : position);
+
+/** Whether a part of the rest is lost, because the fatigue can not be negative. */
+export function isRestLost(
+  game: Game, athlete: Athlete, activityId: string, position: number,
+): boolean {
+  const activity = ACTIVITIES[activityId];
+  // The rest is not the purpose of the treatments
+  return activity.healedHealthType === null && game.unlockedModes.includes('fatigue') &&
+    getStateBefore(athlete, activity, position).fatigue + activity.getGainFatigue(athlete) <
+      -MIN_REST_LOST;
+}
+
+/** Whether an athlete is not tired enough for an activity, nor likely to be injured. */
+export function isRestUseless(
+  game: Game, athlete: Athlete, activityId: string, position: number,
+): boolean {
+  // The absent athletes do not have any choice
+  if (athlete.isHurt || !isRestLost(game, athlete, activityId, position)) {
+    return false;
+  }
+  const activity = ACTIVITIES[activityId];
+  const { fatigue, injury_risk: injuryRisk } = getStateBefore(athlete, activity, position);
+  const reduction = -activity.getGainInjuryRisk();
+  const isSafer = game.unlockedModes.includes('injury') && reduction > 0 &&
+    injuryRisk >= MIN_RATIO_REST * reduction;
+  return !isSafer && fatigue < -MIN_RATIO_REST * activity.getGainFatigue(athlete);
+}
+
+/* All the activities */
+
+export type ActivityProblem = UselessSkill['problem'] | 'low_fatigue';
+
+/** Main problem of an activity of the planning, `null` if it is useful. */
+export const getActivityProblem = (
+  game: Game, athlete: Athlete, activityId: string, position: number,
+): ActivityProblem | null =>
+  getTrainingProblem(athlete, activityId, position)?.problem ??
+    (isRestUseless(game, athlete, activityId, position) ? 'low_fatigue' : null);

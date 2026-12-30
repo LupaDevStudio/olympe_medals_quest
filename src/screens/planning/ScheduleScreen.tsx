@@ -23,7 +23,7 @@ import { modulo, sum } from '../../engine/math';
 import {
   areTemplatesFull, canSaveTemplate, getDefaultPlanning, MAX_PLANNING_TEMPLATES, saveTemplate,
 } from '../../engine/plannings';
-import { getTrainingProblem } from '../../engine/trainings';
+import { getActivityProblem } from '../../engine/activityProblems';
 import { TEXT } from '../../i18n/text';
 import { openMessage, openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
@@ -106,17 +106,18 @@ function StateRow({ athlete, width }: { athlete: Athlete; width: number }) {
 
 type ActivityPillProps = { athlete: Athlete; position: number; width: number; height: number };
 
-/** Activity of a month, with a warning if it is a training without any effect. */
+/** Activity of a month, with a warning if it is almost useless. */
 function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
+  const game = useGame();
   const activityId = athlete.currentPlanning[position];
   const text = getActivityText(activityId);
-  const training = getTrainingProblem(athlete, activityId, position);
-  if (training === null) {
+  const problem = getActivityProblem(game, athlete, activityId, position);
+  if (problem === null) {
     return <Pill text={text} width={width} height={height} />;
   }
   return (
     <Pill
-      text={`${text}\n${TEXT.data.schedule[training.problem]}`} color={COLORS.expense} maxLines={3}
+      text={`${text}\n${TEXT.data.schedule[problem]}`} color={COLORS.expense} maxLines={3}
       width={width} height={height}
     />
   );
