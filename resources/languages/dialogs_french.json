@@ -2308,6 +2308,142 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_ferry": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Phil ! Pour le prochain FIGHT, j'emmène TOUTE l'équipe ! C'est acté !",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Toute l'équipe ? Dans « Le Majestueux » ? Olympe, il a quatre places.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "J'ai tout prévu ! Nous ferons des allers-retours !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Neuf heures de traversée. À l'aller. Le temps d'amener les derniers, les premiers auront l'âge de la retraite.)",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'peux accrocher des planches derrière, aussi.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "... Avec des gens dessus ?",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ben ouais.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Ou alors, nous achetons un vrai bateau. J'ai trouvé un ferry. Deux moteurs, deux cents places, presque neuf.",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "« Presque » ?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Il transportait des chèvres.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Un ferry... Nous n'aurons jamais les moyens. Même les chèvres avaient les moyens, et pas nous.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "J'ai regardé la coque, j'ai soupiré, et je n'ai plus rien dit. Le vendeur a baissé son prix quatre fois.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Marché conclu ! Je le baptise « Le Plus Majestueux » !",
+            "background": "office"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Regarde, grand frère ! Il y a même une infirmerie ! Et le sol est sec !",
+            "background": "ferry"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'ai quand même r'pris l'vase. On sait jamais.",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Et... qui est-ce qui rame ?",
+            "background": "ferry"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Personne. Y'a des moteurs.",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "Alors, cette fois... je vais pouvoir m'asseoir ?",
+            "background": "ferry"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Deux cents sièges, Hector ! Choisis le tien !",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Madame la Présidente ? Il y a une chèvre à ma place.",
+            "background": "ferry"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Vendu en l'état. C'était écrit en tout petit.",
+            "background": "ferry"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Deux cents places, et Hector va encore faire la traversée debout.)",
+            "background": "ferry"
+        }
+    ],
     "hector_hesperia": [
         {
             "character": "hector",

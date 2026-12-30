@@ -2308,6 +2308,142 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_ferry": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Phil! For the next FIGHT, I'm taking the WHOLE team! It's settled!",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "The whole team? In \"The Majestic\"? Olympe, it only has four seats.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "I've thought of everything! We'll go back and forth!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Nine hours at sea. One way. By the time the last ones arrive, the first ones will be old enough to retire.)",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Could hook some planks on the back, too.",
+            "background": "office"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "... With people on them?",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Well, yeah.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Or we could buy a real boat. I've found a ferry. Two engines, two hundred seats, almost new.",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "\"Almost\"?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "It used to carry goats.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "A ferry... We'll never be able to afford it. Even the goats could afford it, and we can't.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "I looked at the hull, I sighed, and I said nothing more. The seller lowered his price four times.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "It's a deal! I name it \"The Even More Majestic\"!",
+            "background": "office"
+        },
+        {
+            "character": "diana",
+            "expression": "happy",
+            "text": "Look, big brother! There's even an infirmary! And the floor is dry!",
+            "background": "ferry"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Brought the vase along anyway. You never know.",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "And... who's rowing?",
+            "background": "ferry"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nobody. It's got engines.",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "So, this time... I'll be able to sit down?",
+            "background": "ferry"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Two hundred seats, Hector! Choose yours!",
+            "background": "ferry"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Madam President? There's a goat in my seat.",
+            "background": "ferry"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Sold as is. It was in the small print.",
+            "background": "ferry"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Two hundred seats, and Hector will still be making the crossing standing up.)",
+            "background": "ferry"
+        }
+    ],
     "hector_hesperia": [
         {
             "character": "hector",

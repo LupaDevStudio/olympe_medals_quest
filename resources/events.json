@@ -413,6 +413,22 @@
             },
             "effects": {}
         },
+        "olympe_ferry": {
+            "year": 8,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "max_year": 8,
+                "min_trimesters_before_fight": 1,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse",
+                    "ariane",
+                    "diana"
+                ]
+            },
+            "effects": {}
+        },
         "hector_hesperia": {
             "year": 8,
             "trimester": 3,

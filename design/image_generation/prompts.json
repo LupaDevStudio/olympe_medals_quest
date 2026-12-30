@@ -718,6 +718,10 @@
             "kind": "background",
             "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls."
         },
+        "backgrounds/ferry.jpg": {
+            "kind": "background",
+            "prompt": "The open upper deck of an old second-hand ferry moored in the small harbour of a green island, on a sunny morning. Long rows of faded blue plastic seats, freshly repainted white railings, a big funnel, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, a few colourful small houses and green hills. The centre of the image is open and uncluttered. Nobody on the deck, no animal, a cheerful mood."
+        },
         "backgrounds/fight_harbour.jpg": {
             "kind": "background",
             "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. A gigantic futuristic stadium with white arches and spotlights dominates the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."

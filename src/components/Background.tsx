@@ -14,6 +14,7 @@ const CLOSEST_BACKGROUNDS: Record<string, string> = {
   canteen_birthday: 'canteen',
   canteen_candles: 'canteen',
   pottery_studio: 'job_room',
+  ferry: 'boat',
   gala_dinner: 'conference_room',
   roundabout: 'office',
   elysia_island: 'office',

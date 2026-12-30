@@ -4,6 +4,7 @@ import {
   startFight,
 } from '../../src/engine/fight';
 import { getCompetitionRanking, getCompetitionText } from '../../src/engine/competitions';
+import { EVENTS } from '../../src/engine/data';
 import { solveDilemma } from '../../src/engine/dilemmas';
 import { addImmediateNotifications } from '../../src/engine/events';
 import { Game } from '../../src/engine/game';
@@ -61,8 +62,15 @@ export type Reference = {
   steps: { actions: [string, ...any[]][]; state: object }[];
 };
 
+/**
+ * Scenes added after this game had been played: the user would have taken other decisions, which
+ * can not be guessed.
+ */
+const NEW_SCENES = ['olympe_ferry'];
+
 /** Get the state of the game after each step. */
 export function replay({ seed, difficulty, heritage, steps }: Reference): object[] {
+  NEW_SCENES.forEach(id => { delete EVENTS.story[id]; });
   setRandomSource(createSeededSource(seed));
   USER_DATA.load({});
   let game = new Game({
