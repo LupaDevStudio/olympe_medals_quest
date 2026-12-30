@@ -15,9 +15,16 @@ import { COLORS, LINES, RADIUS, STATS_COLORS, useUnit } from '../theme';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
-/** Size of the badge with the best sport, and position of its center, compared to the portrait. */
+/** Size of the badges of the sports, and position of their centers, compared to the portrait. */
 const BADGE_SIZE = 0.4;
+/** The badges are smaller when there are several ones, to not hide the face. */
+const SMALL_BADGE_SIZE = 0.33;
 const BADGE_POSITION = 0.92;
+/** Horizontal and vertical positions of each badge. */
+const CORNERS = [
+  [BADGE_POSITION, 1 - BADGE_POSITION], [1 - BADGE_POSITION, 1 - BADGE_POSITION],
+  [1 - BADGE_POSITION, BADGE_POSITION], [BADGE_POSITION, BADGE_POSITION]];
+const HURT_ICON_SIZE = 0.3;
 /** With this size, the badge does not hide anything. */
 const IMAGE_RATIO_WITH_BADGE = 0.92;
 const IMAGE_RATIO = 0.9;
@@ -103,7 +110,7 @@ type AthletePortraitProps = {
   athlete: Athlete;
   size: number;
   onPress?: () => void;
-  /** Whether the best sport is displayed on the corner. */
+  /** Whether the best sport, or the ones chosen by the user, are displayed on the corners. */
   hasBadge?: boolean;
   /** Icon displayed when the athlete is absent. */
   hasHurtIcon?: boolean;
@@ -118,35 +125,44 @@ export function AthletePortrait({
   athlete, size, onPress, hasBadge = false, hasHurtIcon = false, medal, mood, style, guideId,
 }: AthletePortraitProps) {
   const game = useOptionalGame();
-  const mainSport = hasBadge && game !== null ? athlete.getMainSport(game.unlockedSports) : '';
-  const hasSport = mainSport !== '';
-  const badgeSize = BADGE_SIZE * size;
+  const { accessibility, sports: sportsTexts } = TEXT.data;
+  const sports = hasBadge && game !== null ? athlete.getDisplayedSports(game.unlockedSports) : [];
+  const hasSport = sports.length > 0;
+  const badgeSize = (sports.length > 1 ? SMALL_BADGE_SIZE : BADGE_SIZE) * size;
+  const sportsLabel = athlete.pinnedSports === null
+    ? accessibility.best_sport : accessibility.displayed_sports;
+  // The other icons leave the last corner to the fourth sport
+  const isCornerTaken = sports.length === CORNERS.length;
+  const cornerStyle = (margin: number): ViewStyle => isCornerTaken
+    ? { position: 'absolute', left: 0, right: 0, bottom: margin * size, alignItems: 'center' }
+    : { position: 'absolute', right: margin * size, bottom: margin * size };
   return (
     <PortraitFrame
       size={size} onPress={onPress} style={style} guideId={guideId}
       label={onPress && athlete.fullName + (hasSport
-        ? `, ${TEXT.data.accessibility.best_sport.replace('@', TEXT.data.sports[mainSport].name)}`
+        ? `, ${sportsLabel.replace('@', sports.map(id => sportsTexts[id].name).join(', '))}`
         : '')}
-      badge={hasSport && (
+      badge={sports.map((id, index) => (
         <View
+          key={id}
           style={{
-            position: 'absolute', left: BADGE_POSITION * size - badgeSize / 2,
-            top: (1 - BADGE_POSITION) * size - badgeSize / 2,
+            position: 'absolute', left: CORNERS[index][0] * size - badgeSize / 2,
+            top: CORNERS[index][1] * size - badgeSize / 2,
           }}>
-          <SportBadge sportId={mainSport} size={badgeSize} />
+          <SportBadge sportId={id} size={badgeSize} />
         </View>
-      )}>
+      ))}>
       <Portrait
         athlete={athlete} mood={mood}
         size={(hasSport ? IMAGE_RATIO_WITH_BADGE : IMAGE_RATIO) * size}
       />
       {hasHurtIcon && athlete.isHurt && (
-        <View style={{ position: 'absolute', right: 0.04 * size, bottom: 0.04 * size }}>
-          <Icon name="hurt" size={0.3 * size} />
+        <View style={cornerStyle(0.04)}>
+          <Icon name="hurt" size={HURT_ICON_SIZE * size} />
         </View>
       )}
       {medal !== undefined && (
-        <View style={{ position: 'absolute', right: 0.03 * size, bottom: 0.03 * size }}>
+        <View style={cornerStyle(0.03)}>
           {medal}
         </View>
       )}

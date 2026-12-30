@@ -265,7 +265,10 @@
         "fatigue": "Fatica: @",
         "health": "Salute: @",
         "trait": "Tratto del carattere",
-        "plan": "Programma"
+        "plan": "Programma",
+        "pin_help": "Tocca uno sport per fissarlo sul ritratto, o per toglierlo (@ al massimo).",
+        "pin_full_title": "Ritratto al completo",
+        "pin_full": "Il ritratto mostra già @ sport. Togline uno prima di fissarne un altro."
     },
     "settings": {
         "dialogs": "Testo dei dialoghi",
@@ -1897,7 +1900,10 @@
         "rank": "Rango @, livello €",
         "level_up": "Nuovo rango",
         "continue": "Continua",
-        "all_sports": "Tutti gli sport"
+        "all_sports": "Tutti gli sport",
+        "displayed_sports": "Sport fissati: @",
+        "pinned": "Fissato sul ritratto",
+        "not_pinned": "Non fissato"
     },
     "season_inscriptions": {
         "title": "Gare",

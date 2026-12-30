@@ -20,6 +20,7 @@ import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SkillsList } from '../components/Skills';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
+import { MAX_PINNED_SPORTS } from '../engine/constants';
 import { Game, getMedalYear } from '../engine/game';
 import { getHealthText, getPotentialText, getTraitDescription } from '../engine/labels';
 import { TEXT } from '../i18n/text';
@@ -45,6 +46,16 @@ function askFireAthlete(game: Game, athlete: Athlete): void {
       ROUTER.goBack();
     },
   });
+}
+
+/** Change the sports displayed on the portrait. */
+function togglePinnedSport(game: Game, athlete: Athlete, sportId: string): void {
+  if (athlete.togglePinnedSport(sportId, game.unlockedSports)) {
+    SESSION.save();
+    return;
+  }
+  const { pin_full_title: title, pin_full: text } = TEXT.data.athlete;
+  openMessage({ title, text: text.replace('@', String(MAX_PINNED_SPORTS)) });
 }
 
 function MainInformation({ athlete, width }: { athlete: Athlete; width: number }) {
@@ -171,7 +182,18 @@ export function AthleteScreen({ athlete }: ScreensParams['athlete']) {
                     <SkillsList
                       skills={athlete.getSkills(mainSport)} mainSport={mainSport}
                       width={0.9 * cardWidth - 3 * unit}
+                      {...game.team.includes(athlete) ? {
+                        pinnedSports: athlete.getDisplayedSports(game.unlockedSports),
+                        onPin: (sportId: string) => togglePinnedSport(game, athlete, sportId),
+                      } : {}}
                     />
+                    {game.team.includes(athlete) && (
+                      <Label
+                        size={FONT_SIZES.small} color={COLORS.grayText}
+                        style={{ marginTop: 6 * unit }}>
+                        {texts.pin_help.replace('@', String(MAX_PINNED_SPORTS))}
+                      </Label>
+                    )}
                   </View>
                 )}
               </Card>

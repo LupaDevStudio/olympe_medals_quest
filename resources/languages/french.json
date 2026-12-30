@@ -265,7 +265,10 @@
         "fatigue": "Fatigue : @",
         "health": "Santé : @",
         "trait": "Trait de caractère",
-        "plan": "Emploi du temps"
+        "plan": "Emploi du temps",
+        "pin_help": "Touchez un sport pour l'épingler sur le portrait, ou pour l'enlever (@ au maximum).",
+        "pin_full_title": "Portrait complet",
+        "pin_full": "Le portrait affiche déjà @ sports. Enlevez-en un avant d'en épingler un autre."
     },
     "settings": {
         "dialogs": "Texte des dialogues",
@@ -1897,7 +1900,10 @@
         "rank": "Rang @, niveau €",
         "level_up": "Nouveau rang",
         "continue": "Continuer",
-        "all_sports": "Tous les sports"
+        "all_sports": "Tous les sports",
+        "displayed_sports": "Sports épinglés : @",
+        "pinned": "Épinglé sur le portrait",
+        "not_pinned": "Non épinglé"
     },
     "season_inscriptions": {
         "title": "Compétitions",

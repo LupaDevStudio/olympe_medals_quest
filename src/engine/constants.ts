@@ -316,6 +316,8 @@ export const ROOM_SPONSORS = 'conference_room';
 export const LEVEL_SPONSORS = 2;
 /** Room of Narcisse, whose activities depend on the ending. */
 export const ROOM_SECRETS = 'secret_affairs_room';
+/** Sports displayed on the portrait of an athlete, one in each corner. */
+export const MAX_PINNED_SPORTS = 4;
 /** Building where the athletes are automatically trained. */
 export const ROOM_CENTER = 'training_center';
 /** Dialogs introducing the next levels of a room, with the first level concerned. */

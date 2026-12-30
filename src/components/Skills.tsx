@@ -33,11 +33,16 @@ type RowProps = {
   gain: number;
   hasLevelUp: boolean;
   isUseless: boolean;
+  /** Whether the sport is on the portrait, for the ones which can be pinned. */
+  isPinned?: boolean;
+  onPress?: () => void;
   width: number;
   guideId?: GuideTargetId;
 };
 
-function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: RowProps) {
+function SkillRow({
+  id, skill, gain, hasLevelUp, isUseless, isPinned, onPress, width, guideId,
+}: RowProps) {
   const unit = useUnit();
   const { stats, sports, accessibility } = TEXT.data;
   const isStat = id in stats;
@@ -54,13 +59,16 @@ function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: Ro
   const description = [
     name, accessibility.rank.replace('@', next.rank).replace('€', String(next.level)),
     ...flames > 0 ? [flames === 2 ? accessibility.progress_double : accessibility.progress_fast] : [],
-    ...isLevelUp ? [accessibility.level_up] : []].join(', ');
+    ...isLevelUp ? [accessibility.level_up] : [],
+    ...isPinned === undefined ? []
+      : [isPinned ? accessibility.pinned : accessibility.not_pinned]].join(', ');
   return (
     <Touchable
-      guideId={guideId}
-      style={{ height: SIZES.skill * unit, width, opacity: isUseless ? OPACITY_USELESS : 1 }}>
+      guideId={guideId} onPress={onPress} label={onPress && description}
+      style={{ height: SIZES.skill * unit, width, opacity: isUseless ? OPACITY_USELESS : 1 }}
+      pressedStyle={{ opacity: 0.75 }}>
       <View
-        accessible accessibilityLabel={description}
+        accessible={onPress === undefined} accessibilityLabel={onPress ? undefined : description}
         style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ width: 4 * unit, height: height - 8 * unit, marginRight: 6 * unit }}>
           {colors.map(stat => (
@@ -104,6 +112,12 @@ function SkillRow({ id, skill, gain, hasLevelUp, isUseless, width, guideId }: Ro
         {hasLevelUp && (
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
             {isLevelUp && <Icon name="level_up" size={0.9 * LEVEL_UP_WIDTH * width} />}
+            {isPinned !== undefined && (
+              <Icon
+                name="pin" size={LEVEL_UP_WIDTH * width}
+                color={isPinned ? COLORS.gold : COLORS.disabled}
+              />
+            )}
           </View>
         )}
       </View>
@@ -122,10 +136,14 @@ type Props = {
   width: number;
   /** Whether the first talented skill can be shown by the guides. */
   hasGuide?: boolean;
+  /** Sports displayed on the portrait, when the user can choose them. */
+  pinnedSports?: string[];
+  onPin?: (sportId: string) => void;
 };
 
 export function SkillsList({
-  skills, gains = {}, mainSport = '', hasLevelUp = false, width, hasGuide = false,
+  skills, gains = {}, mainSport = '', hasLevelUp = false, width, hasGuide = false, pinnedSports,
+  onPin,
 }: Props) {
   const displayedSkills = [...skills].reverse();
   const firstTalent = displayedSkills.find(([, skill]) => skill.learning_rate > 1)?.[0];
@@ -133,7 +151,10 @@ export function SkillsList({
     <View>
       {displayedSkills.map(([id, skill]) => (
         <SkillRow
-          key={id} id={id} skill={skill} gain={gains[id] ?? 0} hasLevelUp={hasLevelUp}
+          key={id} id={id} skill={skill} gain={gains[id] ?? 0}
+          hasLevelUp={hasLevelUp || onPin !== undefined}
+          {...onPin !== undefined && id in SPORTS
+            ? { isPinned: pinnedSports?.includes(id) ?? false, onPress: () => onPin(id) } : {}}
           width={width} guideId={hasGuide && id === firstTalent ? 'flames' : undefined}
           isUseless={mainSport !== '' && id in TEXT.data.stats &&
             !SPORTS[mainSport].stats.includes(id as StatId)}

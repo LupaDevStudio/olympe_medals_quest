@@ -265,7 +265,10 @@
         "fatigue": "Erschöpfung: @",
         "health": "Gesundheit: @",
         "trait": "Charakterzug",
-        "plan": "Zeitplan"
+        "plan": "Zeitplan",
+        "pin_help": "Tippe auf eine Sportart, um sie ans Porträt zu heften oder zu entfernen (höchstens @).",
+        "pin_full_title": "Porträt voll",
+        "pin_full": "Das Porträt zeigt schon @ Sportarten. Entferne eine, bevor du eine andere anheftest."
     },
     "settings": {
         "dialogs": "Text der Dialoge",
@@ -1897,7 +1900,10 @@
         "rank": "Rang @, Stufe €",
         "level_up": "Neuer Rang",
         "continue": "Weiter",
-        "all_sports": "Alle Sportarten"
+        "all_sports": "Alle Sportarten",
+        "displayed_sports": "Angeheftete Sportarten: @",
+        "pinned": "Am Porträt angeheftet",
+        "not_pinned": "Nicht angeheftet"
     },
     "season_inscriptions": {
         "title": "Wettkämpfe",

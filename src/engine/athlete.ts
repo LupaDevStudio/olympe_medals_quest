@@ -3,7 +3,7 @@ import { ACTIVITIES, Activity, computeState, LearnSportActivity } from './activi
 import {
   ACTIVITIES_PER_TRIMESTER, AGE_BEGIN_GROW_OLD, BASE_PROBABILITY_ILLNESS, COUNTRY_NAME,
   DEFAULT_HEALTH, FACTOR_PROBABILITY_INJURY, FATIGUE_PERFORMANCE_FACTOR,
-  FATIGUE_PROBABILITY_ILLNESS, MAX_REPUTATION, MAX_XP, MIN_FATIGUE_TIRED, MIN_PHYSICAL_POTENTIAL,
+  FATIGUE_PROBABILITY_ILLNESS, MAX_PINNED_SPORTS, MAX_REPUTATION, MAX_XP, MIN_FATIGUE_TIRED, MIN_PHYSICAL_POTENTIAL,
   MIN_PROBABILITY_INJURY_WARNING, OLD_ACTIVITIES, PHYSICAL_STATS, POINTS_LOST_INJURY, POTENTIAL_LOST_GROW_OLD,
   RANDOM_PERFORMANCE_DEVIATION, RATIO_REPUTATION_FORGOTTEN, STATS, WEIGHT_SPORT_PERFORMANCE,
   WEIGHT_STATS_PERFORMANCE,
@@ -38,6 +38,8 @@ export class Athlete {
   currentPlanning: string[];
   /** Usual planning, to restore after an absence or a competition. */
   previousPlanning: string[];
+  /** Sports displayed on the portrait, `null` for the best one only. */
+  pinnedSports: string[] | null;
   /** Building choosing the plannings, `null` if it is the user. */
   automation: AutomationId | null;
   /** Sport practised in the training center. */
@@ -73,6 +75,7 @@ export class Athlete {
     // The user could save a planning in the version 1.1.2
     this.previousPlanning = data.previous_planning?.length > 0
       ? data.previous_planning : data.saved_planning ?? [];
+    this.pinnedSports = data.pinned_sports ?? null;
     this.automation = data.automation ?? null;
     this.centerSport = data.center_sport ?? '';
     this.replaceActivities(ids => ids.map(id => OLD_ACTIVITIES[id] ?? id));
@@ -101,6 +104,7 @@ export class Athlete {
       sports: this.sports,
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
+      pinned_sports: this.pinnedSports,
       automation: this.automation,
       center_sport: this.centerSport,
       trait: this.trait,
@@ -243,6 +247,29 @@ export class Athlete {
     const all = Object.keys(this.sports);
     const possible = all.filter(id => sports.includes(id));
     return maxBy(possible.length > 0 ? possible : all, id => this.sports[id].points) ?? '';
+  }
+
+  /** Sports displayed on the portrait, only the best one by default. */
+  getDisplayedSports(unlockedSports: string[]): string[] {
+    if (this.pinnedSports !== null) {
+      return this.pinnedSports.filter(id => id in this.sports);
+    }
+    const mainSport = this.getMainSport(unlockedSports);
+    return mainSport === '' ? [] : [mainSport];
+  }
+
+  /** Pin a sport on the portrait or remove it. Returns false if there is no place left. */
+  togglePinnedSport(sportId: string, unlockedSports: string[]): boolean {
+    const displayed = this.getDisplayedSports(unlockedSports);
+    const sports = displayed.includes(sportId)
+      ? displayed.filter(id => id !== sportId) : [...displayed, sportId];
+    if (sports.length > MAX_PINNED_SPORTS) {
+      return false;
+    }
+    // The best sport alone is the default choice, which is updated with the progress
+    const isDefault = sports.length === 1 && sports[0] === this.getMainSport(unlockedSports);
+    this.pinnedSports = isDefault ? null : sports;
+    return true;
   }
 
   /** Best sports, from the worst one to the best one. */

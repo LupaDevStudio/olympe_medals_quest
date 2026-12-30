@@ -265,7 +265,10 @@
         "fatigue": "Fatigue: @",
         "health": "Health: @",
         "trait": "Personality trait",
-        "plan": "Schedule"
+        "plan": "Schedule",
+        "pin_help": "Touch a sport to pin it to the portrait, or to remove it (@ at most).",
+        "pin_full_title": "Portrait full",
+        "pin_full": "The portrait already shows @ sports. Remove one before pinning another."
     },
     "settings": {
         "dialogs": "Text of the dialogs",
@@ -1897,7 +1900,10 @@
         "rank": "Rank @, level €",
         "level_up": "New rank",
         "continue": "Continue",
-        "all_sports": "All the sports"
+        "all_sports": "All the sports",
+        "displayed_sports": "Pinned sports: @",
+        "pinned": "Pinned to the portrait",
+        "not_pinned": "Not pinned"
     },
     "season_inscriptions": {
         "title": "Competitions",

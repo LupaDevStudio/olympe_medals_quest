@@ -193,6 +193,7 @@ export const ICONS: Record<string, ImageSourcePropType> = {
   'minus': require('../../resources/images/icons/minus.png'),
   'money': require('../../resources/images/icons/money.png'),
   'objectives': require('../../resources/images/icons/objectives.png'),
+  'pin': require('../../resources/images/icons/pin.png'),
   'plus': require('../../resources/images/icons/plus.png'),
   'recruit': require('../../resources/images/icons/recruit.png'),
   'right_arrow': require('../../resources/images/icons/right_arrow.png'),

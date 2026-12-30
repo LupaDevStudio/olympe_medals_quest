@@ -265,7 +265,10 @@
         "fatigue": "Cansaço: @",
         "health": "Saúde: @",
         "trait": "Traço de personalidade",
-        "plan": "Agenda"
+        "plan": "Agenda",
+        "pin_help": "Toque em um esporte para fixá-lo no retrato, ou para tirá-lo (no máximo @).",
+        "pin_full_title": "Retrato completo",
+        "pin_full": "O retrato já mostra @ esportes. Tire um antes de fixar outro."
     },
     "settings": {
         "dialogs": "Texto dos diálogos",
@@ -1897,7 +1900,10 @@
         "rank": "Classe @, nível €",
         "level_up": "Nova classe",
         "continue": "Continuar",
-        "all_sports": "Todos os esportes"
+        "all_sports": "Todos os esportes",
+        "displayed_sports": "Esportes fixados: @",
+        "pinned": "Fixado no retrato",
+        "not_pinned": "Não fixado"
     },
     "season_inscriptions": {
         "title": "Competições",
