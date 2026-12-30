@@ -88,6 +88,8 @@ export const MAX_COMPLEX_LEVEL = Object.keys(SPORTS_COMPLEX_LEVELS).length;
 /* Story */
 
 export type GameEvent = {
+  /** Character waiting for the user, the one at the beginning of the id by default. */
+  character?: string;
   year?: number;
   trimester?: number;
   order?: number;

@@ -10,6 +10,7 @@ import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { getDilemmaDialog } from '../src/engine/dilemmas';
 import { EXPLANATIONS } from '../src/engine/guides';
 import { getRank } from '../src/engine/skills';
+import { getDialogCharacter } from '../src/engine/tasks';
 import { DialogFrame, TEXT } from '../src/i18n/text';
 import { getBackground } from '../src/components/Background';
 import { getCharacterImage, splitThoughts } from '../src/screens/dialog/frames';
@@ -123,4 +124,16 @@ test('the seasonal competitions are the last category, so that the other ones do
     expect(Object.keys(categories).at(-1)).toBe('competition');
     expect(Object.keys(categories)).toEqual(Object.keys(french.activity_categories));
   }
+});
+
+test('the characters waiting for the user take part in the dialogs, and are never Phil', () => {
+  // The introduction begins without any notification
+  const ids = Object.values(EVENTS).flatMap(events => Object.keys(events))
+    .filter(id => id !== 'introduction');
+  for (const id of ids) {
+    expect(DIALOGS.french[id].map(({ character }) => character)).toContain(getDialogCharacter(id));
+  }
+  const characters = [
+    ...ids.map(getDialogCharacter), ...Object.values(DILEMMAS).map(({ character }) => character)];
+  expect(characters.filter(character => character.startsWith('phil'))).toEqual([]);
 });

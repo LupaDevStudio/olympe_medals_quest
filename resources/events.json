@@ -835,6 +835,7 @@
             }
         },
         "phil_pottery": {
+            "character": "olympe",
             "year": 8,
             "trimester": 4,
             "order": 2,
