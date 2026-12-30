@@ -125,8 +125,6 @@
         "season_in": "Wettkämpfe in @ Quartalen",
         "todo_rewards": "@ (Ziel|Ziele) abschließen",
         "todo_rewards_help": "Deine Belohnungen warten auf dich",
-        "todo_season": "Wettkampfsaison",
-        "todo_season_help": "Melde deine Athleten in ihrem Zeitplan an",
         "todo": "Zu erledigen",
         "resume_fight": "FIGHT fortsetzen",
         "todo_dilemma": "@ wartet auf deine Antwort",
@@ -144,7 +142,8 @@
         "todo_offers_help": "@ (Vertrag|Verträge) zu unterschreiben",
         "todo_money": "Budget in den roten Zahlen",
         "todo_money_help": "Die geplanten Ausgaben übersteigen deine Mittel",
-        "choose_sport": "Sportart wählen"
+        "choose_sport": "Sportart wählen",
+        "season_inscriptions": "Zu Wettkämpfen anmelden"
     },
     "sports_complex": {
         "honest_secret_room": "Narziss' Geheimzimmer, überarbeitet von Phil: schöne Briefe, Komplimente und frische Pizza. Kein Skandal möglich.",
@@ -186,7 +185,8 @@
         "warning_contract": "Vertrag [SPONSOR]: letztes Quartal, Ziel bei [GOAL]. Strafe bei Misserfolg: [PENALTY] ¤",
         "warning_penalty_debt": "Mit dieser Strafe hättest du @ ¤.",
         "warning_question": "Dieses Quartal trotzdem bestätigen?",
-        "locked": "Ab dem nächsten Quartal änderbar."
+        "locked": "Ab dem nächsten Quartal änderbar.",
+        "group_competitions": "Wettkämpfe"
     },
     "schedule": {
         "progression": "Fortschritte",
@@ -1056,7 +1056,7 @@
         },
         "competitions": {
             "title": "Wettkämpfe",
-            "text": "Melde deine Athleten jedes Jahr im dritten Quartal über ihren Zeitplan zu Wettkämpfen an, um Geld und Bekanntheit zu gewinnen. Im Jahr des FIGHT gibt es keine.\n\nJeder Wettkampf nimmt nur einen deiner Athleten auf, der ihm das ganze Quartal widmet. Nur das Podest wird belohnt."
+            "text": "Jedes Jahr im dritten Quartal meldest du deine Athleten zu Wettkämpfen an, um Geld und Bekanntheit zu gewinnen, bevor du das Quartal der anderen planst. Im Jahr des FIGHT gibt es keine.\n\nJeder Wettkampf nimmt nur einen deiner Athleten auf, der ihm das ganze Quartal widmet. Nur das Podest wird belohnt."
         },
         "illness": {
             "title": "Krankheiten",
@@ -1813,8 +1813,8 @@
         "reputation_effects": "Sie locken großzügige Sponsoren an! Aber sie treiben auch das geforderte Gehalt in die Höhe ...",
         "salary_raise": "Das Gehalt wird jedes Jahr neu verhandelt, je nach Niveau und Bekanntheit. Meins hat noch nie jemand neu verhandelt.",
         "salary_age": "Ab 30 sinkt dieses Potenzial jedes Jahr, und das Niveau in jeder Sportart mit. Denk an den Nachwuchs!",
-        "competitions_category": "Meine Wettkämpfe! Es gibt sie jeden Sommer, außer im Jahr des FIGHT. Wähle diese Kategorie, nur mal so.",
-        "competitions_details": "Hier siehst du die Chancen aufs Podest, wen es zu schlagen gilt und um wie viele Follower es geht. Nur das Podest wird belohnt.",
+        "competitions_category": "Meine Wettkämpfe! Es gibt sie jeden Sommer, außer im Jahr des FIGHT. Das hier gibt es zu gewinnen.",
+        "competitions_details": "Hier siehst du die Chancen jedes Athleten. Nur das Podest wird belohnt. Die anderen bekommen einen Händedruck.",
         "competitions_unique": "Nur einer unserer Athleten pro Wettkampf, und das für das ganze Quartal. Wähle den besten. Oder den am wenigsten schlechten.",
         "illness_risk": "Behalt die Erschöpfung im Auge, Phil! Je höher sie steigt, desto eher wird ein Athlet krank.",
         "illness_cure": "Sobald wir ein Krankenhaus haben, macht die Genesung Kranke schneller gesund. Und sie ist so erholsam wie Urlaub!",
@@ -1881,5 +1881,15 @@
         "level_up": "Neuer Rang",
         "continue": "Weiter",
         "all_sports": "Alle Sportarten"
+    },
+    "season_inscriptions": {
+        "title": "Wettkämpfe",
+        "plan": "Die anderen planen",
+        "registered": "@ angemeldet",
+        "taken": "Schon: @",
+        "other": "Aktuell angemeldet: @",
+        "no_sport": "Keiner deiner Athleten übt eine Sportart mit Wettkämpfen aus.",
+        "empty_title": "Keine Anmeldung",
+        "empty_text": "Kein Athlet ist zu den Wettkämpfen angemeldet, und sie finden nur einmal im Jahr statt.\n\nTrotzdem fortfahren?"
     }
 }

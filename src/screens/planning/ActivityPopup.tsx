@@ -39,8 +39,8 @@ const MAX_SPORTS_ROW = 12;
 function getActivitiesByCategory(game: Game, athlete: Athlete, currentId: string) {
   const ids = getFullActivitiesIds(
     game.unlockedActivities, Object.keys(athlete.sports), athlete, game.unlockedSports)
-    // Only one athlete represents Elysia in each competition, during the season
-    .filter(id => game.isActivityOpen(id, athlete));
+    // The competitions have their own screen
+    .filter(id => ACTIVITIES[id].category !== 'competition');
   const allIds = ids.includes(currentId) ? ids : [...ids, currentId];
   const categories = Object.keys(TEXT.data.activity_categories) as ActivityCategory[];
   return new Map(categories.map(

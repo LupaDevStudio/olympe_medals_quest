@@ -26,6 +26,7 @@ import { addFirstAthlete } from '../engine/generation';
 import {
   checkGoals, getGoalProgress, getGoalProgressText, getGoalText, getTimeLeftText,
 } from '../engine/goals';
+import { isSeasonOpen } from '../engine/season';
 import {
   getTasks, getWaitingCharacter, getWaitingCharacterName, isCharacterKnown,
   isTeamAtFight, mustChooseSport, mustRecruit, Task, TaskId,
@@ -41,7 +42,7 @@ const BUTTON_HEIGHT = 0.07;
 
 const TASKS_ICONS: Record<Exclude<TaskId, 'dilemma'>, string> = {
   money: 'money', tired: 'calendar', hurt: 'hurt', recruit: 'recruit', offers: 'objectives',
-  research: 'sports_menu', rooms: 'sports_complex', season: 'categories/competition',
+  research: 'sports_menu', rooms: 'sports_complex',
   rewards: 'objectives',
 };
 
@@ -83,6 +84,9 @@ function getNextStep(game: Game): { label: string; launch: () => void } {
   }
   if (mustRecruit(game)) {
     return { label: texts.recruit, launch: goTo('recruit') };
+  }
+  if (isSeasonOpen(game)) {
+    return { label: texts.season_inscriptions, launch: goTo('season_inscriptions') };
   }
   if (game.getMainAction() === 'plan') {
     return { label: texts.plan, launch: goTo('planification') };

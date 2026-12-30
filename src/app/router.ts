@@ -37,6 +37,7 @@ export type ScreensParams = {
   athlete: { athlete: Athlete };
   planification: NoParams;
   schedule: { athlete: Athlete };
+  season_inscriptions: { sportId?: string };
   sports_complex: NoParams;
   sports_menu: NoParams;
   medals: NoParams;

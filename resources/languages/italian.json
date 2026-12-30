@@ -125,8 +125,6 @@
         "season_in": "Gare tra @ trimestri",
         "todo_rewards": "Completa @ (obiettivo|obiettivi)",
         "todo_rewards_help": "Le tue ricompense ti aspettano",
-        "todo_season": "Stagione delle gare",
-        "todo_season_help": "Iscrivi i tuoi atleti dal loro programma",
         "todo": "Da fare",
         "resume_fight": "Riprendi il FIGHT",
         "todo_dilemma": "@ aspetta la tua risposta",
@@ -144,7 +142,8 @@
         "todo_offers_help": "@ (contratto|contratti) da firmare",
         "todo_money": "Budget in rosso",
         "todo_money_help": "Le spese previste superano i tuoi mezzi",
-        "choose_sport": "Scegli uno sport"
+        "choose_sport": "Scegli uno sport",
+        "season_inscriptions": "Iscrivi alle gare"
     },
     "sports_complex": {
         "honest_secret_room": "La stanza segreta di Narciso, rivista da Phil: belle lettere, complimenti e pizze fresche. Nessuno scandalo possibile.",
@@ -186,7 +185,8 @@
         "warning_contract": "Contratto [SPONSOR]: ultimo trimestre, obiettivo a [GOAL]. Penale in caso di fallimento: [PENALTY] ¤",
         "warning_penalty_debt": "Con questa penale avresti @ ¤.",
         "warning_question": "Confermare lo stesso questo trimestre?",
-        "locked": "Modificabile dal prossimo trimestre."
+        "locked": "Modificabile dal prossimo trimestre.",
+        "group_competitions": "Gare"
     },
     "schedule": {
         "progression": "Progressi",
@@ -1056,7 +1056,7 @@
         },
         "competitions": {
             "title": "Gare",
-            "text": "Ogni anno, nel terzo trimestre, iscrivi i tuoi atleti alle gare dal loro programma per guadagnare denaro e reputazione. Nell'anno del FIGHT non ce ne sono.\n\nOgni gara accetta uno solo dei tuoi atleti, che le dedica tutto il trimestre. Solo il podio è premiato."
+            "text": "Ogni anno, nel terzo trimestre, iscrivi i tuoi atleti alle gare per guadagnare denaro e reputazione, prima di pianificare il trimestre degli altri. Nell'anno del FIGHT non ce ne sono.\n\nOgni gara accetta uno solo dei tuoi atleti, che le dedica tutto il trimestre. Solo il podio è premiato."
         },
         "illness": {
             "title": "Malattie",
@@ -1813,8 +1813,8 @@
         "reputation_effects": "Attirano sponsor generosi! Ma fanno anche salire lo stipendio richiesto...",
         "salary_raise": "Lo stipendio si rinegozia ogni anno, in base al livello e alla reputazione. Nessuno ha mai rinegoziato il mio.",
         "salary_age": "Dopo i 30 anni questo potenziale cala ogni anno, e con lui il livello in ogni sport. Pensa al ricambio!",
-        "competitions_category": "Le mie gare! Sono qui, ogni estate, tranne nell'anno del FIGHT. Scegli questa categoria, tanto per vedere.",
-        "competitions_details": "Qui vedi le probabilità di podio, l'atleta da battere e i follower in palio. Solo il podio è premiato.",
+        "competitions_category": "Le mie gare! Sono qui, ogni estate, tranne nell'anno del FIGHT. Ecco cosa si può vincere.",
+        "competitions_details": "Qui vedi le probabilità di ogni atleta. Solo il podio è premiato. Gli altri ricevono una stretta di mano.",
         "competitions_unique": "Uno solo dei nostri atleti per gara, e ci dedica tutto il trimestre. Scegli il migliore. O il meno peggio.",
         "illness_risk": "Tieni d'occhio la fatica, Phil! Più sale, più un atleta rischia di ammalarsi.",
         "illness_cure": "Appena avremo un ospedale, la convalescenza guarirà prima i malati. E riposa quanto le ferie!",
@@ -1881,5 +1881,15 @@
         "level_up": "Nuovo rango",
         "continue": "Continua",
         "all_sports": "Tutti gli sport"
+    },
+    "season_inscriptions": {
+        "title": "Gare",
+        "plan": "Pianifica gli altri",
+        "registered": "@ (iscritto|iscritti)",
+        "taken": "Già: @",
+        "other": "Iscrizione attuale: @",
+        "no_sport": "Nessuno dei tuoi atleti pratica uno sport con delle gare.",
+        "empty_title": "Nessuna iscrizione",
+        "empty_text": "Nessun atleta è iscritto alle gare, e si svolgono solo una volta all'anno.\n\nContinuare lo stesso?"
     }
 }

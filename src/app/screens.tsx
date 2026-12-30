@@ -16,6 +16,7 @@ import { HomeScreen } from '../screens/HomeScreen';
 import { MedalsScreen } from '../screens/MedalsScreen';
 import { PlanificationScreen } from '../screens/planning/PlanificationScreen';
 import { ScheduleScreen } from '../screens/planning/ScheduleScreen';
+import { SeasonScreen } from '../screens/planning/SeasonScreen';
 import { RecruitScreen } from '../screens/RecruitScreen';
 import { SaveScreen } from '../screens/SaveScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -40,6 +41,7 @@ const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
   athlete: AthleteScreen,
   planification: PlanificationScreen,
   schedule: ScheduleScreen,
+  season_inscriptions: SeasonScreen,
   sports_complex: SportsComplexScreen,
   sports_menu: SportsMenuScreen,
   medals: MedalsScreen,

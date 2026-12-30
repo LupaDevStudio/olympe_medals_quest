@@ -125,8 +125,6 @@
         "season_in": "Compétitions dans @ trimestres",
         "todo_rewards": "Compléter @ objectif(s)",
         "todo_rewards_help": "Vos récompenses vous attendent",
-        "todo_season": "Saison des compétitions",
-        "todo_season_help": "Inscrivez vos athlètes dans leur planning",
         "todo": "À faire",
         "resume_fight": "Reprendre le FIGHT",
         "todo_dilemma": "@ attend votre réponse",
@@ -144,7 +142,8 @@
         "todo_offers_help": "@ contrat(s) à signer",
         "todo_money": "Budget dans le rouge",
         "todo_money_help": "Les dépenses prévues dépassent vos moyens",
-        "choose_sport": "Choisir un sport"
+        "choose_sport": "Choisir un sport",
+        "season_inscriptions": "Inscrire aux compétitions"
     },
     "sports_complex": {
         "honest_secret_room": "La pièce secrète de Narcisse, revue par Phil : de jolies lettres, des compliments et des pizzas fraîches. Aucun scandale possible.",
@@ -186,7 +185,8 @@
         "warning_contract": "Contrat [SPONSOR] : dernier trimestre, objectif à [GOAL]. Pénalité en cas d'échec : [PENALTY] ¤",
         "warning_penalty_debt": "Avec cette pénalité, vous seriez à @ ¤.",
         "warning_question": "Valider quand même ce trimestre ?",
-        "locked": "Modifiable à partir du prochain trimestre."
+        "locked": "Modifiable à partir du prochain trimestre.",
+        "group_competitions": "Compétitions"
     },
     "schedule": {
         "progression": "Progression",
@@ -1056,7 +1056,7 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Chaque année, au troisième trimestre, inscrivez vos athlètes à des compétitions depuis leur emploi du temps pour gagner de l'argent et de la réputation. Il n'y en a pas l'année du FIGHT.\n\nChaque compétition n'accepte qu'un seul de vos athlètes, qui s'y consacre tout le trimestre. Seul le podium est récompensé."
+            "text": "Chaque année, au troisième trimestre, vous inscrivez vos athlètes à des compétitions pour gagner de l'argent et de la réputation, avant de planifier le trimestre des autres. Il n'y en a pas l'année du FIGHT.\n\nChaque compétition n'accepte qu'un seul de vos athlètes, qui s'y consacre tout le trimestre. Seul le podium est récompensé."
         },
         "illness": {
             "title": "Maladies",
@@ -1160,15 +1160,11 @@
         },
         "no_athlete": {
             "title": "Équipe vide",
-            "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
+            "text": "Impossible de passer au prochain trimestre sans athlète ! Recrutez quelqu'un pour reformer l'équipe."
         },
         "last_place": {
             "title": "Dernière place",
             "text": "@ souhaite vous voir. Allez lui parler avant de donner la dernière place de l'équipe."
-        },
-        "no_athlete": {
-            "title": "Équipe vide",
-            "text": "Impossible de passer au prochain trimestre sans athlète ! Recrutez quelqu'un pour reformer l'équipe."
         },
         "last_athlete": {
             "title": "Dernier athlète",
@@ -1817,8 +1813,8 @@
         "reputation_effects": "Ils attirent de généreux sponsors ! Mais ils font aussi monter le salaire demandé...",
         "salary_raise": "Le salaire est renégocié chaque année, selon le niveau et la réputation. Personne n'a jamais renégocié le mien.",
         "salary_age": "Après 30 ans, ce potentiel baisse chaque année, et le niveau dans chaque sport avec lui. Prépare la relève !",
-        "competitions_category": "Mes compétitions ! Elles sont là, chaque été, sauf l'année du FIGHT. Choisis cette catégorie, pour voir.",
-        "competitions_details": "Ici, tu vois les chances de podium, l'athlète à battre et les followers en jeu. Seul le podium est récompensé.",
+        "competitions_category": "Mes compétitions ! Elles sont là, chaque été, sauf l'année du FIGHT. Voici ce qu'on peut y gagner.",
+        "competitions_details": "Ici, tu vois les chances de chaque athlète. Seul le podium est récompensé. Les autres ont une poignée de main.",
         "competitions_unique": "Un seul de nos athlètes par compétition, et il s'y consacre tout le trimestre. Choisis le meilleur. Ou le moins pire.",
         "illness_risk": "Surveille la fatigue, Phil ! Plus elle monte, plus un athlète risque de tomber malade.",
         "illness_cure": "Dès que nous aurons un hôpital, la convalescence guérira les malades plus vite. Et elle repose autant que des congés !",
@@ -1885,5 +1881,15 @@
         "level_up": "Nouveau rang",
         "continue": "Continuer",
         "all_sports": "Tous les sports"
+    },
+    "season_inscriptions": {
+        "title": "Compétitions",
+        "plan": "Planifier les autres",
+        "registered": "@ inscrit(s)",
+        "taken": "Déjà : @",
+        "other": "Inscription actuelle : @",
+        "no_sport": "Aucun de vos athlètes ne pratique un sport avec des compétitions.",
+        "empty_title": "Aucune inscription",
+        "empty_text": "Aucun athlète n'est inscrit aux compétitions, et elles n'ont lieu qu'une fois par an.\n\nContinuer quand même ?"
     }
 }

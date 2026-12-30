@@ -15,6 +15,7 @@ import { FatigueBar } from '../../components/Progress';
 import { Row } from '../../components/Row';
 import type { Athlete } from '../../engine/athlete';
 import { formatPercentage, getActivityText } from '../../engine/labels';
+import { getRegistration } from '../../engine/season';
 import type { GuideTargetId } from '../../guides/targets';
 import { TEXT } from '../../i18n/text';
 import { COLORS, FONT_SIZES, SIZES, useUnit } from '../../theme';
@@ -83,6 +84,11 @@ export function PlanningCard({ athlete, width, isFolded, onFold, guideId }: Prop
     );
   }
 
+  const registration = getRegistration(athlete);
+  // The complete name is too long for a month
+  const registrationText = registration === null ? undefined
+    : `${TEXT.data.competitions.types[registration.type]} - ` +
+      TEXT.data.sports[registration.sportId].name;
   const portraitSize = SIZES.portrait * unit;
   const margin = SIZES.margin * unit;
   const planningWidth = width - portraitSize - 3 * padding;
@@ -108,7 +114,7 @@ export function PlanningCard({ athlete, width, isFolded, onFold, guideId }: Prop
                   {month}
                 </Label>
                 <Pill
-                  text={getActivityText(athlete.currentPlanning[index])} height={rowHeight}
+                  text={registrationText ?? getActivityText(athlete.currentPlanning[index])} height={rowHeight}
                   color={getActivityWarning(game, athlete, index)?.color}
                   width={planningWidth - MONTH_WIDTH * unit}
                 />

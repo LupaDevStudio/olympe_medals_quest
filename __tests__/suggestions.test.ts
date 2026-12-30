@@ -77,17 +77,6 @@ test('the press is used for the reputation, then for the money', () => {
   expect(suggestActivity(game, athlete, ids, 0)).toBe('sponsor');
 });
 
-test('the most profitable competition is chosen', () => {
-  const { game, athlete } = createAthlete();
-  const ids = ['national', 'continental', 'world'].map(type => `competition_${type}_${SPORT}_1`);
-  athlete.sports[SPORT].points = 0;
-  Object.values(athlete.stats).forEach(skill => { skill.points = 0; });
-  expect(suggestActivity(game, athlete, ids, 0)).toBe(ids[0]);
-  athlete.sports[SPORT].points = 90;
-  Object.values(athlete.stats).forEach(skill => { skill.points = 90; });
-  expect(suggestActivity(game, athlete, ids, 0)).toBe(ids[2]);
-});
-
 test('a new recruit follows suitable trainings', () => {
   const { game } = createAthlete(1e6);
   game.unlockedActivities = ['sports_1_training_1', 'sports_1_training_2'];

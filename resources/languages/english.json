@@ -125,8 +125,6 @@
         "season_in": "Competitions in @ quarters",
         "todo_rewards": "Complete @ goal(s)",
         "todo_rewards_help": "Your rewards are waiting for you",
-        "todo_season": "Competition season",
-        "todo_season_help": "Enter your athletes in their planning",
         "todo": "To do",
         "resume_fight": "Resume the FIGHT",
         "todo_dilemma": "@ is waiting for your answer",
@@ -144,7 +142,8 @@
         "todo_offers_help": "@ contract(s) to sign",
         "todo_money": "Budget in the red",
         "todo_money_help": "The planned expenses exceed your means",
-        "choose_sport": "Choose a sport"
+        "choose_sport": "Choose a sport",
+        "season_inscriptions": "Enter the competitions"
     },
     "sports_complex": {
         "honest_secret_room": "Narcisse's secret room, reviewed by Phil: lovely letters, compliments and fresh pizzas. No scandal possible.",
@@ -186,7 +185,8 @@
         "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: [PENALTY] ¤",
         "warning_penalty_debt": "With this penalty, you would have @ ¤.",
         "warning_question": "Confirm this quarter anyway?",
-        "locked": "Can be changed from the next quarter."
+        "locked": "Can be changed from the next quarter.",
+        "group_competitions": "Competitions"
     },
     "schedule": {
         "progression": "Progress",
@@ -1056,7 +1056,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Every year, in the third quarter, register your athletes for competitions from their schedule to earn money and reputation. There are none in the year of the FIGHT.\n\nEach competition only accepts one of your athletes, who devotes the whole quarter to it. Only the podium is rewarded."
+            "text": "Every year, in the third quarter, you enter your athletes in competitions to earn money and reputation, before planning the quarter of the others. There are none in the year of the FIGHT.\n\nEach competition only accepts one of your athletes, who devotes the whole quarter to it. Only the podium is rewarded."
         },
         "illness": {
             "title": "Illnesses",
@@ -1160,15 +1160,11 @@
         },
         "no_athlete": {
             "title": "Empty team",
-            "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
+            "text": "You cannot go to the next quarter without any athlete! Recruit someone to build the team again."
         },
         "last_place": {
             "title": "Last place",
             "text": "@ would like to see you. Go and talk to them before giving away the last place in the team."
-        },
-        "no_athlete": {
-            "title": "Empty team",
-            "text": "You cannot go to the next quarter without any athlete! Recruit someone to build the team again."
         },
         "last_athlete": {
             "title": "Last athlete",
@@ -1817,8 +1813,8 @@
         "reputation_effects": "They attract generous sponsors! But they also raise the salary they ask for...",
         "salary_raise": "The salary is renegotiated every year, depending on the level and the reputation. No one has ever renegotiated mine.",
         "salary_age": "After the age of 30, this potential drops every year, and the level in each sport with it. Prepare the next generation!",
-        "competitions_category": "My competitions! They are here, every summer, except in the year of the FIGHT. Choose this category, just to see.",
-        "competitions_details": "Here you can see the chances of a podium, the athlete to beat and the followers at stake. Only the podium is rewarded.",
+        "competitions_category": "My competitions! They are here, every summer, except in the year of the FIGHT. This is what we can win.",
+        "competitions_details": "Here you can see the chances of each athlete. Only the podium is rewarded. The others get a handshake.",
         "competitions_unique": "Only one of our athletes per competition, and it takes their whole quarter. Choose the best one. Or the least bad.",
         "illness_risk": "Keep an eye on the fatigue, Phil! The higher it gets, the more an athlete risks falling ill.",
         "illness_cure": "As soon as we have a hospital, convalescence will cure the sick faster. And it is as restful as time off!",
@@ -1885,5 +1881,15 @@
         "level_up": "New rank",
         "continue": "Continue",
         "all_sports": "All the sports"
+    },
+    "season_inscriptions": {
+        "title": "Competitions",
+        "plan": "Plan the others",
+        "registered": "@ entered",
+        "taken": "Already: @",
+        "other": "Currently entered in: @",
+        "no_sport": "None of your athletes practises a sport with competitions.",
+        "empty_title": "No registration",
+        "empty_text": "No athlete is entered in the competitions, and they only take place once a year.\n\nContinue anyway?"
     }
 }

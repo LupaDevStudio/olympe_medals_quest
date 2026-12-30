@@ -121,12 +121,11 @@ export const EXPLANATIONS: Record<string, Explanation> = {
     steps: [['salary_raise', 'salary'], ['salary_age', 'potential']],
   },
   competitions: {
-    place: PLACE_ACTIVITY_POPUP,
+    place: 'season_inscriptions',
     character: 'hector',
     steps: [
-      ['competitions_category', 'competition_category'],
-      ['competitions_details', 'competition_details'],
-      ['competitions_unique', 'competition_details']],
+      ['competitions_category', 'season_rewards'], ['competitions_details', 'season_national'],
+      ['competitions_unique', 'season_national']],
   },
   illness: {
     place: 'schedule',

@@ -125,8 +125,6 @@
         "season_in": "Competiciones en @ trimestres",
         "todo_rewards": "Completar @ objetivo(s)",
         "todo_rewards_help": "Tus recompensas te esperan",
-        "todo_season": "Temporada de competiciones",
-        "todo_season_help": "Inscribe a tus atletas desde su horario",
         "todo": "Pendiente",
         "resume_fight": "Retomar el FIGHT",
         "todo_dilemma": "@ espera tu respuesta",
@@ -144,7 +142,8 @@
         "todo_offers_help": "@ contrato(s) por firmar",
         "todo_money": "Presupuesto en números rojos",
         "todo_money_help": "Los gastos previstos superan tus medios",
-        "choose_sport": "Elegir un deporte"
+        "choose_sport": "Elegir un deporte",
+        "season_inscriptions": "Inscribir en competiciones"
     },
     "sports_complex": {
         "honest_secret_room": "El cuarto secreto de Narciso, revisado por Phil: bonitas cartas, cumplidos y pizzas recién hechas. Ningún escándalo posible.",
@@ -186,7 +185,8 @@
         "warning_contract": "Contrato [SPONSOR]: último trimestre, objetivo al [GOAL]. Penalización si fallas: [PENALTY] ¤",
         "warning_penalty_debt": "Con esa penalización tendrías @ ¤.",
         "warning_question": "¿Confirmar el trimestre de todas formas?",
-        "locked": "Se podrá cambiar a partir del próximo trimestre."
+        "locked": "Se podrá cambiar a partir del próximo trimestre.",
+        "group_competitions": "Competiciones"
     },
     "schedule": {
         "progression": "Progresión",
@@ -1056,7 +1056,7 @@
         },
         "competitions": {
             "title": "Competiciones",
-            "text": "Cada año, en el tercer trimestre, inscribe a tus atletas en competiciones desde su horario para ganar dinero y reputación. El año del FIGHT no hay.\n\nCada competición acepta a uno solo de tus atletas, que le dedica todo el trimestre. Solo se premia el podio."
+            "text": "Cada año, en el tercer trimestre, inscribes a tus atletas en competiciones para ganar dinero y reputación, antes de planificar el trimestre de los demás. El año del FIGHT no hay.\n\nCada competición acepta a uno solo de tus atletas, que le dedica todo el trimestre. Solo se premia el podio."
         },
         "illness": {
             "title": "Enfermedades",
@@ -1813,8 +1813,8 @@
         "reputation_effects": "¡Atraen a patrocinadores generosos! Pero también hacen subir el salario que pide...",
         "salary_raise": "El salario se renegocia cada año, según el nivel y la reputación. Nadie ha renegociado nunca el mío.",
         "salary_age": "A partir de los 30, este potencial baja cada año, y el nivel en cada deporte con él. ¡Ve preparando el relevo!",
-        "competitions_category": "¡Mis competiciones! Están aquí, cada verano, salvo el año del FIGHT. Elige esta categoría, solo por ver.",
-        "competitions_details": "Aquí ves las opciones de podio, el atleta a batir y los seguidores en juego. Solo se premia el podio.",
+        "competitions_category": "¡Mis competiciones! Están aquí, cada verano, salvo el año del FIGHT. Esto es lo que se puede ganar.",
+        "competitions_details": "Aquí ves las opciones de cada atleta. Solo se premia el podio. Los demás se llevan un apretón de manos.",
         "competitions_unique": "Solo uno de nuestros atletas por competición, y le ocupa todo el trimestre. Elige el mejor. O el menos malo.",
         "illness_risk": "¡Vigila el cansancio, Phil! Cuanto más sube, más riesgo tiene un atleta de enfermar.",
         "illness_cure": "En cuanto tengamos un hospital, la convalecencia curará antes a los enfermos. ¡Y descansa tanto como las vacaciones!",
@@ -1881,5 +1881,15 @@
         "level_up": "Nuevo rango",
         "continue": "Continuar",
         "all_sports": "Todos los deportes"
+    },
+    "season_inscriptions": {
+        "title": "Competiciones",
+        "plan": "Planificar los demás",
+        "registered": "@ inscrito(s)",
+        "taken": "Ya: @",
+        "other": "Inscripción actual: @",
+        "no_sport": "Ninguno de tus atletas practica un deporte con competiciones.",
+        "empty_title": "Ninguna inscripción",
+        "empty_text": "No hay ningún atleta inscrito en las competiciones, y solo se celebran una vez al año.\n\n¿Continuar de todas formas?"
     }
 }

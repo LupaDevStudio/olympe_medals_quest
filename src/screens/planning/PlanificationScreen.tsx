@@ -11,9 +11,11 @@ import { Card } from '../../components/Card';
 import { ProgressiveList } from '../../components/ProgressiveList';
 import { Screen } from '../../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
+import type { Athlete } from '../../engine/athlete';
 import { sum } from '../../engine/math';
 import type { Game } from '../../engine/game';
 import { launchNewPhase } from '../../engine/phases';
+import { getRegisteredAthletes, isSeasonOpen } from '../../engine/season';
 import { mustChooseSport, mustRecruit } from '../../engine/tasks';
 import { getPlanningsWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
@@ -21,6 +23,7 @@ import { openMessage, openQuestion } from '../../popups';
 import { RATIOS, useLayout } from '../../theme';
 import { checkWaitingCharacter } from '../immediateDialogs';
 import { PlanningCard } from './PlanningCard';
+import { PlanningGroup } from './PlanningGroup';
 
 const MAX_WARNINGS = 5;
 
@@ -80,37 +83,66 @@ function askFinishTrimester(game: Game): void {
   });
 }
 
+type Group = { id: 'competitions'; athletes: Athlete[] };
+/** Card of an athlete, or header of a group. */
+type Item = { key: string; athlete?: Athlete; group?: Group };
+
+/** The athletes whose planning has to be chosen come first, then the groups of the other ones. */
+function getItems(game: Game, isGroupOpen: (id: string) => boolean): Item[] {
+  const groups: Group[] = [{ id: 'competitions', athletes: getRegisteredAthletes(game) }];
+  const createItem = (athlete: Athlete): Item => ({ key: athlete.id, athlete });
+  const others = game.team.filter(
+    athlete => !groups.some(({ athletes }) => athletes.includes(athlete)));
+  return [
+    ...others.map(createItem),
+    ...groups.filter(({ athletes }) => athletes.length > 0).flatMap(group => [
+      { key: group.id, group }, ...isGroupOpen(group.id) ? group.athletes.map(createItem) : []]),
+  ];
+}
+
 export function PlanificationScreen() {
-  const { width, height, unit } = useLayout();
+  const layout = useLayout();
+  const { height, unit } = layout;
   const game = useGame();
   const [isFolded, toggle] = useToggledIds('planification_folded');
+  const [isGroupOpen, toggleGroup] = useToggledIds('planification_groups');
+  const items = getItems(game, isGroupOpen);
   const { planification } = TEXT.data;
   return (
     <Screen
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
-      onBack={() => ROUTER.navigate('game')}
+      onBack={() => ROUTER.navigate(isSeasonOpen(game) ? 'season_inscriptions' : 'game')}
       footer={(
         <Button
-          label={planification.validate} color="gold" width={RATIOS.cardWidth * width}
+          label={planification.validate} color="gold" width={RATIOS.cardWidth * layout.width}
           height={RATIOS.buttonBottomBar * height} guideId="validate_button"
           onPress={() => askFinishTrimester(game)}
         />
       )}>
-      {area => (
-        <Card width={area.width} title={planification.planification} style={{ height: area.height }}>
-          <ScrollArea isMain isLong>
-            <ProgressiveList isCached items={game.team} getKey={athlete => athlete.id}>
-              {(athlete, index) => (
-                <PlanningCard
-                  athlete={athlete} width={area.width - LIST_MARGINS * unit}
-                  isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
-                  guideId={index === 0 ? 'planning_card' : undefined}
-                />
-              )}
-            </ProgressiveList>
-          </ScrollArea>
-        </Card>
-      )}
+      {area => {
+        const width = area.width - LIST_MARGINS * unit;
+        return (
+          <Card width={area.width} title={planification.planification} style={{ height: area.height }}>
+            <ScrollArea isMain isLong>
+              <ProgressiveList isCached items={items} getKey={({ key }) => key}>
+                {({ group, athlete }, index) => athlete !== undefined ? (
+                  <PlanningCard
+                    athlete={athlete} width={width}
+                    isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
+                    guideId={index === 0 ? 'planning_card' : undefined}
+                  />
+                ) : (
+                  <PlanningGroup
+                    title={planification[`group_${group!.id}`]} athletes={group!.athletes}
+                    width={width} isFolded={!isGroupOpen(group!.id)}
+                    onFold={() => toggleGroup(group!.id)}
+                  />
+                )}
+              </ProgressiveList>
+            </ScrollArea>
+          </Card>
+        );
+      }}
     </Screen>
   );
 }

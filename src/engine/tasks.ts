@@ -1,5 +1,4 @@
 /** Unlocked menus, and tasks that the user should not forget. */
-import { ACTIVITIES } from './activities';
 import { MIN_FATIGUE_TIRED } from './constants';
 import { DILEMMAS, EVENTS, MAX_COMPLEX_LEVEL, SPORTS_COMPLEX_LEVELS } from './data';
 import type { Game } from './game';
@@ -130,7 +129,7 @@ export function getNavigationMenus(game: Game): { id: MenuId; badge: number }[] 
 }
 
 export type TaskId =
-  | 'dilemma' | 'rewards' | 'money' | 'tired' | 'season' | 'hurt' | 'recruit' | 'offers'
+  | 'dilemma' | 'rewards' | 'money' | 'tired' | 'hurt' | 'recruit' | 'offers'
   | 'research' | 'rooms';
 export type Task = {
   id: TaskId;
@@ -177,12 +176,6 @@ export function getTasks(game: Game): Task[] {
       game.team, athlete => athlete.fatigue >= MIN_FATIGUE_TIRED && !athlete.isHurt);
     if (numberTired > 0 && game.unlockedModes.includes('fatigue')) {
       addTask('tired', 'planification', numberTired, true);
-    }
-    // The competitions only take place once a year
-    if (game.team.length > 0 && game.isCompetitionSeason() && game.areCompetitionsUnlocked() &&
-        !game.team.some(
-          athlete => ACTIVITIES[athlete.currentPlanning[0]].category === 'competition')) {
-      addTask('season', 'planification', 0, true);
     }
   }
 

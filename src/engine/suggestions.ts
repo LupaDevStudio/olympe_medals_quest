@@ -1,12 +1,10 @@
 /** Choice of the most suitable activity for an athlete, selected first in the popup. */
 import {
-  ACTIVITIES, Activity, CompetitionActivity, computeState, InterviewActivity, JobActivity,
+  ACTIVITIES, Activity, computeState, InterviewActivity, JobActivity,
   getTimeAbsentLeft, LearnSportActivity, SecretActivity, SponsorActivity, SportsActivity, StatsActivity,
   TribuneActivity,
 } from './activities';
 import type { Athlete } from './athlete';
-import { estimateCompetition } from './competitions';
-import { REWARD_COMPETITION } from './constants';
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { maxBy, minBy } from './math';
@@ -85,13 +83,6 @@ export function getBestTreatment(game: Game, athlete: Athlete): Activity | undef
 function getInterest(game: Game, athlete: Athlete, activity: Activity, position: number): number {
   if (activity instanceof JobActivity) {
     return activity.getGain(athlete, position);
-  }
-  if (activity instanceof CompetitionActivity) {
-    // Money won on average
-    const { podium, victory } = estimateCompetition(game, activity, athlete);
-    const rewards = REWARD_COMPETITION[activity.type][activity.sportCategory]!;
-    return victory * rewards[1] + (podium - victory) * (rewards[2] + rewards[3]) / 2 -
-      activity.price;
   }
   if (activity instanceof LearnSportActivity) {
     return activity.getNewPoints(athlete);

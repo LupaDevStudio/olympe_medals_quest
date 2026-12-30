@@ -22,7 +22,7 @@ const GUIDE_CHARACTERS: Record<string, string> = {
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
   'game', 'planification', 'schedule', 'team', 'recruit', 'sports_menu', 'sports_complex',
-  'competition_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
+  'competition_inscriptions', 'season_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
 
 export type GuideStep = {
   /** Elements that the user can touch, or which are being explained. */
@@ -176,10 +176,6 @@ class GuideManager {
     const hasActivity = (prefix: string) =>
       popup?.activities.some(activityId => activityId.startsWith(prefix)) ?? false;
     switch (id) {
-      case 'competition_details':
-        return popup?.category === 'competition' ? ['description'] : [];
-      case 'competition_category':
-        return ['category_competition'];
       case 'learn_sport':
         return hasActivity('start_new_sport_') ? ['category_others'] : [];
       case 'transfer_sport':
