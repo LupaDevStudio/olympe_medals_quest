@@ -4,7 +4,8 @@ import { View } from 'react-native';
 
 import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION, useGame } from '../../app/session';
-import { Button, IconButton } from '../../components/Button';
+import { ArrowsFooter } from '../../components/ArrowsFooter';
+import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Icon } from '../../components/Icon';
 import { FittedLabel, Label } from '../../components/Label';
@@ -28,8 +29,6 @@ import { COLORS, FONT_SIZES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '.
 import { ActivityPopup } from './ActivityPopup';
 import { getActivityWarning } from './activityWarning';
 
-/** Height of the arrows compared to the button between them. */
-const ARROW_RATIO = 0.8;
 const INJURY_WEIGHT = 1.43;
 
 /** Write the name of an information above its value. */
@@ -137,10 +136,9 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const layout = useLayout();
   const { unit } = layout;
   const game = useGame();
-  const { schedule: texts, accessibility } = TEXT.data;
+  const { schedule: texts } = TEXT.data;
   const mainSport = athlete.getMainSport(game.unlockedSports);
   const money = athlete.getTrimesterMoney();
-  const hasOthers = game.team.length > 1;
 
   const goToAthlete = (offset: number) => {
     const { team } = game;
@@ -152,29 +150,19 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
     SESSION.save();
   };
 
-  const footerHeight = RATIOS.buttonBottomBar * layout.height;
-  const arrowSize = ARROW_RATIO * footerHeight;
-  const footerWidth = RATIOS.cardWidth * layout.width -
-    (hasOthers ? 2 * (arrowSize + 0.03 * layout.width) : 0);
-  const arrow = (icon: string, label: string, offset: number) => hasOthers && (
-    <IconButton
-      icon={icon} label={label} size={arrowSize} style={{ alignSelf: 'center' }}
-      onPress={() => goToAthlete(offset)}
-    />
-  );
   return (
     <Screen
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
       onBack={() => ROUTER.goBack()}
       footer={(
-        <>
-          {arrow('left_arrow', accessibility.previous, -1)}
-          <Button
-            label={texts.back} color="gold" width={footerWidth} height={footerHeight}
-            guideId="schedule_validate" onPress={() => ROUTER.navigate('planification')}
-          />
-          {arrow('right_arrow', accessibility.next, 1)}
-        </>
+        <ArrowsFooter hasArrows={game.team.length > 1} onMove={goToAthlete}>
+          {(width, height) => (
+            <Button
+              label={texts.back} color="gold" width={width} height={height}
+              guideId="schedule_validate" onPress={() => ROUTER.navigate('planification')}
+            />
+          )}
+        </ArrowsFooter>
       )}>
       {({ width, height }) => {
         const contentWidth = 0.9 * width;

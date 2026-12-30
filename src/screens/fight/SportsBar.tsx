@@ -2,9 +2,9 @@
 import React, { ComponentRef, ReactNode, useEffect, useRef } from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { ArrowsFooter } from '../../components/ArrowsFooter';
 import { SportBadge } from '../../components/AthletePortrait';
 import { Label } from '../../components/Label';
-import { FlatIconButton } from '../../components/Options';
 import { Touchable } from '../../components/Touchable';
 import { TEXT } from '../../i18n/text';
 import {
@@ -69,27 +69,15 @@ export function SportsBar({ sports, index, onSelect }: Props) {
 
 type FooterProps = Props & {
   /** Main button of the screen, between the two arrows. */
-  children: (width: number) => ReactNode;
+  children: (width: number, height: number) => ReactNode;
 };
 
 export function SportsFooter({ sports, index, onSelect, children }: FooterProps) {
-  const { width, height } = useLayout();
-  const { previous, next } = TEXT.data.accessibility;
-  if (sports.length === 1) {
-    return children(RATIOS.cardWidth * width);
-  }
-  const size = { width: 0.16 * width, height: RATIOS.buttonBottomBar * height };
   return (
-    <>
-      <FlatIconButton
-        icon="left_arrow" label={previous} isDisabled={index === 0} {...size}
-        onPress={() => onSelect(index - 1)}
-      />
-      {children((RATIOS.cardWidth - 0.38) * width)}
-      <FlatIconButton
-        icon="right_arrow" label={next} isDisabled={index === sports.length - 1} {...size}
-        onPress={() => onSelect(index + 1)}
-      />
-    </>
+    <ArrowsFooter
+      hasArrows={sports.length > 1} hasPrevious={index > 0} hasNext={index < sports.length - 1}
+      onMove={offset => onSelect(index + offset)}>
+      {children}
+    </ArrowsFooter>
   );
 }

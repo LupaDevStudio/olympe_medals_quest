@@ -179,34 +179,3 @@ export const ChoiceCard = ({
     )}
   </StackCard>
 );
-
-type FlatIconButtonProps = {
-  icon: string;
-  label: string;
-  onPress: () => void;
-  width: number;
-  height: number;
-  isDisabled?: boolean;
-  style?: StyleProp<ViewStyle>;
-};
-
-/** Discreet button without any relief. */
-export function FlatIconButton({
-  icon, label, onPress, width, height, isDisabled = false, style,
-}: FlatIconButtonProps) {
-  const unit = useUnit();
-  return (
-    <Touchable
-      label={label}
-      onPress={isDisabled ? undefined : onPress}
-      style={[{
-        width, height, alignItems: 'center', justifyContent: 'center',
-        borderRadius: RADIUS.button * unit, backgroundColor: COLORS.segments,
-      }, style]}
-      pressedStyle={{ backgroundColor: COLORS.border }}>
-      <Icon
-        name={icon} size={22 * unit} color={COLORS.white} style={{ opacity: isDisabled ? 0.3 : 1 }}
-      />
-    </Touchable>
-  );
-}

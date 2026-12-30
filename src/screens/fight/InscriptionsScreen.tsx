@@ -20,7 +20,7 @@ import { getAthletesForFight } from '../../engine/sorting';
 import { getFightWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
-import { COLORS, LINES, RATIOS, SIZES, useLayout } from '../../theme';
+import { COLORS, LINES, SIZES, useLayout } from '../../theme';
 import { InscriptionCard } from './InscriptionCard';
 import { RivalsCard } from './RivalsCard';
 import { SportsBar, SportsFooter } from './SportsBar';
@@ -75,7 +75,7 @@ function askLaunchFight(game: Game): void {
 }
 
 export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['competition_inscriptions']) {
-  const { height: screenHeight, unit } = useLayout();
+  const { unit } = useLayout();
   const game = useGame();
   useState(() => prepareRivals(game));
   const sports = game.unlockedSports;
@@ -100,10 +100,10 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
       onBack={() => ROUTER.navigate('game')}
       footer={(
         <SportsFooter {...tabs}>
-          {width => (
+          {(width, height) => (
             <Button
               label={texts.launch} color="gold" width={width} guideId="validate_button"
-              height={RATIOS.buttonBottomBar * screenHeight} isDisabled={!canLaunchFight(game)}
+              height={height} isDisabled={!canLaunchFight(game)}
               onPress={() => askLaunchFight(game)}
             />
           )}
