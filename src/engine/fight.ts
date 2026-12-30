@@ -9,7 +9,7 @@ import {
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { generateRival } from './generation';
-import { clamp, copyData, count, range, round, sum } from './math';
+import { addOnce, clamp, copyData, count, range, round, sum } from './math';
 import { launchNewPhase } from './phases';
 import { chooseWeighted, gauss, random, sample, uniform } from './random';
 import type { Champion, ChampionMedal, TacticId } from './types';
@@ -311,6 +311,32 @@ function drawFirstFightRound(game: Game, sportId: string, chosenTactics: Tactics
   }
 }
 
+/** Events of an athlete during the current FIGHT, before and after a given one. */
+export function getOtherEvents(
+  game: Game, sportId: string, athleteId: string,
+): { previous: string[]; next: string[] } {
+  const others = Object.keys(game.fightState).filter(
+    id => id !== sportId && game.selectedAthletesSummer[id].includes(athleteId));
+  return {
+    previous: others.filter(id => isEventFinished(game, id)),
+    next: others.filter(id => !isEventFinished(game, id)),
+  };
+}
+
+/** Our athletes begin their next events as tired, or as injured, as they finish this one. */
+function keepEfforts(game: Game, sportId: string): void {
+  const { efforts, injured } = game.fightState[sportId];
+  for (const athleteId of game.selectedAthletesSummer[sportId]) {
+    for (const nextId of getOtherEvents(game, sportId, athleteId).next) {
+      const nextState = game.fightState[nextId];
+      nextState.efforts[athleteId] = efforts[athleteId];
+      if (injured.includes(athleteId)) {
+        addOnce(nextState.injured, [athleteId]);
+      }
+    }
+  }
+}
+
 /** Play the next round, the tactic being balanced for the athletes who do not have any. */
 export function playRound(game: Game, sportId: string, chosenTactics: Tactics = {}): void {
   if (isEventFinished(game, sportId)) {
@@ -334,6 +360,7 @@ export function playRound(game: Game, sportId: string, chosenTactics: Tactics = 
   state.rounds.push(scores);
   if (state.rounds.length >= NUMBER_ROUNDS) {
     game.fightResults[sportId] = getRanking(game, sportId).map(({ athlete }) => athlete.id);
+    keepEfforts(game, sportId);
   }
 }
 

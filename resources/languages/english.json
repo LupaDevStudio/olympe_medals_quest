@@ -1084,7 +1084,7 @@
         },
         "event": {
             "title": "The events of the FIGHT",
-            "text": "Each event is played in three rounds, and the points add up. Choose a tactic for your athletes before each round.\n\nCareful: regular result, and the athlete recovers.\nAll out: more points on average, but irregular, tiring and risky.\n\nTake risks when you are behind, and protect your lead when you are ahead!"
+            "text": "Each event is played in three rounds, and the points add up. Choose a tactic for your athletes before each round.\n\nCareful: regular result, and the athlete recovers.\nAll out: more points on average, but irregular, tiring and risky.\n\nTake risks when you are behind, and protect your lead when you are ahead!\n\nIf an athlete takes part in several events, they keep their fatigue and their injuries from one to the next."
         },
         "traits": {
             "title": "Character traits",
@@ -1630,6 +1630,9 @@
         "fresh": "In shape",
         "skip_title": "Finish automatically",
         "skip_text": "All the remaining rounds will be played automatically, with the \"Normal\" tactic, and you will go directly to the results.\n\nDo you want to continue?",
+        "previous_event": "Previous event: @. The fatigue is kept.",
+        "previous_event_fresh": "Previous event: @. No fatigue to recover from.",
+        "next_events": "Next event: @. The fatigue will be kept.",
         "tactics": {
             "careful": "Careful",
             "balanced": "Normal",

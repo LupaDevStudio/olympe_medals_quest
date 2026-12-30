@@ -1084,7 +1084,7 @@
         },
         "event": {
             "title": "Les épreuves du FIGHT",
-            "text": "Chaque épreuve se joue en trois manches, et les points s'additionnent. Choisissez une tactique pour vos athlètes avant chaque manche.\n\nPrudent : résultat régulier, et l'athlète récupère.\nÀ fond : plus de points en moyenne, mais irrégulier, essoufflant et risqué.\n\nPrenez des risques quand vous êtes derrière, et protégez votre avance quand vous êtes devant !"
+            "text": "Chaque épreuve se joue en trois manches, et les points s'additionnent. Choisissez une tactique pour vos athlètes avant chaque manche.\n\nPrudent : résultat régulier, et l'athlète récupère.\nÀ fond : plus de points en moyenne, mais irrégulier, essoufflant et risqué.\n\nPrenez des risques quand vous êtes derrière, et protégez votre avance quand vous êtes devant !\n\nSi un athlète participe à plusieurs épreuves, il garde sa fatigue et ses blessures de l'une à l'autre."
         },
         "traits": {
             "title": "Traits de caractère",
@@ -1630,6 +1630,9 @@
         "fresh": "En forme",
         "skip_title": "Terminer automatiquement",
         "skip_text": "Toutes les manches restantes seront jouées automatiquement, avec la tactique « Normal », et vous verrez directement les résultats.\n\nVoulez-vous continuer ?",
+        "previous_event": "Épreuve précédente : @. Sa fatigue est conservée.",
+        "previous_event_fresh": "Épreuve précédente : @. Aucune fatigue à récupérer.",
+        "next_events": "Prochaine épreuve : @. Sa fatigue y sera conservée.",
         "tactics": {
             "careful": "Prudent",
             "balanced": "Normal",

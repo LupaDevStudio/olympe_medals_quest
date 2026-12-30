@@ -19,7 +19,8 @@ import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import type { Athlete } from '../../engine/athlete';
 import { COUNTRY_NAME, MIN_FATIGUE_TIRED } from '../../engine/constants';
 import {
-  finishEvent, getNextEvent, getRanking, isEventFinished, NUMBER_ROUNDS, playRound, TACTICS_IDS,
+  finishEvent, getNextEvent, getOtherEvents, getRanking, isEventFinished, NUMBER_ROUNDS, playRound,
+  TACTICS_IDS,
 } from '../../engine/fight';
 import type { Game } from '../../engine/game';
 import type { TacticId } from '../../engine/types';
@@ -87,6 +88,21 @@ function getState(game: Game, sportId: string, athlete: Athlete): [string, strin
     ? [texts.tired, COLORS.gold] : [texts.fresh, COLORS.gain];
 }
 
+/** Tell that the athlete keeps the same fatigue during several events. */
+function getOtherEventsText(game: Game, sportId: string, athlete: Athlete): string {
+  const { competition_event: texts, sports } = TEXT.data;
+  const { rounds, injured, efforts } = game.fightState[sportId];
+  const { previous, next } = getOtherEvents(game, sportId, athlete.id);
+  const write = (text: string, ids: string[]) =>
+    text.replace('@', ids.map(id => sports[id].name).join(', '));
+  const isAffected = efforts[athlete.id] > 0 || injured.includes(athlete.id);
+  return [
+    ...previous.length > 0 && rounds.length === 0
+      ? [write(isAffected ? texts.previous_event : texts.previous_event_fresh, previous)] : [],
+    ...next.length > 0 ? [write(texts.next_events, next)] : [],
+  ].join('\n');
+}
+
 /* Cards */
 
 type TacticProps = {
@@ -107,6 +123,7 @@ function TacticCard({
   const { competition_event: texts, traits } = TEXT.data;
   const { rounds, injured } = game.fightState[sportId];
   const [state, color] = getState(game, sportId, athlete);
+  const otherEvents = getOtherEventsText(game, sportId, athlete);
   return (
     <StackCard accentColor={COLORS.gold} guideId={hasGuide ? 'tactic_card' : undefined}>
       <Row>
@@ -123,6 +140,9 @@ function TacticCard({
         onSelect={onSelect} isDisabled={injured.includes(athlete.id)} width={width - 24 * unit}
         guideId={hasGuide ? 'tactics' : undefined}
       />
+      {otherEvents !== '' && (
+        <Label size={FONT_SIZES.small} color={COLORS.grayText}>{otherEvents}</Label>
+      )}
     </StackCard>
   );
 }
