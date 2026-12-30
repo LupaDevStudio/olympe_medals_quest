@@ -9,6 +9,7 @@ import {
   getPendingExplanations, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
   STATE_GUIDES,
 } from '../engine/guides';
+import { getAthletesForFight } from '../engine/sorting';
 import { USER_DATA } from '../engine/userData';
 import { ACTIVITY_POPUP_STATE } from './popupState';
 import { showSportInTree } from './sportsTree';
@@ -299,7 +300,7 @@ class GuideManager {
     if (game.selectedAthletesSummer[sportId].length > 0) {
       return show('inscription_validate', 'validate_button');
     }
-    const athlete = game.team.find(other => sportId in other.sports &&
+    const athlete = getAthletesForFight(game.team, sportId).find(other =>
       game.canSelectAthlete(other, sportId) && hasTarget(`inscription_${other.id}`));
     if (athlete === undefined) {
       return null;

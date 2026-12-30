@@ -3,7 +3,7 @@ import { STATS } from '../src/engine/constants';
 import { SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
-import { sortAthletes } from '../src/engine/sorting';
+import { getAthletesForFight, sortAthletes } from '../src/engine/sorting';
 
 const AGES = [24, 31, 19, 27];
 
@@ -33,4 +33,18 @@ test.each(STATS)('the best athletes in %s come first', stat => {
   team.forEach((athlete, index) => { athlete.stats[stat].points = [12, 40, 3, 25][index]; });
   expect(sortAthletes(team, stat, unlockedSports).map(({ stats }) => stats[stat].points))
     .toEqual([40, 25, 12, 3]);
+});
+
+test('the best athletes in the sport come first for the FIGHT, and the absent ones at the end', () => {
+  const [sport, other] = SPORTS_IDS;
+  const { team } = createTeam();
+  team.forEach((athlete, index) => {
+    athlete.sports = { [sport]: { points: [12, 40, 60, 25][index], learning_rate: 1 } };
+  });
+  // The level in another sport does not matter
+  team[0].sports[other] = { points: 90, learning_rate: 1 };
+  team[2].makeUnavailable('injury_1', 2);
+  expect(getAthletesForFight(team, sport).map(({ age }) => age))
+    .toEqual([31, 27, 24, 19]);
+  expect(getAthletesForFight(team, other).map(({ age }) => age)).toEqual([24]);
 });

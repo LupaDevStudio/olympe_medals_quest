@@ -16,6 +16,7 @@ import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { MAX_ATHLETES_TO_SELECT } from '../../engine/constants';
 import { prepareRivals, simulateFight, startFight } from '../../engine/fight';
 import type { Game } from '../../engine/game';
+import { getAthletesForFight } from '../../engine/sorting';
 import { getFightWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
@@ -90,7 +91,7 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
       setFoldedIds([]);
     },
   };
-  const athletes = game.team.filter(athlete => sportId in athlete.sports);
+  const athletes = getAthletesForFight(game.team, sportId);
   return (
     <Screen
       title={TEXT.data.general.edition.replace('@', String(game.currentEdition))}

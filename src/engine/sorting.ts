@@ -53,6 +53,12 @@ export function sortAthletes(
     getLevel(second, sportId) - getLevel(first, sportId));
 }
 
+/** Athletes practising a sport, from the best one to the worst one, then the absent ones. */
+export function getAthletesForFight(athletes: Athlete[], sportId: string): Athlete[] {
+  const sorted = sortAthletes(filterAthletes(athletes, sportId), 'level', [], sportId);
+  return [...sorted.filter(({ isHurt }) => !isHurt), ...sorted.filter(({ isHurt }) => isHurt)];
+}
+
 export function getSportsOfAthletes(athletes: Athlete[]): string[] {
   return SPORTS_IDS.filter(id => athletes.some(athlete => id in athlete.sports));
 }
