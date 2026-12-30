@@ -1,5 +1,6 @@
 /** Rewards and rivals of a sport, before the FIGHT. */
-import React, { useRef } from 'react';
+import React, { ReactNode, useRef } from 'react';
+import { View } from 'react-native';
 
 import { SESSION, useGame } from '../../app/session';
 import { AthletePortrait, Flag } from '../../components/AthletePortrait';
@@ -24,6 +25,8 @@ const MAX_CHAMPIONS = 3;
 /** Only the last medals can be displayed. */
 const MAX_MEDALS = 4;
 const CHAMPION_HEIGHT = 32;
+const SECTIONS_GAP = 14;
+const ROWS_GAP = 8;
 
 function ChampionRow({ athlete, sportId }: { athlete: Athlete; sportId: string }) {
   const unit = useUnit();
@@ -39,6 +42,16 @@ function ChampionRow({ athlete, sportId }: { athlete: Athlete; sportId: string }
       {getChampionMedals(game, sportId, athlete.id).slice(-MAX_MEDALS).map(
         ({ type }, index) => <Medal key={index} type={type} size={0.7 * height} />)}
     </Row>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  const unit = useUnit();
+  return (
+    <View style={{ gap: ROWS_GAP * unit }}>
+      <Label font="title" size={FONT_SIZES.button}>{title}</Label>
+      {children}
+    </View>
   );
 }
 
@@ -75,34 +88,36 @@ export function RivalsCard({ sportId, width }: { sportId: string; width: number 
   };
   const formatChance = (ratio: number) => String(Math.round(100 * ratio));
   return (
-    <StackCard backgroundColor={COLORS.cardInCard} gap={5}>
+    <StackCard backgroundColor={COLORS.cardInCard} gap={SECTIONS_GAP}>
       <Label size={FONT_SIZES.small} color={COLORS.gold}>{getRewardsText(category)}</Label>
-      <Label font="title" size={FONT_SIZES.button}>{texts.champions}</Label>
-      {champions.length === 0 && (
-        <Label size={FONT_SIZES.small} color={COLORS.grayText}>{texts.no_champion}</Label>
-      )}
-      {champions.slice(0, MAX_CHAMPIONS).map(
-        athlete => <ChampionRow key={athlete.id} athlete={athlete} sportId={sportId} />)}
-      {/* The victories of the user attract better rivals */}
-      {prestige > 1 && (
-        <Label size={FONT_SIZES.small} color={COLORS.grayText}>
-          {texts.prestige.replace('@', formatChance(prestige - 1))}
-        </Label>
-      )}
+      <Section title={texts.champions}>
+        {champions.length === 0 && (
+          <Label size={FONT_SIZES.small} color={COLORS.grayText}>{texts.no_champion}</Label>
+        )}
+        {champions.slice(0, MAX_CHAMPIONS).map(
+          athlete => <ChampionRow key={athlete.id} athlete={athlete} sportId={sportId} />)}
+        {/* The victories of the user attract better rivals */}
+        {prestige > 1 && (
+          <Label size={FONT_SIZES.small} color={COLORS.grayText}>
+            {texts.prestige.replace('@', formatChance(prestige - 1))}
+          </Label>
+        )}
+      </Section>
       {isScouted && scoutedAthletes.length > 0 && (
-        <Label font="title" size={FONT_SIZES.button}>{texts.our_chances}</Label>
+        <Section title={texts.our_chances}>
+          {scoutedAthletes.map(athlete => {
+            const { medal, gold } = getProbabilities(sportId, athlete);
+            return (
+              <Row key={athlete.id}>
+                <Label size={FONT_SIZES.small} lines={1} style={{ flex: 1 }}>
+                  {athlete.fullName}
+                </Label>
+                <ForecastLabel podium={medal} gold={gold} />
+              </Row>
+            );
+          })}
+        </Section>
       )}
-      {isScouted && scoutedAthletes.map(athlete => {
-        const { medal, gold } = getProbabilities(sportId, athlete);
-        return (
-          <Row key={athlete.id}>
-            <Label size={FONT_SIZES.small} lines={1} style={{ flex: 1 }}>
-              {athlete.fullName}
-            </Label>
-            <ForecastLabel podium={medal} gold={gold} />
-          </Row>
-        );
-      })}
       <Row>
         <Button
           label={texts.auto} {...button}
