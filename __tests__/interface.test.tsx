@@ -19,7 +19,7 @@ import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
 import { TEXT } from '../src/i18n/text';
 import { getPortraitKey, PORTRAITS } from '../src/portraits/images';
 import {
-  closeApp, createGame, find, findAll, getTexts, goTo, openApp, press, wait,
+  closeApp, createGame, find, findAll, findHosts, getTexts, goTo, openApp, press, wait,
 } from './helpers/interface';
 
 const playEffect = jest.spyOn(effects, 'playEffect').mockImplementation(() => {});
@@ -253,6 +253,16 @@ describe('screens', () => {
     expect(data.game_1.money).toBe(1234);
     USER_DATA.load(data);
     expect(USER_DATA.games[1]!.team).toHaveLength(3);
+  });
+
+  test('opening a popup does not move the native views of the screen', async () => {
+    await openApp();
+    // Android stops displaying anything if the view of the layer only exists for some values
+    const getLayers = () => findHosts(({ props }) =>
+      'accessibilityElementsHidden' in props && props.pointerEvents === undefined);
+    expect(getLayers().map(({ props }) => props.collapsable)).toEqual([false]);
+    await act(async () => { OVERLAYS.open({ render: () => <View /> }); });
+    expect(getLayers().map(({ props }) => props.collapsable)).toEqual([false, false]);
   });
 });
 

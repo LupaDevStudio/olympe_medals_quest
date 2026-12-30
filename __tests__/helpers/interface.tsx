@@ -85,5 +85,9 @@ export async function press(label: string | RegExp): Promise<void> {
   await wait(50);
 }
 
+/** Native views, which are the ones without any component. */
+export const findHosts = (predicate: (element: ReactTestInstance) => boolean) =>
+  renderer.root.findAll(element => typeof element.type === 'string' && predicate(element));
+
 /** All the texts displayed. */
 export const getTexts = (): string => JSON.stringify(renderer.toJSON());
