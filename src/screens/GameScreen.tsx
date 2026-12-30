@@ -28,15 +28,13 @@ import {
 } from '../engine/goals';
 import {
   getTasks, getWaitingCharacter, getWaitingCharacterName, isCharacterKnown,
-  isDialogWaitingAtFight, mustChooseSport, mustRecruit, Task, TaskId,
+  isTeamAtFight, mustChooseSport, mustRecruit, Task, TaskId,
 } from '../engine/tasks';
 import type { Contract, Goal } from '../engine/types';
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, useLayout, useUnit } from '../theme';
 import { displayPendingPopups } from './pendingPopups';
 
-/** Departure of the team for its first FIGHT. */
-const DIALOG_FIRST_TRIP = 'olympe_first_trip';
 /** Heights compared to the one of the screen. */
 const SITUATION_HEIGHT = 0.12;
 const BUTTON_HEIGHT = 0.07;
@@ -210,11 +208,7 @@ function getBackground(game: Game): string | undefined {
   if (game.year === 3 && game.trimester === 1 && game.notificationsList.length === 2) {
     return 'office';
   }
-  // The team is at the FIGHT once the first trip has been told, and until the dialogs following
-  // the last event
-  const isAtFight = !game.notificationsList.includes(DIALOG_FIRST_TRIP) &&
-    (game.getMainAction() !== 'plan' || isDialogWaitingAtFight(game));
-  return isAtFight ? FIGHT_BACKGROUND : undefined;
+  return isTeamAtFight(game) ? FIGHT_BACKGROUND : undefined;
 }
 
 const getYearTitle = (game: Game) => {

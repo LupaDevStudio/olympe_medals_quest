@@ -74,10 +74,18 @@ export function mustRecruit(game: Game): boolean {
     game.recrutableAthletes.some(athlete => game.canRecruitAthlete(athlete));
 }
 
-/** Whether someone waits for the user at the place of the FIGHT. */
-export function isDialogWaitingAtFight(game: Game): boolean {
-  return game.notificationsList.some(
-    id => TEXT.dialogs[id]?.[0].background.startsWith('fight_'));
+/** Whether a dialog takes place in the country of the FIGHT. */
+const isDialogAtFight = (dialogId: string): boolean =>
+  /^(fight_|stadium)/.test(TEXT.dialogs[dialogId]?.[0].background ?? '');
+
+/** Whether the team has travelled to the FIGHT, or has not come back yet. */
+export function isTeamAtFight(game: Game): boolean {
+  if (game.getMainAction() === 'plan') {
+    return game.notificationsList.some(isDialogAtFight);
+  }
+  // The dialogs taking place in Elysia come before the departure
+  const [nextDialog] = game.notificationsList;
+  return nextDialog === undefined || isDialogAtFight(nextDialog);
 }
 
 /* Characters */

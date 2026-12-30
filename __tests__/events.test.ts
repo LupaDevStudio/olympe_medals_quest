@@ -7,6 +7,7 @@ import { addImmediateNotifications, updateNotifications } from '../src/engine/ev
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
 import { finishDialog } from '../src/engine/phases';
+import { isTeamAtFight } from '../src/engine/tasks';
 import { TEXT } from '../src/i18n/text';
 import { getDialogFrames } from '../src/screens/dialog/frames';
 import { createGame } from './helpers/interface';
@@ -174,5 +175,23 @@ test('Narcisse does not suggest anything dishonest after the ending of Ariane', 
     if (JSON.stringify(choices).includes('cheating')) {
       expect(isDilemmaPossible(game, id)).toBe(false);
     }
+  }
+});
+
+test.each([
+  [4, 3, ['olympe_first_trip', 'clerk_inscription'], false], [4, 3, ['clerk_inscription'], true],
+  [20, 3, ['theresa_blackout'], false], [20, 3, [], true], [16, 3, ['midas_hotel'], true],
+  [20, 4, [], false], [20, 1, [], false],
+])('year %i, trimester %i, with the dialogs %j, the team is at the FIGHT: %s',
+  (year, trimester, dialogs, isAtFight) => {
+    expect(isTeamAtFight(createGame({ year, trimester, notifications_list: dialogs })))
+      .toBe(isAtFight);
+  });
+
+test('there is no music in the canteen as long as there is no electricity', () => {
+  let volume = 1;
+  for (const frame of TEXT.dialogs.theresa_blackout) {
+    volume = frame.volume ?? volume;
+    expect(volume).toBe(frame.background === 'canteen_candles' ? 0 : 1);
   }
 });

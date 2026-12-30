@@ -5014,7 +5014,8 @@
             "expression": "surprised",
             "text": "(Not a single light left on the whole island. The day before leaving for the FIGHT, of course.)",
             "background": "canteen_candles",
-            "music": "canteen"
+            "music": "canteen",
+            "volume": 0
         },
         {
             "character": "hector",
@@ -5195,7 +5196,8 @@
             "expression": "thinking",
             "text": "Huh. It came back by itself.",
             "background": "canteen",
-            "shake": "flash"
+            "shake": "flash",
+            "volume": 1
         },
         {
             "character": "hector",
@@ -5210,10 +5212,17 @@
             "background": "canteen"
         },
         {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "And the radio too, while you're at it. To save money. Nothing else.",
+            "background": "canteen"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Tomorrow, we will face the whole world. Tonight, we switched the light off on purpose.)",
-            "background": "canteen_candles"
+            "background": "canteen_candles",
+            "volume": 0
         }
     ],
     "ariane_pottery": [

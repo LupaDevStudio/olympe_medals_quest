@@ -5014,7 +5014,8 @@
             "expression": "surprised",
             "text": "(Plus une seule lumière sur toute l'île. La veille du départ pour le FIGHT, évidemment.)",
             "background": "canteen_candles",
-            "music": "canteen"
+            "music": "canteen",
+            "volume": 0
         },
         {
             "character": "hector",
@@ -5195,7 +5196,8 @@
             "expression": "thinking",
             "text": "Tiens. C'est r'venu tout seul.",
             "background": "canteen",
-            "shake": "flash"
+            "shake": "flash",
+            "volume": 1
         },
         {
             "character": "hector",
@@ -5210,10 +5212,17 @@
             "background": "canteen"
         },
         {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Et la radio avec, tant que vous y êtes. Par souci d'économie. Uniquement.",
+            "background": "canteen"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Demain, nous affronterons le monde entier. Ce soir, nous avons éteint la lumière exprès.)",
-            "background": "canteen_candles"
+            "background": "canteen_candles",
+            "volume": 0
         }
     ],
     "ariane_pottery": [
