@@ -1,10 +1,12 @@
 /** Lists of options, of which only one is selected. */
 import React from 'react';
 import { StyleProp, View, ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
+import { SPORTS } from '../engine/data';
 import { range } from '../engine/math';
 import type { GuideTargetId } from '../guides/targets';
-import { COLORS, FONT_SIZES, LINES, RADIUS, useUnit } from '../theme';
+import { COLORS, FONT_SIZES, LINES, RADIUS, STATS_COLORS, useUnit } from '../theme';
 import { StackCard } from './Card';
 import { Icon } from './Icon';
 import { FittedLabel, Label } from './Label';
@@ -15,6 +17,8 @@ const MAX_COLUMNS = 5;
 const MAX_CHARACTERS = 55;
 const OPTION_HEIGHT = 36;
 const GAP = 3;
+/** Outline with the colors of the skills. */
+const OUTLINE_WIDTH = 2;
 
 export type Option<Id extends string = string> = { id: Id; name: string };
 
@@ -105,6 +109,36 @@ export function OptionsGrid<Id extends string>(props: Omit<OptionsProps<Id>, 'co
   );
 }
 
+type SkillsOutlineProps = { sportId: string; width: number; height: number; radius: number };
+
+/** Outline of a button, with the color of each skill needed by a sport. */
+function SkillsOutline({ sportId, width, height, radius }: SkillsOutlineProps) {
+  const unit = useUnit();
+  const { stats } = SPORTS[sportId];
+  const line = OUTLINE_WIDTH * unit;
+  const [left, top] = [line / 2, line / 2];
+  const [right, bottom] = [width - left, height - top];
+  const curve = radius - line / 2;
+  const corner = (x: number, y: number) => `A${curve} ${curve} 0 0 1 ${x} ${y}`;
+  // Clockwise from the middle of the top, as the badges of the portraits
+  const path = `M${width / 2} ${top} H${right - curve} ${corner(right, top + curve)} ` +
+    `V${bottom - curve} ${corner(right - curve, bottom)} H${left + curve} ` +
+    `${corner(left, bottom - curve)} V${top + curve} ${corner(left + curve, top)} Z`;
+  const length = 2 * (right - left + bottom - top) + (2 * Math.PI - 8) * curve;
+  const part = length / stats.length;
+  return (
+    <Svg width={width} height={height} style={{ position: 'absolute', left: 0, top: 0 }}>
+      {stats.map((stat, index) => (
+        <Path
+          key={stat} d={path} fill="none" stroke={STATS_COLORS[stat]} strokeWidth={line}
+          {...stats.length > 1
+            ? { strokeDasharray: [part, length - part], strokeDashoffset: -index * part } : {}}
+        />
+      ))}
+    </Svg>
+  );
+}
+
 type IconOptionProps = {
   icon: string;
   /** Name read by the screen readers. */
@@ -125,6 +159,8 @@ export function IconOption({
   const color = isSelected ? COLORS.white : COLORS.grayText;
   const size = Math.min(width, height);
   const hasColors = icon.startsWith('sports/');
+  const sportId = icon.slice(icon.indexOf('/') + 1);
+  const hasOutline = hasColors && sportId in SPORTS;
   return (
     <Touchable
       role="radio" label={label} guideId={guideId}
@@ -132,7 +168,7 @@ export function IconOption({
       onPress={isSelected ? undefined : onPress}
       style={{
         width, height, alignItems: 'center', justifyContent: 'center', gap: 2 * unit,
-        borderRadius: RADIUS.button * unit, borderWidth: LINES.thin * 0.6 * unit,
+        borderRadius: RADIUS.button * unit, borderWidth: hasOutline ? 0 : LINES.thin * 0.6 * unit,
         borderColor: COLORS.border,
         backgroundColor: isSelected ? COLORS.selected : COLORS.segments,
       }}
@@ -148,6 +184,11 @@ export function IconOption({
           align="center" color={color}>
           {label}
         </FittedLabel>
+      )}
+      {hasOutline && (
+        <SkillsOutline
+          sportId={sportId} width={width} height={height} radius={RADIUS.button * unit}
+        />
       )}
     </Touchable>
   );
