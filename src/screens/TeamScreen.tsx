@@ -44,7 +44,7 @@ function getSortedValue(athlete: Athlete, order: AthletesOrder): string {
   }
   const stat = STATS.find(id => id === order);
   if (stat !== undefined) {
-    return `${TEXT.data.stats[stat]} : ${getRank(athlete.stats[stat].points).rank}`;
+    return TEXT.data.stats[stat] + TEXT.colon + getRank(athlete.stats[stat].points).rank;
   }
   return order === 'old_age' ? general.age.replace('@', String(athlete.age))
     : general.salary + TEXT.addCurrency(TEXT.formatShortMoney(athlete.salary));
