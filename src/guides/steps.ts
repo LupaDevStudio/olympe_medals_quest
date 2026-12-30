@@ -147,6 +147,10 @@ class GuideManager {
       this.scrollTo(id);
       return [id];
     }
+    if (id === 'distribution_tile') {
+      this.scrollTo(id);
+      return [id];
+    }
     if (id.startsWith('sport_level_')) {
       const sports = SPORTS_IDS.filter(
         sportId => SPORTS[sportId].category === Number(id[id.length - 1]));

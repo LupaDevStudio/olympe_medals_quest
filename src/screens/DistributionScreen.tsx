@@ -23,9 +23,14 @@ const GAP = 8;
 const NAME_HEIGHT = 28;
 const BADGE_SIZE = 46;
 
-type TileProps = { sportId: string; size: number; isFirst: boolean };
+type TileProps = {
+  sportId: string;
+  size: number;
+  /** Whether the guide shows this sport. */
+  isExplained: boolean;
+};
 
-function Tile({ sportId, size, isFirst }: TileProps) {
+function Tile({ sportId, size, isExplained }: TileProps) {
   const unit = useUnit();
   const game = useGame();
   const texts = TEXT.data.distribution;
@@ -38,7 +43,7 @@ function Tile({ sportId, size, isFirst }: TileProps) {
     : recruits > 0 ? TEXT.replaceNumber(texts.candidates, recruits) : texts.nobody;
   return (
     <Touchable
-      label={`${name}, ${text}`} guideId={isFirst ? 'distribution_tile' : undefined}
+      label={`${name}, ${text}`} guideId={isExplained ? 'distribution_tile' : undefined}
       onPress={() => {
         if (isCovered) {
           ROUTER.navigate('team', { filters: { sportId, group: 'all' } });
@@ -93,6 +98,8 @@ export function DistributionScreen() {
   const { distribution: texts, general } = TEXT.data;
   const sports = SPORTS_IDS.filter(id => game.unlockedSports.includes(id));
   const covered = sports.filter(id => game.team.some(athlete => id in athlete.sports));
+  // The guide is about the sports without anybody
+  const explainedSport = sports.find(id => !covered.includes(id)) ?? sports[0];
   const levels = [1, 2, 3].map(level => sports.filter(id => SPORTS[id].category === level));
   return (
     <Screen
@@ -112,7 +119,7 @@ export function DistributionScreen() {
                   <Label font="title" color={COLORS.grayText}>{`${general.level} ${index + 1}`}</Label>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP * unit }}>
                     {ids.map(id => 
-                      <Tile key={id} sportId={id} size={size} isFirst={id === sports[0]} />)}
+                      <Tile key={id} sportId={id} size={size} isExplained={id === explainedSport} />)}
                   </View>
                 </View>
               ))}

@@ -1,5 +1,5 @@
 /** Lists which can be scrolled, with the bar of the game. */
-import React, { ComponentRef, ReactNode, useEffect, useRef, useState } from 'react';
+import React, { ComponentRef, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 
 import { GuideTargetId, HostView, setMainScroll, useGuideTarget } from '../guides/targets';
@@ -47,25 +47,35 @@ export function ScrollArea({
   const [viewHeight, setViewHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
   const heights = useRef({ view: 0, content: 0 });
+  /** Element to show as soon as the size of the list is known. */
+  const waitingView = useRef<HostView | null>(null);
   const [isScrolling, setScrolling] = useState(false);
 
   useEffect(() => {
     scrollView.current?.scrollTo({ y: 0, animated: false });
   }, [resetKey]);
-  useEffect(() => isMain ? setMainScroll(view => {
-    if (content.current !== null) {
-      view.measureLayout(content.current, (_x, y) =>
-        {
-        const maxOffset = Math.max(0, heights.current.content - heights.current.view);
-        const target = Math.min(Math.max(0, y - GUIDE_MARGIN * unit), maxOffset);
-        scrollView.current?.scrollTo({ y: target, animated: false });
-      });
+  const scrollToView = useCallback((view: HostView) => {
+    const { view: visible, content: total } = heights.current;
+    if (visible === 0 || total === 0 || content.current === null) {
+      // The list has just been created: wait for its size
+      waitingView.current = view;
+      return;
     }
-  }) : undefined, [isMain, unit]);
+    view.measureLayout(content.current, (_x, y) => {
+      const target = Math.min(Math.max(0, y - GUIDE_MARGIN * unit), Math.max(0, total - visible));
+      scrollView.current?.scrollTo({ y: target, animated: false });
+    });
+  }, [unit]);
+  useEffect(() => isMain ? setMainScroll(scrollToView) : undefined, [isMain, scrollToView]);
 
   useEffect(() => {
     heights.current = { view: viewHeight, content: contentHeight };
-  }, [viewHeight, contentHeight]);
+    const view = waitingView.current;
+    if (view !== null && viewHeight > 0 && contentHeight > 0) {
+      waitingView.current = null;
+      scrollToView(view);
+    }
+  }, [viewHeight, contentHeight, scrollToView]);
 
   const hiddenHeight = contentHeight - viewHeight;
   const barHeight = Math.max(viewHeight ** 2 / contentHeight, MIN_BAR_HEIGHT * unit);
