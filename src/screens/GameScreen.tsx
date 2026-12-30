@@ -32,7 +32,7 @@ import {
 } from '../engine/tasks';
 import type { Contract, Goal } from '../engine/types';
 import { TEXT } from '../i18n/text';
-import { COLORS, FONT_SIZES, useLayout, useUnit } from '../theme';
+import { COLORS, FONT_SIZES, SIZES, useLayout, useUnit } from '../theme';
 import { displayPendingPopups } from './pendingPopups';
 
 /** Heights compared to the one of the screen. */
@@ -249,8 +249,12 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
           <Situation width={width} height={SITUATION_HEIGHT * windowHeight} />
           {/* As wide as the screen, so that the bar is in the margin and not on the cards */}
           <ScrollArea
-            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 8, left: sideMargin / unit, right: sideMargin / unit }}
-            style={{ marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight }}>
+            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 2, left: sideMargin / unit, right: sideMargin / unit }}
+            style={{
+              marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight,
+              // The cards must not be cut just above the button
+              marginBottom: SIZES.margin * unit,
+            }}>
             {numberDialogs > 0 && character !== null && (
               <TaskCard
                 image={(
