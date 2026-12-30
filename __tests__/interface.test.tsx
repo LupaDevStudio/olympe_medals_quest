@@ -17,6 +17,7 @@ import { generateAthlete } from '../src/engine/generation';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
 import { TEXT } from '../src/i18n/text';
+import { openMessage } from '../src/popups';
 import { getPortraitKey, PORTRAITS } from '../src/portraits/images';
 import {
   closeApp, createGame, find, findAll, findHosts, getTexts, goTo, openApp, press, wait,
@@ -253,6 +254,18 @@ describe('screens', () => {
     expect(data.game_1.money).toBe(1234);
     USER_DATA.load(data);
     expect(USER_DATA.games[1]!.team).toHaveLength(3);
+  });
+
+  test('the popups do not capture the touches of their lists', async () => {
+    await openApp();
+    await act(async () => { openMessage({ title: 'Report', text: 'Long text' }); });
+    // Android would prevent the list from scrolling if one of its parents was the responder
+    let { parent } = find(TEXT.data.popup.close);
+    expect(parent).not.toBeNull();
+    while (parent !== null) {
+      expect(parent.props.onStartShouldSetResponder?.()).not.toBe(true);
+      parent = parent.parent;
+    }
   });
 
   test('opening a popup does not move the native views of the screen', async () => {

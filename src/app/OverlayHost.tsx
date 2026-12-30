@@ -34,8 +34,9 @@ function OverlayLayer({ overlay }: { overlay: Overlay }) {
   }, [opacity]);
   return (
     <Animated.View
-      // The screen below cannot be touched
-      onStartShouldSetResponder={() => true}
+      // The screen below can not be touched because this view covers it. It must not become the
+      // responder of the touches, because Android would then prevent the lists inside from scrolling
+      collapsable={false}
       style={[StyleSheet.absoluteFill, {
         opacity, backgroundColor: overlay.isMenu ? undefined : COLORS.overlay,
       }]}>
