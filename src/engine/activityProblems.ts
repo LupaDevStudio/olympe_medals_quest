@@ -1,13 +1,15 @@
 /** Activities which are almost useless: trainings of another rank, and rest without any fatigue. */
 import { ACTIVITIES, Activity, computeState, SportsActivity, StatsActivity } from './activities';
 import type { Athlete } from './athlete';
-import { MAX_XP, RANKS_TRAININGS } from './constants';
+import { RANKS_TRAININGS } from './constants';
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { maxBy } from './math';
 import { getRank, getRankLimits } from './skills';
 import { getBudget } from './suggestions';
 
+/** Points missing to a skill which is considered as being at its maximum. */
+const MARGIN_MAXIMUM = 0.005;
 /** Part of the rest which is lost, from which the user is told about it. */
 const MIN_REST_LOST = 0.005;
 /** Part of the rest which has to be useful. */
@@ -16,7 +18,7 @@ const MIN_RATIO_REST = 0.5;
 export type UselessSkill = {
   /** Skill or sport which is trained in vain. */
   id: string;
-  problem: 'too_hard' | 'too_easy';
+  problem: 'too_hard' | 'too_easy' | 'at_maximum';
   /** Current rank of the athlete. */
   rank: string;
   /** First useful rank of a training which is too hard, or last one if it is too easy. */
@@ -47,11 +49,14 @@ export function getUselessSkills(
   const points: Record<string, number> = { ...stats, ...sports };
   return getTrainedSkills(activity).flatMap((id): UselessSkill[] => {
     const { rank } = getRank(points[id]);
+    // The potential of the oldest athletes is lower than the last rank
+    if (points[id] >= athlete.getMaxPoints(id) - MARGIN_MAXIMUM) {
+      return [{ id, problem: 'at_maximum', rank, limitRank: rank }];
+    }
     if (points[id] < minimum) {
       return [{ id, problem: 'too_hard', rank, limitRank: firstRank }];
     }
-    // No training is better for a skill which is already at its maximum
-    return points[id] >= maximum && points[id] < MAX_XP
+    return points[id] >= maximum
       ? [{ id, problem: 'too_easy', rank, limitRank: lastRank }] : [];
   });
 }

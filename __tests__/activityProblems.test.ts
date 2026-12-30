@@ -33,8 +33,30 @@ test('a training is too easy after its last rank', () => {
   expect(getUselessSkills(createAthlete(endRankD).athlete, 'stats_strength_1', 0))
     .toEqual([{ id: 'strength', problem: 'too_easy', rank: 'C', limitRank: 'D' }]);
   expect(getUselessSkills(createAthlete(endRankD - 0.1).athlete, 'stats_strength_1', 0)).toEqual([]);
-  // Nothing is better than the last training
-  expect(getUselessSkills(createAthlete(MAX_XP).athlete, 'stats_strength_4', 0)).toEqual([]);
+});
+
+test('a training is useless once the maximum is reached', () => {
+  const ids = ['stats_strength_1', 'stats_strength_4'];
+  const maximum = [{ id: 'strength', problem: 'at_maximum', rank: 'S', limitRank: 'S' }];
+  const { game, athlete } = createAthlete(MAX_XP);
+  ids.forEach(id => expect(getUselessSkills(athlete, id, 0)).toEqual(maximum));
+  athlete.currentPlanning = Array(3).fill('stats_strength_4');
+  expect(getPlanningsWarnings(game).filter(text => text.includes(athlete.fullName)))
+    .toHaveLength(1);
+  // The first training of the trimester is still useful, contrary to the next ones
+  athlete.stats.strength.points = MAX_XP - 0.1;
+  expect([0, 1, 2].map(position => getActivityProblem(game, athlete, ids[1], position)))
+    .toEqual([null, 'at_maximum', 'at_maximum']);
+});
+
+test('the maximum depends on the age', () => {
+  const { athlete } = createAthlete(MAX_XP);
+  athlete.age = 45;
+  athlete.limitToPotential();
+  expect(athlete.stats.strength.points).toBeLessThan(MAX_XP);
+  expect(getTrainingProblem(athlete, 'stats_strength_4', 0)?.problem).toBe('at_maximum');
+  athlete.stats.strength.points -= 1;
+  expect(getTrainingProblem(athlete, 'stats_strength_4', 0)?.problem).not.toBe('at_maximum');
 });
 
 test('a training is not too easy if one of its two skills can progress', () => {
