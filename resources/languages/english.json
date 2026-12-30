@@ -374,7 +374,9 @@
         "launch": "Start the FIGHT",
         "supporters": "The athletes who are not registered will be supporters: no training, work or treatment this quarter, but their salary is still due.",
         "launch_title": "Let the FIGHT begin!",
-        "launch_text": "Athletes registered: @\nTotal cost: € ¤\n\nThe registrations can no longer be changed.",
+        "salaries": "Salaries of the whole team to pay after the FIGHT: @ ¤.",
+        "warning_debt": "Without counting your rewards, you will end the quarter with @ ¤.",
+        "launch_text": "Athletes registered: @\nRegistration cost: € ¤\n\nThe registrations can no longer be changed.",
         "years": "years old",
         "auto": "Auto registration"
     },

@@ -19,6 +19,22 @@ function getTrainingsWarnings(athlete: Athlete): string[] {
   return [...new Set(warnings)];
 }
 
+/** What the user has to know before the FIGHT, during which the salaries are still paid. */
+export function getFightWarnings(game: Game): string[] {
+  const { competition_inscriptions: texts, planification } = TEXT.data;
+  const finalMoney = game.getMoneyAfterFight();
+  const warnings = [texts.salaries.replace('@', TEXT.formatNumber(game.totalSalaries))];
+  if (finalMoney < 0) {
+    warnings.push(texts.warning_debt.replace('@', TEXT.formatNumber(finalMoney)));
+    const unpaidAthlete = game.getUnpaidAthlete(finalMoney);
+    if (unpaidAthlete !== null) {
+      warnings.push(planification.warning_departure.replace('@', unpaidAthlete.fullName));
+    }
+  }
+  // A contract may end just after the FIGHT
+  return [...warnings, ...getContractsWarnings(game, finalMoney)];
+}
+
 export function getPlanningsWarnings(game: Game): string[] {
   const texts = TEXT.data.planification;
   // The money concerns the whole team, so it is displayed first

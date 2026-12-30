@@ -16,7 +16,7 @@ import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { MAX_ATHLETES_TO_SELECT } from '../../engine/constants';
 import { prepareRivals, simulateFight, startFight } from '../../engine/fight';
 import type { Game } from '../../engine/game';
-import { getContractsWarnings } from '../../engine/goals';
+import { getFightWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
 import { COLORS, LINES, RATIOS, SIZES, useLayout } from '../../theme';
@@ -52,8 +52,7 @@ function launchFight(game: Game): void {
 function askLaunchFight(game: Game): void {
   const { competition_inscriptions: texts, popup } = TEXT.data;
   const ids = Object.values(game.selectedAthletesSummer).flat();
-  // A contract may end just after the FIGHT
-  const warnings = getContractsWarnings(game);
+  const warnings = getFightWarnings(game);
   const onConfirm = () => launchFight(game);
   if (ids.length === 0) {
     const { title, text } = popup.no_inscription;
@@ -95,7 +94,7 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
   return (
     <Screen
       title={TEXT.data.general.edition.replace('@', String(game.currentEdition))}
-      money={game.money} remainingMoney={game.money - game.computeSelectionPrice()}
+      money={game.money} remainingMoney={game.getMoneyAfterFight()}
       background={FIGHT_BACKGROUND} subBar={<SportsBar {...tabs} />}
       onBack={() => ROUTER.navigate('game')}
       footer={(

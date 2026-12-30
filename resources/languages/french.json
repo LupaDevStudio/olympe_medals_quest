@@ -374,7 +374,9 @@
         "launch": "Lancer le FIGHT",
         "supporters": "Les athlètes non inscrits seront supporters : pas d'entraînement, de travail ni de soins ce trimestre, mais leur salaire reste dû.",
         "launch_title": "Que le FIGHT commence !",
-        "launch_text": "Athlètes inscrits : @\nCoût total : € ¤\n\nLes inscriptions ne pourront plus être modifiées.",
+        "salaries": "Salaires de toute l'équipe à payer après le FIGHT : @ ¤.",
+        "warning_debt": "Sans compter vos récompenses, vous finirez le trimestre avec @ ¤.",
+        "launch_text": "Athlètes inscrits : @\nCoût des inscriptions : € ¤\n\nLes inscriptions ne pourront plus être modifiées.",
         "years": "ans",
         "auto": "Inscription auto"
     },

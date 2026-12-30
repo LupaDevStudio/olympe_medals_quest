@@ -930,6 +930,11 @@ export class Game {
       PRICE_FIGHT_SELECTION[SPORTS[id].category] * this.selectedAthletesSummer[id].length));
   }
 
+  /** Money left after the FIGHT without any reward, once the salaries are paid. */
+  getMoneyAfterFight(): number {
+    return this.money - this.computeSelectionPrice() - this.totalSalaries;
+  }
+
   isAthleteSelected(athlete: Athlete, sportId: string): boolean {
     return this.selectedAthletesSummer[sportId].includes(athlete.id);
   }
