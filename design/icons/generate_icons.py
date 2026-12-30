@@ -225,12 +225,6 @@ ICONS: dict[str, list[tuple]] = {
         (MAIN, line("M45 55 L78 22", 7.5) + fill("M75 25 V14 L86 4 L88 12 L96 14 L86 25Z", 4), 4),
         (MAIN, disc(45, 55, 8))
     ],
-    "activities_menu": [
-        (MAIN, box(13, 13, 74, 82, 12)),
-        (MAIN, box(32, 4, 36, 18, 7), 4.5),
-        (CUT, line("M26 43 L32 49 L42 37 M26 71 L32 77 L42 65", 8) +
-         line("M56 43 H73 M56 71 H73", 8.5))
-    ],
     "recruit": [
         (MAIN, disc(37, 27, 19) +
          fill("M6 83 V77 C6 61 21 52 37 52 C53 52 68 61 68 77 V83 Q68 91 60 91 H14 Q6 91 6 83Z")),

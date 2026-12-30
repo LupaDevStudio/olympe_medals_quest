@@ -107,7 +107,6 @@
         "recruit": "Fichar",
         "sports_complex": "Locales",
         "sports_menu": "Deportes",
-        "activities_menu": "Actividades",
         "medals": "Medallas",
         "shop": "Tienda",
         "plan": "Planificar",
@@ -334,10 +333,6 @@
         "rewards": "Premios: oro [GOLD] ¤, plata [SILVER] ¤, bronce [BRONZE] ¤",
         "price_inscription": "Inscripción en el FIGHT: [PRICE] ¤ por atleta",
         "stats": "Habilidades: [STATS]"
-    },
-    "activities_menu": {
-        "categories": "Categorías",
-        "no_activity": "Todavía no hay ninguna actividad desbloqueada en esta categoría."
     },
     "medals": {
         "title": "Deportes con medalla: @ / €",

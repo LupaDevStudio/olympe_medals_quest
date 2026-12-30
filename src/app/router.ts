@@ -36,7 +36,6 @@ export type ScreensParams = {
   /** Filters chosen by a shortcut, which are not kept for the next visits. */
   team: { filters?: TeamFilters };
   recruit: NoParams;
-  activities_menu: NoParams;
   athlete: { athlete: Athlete };
   planification: NoParams;
   schedule: { athlete: Athlete };
@@ -52,7 +51,7 @@ export type ScreensParams = {
 };
 export type ScreenId = keyof ScreensParams;
 /** Screens displayed in tabs. */
-export type TabId = Exclude<MenuId, 'game'> | 'recruit' | 'activities_menu' | 'medals' | 'sponsors';
+export type TabId = Exclude<MenuId, 'game'> | 'recruit' | 'medals' | 'sponsors';
 
 /** Each visit of a screen has its own key, so that the screen begins with a new state. */
 export type Visit<Id extends ScreenId = ScreenId> = {

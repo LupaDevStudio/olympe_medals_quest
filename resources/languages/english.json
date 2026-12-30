@@ -107,7 +107,6 @@
         "recruit": "Recruit",
         "sports_complex": "Facilities",
         "sports_menu": "Sports",
-        "activities_menu": "Activities",
         "medals": "Medals",
         "shop": "Shop",
         "plan": "Plan",
@@ -334,10 +333,6 @@
         "rewards": "Rewards: gold [GOLD] ¤, silver [SILVER] ¤, bronze [BRONZE] ¤",
         "price_inscription": "FIGHT entry fee: [PRICE] ¤ per athlete",
         "stats": "Skills: [STATS]"
-    },
-    "activities_menu": {
-        "categories": "Categories",
-        "no_activity": "No activity of this category has been unlocked yet."
     },
     "medals": {
         "title": "Sports with a medal: @ / €",

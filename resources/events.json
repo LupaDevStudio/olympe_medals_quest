@@ -31,9 +31,6 @@
             "order": 2,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "unlocked_menus": [
-                    "activities_menu"
-                ],
                 "unlocked_activities": [
                     "sports_1_training_1"
                 ],

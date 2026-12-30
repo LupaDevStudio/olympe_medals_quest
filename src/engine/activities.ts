@@ -569,14 +569,3 @@ export const ACTIVITIES: Record<string, Activity> = Object.fromEntries(
   Object.entries(ACTIVITIES_DATA)
     .flatMap(([id, data]) => createActivities(id, data))
     .map(activity => [activity.id, activity]));
-
-/** Get the category of an activity, whose id can be generic. */
-export function getActivityCategory(activityId: string): ActivityCategory {
-  if (activityId in ACTIVITIES) {
-    return ACTIVITIES[activityId].category;
-  }
-  if (activityId.includes('sports_')) {
-    return 'sports';
-  }
-  return activityId.includes('competition_') ? 'competition' : 'others';
-}

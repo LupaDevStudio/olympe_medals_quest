@@ -2,7 +2,6 @@
 import React, { ComponentType } from 'react';
 
 import { AchievementsScreen } from '../screens/AchievementsScreen';
-import { ActivitiesMenuScreen } from '../screens/ActivitiesMenuScreen';
 import { AthleteScreen } from '../screens/AthleteScreen';
 import { CreditsScreen } from '../screens/CreditsScreen';
 import { DialogScreen } from '../screens/dialog/DialogScreen';
@@ -37,7 +36,6 @@ const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
   dialog: DialogScreen,
   team: TeamScreen,
   recruit: RecruitScreen,
-  activities_menu: ActivitiesMenuScreen,
   athlete: AthleteScreen,
   planification: PlanificationScreen,
   schedule: ScheduleScreen,

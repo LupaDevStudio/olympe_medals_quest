@@ -88,7 +88,7 @@ describe('screens', () => {
 
   const SCREENS: ScreenId[] = [
     'home', 'settings', 'tutorial', 'achievements', 'save', 'game', 'team', 'recruit',
-    'activities_menu', 'planification', 'sports_complex', 'sports_menu', 'medals', 'objectives',
+    'planification', 'sports_complex', 'sports_menu', 'medals', 'objectives',
     'sponsors', 'competition_inscriptions', 'season_inscriptions'];
 
   test.each(Object.keys(LANGUAGES) as Language[])('all of them are displayed in %s', async language => {

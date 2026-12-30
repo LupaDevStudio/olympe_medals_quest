@@ -107,7 +107,6 @@
         "recruit": "Ingaggia",
         "sports_complex": "Strutture",
         "sports_menu": "Sport",
-        "activities_menu": "Attività",
         "medals": "Medaglie",
         "shop": "Negozio",
         "plan": "Pianifica",
@@ -334,10 +333,6 @@
         "rewards": "Premi: oro [GOLD] ¤, argento [SILVER] ¤, bronzo [BRONZE] ¤",
         "price_inscription": "Iscrizione al FIGHT: [PRICE] ¤ per atleta",
         "stats": "Abilità: [STATS]"
-    },
-    "activities_menu": {
-        "categories": "Categorie",
-        "no_activity": "Nessuna attività di questa categoria è ancora sbloccata."
     },
     "medals": {
         "title": "Sport con medaglia: @ / €",

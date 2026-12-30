@@ -1,5 +1,5 @@
 /** State of a game, and rules of the trimesters. */
-import { ACTIVITIES, getActivityCategory } from './activities';
+import { ACTIVITIES } from './activities';
 import { Athlete } from './athlete';
 import { releaseTrainedAthletes, rememberBalances, updateAutomaticPlannings } from './automation';
 import {
@@ -24,7 +24,7 @@ import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
 import type {
-  ActivityCategory, AutomationBalance, AutomationId, CenterMode, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
+  AutomationBalance, AutomationId, CenterMode, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
   Difficulty, Ending, FightEvent, Goal, HealthType, Heritage, MedalType, NotificationData,
   ReportEvent, Reward,
 } from './types';
@@ -350,14 +350,6 @@ export class Game {
   get unlockedSports(): string[] {
     return Object.keys(this.sportsUnlockingProgress).filter(
       id => this.sportsUnlockingProgress[id] >= 1);
-  }
-
-  get unlockedActivityCategories(): ActivityCategory[] {
-    return [...new Set(this.unlockedActivities.map(getActivityCategory))];
-  }
-
-  getUnlockedActivitiesFromCategory(category: ActivityCategory): string[] {
-    return this.unlockedActivities.filter(id => getActivityCategory(id) === category);
   }
 
   /** Friends of the user, contrary to the rivals met during the story. */

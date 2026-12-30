@@ -107,7 +107,6 @@
         "recruit": "Anwerben",
         "sports_complex": "Gebäude",
         "sports_menu": "Sport",
-        "activities_menu": "Aktivitäten",
         "medals": "Medaillen",
         "shop": "Shop",
         "plan": "Planen",
@@ -334,10 +333,6 @@
         "rewards": "Gewinne: Gold [GOLD] ¤, Silber [SILVER] ¤, Bronze [BRONZE] ¤",
         "price_inscription": "Anmeldung zum FIGHT: [PRICE] ¤ pro Athlet",
         "stats": "Fähigkeiten: [STATS]"
-    },
-    "activities_menu": {
-        "categories": "Kategorien",
-        "no_activity": "In dieser Kategorie ist noch keine Aktivität freigeschaltet."
     },
     "medals": {
         "title": "Sportarten mit Medaille: @ / €",

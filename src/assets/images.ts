@@ -168,7 +168,6 @@ export const ICONS: Record<string, ImageSourcePropType> = {
   'achievements/title_holder': require('../../resources/images/icons/achievements/title_holder.png'),
   'achievements/world_tour': require('../../resources/images/icons/achievements/world_tour.png'),
   'achievements': require('../../resources/images/icons/achievements.png'),
-  'activities_menu': require('../../resources/images/icons/activities_menu.png'),
   'calendar': require('../../resources/images/icons/calendar.png'),
   'categories/break': require('../../resources/images/icons/categories/break.png'),
   'categories/competition': require('../../resources/images/icons/categories/competition.png'),
