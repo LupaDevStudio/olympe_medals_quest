@@ -696,27 +696,27 @@
         },
         "strength_job": {
             "name": "Déménageur",
-            "description": "Un travail qui vous demande de montrer vos muscles. Idéal pour ceux qui aiment soulever des choses lourdes et se faire un peu d'argent !\n\nAccessible à partir du rang E en force."
+            "description": "Un travail qui vous demande de montrer vos muscles. Idéal pour ceux qui aiment soulever des choses lourdes et se faire un peu d'argent !\n\nAccessible à partir du rang E en force. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "speed_job": {
             "name": "Coursier",
-            "description": "Pour les amateurs de vitesse et de courses contre la montre. Courir comme le vent tout en remplissant votre porte-monnaie.\n\nAccessible à partir du rang E en vitesse."
+            "description": "Pour les amateurs de vitesse et de courses contre la montre. Courir comme le vent tout en remplissant votre porte-monnaie.\n\nAccessible à partir du rang E en vitesse. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "technique_job": {
             "name": "Jardinier",
-            "description": "Si vous excellez dans la technique et que vous avez la main verte, ce poste est fait pour vous. Taillez, plantez, tondez, et soyez récompensé pour vos talents naissants de paysagiste !\n\nAccessible à partir du rang E en technique."
+            "description": "Si vous excellez dans la technique et que vous avez la main verte, ce poste est fait pour vous. Taillez, plantez, tondez, et soyez récompensé pour vos talents naissants de paysagiste !\n\nAccessible à partir du rang E en technique. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "precision_job": {
             "name": "Céramiste",
-            "description": "Mettez à profit votre œil de lynx et vos compétences de précision pour créer des œuvres d'art en céramique. Chaque pièce raffinée vous rapportera des récompenses tangibles.\n\nAccessible à partir du rang E en précision."
+            "description": "Mettez à profit votre œil de lynx et vos compétences de précision pour créer des œuvres d'art en céramique. Chaque pièce raffinée vous rapportera des récompenses tangibles.\n\nAccessible à partir du rang E en précision. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "charm_job_1": {
             "name": "Hôte d'accueil",
-            "description": "Mettez votre charme à l'œuvre pour accueillir les visiteurs avec élégance et gagner de l'argent. Un excellent point de départ pour briller dans le monde du glamour, avec juste ce qu'il faut de sourire et de finesse.\n\nAccessible à partir du rang E en charme."
+            "description": "Mettez votre charme à l'œuvre pour accueillir les visiteurs avec élégance et gagner de l'argent. Un excellent point de départ pour briller dans le monde du glamour, avec juste ce qu'il faut de sourire et de finesse.\n\nAccessible à partir du rang E en charme. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "charm_job_2": {
             "name": "Guide touristique",
-            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang C en charme."
+            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang C en charme. La compétence progresse un peu, jusqu'au rang A au maximum."
         },
         "best_job": {
             "name": "Assistant administratif",

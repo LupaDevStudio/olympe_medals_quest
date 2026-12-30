@@ -41,19 +41,26 @@ type Training = {
   learningRate: number;
   /** Level of the trainings, the other activities do not have any. */
   level?: number;
+  /** Last rank which can be reached by an activity without any level. */
+  lastRank?: string;
 };
 
+/** Points of a skill just before the next rank. */
+const MARGIN_NEXT_RANK = 0.01;
+
 /** Compute the points won in a skill thanks to an activity. */
-export function computeGain({ points, fatigue, factor, learningRate, level }: Training): number {
-  const [minimum, maximum] =
-    level === undefined ? [0, MAX_XP] : getRankLimits(...RANKS_TRAININGS[level]);
+export function computeGain(
+  { points, fatigue, factor, learningRate, level, lastRank }: Training,
+): number {
+  const [minimum, maximum] = level !== undefined ? getRankLimits(...RANKS_TRAININGS[level])
+    : [0, lastRank === undefined ? MAX_XP : getRankLimits(RANKS[0], lastRank)[1] - MARGIN_NEXT_RANK];
   const gain = level === undefined ? GAIN_NO_LEVEL : GAINS_TRAININGS[level];
   if (points < minimum || points >= maximum) {
     return 0;
   }
   const total = factor * learningRate * gain * (1 - points / POINTS_NO_PROGRESS) *
     (1 - FATIGUE_XP_FACTOR * fatigue);
-  // The training is not useful anymore after its last rank
+  // The activity is not useful anymore after its last rank
   return round(Math.min(total, maximum - points), 3);
 }
 

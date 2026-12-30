@@ -224,6 +224,8 @@ export const FACTOR_XP_FIRST_STAT_STAT = 1.35;
 export const FACTOR_XP_SECOND_STAT_STAT = 0.9;
 export const FACTOR_XP_STAT_JOB_1 = 0.3;
 export const FACTOR_XP_STAT_JOB_2 = 0.5;
+/** The jobs are not enough to reach the next rank. */
+export const LAST_RANK_JOBS = 'A';
 
 /* Reputation */
 
