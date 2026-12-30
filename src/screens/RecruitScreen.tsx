@@ -36,6 +36,9 @@ import { TEAM_TABS } from './TeamScreen';
 
 /** The filters must not disappear as soon as the user recruits a few athletes. */
 const MIN_RECRUITS_TO_SORT = 2;
+/** Widths of the buttons compared to the card. */
+const REFUSE_WIDTH = 0.28;
+const RECRUIT_WIDTH = 0.58;
 
 function recruitAthlete(game: Game, athlete: Athlete): void {
   game.recruitAthlete(athlete);
@@ -123,12 +126,25 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
           {(traits[athlete.trait]?.name ?? '') + (trait === '' ? '' : TEXT.colon + trait) + '\n' +
             TEXT.replaceNumber(recruit.time_left, athlete.timeForRecruit)}
         </Label>
-        <Button
-          label={`${general.recruit}${TEXT.addCurrency(TEXT.formatNumber(athlete.recruitPrice))}`}
-          width={0.6 * width} height={SIZES.button * unit} style={{ alignSelf: 'center' }}
-          isDisabled={!game.canRecruitAthlete(athlete)}
-          onPress={() => askRecruitAthlete(game, athlete)}
-        />
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: SIZES.margin * unit }}>
+          {/* An empty team needs one of these athletes */}
+          {game.team.length > 0 && (
+            <Button
+              label={recruit.refuse} color="red" width={REFUSE_WIDTH * width}
+              height={SIZES.button * unit}
+              onPress={() => {
+                game.refuseAthlete(athlete);
+                SESSION.save();
+              }}
+            />
+          )}
+          <Button
+            label={`${general.recruit}${TEXT.addCurrency(TEXT.formatNumber(athlete.recruitPrice))}`}
+            width={RECRUIT_WIDTH * width} height={SIZES.button * unit}
+            isDisabled={!game.canRecruitAthlete(athlete)}
+            onPress={() => askRecruitAthlete(game, athlete)}
+          />
+        </View>
       </View>
     </Card>
   );

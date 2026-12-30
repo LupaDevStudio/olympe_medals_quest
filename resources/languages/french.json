@@ -257,7 +257,8 @@
         "athlete": " athlète",
         "athletes": " athlètes",
         "team": "Équipe",
-        "no_athlete": "Plus aucun athlète n'est disponible au recrutement. Veuillez revenir au trimestre prochain."
+        "no_athlete": "Plus aucun athlète n'est disponible au recrutement. Veuillez revenir au trimestre prochain.",
+        "refuse": "Refuser"
     },
     "athlete": {
         "fire": "Licencier",

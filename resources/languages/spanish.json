@@ -257,7 +257,8 @@
         "athlete": " atleta",
         "athletes": " atletas",
         "team": "Equipo",
-        "no_athlete": "Ya no quedan atletas por fichar. Vuelve el próximo trimestre."
+        "no_athlete": "Ya no quedan atletas por fichar. Vuelve el próximo trimestre.",
+        "refuse": "Rechazar"
     },
     "athlete": {
         "fire": "Despedir",

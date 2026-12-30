@@ -257,7 +257,8 @@
         "athlete": " atleta",
         "athletes": " atletas",
         "team": "Equipe",
-        "no_athlete": "Não há mais atletas para contratar. Volte no próximo trimestre."
+        "no_athlete": "Não há mais atletas para contratar. Volte no próximo trimestre.",
+        "refuse": "Recusar"
     },
     "athlete": {
         "fire": "Demitir",

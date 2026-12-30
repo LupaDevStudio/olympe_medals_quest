@@ -257,7 +257,8 @@
         "athlete": " Athlet",
         "athletes": " Athleten",
         "team": "Team",
-        "no_athlete": "Es sind keine Athleten mehr zum Anwerben verfügbar. Komm im nächsten Quartal wieder."
+        "no_athlete": "Es sind keine Athleten mehr zum Anwerben verfügbar. Komm im nächsten Quartal wieder.",
+        "refuse": "Ablehnen"
     },
     "athlete": {
         "fire": "Entlassen",

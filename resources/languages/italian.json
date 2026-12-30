@@ -257,7 +257,8 @@
         "athlete": " atleta",
         "athletes": " atleti",
         "team": "Squadra",
-        "no_athlete": "Non ci sono più atleti da ingaggiare. Torna il prossimo trimestre."
+        "no_athlete": "Non ci sono più atleti da ingaggiare. Torna il prossimo trimestre.",
+        "refuse": "Rifiuta"
     },
     "athlete": {
         "fire": "Licenzia",

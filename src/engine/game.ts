@@ -463,6 +463,11 @@ export class Game {
     athlete.currentPlanning = getDefaultPlanning(this, athlete);
   }
 
+  /** Remove an athlete from the ones who want to join the team. */
+  refuseAthlete(athlete: Athlete): void {
+    removeFrom(this.recrutableAthletes, athlete);
+  }
+
   fireAthlete(id: string): void {
     const athlete = this.team.find(element => element.id === id);
     if (athlete !== undefined) {

@@ -257,7 +257,8 @@
         "athlete": " athlete",
         "athletes": " athletes",
         "team": "Team",
-        "no_athlete": "No more athletes are available for recruitment. Please come back next quarter."
+        "no_athlete": "No more athletes are available for recruitment. Please come back next quarter.",
+        "refuse": "Turn down"
     },
     "athlete": {
         "fire": "Fire",
