@@ -225,6 +225,7 @@
         "sort": {
             "level": "Level",
             "sport": "Sport",
+            "first_name": "First name",
             "fatigue": "Fatigue",
             "salary": "Salary",
             "reputation": "Followers",

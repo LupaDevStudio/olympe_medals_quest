@@ -9,7 +9,7 @@ export const MIN_ATHLETES_TO_SORT = 4;
 
 export type AthletesOrder =
   | 'level' | 'sport' | 'fatigue' | 'salary' | 'reputation' | 'price' | 'cheap_salary' | 'age'
-  | 'old_age' | 'seniority' | 'departure' | StatId;
+  | 'old_age' | 'seniority' | 'departure' | 'first_name' | StatId;
 /** Orders beginning with the highest values, contrary to the other ones. */
 const DECREASING_ORDERS: AthletesOrder[] = [
   'level', 'fatigue', 'salary', 'reputation', 'old_age', ...STATS];
@@ -21,6 +21,10 @@ function getLevel(athlete: Athlete, sportId: string): number {
     : athlete.sports[sportId]?.points ?? 0;
 }
 
+/** Compare the first names, then the names, whatever the accents and the case. */
+const compareNames = (first: Athlete, second: Athlete): number =>
+  first.firstName.localeCompare(second.firstName) || first.name.localeCompare(second.name);
+
 /** Sort the athletes, the best ones coming first when they are equal. */
 export function sortAthletes(
   athletes: Athlete[], order: AthletesOrder, unlockedSports: string[], sportId = '',
@@ -30,8 +34,11 @@ export function sortAthletes(
     const index = SPORTS_IDS.indexOf(athlete.getMainSport(unlockedSports));
     return index >= 0 ? index : SPORTS_IDS.length;
   };
+  if (order === 'first_name') {
+    return [...athletes].sort(compareNames);
+  }
   const getStat = (id: StatId) => (athlete: Athlete) => athlete.stats[id].points;
-  const getValue: Record<AthletesOrder, (athlete: Athlete) => number> = {
+  const getValue: Record<Exclude<AthletesOrder, 'first_name'>, (athlete: Athlete) => number> = {
     level: athlete => getLevel(athlete, sportId),
     sport: getSportIndex,
     fatigue: athlete => athlete.fatigue,

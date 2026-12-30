@@ -48,3 +48,11 @@ test('the best athletes in the sport come first for the FIGHT, and the absent on
     .toEqual([31, 27, 24, 19]);
   expect(getAthletesForFight(team, other).map(({ age }) => age)).toEqual([24]);
 });
+
+test('the first names are in alphabetical order, whatever their accents', () => {
+  const { team, unlockedSports } = createTeam();
+  const names = [['Zoé', 'Martin'], ['Éva', 'Petit'], ['Fanny', 'Roy'], ['Éva', 'Lemire']];
+  team.forEach((athlete, index) => { [athlete.firstName, athlete.name] = names[index]; });
+  expect(sortAthletes(team, 'first_name', unlockedSports).map(({ fullName }) => fullName))
+    .toEqual(['Éva Lemire', 'Éva Petit', 'Fanny Roy', 'Zoé Martin']);
+});

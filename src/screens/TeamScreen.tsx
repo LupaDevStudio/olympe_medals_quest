@@ -18,9 +18,11 @@ import { SortControl } from '../components/Select';
 import { SportsFilter } from '../components/SportsFilter';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
+import { STATS } from '../engine/constants';
 import type { Game } from '../engine/game';
 import { getHealthText, getPotentialText } from '../engine/labels';
 import { getAthletesFromGroup, getGroups, GroupId } from '../engine/plannings';
+import { getRank } from '../engine/skills';
 import {
   AthletesOrder, filterAthletes, getSportsOfAthletes, MIN_ATHLETES_TO_SORT, sortAthletes,
 } from '../engine/sorting';
@@ -39,6 +41,10 @@ function getSortedValue(athlete: Athlete, order: AthletesOrder): string {
   const { general } = TEXT.data;
   if (order === 'reputation') {
     return general.reputation.replace('@', TEXT.formatFollowers(athlete.reputation));
+  }
+  const stat = STATS.find(id => id === order);
+  if (stat !== undefined) {
+    return `${TEXT.data.stats[stat]} : ${getRank(athlete.stats[stat].points).rank}`;
   }
   return order === 'old_age' ? general.age.replace('@', String(athlete.age))
     : general.salary + TEXT.addCurrency(TEXT.formatShortMoney(athlete.salary));
@@ -86,10 +92,11 @@ export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) 
   const [isGrid, setGrid] = useRememberedState('team_grid', false);
   const [chosenOrder, setOrder] = useRememberedState<AthletesOrder>('team_order', 'level');
   const canSort = game.team.length >= MIN_ATHLETES_TO_SORT;
-  const orders = (Object.keys(texts.sort) as (keyof typeof texts.sort)[]).filter(
-    order => !['reputation', 'fatigue'].includes(order) || game.unlockedModes.includes(order));
+  const orders = Object.entries({ ...texts.sort, ...TEXT.data.stats })
+    .map(([id, name]) => ({ id: id as AthletesOrder, name }))
+    .filter(({ id }) => !['reputation', 'fatigue'].includes(id) || game.unlockedModes.includes(id));
   // This order may come from another game
-  const order = (orders as string[]).includes(chosenOrder) ? chosenOrder : 'level';
+  const order = orders.some(({ id }) => id === chosenOrder) ? chosenOrder : 'level';
   const [rememberedFilters, setRememberedFilters] = useRememberedState<TeamFilters>(
     'team_filters', { sportId: '', group: 'all' });
   const filters = shortcutFilters ?? rememberedFilters;
@@ -137,8 +144,7 @@ export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) 
               <>
                 <View style={{ alignItems: 'center', marginTop: 5 * unit }}>
                   <SortControl
-                    options={orders.map(id => ({ id, name: texts.sort[id] }))}
-                    selectedId={order as keyof typeof texts.sort} onSelect={setOrder}
+                    options={orders} selectedId={order} onSelect={setOrder}
                     width={width - 20 * unit}
                   />
                 </View>
