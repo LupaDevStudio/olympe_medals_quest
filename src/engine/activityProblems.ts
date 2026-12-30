@@ -2,8 +2,11 @@
 import { ACTIVITIES, Activity, computeState, SportsActivity, StatsActivity } from './activities';
 import type { Athlete } from './athlete';
 import { MAX_XP, RANKS_TRAININGS } from './constants';
+import { SPORTS } from './data';
 import type { Game } from './game';
+import { maxBy } from './math';
 import { getRank, getRankLimits } from './skills';
+import { getBudget } from './suggestions';
 
 /** Part of the rest which is lost, from which the user is told about it. */
 const MIN_REST_LOST = 0.005;
@@ -65,6 +68,55 @@ export function getTrainingProblem(
   // A training is still interesting if its other skill can progress
   const activity = ACTIVITIES[activityId] as SportsActivity | StatsActivity;
   return skills.length === getTrainedSkills(activity).length ? skills[0] : null;
+}
+
+/** Get the same training with another level, `null` if the team does not have access to it. */
+function getOtherLevel(
+  game: Game, training: SportsActivity | StatsActivity, level: number,
+): SportsActivity | StatsActivity | null {
+  const id = training.id.replace(/\d+$/, String(level));
+  // The levels are unlocked for all the sports of a category
+  const unlockedId = training instanceof SportsActivity
+    ? `sports_${SPORTS[training.sportId].category}_training_${level}` : id;
+  return game.unlockedActivities.includes(unlockedId) && id in ACTIVITIES
+    ? ACTIVITIES[id] as SportsActivity | StatsActivity : null;
+}
+
+/**
+ * Get the higher level bringing the best progress to the athlete, among the ones that the team
+ * can pay without any debt. It is `null` if the training is already the best one.
+ */
+export function getBetterTraining(
+  game: Game, athlete: Athlete, activityId: string, position: number,
+): SportsActivity | StatsActivity | null {
+  const activity = ACTIVITIES[activityId];
+  if (athlete.isHurt ||
+      !(activity instanceof SportsActivity || activity instanceof StatsActivity) ||
+      // The trainings of two skills do not have any level
+      (activity instanceof StatsActivity && activity.secondStat !== null)) {
+    return null;
+  }
+  const trainings = Object.keys(RANKS_TRAININGS).map(Number)
+    .filter(level => level > activity.level)
+    .map(level => getOtherLevel(game, activity, level)).filter(training => training !== null);
+  if (trainings.length === 0) {
+    return null;
+  }
+  const [id] = getTrainedSkills(activity);
+  const { stats, sports } = computeState(athlete, position);
+  const points = ({ ...stats, ...sports } as Record<string, number>)[id];
+  const getProgress = (training: SportsActivity | StatsActivity) => {
+    const gains: Record<string, number> = training instanceof SportsActivity
+      ? training.getGainSports(athlete, position) : training.getGainStats(athlete, position);
+    return athlete.limitGain(id, points, gains[id]);
+  };
+  const progress = getProgress(activity);
+  const better = trainings.filter(training => getProgress(training) > progress);
+  if (better.length === 0) {
+    return null;
+  }
+  const budget = getBudget(game, athlete, position);
+  return maxBy(better.filter(({ price }) => price <= budget), getProgress) ?? null;
 }
 
 /* Rest */

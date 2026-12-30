@@ -19,6 +19,8 @@ export const COLORS = {
   darkBlue: 'rgb(12, 28, 44)',
   gain: 'rgb(142, 230, 160)',
   expense: 'rgb(255, 160, 150)',
+  /** Something which could be better, without being a problem. */
+  advice: 'rgb(255, 165, 60)',
   white: WHITE,
   black: 'rgb(0, 0, 0)',
   transparent: 'transparent',

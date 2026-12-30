@@ -16,7 +16,7 @@ import {
 } from '../../engine/labels';
 import { range } from '../../engine/math';
 import { suggestActivity } from '../../engine/suggestions';
-import { getUselessSkills, isRestLost } from '../../engine/activityProblems';
+import { getBetterTraining, getUselessSkills, isRestLost } from '../../engine/activityProblems';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
 import { TEXT } from '../../i18n/text';
@@ -143,6 +143,8 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
   const chooseCategory = (newCategory: ActivityCategory) => setActivityId(
     suggestActivity(game, athlete, activitiesByCategory.get(newCategory)!, position));
 
+  const betterTraining = getBetterTraining(game, athlete, activityId, position);
+
   const money = activity.getGain(athlete, position) - activity.price;
   const effects = [
     ...activity.allTrimester ? [schedule.take_all_trimester] : [],
@@ -213,6 +215,11 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
             ))}
             {isRestLost(game, athlete, activityId, position) && (
               <Label font="title" color={COLORS.expense}>{schedule.rest_lost}</Label>
+            )}
+            {betterTraining !== null && (
+              <Label font="title" color={COLORS.advice}>
+                {schedule.better_training_details.replace('@', String(betterTraining.level))}
+              </Label>
             )}
             <Label>{effects}</Label>
             <Label size={FONT_SIZES.small} color={COLORS.grayText}>

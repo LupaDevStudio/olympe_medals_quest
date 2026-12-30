@@ -5,10 +5,10 @@ import { addFirstAthlete } from '../src/engine/generation';
 import { MAX_XP, RANKS_TRAININGS } from '../src/engine/constants';
 import { getRankLimits } from '../src/engine/skills';
 import {
-  getActivityProblem, getTrainingProblem, getUselessSkills, isRestLost,
+  getActivityProblem, getBetterTraining, getTrainingProblem, getUselessSkills, isRestLost,
 } from '../src/engine/activityProblems';
 import { getPlanningsWarnings } from '../src/engine/warnings';
-import { SPORTS_IDS } from '../src/engine/data';
+import { SPORTS, SPORTS_IDS } from '../src/engine/data';
 
 const [RANK_F] = getRankLimits('F', 'F');
 const TRAINING = 'stats_strength_2';
@@ -113,5 +113,53 @@ describe('rest', () => {
     expect(getActivityProblem(game, athlete, 'vacation', 0)).toBe('low_fatigue');
     athlete.makeUnavailable('injury_1', 2);
     expect(getActivityProblem(game, athlete, 'vacation', 0)).toBeNull();
+  });
+});
+
+describe('better training', () => {
+  const createRichAthlete = (points: number) => {
+    const { game, athlete } = createAthlete(points);
+    game.money = 1000000;
+    game.unlockedActivities = ['stats_strength_1', 'stats_strength_2', 'stats_strength_3'];
+    athlete.currentPlanning = Array(3).fill('stats_strength_1');
+    return { game, athlete };
+  };
+  const getLevel = (game: Game, id = 'stats_strength_1') =>
+    getBetterTraining(game, game.team[0], id, 0)?.level;
+
+  test('it is the available level bringing the best progress', () => {
+    const [rankD] = getRankLimits('D', 'D');
+    expect(getLevel(createRichAthlete(0).game)).toBeUndefined();
+    expect(getLevel(createRichAthlete(RANK_F).game)).toBe(2);
+    const { game } = createRichAthlete(rankD);
+    expect(getLevel(game)).toBe(3);
+    expect(getLevel(game, 'stats_strength_3')).toBeUndefined();
+    expect(getLevel(game, 'vacation')).toBeUndefined();
+    game.unlockedActivities = ['stats_strength_1'];
+    expect(getLevel(game)).toBeUndefined();
+  });
+
+  test('it also concerns the sports', () => {
+    const { game, athlete } = createRichAthlete(0);
+    const [sport] = Object.keys(athlete.sports);
+    const { category } = SPORTS[sport];
+    athlete.sports[sport].points = RANK_F;
+    expect(getLevel(game, `sports_${category}_${sport}_training_1`)).toBeUndefined();
+    game.unlockedActivities.push(`sports_${category}_training_2`);
+    expect(getLevel(game, `sports_${category}_${sport}_training_1`)).toBe(2);
+  });
+
+  test('a team without enough money is not concerned, nor the absent athletes', () => {
+    const { game, athlete } = createRichAthlete(RANK_F);
+    game.money = 0;
+    expect(getLevel(game)).toBeUndefined();
+    game.money = 1000000;
+    athlete.makeUnavailable('injury_1', 2);
+    expect(getLevel(game)).toBeUndefined();
+  });
+
+  test('the user is not interrupted before the validation', () => {
+    const { game, athlete } = createRichAthlete(RANK_F);
+    expect(getPlanningsWarnings(game).filter(text => text.includes(athlete.fullName))).toEqual([]);
   });
 });

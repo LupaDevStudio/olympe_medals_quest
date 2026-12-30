@@ -204,6 +204,8 @@
         "injury_evolution": "Risque de blessure : @ % -> € %",
         "healing": "Accélère la guérison",
         "healing_injury": "Raccourcit l'absence et la perte de compétences",
+        "better_training": "Niv. @ disponible",
+        "better_training_details": "Un meilleur entraînement est disponible : le niveau @ fait progresser plus vite.",
         "low_fatigue": "Fatigue déjà basse",
         "rest_lost": "Fatigue déjà basse : elle tombera à 0 %, et le reste du repos sera perdu.",
         "research": "Avancement de la négociation",

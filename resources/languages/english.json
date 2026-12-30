@@ -204,6 +204,8 @@
         "injury_evolution": "Injury risk: @% -> €%",
         "healing": "Speeds up recovery",
         "healing_injury": "Shortens the absence and the loss of skills",
+        "better_training": "Lv. @ available",
+        "better_training_details": "A better training is available: level @ brings faster progress.",
         "low_fatigue": "Fatigue already low",
         "rest_lost": "Fatigue already low: it will drop to 0%, and the rest of the recovery will be lost.",
         "research": "Negotiation progress",

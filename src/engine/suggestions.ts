@@ -19,7 +19,7 @@ const WEIGHT_PRICE = 3;
 const MIN_GAIN_REPUTATION = 1;
 
 /** Money left at the end of the trimester without the activity which is about to be replaced. */
-function getBudget(game: Game, athlete: Athlete, position: number): number {
+export function getBudget(game: Game, athlete: Athlete, position: number): number {
   const activity = ACTIVITIES[athlete.currentPlanning[position]];
   const money = activity.getGain(athlete, activity.allTrimester ? 0 : position) - activity.price;
   return game.money + game.getTrimesterTotalMoney() - money;

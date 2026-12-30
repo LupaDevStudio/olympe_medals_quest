@@ -21,11 +21,11 @@ import { modulo, sum } from '../../engine/math';
 import {
   canLoadPlanning, canSavePlanning, getNextPlanning, isPlanningSaved, loadPlanning, savePlanning,
 } from '../../engine/plannings';
-import { getActivityProblem } from '../../engine/activityProblems';
 import { TEXT } from '../../i18n/text';
 import { openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
 import { ActivityPopup } from './ActivityPopup';
+import { getActivityWarning } from './activityWarning';
 
 /** Height of the arrows compared to the button between them. */
 const ARROW_RATIO = 0.8;
@@ -113,18 +113,17 @@ function StateRow({ athlete, width }: { athlete: Athlete; width: number }) {
 
 type ActivityPillProps = { athlete: Athlete; position: number; width: number; height: number };
 
-/** Activity of a month, with a warning if it is almost useless. */
+/** Activity of a month, with a warning if it is almost useless or if another one is better. */
 function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
   const game = useGame();
-  const activityId = athlete.currentPlanning[position];
-  const text = getActivityText(activityId);
-  const problem = getActivityProblem(game, athlete, activityId, position);
-  if (problem === null) {
+  const text = getActivityText(athlete.currentPlanning[position]);
+  const warning = getActivityWarning(game, athlete, position);
+  if (warning === null) {
     return <Pill text={text} width={width} height={height} />;
   }
   return (
     <Pill
-      text={`${text}\n${TEXT.data.schedule[problem]}`} color={COLORS.expense} maxLines={3}
+      text={`${text}\n${warning.text}`} color={warning.color} maxLines={3}
       width={width} height={height}
     />
   );
