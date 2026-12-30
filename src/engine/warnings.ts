@@ -3,10 +3,11 @@ import { TEXT } from '../i18n/text';
 import { isPlanningAutomatic } from './automation';
 import { getActivityProblem, getTrainingProblem } from './activityProblems';
 import type { Athlete } from './athlete';
-import { MIN_FATIGUE_TIRED } from './constants';
+import { MIN_FATIGUE_TIRED, ROOM_CENTER } from './constants';
 import type { Game } from './game';
 import { getContractsWarnings } from './goals';
 import { formatPercentage, getActivityText } from './labels';
+import { getAthletesWithoutTraining } from './trainingCenter';
 
 /** Useless activities of an athlete, each of them being mentioned once. */
 function getActivitiesWarnings(game: Game, athlete: Athlete): string[] {
@@ -49,6 +50,11 @@ export function getPlanningsWarnings(game: Game): string[] {
     }
   }
   warnings.push(...getContractsWarnings(game, finalMoney));
+  const numberUntrained = getAthletesWithoutTraining(game).length;
+  if (numberUntrained > 0) {
+    warnings.push(TEXT.replaceNumber(texts.warning_center_budget, numberUntrained)
+      .replace('[ROOM]', TEXT.data.rooms[ROOM_CENTER].name));
+  }
   for (const athlete of game.team.filter(
     other => !other.isHurt && !isPlanningAutomatic(other))) {
     warnings.push(...getActivitiesWarnings(game, athlete));

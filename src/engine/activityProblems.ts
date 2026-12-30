@@ -26,7 +26,7 @@ export type UselessSkill = {
 };
 
 /** Skills that a training is supposed to improve, without the ones which progress incidentally. */
-function getTrainedSkills(activity: SportsActivity | StatsActivity): string[] {
+export function getTrainedSkills(activity: SportsActivity | StatsActivity): string[] {
   if (activity instanceof SportsActivity) {
     return [activity.sportId];
   }

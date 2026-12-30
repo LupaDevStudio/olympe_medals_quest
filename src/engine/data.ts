@@ -77,6 +77,8 @@ type RoomLevel = {
   /** Activities replacing the previous ones, in the same order, after the ending of Ariane. */
   honest_activities?: string[];
   effects?: [string, number][];
+  /** Number of athletes of the training center. */
+  places?: number;
 };
 export const ROOMS = rooms as unknown as Record<string, Record<string, RoomLevel>>;
 /** Honest version of each shady activity. */

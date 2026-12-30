@@ -166,7 +166,8 @@
         "expansion_description": "Chaque agrandissement permet d'accueillir plus d'athlètes, d'acheter de nouvelles salles et d'augmenter la subvention annuelle de l'île.",
         "no_room": "Aucune nouvelle salle n'est disponible pour le moment.",
         "new_room": "Nouvelle salle",
-        "max_level": "maximum"
+        "max_level": "maximum",
+        "places": "Places pour les athlètes : [NUMBER]"
     },
     "planification": {
         "planification": "Planification",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "Avec cette pénalité, vous seriez à @ ¤.",
         "warning_question": "Valider quand même ce trimestre ?",
         "locked": "Modifiable à partir du prochain trimestre.",
-        "group_competitions": "Compétitions"
+        "group_competitions": "Compétitions",
+        "warning_center_budget": "[ROOM] : budget trop faible pour entraîner @ athlète(s)"
     },
     "schedule": {
         "progression": "Progression",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Hall des Champions",
             "description": "Bassin, stade, dojo et salle de bal réunis sous un même toit : la clé des sports officiels du FIGHT."
+        },
+        "training_center": {
+            "name": "Académie Sentrène",
+            "description": "Un centre de formation où vos athlètes s'entraînent tout seuls dans un sport et ses compétences, avec du repos et des soins. Ils y restent, même pendant les compétitions d'été, tant qu'ils progressent."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Agence Oboulo",
             "text": "Depuis son emploi du temps, confiez un athlète à l'agence : il exercera tout seul le métier le mieux payé, sponsors compris, et se reposera ou se soignera quand c'est rentable.\n\nVous pouvez toujours l'inscrire aux compétitions et au FIGHT. Le bouton Réglages de l'agence, dans les locaux, fixe la fatigue à ne pas dépasser."
+        },
+        "center": {
+            "title": "Académie Sentrène",
+            "text": "Depuis son emploi du temps, envoyez un athlète à l'académie et choisissez un sport : il s'entraîne tout seul dans ce sport et ses compétences, se repose et se soigne.\n\nIl ne participe pas aux compétitions d'été, mais vous pouvez l'inscrire au FIGHT. Il revient quand plus aucun entraînement ne le fait progresser. Le bouton Réglages de l'académie, dans les locaux, fixe le mode et le budget."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "Vous connaissez mieux [NAME]. Son trait de caractère : [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Nouveaux salaires, par trimestre :\n[RAISES]",
         "rivals_malus": "Vos rivaux ont pris de mauvaises habitudes : -[MALUS] % pour eux au prochain FIGHT.",
-        "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
+        "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève.",
+        "training_finished": "[NAME] n'a plus rien à apprendre à l'académie ([SPORT]) et revient dans l'équipe : son planning est de nouveau à choisir."
     },
     "achievements_menu": {
         "notification": "Succès débloqué",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter.",
-        "agency_button": "Tu m'confies ton athlète avec c'bouton. J'm'occupe du boulot, du repos et des soins."
+        "agency_button": "Tu m'confies ton athlète avec c'bouton. J'm'occupe du boulot, du repos et des soins.",
+        "center_button": "Ce bouton envoie ton athlète à l'académie : il s'y entraîne tout seul ! Mais il rate mes compétitions d'été. Je ne pleure pas, c'est la poussière."
     },
     "accessibility": {
         "back": "Retour",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Confier à l'agence"
+            "agency": "Confier à l'agence",
+            "center": "Envoyer à l'académie"
         },
         "stop": "Reprendre la main",
         "filters": {
             "all": "Tous",
             "manual": "À planifier",
-            "agency": "Agence"
+            "agency": "Agence",
+            "center": "Académie"
         },
         "settings": "Réglages",
         "max_fatigue": "Fatigue maximale",
         "settings_text": {
-            "agency": "L'agence choisit seule les métiers, les repos et les soins les plus rentables, sans jamais dépasser cette fatigue. Un athlète fatigué tombe plus souvent malade."
+            "agency": "L'agence choisit seule les métiers, les repos et les soins les plus rentables, sans jamais dépasser cette fatigue. Un athlète fatigué tombe plus souvent malade.",
+            "center": "L'académie choisit seule les entraînements, les repos et les soins, sans jamais dépasser ce budget, partagé entre ses athlètes."
         },
         "income": "Gains",
         "expenses": "Activités et soins",
         "salaries": "Salaires",
         "total": "Bilan du trimestre",
-        "past": "(Trimestre précédent|@ trimestres précédents)"
+        "past": "(Trimestre précédent|@ trimestres précédents)",
+        "full": {
+            "center": "Académie complète"
+        },
+        "modes": {
+            "economy": "Économie",
+            "performance": "Performance"
+        },
+        "modes_text": {
+            "economy": "Les entraînements utiles les moins chers, et les soins les moins chers.",
+            "performance": "Les meilleurs entraînements et les meilleurs soins que le budget permet."
+        },
+        "budget": "Budget par mois",
+        "unlimited": "Illimité",
+        "choose_sport": "Quel sport pour [NAME] ?\n\nPlaces occupées : [TAKEN] / [PLACES]",
+        "no_progress": "Avec vos salles actuelles, plus aucun entraînement ne fait progresser [NAME], ni dans ses sports ni dans leurs compétences."
     }
 }

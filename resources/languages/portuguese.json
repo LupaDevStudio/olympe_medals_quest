@@ -166,7 +166,8 @@
         "expansion_description": "Cada ampliação permite receber mais atletas, comprar novas salas e aumentar o subsídio anual da ilha.",
         "no_room": "Nenhuma sala nova está disponível no momento.",
         "new_room": "Nova sala",
-        "max_level": "máximo"
+        "max_level": "máximo",
+        "places": "Vagas para atletas: [NUMBER]"
     },
     "planification": {
         "planification": "Planejamento",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "Com essa multa, você ficaria com @ ¤.",
         "warning_question": "Confirmar o trimestre mesmo assim?",
         "locked": "Pode ser alterada a partir do próximo trimestre.",
-        "group_competitions": "Competições"
+        "group_competitions": "Competições",
+        "warning_center_budget": "[ROOM]: orçamento baixo demais para treinar @ atleta(s)"
     },
     "schedule": {
         "progression": "Progresso",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Salão dos Campeões",
             "description": "Piscina, estádio, dojo e salão de baile sob o mesmo teto: a chave dos esportes oficiais do FIGHT."
+        },
+        "training_center": {
+            "name": "Academia Nosuor",
+            "description": "Um centro de formação onde seus atletas treinam sozinhos um esporte e suas habilidades, com descanso e cuidados. Eles ficam lá, mesmo durante as competições de verão, enquanto progredirem."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Agência Aotrampo",
             "text": "Pela agenda dele, confie um atleta à agência: ele fará sozinho o trabalho mais bem pago, incluindo patrocínios, e vai descansar ou se tratar quando valer a pena.\n\nVocê ainda pode inscrevê-lo nas competições e no FIGHT. O botão Configurações da agência, nas instalações, define o cansaço que não deve ser ultrapassado."
+        },
+        "center": {
+            "title": "Academia Nosuor",
+            "text": "Pela agenda dele, mande um atleta para a academia e escolha um esporte: ele treina sozinho esse esporte e suas habilidades, descansa e se trata.\n\nEle não participa das competições de verão, mas você pode inscrevê-lo no FIGHT. Ele volta quando nenhum treino o faz mais progredir. O botão Configurações da academia, nas instalações, define o modo e o orçamento."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "Você conhece melhor [NAME]. Traço de personalidade: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Novos salários, por trimestre:\n[RAISES]",
         "rivals_malus": "Seus rivais pegaram maus hábitos: -[MALUS]% para eles no próximo FIGHT.",
-        "decline": "[NAME] tem [AGE] anos: seu potencial físico começa a cair. Vá preparando a nova geração."
+        "decline": "[NAME] tem [AGE] anos: seu potencial físico começa a cair. Vá preparando a nova geração.",
+        "training_finished": "[NAME] não tem mais nada a aprender na academia ([SPORT]) e volta para a equipe: a agenda dele é sua de novo."
     },
     "achievements_menu": {
         "notification": "Conquista desbloqueada",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "As novas salas são compradas no menu Instalações. Venha ver!",
         "sports_complex_room": "Esta é a Elysia News! Cada sala desbloqueia novas atividades ou ajuda toda a equipe.",
         "sports_complex_extension": "E, ampliando o complexo, o senhor terá mais vagas para seus atletas e novas salas para comprar.",
-        "agency_button": "Com esse botão ocê deixa seu atleta comigo. Eu cuido do trabalho, do descanso e do tratamento."
+        "agency_button": "Com esse botão ocê deixa seu atleta comigo. Eu cuido do trabalho, do descanso e do tratamento.",
+        "center_button": "Este botão manda seu atleta para a academia: lá ele treina sozinho! Mas perde minhas competições de verão. Não estou chorando, é a poeira."
     },
     "accessibility": {
         "back": "Voltar",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Confiar à agência"
+            "agency": "Confiar à agência",
+            "center": "Mandar para a academia"
         },
         "stop": "Retomar o controle",
         "filters": {
             "all": "Todos",
             "manual": "A planejar",
-            "agency": "Agência"
+            "agency": "Agência",
+            "center": "Academia"
         },
         "settings": "Configurações",
         "max_fatigue": "Cansaço máximo",
         "settings_text": {
-            "agency": "A agência escolhe sozinha os trabalhos, descansos e tratamentos mais lucrativos, sem nunca ultrapassar esse cansaço. Um atleta cansado adoece com mais frequência."
+            "agency": "A agência escolhe sozinha os trabalhos, descansos e tratamentos mais lucrativos, sem nunca ultrapassar esse cansaço. Um atleta cansado adoece com mais frequência.",
+            "center": "A academia escolhe sozinha os treinos, descansos e cuidados, sem nunca ultrapassar este orçamento, dividido entre seus atletas."
         },
         "income": "Ganhos",
         "expenses": "Atividades e cuidados",
         "salaries": "Salários",
         "total": "Balanço do trimestre",
-        "past": "(Trimestre anterior|@ trimestres anteriores)"
+        "past": "(Trimestre anterior|@ trimestres anteriores)",
+        "full": {
+            "center": "Academia lotada"
+        },
+        "modes": {
+            "economy": "Econômico",
+            "performance": "Desempenho"
+        },
+        "modes_text": {
+            "economy": "Os treinos úteis mais baratos, e os cuidados mais baratos.",
+            "performance": "Os melhores treinos e cuidados que o orçamento permite."
+        },
+        "budget": "Orçamento por mês",
+        "unlimited": "Ilimitado",
+        "choose_sport": "Em qual esporte [NAME] vai treinar?\n\nVagas ocupadas: [TAKEN] / [PLACES]",
+        "no_progress": "Com suas salas atuais, nenhum treino faz [NAME] progredir, nem nos esportes nem nas habilidades deles."
     }
 }

@@ -62,7 +62,12 @@ export const EXPLANATIONS: Record<string, Explanation> = {
   agency: {
     place: 'schedule',
     character: 'simon',
-    steps: [['agency_button', 'automation']],
+    steps: [['agency_button', 'automation_agency']],
+  },
+  center: {
+    place: 'schedule',
+    character: 'hector',
+    steps: [['center_button', 'automation_center']],
   },
   skills: {
     place: 'schedule',

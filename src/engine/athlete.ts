@@ -40,6 +40,8 @@ export class Athlete {
   previousPlanning: string[];
   /** Building choosing the plannings, `null` if it is the user. */
   automation: AutomationId | null;
+  /** Sport practised in the training center. */
+  centerSport: string;
   /** Id of the character trait, empty if the athlete does not have any. */
   trait: string;
   /** Bonus given by the rooms and the events, updated by the game. */
@@ -72,6 +74,7 @@ export class Athlete {
     this.previousPlanning = data.previous_planning?.length > 0
       ? data.previous_planning : data.saved_planning ?? [];
     this.automation = data.automation ?? null;
+    this.centerSport = data.center_sport ?? '';
     this.replaceActivities(ids => ids.map(id => OLD_ACTIVITIES[id] ?? id));
     if (this.currentPlanning.length !== ACTIVITIES_PER_TRIMESTER ||
         this.currentPlanning.some(id => !(id in ACTIVITIES))) {
@@ -99,6 +102,7 @@ export class Athlete {
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
       automation: this.automation,
+      center_sport: this.centerSport,
       trait: this.trait,
     };
   }

@@ -28,9 +28,13 @@ export function getSeasonCompetitions(game: Game, sportId: string): CompetitionA
     .map(type => ACTIVITIES[`competition_${type}_${sportId}_${category}`] as CompetitionActivity);
 }
 
+/** The athletes of the training center do not take part in the competitions. */
+export const getSeasonAthletes = (game: Game): Athlete[] =>
+  game.team.filter(({ automation }) => automation !== 'center');
+
 /** Sports practised by the team which have some competitions. */
 export const getSeasonSports = (game: Game): string[] =>
-  getSportsOfAthletes(game.team).filter(id => getSeasonCompetitions(game, id).length > 0);
+  getSportsOfAthletes(getSeasonAthletes(game)).filter(id => getSeasonCompetitions(game, id).length > 0);
 
 /** Competition in which an athlete is registered. */
 export function getRegistration(athlete: Athlete): CompetitionActivity | null {
@@ -62,7 +66,7 @@ export function register(athlete: Athlete, activity: CompetitionActivity): void 
 /** Give back to an athlete the planning followed before the registration. */
 export function cancelRegistration(game: Game, athlete: Athlete): void {
   athlete.currentPlanning = getNextPlanning(game, athlete);
-  updateAutomaticPlannings(game, [athlete]);
+  updateAutomaticPlannings(game);
 }
 
 /** Money won on average with a competition. */
@@ -78,7 +82,7 @@ export function getExpectedMoney(
 /** Register the athletes who have good chances, beginning with the most profitable ones. */
 export function registerBestAthletes(game: Game): void {
   const candidates = getSeasonSports(game).flatMap(id => getSeasonCompetitions(game, id))
-    .flatMap(activity => game.team.filter(athlete => activity.canBePerformed(athlete)).map(
+    .flatMap(activity => getSeasonAthletes(game).filter(athlete => activity.canBePerformed(athlete)).map(
       athlete => ({ activity, athlete, money: getExpectedMoney(game, activity, athlete) })))
     .filter(({ activity, athlete, money }) =>
       money > 0 && estimateCompetition(game, activity, athlete).podium >= MIN_PODIUM);

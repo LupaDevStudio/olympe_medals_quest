@@ -100,6 +100,8 @@ export type FightEvent = {
 export type NotificationData = { athlete_id: string; name_athlete: string };
 
 /** Buildings which can choose the plannings of some athletes. */
-export type AutomationId = 'agency';
+export type AutomationId = 'agency' | 'center';
+/** Trainings chosen by the training center: the cheapest useful ones, or the best ones. */
+export type CenterMode = 'economy' | 'performance';
 /** Money won and spent in a building during a trimester. */
 export type AutomationBalance = { income: number; expenses: number; salaries: number };

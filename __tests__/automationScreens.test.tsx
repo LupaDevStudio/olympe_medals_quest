@@ -1,4 +1,5 @@
 /** Buttons entrusting an athlete to a building, settings and groups. */
+import { ROOMS } from '../src/engine/data';
 import { TEXT } from '../src/i18n/text';
 import { closeApp, createGame, getTexts, goTo, openApp, press } from './helpers/interface';
 
@@ -42,4 +43,26 @@ test('the limit of fatigue is chosen in the menu of the rooms', async () => {
   await press(accessibility.increase.replace('@', automation.max_fatigue));
   await press(popup.validate);
   expect(game.agencyMaxFatigue).toBe(0.6);
+});
+
+test('an athlete is sent to the training center in a sport, as long as there is a place', async () => {
+  const game = createGame({ year: 9, trimester: 1, money: 1e6 });
+  game.sportsComplex.buyRoom('training_center');
+  game.unlockedActivities.push('vacation', 'sports_1_training_1');
+  const [athlete, other] = game.team;
+  game.team.forEach(({ sports }) => { sports[game.firstSport] = { points: 5, learning_rate: 1 }; });
+  await openApp(game);
+  const { automation, popup, rooms } = TEXT.data;
+  await goTo('schedule', { athlete });
+  await press(automation.start.center);
+  await press(popup.validate);
+  expect(athlete.automation).toBe('center');
+  expect(athlete.centerSport in athlete.sports).toBe(true);
+  await goTo('planification');
+  expect(getTexts()).toContain(`${rooms.training_center.name} (1)`);
+
+  ROOMS.training_center[1].places = 1;
+  await goTo('schedule', { athlete: other });
+  expect(getTexts()).toContain(automation.full.center);
+  ROOMS.training_center[1].places = 5;
 });

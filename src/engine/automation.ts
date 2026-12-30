@@ -1,15 +1,18 @@
 /** Athletes whose plannings are chosen by a building instead of the user. */
 import { getAgencyPlanning } from './agency';
 import type { Athlete } from './athlete';
+import { ROOM_CENTER } from './constants';
 import type { Game } from './game';
 import { sum } from './math';
 import { getNextPlanning } from './plannings';
 import { getRegistration } from './season';
+import { canProgress, updateCenterPlannings } from './trainingCenter';
 import type { AutomationBalance, AutomationId } from './types';
 
 /** Mode introduced by the story, and building needed by each automation. */
 const REQUIREMENTS: Record<AutomationId, { mode?: string; roomId: string }> = {
   agency: { mode: 'agency', roomId: 'job_room' },
+  center: { roomId: ROOM_CENTER },
 };
 export const AUTOMATIONS = Object.keys(REQUIREMENTS) as AutomationId[];
 /** Number of trimesters whose balance is kept. */
@@ -31,18 +34,24 @@ export const isPlanningAutomatic = (athlete: Athlete): boolean =>
   athlete.automation !== null && getRegistration(athlete) === null;
 
 /** Choose again the plannings of all the athletes of the buildings, without any debt. */
-export function updateAutomaticPlannings(game: Game, athletes = game.team): void {
-  for (const athlete of athletes.filter(isPlanningAutomatic)) {
+export function updateAutomaticPlannings(game: Game): void {
+  for (const athlete of getAutomaticAthletes(game, 'agency').filter(isPlanningAutomatic)) {
     // The activities of the athlete are about to be replaced, contrary to the salary
     const budget = game.money + game.getTrimesterTotalMoney() -
       athlete.getTrimesterMoney() - athlete.salary;
     athlete.currentPlanning = getAgencyPlanning(game, athlete, budget);
   }
+  // The money won by the agency can be spent in the center
+  updateCenterPlannings(game);
 }
 
-export function startAutomation(game: Game, athlete: Athlete, id: AutomationId): void {
+/** Entrust an athlete to a building, the sport being only useful for the training center. */
+export function startAutomation(
+  game: Game, athlete: Athlete, id: AutomationId, sportId = '',
+): void {
   athlete.startAutomation(id);
-  updateAutomaticPlannings(game, [athlete]);
+  athlete.centerSport = sportId;
+  updateAutomaticPlannings(game);
 }
 
 /** The user chooses the activities again, beginning with the previous ones if possible. */
@@ -51,6 +60,18 @@ export function stopAutomation(game: Game, athlete: Athlete): void {
   athlete.automation = null;
   if (isAutomatic) {
     athlete.currentPlanning = getNextPlanning(game, athlete);
+  }
+  // The money of the center is shared between the other athletes
+  updateAutomaticPlannings(game);
+}
+
+/** The athletes leave the center once it can not make them progress anymore. */
+export function releaseTrainedAthletes(game: Game): void {
+  const finished = getAutomaticAthletes(game, 'center').filter(
+    athlete => !athlete.isHurt && !canProgress(game, athlete, athlete.centerSport));
+  for (const athlete of finished) {
+    stopAutomation(game, athlete);
+    game.addToReport('training_finished', { NAME: athlete.fullName, SPORT: athlete.centerSport });
   }
 }
 

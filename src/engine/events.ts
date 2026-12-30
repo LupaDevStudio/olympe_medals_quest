@@ -1,7 +1,9 @@
 /** Events of the story: conditions, notifications and effects of the dialogs. */
 import type { Athlete } from './athlete';
 import { updateAchievements } from './achievements';
-import { MASSAGES, MAX_RIVALS_MALUS, MIN_AGE_ATHLETE, MIN_LEVEL_SPECIALIST } from './constants';
+import {
+  MASSAGES, MAX_RIVALS_MALUS, MIN_AGE_ATHLETE, MIN_LEVEL_SPECIALIST, ROOM_CENTER,
+} from './constants';
 import { EVENTS, GameEvent, SPORTS, SPORTS_IDS } from './data';
 import type { Game } from './game';
 import { computeSalary, generateAthlete } from './generation';
@@ -353,6 +355,7 @@ export function getKnownTutorials(games: Game[]): string[] {
     ...(game.objectives.length > 0 ? ['objectives'] : []),
     ...('sponsors' in game.counters ? ['contracts'] : []),
     ...('event' in game.counters ? ['event'] : []),
+    ...(game.getRoomLevel(ROOM_CENTER) > 0 ? ['center'] : []),
     ...(game.ending !== '' ? ['endless'] : []),
   ]));
   return Object.keys(TEXT.data.tutorial).filter(id => known.has(id));

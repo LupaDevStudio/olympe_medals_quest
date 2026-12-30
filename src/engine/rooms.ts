@@ -51,6 +51,9 @@ function getLevelDetails(game: Game, roomId: string, level: number): RoomDetail[
     ...roomId === ROOM_SPONSORS && level === LEVEL_SPONSORS
       ? [{ text: texts.sponsor_contracts }] : [],
     ...game.getRoomActivities(roomId, level).map(id => ({ text: getGenericActivityText(id), activityId: id })),
+    ...ROOMS[roomId][level].places === undefined ? [] : [{
+      text: texts.places.replace('[NUMBER]', String(ROOMS[roomId][level].places)), isEffect: true,
+    }],
     ...room.effects.map(([id, value]) => ({
       text: effectsTexts[id].replace('[VALUE]', String(round(100 * value))), isEffect: true,
     }))];

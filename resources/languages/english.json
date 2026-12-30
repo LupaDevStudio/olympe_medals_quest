@@ -166,7 +166,8 @@
         "expansion_description": "Each expansion lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy.",
         "no_room": "No new room is available for now.",
         "new_room": "New room",
-        "max_level": "maximum"
+        "max_level": "maximum",
+        "places": "Places for the athletes: [NUMBER]"
     },
     "planification": {
         "planification": "Planning",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "With this penalty, you would have @ ¤.",
         "warning_question": "Confirm this quarter anyway?",
         "locked": "Can be changed from the next quarter.",
-        "group_competitions": "Competitions"
+        "group_competitions": "Competitions",
+        "warning_center_budget": "[ROOM]: budget too low to train @ athlete(s)"
     },
     "schedule": {
         "progression": "Progress",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Hall of Champions",
             "description": "A pool, a stadium, a dojo and a ballroom under the same roof: the key to the official FIGHT sports."
+        },
+        "training_center": {
+            "name": "Onitzone Academy",
+            "description": "A training centre where your athletes train on their own in a sport and its skills, with rest and care. They stay there, even during the summer competitions, as long as they progress."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Oboulo Agency",
             "text": "From their schedule, entrust an athlete to the agency: they will do the best-paid job on their own, sponsors included, and rest or get treated when it pays off.\n\nYou can still enter them in the competitions and the FIGHT. The agency's Settings button, in the facilities, sets the fatigue not to exceed."
+        },
+        "center": {
+            "title": "Onitzone Academy",
+            "text": "From their schedule, send an athlete to the academy and choose a sport: they train on their own in this sport and its skills, rest and get treated.\n\nThey do not take part in the summer competitions, but you can enter them in the FIGHT. They come back when no training makes them progress anymore. The academy's Settings button, in the facilities, sets the mode and the budget."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "You now know [NAME] better. Their character trait: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "New salaries, per quarter:\n[RAISES]",
         "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
-        "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
+        "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation.",
+        "training_finished": "[NAME] has nothing left to learn at the academy ([SPORT]) and is back in the team: their schedule is yours to choose again."
     },
     "achievements_menu": {
         "notification": "Achievement unlocked",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy.",
-        "agency_button": "You leave me your athlete with this button. I'll handle work, rest and care."
+        "agency_button": "You leave me your athlete with this button. I'll handle work, rest and care.",
+        "center_button": "This button sends your athlete to the academy, to train on their own! But they miss my summer competitions. I'm not crying, it's the dust."
     },
     "accessibility": {
         "back": "Back",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Entrust to the agency"
+            "agency": "Entrust to the agency",
+            "center": "Send to the academy"
         },
         "stop": "Take back control",
         "filters": {
             "all": "All",
             "manual": "To plan",
-            "agency": "Agency"
+            "agency": "Agency",
+            "center": "Academy"
         },
         "settings": "Settings",
         "max_fatigue": "Maximum fatigue",
         "settings_text": {
-            "agency": "The agency chooses the most profitable jobs, rest and care on its own, without ever exceeding this fatigue. A tired athlete falls ill more often."
+            "agency": "The agency chooses the most profitable jobs, rest and care on its own, without ever exceeding this fatigue. A tired athlete falls ill more often.",
+            "center": "The academy chooses training, rest and care on its own, without ever exceeding this budget, shared between its athletes."
         },
         "income": "Income",
         "expenses": "Activities and care",
         "salaries": "Salaries",
         "total": "Balance of the quarter",
-        "past": "(Previous quarter|Previous @ quarters)"
+        "past": "(Previous quarter|Previous @ quarters)",
+        "full": {
+            "center": "Academy full"
+        },
+        "modes": {
+            "economy": "Economy",
+            "performance": "Performance"
+        },
+        "modes_text": {
+            "economy": "The cheapest useful training, and the cheapest care.",
+            "performance": "The best training and the best care that the budget allows."
+        },
+        "budget": "Monthly budget",
+        "unlimited": "Unlimited",
+        "choose_sport": "Which sport will [NAME] train in?\n\nPlaces taken: [TAKEN] / [PLACES]",
+        "no_progress": "With your current rooms, no training makes [NAME] progress anymore, neither in their sports nor in the related skills."
     }
 }

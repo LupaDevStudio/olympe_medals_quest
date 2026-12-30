@@ -32,7 +32,7 @@ test('the athletes work, then rest before being exhausted', () => {
   startAutomation(game, athlete, 'agency');
   expect(athlete.currentPlanning).toEqual(Array(3).fill('best_job'));
   const activities = range(40).flatMap(() => {
-    updateAutomaticPlannings(game, [athlete]);
+    updateAutomaticPlannings(game);
     const planning = [...athlete.currentPlanning];
     athlete.getEffectivePlanning().forEach(activity => activity.apply(athlete, game));
     expect(athlete.fatigue).toBeLessThanOrEqual(game.agencyMaxFatigue);

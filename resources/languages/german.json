@@ -166,7 +166,8 @@
         "expansion_description": "Mit jedem Ausbau kannst du mehr Athleten aufnehmen und neue Räume kaufen, und der jährliche Zuschuss der Insel steigt.",
         "no_room": "Im Moment ist kein neuer Raum verfügbar.",
         "new_room": "Neuer Raum",
-        "max_level": "Maximum"
+        "max_level": "Maximum",
+        "places": "Plätze für Athleten: [NUMBER]"
     },
     "planification": {
         "planification": "Planung",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "Mit dieser Strafe hättest du @ ¤.",
         "warning_question": "Dieses Quartal trotzdem bestätigen?",
         "locked": "Ab dem nächsten Quartal änderbar.",
-        "group_competitions": "Wettkämpfe"
+        "group_competitions": "Wettkämpfe",
+        "warning_center_budget": "[ROOM]: Budget zu niedrig, um @ (Athlet|Athleten) zu trainieren"
     },
     "schedule": {
         "progression": "Fortschritte",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Halle der Champions",
             "description": "Becken, Stadion, Dojo und Ballsaal unter einem Dach: der Schlüssel zu den offiziellen Sportarten des FIGHT."
+        },
+        "training_center": {
+            "name": "Akademie Vonallain",
+            "description": "Ein Ausbildungszentrum, in dem deine Athleten von allein eine Sportart und ihre Fähigkeiten trainieren, mit Erholung und Pflege. Sie bleiben dort, auch während der Wettkämpfe im Sommer, solange sie Fortschritte machen."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Agentur Andiarbeit",
             "text": "Vertraue einen Athleten über seinen Zeitplan der Agentur an: Er übt von allein den bestbezahlten Beruf aus, Sponsoren inbegriffen, und erholt oder kuriert sich, wenn es sich lohnt.\n\nDu kannst ihn weiterhin zu Wettkämpfen und zum FIGHT anmelden. Die Einstellungen der Agentur, im Menü Gebäude, legen die Erschöpfung fest, die nicht überschritten werden darf."
+        },
+        "center": {
+            "title": "Akademie Vonallain",
+            "text": "Schicke einen Athleten über seinen Zeitplan in die Akademie und wähle eine Sportart: Er trainiert von allein diese Sportart und ihre Fähigkeiten, erholt und kuriert sich.\n\nEr nimmt nicht an den Wettkämpfen im Sommer teil, aber du kannst ihn zum FIGHT anmelden. Er kommt zurück, sobald ihn kein Training mehr weiterbringt. Die Einstellungen der Akademie, im Menü Gebäude, legen den Modus und das Budget fest."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "Du kennst [NAME] jetzt besser. Charakterzug: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Neue Gehälter pro Quartal:\n[RAISES]",
         "rivals_malus": "Deine Rivalen haben schlechte Gewohnheiten angenommen: -[MALUS] % für sie beim nächsten FIGHT.",
-        "decline": "[NAME] ist [AGE] Jahre alt: Das körperliche Potenzial beginnt zu sinken. Denk an den Nachwuchs."
+        "decline": "[NAME] ist [AGE] Jahre alt: Das körperliche Potenzial beginnt zu sinken. Denk an den Nachwuchs.",
+        "training_finished": "[NAME] kann in der Akademie nichts mehr lernen ([SPORT]) und ist zurück im Team: Den Zeitplan wählst du wieder selbst."
     },
     "achievements_menu": {
         "notification": "Erfolg freigeschaltet",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "Neue Räume kauft man im Menü Gebäude. Kommen Sie und sehen Sie selbst!",
         "sports_complex_room": "Das ist Elysia News! Jeder Raum schaltet neue Aktivitäten frei oder hilft dem ganzen Team.",
         "sports_complex_extension": "Und wenn Sie den Komplex ausbauen, haben Sie mehr Plätze für Ihre Athleten und neue Räume zu kaufen.",
-        "agency_button": "Mit dem Knopf gibst du mir deinen Athleten. Ich kümmer' mich um Arbeit, Erholung und Pflege."
+        "agency_button": "Mit dem Knopf gibst du mir deinen Athleten. Ich kümmer' mich um Arbeit, Erholung und Pflege.",
+        "center_button": "Dieser Knopf schickt deinen Athleten in die Akademie: Dort trainiert er von allein! Aber er verpasst meine Wettkämpfe im Sommer. Ich weine nicht, das ist der Staub."
     },
     "accessibility": {
         "back": "Zurück",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Der Agentur anvertrauen"
+            "agency": "Der Agentur anvertrauen",
+            "center": "In die Akademie schicken"
         },
         "stop": "Selbst übernehmen",
         "filters": {
             "all": "Alle",
             "manual": "Zu planen",
-            "agency": "Agentur"
+            "agency": "Agentur",
+            "center": "Akademie"
         },
         "settings": "Einstellungen",
         "max_fatigue": "Maximale Erschöpfung",
         "settings_text": {
-            "agency": "Die Agentur wählt selbst die lohnendsten Berufe, Erholungen und Behandlungen, ohne je diese Erschöpfung zu überschreiten. Ein erschöpfter Athlet wird öfter krank."
+            "agency": "Die Agentur wählt selbst die lohnendsten Berufe, Erholungen und Behandlungen, ohne je diese Erschöpfung zu überschreiten. Ein erschöpfter Athlet wird öfter krank.",
+            "center": "Die Akademie wählt selbst Training, Erholung und Pflege, ohne je dieses Budget zu überschreiten, das sich ihre Athleten teilen."
         },
         "income": "Einnahmen",
         "expenses": "Aktivitäten und Pflege",
         "salaries": "Gehälter",
         "total": "Bilanz des Quartals",
-        "past": "(Letztes Quartal|Letzte @ Quartale)"
+        "past": "(Letztes Quartal|Letzte @ Quartale)",
+        "full": {
+            "center": "Akademie voll"
+        },
+        "modes": {
+            "economy": "Sparsam",
+            "performance": "Leistung"
+        },
+        "modes_text": {
+            "economy": "Das günstigste nützliche Training und die günstigste Pflege.",
+            "performance": "Das beste Training und die beste Pflege, die das Budget erlaubt."
+        },
+        "budget": "Budget pro Monat",
+        "unlimited": "Unbegrenzt",
+        "choose_sport": "In welcher Sportart soll [NAME] trainieren?\n\nBelegte Plätze: [TAKEN] / [PLACES]",
+        "no_progress": "Mit deinen aktuellen Räumen bringt kein Training [NAME] mehr weiter, weder in den Sportarten noch in deren Fähigkeiten."
     }
 }

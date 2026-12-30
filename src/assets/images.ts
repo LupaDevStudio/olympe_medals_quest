@@ -263,6 +263,7 @@ export const THUMBNAILS: Record<string, ImageSourcePropType> = {
   'sports_3_room': require('../../resources/images/thumbnails/sports_3_room.jpg'),
   'strength_room': require('../../resources/images/thumbnails/strength_room.jpg'),
   'technique_room': require('../../resources/images/thumbnails/technique_room.jpg'),
+  'training_center': require('../../resources/images/thumbnails/training_center.jpg'),
 };
 
 export const TITLE: Record<string, ImageSourcePropType> = {

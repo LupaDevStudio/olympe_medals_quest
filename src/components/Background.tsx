@@ -19,6 +19,7 @@ const CLOSEST_BACKGROUNDS: Record<string, string> = {
   roundabout: 'office',
   elysia_island: 'office',
   olympe_ending: 'medals',
+  training_center: 'sport_complex_3',
 };
 
 export const getBackground = (name: string) =>

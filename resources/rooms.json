@@ -402,5 +402,15 @@
             ],
             "price": 1500000
         }
+    },
+    "training_center": {
+        "1": {
+            "places": 5,
+            "price": 300000
+        },
+        "2": {
+            "places": 10,
+            "price": 600000
+        }
     }
 }

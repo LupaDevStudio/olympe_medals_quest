@@ -1,7 +1,7 @@
 /** State of a game, and rules of the trimesters. */
 import { ACTIVITIES, getActivityCategory } from './activities';
 import { Athlete } from './athlete';
-import { rememberBalances, updateAutomaticPlannings } from './automation';
+import { releaseTrainedAthletes, rememberBalances, updateAutomaticPlannings } from './automation';
 import {
   AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DEFAULT_MAX_FATIGUE, DIALOGS_UNLOCKING_ROOMS,
   DIALOGS_UNLOCKING_ROOM_LEVELS, DIALOG_OBJECTIVES, DIALOG_SPORTS_CATEGORY_2,
@@ -9,7 +9,7 @@ import {
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
   NUMBER_EDITIONS_PRESTIGE, OLD_ACTIVITIES, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS,
   POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION,
-  ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
+  ROOM_CENTER, ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
   TIME_TITLE_FORGOTTEN, TITLE_PER_VICTORY, TRIMESTER_COMPETITIONS, YEARS_BETWEEN_EDITIONS,
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
 } from './constants';
@@ -24,7 +24,7 @@ import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
 import type {
-  ActivityCategory, AutomationBalance, AutomationId, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
+  ActivityCategory, AutomationBalance, AutomationId, CenterMode, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
   Difficulty, Ending, FightEvent, Goal, HealthType, Heritage, MedalType, NotificationData,
   ReportEvent, Reward,
 } from './types';
@@ -123,6 +123,9 @@ const createSimpleFields = () => ({
   scoutedSports: [] as string[],
   /** Fatigue above which the athletes of the job agency have to rest. */
   agencyMaxFatigue: DEFAULT_MAX_FATIGUE,
+  /** Trainings of the training center, whose money spent each month can be limited. */
+  centerMode: 'economy' as CenterMode,
+  centerBudget: null as number | null,
   /** Balance of the last trimesters of each building choosing the plannings. */
   automationBalances: {} as Partial<Record<AutomationId, AutomationBalance[]>>,
   /** Progress of the events of the current FIGHT. */
@@ -697,6 +700,9 @@ export class Game {
       const room = this.sportsComplex.buyRoom(roomId);
       this.money -= room.price;
       addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
+      if (roomId === ROOM_CENTER && room.level === 1) {
+        this.pendingTutorials.push('center');
+      }
     }
     this.updateAthletesBonus();
     // The new room may offer better activities
@@ -979,6 +985,7 @@ export class Game {
     }
     // The money left depends on the plannings of the other athletes
     this.team.forEach(athlete => updateTreatment(this, athlete));
+    releaseTrainedAthletes(this);
     updateAutomaticPlannings(this);
   }
 

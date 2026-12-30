@@ -24,10 +24,15 @@ import {
 import {
   getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
 } from '../../engine/labels';
+import { ROOM_CENTER } from '../../engine/constants';
+import type { Game } from '../../engine/game';
 import { modulo, sum } from '../../engine/math';
 import { getNextPlanning } from '../../engine/plannings';
+import {
+  getCenterAthletes, getCenterPlaces, getCenterSports,
+} from '../../engine/trainingCenter';
 import { TEXT } from '../../i18n/text';
-import { openPopup } from '../../popups';
+import { openChoice, openMessage, openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
 import { ActivityPopup } from './ActivityPopup';
 import { getActivityWarning } from './activityWarning';
@@ -135,6 +140,30 @@ function ActivityPill({ athlete, position, width, height }: ActivityPillProps) {
   );
 }
 
+/** Choose the sport in which an athlete is about to be trained. */
+function chooseCenterSport(game: Game, athlete: Athlete): void {
+  const { automation: texts, rooms, sports: names } = TEXT.data;
+  const { name: title } = rooms[ROOM_CENTER];
+  const sports = getCenterSports(game, athlete);
+  if (sports.length === 0) {
+    openMessage({ title, text: texts.no_progress.replace('[NAME]', athlete.fullName) });
+    return;
+  }
+  const mainSport = athlete.getMainSport(game.unlockedSports);
+  openChoice({
+    title,
+    text: texts.choose_sport.replace('[NAME]', athlete.fullName)
+      .replace('[TAKEN]', String(getCenterAthletes(game).length))
+      .replace('[PLACES]', String(getCenterPlaces(game))),
+    options: sports.map(id => ({ id, name: names[id].name })),
+    defaultId: sports.includes(mainSport) ? mainSport : sports[0],
+    onConfirm: sportId => {
+      startAutomation(game, athlete, 'center', sportId);
+      SESSION.save();
+    },
+  });
+}
+
 /** Buttons to entrust an athlete to a building, or to choose the activities again. */
 function AutomationButtons({ athlete, width }: { athlete: Athlete; width: number }) {
   const unit = useUnit();
@@ -142,7 +171,7 @@ function AutomationButtons({ athlete, width }: { athlete: Athlete; width: number
   const { automation: texts } = TEXT.data;
   const available = AUTOMATIONS.filter(id => isAutomationUnlocked(game, id));
   const gap = SIZES.margin * unit;
-  const size = { height: SIZES.skill * unit, size: FONT_SIZES.small, guideId: 'automation' };
+  const size = { height: SIZES.skill * unit, size: FONT_SIZES.small };
   if (athlete.automation !== null) {
     return (
       <Button
@@ -156,16 +185,24 @@ function AutomationButtons({ athlete, width }: { athlete: Athlete; width: number
   }
   return available.length === 0 ? null : (
     <View style={{ flexDirection: 'row', gap }}>
-      {available.map(id => (
-        <Button
-          key={id} {...size} label={texts.start[id]}
-          width={(width - (available.length - 1) * gap) / available.length}
-          onPress={() => {
-            startAutomation(game, athlete, id);
-            SESSION.save();
-          }}
-        />
-      ))}
+      {available.map(id => {
+        const isFull = id === 'center' && getCenterAthletes(game).length >= getCenterPlaces(game);
+        return (
+          <Button
+            key={id} {...size} label={isFull ? texts.full.center : texts.start[id]}
+            isDisabled={isFull} guideId={`automation_${id}`}
+            width={(width - (available.length - 1) * gap) / available.length}
+            onPress={() => {
+              if (id === 'center') {
+                chooseCenterSport(game, athlete);
+              } else {
+                startAutomation(game, athlete, id);
+                SESSION.save();
+              }
+            }}
+          />
+        );
+      })}
     </View>
   );
 }

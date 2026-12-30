@@ -316,6 +316,8 @@ export const ROOM_SPONSORS = 'conference_room';
 export const LEVEL_SPONSORS = 2;
 /** Room of Narcisse, whose activities depend on the ending. */
 export const ROOM_SECRETS = 'secret_affairs_room';
+/** Building where the athletes are automatically trained. */
+export const ROOM_CENTER = 'training_center';
 /** Dialogs introducing the next levels of a room, with the first level concerned. */
 export const DIALOGS_UNLOCKING_ROOM_LEVELS: Record<string, [number, string]> = {
   conference_room: [2, 'narcisse_sponsors'],

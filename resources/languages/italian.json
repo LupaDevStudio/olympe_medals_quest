@@ -166,7 +166,8 @@
         "expansion_description": "Ogni ampliamento permette di accogliere più atleti, comprare nuove sale e aumentare il sussidio annuale dell'isola.",
         "no_room": "Nessuna nuova sala disponibile per ora.",
         "new_room": "Nuova sala",
-        "max_level": "massimo"
+        "max_level": "massimo",
+        "places": "Posti per gli atleti: [NUMBER]"
     },
     "planification": {
         "planification": "Pianificazione",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "Con questa penale avresti @ ¤.",
         "warning_question": "Confermare lo stesso questo trimestre?",
         "locked": "Modificabile dal prossimo trimestre.",
-        "group_competitions": "Gare"
+        "group_competitions": "Gare",
+        "warning_center_budget": "[ROOM]: budget troppo basso per allenare @ (atleta|atleti)"
     },
     "schedule": {
         "progression": "Progressi",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Sala dei Campioni",
             "description": "Piscina, stadio, dojo e sala da ballo sotto lo stesso tetto: la chiave degli sport ufficiali del FIGHT."
+        },
+        "training_center": {
+            "name": "Accademia Dassolo",
+            "description": "Un centro di formazione dove i tuoi atleti si allenano da soli in uno sport e nelle sue abilità, con riposo e cure. Ci restano, anche durante le gare estive, finché fanno progressi."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Agenzia Allavorho",
             "text": "Dal suo programma, affida un atleta all'agenzia: farà da solo il lavoro meglio pagato, sponsor compresi, e riposerà o si curerà quando conviene.\n\nPuoi sempre iscriverlo alle gare e al FIGHT. Il pulsante Impostazioni dell'agenzia, nelle strutture, fissa la fatica da non superare."
+        },
+        "center": {
+            "title": "Accademia Dassolo",
+            "text": "Dal suo programma, manda un atleta all'accademia e scegli uno sport: si allena da solo in questo sport e nelle sue abilità, riposa e si cura.\n\nNon partecipa alle gare estive, ma puoi iscriverlo al FIGHT. Torna quando nessun allenamento lo fa più progredire. Il pulsante Impostazioni dell'accademia, nelle strutture, fissa la modalità e il budget."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "Conosci meglio [NAME]. Tratto del carattere: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Nuovi stipendi, a trimestre:\n[RAISES]",
         "rivals_malus": "I tuoi rivali hanno preso cattive abitudini: -[MALUS]% per loro al prossimo FIGHT.",
-        "decline": "[NAME] ha [AGE] anni: il suo potenziale fisico comincia a calare. Pensa al ricambio."
+        "decline": "[NAME] ha [AGE] anni: il suo potenziale fisico comincia a calare. Pensa al ricambio.",
+        "training_finished": "[NAME] non ha più nulla da imparare all'accademia ([SPORT]) e torna in squadra: il suo programma è di nuovo da scegliere."
     },
     "achievements_menu": {
         "notification": "Trofeo sbloccato",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "Le nuove sale si comprano nel menu Strutture. Venga a vedere!",
         "sports_complex_room": "Ecco Elysia News! Ogni sala sblocca nuove attività o aiuta tutta la squadra.",
         "sports_complex_extension": "E ampliando il complesso avrà più posti per i suoi atleti e nuove sale da comprare.",
-        "agency_button": "Con 'sto bottone mi affidi l'atleta. Penso io a lavoro, riposo e cure."
+        "agency_button": "Con 'sto bottone mi affidi l'atleta. Penso io a lavoro, riposo e cure.",
+        "center_button": "Questo pulsante manda il tuo atleta all'accademia: lì si allena da solo! Ma si perde le mie gare estive. Non sto piangendo, è la polvere."
     },
     "accessibility": {
         "back": "Indietro",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Affida all'agenzia"
+            "agency": "Affida all'agenzia",
+            "center": "Manda all'accademia"
         },
         "stop": "Riprendi il controllo",
         "filters": {
             "all": "Tutti",
             "manual": "Da pianificare",
-            "agency": "Agenzia"
+            "agency": "Agenzia",
+            "center": "Accademia"
         },
         "settings": "Impostazioni",
         "max_fatigue": "Fatica massima",
         "settings_text": {
-            "agency": "L'agenzia sceglie da sola i lavori, i riposi e le cure più convenienti, senza mai superare questa fatica. Un atleta stanco si ammala più spesso."
+            "agency": "L'agenzia sceglie da sola i lavori, i riposi e le cure più convenienti, senza mai superare questa fatica. Un atleta stanco si ammala più spesso.",
+            "center": "L'accademia sceglie da sola allenamenti, riposi e cure, senza mai superare questo budget, diviso tra i suoi atleti."
         },
         "income": "Entrate",
         "expenses": "Attività e cure",
         "salaries": "Stipendi",
         "total": "Bilancio del trimestre",
-        "past": "(Trimestre precedente|@ trimestri precedenti)"
+        "past": "(Trimestre precedente|@ trimestri precedenti)",
+        "full": {
+            "center": "Accademia al completo"
+        },
+        "modes": {
+            "economy": "Economia",
+            "performance": "Prestazione"
+        },
+        "modes_text": {
+            "economy": "Gli allenamenti utili meno cari, e le cure meno care.",
+            "performance": "I migliori allenamenti e le migliori cure che il budget permette."
+        },
+        "budget": "Budget al mese",
+        "unlimited": "Illimitato",
+        "choose_sport": "In quale sport si allenerà [NAME]?\n\nPosti occupati: [TAKEN] / [PLACES]",
+        "no_progress": "Con le tue sale attuali, nessun allenamento fa più progredire [NAME], né nei suoi sport né nelle relative abilità."
     }
 }

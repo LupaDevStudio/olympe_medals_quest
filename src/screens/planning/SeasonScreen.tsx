@@ -20,7 +20,7 @@ import { REWARD_COMPETITION } from '../../engine/constants';
 import { getActivityText, getHealthText } from '../../engine/labels';
 import {
   cancelRegistration, canRegister, getRegisteredAthletes, getRegistration, getRepresentative,
-  getSeasonCompetitions, getSeasonSports, register, registerBestAthletes,
+  getSeasonAthletes, getSeasonCompetitions, getSeasonSports, register, registerBestAthletes,
 } from '../../engine/season';
 import { getAthletesForFight } from '../../engine/sorting';
 import { TEXT } from '../../i18n/text';
@@ -217,7 +217,7 @@ export function SeasonScreen({ sportId: firstSport }: ScreensParams['season_insc
                   }}
                 />
               </StackCard>
-              {getAthletesForFight(game.team, sportId).map(athlete => (
+              {getAthletesForFight(getSeasonAthletes(game), sportId).map(athlete => (
                 <AthleteCard
                   key={athlete.id} athlete={athlete} competitions={competitions} width={listWidth}
                 />

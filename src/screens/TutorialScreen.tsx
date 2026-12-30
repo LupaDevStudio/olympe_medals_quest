@@ -23,7 +23,7 @@ type Category = keyof typeof TEXT.data.settings.tutorial_categories;
 const CATEGORIES: { id: Category; icon: string; tutorials: string[] }[] = [
   {
     id: 'planning', icon: 'calendar',
-    tutorials: ['planning', 'templates', 'fatigue', 'illness', 'injury', 'agency'],
+    tutorials: ['planning', 'templates', 'fatigue', 'illness', 'injury', 'agency', 'center'],
   },
   {
     id: 'athletes', icon: 'team',

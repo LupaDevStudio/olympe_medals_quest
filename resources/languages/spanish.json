@@ -166,7 +166,8 @@
         "expansion_description": "Cada ampliación permite acoger a más atletas, comprar nuevas salas y aumentar la subvención anual de la isla.",
         "no_room": "No hay ninguna sala nueva disponible por ahora.",
         "new_room": "Nueva sala",
-        "max_level": "máximo"
+        "max_level": "máximo",
+        "places": "Plazas para atletas: [NUMBER]"
     },
     "planification": {
         "planification": "Planificación",
@@ -186,7 +187,8 @@
         "warning_penalty_debt": "Con esa penalización tendrías @ ¤.",
         "warning_question": "¿Confirmar el trimestre de todas formas?",
         "locked": "Se podrá cambiar a partir del próximo trimestre.",
-        "group_competitions": "Competiciones"
+        "group_competitions": "Competiciones",
+        "warning_center_budget": "[ROOM]: presupuesto demasiado bajo para entrenar a @ atleta(s)"
     },
     "schedule": {
         "progression": "Progresión",
@@ -663,6 +665,10 @@
         "sports_3_room": {
             "name": "Salón de los Campeones",
             "description": "Piscina, estadio, dojo y salón de baile bajo un mismo techo: la llave de los deportes oficiales del FIGHT."
+        },
+        "training_center": {
+            "name": "Academia Asudhar",
+            "description": "Un centro de formación donde tus atletas entrenan por su cuenta un deporte y sus habilidades, con descanso y cuidados. Se quedan allí, incluso durante las competiciones de verano, mientras progresen."
         }
     },
     "activities": {
@@ -1109,6 +1115,10 @@
         "agency": {
             "title": "Agencia Alkurro",
             "text": "Desde su horario, confía un atleta a la agencia: hará por su cuenta el trabajo mejor pagado, patrocinadores incluidos, y descansará o se tratará cuando salga a cuenta.\n\nPuedes seguir inscribiéndolo en las competiciones y en el FIGHT. El botón Ajustes de la agencia, en los locales, fija el cansancio que no debe superarse."
+        },
+        "center": {
+            "title": "Academia Asudhar",
+            "text": "Desde su horario, envía un atleta a la academia y elige un deporte: entrena por su cuenta ese deporte y sus habilidades, descansa y se trata.\n\nNo participa en las competiciones de verano, pero puedes inscribirlo en el FIGHT. Vuelve cuando ningún entrenamiento le hace progresar. El botón Ajustes de la academia, en los locales, fija el modo y el presupuesto."
         }
     },
     "popup": {
@@ -1215,7 +1225,8 @@
         "trait_revealed": "Conoces mejor a [NAME]. Su rasgo de carácter: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "Nuevos salarios, por trimestre:\n[RAISES]",
         "rivals_malus": "Tus rivales han cogido malas costumbres: -[MALUS] % para ellos en el próximo FIGHT.",
-        "decline": "[NAME] tiene [AGE] años: su potencial físico empieza a bajar. Ve preparando el relevo."
+        "decline": "[NAME] tiene [AGE] años: su potencial físico empieza a bajar. Ve preparando el relevo.",
+        "training_finished": "[NAME] ya no tiene nada que aprender en la academia ([SPORT]) y vuelve al equipo: su horario vuelve a estar en tus manos."
     },
     "achievements_menu": {
         "notification": "Logro desbloqueado",
@@ -1864,7 +1875,8 @@
         "sports_complex_menu": "Las nuevas salas se compran en el menú Locales. ¡Venga a verlo!",
         "sports_complex_room": "¡Esto es Elysia News! Cada sala desbloquea nuevas actividades o ayuda a todo el equipo.",
         "sports_complex_extension": "Y si amplía el complejo, tendrá más plazas para sus atletas y nuevas salas que comprar.",
-        "agency_button": "Con este botón me dejas a tu atleta. Yo m'encargo del trabajo, el descanso y los cuidaos."
+        "agency_button": "Con este botón me dejas a tu atleta. Yo m'encargo del trabajo, el descanso y los cuidaos.",
+        "center_button": "Este botón envía a tu atleta a la academia: ¡allí entrena él solo! Pero se pierde mis competiciones de verano. No lloro, es el polvo."
     },
     "accessibility": {
         "back": "Volver",
@@ -1899,23 +1911,41 @@
     },
     "automation": {
         "start": {
-            "agency": "Confiar a la agencia"
+            "agency": "Confiar a la agencia",
+            "center": "Enviar a la academia"
         },
         "stop": "Recuperar el control",
         "filters": {
             "all": "Todos",
             "manual": "Por planificar",
-            "agency": "Agencia"
+            "agency": "Agencia",
+            "center": "Academia"
         },
         "settings": "Ajustes",
         "max_fatigue": "Cansancio máximo",
         "settings_text": {
-            "agency": "La agencia elige por sí sola los trabajos, descansos y cuidados más rentables, sin superar nunca este cansancio. Un atleta cansado enferma más a menudo."
+            "agency": "La agencia elige por sí sola los trabajos, descansos y cuidados más rentables, sin superar nunca este cansancio. Un atleta cansado enferma más a menudo.",
+            "center": "La academia elige por sí sola los entrenamientos, descansos y cuidados, sin superar nunca este presupuesto, repartido entre sus atletas."
         },
         "income": "Ingresos",
         "expenses": "Actividades y cuidados",
         "salaries": "Salarios",
         "total": "Balance del trimestre",
-        "past": "(Trimestre anterior|@ trimestres anteriores)"
+        "past": "(Trimestre anterior|@ trimestres anteriores)",
+        "full": {
+            "center": "Academia completa"
+        },
+        "modes": {
+            "economy": "Económico",
+            "performance": "Rendimiento"
+        },
+        "modes_text": {
+            "economy": "Los entrenamientos útiles más baratos, y los cuidados más baratos.",
+            "performance": "Los mejores entrenamientos y cuidados que permita el presupuesto."
+        },
+        "budget": "Presupuesto al mes",
+        "unlimited": "Ilimitado",
+        "choose_sport": "¿En qué deporte va a entrenar [NAME]?\n\nPlazas ocupadas: [TAKEN] / [PLACES]",
+        "no_progress": "Con tus salas actuales, ningún entrenamiento hace progresar a [NAME], ni en sus deportes ni en sus habilidades."
     }
 }

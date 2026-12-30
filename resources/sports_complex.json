@@ -191,6 +191,10 @@
             [
                 "sports_3_room",
                 2
+            ],
+            [
+                "training_center",
+                1
             ]
         ],
         "price": 800000
@@ -237,6 +241,10 @@
             [
                 "sports_3_room",
                 4
+            ],
+            [
+                "training_center",
+                2
             ]
         ],
         "price": 1500000
