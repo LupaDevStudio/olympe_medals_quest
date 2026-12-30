@@ -31,6 +31,10 @@ const RESULT_TIME = 3.2;
 const MOVE_DURATION = START_DURATION + CLIMB_DURATION;
 const CLIMB_END = INTRODUCTION_DURATION + MOVE_DURATION;
 const ANIMATION_DURATION = CLIMB_END + RESULT_TIME;
+/** Fall of a medal, in milliseconds. */
+const MEDAL_DURATION = 650;
+/** The rebounds are already at the end: `Easing.out` would put them at the beginning. */
+export const MEDAL_EASING = Easing.bounce;
 /** Number of parts of the move of a bar, each one having a constant speed. */
 const NUMBER_PARTS = 90;
 /** Time between two updates of the points, in milliseconds. */
@@ -168,7 +172,7 @@ const Column = memo(({
   useEffect(() => {
     if (hasMedal) {
       Animated.timing(medal, {
-        toValue: 1, duration: isImmediate ? 0 : 450, easing: Easing.out(Easing.bounce),
+        toValue: 1, duration: isImmediate ? 0 : MEDAL_DURATION, easing: MEDAL_EASING,
         useNativeDriver: true,
       }).start();
     }

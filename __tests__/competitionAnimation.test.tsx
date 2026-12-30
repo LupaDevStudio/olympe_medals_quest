@@ -2,7 +2,9 @@
 import React from 'react';
 import { act, create, ReactTestRenderer } from 'react-test-renderer';
 
-import { CompetitionAnimation, getHeight, getTrajectory } from '../src/animations/CompetitionAnimation';
+import {
+  CompetitionAnimation, getHeight, getTrajectory, MEDAL_EASING,
+} from '../src/animations/CompetitionAnimation';
 import type { Overlay } from '../src/app/overlays';
 import * as effects from '../src/audio/effects';
 import { SPORTS_IDS } from '../src/engine/data';
@@ -82,4 +84,18 @@ describe('animation', () => {
     expect(playEffect).toHaveBeenLastCalledWith('victory');
     expect(onFinish).not.toHaveBeenCalled();
   });
+});
+
+test('a medal falls directly on its bar, then rebounds', () => {
+  const heights = Array.from({ length: 101 }, (_, index) => 1 - MEDAL_EASING(index / 100));
+  const impact = heights.findIndex(height => height < 0.02);
+  expect(impact).toBeGreaterThan(0);
+  expect(impact).toBeLessThan(50);
+  // It never goes up before the impact, and it stays near the bar after it
+  heights.slice(1, impact + 1).forEach(
+    (height, index) => expect(height).toBeLessThan(heights[index]));
+  const rebounds = heights.slice(impact);
+  expect(Math.max(...rebounds)).toBeGreaterThan(0.1);
+  expect(Math.max(...rebounds)).toBeLessThan(0.3);
+  expect(heights[100]).toBeCloseTo(0);
 });
