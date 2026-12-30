@@ -23,6 +23,9 @@ export type ScreensParams = {
   credits: { mode: 'normal' | 'olympe' | 'ariane' };
   tutorial: NoParams;
   achievements: NoParams;
+  custom_athletes: NoParams;
+  /** Create a new athlete if the id is missing. */
+  custom_editor: { customId?: string };
   save: NoParams;
   /** Consequences of the last decision, displayed after its dialog. */
   game: { dilemmaEffects?: string };

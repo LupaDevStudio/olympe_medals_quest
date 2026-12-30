@@ -87,7 +87,7 @@ describe('screens', () => {
   afterEach(closeApp);
 
   const SCREENS: ScreenId[] = [
-    'home', 'settings', 'tutorial', 'achievements', 'save', 'game', 'team', 'recruit',
+    'home', 'settings', 'tutorial', 'achievements', 'custom_athletes', 'custom_editor', 'save', 'game', 'team', 'recruit',
     'planification', 'sports_complex', 'sports_menu', 'medals', 'objectives',
     'sponsors', 'competition_inscriptions', 'season_inscriptions'];
 

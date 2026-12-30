@@ -8,8 +8,8 @@ import type { PortraitRequest } from './images';
 type Props = { portrait: PortraitRequest; size: number; svgRef?: Ref<Svg> };
 
 export const PortraitDrawing = memo(({ portrait, size, svgRef }: Props) => {
-  const { key, id, gender, age, mood } = portrait;
-  const shapes = drawPortrait(id, gender, age, mood);
+  const { key, id, gender, age, mood, appearance } = portrait;
+  const shapes = drawPortrait(id, gender, age, mood, appearance);
   const clips = [...new Set(shapes.flatMap(({ clip }) => clip === undefined ? [] : [clip]))];
   return (
     <Svg

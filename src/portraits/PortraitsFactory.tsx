@@ -24,8 +24,8 @@ export function PortraitsFactory() {
   // The portraits of the menus are ready before their first visit
   useEffect(() => {
     PORTRAITS.request([...game?.team ?? [], ...game?.recrutableAthletes ?? []].map(
-      ({ id, gender, age, mood }) => ({
-        key: getPortraitKey(id, age, mood), id, gender, age, mood })));
+      ({ id, gender, age, mood, appearance }) => ({
+        key: getPortraitKey(id, age, mood), id, gender, age, mood, appearance })));
   });
 
   useEffect(() => {

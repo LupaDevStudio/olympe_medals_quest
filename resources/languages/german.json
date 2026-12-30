@@ -1949,5 +1949,51 @@
         "unlimited": "Unbegrenzt",
         "choose_sport": "In welcher Sportart soll [NAME] trainieren?\n\nBelegte Plätze: [TAKEN] / [PLACES]",
         "no_progress": "Mit deinen aktuellen Räumen bringt kein Training [NAME] mehr weiter, weder in den Sportarten noch in deren Fähigkeiten."
+    },
+    "custom_athletes": {
+        "title": "Eigene Athleten",
+        "help": "Erstelle deine eigenen Athleten: In jedem Quartal hat einer von ihnen die Chance, sich zum Anwerben vorzustellen, in all deinen Spielen. Alter, Niveau und Sportarten sind eine Überraschung.",
+        "create": "Athlet erstellen",
+        "edit": "Bearbeiten",
+        "save": "Speichern",
+        "random": "Zufällig",
+        "delete_title": "Löschen",
+        "delete_text": "Möchtest du [NAME] löschen? In deinen laufenden Spielen bleibt der Athlet, falls er schon aufgetaucht ist.",
+        "leave_title": "Ohne Speichern verlassen?",
+        "leave_text": "Deine Änderungen gehen verloren.",
+        "first_name": "Vorname",
+        "name": "Nachname",
+        "genders": {
+            "female": "Frau",
+            "male": "Mann"
+        },
+        "tabs": {
+            "face": "Gesicht",
+            "hair": "Haare",
+            "clothes": "Kleidung",
+            "extras": "Details"
+        },
+        "none": "Ohne",
+        "features": {
+            "skin": "Haut",
+            "head": "Form",
+            "eyes": "Augen",
+            "eyes_color": "Augenfarbe",
+            "eyebrows": "Augenbrauen",
+            "nose": "Nase",
+            "mouth": "Mund",
+            "haircut": "Frisur",
+            "hair_color": "Haarfarbe",
+            "beard": "Bart",
+            "clothes": "Oberteil",
+            "clothes_color": "Farben",
+            "headband": "Stirnband",
+            "headband_hidden": "Stirnband: mit dieser Frisur nicht möglich",
+            "glasses": "Brille",
+            "earrings": "Ohrringe",
+            "freckles": "Sommersprossen",
+            "mole": "Muttermal",
+            "scar": "Narbe"
+        }
     }
 }

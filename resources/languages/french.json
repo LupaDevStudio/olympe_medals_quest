@@ -1949,5 +1949,51 @@
         "unlimited": "Illimité",
         "choose_sport": "Quel sport pour [NAME] ?\n\nPlaces occupées : [TAKEN] / [PLACES]",
         "no_progress": "Avec vos salles actuelles, plus aucun entraînement ne fait progresser [NAME], ni dans ses sports ni dans leurs compétences."
+    },
+    "custom_athletes": {
+        "title": "Athlètes personnalisés",
+        "help": "Créez vos propres athlètes : à chaque trimestre, l'un d'eux aura une chance de se présenter au recrutement, dans toutes vos parties. Son âge, son niveau et ses sports seront une surprise.",
+        "create": "Créer un athlète",
+        "edit": "Modifier",
+        "save": "Enregistrer",
+        "random": "Au hasard",
+        "delete_title": "Supprimer",
+        "delete_text": "Voulez-vous supprimer [NAME] ? Dans vos parties en cours, l'athlète reste s'il est déjà apparu.",
+        "leave_title": "Quitter sans enregistrer ?",
+        "leave_text": "Vos changements seront perdus.",
+        "first_name": "Prénom",
+        "name": "Nom",
+        "genders": {
+            "female": "Femme",
+            "male": "Homme"
+        },
+        "tabs": {
+            "face": "Visage",
+            "hair": "Cheveux",
+            "clothes": "Tenue",
+            "extras": "Détails"
+        },
+        "none": "Sans",
+        "features": {
+            "skin": "Peau",
+            "head": "Forme",
+            "eyes": "Yeux",
+            "eyes_color": "Couleur des yeux",
+            "eyebrows": "Sourcils",
+            "nose": "Nez",
+            "mouth": "Bouche",
+            "haircut": "Coiffure",
+            "hair_color": "Couleur des cheveux",
+            "beard": "Barbe",
+            "clothes": "Vêtement",
+            "clothes_color": "Couleurs",
+            "headband": "Bandeau",
+            "headband_hidden": "Bandeau : impossible avec cette coiffure",
+            "glasses": "Lunettes",
+            "earrings": "Boucles d'oreilles",
+            "freckles": "Taches de rousseur",
+            "mole": "Grain de beauté",
+            "scar": "Cicatrice"
+        }
     }
 }

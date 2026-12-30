@@ -121,6 +121,8 @@ const createSimpleFields = () => ({
   fightRivals: {} as Record<string, string[]>,
   /** Sports whose rivals have been studied before the FIGHT. */
   scoutedSports: [] as string[],
+  /** Athletes created by the user who have already joined the team, or been refused. */
+  metCustomAthletes: [] as string[],
   /** Fatigue above which the athletes of the job agency have to rest. */
   agencyMaxFatigue: DEFAULT_MAX_FATIGUE,
   /** Trainings of the training center, whose money spent each month can be limited. */
@@ -458,6 +460,7 @@ export class Game {
   recruitAthlete(athlete: Athlete): void {
     this.money -= athlete.recruitPrice;
     this.team.push(athlete);
+    this.meetCustomAthlete(athlete);
     removeFrom(this.recrutableAthletes, athlete);
     this.updateAthletesBonus();
     athlete.currentPlanning = getDefaultPlanning(this, athlete);
@@ -466,6 +469,14 @@ export class Game {
   /** Remove an athlete from the ones who want to join the team. */
   refuseAthlete(athlete: Athlete): void {
     removeFrom(this.recrutableAthletes, athlete);
+    this.meetCustomAthlete(athlete);
+  }
+
+  /** The athletes created by the user do not come back after an answer. */
+  private meetCustomAthlete({ customId }: Athlete): void {
+    if (customId !== '') {
+      addOnce(this.metCustomAthletes, [customId]);
+    }
   }
 
   fireAthlete(id: string): void {

@@ -4,6 +4,8 @@ import React, { ComponentType } from 'react';
 import { AchievementsScreen } from '../screens/AchievementsScreen';
 import { AthleteScreen } from '../screens/AthleteScreen';
 import { CreditsScreen } from '../screens/CreditsScreen';
+import { CustomAthletesScreen } from '../screens/custom/CustomAthletesScreen';
+import { CustomEditorScreen } from '../screens/custom/CustomEditorScreen';
 import { DialogScreen } from '../screens/dialog/DialogScreen';
 import { EventScreen } from '../screens/fight/EventScreen';
 import { InscriptionsScreen } from '../screens/fight/InscriptionsScreen';
@@ -31,6 +33,8 @@ const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
   credits: CreditsScreen,
   tutorial: TutorialScreen,
   achievements: AchievementsScreen,
+  custom_athletes: CustomAthletesScreen,
+  custom_editor: CustomEditorScreen,
   save: SaveScreen,
   game: GameScreen,
   dialog: DialogScreen,

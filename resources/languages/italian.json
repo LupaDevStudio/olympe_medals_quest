@@ -1949,5 +1949,51 @@
         "unlimited": "Illimitato",
         "choose_sport": "In quale sport si allenerà [NAME]?\n\nPosti occupati: [TAKEN] / [PLACES]",
         "no_progress": "Con le tue sale attuali, nessun allenamento fa più progredire [NAME], né nei suoi sport né nelle relative abilità."
+    },
+    "custom_athletes": {
+        "title": "Atleti personalizzati",
+        "help": "Crea i tuoi atleti: ogni trimestre, uno di loro avrà la possibilità di presentarsi per l'ingaggio, in tutte le tue partite. Età, livello e sport saranno una sorpresa.",
+        "create": "Crea un atleta",
+        "edit": "Modifica",
+        "save": "Salva",
+        "random": "A caso",
+        "delete_title": "Elimina",
+        "delete_text": "Vuoi eliminare [NAME]? Nelle partite in corso, l'atleta resta se è già comparso.",
+        "leave_title": "Uscire senza salvare?",
+        "leave_text": "Le tue modifiche andranno perse.",
+        "first_name": "Nome",
+        "name": "Cognome",
+        "genders": {
+            "female": "Donna",
+            "male": "Uomo"
+        },
+        "tabs": {
+            "face": "Viso",
+            "hair": "Capelli",
+            "clothes": "Vestiti",
+            "extras": "Dettagli"
+        },
+        "none": "Senza",
+        "features": {
+            "skin": "Pelle",
+            "head": "Forma",
+            "eyes": "Occhi",
+            "eyes_color": "Colore degli occhi",
+            "eyebrows": "Sopracciglia",
+            "nose": "Naso",
+            "mouth": "Bocca",
+            "haircut": "Acconciatura",
+            "hair_color": "Colore dei capelli",
+            "beard": "Barba",
+            "clothes": "Capo",
+            "clothes_color": "Colori",
+            "headband": "Fascia",
+            "headband_hidden": "Fascia: impossibile con questa acconciatura",
+            "glasses": "Occhiali",
+            "earrings": "Orecchini",
+            "freckles": "Lentiggini",
+            "mole": "Neo",
+            "scar": "Cicatrice"
+        }
     }
 }

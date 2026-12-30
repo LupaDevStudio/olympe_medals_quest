@@ -20,7 +20,8 @@ import { readSaves, writeSaves } from './storage/saves';
 import { COLORS, LayoutProvider } from './theme';
 
 const SCREENS_WITHOUT_GAME: ScreenId[] = [
-  'home', 'settings', 'save', 'credits', 'achievements', 'tutorial'];
+  'home', 'settings', 'save', 'credits', 'achievements', 'tutorial', 'custom_athletes',
+  'custom_editor'];
 
 async function loadUserData(): Promise<void> {
   const data = await readSaves();

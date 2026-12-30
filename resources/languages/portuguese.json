@@ -1949,5 +1949,51 @@
         "unlimited": "Ilimitado",
         "choose_sport": "Em qual esporte [NAME] vai treinar?\n\nVagas ocupadas: [TAKEN] / [PLACES]",
         "no_progress": "Com suas salas atuais, nenhum treino faz [NAME] progredir, nem nos esportes nem nas habilidades deles."
+    },
+    "custom_athletes": {
+        "title": "Atletas personalizados",
+        "help": "Crie seus próprios atletas: a cada trimestre, um deles terá a chance de se apresentar para contratação, em todos os seus jogos. A idade, o nível e os esportes serão uma surpresa.",
+        "create": "Criar um atleta",
+        "edit": "Editar",
+        "save": "Salvar",
+        "random": "Aleatório",
+        "delete_title": "Excluir",
+        "delete_text": "Quer excluir [NAME]? Nos seus jogos em andamento, o atleta fica se já tiver aparecido.",
+        "leave_title": "Sair sem salvar?",
+        "leave_text": "Suas alterações serão perdidas.",
+        "first_name": "Nome",
+        "name": "Sobrenome",
+        "genders": {
+            "female": "Mulher",
+            "male": "Homem"
+        },
+        "tabs": {
+            "face": "Rosto",
+            "hair": "Cabelo",
+            "clothes": "Roupa",
+            "extras": "Detalhes"
+        },
+        "none": "Sem",
+        "features": {
+            "skin": "Pele",
+            "head": "Formato",
+            "eyes": "Olhos",
+            "eyes_color": "Cor dos olhos",
+            "eyebrows": "Sobrancelhas",
+            "nose": "Nariz",
+            "mouth": "Boca",
+            "haircut": "Penteado",
+            "hair_color": "Cor do cabelo",
+            "beard": "Barba",
+            "clothes": "Peça",
+            "clothes_color": "Cores",
+            "headband": "Faixa",
+            "headband_hidden": "Faixa: impossível com este penteado",
+            "glasses": "Óculos",
+            "earrings": "Brincos",
+            "freckles": "Sardas",
+            "mole": "Pinta",
+            "scar": "Cicatriz"
+        }
     }
 }

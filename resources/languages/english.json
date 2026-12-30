@@ -1949,5 +1949,51 @@
         "unlimited": "Unlimited",
         "choose_sport": "Which sport will [NAME] train in?\n\nPlaces taken: [TAKEN] / [PLACES]",
         "no_progress": "With your current rooms, no training makes [NAME] progress anymore, neither in their sports nor in the related skills."
+    },
+    "custom_athletes": {
+        "title": "Custom athletes",
+        "help": "Create your own athletes: each quarter, one of them will have a chance to show up for recruitment, in all your games. Their age, level and sports will be a surprise.",
+        "create": "Create an athlete",
+        "edit": "Edit",
+        "save": "Save",
+        "random": "Random",
+        "delete_title": "Delete",
+        "delete_text": "Do you want to delete [NAME]? In your current games, the athlete stays if they have already appeared.",
+        "leave_title": "Leave without saving?",
+        "leave_text": "Your changes will be lost.",
+        "first_name": "First name",
+        "name": "Last name",
+        "genders": {
+            "female": "Woman",
+            "male": "Man"
+        },
+        "tabs": {
+            "face": "Face",
+            "hair": "Hair",
+            "clothes": "Clothes",
+            "extras": "Details"
+        },
+        "none": "None",
+        "features": {
+            "skin": "Skin",
+            "head": "Shape",
+            "eyes": "Eyes",
+            "eyes_color": "Eye colour",
+            "eyebrows": "Eyebrows",
+            "nose": "Nose",
+            "mouth": "Mouth",
+            "haircut": "Haircut",
+            "hair_color": "Hair colour",
+            "beard": "Beard",
+            "clothes": "Garment",
+            "clothes_color": "Colours",
+            "headband": "Headband",
+            "headband_hidden": "Headband: impossible with this haircut",
+            "glasses": "Glasses",
+            "earrings": "Earrings",
+            "freckles": "Freckles",
+            "mole": "Beauty spot",
+            "scar": "Scar"
+        }
     }
 }

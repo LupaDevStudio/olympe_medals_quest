@@ -1,4 +1,5 @@
 /** Athlete of the user, or rival. */
+import type { Appearance } from '../portraits/features';
 import { ACTIVITIES, Activity, computeState, LearnSportActivity } from './activities';
 import {
   ACTIVITIES_PER_TRIMESTER, AGE_BEGIN_GROW_OLD, BASE_PROBABILITY_ILLNESS, COUNTRY_NAME,
@@ -38,6 +39,9 @@ export class Athlete {
   currentPlanning: string[];
   /** Usual planning, to restore after an absence or a competition. */
   previousPlanning: string[];
+  /** Athlete created by the user, empty for the other ones, and face chosen by the user. */
+  customId: string;
+  appearance: Appearance | null;
   /** Sports displayed on the portrait, `null` for the best one only. */
   pinnedSports: string[] | null;
   /** Building choosing the plannings, `null` if it is the user. */
@@ -75,6 +79,8 @@ export class Athlete {
     // The user could save a planning in the version 1.1.2
     this.previousPlanning = data.previous_planning?.length > 0
       ? data.previous_planning : data.saved_planning ?? [];
+    this.customId = data.custom_id ?? '';
+    this.appearance = data.appearance ?? null;
     this.pinnedSports = data.pinned_sports ?? null;
     this.automation = data.automation ?? null;
     this.centerSport = data.center_sport ?? '';
@@ -104,6 +110,8 @@ export class Athlete {
       sports: this.sports,
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
+      custom_id: this.customId,
+      appearance: this.appearance,
       pinned_sports: this.pinnedSports,
       automation: this.automation,
       center_sport: this.centerSport,

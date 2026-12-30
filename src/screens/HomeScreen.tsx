@@ -42,7 +42,7 @@ function chooseLanguage(): void {
 export function HomeScreen() {
   useUserData();
   const { width, height, insets } = useLayout();
-  const { home, accessibility } = TEXT.data;
+  const { home, accessibility, custom_athletes: custom } = TEXT.data;
   // The logo appears with a small bounce
   const [logoScale] = useState(() => new Animated.Value(0.6));
   useEffect(() => {
@@ -77,6 +77,17 @@ export function HomeScreen() {
           height: logoWidth / LOGO_RATIO, transform: [{ scale: logoScale }],
         }}
       />
+      <View
+        style={{
+          position: 'absolute', left: 0.04 * width,
+          // Just above the achievements
+          bottom: insets.bottom + 0.06 * height + (playHeight + iconSize) / 2 + 0.02 * height,
+        }}>
+        <IconButton
+          icon="recruit" label={custom.title} size={iconSize} iconRatio={0.6}
+          onPress={() => ROUTER.navigate('custom_athletes')}
+        />
+      </View>
       <View
         style={{
           position: 'absolute', bottom: insets.bottom + 0.06 * height, left: 0, right: 0,

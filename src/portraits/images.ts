@@ -7,9 +7,17 @@
 import { useSyncExternalStore } from 'react';
 
 import type { Gender, Mood } from '../engine/types';
-import { getAgeStage } from './features';
+import { Appearance, getAgeStage } from './features';
 
-export type PortraitRequest = { key: string; id: string; gender: Gender; age: number; mood: Mood };
+export type PortraitRequest = {
+  key: string;
+  id: string;
+  gender: Gender;
+  age: number;
+  mood: Mood;
+  /** Face chosen by the user. */
+  appearance?: Appearance | null;
+};
 
 /** Time without any conversion while a list is moving, then once it stops, in milliseconds. */
 export const PAUSE_MOVING = 3000;

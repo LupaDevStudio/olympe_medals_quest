@@ -10,7 +10,7 @@ import { PortraitDrawing } from './PortraitDrawing';
 type Props = { athlete: Athlete; mood?: Mood; size: number };
 
 export const Portrait = memo(({ athlete, mood = athlete.mood, size }: Props) => {
-  const { id, gender, age } = athlete;
+  const { id, gender, age, appearance } = athlete;
   const key = getPortraitKey(id, age, mood);
   const image = usePortraitImage(key);
   // The drawing stays below the image until it is loaded, so that the portrait never disappears
@@ -20,13 +20,13 @@ export const Portrait = memo(({ athlete, mood = athlete.mood, size }: Props) => 
   }
   useEffect(() => {
     if (image === undefined) {
-      PORTRAITS.request([{ key, id, gender, age, mood }]);
+      PORTRAITS.request([{ key, id, gender, age, mood, appearance }]);
     }
-  }, [image, key, id, gender, age, mood]);
+  }, [image, key, id, gender, age, mood, appearance]);
   return (
     <View style={{ width: size, height: size }}>
       {drawnKey === key && (
-        <PortraitDrawing portrait={{ key, id, gender, age, mood }} size={size} />
+        <PortraitDrawing portrait={{ key, id, gender, age, mood, appearance }} size={size} />
       )}
       {image !== undefined && (
         <Image
