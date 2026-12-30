@@ -220,13 +220,7 @@
             ]
         ]
     },
-    "tribune_1": {
-        "can_be_done_when_ill": true,
-        "can_be_done_when_hurt": true,
-        "all_trimester": true,
-        "price": 0
-    },
-    "tribune_2": {
+    "tribune": {
         "can_be_done_when_ill": true,
         "can_be_done_when_hurt": true,
         "all_trimester": true,

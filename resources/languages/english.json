@@ -722,13 +722,9 @@
             "name": "Administrative Assistant",
             "description": "The dream job where organisational skills meet professional brilliance. Get paid like a superstar while tidying up files with elegance. The top of the career ladder is within your reach! But wait, weren't you an athlete before?"
         },
-        "tribune_1": {
-            "name": "Column - Lvl. 1",
-            "description": "Express your ideas and make your voice heard to promote new sports in the FIGHT. Even if you're ill or injured, your opinion counts!"
-        },
-        "tribune_2": {
-            "name": "Column - Lvl. 2",
-            "description": "Step it up with more impactful pieces to introduce level 2 sports in the FIGHT. Your voice carries even further and your arguments are more convincing!"
+        "tribune": {
+            "name": "Column",
+            "description": "Take up your pen to defend the sport that Narcisse is negotiating with the FIGHT committee. Even if you're ill or injured, your opinion counts!"
         },
         "cryotherapy_1": {
             "name": "Cryotherapy - Lvl. 1",

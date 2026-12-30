@@ -171,6 +171,10 @@ export const FACTOR_PROBABILITY_INJURY = 0.35;
 export const POINTS_LOST_INJURY = 3;
 export const DEFAULT_HEALTH: Health = { is_hurt: false, type_injury: '', time_absent: 0 };
 
+/** New names of the activities of the old saves. */
+export const OLD_ACTIVITIES: Record<string, string> = {
+  reeducation: 'reeducation_2', tribune_1: 'tribune', tribune_2: 'tribune',
+};
 /** Events of the report which only exist in the old saves. */
 export const OLD_REPORT_CODES = [
   'achievement', 'competition_first', 'competition_won', 'competition_lost',

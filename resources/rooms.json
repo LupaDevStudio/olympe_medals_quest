@@ -49,8 +49,7 @@
         },
         "3": {
             "unlocked_activities": [
-                "tribune_1",
-                "tribune_2"
+                "tribune"
             ],
             "price": 120000
         }

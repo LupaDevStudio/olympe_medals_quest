@@ -6,8 +6,8 @@ import {
   DIALOGS_UNLOCKING_ROOM_LEVELS, DIALOG_OBJECTIVES, DIALOG_SPORTS_CATEGORY_2,
   HERITAGE_EXPERIENCE, HERITAGE_NETWORK, ILLNESSES, INJURIES, LEVEL_SPONSORS,
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
-  NUMBER_EDITIONS_PRESTIGE, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS, POINTS_LOST_INJURY,
-  POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION, PROBABILITY_RETIREMENT,
+  NUMBER_EDITIONS_PRESTIGE, OLD_ACTIVITIES, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS,
+  POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION, PROBABILITY_RETIREMENT,
   ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
   TIME_TITLE_FORGOTTEN, TITLE_PER_VICTORY, TRIMESTER_COMPETITIONS, YEARS_BETWEEN_EDITIONS,
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
@@ -621,6 +621,11 @@ export class Game {
 
   /** Some activities have been added to the rooms after the old saves. */
   private updateActivitiesRooms(): void {
+    // The levels of this treatment depend on the rooms
+    removeFrom(this.unlockedActivities, 'reeducation');
+    const rename = (ids: string[]) => ids.map(id => OLD_ACTIVITIES[id] ?? id);
+    this.unlockedActivities = [...new Set(rename(this.unlockedActivities))];
+    this.planningTemplates = this.planningTemplates.map(rename);
     for (const room of Object.values(this.sportsComplex.roomsBought)) {
       addOnce(this.unlockedActivities, room.unlockedActivities);
     }
@@ -629,7 +634,6 @@ export class Game {
         addOnce(this.unlockedActivities, ROOMS[room.id][level].unlocked_activities ?? []);
       }
     }
-    removeFrom(this.unlockedActivities, 'reeducation');
     if (this.areCompetitionsUnlocked()) {
       addOnce(this.unlockedActivities, ['competition_national_2']);
     }

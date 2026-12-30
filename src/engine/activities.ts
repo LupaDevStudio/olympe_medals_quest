@@ -247,20 +247,13 @@ export class JobActivity extends Activity {
 
 /** Speech in favour of the sport which is being negotiated. */
 export class TribuneActivity extends Activity {
-  readonly sportCategory: number;
-
   constructor(id: string, data: ActivityData) {
     super(id, data, 'press');
-    this.sportCategory = Number(id.replace('tribune_', ''));
   }
 
   getResearchProgress(game: Game): number {
     const sportId = game.getResearchedSport();
-    // The tribunes are only useful for the sports of the corresponding category
-    if (sportId === null || SPORTS[sportId].category !== this.sportCategory) {
-      return 0;
-    }
-    return 1 / TIME_LOBBYING[this.sportCategory];
+    return sportId === null ? 0 : 1 / TIME_LOBBYING[SPORTS[sportId].category];
   }
 
   apply(athlete: Athlete, game: Game): void {
@@ -527,7 +520,7 @@ function createActivities(id: string, data: ActivityData): Activity[] {
   if (id === 'sponsor') {
     return [new SponsorActivity(id, data)];
   }
-  if (id.startsWith('tribune')) {
+  if (id === 'tribune') {
     return [new TribuneActivity(id, data)];
   }
   if (id.startsWith('secret_')) {

@@ -1,10 +1,13 @@
 /** Planning given to the athletes who do not have any. */
+import { ACTIVITIES, TribuneActivity } from '../src/engine/activities';
 import { TRIMESTER_COMPETITIONS } from '../src/engine/constants';
 import { SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { addFirstAthlete } from '../src/engine/generation';
 import { getDefaultPlanning } from '../src/engine/plannings';
 import { getRankLimits } from '../src/engine/skills';
+import { startResearch } from '../src/engine/sportsMenu';
+import { createGame } from './helpers/interface';
 
 const SPORT = SPORTS_IDS.find(id => SPORTS[id].category === 1)!;
 const COMPETITION = `competition_national_${SPORT}_1`;
@@ -46,4 +49,29 @@ test('the months next to an activity which replaces a competition are suitable t
   athlete.changeActivity(1, 'vacation', getDefaultPlanning(game, athlete));
   const [training] = getPlanning(2);
   expect(athlete.currentPlanning).toEqual([training, 'vacation', training]);
+});
+
+describe('tribune', () => {
+  const SPORT_LEVEL_2 = SPORTS_IDS.find(id => SPORTS[id].category === 2)!;
+
+  test.each([[1, SPORTS_IDS[1], 1 / 12], [2, SPORT_LEVEL_2, 1 / 20]])(
+    'the same activity helps the negotiation of a sport of the level %i', (_, sportId, progress) => {
+      const game = createGame({ sports_unlocking_progress: { [SPORTS_IDS[0]]: 1 } });
+      const tribune = ACTIVITIES.tribune as TribuneActivity;
+      expect(tribune.getResearchProgress(game)).toBe(0);
+      startResearch(game, sportId);
+      expect(tribune.getResearchProgress(game)).toBeCloseTo(progress);
+    });
+
+  test('the two levels of the old saves are replaced', () => {
+    const athlete = createGame().team[0].export();
+    const game = createGame({
+      team: [{ ...athlete, current_planning: Array(3).fill('tribune_2') }],
+      unlocked_activities: ['interview', 'tribune_1', 'tribune_2'],
+      planning_templates: [Array(3).fill('tribune_1')],
+    });
+    expect(game.unlockedActivities).toEqual(['interview', 'tribune']);
+    expect(game.team[0].currentPlanning).toEqual(Array(3).fill('tribune'));
+    expect(game.planningTemplates).toEqual([Array(3).fill('tribune')]);
+  });
 });

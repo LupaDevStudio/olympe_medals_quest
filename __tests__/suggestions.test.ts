@@ -69,7 +69,7 @@ test('the weakest skill of the main sport is trained first', () => {
 
 test('the press is used for the reputation, then for the money', () => {
   const { game, athlete } = createAthlete();
-  const ids = ['interview', 'sponsor', 'tribune_1'];
+  const ids = ['interview', 'sponsor', 'tribune'];
   athlete.reputation = 0;
   expect(suggestActivity(game, athlete, ids, 0)).toBe('interview');
   athlete.reputation = 1e9;

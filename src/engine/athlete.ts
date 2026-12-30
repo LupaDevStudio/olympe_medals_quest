@@ -4,7 +4,7 @@ import {
   ACTIVITIES_PER_TRIMESTER, AGE_BEGIN_GROW_OLD, BASE_PROBABILITY_ILLNESS, COUNTRY_NAME,
   DEFAULT_HEALTH, FACTOR_PROBABILITY_INJURY, FATIGUE_PERFORMANCE_FACTOR,
   FATIGUE_PROBABILITY_ILLNESS, MAX_REPUTATION, MAX_XP, MIN_FATIGUE_TIRED, MIN_PHYSICAL_POTENTIAL,
-  MIN_PROBABILITY_INJURY_WARNING, PHYSICAL_STATS, POINTS_LOST_INJURY, POTENTIAL_LOST_GROW_OLD,
+  MIN_PROBABILITY_INJURY_WARNING, OLD_ACTIVITIES, PHYSICAL_STATS, POINTS_LOST_INJURY, POTENTIAL_LOST_GROW_OLD,
   RANDOM_PERFORMANCE_DEVIATION, RATIO_REPUTATION_FORGOTTEN, STATS, WEIGHT_SPORT_PERFORMANCE,
   WEIGHT_STATS_PERFORMANCE,
 } from './constants';
@@ -63,9 +63,10 @@ export class Athlete {
     // The athletes of the old saves do not have any trait
     this.trait = data.trait ?? this.chooseTrait(Object.keys(TRAITS));
 
-    this.previousPlanning = data.previous_planning ?? [];
-    this.currentPlanning = (data.current_planning ?? []).map(
-      (id: string) => (id === 'reeducation' ? 'reeducation_2' : id));
+    const [previousPlanning, currentPlanning] = [data.previous_planning, data.current_planning].map(
+      (planning: string[] = []) => planning.map(id => OLD_ACTIVITIES[id] ?? id));
+    this.previousPlanning = previousPlanning;
+    this.currentPlanning = currentPlanning;
     if (this.currentPlanning.length !== ACTIVITIES_PER_TRIMESTER ||
         this.currentPlanning.some(id => !(id in ACTIVITIES))) {
       this.currentPlanning = this.generateDefaultPlanning();

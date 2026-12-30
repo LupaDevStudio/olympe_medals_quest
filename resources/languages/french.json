@@ -722,13 +722,9 @@
             "name": "Assistant administratif",
             "description": "Le poste de rêve où vous alliez compétences organisationnelles et brillance professionnelle. Soyez payé comme une superstar tout en mettant en ordre les affaires avec élégance. Le sommet de la carrière est à votre portée ! Mais, attendez, n'étiez-vous pas un athlète auparavant ?"
         },
-        "tribune_1": {
-            "name": "Tribune - Niv. 1",
-            "description": "Exprimez vos idées et faites entendre votre voix pour promouvoir de nouveaux sports dans la compétition du FIGHT. Même si vous êtes malade ou blessé, votre opinion compte !"
-        },
-        "tribune_2": {
-            "name": "Tribune - Niv. 2",
-            "description": "Passez au niveau supérieur avec des discours plus impactants pour introduire des sports de niveau 2 dans la compétition du FIGHT. Votre voix porte encore plus loin et vos arguments sont plus convaincants !"
+        "tribune": {
+            "name": "Tribune",
+            "description": "Prenez la plume pour défendre le sport que Narcisse négocie avec le comité du FIGHT. Même malade ou blessé, votre opinion compte !"
         },
         "cryotherapy_1": {
             "name": "Cryothérapie - Niv. 1",
