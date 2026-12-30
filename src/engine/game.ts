@@ -630,7 +630,26 @@ export class Game {
       }
     }
     removeFrom(this.unlockedActivities, 'reeducation');
+    this.updateOfficialTrainings();
     this.replaceShadyActivities();
+  }
+
+  /** The levels of the Hall of Champions did not give access to the same trainings before. */
+  private updateOfficialTrainings(): void {
+    const roomLevel = this.getRoomLevel(ROOM_SPORTS_CATEGORY_3);
+    const isLocked = (id: string) => /^sports_3_.*training_/.test(id) &&
+      !this.unlockedActivities.includes(id.replace(/_.*_training/, '_3_training'));
+    Object.entries(ROOMS[ROOM_SPORTS_CATEGORY_3])
+      .filter(([level]) => Number(level) > roomLevel)
+      .flatMap(([, { unlocked_activities: ids = [] }]) => ids)
+      .forEach(id => removeFrom(this.unlockedActivities, id));
+    // Give the best training which is still possible
+    const replace = (ids: string[]) => ids.map(
+      id => isLocked(id) ? id.replace(/\d+$/, String(roomLevel)) : id);
+    for (const athlete of this.team) {
+      athlete.currentPlanning = replace(athlete.currentPlanning);
+      athlete.previousPlanning = replace(athlete.previousPlanning);
+    }
   }
 
   /** Phil has found honest activities for the room of Narcisse, after the ending of Ariane. */
