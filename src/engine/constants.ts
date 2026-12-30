@@ -38,6 +38,7 @@ export const REWARD_COMPETITION: Record<
 > = {
   national: {
     1: { 1: 21000, 2: 15000, 3: 10000 },
+    2: { 1: 80000, 2: 54000, 3: 37000 },
     3: { 1: 180000, 2: 120000, 3: 80000 },
   },
   continental: {
@@ -68,7 +69,7 @@ export const LEVELS_RIVALS_FIGHT: Record<SportCategory, [number, number]> = {
 export const RATIO_COMPETITION_FIGHT: Record<
   CompetitionType, Partial<Record<SportCategory, number>>
 > = {
-  national: { 1: 0.55, 3: 0.68 },
+  national: { 1: 0.55, 2: 0.61, 3: 0.68 },
   continental: { 1: 0.65, 2: 0.7, 3: 0.76 },
   world: { 1: 0.75, 2: 0.8, 3: 0.84 },
 };

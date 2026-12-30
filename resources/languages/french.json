@@ -746,6 +746,10 @@
             "name": "Compétition Mondiale - [SPORT]",
             "description": "La compétition où vous affrontez les meilleurs du monde. À ce prix-là, c'est presque un voyage autour du globe !"
         },
+        "competition_national_2": {
+            "name": "Compétition Nationale - [SPORT]",
+            "description": "Peu de gens pratiquent ce sport sur l'île, et vous les connaissez déjà tous. Une bonne occasion de s'aguerrir avant de voyager !"
+        },
         "competition_continental_2": {
             "name": "Compétition Continentale - [SPORT]",
             "description": "Défiez les talents de votre continent sans trop débourser. Parfait pour se faire un nom sur la scène internationale !"

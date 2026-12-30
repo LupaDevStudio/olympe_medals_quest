@@ -304,6 +304,20 @@
         ],
         "all_trimester": true
     },
+    "competition_national_2": {
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
+    },
     "competition_continental_2": {
         "price": 20000,
         "effects": [

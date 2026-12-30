@@ -630,6 +630,9 @@ export class Game {
       }
     }
     removeFrom(this.unlockedActivities, 'reeducation');
+    if (this.areCompetitionsUnlocked()) {
+      addOnce(this.unlockedActivities, ['competition_national_2']);
+    }
     this.updateOfficialTrainings();
     this.replaceShadyActivities();
   }

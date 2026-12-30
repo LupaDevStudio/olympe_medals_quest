@@ -746,6 +746,10 @@
             "name": "World Competition - [SPORT]",
             "description": "The competition where you face the best in the world. At this price, it's almost a trip around the globe!"
         },
+        "competition_national_2": {
+            "name": "National Competition - [SPORT]",
+            "description": "Few people on the island practise this sport, and you already know them all. A good opportunity to gain experience before travelling!"
+        },
         "competition_continental_2": {
             "name": "Continental Competition - [SPORT]",
             "description": "Challenge the talents of your continent without spending too much. Perfect to make a name for yourself on the international stage!"
