@@ -83,6 +83,8 @@ function displayCompetition(game: Game, displayNext: () => void): void {
   const [title, ...sport] = getActivityText(result.activity_id).split(' - ');
   OVERLAYS.open({
     isAnimation: true,
+    // The menu must not be visible between two competitions
+    isImmediate: true,
     render: overlay => (
       <CompetitionAnimation
         overlay={overlay}

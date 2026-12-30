@@ -7,6 +7,8 @@ type OverlayOptions = {
   onBack?: (overlay: Overlay) => void;
   /** The animations are in full screen, contrary to the popups. */
   isAnimation?: boolean;
+  /** Displayed at once instead of progressively, to never show the screen below. */
+  isImmediate?: boolean;
   /** Lists of choices opened inside a screen or inside a popup. */
   isMenu?: boolean;
   /** Name used by the guides. */

@@ -1,5 +1,5 @@
 /** Main screen of a game: situation of the team, and things to do. */
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { ROUTER, ScreenId, ScreensParams } from '../app/router';
@@ -221,7 +221,8 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
   const game = useGame();
   // Some goals can be reached during the trimester
   useState(() => checkGoals(game));
-  useEffect(() => {
+  // Before the screen is displayed, so that it is not visible just before the first competition
+  useLayoutEffect(() => {
     MUSIC.play('game');
     // The consequences must not be displayed again when the user comes back
     ROUTER.updateParams({});

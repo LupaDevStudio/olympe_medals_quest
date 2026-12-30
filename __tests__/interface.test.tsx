@@ -1,6 +1,6 @@
 /** Display of the screens, and answers to the touches. */
 import React from 'react';
-import { BackHandler, View } from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { act, create, ReactTestRenderer } from 'react-test-renderer';
 
 import { OVERLAYS } from '../src/app/overlays';
@@ -254,6 +254,29 @@ describe('screens', () => {
     expect(data.game_1.money).toBe(1234);
     USER_DATA.load(data);
     expect(USER_DATA.games[1]!.team).toHaveLength(3);
+  });
+
+  test('the menu is hidden between two competitions', async () => {
+    const game = createGame();
+    const [athlete] = game.team;
+    game.competitionResults = [1, 3].map(position => ({
+      activity_id: `competition_national_${game.firstSport}_1`, athlete_id: athlete.id,
+      performance: 0.5, rivals: Array(9).fill(0.4), position, money: 1000,
+    }));
+    await openApp(game);
+    // The animations are above the menu, and opaque without any transition
+    const getOpacities = () => findHosts(({ props }) => {
+      const style = StyleSheet.flatten(props.style) as { opacity?: number; bottom?: number };
+      return style?.opacity !== undefined && style.bottom === 0 && props.collapsable === false;
+    }).map(({ props }) => (StyleSheet.flatten(props.style) as { opacity: number }).opacity);
+    expect(OVERLAYS.list).toHaveLength(1);
+    expect(getOpacities()).toEqual([1]);
+    const first = OVERLAYS.top;
+    await act(async () => { first!.onBack!(first!); });
+    await act(async () => { first!.onBack!(first!); });
+    expect(OVERLAYS.list).toHaveLength(1);
+    expect(OVERLAYS.top).not.toBe(first);
+    expect(getOpacities()).toEqual([1]);
   });
 
   test('the popups do not capture the touches of their lists', async () => {

@@ -27,7 +27,8 @@ function Layer({ isTop, children }: { isTop: boolean; children: ReactNode }) {
 }
 
 function OverlayLayer({ overlay }: { overlay: Overlay }) {
-  const [opacity] = useState(() => new Animated.Value(overlay.isMenu ? 1 : 0));
+  const [opacity] = useState(
+    () => new Animated.Value(overlay.isMenu || overlay.isImmediate ? 1 : 0));
   useEffect(() => {
     Animated.timing(opacity, {
       toValue: 1, duration: FADE_DURATION, useNativeDriver: true }).start();
