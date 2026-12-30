@@ -167,7 +167,9 @@ function GameTask({ task }: { task: Task }) {
       title={write(texts[`todo_${task.id}`])} subtitle={write(texts[`todo_${task.id}_help`])}
       accentColor={task.id === 'rewards' ? COLORS.gold
         : task.isUrgent ? COLORS.red : COLORS.lightBlue}
-      onPress={() => ROUTER.navigate(task.screen as ScreenId)}
+      onPress={() => task.id === 'hurt'
+        ? ROUTER.navigate('team', { filters: { sportId: '', group: 'hurt' } })
+        : ROUTER.navigate(task.screen as ScreenId)}
     />
   );
 }

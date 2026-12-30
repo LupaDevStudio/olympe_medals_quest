@@ -2,7 +2,14 @@
 import { useSyncExternalStore } from 'react';
 
 import type { Athlete } from '../engine/athlete';
+import type { GroupId } from '../engine/plannings';
 import type { MenuId } from '../engine/tasks';
+
+export type TeamFilters = {
+  /** Empty for all the sports. */
+  sportId: string;
+  group: GroupId | 'all';
+};
 
 type NoParams = Record<string, never>;
 
@@ -23,7 +30,8 @@ export type ScreensParams = {
     isDilemma?: boolean;
     nextScreen: ScreenId;
   };
-  team: NoParams;
+  /** Filters chosen by a shortcut, which are not kept for the next visits. */
+  team: { filters?: TeamFilters };
   recruit: NoParams;
   activities_menu: NoParams;
   athlete: { athlete: Athlete };

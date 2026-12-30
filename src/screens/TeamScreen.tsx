@@ -2,7 +2,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { ROUTER, TabId } from '../app/router';
+import { ROUTER, ScreensParams, TabId, TeamFilters } from '../app/router';
 import { useRememberedState } from '../app/screenMemory';
 import { useGame } from '../app/session';
 import { AthletePortrait } from '../components/AthletePortrait';
@@ -79,7 +79,7 @@ function AthleteTile({ athlete, size }: { athlete: Athlete; size: number }) {
   );
 }
 
-export function TeamScreen() {
+export function TeamScreen({ filters: shortcutFilters }: ScreensParams['team']) {
   const unit = useUnit();
   const game = useGame();
   const { team: texts, accessibility } = TEXT.data;
@@ -90,15 +90,24 @@ export function TeamScreen() {
     order => !['reputation', 'fatigue'].includes(order) || game.unlockedModes.includes(order));
   // This order may come from another game
   const order = (orders as string[]).includes(chosenOrder) ? chosenOrder : 'level';
-  const [chosenSport, setSport] = useRememberedState('team_sport', '');
-  const [chosenGroup, setGroup] = useRememberedState<GroupId | 'all'>('team_group', 'all');
+  const [rememberedFilters, setRememberedFilters] = useRememberedState<TeamFilters>(
+    'team_filters', { sportId: '', group: 'all' });
+  const filters = shortcutFilters ?? rememberedFilters;
+  const changeFilters = (changes: Partial<TeamFilters>) => {
+    const newFilters = { ...filters, ...changes };
+    if (shortcutFilters === undefined) {
+      setRememberedFilters(newFilters);
+    } else {
+      ROUTER.updateParams({ filters: newFilters });
+    }
+  };
   const sports = getSportsOfAthletes(game.team);
-  const sportId = canSort && sports.includes(chosenSport) ? chosenSport : '';
+  const sportId = canSort && sports.includes(filters.sportId) ? filters.sportId : '';
   // The groups depend on the fatigue
   const hasGroups = canSort && game.unlockedModes.includes('fatigue');
   const groups = getGroups(game).map(({ id, name }) => ({
     id, name: `${name} (${filterAthletes(getAthletesFromGroup(game, id), sportId).length})` }));
-  const group = hasGroups && groups.some(({ id }) => id === chosenGroup) ? chosenGroup : 'all';
+  const group = hasGroups && groups.some(({ id }) => id === filters.group) ? filters.group : 'all';
   const athletes = sortAthletes(
     filterAthletes(group === 'all' ? game.team : getAthletesFromGroup(game, group), sportId),
     order, game.unlockedSports, sportId);
@@ -133,13 +142,13 @@ export function TeamScreen() {
                     width={width - 20 * unit}
                   />
                 </View>
-                <SportsFilter sports={sports} selectedId={sportId} onSelect={setSport} />
+                <SportsFilter sports={sports} selectedId={sportId} onSelect={id => changeFilters({ sportId: id })} />
               </>
             )}
             {hasGroups && (
               <SegmentedControl<GroupId | 'all'>
                 options={[{ id: 'all', name: texts.all }, ...groups]} selectedId={group}
-                onSelect={setGroup} width={width - 20 * unit} height={GROUPS_HEIGHT * unit}
+                onSelect={id => changeFilters({ group: id })} width={width - 20 * unit} height={GROUPS_HEIGHT * unit}
                 size={FONT_SIZES.small} style={{ alignSelf: 'center', marginTop: 8 * unit }}
               />
             )}

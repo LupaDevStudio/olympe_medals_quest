@@ -143,6 +143,17 @@ describe('screens', () => {
     expect(game.team.filter(isDisplayed)).toEqual([tired]);
     await press(new RegExp(`^${TEXT.data.plannings.groups.fit}`));
     expect(game.team.filter(isDisplayed)).toEqual(fit);
+
+    // The shortcut to the absent athletes does not change the filters chosen by the user
+    await goTo('game');
+    await press(new RegExp(TEXT.data.game.todo_hurt_help));
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    await press(new RegExp(`^${hurt.fullName}\\.`));
+    expect(ROUTER.current.id).toBe('athlete');
+    await act(async () => ROUTER.goBack());
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    await goTo('team');
+    expect(game.team.filter(isDisplayed)).toEqual(fit);
   });
 
   test('the portraits are converted before the menus are opened', async () => {
