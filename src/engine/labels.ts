@@ -26,8 +26,7 @@ export function getHealthText(athlete: Athlete): string {
   if (!athlete.isHurt) {
     return health;
   }
-  const { trimester, trimesters } = TEXT.data.general;
-  return `${health} - ${time} ${(time > 1 ? trimesters : trimester).toLowerCase()}`;
+  return `${health} - ${formatTrimesters(time)}`;
 }
 
 /** Describe the effects of a trait, without the ones on something not introduced yet. */
@@ -231,15 +230,34 @@ function getInjuryEffectText(
     .replace('@', texts[0]).replace('€', texts[1]);
 }
 
+function formatTrimesters(number: number): string {
+  const { trimester, trimesters } = TEXT.data.general;
+  return `${number} ${(number > 1 ? trimesters : trimester).toLowerCase()}`;
+}
+
+/** Name of the health issue of an absent athlete, and return allowed by their planning. */
+export function getAbsenceTexts(athlete: Athlete): { name: string; returnText: string } {
+  const { schedule, injuries } = TEXT.data;
+  const trimestersHealed = Math.max(
+    ...athlete.currentPlanning.map(id => ACTIVITIES[id].trimestersHealed));
+  const time = getTimeAbsentLeft(athlete, trimestersHealed) + 1;
+  return {
+    name: schedule[athlete.isInjured ? 'injury' : 'illness'] + TEXT.colon +
+      injuries[athlete.health.type_injury],
+    returnText: time === 1
+      ? schedule.planning_back_next : schedule.planning_back.replace('@', formatTrimesters(time)),
+  };
+}
+
 /** Describe a treatment, and the absence which is left after it. */
 function getHealingTexts(athlete: Athlete, activity: Activity): string[] {
-  const { schedule, general } = TEXT.data;
+  const { schedule } = TEXT.data;
   const timeLeft = getTimeAbsentLeft(athlete, activity.trimestersHealed);
   const isCured = activity.trimestersHealed === Infinity;
   return [
     isCured ? schedule[`cured_${activity.healedHealthType!}`] : schedule.healing,
     timeLeft === 0 ? schedule.back_next_trimester : schedule.absence_left.replace(
-      '@', `${timeLeft} ${(timeLeft > 1 ? general.trimesters : general.trimester).toLowerCase()}`),
+      '@', formatTrimesters(timeLeft)),
   ];
 }
 

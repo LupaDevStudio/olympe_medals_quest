@@ -3,7 +3,7 @@ import { ACTIVITIES } from '../src/engine/activities';
 import { SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { addFirstAthlete } from '../src/engine/generation';
-import { getActivityEffectsText } from '../src/engine/labels';
+import { getAbsenceTexts, getActivityEffectsText } from '../src/engine/labels';
 import { TEXT } from '../src/i18n/text';
 
 describe.each([['illness_flu', 'convalescence'], ['injury_1', 'reeducation']])('%s', (health, id) => {
@@ -15,6 +15,8 @@ describe.each([['illness_flu', 'convalescence'], ['injury_1', 'reeducation']])('
       athlete.makeUnavailable(health, time);
       const treatment = ACTIVITIES[`${id}_${level}`];
       const text = getActivityEffectsText(game, athlete, treatment, 0);
+      athlete.currentPlanning = Array(3).fill(treatment.id);
+      const { returnText } = getAbsenceTexts(athlete);
       treatment.apply(athlete, game);
       athlete.finishTrimester();
 
@@ -22,6 +24,10 @@ describe.each([['illness_flu', 'convalescence'], ['injury_1', 'reeducation']])('
       const timeLeft = athlete.health.time_absent;
       expect(athlete.isHurt).toBe(timeLeft > 0);
       expect(text.includes(schedule.back_next_trimester)).toBe(!athlete.isHurt);
+      // Same time in the planning, from the beginning of the trimester
+      expect(returnText).toBe(athlete.isHurt
+        ? schedule.planning_back.replace('@', `${timeLeft + 1} quarters`)
+        : schedule.planning_back_next);
       if (athlete.isHurt) {
         expect(text).toContain(schedule.absence_left.split('@')[0] + timeLeft);
       }

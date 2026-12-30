@@ -6,6 +6,7 @@ import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION, useGame } from '../../app/session';
 import { Button, IconButton } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { Icon } from '../../components/Icon';
 import { FittedLabel, Label } from '../../components/Label';
 import { Money } from '../../components/Money';
 import { Pill } from '../../components/Pill';
@@ -16,14 +17,16 @@ import { ScrollArea } from '../../components/ScrollArea';
 import { SkillsList } from '../../components/Skills';
 import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
-import { getActivityText, getInjuryLabel, getReputationLabel } from '../../engine/labels';
+import {
+  getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
+} from '../../engine/labels';
 import { modulo, sum } from '../../engine/math';
 import {
   canLoadPlanning, canSavePlanning, getNextPlanning, isPlanningSaved, loadPlanning, savePlanning,
 } from '../../engine/plannings';
 import { TEXT } from '../../i18n/text';
 import { openPopup } from '../../popups';
-import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
+import { COLORS, FONT_SIZES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
 import { ActivityPopup } from './ActivityPopup';
 import { getActivityWarning } from './activityWarning';
 
@@ -66,6 +69,36 @@ function SavedPlanningRow({ athlete, width, height }: SavedPlanningProps) {
         onPress={change(() => loadPlanning(game, athlete))}
       />
     </Touchable>
+  );
+}
+
+/** Illness or injury of an absent athlete, and time before their return with this planning. */
+function AbsenceRow({ athlete, width }: { athlete: Athlete; width: number }) {
+  const unit = useUnit();
+  const { name, returnText } = getAbsenceTexts(athlete);
+  const iconSize = 0.8 * SIZES.button * unit;
+  const padding = SIZES.margin * unit;
+  const textWidth = width - iconSize - 3 * padding;
+  return (
+    <View
+      accessible accessibilityLabel={`${name}. ${returnText}`}
+      style={{
+        width, flexDirection: 'row', alignItems: 'center', gap: padding, padding,
+        borderRadius: RADIUS.button * unit, backgroundColor: COLORS.pill,
+      }}>
+      <Icon name="hurt" size={iconSize} />
+      <View style={{ width: textWidth }}>
+        <FittedLabel
+          font="title" color={COLORS.expense} width={textWidth} height={0.5 * SIZES.button * unit}
+          maxLines={1}>
+          {name}
+        </FittedLabel>
+        <FittedLabel
+          size={FONT_SIZES.label} width={textWidth} height={0.5 * SIZES.button * unit} maxLines={1}>
+          {returnText}
+        </FittedLabel>
+      </View>
+    </View>
   );
 }
 
@@ -200,6 +233,7 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
             </View>
             <View
               style={{ flex: 1, alignItems: 'center', gap: 14 * unit, paddingVertical: 14 * unit }}>
+              {athlete.isHurt && <AbsenceRow athlete={athlete} width={contentWidth} />}
               <Card width={RATIOS.cardWidth * width} title={texts.progression} style={{ flex: 1 }}>
                 <ScrollArea
                   isMain gap={0} padding={{ top: 5, bottom: 5, left: 20, right: 20 }}
@@ -212,7 +246,8 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
               </Card>
               <StateRow athlete={athlete} width={contentWidth} />
               <View style={{ gap: SIZES.margin * unit }}>
-                {canSave && (
+                {/* The planning of an absent athlete can not be saved */}
+                {canSave && !athlete.isHurt && (
                   <SavedPlanningRow athlete={athlete} width={contentWidth} height={rowHeight} />
                 )}
                 {TEXT.getMonths(game.trimester, true).map((month, position) => (
