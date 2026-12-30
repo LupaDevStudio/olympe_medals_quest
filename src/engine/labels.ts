@@ -231,6 +231,19 @@ function getInjuryEffectText(
     .replace('@', texts[0]).replace('€', texts[1]);
 }
 
+/** Describe a treatment, and the absence which is left after it. */
+function getHealingTexts(athlete: Athlete, activity: Activity): string[] {
+  const { schedule, general } = TEXT.data;
+  // One trimester goes by during the treatment
+  const timeLeft = Math.max(0, athlete.health.time_absent - activity.trimestersHealed - 1);
+  const isCured = activity.trimestersHealed === Infinity;
+  return [
+    isCured ? schedule[`cured_${activity.healedHealthType!}`] : schedule.healing,
+    timeLeft === 0 ? schedule.back_next_trimester : schedule.absence_left.replace(
+      '@', `${timeLeft} ${(timeLeft > 1 ? general.trimesters : general.trimester).toLowerCase()}`),
+  ];
+}
+
 /** Describe the effects of an activity at a given position of the planning. */
 export function getActivityEffectsText(
   game: Game, athlete: Athlete, activity: Activity, positionInPlanning: number,
@@ -288,8 +301,7 @@ export function getActivityEffectsText(
   addEffect(schedule.research, round(100 * researchProgress), TEXT.percentUnit);
 
   if (activity.healedHealthType !== null) {
-    effects.push(
-      activity.healedHealthType === 'injury' ? schedule.healing_injury : schedule.healing);
+    effects.push(...getHealingTexts(athlete, activity));
   }
   if (effects.length === 0) {
     return '';

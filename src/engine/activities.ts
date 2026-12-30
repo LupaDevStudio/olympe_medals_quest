@@ -53,6 +53,12 @@ export class Activity {
     return effect === undefined ? null : (effect[0] as HealthType);
   }
 
+  /** Number of trimesters of absence avoided by the activity, infinite if it heals completely. */
+  get trimestersHealed(): number {
+    const values = this.effects.map(([, value]) => value);
+    return values.includes('heal_all') ? Infinity : Number(values.includes('heal_one_trimester'));
+  }
+
   /** Check that the health and the skills of the athlete allow the activity. */
   canBePerformed(athlete: Athlete): boolean {
     if ((athlete.isIll && !this.canBeDoneWhenIll) ||
