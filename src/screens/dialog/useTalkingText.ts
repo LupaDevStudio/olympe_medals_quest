@@ -9,9 +9,10 @@ import { getLetterDelay } from './frames';
 /** Returns the number of letters displayed, and a function to display all of them. */
 export function useTalkingText(frame: DialogFrame): [number, () => void] {
   const text = frame.text ?? '';
-  const [number, setNumber] = useState(0);
+  // The letters of the previous line must not be counted during the first display of a new one
+  const [progress, setProgress] = useState({ frame, number: 0 });
+  const number = progress.frame === frame ? progress.number : 0;
   useEffect(() => {
-    setNumber(0);
     if (text === '') {
       return undefined;
     }
@@ -26,7 +27,8 @@ export function useTalkingText(frame: DialogFrame): [number, () => void] {
       while (current < times.length && times[current] <= time) {
         current += 1;
       }
-      setNumber(previous => Math.max(previous, current));
+      setProgress(previous => (previous.frame === frame && previous.number >= current
+        ? previous : { frame, number: current }));
       if (current < times.length) {
         request = requestAnimationFrame(update);
       }
@@ -38,6 +40,6 @@ export function useTalkingText(frame: DialogFrame): [number, () => void] {
   }, [frame, text]);
   return [number, () => {
     stopTalking();
-    setNumber(text.length);
+    setProgress({ frame, number: text.length });
   }];
 }

@@ -1,5 +1,5 @@
 /** Character, and panel with their name and their text. */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, Image, Text, View } from 'react-native';
 
 import { Label } from '../../components/Label';
@@ -57,16 +57,13 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
   const { name, title } = TEXT.characters[frame.character ?? ''];
   const { source, isLeft } = getCharacterImage(frame);
 
-  // A new character enters the room
-  const [entrance] = useState(() => new Animated.Value(1));
+  // A new character enters the room, and is hidden from the first display
+  const entrance = useMemo(() => new Animated.Value(frame.enters ? 0 : 1), [frame]);
   useEffect(() => {
     if (frame.enters) {
-      entrance.setValue(0);
       Animated.timing(entrance, {
         toValue: 1, duration: 180, easing: Easing.out(Easing.quad), useNativeDriver: true,
       }).start();
-    } else {
-      entrance.setValue(1);
     }
   }, [frame, entrance]);
   const arrow = useLoop(isFinished, 450);
