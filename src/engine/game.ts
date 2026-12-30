@@ -227,6 +227,12 @@ export class Game {
     }
     this.notificationsList = this.notificationsList.map(
       id => id === OLD_DIALOG_MEDAL_2 ? 'olympe_medal_2' : id);
+    // The team could be bigger: nobody leaves, but these goals would be impossible
+    for (const goal of [...this.objectives, ...this.contracts, ...this.sponsorOffers]) {
+      if (goal.type === 'team_size') {
+        goal.target = Math.min(goal.target, this.maxAthletes);
+      }
+    }
     // The missions have been given without any dialog
     if (this.objectives.length > 0) {
       addOnce(this.seenDialogs, [DIALOG_OBJECTIVES]);
