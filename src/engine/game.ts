@@ -131,6 +131,9 @@ type SimpleFields = ReturnType<typeof createSimpleFields>;
 const getSaveName = (field: string) =>
   field.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`);
 
+/** Dialog of the previous versions, which has been separated into two dialogs. */
+const OLD_DIALOG_MEDAL_2 = 'olympe_medal_2_gold';
+
 const loadAthletes = (list: Data[] | undefined) => (list ?? []).map(data => new Athlete(data));
 const exportAthletes = (list: Athlete[]) => list.map(athlete => athlete.export());
 
@@ -220,6 +223,12 @@ export class Game {
     if (this.ending !== '' && this.endingEdition === 0) {
       this.endingEdition = this.currentEdition;
     }
+    // The official sports were introduced by the first medal in a sport of the second level
+    if (this.seenDialogs.includes(OLD_DIALOG_MEDAL_2)) {
+      addOnce(this.seenDialogs, ['olympe_medal_2', 'olympe_official_sports']);
+    }
+    this.notificationsList = this.notificationsList.map(
+      id => id === OLD_DIALOG_MEDAL_2 ? 'olympe_medal_2' : id);
     // The missions have been given without any dialog
     if (this.objectives.length > 0) {
       addOnce(this.seenDialogs, [DIALOG_OBJECTIVES]);
@@ -533,6 +542,11 @@ export class Game {
       return false;
     }
     return includesAll(this.unlockedSports, requirements);
+  }
+
+  /** First official sport whose two origins have been unlocked. */
+  getAvailableOfficialSport(): string | undefined {
+    return SPORTS_IDS.find(id => SPORTS[id].category === 3 && this.isSportAvailable(id));
   }
 
   canUnlockOfficialSports(): boolean {

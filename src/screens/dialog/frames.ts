@@ -39,6 +39,15 @@ function getReplacements(game: Game, athleteName: string): Record<string, string
       replacements[`[THE_ORIGIN_${index + 1}]`] = sports[id].the_name;
     });
   }
+  // First official sport which can be reached, and the two sports it is made of
+  const officialSport = game.getAvailableOfficialSport();
+  if (officialSport !== undefined) {
+    const name = sports[officialSport].the_name;
+    replacements['[THE_OFFICIAL_SPORT_CAPITALIZE]'] = name[0].toUpperCase() + name.slice(1);
+    SPORTS[officialSport].requirements.forEach((id, index) => {
+      replacements[`[THE_NEIGHBOUR_${index + 1}]`] = sports[id].the_name;
+    });
+  }
   return replacements;
 }
 

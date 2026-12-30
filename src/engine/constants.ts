@@ -295,7 +295,7 @@ export const DIALOGS_UNLOCKING_ROOMS: Record<string, string> = {
   massage_room: 'diana_massages',
   cryotherapy_room: 'diana_massages',
   secret_affairs_room: 'narcisse_lobbying',
-  sports_3_room: 'olympe_medal_2_gold',
+  sports_3_room: 'olympe_official_sports',
 };
 /** Room, and level of this room, where the sponsors can be received. */
 export const ROOM_SPONSORS = 'conference_room';

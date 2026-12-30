@@ -861,7 +861,25 @@
                 ]
             }
         },
-        "olympe_medal_2_gold": {
+        "olympe_official_sports": {
+            "year": 5,
+            "trimester": 1,
+            "order": 4,
+            "conditions": {
+                "official_sport_available": true,
+                "min_trimesters_before_fight": 1,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "tutorials": [
+                    "official_sports"
+                ]
+            }
+        },
+        "olympe_medal_2": {
             "year": 8,
             "trimester": 4,
             "order": 1,
@@ -875,11 +893,7 @@
                     ]
                 ]
             },
-            "effects": {
-                "tutorials": [
-                    "official_sports"
-                ]
-            }
+            "effects": {}
         },
         "phil_pottery": {
             "character": "olympe",
@@ -887,7 +901,7 @@
             "trimester": 4,
             "order": 2,
             "conditions": {
-                "seen_dialog": "olympe_medal_2_gold",
+                "seen_dialog": "olympe_medal_2",
                 "unlocked_characters": [
                     "diana"
                 ]

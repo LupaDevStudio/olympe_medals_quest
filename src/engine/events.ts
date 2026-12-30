@@ -72,6 +72,8 @@ const CONDITIONS: Record<string, Condition> = {
     medal => medal.sport_id === id && medal.type_medal === 'gold')) === value,
   min_number_sports_category: (game, [category, number]) =>
     count(game.unlockedSports, id => SPORTS[id].category === category) >= number,
+  official_sport_available: (game, value) =>
+    (game.getAvailableOfficialSport() !== undefined) === value,
   without_cheating: game => !game.hasCheated,
   without_bankruptcy: (game, value) => !game.hasBeenBankrupt === value,
   before_ending: (game, value) => (game.ending === '') === value,

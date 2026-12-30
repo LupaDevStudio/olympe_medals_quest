@@ -21,6 +21,7 @@ const DIALOGS: Record<string, Dialogs> = {
 };
 const ALL_FRAMES = Object.values(DIALOGS).flatMap(dialogs => Object.values(dialogs).flat());
 const CODES = [
+  '[THE_NEIGHBOUR_1]', '[THE_NEIGHBOUR_2]', '[THE_OFFICIAL_SPORT_CAPITALIZE]',
   '[THE_LAST_SPORT]', '[THE_NEW_SPORT]', '[THE_NEW_SPORT_CAPITALIZE]', '[A_NEW_SPORT]',
   '[SKILL_NEW_SPORT]', '[NAME_ATHLETE]', '[THE_SPORT_LEVEL_2]', '[THE_ORIGIN_1]', '[THE_ORIGIN_2]'];
 

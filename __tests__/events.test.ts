@@ -1,12 +1,14 @@
 /** Dialogs of the story, depending on the progress of the user. */
 import { getAchievementsProgress } from '../src/engine/achievements';
 import { ACTIVITIES } from '../src/engine/activities';
-import { DILEMMAS, EVENTS, SPORTS_IDS } from '../src/engine/data';
+import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { isDilemmaPossible } from '../src/engine/dilemmas';
 import { addImmediateNotifications, updateNotifications } from '../src/engine/events';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
 import { finishDialog } from '../src/engine/phases';
+import { TEXT } from '../src/i18n/text';
+import { getDialogFrames } from '../src/screens/dialog/frames';
 import { createGame } from './helpers/interface';
 
 test.each([[99, false], [100, true]])('with %i medals, the pavilion is too small: %s', (number, isFull) => {
@@ -40,6 +42,47 @@ test('nothing else is planned when the team buys its ferry', () => {
   const others = Object.entries(EVENTS.story).filter(([id, event]) =>
     id !== 'olympe_ferry' && event.year === year && (event.trimester ?? 1) === trimester);
   expect(others).toEqual([]);
+});
+
+describe('official sports', () => {
+  // The two sports of the second level which make the dance, and another one
+  const [FIRST, SECOND] = SPORTS.dance.requirements;
+  const OTHER = SPORTS.boxing.requirements[0];
+  const getGame = (sports: string[], data = {}) => createGame({
+    year: 12, trimester: 4, unlocked_characters: ['simon', 'narcisse'],
+    sports_unlocking_progress: Object.fromEntries(
+      [...SPORTS_IDS.slice(0, 10), ...sports].map(id => [id, 1])),
+    seen_dialogs: Object.keys(EVENTS.story).filter(id => id !== 'olympe_official_sports'), ...data,
+  });
+
+  test.each([[[FIRST], false], [[FIRST, OTHER], false], [[FIRST, SECOND], true]])(
+    'they are introduced with the sports %j: %s', (sports, isIntroduced) => {
+      const game = getGame(sports);
+      expect(game.isRoomIntroduced('sports_3_room')).toBe(false);
+      updateNotifications(game);
+      expect(game.notificationsList.includes('olympe_official_sports')).toBe(isIntroduced);
+    });
+
+  test('the dialog names the sports, and gives access to the Hall of Champions', () => {
+    const game = getGame([FIRST, SECOND]);
+    const text = getDialogFrames(game, 'olympe_official_sports', '').map(frame => frame.text).join();
+    for (const id of [FIRST, SECOND]) {
+      expect(text).toContain(TEXT.data.sports[id].the_name);
+    }
+    expect(text).not.toContain('[');
+    finishDialog(game, 'olympe_official_sports');
+    expect(game.isRoomIntroduced('sports_3_room')).toBe(true);
+  });
+
+  test('the room remains accessible in the old saves', () => {
+    const game = getGame([FIRST, SECOND], {
+      seen_dialogs: ['olympe_medal_2_gold'], notifications_list: [] });
+    expect(game.isRoomIntroduced('sports_3_room')).toBe(true);
+    updateNotifications(game);
+    expect(game.notificationsList).not.toContain('olympe_official_sports');
+    expect(getGame([], { notifications_list: ['olympe_medal_2_gold'] }).notificationsList)
+      .toEqual(['olympe_medal_2']);
+  });
 });
 
 const SHADY_ACTIVITIES = ['secret_bribe', 'secret_files', 'secret_pizzas'];

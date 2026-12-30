@@ -6773,7 +6773,127 @@
             "background": "office"
         }
     ],
-    "olympe_medal_2_gold": [
+    "olympe_official_sports": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Phil! I've invented a sport! All by myself! Last night!",
+            "background": "office",
+            "shake": "weak",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(She even has chalk in her hair.) Tell me about it, Olympe.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "We have [THE_NEIGHBOUR_1] and [THE_NEIGHBOUR_2]. I mixed the two, I took out everything dangerous, ridiculous or forbidden, and look what's left!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "[THE_OFFICIAL_SPORT_CAPITALIZE], Madam President. It already exists. It has for a very long time.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "What?! Someone stole my idea?!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "It's even one of the official sports of the FIGHT. The ones of the great nations. With real rules, and real opponents.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "The real sports?! Us?!",
+            "background": "office",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "The great nations have been training for them for centuries, Madam President... We started with [THE_NEW_SPORT].",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Exactly, nothing can scare us anymore! Narcisse, when do you start the negotiations?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Never. These sports are already part of the competition. I have nobody to wear down. It's very frustrating.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "So, what are we missing?",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "A place. A pool, a stadium, a dojo, a ballroom. I put it all under one roof, and it's called the Hall of Champions.",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "hector",
+            "expression": "worry",
+            "text": "And... how much does it cost?",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Better sit down first.",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "happy",
+            "text": "You need a level 3 sports complex. Then you buy the Hall from me. After that, you open the list of sports, pick yours, and off you go.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Any of them?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "The ones linked to two sports we already have! I made a drawing, with arrows! On the wall of the corridor. And on the door. And a little on Hector.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "It doesn't come off with water.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(A sport everyone knows... For once, I won't have to mime it to explain it.)",
+            "background": "office"
+        }
+    ],
+    "olympe_medal_2": [
         {
             "character": "olympe",
             "expression": "delighted",
@@ -6797,7 +6917,7 @@
         {
             "character": "olympe",
             "expression": "thinking",
-            "text": "All this gives me ideas...",
+            "text": "Do you know what I'm thinking, Phil?",
             "background": "medals"
         },
         {
@@ -6809,44 +6929,25 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "What if we took on the official sports of the FIGHT? Boxing, dance, climbing...",
+            "text": "That if we can win this one, we can win them all!",
             "background": "medals"
         },
         {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "The real sports?!",
-            "background": "medals",
-            "shake": "weak"
-        },
-        {
             "character": "hector",
-            "expression": "embarrassed",
-            "text": "The great nations have been training for them for centuries, Madam President... We started with [THE_NEW_SPORT].",
+            "expression": "surprised",
+            "text": "All of them?! Against nations that have had medals for centuries?",
             "background": "medals"
         },
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Exactly, nothing can scare us anymore! And Narcisse won't even have to negotiate: these sports are already part of the competition. All we need is the facilities. Simon, explain it to him!",
+            "text": "They have medals. But they don't have [THE_NEW_SPORT]!",
             "background": "medals"
         },
         {
-            "character": "simon",
-            "expression": "neutral",
-            "text": "You need a level 3 sports complex. Then I'll build you the Hall of Champions. A ring, mirrors, a climbing wall. Serious stuff.",
-            "background": "medals"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "neutral",
-            "text": "And once the Hall is built?",
-            "background": "medals"
-        },
-        {
-            "character": "simon",
-            "expression": "happy",
-            "text": "You open the list of sports, pick yours, and off you go. Oh, and you pay me. Above all, you pay me.",
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Strangely enough, that reassures me.",
             "background": "medals"
         },
         {
