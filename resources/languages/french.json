@@ -211,7 +211,9 @@
         "start_new_sport": "Apprendre",
         "transfer_sport": "Transfert",
         "three_times": "Les 3 mois",
-        "save_template": "Enregistrer"
+        "save_planning": "Enregistrer",
+        "planning_saved": "Enregistré",
+        "load_planning": "Charger"
     },
     "team": {
         "athlete": " athlète",
@@ -995,8 +997,8 @@
             "text": "Chaque sport et chaque compétence a un rang, de H à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,25 fois plus vite. Avec deux flammes, il progresse 1,5 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
         },
         "templates": {
-            "title": "Plannings types",
-            "text": "Depuis la planification, le bouton « Plannings types » donne le même genre de planning à plusieurs athlètes à la fois : entraînement, repos, petits boulots... Il s'adapte au sport de chacun.\n\nVous pouvez aussi enregistrer vos propres plannings depuis l'emploi du temps d'un athlète."
+            "title": "Planning habituel",
+            "text": "Chaque athlète peut avoir un planning habituel : préparez son emploi du temps, puis touchez « Enregistrer ».\n\nAprès une compétition, une maladie ou une blessure, il le reprend tout seul. Si vous l'avez modifié pour une autre raison, « Charger » le remet en place.\n\nVous pouvez le remplacer à tout moment en enregistrant un nouveau planning."
         },
         "money": {
             "title": "Gagner de l'argent",
@@ -1558,61 +1560,12 @@
         "sign_text": "Objectif : [GOAL], en [TIME] trimestres.\n\nVous recevez [ADVANCE] ¤ maintenant, puis [BONUS] ¤ en cas de succès. En cas d'échec, vous devrez [PENALTY] ¤."
     },
     "plannings": {
-        "full_title": "La liste est pleine",
-        "full_text": "Vous avez déjà @ modèles. Supprimez-en un depuis « Plannings types », dans la planification, puis enregistrez celui-ci.",
-        "delete_title": "Supprimer ce modèle ?",
-        "delete_text": "[NAME] : [PLANNING]\n\nLes plannings déjà donnés aux athlètes ne changeront pas.",
-        "button": "Plannings types",
-        "title": "Plannings types",
-        "group": "Pour qui ?",
-        "template": "Quel planning ?",
-        "apply": "Appliquer",
-        "save": "Enregistrer ce planning",
-        "saved": "Enregistré !",
-        "custom": "Mon modèle @",
-        "applied": "Planning donné à @ athlète(s). Les autres (€) gardent le leur.",
-        "applied_all": "Nouveau planning donné à @ athlètes.",
-        "preview": "Athlètes concernés : @\nCoût : € ¤",
-        "preview_gain": "Athlètes concernés : @\nGain : € ¤",
-        "save_text": "Ce planning est enregistré : vous pourrez le donner à d'autres athlètes depuis la planification. Les entraînements s'adapteront au sport de chacun.",
-        "already_saved": "Ce planning est déjà enregistré, ou ne peut pas convenir à d'autres athlètes.",
         "groups": {
             "fit": "En forme",
             "tired": "Épuisés",
             "hurt": "Malades ou blessés",
             "ill": "Malades"
-        },
-        "templates": {
-            "sport": {
-                "name": "Sport principal",
-                "description": "Trois entraînements dans le meilleur sport"
-            },
-            "skills": {
-                "name": "Compétences",
-                "description": "Les compétences les plus faibles utiles au sport"
-            },
-            "balanced": {
-                "name": "Équilibré",
-                "description": "Sport, compétence et congés"
-            },
-            "work": {
-                "name": "Travail",
-                "description": "Trois fois le métier le mieux payé"
-            },
-            "interview": {
-                "name": "Notoriété",
-                "description": "Deux interviews et des congés"
-            },
-            "rest": {
-                "name": "Repos",
-                "description": "Trois périodes de congés"
-            },
-            "care": {
-                "name": "Soins",
-                "description": "Le traitement adapté à chacun, ou des congés s'il est inutile ou trop cher"
-            }
-        },
-        "main_sport": "Sport principal"
+        }
     },
     "competition_event": {
         "round": "Manche @ / €",
@@ -1898,8 +1851,8 @@
         "sponsors_tab": "Olympe d'un côté, les millions de l'autre. Ouvre l'onglet Sponsors.",
         "sponsors_offer": "Une avance tout de suite, puis une prime si l'objectif est atteint à temps. Sinon, il faudra rembourser plus que l'avance. Lis les petites lignes !",
         "sponsors_number": "Tu peux signer deux contrats à la fois, pas davantage. Choisis avec goût.",
-        "templates_begin": "L'tableau est accroché dans la planification. Viens voir.",
-        "templates_button": "Y a tout là. Un planning, et hop, pour toute l'équipe.",
+        "templates_save": "« Enregistrer », et l'planning d'c't'athlète est noté au tableau. C'est l'sien, y bouge plus.",
+        "templates_load": "Si tu l'changes pour un trimestre, « Charger » l'remet comme avant. Après une compétition, y r'vient tout seul.",
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."

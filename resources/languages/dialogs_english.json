@@ -1554,7 +1554,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "A board to write on! I'd put schedule templates on it: one for training, one for rest, one for odd jobs... I'd only have to choose, instead of starting all over again for everyone!",
+            "text": "A board to write on! I'd put everyone's usual schedule on it. When someone changes their programme for a quarter, I'd only have to read their line again, instead of starting all over!",
             "background": "sports_complex"
         },
         {
@@ -1572,13 +1572,13 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "You've been talkin' to yourself about it for three weeks. Left you an empty row too, for the schedules you'll make up.",
+            "text": "You've been talkin' to yourself about it for three weeks. There's a line for each athlete. And some room at the bottom, for the next ones.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "surprised",
-            "text": "Phil! Why is my name in the \"rest\" column?!",
+            "text": "Phil! Why is there a line with my name on it, and \"rest\" written all over it?!",
             "background": "sports_complex",
             "enters": true
         },

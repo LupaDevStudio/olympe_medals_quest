@@ -17,11 +17,10 @@ import { launchNewPhase } from '../../engine/phases';
 import { mustChooseSport, mustRecruit } from '../../engine/tasks';
 import { getPlanningsWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
-import { openMessage, openPopup, openQuestion } from '../../popups';
-import { FONT_SIZES, RATIOS, useLayout } from '../../theme';
+import { openMessage, openQuestion } from '../../popups';
+import { RATIOS, useLayout } from '../../theme';
 import { checkWaitingCharacter } from '../immediateDialogs';
 import { PlanningCard } from './PlanningCard';
-import { TemplatesPopup } from './TemplatesPopup';
 
 const MAX_WARNINGS = 5;
 
@@ -85,29 +84,17 @@ export function PlanificationScreen() {
   const { width, height, unit } = useLayout();
   const game = useGame();
   const [isFolded, toggle] = useToggledIds('planification_folded');
-  const { planification, plannings } = TEXT.data;
-  const hasTemplates = game.unlockedModes.includes('planning_templates');
-  const buttonHeight = RATIOS.buttonBottomBar * height;
-  const buttonWidth = (hasTemplates ? (RATIOS.cardWidth - 0.03) / 2 : RATIOS.cardWidth) * width;
+  const { planification } = TEXT.data;
   return (
     <Screen
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
       onBack={() => ROUTER.navigate('game')}
       footer={(
-        <>
-          {hasTemplates && (
-            <Button
-              label={plannings.button} icon="calendar" size={FONT_SIZES.label} width={buttonWidth}
-              height={buttonHeight} guideId="templates_button"
-              onPress={() => openPopup(
-                overlay => <TemplatesPopup overlay={overlay} />, () => {})}
-            />
-          )}
-          <Button
-            label={planification.validate} color="gold" width={buttonWidth} height={buttonHeight}
-            guideId="validate_button" onPress={() => askFinishTrimester(game)}
-          />
-        </>
+        <Button
+          label={planification.validate} color="gold" width={RATIOS.cardWidth * width}
+          height={RATIOS.buttonBottomBar * height} guideId="validate_button"
+          onPress={() => askFinishTrimester(game)}
+        />
       )}>
       {area => (
         <Card width={area.width} title={planification.planification} style={{ height: area.height }}>

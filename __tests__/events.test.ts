@@ -134,15 +134,15 @@ test('the unused room of Narcisse becomes honest after the ending of Ariane', ()
   finishDialog(game, 'ariane_secret_room_built');
   game.buyRoom('secret_affairs_room');
   game.team[0].currentPlanning = ['secret_bribe', 'secret_files', 'secret_bribe'];
-  game.planningTemplates = [['secret_files', 'secret_bribe', 'secret_bribe']];
+  game.team[0].savedPlanning = ['secret_files', 'secret_bribe', 'secret_bribe'];
 
   finishDialog(game, 'ariane_ending');
   expect(game.notificationsList).toEqual(['narcisse_honest_secret_room']);
-  const check = ({ unlockedActivities, team, planningTemplates }: Game) => {
+  const check = ({ unlockedActivities, team }: Game) => {
     expect(unlockedActivities.filter(id => id.startsWith('secret_')))
       .toEqual(['secret_letter', 'secret_praise']);
     expect(team[0].currentPlanning).toEqual(['secret_letter', 'secret_praise', 'secret_letter']);
-    expect(planningTemplates).toEqual([['secret_praise', 'secret_letter', 'secret_letter']]);
+    expect(team[0].savedPlanning).toEqual(['secret_praise', 'secret_letter', 'secret_letter']);
   };
   check(game);
   // The activities do not come back when the game is loaded

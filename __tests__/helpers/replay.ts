@@ -11,7 +11,6 @@ import { Game } from '../../src/engine/game';
 import { addFirstAthlete } from '../../src/engine/generation';
 import { beginSponsors, claimRewards, signContract } from '../../src/engine/goals';
 import { finishDialog, launchNewPhase, unlockOfficialSport } from '../../src/engine/phases';
-import { applyTemplate, saveTemplate } from '../../src/engine/plannings';
 import { createSeededSource, setRandomSource } from '../../src/engine/random';
 import { startResearch } from '../../src/engine/sportsMenu';
 import { USER_DATA } from '../../src/engine/userData';
@@ -31,14 +30,12 @@ const ACTIONS: Record<string, (game: Game, ...values: any[]) => Game | void> = {
   fire: (game, index) => game.fireAthlete(game.team[index].id),
   research: (game, id) => startResearch(game, id),
   official: (game, id) => unlockOfficialSport(game, id),
-  template: (game, index, template) => { applyTemplate(game, [game.team[index]], template); },
-  templateall: (game, template) => { applyTemplate(game, game.team, template); },
+  planning: (game, index, planning) => { game.team[index].currentPlanning = [...planning]; },
   activity: (game, index, position, id) => { game.team[index].changeActivity(position, id); },
   default: game => game.team.forEach(athlete => {
     athlete.currentPlanning = athlete.generateDefaultPlanning();
   }),
   clean: game => { game.cleanPlannings(); },
-  save: game => { saveTemplate(game, game.team[0].currentPlanning); },
   next: game => { launchNewPhase(game); },
   ctext: (game, index) => {
     getCompetitionText(game, game.team[index].currentPlanning[0], game.team[index]);

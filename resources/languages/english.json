@@ -211,7 +211,9 @@
         "start_new_sport": "Learn",
         "transfer_sport": "Transfer",
         "three_times": "All 3 months",
-        "save_template": "Save"
+        "save_planning": "Save",
+        "planning_saved": "Saved",
+        "load_planning": "Load"
     },
     "team": {
         "athlete": " athlete",
@@ -995,8 +997,8 @@
             "text": "Each sport and each skill has a rank, from H to S. A filled bar is worth one point: ten of them are needed to reach the next rank.\n\nA flame shows a talent: the athlete improves 1.25 times faster. With two flames, they improve 1.5 times faster.\n\nAt the FIGHT, the performance depends 60% on the level in the sport, and 40% on the skills it requires. Train both!"
         },
         "templates": {
-            "title": "Schedule templates",
-            "text": "From the planning screen, the \"Templates\" button gives the same kind of schedule to several athletes at once: training, rest, odd jobs... It adapts to each athlete's sport.\n\nYou can also save your own schedules from an athlete's schedule."
+            "title": "Usual Schedule",
+            "text": "Each athlete can have a usual schedule: prepare their timetable, then touch \"Save\".\n\nAfter a competition, an illness or an injury, they go back to it on their own. If you have changed it for another reason, \"Load\" puts it back.\n\nYou can replace it at any time by saving a new schedule."
         },
         "money": {
             "title": "Earning money",
@@ -1558,61 +1560,12 @@
         "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive [ADVANCE] ¤ now, then [BONUS] ¤ if you succeed. If you fail, you will have to pay [PENALTY] ¤."
     },
     "plannings": {
-        "full_title": "The list is full",
-        "full_text": "You already have @ templates. Delete one from the planning templates, in the planning, then save this one.",
-        "delete_title": "Delete this template?",
-        "delete_text": "[NAME]: [PLANNING]\n\nThe plannings already given to the athletes will not change.",
-        "button": "Templates",
-        "title": "Schedule templates",
-        "group": "For whom?",
-        "template": "Which schedule?",
-        "apply": "Apply",
-        "save": "Save this schedule",
-        "saved": "Saved!",
-        "custom": "My template @",
-        "applied": "Planning given to @ athlete(s). The others (€) keep their own.",
-        "applied_all": "New schedule given to @ athletes.",
-        "preview": "Athletes concerned: @\nCost: € ¤",
-        "preview_gain": "Athletes concerned: @\nIncome: € ¤",
-        "save_text": "This schedule is saved: you can give it to other athletes from the planning screen. The trainings will adapt to the sport of each athlete.",
-        "already_saved": "This schedule is already saved, or cannot suit other athletes.",
         "groups": {
             "fit": "Fit",
             "tired": "Exhausted",
             "hurt": "Ill or injured",
             "ill": "Ill"
-        },
-        "templates": {
-            "sport": {
-                "name": "Main sport",
-                "description": "Three trainings in the best sport"
-            },
-            "skills": {
-                "name": "Skills",
-                "description": "The weakest skills useful for the sport"
-            },
-            "balanced": {
-                "name": "Balanced",
-                "description": "Sport, skill and holidays"
-            },
-            "work": {
-                "name": "Work",
-                "description": "Three times the best paid job"
-            },
-            "interview": {
-                "name": "Fame",
-                "description": "Two interviews and holidays"
-            },
-            "rest": {
-                "name": "Rest",
-                "description": "Three periods of holidays"
-            },
-            "care": {
-                "name": "Care",
-                "description": "The right treatment for each one, or holidays if it is useless or too expensive"
-            }
-        },
-        "main_sport": "Main sport"
+        }
     },
     "competition_event": {
         "round": "Round @ / €",
@@ -1898,8 +1851,8 @@
         "sponsors_tab": "Olympe on one side, millions on the other. Open the Sponsors tab.",
         "sponsors_offer": "An advance right away, then a bonus if the goal is reached in time. Otherwise, you will have to pay back more than the advance. Read the small print!",
         "sponsors_number": "You can sign two contracts at a time, no more. Choose with taste.",
-        "templates_begin": "Board's hangin' in the planning. Come and see.",
-        "templates_button": "It's all there. One schedule, and done, for the whole team.",
+        "templates_save": "\"Save\", and this athlete's schedule goes on the board. It's theirs, it stays put.",
+        "templates_load": "Change it for a quarter if you want, \"Load\" puts it back. After a competition, it comes back by itself.",
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."

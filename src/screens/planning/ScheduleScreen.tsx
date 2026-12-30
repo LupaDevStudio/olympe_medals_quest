@@ -4,11 +4,10 @@ import { View } from 'react-native';
 
 import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION, useGame } from '../../app/session';
-import { Button } from '../../components/Button';
+import { Button, IconButton } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { FittedLabel, Label } from '../../components/Label';
 import { Money } from '../../components/Money';
-import { FlatIconButton } from '../../components/Options';
 import { Pill } from '../../components/Pill';
 import { FatigueBar } from '../../components/Progress';
 import { Row } from '../../components/Row';
@@ -17,19 +16,19 @@ import { ScrollArea } from '../../components/ScrollArea';
 import { SkillsList } from '../../components/Skills';
 import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
-import type { Game } from '../../engine/game';
 import { getActivityText, getInjuryLabel, getReputationLabel } from '../../engine/labels';
 import { modulo, sum } from '../../engine/math';
 import {
-  areTemplatesFull, canSaveTemplate, getDefaultPlanning, MAX_PLANNING_TEMPLATES, saveTemplate,
+  canLoadPlanning, canSavePlanning, getNextPlanning, isPlanningSaved, loadPlanning, savePlanning,
 } from '../../engine/plannings';
 import { getActivityProblem } from '../../engine/activityProblems';
 import { TEXT } from '../../i18n/text';
-import { openMessage, openPopup } from '../../popups';
+import { openPopup } from '../../popups';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
 import { ActivityPopup } from './ActivityPopup';
 
-const ARROW_WIDTH = 34;
+/** Height of the arrows compared to the button between them. */
+const ARROW_RATIO = 0.8;
 const INJURY_WEIGHT = 1.43;
 
 /** Write the name of an information above its value. */
@@ -43,23 +42,31 @@ function getGains(athlete: Athlete): Record<string, number> {
     id in newPoints && newPoints[id] !== points ? [[id, newPoints[id] - points]] : []));
 }
 
-function savePlanning(game: Game, athlete: Athlete): void {
-  const texts = TEXT.data.plannings;
-  const isNew = canSaveTemplate(game, athlete.currentPlanning);
-  if (isNew && areTemplatesFull(game)) {
-    openMessage({
-      title: texts.full_title,
-      text: texts.full_text.replace('@', String(MAX_PLANNING_TEMPLATES)),
-    });
-    return;
-  }
-  if (isNew) {
-    saveTemplate(game, athlete.currentPlanning);
+type SavedPlanningProps = { athlete: Athlete; width: number; height: number };
+
+/** Buttons keeping the usual planning of the athlete, and going back to it with a single touch. */
+function SavedPlanningRow({ athlete, width, height }: SavedPlanningProps) {
+  const unit = useUnit();
+  const game = useGame();
+  const { schedule: texts } = TEXT.data;
+  const gap = SIZES.margin * unit;
+  const size = { width: (width - gap) / 2, height, size: FONT_SIZES.label };
+  const change = (action: () => void) => () => {
+    action();
     SESSION.save();
-  }
-  openMessage({
-    title: isNew ? texts.saved : texts.title, text: isNew ? texts.save_text : texts.already_saved,
-  });
+  };
+  return (
+    <Touchable guideId="saved_planning" style={{ flexDirection: 'row', gap }}>
+      <Button
+        label={isPlanningSaved(athlete) ? texts.planning_saved : texts.save_planning} {...size}
+        isDisabled={!canSavePlanning(athlete)} onPress={change(() => savePlanning(athlete))}
+      />
+      <Button
+        label={texts.load_planning} {...size} isDisabled={!canLoadPlanning(game, athlete)}
+        onPress={change(() => loadPlanning(game, athlete))}
+      />
+    </Touchable>
+  );
 }
 
 /** Fatigue, injury risk and reputation, once they have been introduced. */
@@ -130,46 +137,48 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const { schedule: texts, accessibility } = TEXT.data;
   const mainSport = athlete.getMainSport(game.unlockedSports);
   const money = athlete.getTrimesterMoney();
-  const hasTemplates = game.unlockedModes.includes('planning_templates');
+  const canSave = game.unlockedModes.includes('planning_templates');
+  const hasOthers = game.team.length > 1;
 
   const goToAthlete = (offset: number) => {
     const { team } = game;
     ROUTER.updateParams({ athlete: team[modulo(team.indexOf(athlete) + offset, team.length)] });
   };
   const changeActivity = (positions: number[], activityId: string) => {
-    const defaultPlanning = getDefaultPlanning(game, athlete);
-    positions.forEach(position => athlete.changeActivity(position, activityId, defaultPlanning));
+    const nextPlanning = getNextPlanning(game, athlete);
+    positions.forEach(position => athlete.changeActivity(position, activityId, nextPlanning));
     SESSION.save();
   };
 
   const footerHeight = RATIOS.buttonBottomBar * layout.height;
-  const footerWidth = layout.width *
-    (hasTemplates ? (RATIOS.cardWidth - 0.03) / 2 : RATIOS.cardWidth);
+  const arrowSize = ARROW_RATIO * footerHeight;
+  const footerWidth = RATIOS.cardWidth * layout.width -
+    (hasOthers ? 2 * (arrowSize + 0.03 * layout.width) : 0);
+  const arrow = (icon: string, label: string, offset: number) => hasOthers && (
+    <IconButton
+      icon={icon} label={label} size={arrowSize} style={{ alignSelf: 'center' }}
+      onPress={() => goToAthlete(offset)}
+    />
+  );
   return (
     <Screen
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
       onBack={() => ROUTER.goBack()}
       footer={(
         <>
-          {hasTemplates && (
-            <Button
-              label={texts.save_template} width={footerWidth} height={footerHeight}
-              onPress={() => savePlanning(game, athlete)}
-            />
-          )}
+          {arrow('left_arrow', accessibility.previous, -1)}
           <Button
             label={texts.back} color="gold" width={footerWidth} height={footerHeight}
             guideId="schedule_validate" onPress={() => ROUTER.navigate('planification')}
           />
+          {arrow('right_arrow', accessibility.next, 1)}
         </>
       )}>
       {({ width, height }) => {
         const contentWidth = 0.9 * width;
         const moneyWidth = 0.3 * width;
-        const arrowSize = { width: ARROW_WIDTH * unit, height: 0.8 * SIZES.header * unit };
-        const nameWidth = width - moneyWidth - 2 * (ARROW_WIDTH + 14) * unit;
+        const nameWidth = width - moneyWidth - 24 * unit;
         const rowHeight = SIZES.button * unit;
-        const hasOthers = game.team.length > 1;
         return (
           <Card width={width} style={{ height }}>
             <View
@@ -178,25 +187,13 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
                 paddingHorizontal: 6 * unit, gap: 6 * unit, borderBottomWidth: 2.2 * unit,
                 borderBottomColor: COLORS.border,
               }}>
-              {hasOthers && (
-                <FlatIconButton
-                  icon="left_arrow" label={accessibility.previous} {...arrowSize}
-                  onPress={() => goToAthlete(-1)}
-                />
-              )}
-              <View style={{ flex: 1, paddingLeft: hasOthers ? 0 : 4 * unit }}>
+              <View style={{ flex: 1, paddingLeft: 4 * unit }}>
                 <FittedLabel
                   font="title" size={FONT_SIZES.subtitle} width={nameWidth} isHeader
-                  height={0.9 * SIZES.header * unit} align={hasOthers ? 'center' : 'left'}>
+                  height={0.9 * SIZES.header * unit}>
                   {athlete.fullName}
                 </FittedLabel>
               </View>
-              {hasOthers && (
-                <FlatIconButton
-                  icon="right_arrow" label={accessibility.next} {...arrowSize}
-                  onPress={() => goToAthlete(1)}
-                />
-              )}
               <Money
                 amount={Math.abs(money)} mode={money < 0 ? 'expense' : money > 0 ? 'gain' : undefined}
                 width={moneyWidth} height={0.65 * SIZES.header * unit}
@@ -216,6 +213,9 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
               </Card>
               <StateRow athlete={athlete} width={contentWidth} />
               <View style={{ gap: SIZES.margin * unit }}>
+                {canSave && (
+                  <SavedPlanningRow athlete={athlete} width={contentWidth} height={rowHeight} />
+                )}
                 {TEXT.getMonths(game.trimester, true).map((month, position) => (
                   <Row key={month} gap={0} style={{ width: contentWidth, justifyContent: 'space-between' }}>
                     <Label

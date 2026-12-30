@@ -18,7 +18,7 @@ import {
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
 } from './math';
-import { getDefaultPlanning } from './plannings';
+import { getDefaultPlanning, getNextPlanning } from './plannings';
 import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
@@ -114,8 +114,6 @@ const createSimpleFields = () => ({
   dilemmasDates: {} as Record<string, number>,
   /** Name of the last athlete who has left the team because of the debts. */
   unpaidAthleteName: '',
-  /** Plannings saved by the user, with the generic names of the activities. */
-  planningTemplates: [] as string[][],
   /** Best rivals of the previous editions for each sport. */
   champions: {} as Record<string, Champion[]>,
   /** Ids of the rivals taking part in the next FIGHT for each sport. */
@@ -625,7 +623,6 @@ export class Game {
     removeFrom(this.unlockedActivities, 'reeducation');
     const rename = (ids: string[]) => ids.map(id => OLD_ACTIVITIES[id] ?? id);
     this.unlockedActivities = [...new Set(rename(this.unlockedActivities))];
-    this.planningTemplates = this.planningTemplates.map(rename);
     for (const room of Object.values(this.sportsComplex.roomsBought)) {
       addOnce(this.unlockedActivities, room.unlockedActivities);
     }
@@ -654,8 +651,7 @@ export class Game {
     const replace = (ids: string[]) => ids.map(
       id => isLocked(id) ? id.replace(/\d+$/, String(roomLevel)) : id);
     for (const athlete of this.team) {
-      athlete.currentPlanning = replace(athlete.currentPlanning);
-      athlete.previousPlanning = replace(athlete.previousPlanning);
+      athlete.replaceActivities(replace);
     }
   }
 
@@ -676,10 +672,8 @@ export class Game {
     }
     const replace = (ids: string[]) => ids.map(id => HONEST_ACTIVITIES[id] ?? id);
     this.unlockedActivities = [...new Set(replace(this.unlockedActivities))];
-    this.planningTemplates = this.planningTemplates.map(replace);
     for (const athlete of this.team) {
-      athlete.currentPlanning = replace(athlete.currentPlanning);
-      athlete.previousPlanning = replace(athlete.previousPlanning);
+      athlete.replaceActivities(replace);
     }
   }
 
@@ -954,14 +948,14 @@ export class Game {
     const competitions = new Set<string>();
     for (const athlete of this.team) {
       if (!athlete.canFollowPlanning()) {
-        athlete.currentPlanning = getDefaultPlanning(this, athlete);
+        athlete.currentPlanning = getNextPlanning(this, athlete);
       }
       const [activityId] = athlete.currentPlanning;
       if (ACTIVITIES[activityId].category !== 'competition') {
         continue;
       }
       if (competitions.has(activityId) || !this.isCompetitionSeason()) {
-        athlete.currentPlanning = getDefaultPlanning(this, athlete);
+        athlete.currentPlanning = getNextPlanning(this, athlete);
       } else {
         competitions.add(activityId);
       }

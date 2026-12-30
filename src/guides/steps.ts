@@ -16,7 +16,7 @@ import { GuideTargetId, hasTarget, scrollToTarget } from './targets';
 
 const DEFAULT_CHARACTER = 'hector';
 const GUIDE_CHARACTERS: Record<string, string> = {
-  talk: 'olympe', sport: 'narcisse', templates: 'simon', sports_complex: 'ariane',
+  talk: 'olympe', sport: 'narcisse', sports_complex: 'ariane',
   objectives: 'olympe', sponsors: 'narcisse',
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
@@ -98,10 +98,6 @@ class GuideManager {
   private finishGuide(game: Game, guideId: string): null {
     if (!game.finishedGuides.includes(guideId)) {
       game.finishedGuides.push(guideId);
-      // The user has just used this button
-      if (guideId === 'templates') {
-        finishExplanation(game, guideId);
-      }
       SESSION.save();
     }
     this.guideId = null;
@@ -128,10 +124,6 @@ class GuideManager {
       return null;
     }
     for (const id of getPendingExplanations(game, place)) {
-      // The guide with the same name asks the user to touch the button
-      if (id === 'templates' && this.guideId === 'templates') {
-        continue;
-      }
       const { steps, character } = EXPLANATIONS[id];
       const next = steps.find(([messageId]) => !this.explainedMessages.has(messageId));
       if (next === undefined) {
@@ -207,9 +199,8 @@ class GuideManager {
       return this.getPopupStep(guideId);
     }
     if (OVERLAYS.top !== undefined) {
-      // The popup of the templates has just been opened. The other popups have to be read
-      return guideId === 'templates' && screenId === 'planification'
-        ? this.finishGuide(game, guideId) : null;
+      // The popups have to be read
+      return null;
     }
     if (guideId === 'sponsors') {
       return this.getSponsorsStep(game, screenId);
@@ -252,9 +243,6 @@ class GuideManager {
 
   private getMenuStep(game: Game, guideId: string, screenId: ScreenId): Step | null {
     const { menu, tab } = MENU_GUIDES[guideId];
-    if (guideId === 'templates' && screenId === 'planification') {
-      return show('templates_button', 'templates_button');
-    }
     if (screenId === (tab ?? menu)) {
       const step = guideId !== 'objectives' ? null
         : this.explain('objectives_missions', 'missions') ??

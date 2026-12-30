@@ -1554,7 +1554,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Un tableau pour écrire ! J'y mettrais des plannings types : un pour l'entraînement, un pour le repos, un pour les petits boulots... Je n'aurais plus qu'à choisir, au lieu de tout recommencer pour chacun !",
+            "text": "Un tableau pour écrire ! J'y noterais le planning habituel de chacun. Quand quelqu'un change de programme pour un trimestre, je n'aurais plus qu'à relire sa ligne, au lieu de tout recommencer !",
             "background": "sports_complex"
         },
         {
@@ -1572,13 +1572,13 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "T'en parles tout seul d'puis trois s'maines. J'ai aussi laissé une rangée vide, pour les plannings qu't'inventeras.",
+            "text": "T'en parles tout seul d'puis trois s'maines. Y a une ligne par athlète. Et d'la place en bas, pour les prochains.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "surprised",
-            "text": "Phil ! Pourquoi mon nom est-il dans la colonne « repos » ?!",
+            "text": "Phil ! Pourquoi y a-t-il une ligne à mon nom, avec « repos » écrit partout ?!",
             "background": "sports_complex",
             "enters": true
         },

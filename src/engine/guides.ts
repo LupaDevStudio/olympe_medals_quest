@@ -33,7 +33,6 @@ type MenuGuide = { dialog: string; date: [number, number]; menu?: MenuId; tab?: 
 export const MENU_GUIDES: Record<string, MenuGuide> = {
   recruit: { dialog: 'hector_recruit', date: [5, 1], menu: 'team', tab: 'recruit' },
   objectives: { dialog: 'olympe_missions', date: [5, 2], menu: 'objectives' },
-  templates: { dialog: 'simon_planning_board', date: [5, 2] },
   sports_complex: { dialog: 'ariane_interviews', date: [5, 3], menu: 'sports_complex' },
 };
 
@@ -95,9 +94,9 @@ export const EXPLANATIONS: Record<string, Explanation> = {
       ['recruit_trait', 'recruit_information'], ['recruit_places', 'recruit_card']],
   },
   templates: {
-    place: 'planification',
+    place: 'schedule',
     character: 'simon',
-    steps: [['templates_button', 'templates_button']],
+    steps: [['templates_save', 'saved_planning'], ['templates_load', 'saved_planning']],
   },
   transfer: {
     place: 'sports_menu',
