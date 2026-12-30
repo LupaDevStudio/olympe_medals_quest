@@ -153,7 +153,7 @@ export const ICONS: Record<string, ImageSourcePropType> = {
   'achievements/gold_all': require('../../resources/images/icons/achievements/gold_all.png'),
   'achievements/honour_bet': require('../../resources/images/icons/achievements/honour_bet.png'),
   'achievements/hurt_team': require('../../resources/images/icons/achievements/hurt_team.png'),
-  'achievements/medals_50': require('../../resources/images/icons/achievements/medals_50.png'),
+  'achievements/medals_100': require('../../resources/images/icons/achievements/medals_100.png'),
   'achievements/medals_athlete': require('../../resources/images/icons/achievements/medals_athlete.png'),
   'achievements/medals_sports': require('../../resources/images/icons/achievements/medals_sports.png'),
   'achievements/no_athletes': require('../../resources/images/icons/achievements/no_athletes.png'),

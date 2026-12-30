@@ -7175,6 +7175,114 @@
             "background": "fight_night"
         }
     ],
+    "simon_bigger_pavilion": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Phil. Got a problem at the pavilion.",
+            "background": "corridor_office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "A leak?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nah. Medals.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "We've passed a hundred medals, Phil! A HUNDRED! I counted them twice, once while singing!",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(They're on the walls. They're on the curtains. One of them is holding the door open.)",
+            "background": "medals"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Three hundred square metres. Used to say it was too big. I take it back.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "We need a bigger pavilion! It's settled! Simon, push the walls back!",
+            "background": "medals"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "I've checked the land register. On the left, the cliff. On the right, the sea. That only leaves the back wall.",
+            "background": "medals"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "I'm on it.",
+            "background": "medals",
+            "shake": "strong"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Dust. A big hole. And on the other side of the hole, a desk. With Hector sitting behind it.)",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "... People usually knock on the door.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Hector! Your ministry is exactly the right size!",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "This is it. I'm being replaced by medals. I knew this day would come. I didn't think it would come through the wall.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Replace you? Never! Don't move an inch, Simon will build around you!",
+            "background": "medals"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "A month of work, and the new wing is open at last! Four hundred visitors! And do you know what they stop at the longest, Phil?",
+            "background": "medals",
+            "sound": "journalists_camera",
+            "shake": "flash"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Phil! People are taking pictures of me! A little boy even asked if I was an original!",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Simon has put a sign in front of his desk: \"Minister of Sports. Do not feed.\" I don't think I'll tell him.)",
+            "background": "medals"
+        }
+    ],
     "olympe_all_gold": [
         {
             "character": "olympe",

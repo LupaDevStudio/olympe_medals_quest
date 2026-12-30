@@ -74,7 +74,7 @@ export function getAchievementsProgress(game: Game): Record<string, Progress> {
     title_holder: [getHighest(victories.map(({ number }) => number)), 3],
     season_podiums: [counters.season_podiums ?? 0, 5],
     medals_10: [medals.length, 10],
-    medals_50: [medals.length, 50],
+    medals_100: [medals.length, 100],
     team_5: [team.length, 5],
     team_20: [team.length, 20],
     from_zero: [getHighest(pointsBeginners), RANKS.indexOf('A') * POINTS_PER_RANK],

@@ -1318,9 +1318,9 @@
             "name": "Vitrine bien remplie",
             "description": "Gagner 10 médailles dans une même partie."
         },
-        "medals_50": {
+        "medals_100": {
             "name": "Il faut agrandir le pavillon",
-            "description": "Gagner 50 médailles dans une même partie."
+            "description": "Gagner 100 médailles dans une même partie."
         },
         "team_5": {
             "name": "Une équipe de choc",

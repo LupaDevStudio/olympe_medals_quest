@@ -7175,6 +7175,114 @@
             "background": "fight_night"
         }
     ],
+    "simon_bigger_pavilion": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Phil. Y'a un souci au pavillon.",
+            "background": "corridor_office",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Une fuite ?",
+            "background": "corridor_office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nan. Des médailles.",
+            "background": "corridor_office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Nous avons passé les cent médailles, Phil ! CENT ! Je les ai comptées deux fois, dont une en chantant !",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(Il y en a sur les murs. Il y en a sur les rideaux. Il y en a une qui cale la porte.)",
+            "background": "medals"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Trois cents mètres carrés. J'disais qu'c'était trop grand. J'retire.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "Il faut agrandir le pavillon ! C'est acté ! Simon, pousse les murs !",
+            "background": "medals"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "J'ai consulté le cadastre. À gauche, la falaise. À droite, la mer. Il ne reste que la cloison du fond.",
+            "background": "medals"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "J'm'en occupe.",
+            "background": "medals",
+            "shake": "strong"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(De la poussière. Un grand trou. Et de l'autre côté du trou, un bureau. Avec Hector assis derrière.)",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "... D'habitude, les gens frappent à la porte.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Hector ! Ton ministère fait exactement la bonne taille !",
+            "background": "medals"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Ça y est. On me remplace par des médailles. Je savais que ce jour viendrait. Je ne pensais pas qu'il passerait par le mur.",
+            "background": "medals"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Te remplacer ? Jamais ! Ne bouge surtout pas, Simon va construire autour de toi !",
+            "background": "medals"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "Un mois de travaux, et la nouvelle aile est enfin ouverte ! Quatre cents visiteurs ! Et savez-vous devant quoi ils s'arrêtent le plus longtemps, Phil ?",
+            "background": "medals",
+            "sound": "journalists_camera",
+            "shake": "flash"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Phil ! Les gens me prennent en photo ! Un petit garçon m'a même demandé si j'étais d'époque !",
+            "background": "medals"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Simon a posé un écriteau devant son bureau : « Ministre des Sports. Ne pas nourrir. » Je crois que je ne vais rien lui dire.)",
+            "background": "medals"
+        }
+    ],
     "olympe_all_gold": [
         {
             "character": "olympe",

@@ -877,6 +877,21 @@
             },
             "effects": {}
         },
+        "simon_bigger_pavilion": {
+            "year": 8,
+            "trimester": 4,
+            "order": 3,
+            "conditions": {
+                "seen_dialog": "olympe_medals_pavilion",
+                "min_medals": 100,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse",
+                    "ariane"
+                ]
+            },
+            "effects": {}
+        },
         "olympe_all_gold": {
             "year": 8,
             "trimester": 4,

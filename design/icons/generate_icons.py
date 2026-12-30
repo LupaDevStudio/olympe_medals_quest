@@ -411,7 +411,7 @@ ICONS: dict[str, list[tuple]] = {
         (SECOND, ring(50, 50, 41, 9)),
         (MAIN, line("M55 75 V26 L31 60 H68", 9.5))
     ],
-    "achievements/medals_50": [
+    "achievements/medals_100": [
         (MAIN, fill("M50 8 L92 33 H8Z", 7)),
         (SECOND, box(16, 44, 12, 34, 3) + box(44, 44, 12, 34, 3) + box(72, 44, 12, 34, 3)),
         (MAIN, box(6, 82, 88, 12, 5)),

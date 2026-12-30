@@ -1318,9 +1318,9 @@
             "name": "A full display case",
             "description": "Win 10 medals in the same game."
         },
-        "medals_50": {
+        "medals_100": {
             "name": "We need a bigger pavilion",
-            "description": "Win 50 medals in the same game."
+            "description": "Win 100 medals in the same game."
         },
         "team_5": {
             "name": "A dream team",
