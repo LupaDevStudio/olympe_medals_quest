@@ -282,9 +282,8 @@ export const POTENTIAL_LOST_GROW_OLD = 0.003;
 export const MIN_PHYSICAL_POTENTIAL = 0.3;
 /** The other stats never decline, contrary to these ones and to the sports. */
 export const PHYSICAL_STATS: string[] = ['strength', 'speed'];
-export const AGE_RETIREMENT = 45;
-/** Probability to retire at the beginning of the year for each year over the limit. */
-export const PROBABILITY_RETIREMENT = 0.25;
+/** The athletes retire at the beginning of the year when they reach this age. */
+export const AGE_RETIREMENT = 46;
 
 /* Money */
 

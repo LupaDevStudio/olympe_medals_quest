@@ -1080,7 +1080,7 @@
         },
         "retirement": {
             "title": "Retirement",
-            "text": "From the age of 46, an athlete may decide to retire each year, with a probability that increases with age."
+            "text": "Athletes retire at the beginning of the year they turn 46. Prepare the next generation!"
         },
         "objectives": {
             "title": "Olympe's missions",

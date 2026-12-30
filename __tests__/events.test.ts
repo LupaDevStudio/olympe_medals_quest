@@ -195,3 +195,17 @@ test('there is no music in the canteen as long as there is no electricity', () =
     expect(volume).toBe(frame.background === 'canteen_candles' ? 0 : 1);
   }
 });
+
+test('the athletes retire when they turn 46, as announced by Hector', () => {
+  const game = new Game({ first_sport: SPORTS_IDS[0], year: 10, trimester: 4, money: 10000000 });
+  const ages = [30, 44, 45, 47];
+  ages.forEach(age => game.recruitAthlete(generateAthlete(game, { age, mainSport: SPORTS_IDS[0] })));
+  // Nobody leaves before the dialog
+  game.goToNextTrimester();
+  expect(game.team.map(({ age }) => age)).toEqual([31, 45, 46, 48]);
+  finishDialog(game, 'hector_retirement');
+  game.trimester = 4;
+  game.goToNextTrimester();
+  expect(game.team.map(({ age }) => age)).toEqual([32]);
+  expect(JSON.stringify(game.trimesterReport).match(/"retirement"/g)).toHaveLength(3);
+});

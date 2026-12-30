@@ -7,7 +7,7 @@ import {
   HERITAGE_EXPERIENCE, HERITAGE_NETWORK, ILLNESSES, INJURIES, LEVEL_SPONSORS,
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
   NUMBER_EDITIONS_PRESTIGE, OLD_ACTIVITIES, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS,
-  POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION, PROBABILITY_RETIREMENT,
+  POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION,
   ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
   TIME_TITLE_FORGOTTEN, TITLE_PER_VICTORY, TRIMESTER_COMPETITIONS, YEARS_BETWEEN_EDITIONS,
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
@@ -930,10 +930,10 @@ export class Game {
       this.money += subsidy;
       this.addToReport('subsidy', { MONEY: subsidy });
     }
-    // Some of the oldest athletes decide to retire
+    // The oldest athletes retire
     if (this.unlockedModes.includes('retirement')) {
       for (const athlete of [...this.team]) {
-        if (random() < PROBABILITY_RETIREMENT * (athlete.age - AGE_RETIREMENT)) {
+        if (athlete.age >= AGE_RETIREMENT) {
           this.removeFromTeam(athlete, this.retiredTeam);
           this.addToReport('retirement', { NAME: athlete.fullName, AGE: athlete.age });
         }
