@@ -17,6 +17,9 @@ import { Money } from './Money';
 /** Height of the relief, compared to the one of the button. */
 const RELIEF = 0.09;
 const LIGHT = 'rgba(255, 255, 255, 0.07)';
+/** Line with the price, and space above it. */
+const PRICE_HEIGHT = 18;
+const PRICE_MARGIN = 5;
 /** Part of the width used by the text. */
 const TEXT_RATIO = 0.92;
 
@@ -124,7 +127,10 @@ export function Button({ size = FONT_SIZES.button, icon, price, ...props }: Butt
             </FittedLabel>
           </View>
           {price !== undefined && (
-            <Money amount={price} height={40 * unit} style={{ marginTop: -2 * unit }} hasBackground={false} />
+            <Money
+              amount={price} height={PRICE_HEIGHT * unit} style={{ marginTop: PRICE_MARGIN * unit }}
+              hasBackground={false}
+            />
           )}
         </>
       )}
