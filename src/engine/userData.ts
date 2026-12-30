@@ -1,4 +1,5 @@
 /** Data of the user: settings, achievements and saves. */
+import type { Language } from '../i18n/text';
 import { HERITAGE_MONEY } from './constants';
 import { Game } from './game';
 import { addOnce, sum } from './math';
@@ -10,7 +11,7 @@ export type Settings = {
   sound_volume: number;
   music_volume: number;
   voice_volume: number;
-  language: 'french' | 'english';
+  language: Language;
   /** Whether the guides are displayed. */
   tutorial: boolean;
   dialog_size: DialogSize;

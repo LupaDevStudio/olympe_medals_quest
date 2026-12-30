@@ -85,12 +85,12 @@ export function getRewardsText(category: SportCategory): string {
 
 const REPORT_FORMATS: Record<string, (value: any) => string> = {
   SPORT: value => TEXT.data.sports[value].name,
-  HEALTH: value => TEXT.data.injuries[value].toLowerCase(),
+  HEALTH: value => TEXT.lower(TEXT.data.injuries[value]),
   REPUTATION: value => TEXT.formatFollowers(value),
   MONEY: value => TEXT.formatNumber(value),
   GOAL: (value: NonNullable<Reward['goal']>) => getGoalText(value),
   RAISES: (value: [string, number, number][]) => value.map(([name, previous, salary]) =>
-    `  ${name} : ${TEXT.formatNumber(previous)} -> ` +
+    `  ${name}${TEXT.colon}${TEXT.formatNumber(previous)} -> ` +
     TEXT.addCurrency(TEXT.formatNumber(salary))).join('\n'),
 };
 
@@ -128,7 +128,7 @@ export function getFullActivitiesIds(
 }
 
 const replaceSport = (text: string, name: string) =>
-  text.replaceAll('[SPORT]', name).replaceAll('[SPORT_LOWER]', name.toLowerCase());
+  text.replaceAll('[SPORT]', name).replaceAll('[SPORT_LOWER]', TEXT.lower(name));
 
 /** Get the name or the description of an activity from its id, with or without a sport. */
 export function getActivityText(activityId: string, mode: TextMode = 'name'): string {
@@ -232,7 +232,7 @@ function getInjuryEffectText(
 
 function formatTrimesters(number: number): string {
   const { trimester, trimesters } = TEXT.data.general;
-  return `${number} ${(number > 1 ? trimesters : trimester).toLowerCase()}`;
+  return `${number} ${TEXT.lower(number > 1 ? trimesters : trimester)}`;
 }
 
 /** Name of the health issue of an absent athlete, and return allowed by their planning. */

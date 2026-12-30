@@ -1,7 +1,7 @@
 /** Formats, size of the texts and voices. */
 import dialogs from '../resources/languages/dialogs_french.json';
 import { createSpeech, getLetterTimes, SAMPLE_RATE } from '../src/audio/speech';
-import { protectPunctuation, TEXT } from '../src/i18n/text';
+import { Language, protectPunctuation, TEXT } from '../src/i18n/text';
 import { countLines, fitText, getTextWidth } from '../src/theme/text';
 
 afterEach(() => TEXT.changeLanguage('english'));
@@ -13,6 +13,31 @@ test('the money is short', () => {
   TEXT.changeLanguage('english');
   expect(TEXT.formatShortMoney(12345)).toBe('12.3 k');
   expect(TEXT.formatNumber(1234567)).toBe('1,234,567');
+});
+
+test('the numbers and the dates are written in the way of each language', () => {
+  const write = (language: Language) => {
+    TEXT.changeLanguage(language);
+    return [TEXT.formatNumber(3000), TEXT.formatNumber(12345), TEXT.formatDecimal(1.5),
+      TEXT.percentUnit, TEXT.formatDate('12/31/2026 - 08:05')];
+  };
+  expect(write('french'))
+    .toEqual(['3\u00A0000', '12\u00A0345', '1,5', '\u00A0%', '31/12/2026 - 08h05']);
+  expect(write('english')).toEqual(['3,000', '12,345', '1.5', '%', '12/31/2026 - 08:05']);
+  expect(write('german')).toEqual(['3.000', '12.345', '1,5', '\u00A0%', '31.12.2026 - 08:05']);
+  expect(write('spanish')).toEqual(['3000', '12\u00A0345', '1,5', '\u00A0%', '31/12/2026 - 08:05']);
+  expect(write('italian')).toEqual(['3.000', '12.345', '1,5', '%', '31/12/2026 - 08:05']);
+  expect(write('portuguese')).toEqual(write('italian'));
+  expect(TEXT.formatDate(null)).toBe('');
+});
+
+test('the words are written with their plural', () => {
+  expect([0, 1, 2].map(number => TEXT.replaceNumber('@ (free place|free places), @ goal(s)', number)))
+    .toEqual(['0 free places, 0 goals', '1 free place, 1 goal', '2 free places, 2 goals']);
+  TEXT.changeLanguage('german');
+  expect(TEXT.lower('Kraft')).toBe('Kraft');
+  TEXT.changeLanguage('italian');
+  expect(TEXT.lower('Forza')).toBe('forza');
 });
 
 test('the punctuation stays with the word', () => {

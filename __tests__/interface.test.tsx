@@ -16,7 +16,7 @@ import { startFight } from '../src/engine/fight';
 import { generateAthlete } from '../src/engine/generation';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
-import { TEXT } from '../src/i18n/text';
+import { Language, LANGUAGES, TEXT } from '../src/i18n/text';
 import { openMessage } from '../src/popups';
 import { getPortraitKey, PORTRAITS } from '../src/portraits/images';
 import {
@@ -91,7 +91,7 @@ describe('screens', () => {
     'activities_menu', 'planification', 'sports_complex', 'sports_menu', 'medals', 'objectives',
     'sponsors', 'competition_inscriptions'];
 
-  test.each(['french', 'english'] as const)('all of them are displayed in %s', async language => {
+  test.each(Object.keys(LANGUAGES) as Language[])('all of them are displayed in %s', async language => {
     await openApp();
     await act(async () => TEXT.changeLanguage(language));
     for (const id of SCREENS) {

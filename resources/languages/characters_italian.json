@@ -1,0 +1,82 @@
+{
+    "olympe": {
+        "name": "Olympe",
+        "title": "Presidente di Elysia",
+        "voice": "olympe"
+    },
+    "hector": {
+        "name": "Ettore",
+        "title": "Ministro dello Sport di Elysia",
+        "voice": "hector"
+    },
+    "phil": {
+        "name": "Phil",
+        "title": "Vasaio",
+        "voice": "phil"
+    },
+    "phil_coach": {
+        "name": "Phil",
+        "title": "Allenatore sportivo di Elysia",
+        "voice": "phil"
+    },
+    "atlas": {
+        "name": "Atlante",
+        "title": "Presidente del FIGHT",
+        "voice": "atlas"
+    },
+    "journalist": {
+        "name": "Arianna",
+        "title": "Giornalista ufficiale della Voce dei Campioni",
+        "voice": "ariane"
+    },
+    "ariane": {
+        "name": "Arianna",
+        "title": "Giornalista di Elysia News",
+        "voice": "ariane"
+    },
+    "theresa": {
+        "name": "Teresa",
+        "title": "Cuoca - I buoni piatti di Gatho",
+        "voice": "theresa"
+    },
+    "diana": {
+        "name": "Diana",
+        "title": "Sorellina di Phil, medico",
+        "voice": "diana"
+    },
+    "simon": {
+        "name": "Simone",
+        "title": "Muratore ufficiale di Elysia",
+        "voice": "simon"
+    },
+    "narcisse": {
+        "name": "Narciso",
+        "title": "Avvocato e lobbista di Elysia",
+        "voice": "narcisse"
+    },
+    "daphne": {
+        "name": "Dafne",
+        "title": "Consigliera di Hesperia",
+        "voice": "daphne"
+    },
+    "midas": {
+        "name": "Mida",
+        "title": "Allenatore sportivo di Hesperia",
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argo",
+        "title": "Impiegato dello sportello 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dima",
+        "title": "Ispettore della Federazione Mondiale dei Manubri",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Icaro",
+        "title": "Tirocinante",
+        "voice": "icarus"
+    }
+}

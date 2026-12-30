@@ -1,0 +1,82 @@
+{
+    "olympe": {
+        "name": "Olympe",
+        "title": "Präsidentin von Elysia",
+        "voice": "olympe"
+    },
+    "hector": {
+        "name": "Hektor",
+        "title": "Sportminister von Elysia",
+        "voice": "hector"
+    },
+    "phil": {
+        "name": "Phil",
+        "title": "Töpfer",
+        "voice": "phil"
+    },
+    "phil_coach": {
+        "name": "Phil",
+        "title": "Sporttrainer von Elysia",
+        "voice": "phil"
+    },
+    "atlas": {
+        "name": "Atlas",
+        "title": "Präsident des FIGHT",
+        "voice": "atlas"
+    },
+    "journalist": {
+        "name": "Ariadne",
+        "title": "Offizielle Journalistin der Stimme der Champions",
+        "voice": "ariane"
+    },
+    "ariane": {
+        "name": "Ariadne",
+        "title": "Journalistin bei Elysia News",
+        "voice": "ariane"
+    },
+    "theresa": {
+        "name": "Theresa",
+        "title": "Köchin - Gathos gute Küche",
+        "voice": "theresa"
+    },
+    "diana": {
+        "name": "Diana",
+        "title": "Phils kleine Schwester, Ärztin",
+        "voice": "diana"
+    },
+    "simon": {
+        "name": "Simon",
+        "title": "Offizieller Maurer von Elysia",
+        "voice": "simon"
+    },
+    "narcisse": {
+        "name": "Narziss",
+        "title": "Anwalt und Lobbyist von Elysia",
+        "voice": "narcisse"
+    },
+    "daphne": {
+        "name": "Daphne",
+        "title": "Beraterin von Hesperia",
+        "voice": "daphne"
+    },
+    "midas": {
+        "name": "Midas",
+        "title": "Sporttrainer von Hesperia",
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argus",
+        "title": "Beamter an Schalter 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspektor des Welthantelverbands",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Ikarus",
+        "title": "Praktikant",
+        "voice": "icarus"
+    }
+}

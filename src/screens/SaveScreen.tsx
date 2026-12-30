@@ -80,16 +80,6 @@ const openNewGame = () => openPopup(overlay => <NewGamePopup overlay={overlay} /
 
 /* Saves */
 
-/** Date written in the saves: month/day/year - hour:minutes. */
-function formatDate(date: string | null): string {
-  const parts = date?.match(/^(\d+)\/(\d+)\/(\d+) - (\d+):(\d+)$/);
-  if (!parts) {
-    return '';
-  }
-  const [, month, day, year, hour, minutes] = parts;
-  return TEXT.isFrench ? `${day}/${month}/${year} - ${hour}h${minutes}` : parts[0];
-}
-
 /** The user has to confirm twice. */
 function askDeleteGame(id: GameId): void {
   const { delete_game_confirmation_1: first, delete_game_confirmation_2: second } = TEXT.data.popup;
@@ -176,7 +166,7 @@ function SaveCard({ id, width, height }: { id: GameId } & ContentArea) {
               size={FONT_SIZES.small} width={informationWidth} height={0.3 * bodyHeight}>
               {save.information.replace('[YEAR]', String(game.year))
                 .replace('[TRIMESTER]', String(game.trimester))
-                .replace('[DATE]', formatDate(game.lastTimePlayed))}
+                .replace('[DATE]', TEXT.formatDate(game.lastTimePlayed))}
             </FittedLabel>
           </View>
         </View>

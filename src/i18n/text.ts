@@ -1,15 +1,13 @@
 /** Texts of the game in the current language, and format of the numbers. */
-import charactersEnglish from '../../resources/languages/characters_english.json';
-import charactersFrench from '../../resources/languages/characters_french.json';
-import dialogsEnglish from '../../resources/languages/dialogs_english.json';
-import dialogsFrench from '../../resources/languages/dialogs_french.json';
-import english from '../../resources/languages/english.json';
-import french from '../../resources/languages/french.json';
+import type french from '../../resources/languages/french.json';
 import { round } from '../engine/math';
 
-export type Language = 'french' | 'english';
+export type Language = 'french' | 'english' | 'german' | 'spanish' | 'italian' | 'portuguese';
 
-export const LANGUAGES: Record<Language, string> = { french: 'Français', english: 'English' };
+export const LANGUAGES: Record<Language, string> = {
+  french: 'Français', english: 'English', german: 'Deutsch', spanish: 'Español',
+  italian: 'Italiano', portuguese: 'Português',
+};
 
 /** Symbol of the elys, drawn as a coin in the fonts of the game. */
 export const CURRENCY = '¤';
@@ -62,11 +60,45 @@ export type GameTexts = Omit<
   guides: Dictionary;
 };
 
+/** Way to write the numbers and the dates in each language. */
+type Format = {
+  thousands: string;
+  /** Smallest number whose thousands are separated. */
+  minThousands: number;
+  decimal: string;
+  colon: string;
+  percent: string;
+  date: string;
+  /** Spaces where a line must never be broken. */
+  fixedSpaces: RegExp;
+};
+const DEFAULT_FORMAT: Format = {
+  thousands: '.', minThousands: 1000, decimal: ',', colon: ': ', percent: '%',
+  date: 'DD/MM/YYYY - hh:mm', fixedSpaces: / (?=¤)/g,
+};
+const FORMATS: Record<Language, Format> = {
+  french: {
+    ...DEFAULT_FORMAT, thousands: NO_BREAK_SPACE, colon: `${NO_BREAK_SPACE}: `,
+    percent: `${NO_BREAK_SPACE}%`, date: 'DD/MM/YYYY - hhhmm',
+    fixedSpaces: /(?<=«) | (?=[!?:;»%¤])|(?<=\d) (?=\d{3}(?!\d))/g,
+  },
+  english: { ...DEFAULT_FORMAT, thousands: ',', decimal: '.', date: 'MM/DD/YYYY - hh:mm' },
+  german: {
+    ...DEFAULT_FORMAT, percent: `${NO_BREAK_SPACE}%`, date: 'DD.MM.YYYY - hh:mm',
+    fixedSpaces: / (?=[%¤]|\.\.\.)/g,
+  },
+  spanish: {
+    ...DEFAULT_FORMAT, thousands: NO_BREAK_SPACE, minThousands: 10000,
+    percent: `${NO_BREAK_SPACE}%`, fixedSpaces: / (?=[%¤])|(?<=\d) (?=\d{3}(?!\d))/g,
+  },
+  italian: DEFAULT_FORMAT,
+  portuguese: DEFAULT_FORMAT,
+};
+
 /** Never put a line break before a double punctuation mark, inside a number or before its unit. */
 export function protectPunctuation<T>(content: T, language: Language): T {
   if (typeof content === 'string') {
-    const pattern = language === 'french' ? /(«) | (?=[!?:;»%¤])|(?<=\d) (?=\d{3}(?!\d))/g : /() (?=¤)/g;
-    return content.replace(pattern, (_, quote = '') => quote + NO_BREAK_SPACE) as T;
+    return content.replace(FORMATS[language].fixedSpaces, NO_BREAK_SPACE) as T;
   }
   if (Array.isArray(content)) {
     return content.map(element => protectPunctuation(element, language)) as T;
@@ -85,16 +117,39 @@ type Content = {
   dialogs: Record<string, DialogFrame[]>;
 };
 
-const SOURCES: Record<Language, unknown[]> = {
-  french: [french, charactersFrench, dialogsFrench],
-  english: [english, charactersEnglish, dialogsEnglish],
+/** Files of each language, which are only read if this language is chosen. */
+const SOURCES: Record<Language, () => unknown[]> = {
+  french: () => [
+    require('../../resources/languages/french.json'),
+    require('../../resources/languages/characters_french.json'),
+    require('../../resources/languages/dialogs_french.json')],
+  english: () => [
+    require('../../resources/languages/english.json'),
+    require('../../resources/languages/characters_english.json'),
+    require('../../resources/languages/dialogs_english.json')],
+  german: () => [
+    require('../../resources/languages/german.json'),
+    require('../../resources/languages/characters_german.json'),
+    require('../../resources/languages/dialogs_german.json')],
+  spanish: () => [
+    require('../../resources/languages/spanish.json'),
+    require('../../resources/languages/characters_spanish.json'),
+    require('../../resources/languages/dialogs_spanish.json')],
+  italian: () => [
+    require('../../resources/languages/italian.json'),
+    require('../../resources/languages/characters_italian.json'),
+    require('../../resources/languages/dialogs_italian.json')],
+  portuguese: () => [
+    require('../../resources/languages/portuguese.json'),
+    require('../../resources/languages/characters_portuguese.json'),
+    require('../../resources/languages/dialogs_portuguese.json')],
 };
 const loadedContents: Partial<Record<Language, Content>> = {};
 
 /** The texts of a language are only prepared the first time that they are needed. */
 export function getContent(language: Language): Content {
   if (loadedContents[language] === undefined) {
-    const [data, characters, dialogs] = SOURCES[language];
+    const [data, characters, dialogs] = SOURCES[language]();
     loadedContents[language] = {
       data: protectPunctuation(data, language) as GameTexts,
       characters: characters as Content['characters'],
@@ -124,16 +179,21 @@ class Text {
     return getContent(this.language).dialogs;
   }
 
-  get isFrench(): boolean {
-    return this.language === 'french';
+  private get format(): Format {
+    return FORMATS[this.language];
   }
 
   get colon(): string {
-    return this.isFrench ? `${NO_BREAK_SPACE}: ` : ': ';
+    return this.format.colon;
   }
 
   get percentUnit(): string {
-    return this.isFrench ? `${NO_BREAK_SPACE}%` : '%';
+    return this.format.percent;
+  }
+
+  /** Text inside a sentence, the nouns always having a capital letter in German. */
+  lower(text: string): string {
+    return this.language === 'german' ? text : text.toLowerCase();
   }
 
   /** Names of the three months of a trimester. */
@@ -149,13 +209,29 @@ class Text {
   }
 
   formatNumber(value: number): string {
-    // Non-breaking space, to keep the number on one line
-    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, this.isFrench ? NO_BREAK_SPACE : ',');
+    const { thousands, minThousands } = this.format;
+    // The space is a non-breaking one, to keep the number on one line
+    return Math.abs(value) < minThousands
+      ? String(value) : String(value).replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
   }
 
   formatDecimal(value: number, decimals = 1): string {
-    const text = String(Number(round(value, decimals).toPrecision(6)));
-    return this.isFrench ? text.replace('.', ',') : text;
+    return this.writeDecimal(Number(round(value, decimals).toPrecision(6)));
+  }
+
+  private writeDecimal(value: number): string {
+    return String(value).replace('.', this.format.decimal);
+  }
+
+  /** Date written in the saves: month/day/year - hour:minutes. */
+  formatDate(date: string | null): string {
+    const parts = date?.match(/^(\d+)\/(\d+)\/(\d+) - (\d+):(\d+)$/);
+    if (!parts) {
+      return '';
+    }
+    const [, month, day, year, hour, minutes] = parts;
+    return this.format.date.replace(/MM|DD|YYYY|hh|mm/g, code =>
+      ({ MM: month, DD: day, YYYY: year, hh: hour, mm: minutes })[code]!);
   }
 
   /** Short amount, such as "9.4 k", rounded down to never display more than the user has. */
@@ -164,8 +240,7 @@ class Text {
       if (Math.abs(money) >= limit) {
         const value = Math.floor((factor * money) / limit) / factor;
         // The decimals are useless for the big numbers
-        const text = String(Math.abs(value) >= 100 ? Math.floor(value) : value);
-        return (this.isFrench ? text.replace('.', ',') : text) + unit;
+        return this.writeDecimal(Math.abs(value) >= 100 ? Math.floor(value) : value) + unit;
       }
     }
     return String(Math.floor(money));
@@ -193,10 +268,11 @@ class Text {
     return (reputation < 0 && text !== '0' ? '-' : '') + text;
   }
 
-  /** Write a number in a text, with the plural of the words followed by "(s)". */
+  /** Write a number in a text, with the plural of "word(s)" and of "(word|words)". */
   replaceNumber(text: string, number: number): string {
-    const isPlural = this.isFrench ? number > 1 : number !== 1;
-    return text.replaceAll('@', String(number)).replaceAll('(s)', isPlural ? 's' : '');
+    const isPlural = this.language === 'french' ? number > 1 : number !== 1;
+    return text.replaceAll('@', String(number)).replaceAll('(s)', isPlural ? 's' : '')
+      .replace(/\(([^()|]*)\|([^()|]*)\)/g, isPlural ? '$2' : '$1');
   }
 }
 

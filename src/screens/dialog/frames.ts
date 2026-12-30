@@ -27,7 +27,7 @@ function getReplacements(game: Game, athleteName: string): Record<string, string
     '[THE_NEW_SPORT]': theName,
     '[THE_NEW_SPORT_CAPITALIZE]': theName[0].toUpperCase() + theName.slice(1),
     '[A_NEW_SPORT]': firstSport.a_name,
-    '[SKILL_NEW_SPORT]': stats[firstStat].toLowerCase(),
+    '[SKILL_NEW_SPORT]': TEXT.lower(stats[firstStat]),
     '[THE_LAST_SPORT]': sports[game.unlockedSports[game.unlockedSports.length - 1]].the_name,
     '[NAME_ATHLETE]': athleteName,
   };
