@@ -242,7 +242,12 @@ export const MAX_GAIN_REPUTATION_INTERVIEW = 30;
 export const RATIO_REPUTATION_FORGOTTEN = 0.01;
 /** Reputation obtained for a victory depending on the category of the sport. */
 export const REPUTATION_FIGHT: Record<SportCategory, number> = { 1: 50, 2: 100, 3: 200 };
-export const REPUTATION_COMPETITION: Record<SportCategory, number> = { 1: 15, 2: 30, 3: 60 };
+/** The most followed competitions are always less famous than the FIGHT. */
+export const REPUTATION_COMPETITION: Record<CompetitionType, Record<SportCategory, number>> = {
+  national: { 1: 10, 2: 20, 3: 40 },
+  continental: { 1: 15, 2: 30, 3: 60 },
+  world: { 1: 25, 2: 50, 3: 100 },
+};
 export const RATIO_REPUTATION_POSITION: Record<number, number> = { 1: 1, 2: 0.7, 3: 0.5 };
 export const REPUTATION_LOST_DEFEAT = 5;
 

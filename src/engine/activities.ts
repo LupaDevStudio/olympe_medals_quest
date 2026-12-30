@@ -359,7 +359,8 @@ export class CompetitionActivity extends Activity {
     game.money += money;
     if (position in RATIO_REPUTATION_POSITION) {
       athlete.addReputation(
-        REPUTATION_COMPETITION[this.sportCategory] * RATIO_REPUTATION_POSITION[position]);
+        REPUTATION_COMPETITION[this.type][this.sportCategory] *
+          RATIO_REPUTATION_POSITION[position]);
       game.increaseCounter('podiums');
     } else {
       athlete.addReputation(-REPUTATION_LOST_DEFEAT);

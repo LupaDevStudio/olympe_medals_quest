@@ -99,7 +99,8 @@ export function getCompetitionText(game: Game, activityId: string, athlete: Athl
   }
   if (game.unlockedModes.includes('reputation')) {
     lines.push(texts.reputation
-      .replace('@', TEXT.formatFollowers(REPUTATION_COMPETITION[activity.sportCategory]))
+      .replace('@', TEXT.formatFollowers(
+        REPUTATION_COMPETITION[activity.type][activity.sportCategory]))
       .replace('€', TEXT.formatFollowers(REPUTATION_LOST_DEFEAT)));
   }
   return lines.join('\n');
