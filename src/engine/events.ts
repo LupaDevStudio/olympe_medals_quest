@@ -75,6 +75,8 @@ const CONDITIONS: Record<string, Condition> = {
   without_cheating: game => !game.hasCheated,
   without_bankruptcy: (game, value) => !game.hasBeenBankrupt === value,
   before_ending: (game, value) => (game.ending === '') === value,
+  ending: (game, value) => game.ending === value,
+  not_ending: (game, value) => game.ending !== value,
   performed_activities: (game, value) => value.some((id: string) => id in game.firstPerformers),
   // Only just after a FIGHT with at least one athlete of the team
   fight_without_medal: (game, value) => (
@@ -315,6 +317,7 @@ const EFFECTS: Record<string, Effect> = {
     // The last FIGHT has just been finished
     game.endingEdition = game.currentEdition;
     game.pendingTutorials.push('endless');
+    game.replaceShadyActivities();
   },
 };
 

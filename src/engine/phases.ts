@@ -2,7 +2,9 @@
 import { updateAchievements } from './achievements';
 import type { Athlete } from './athlete';
 import { chooseDilemma } from './dilemmas';
-import { applyDialog, raiseSalaries, updateNotifications } from './events';
+import {
+  addImmediateNotifications, applyDialog, getEvent, raiseSalaries, updateNotifications,
+} from './events';
 import type { Game, MainAction } from './game';
 import { generateAthlete } from './generation';
 import { updateContracts, updateObjectives, updatePodiumGoals } from './goals';
@@ -61,6 +63,10 @@ export function launchNewPhase(game: Game, isFight = false): MainAction {
 /** Finish a dialog: the story begins after the introduction. */
 export function finishDialog(game: Game, dialogId: string): void {
   applyDialog(game, dialogId);
+  if (getEvent(dialogId).effects?.ending !== undefined) {
+    // Narcisse may have something to say about his room
+    addImmediateNotifications(game);
+  }
   if (dialogId === 'introduction') {
     launchNewPhase(game);
     updateAchievements(game);

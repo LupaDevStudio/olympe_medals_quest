@@ -648,6 +648,36 @@
             },
             "effects": {}
         },
+        "ariane_secret_room_after_ending": {
+            "immediate": true,
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "ending": "ariane",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "not_seen_dialog": "ariane_secret_room_built"
+            },
+            "effects": {}
+        },
+        "narcisse_honest_secret_room": {
+            "immediate": true,
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "ending": "ariane",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "seen_dialog": "ariane_secret_room_built"
+            },
+            "effects": {}
+        },
         "narcisse_first_bribe": {
             "year": 14,
             "trimester": 1,
@@ -802,6 +832,7 @@
             "trimester": 1,
             "order": 2,
             "conditions": {
+                "not_ending": "ariane",
                 "max_room_level": [
                     "secret_affairs_room",
                     0

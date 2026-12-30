@@ -1,7 +1,12 @@
 /** Dialogs of the story, depending on the progress of the user. */
-import { EVENTS, SPORTS_IDS } from '../src/engine/data';
-import { updateNotifications } from '../src/engine/events';
 import { getAchievementsProgress } from '../src/engine/achievements';
+import { ACTIVITIES } from '../src/engine/activities';
+import { DILEMMAS, EVENTS, SPORTS_IDS } from '../src/engine/data';
+import { isDilemmaPossible } from '../src/engine/dilemmas';
+import { addImmediateNotifications, updateNotifications } from '../src/engine/events';
+import { Game } from '../src/engine/game';
+import { generateAthlete } from '../src/engine/generation';
+import { finishDialog } from '../src/engine/phases';
 import { createGame } from './helpers/interface';
 
 test.each([[99, false], [100, true]])('with %i medals, the pavilion is too small: %s', (number, isFull) => {
@@ -35,4 +40,96 @@ test('nothing else is planned when the team buys its ferry', () => {
   const others = Object.entries(EVENTS.story).filter(([id, event]) =>
     id !== 'olympe_ferry' && event.year === year && (event.trimester ?? 1) === trimester);
   expect(others).toEqual([]);
+});
+
+const SHADY_ACTIVITIES = ['secret_bribe', 'secret_files', 'secret_pizzas'];
+const HONEST_IDS = ['secret_letter', 'secret_praise', 'secret_feast'];
+
+/** Game whose story is ready for the ending of Ariane. */
+function createHonestGame(): Game {
+  return createGame({
+    year: 24, trimester: 4, money: 1e6, last_time_played: 'x',
+    unlocked_characters: ['simon', 'narcisse', 'ariane', 'midas'],
+    seen_dialogs: Object.keys(EVENTS.story).filter(id => ![
+      'ariane_secret_room_built', 'ariane_secret_room', 'ariane_secret_room_after_ending',
+      'narcisse_honest_secret_room', 'narcisse_first_bribe'].includes(id)),
+    dialogs_dates: { narcisse_lobbying: 50 },
+    sports_complex: { current_level: 3 },
+  });
+}
+
+test('the room of Narcisse built after the ending of Ariane is honest', () => {
+  const game = createHonestGame();
+  finishDialog(game, 'ariane_ending');
+  expect(game.notificationsList).toEqual([]);
+  // Nobody asks for a shady room anymore
+  updateNotifications(game);
+  expect(game.notificationsList).not.toContain('ariane_secret_room');
+
+  game.buyRoom('secret_affairs_room');
+  expect(addImmediateNotifications(game)).toEqual(['ariane_secret_room_after_ending']);
+  finishDialog(game, 'ariane_secret_room_after_ending');
+  game.buyRoom('secret_affairs_room');
+  game.buyRoom('secret_affairs_room');
+  expect(addImmediateNotifications(game)).toEqual([]);
+  expect(game.unlockedActivities).toEqual(expect.arrayContaining(HONEST_IDS));
+  expect(game.unlockedActivities.filter(id => SHADY_ACTIVITIES.includes(id))).toEqual([]);
+
+  // These activities are useful, and they are not a way to cheat
+  for (const id of HONEST_IDS) {
+    ACTIVITIES[id].apply(game.team[0], game);
+  }
+  expect(game.rivalsMalus).toBeCloseTo(0.11);
+  expect(game.hasCheated).toBe(false);
+});
+
+test('the unused room of Narcisse becomes honest after the ending of Ariane', () => {
+  const game = createHonestGame();
+  game.buyRoom('secret_affairs_room');
+  expect(addImmediateNotifications(game)).toEqual(['ariane_secret_room_built']);
+  finishDialog(game, 'ariane_secret_room_built');
+  game.buyRoom('secret_affairs_room');
+  game.team[0].currentPlanning = ['secret_bribe', 'secret_files', 'secret_bribe'];
+  game.planningTemplates = [['secret_files', 'secret_bribe', 'secret_bribe']];
+
+  finishDialog(game, 'ariane_ending');
+  expect(game.notificationsList).toEqual(['narcisse_honest_secret_room']);
+  const check = ({ unlockedActivities, team, planningTemplates }: Game) => {
+    expect(unlockedActivities.filter(id => id.startsWith('secret_')))
+      .toEqual(['secret_letter', 'secret_praise']);
+    expect(team[0].currentPlanning).toEqual(['secret_letter', 'secret_praise', 'secret_letter']);
+    expect(planningTemplates).toEqual([['secret_praise', 'secret_letter', 'secret_letter']]);
+  };
+  check(game);
+  // The activities do not come back when the game is loaded
+  check(new Game(JSON.parse(JSON.stringify(game.export()))));
+  finishDialog(game, 'narcisse_honest_secret_room');
+  updateNotifications(game);
+  expect(game.notificationsList).not.toContain('ariane_secret_room_after_ending');
+});
+
+test('the room of Narcisse remains shady after the ending of Olympe', () => {
+  const game = createHonestGame();
+  finishDialog(game, 'olympe_ending');
+  game.buyRoom('secret_affairs_room');
+  expect(addImmediateNotifications(game)).toEqual([]);
+  expect(game.unlockedActivities).toContain('secret_bribe');
+});
+
+test('Narcisse does not suggest anything dishonest after the ending of Ariane', () => {
+  const game = createHonestGame();
+  const arePossible = () => ['narcisse_photo', 'narcisse_spy'].map(id => isDilemmaPossible(game, id));
+  game.year = 23;
+  while (game.team.length < 3) {
+    game.team.push(generateAthlete(game));
+  }
+  expect(arePossible()).toEqual([true, true]);
+  game.ending = 'ariane';
+  expect(arePossible()).toEqual([false, false]);
+  // The other effects of the decisions are never a way to cheat
+  for (const [id, { choices }] of Object.entries(DILEMMAS)) {
+    if (JSON.stringify(choices).includes('cheating')) {
+      expect(isDilemmaPossible(game, id)).toBe(false);
+    }
+  }
 });

@@ -15,6 +15,7 @@ import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { Touchable } from '../components/Touchable';
+import { ROOM_SECRETS } from '../engine/constants';
 import type { Game } from '../engine/game';
 import { beginSponsors } from '../engine/goals';
 import { getGenericActivityText } from '../engine/labels';
@@ -30,11 +31,15 @@ const BUTTON_WIDTH = 0.3;
 
 /* Information */
 
-function openRoomInformation(roomId: string): void {
+function openRoomInformation(game: Game, roomId: string): void {
   const { sports_complex: texts, rooms } = TEXT.data;
   openMessage(roomId === SPORTS_COMPLEX_ID
     ? { title: texts.sports_complex, text: texts.expansion_description }
-    : { title: rooms[roomId].name, text: rooms[roomId].description });
+    : {
+      title: rooms[roomId].name,
+      text: roomId === ROOM_SECRETS && game.hasHonestActivities()
+        ? texts.honest_secret_room : rooms[roomId].description,
+    });
 }
 
 function openActivityInformation(id: string): void {
@@ -43,6 +48,7 @@ function openActivityInformation(id: string): void {
 }
 
 function Details({ title, details }: { title: string; details: RoomDetail[] }) {
+  const game = useGame();
   const unit = useUnit();
   return (
     <View style={{ gap: 10 * unit }}>
@@ -51,7 +57,7 @@ function Details({ title, details }: { title: string; details: RoomDetail[] }) {
         <InformationRow
           key={text} text={`  - ${text}`}
           onPress={() => roomId !== undefined
-            ? openRoomInformation(roomId) : openActivityInformation(activityId!)}
+            ? openRoomInformation(game, roomId) : openActivityInformation(activityId!)}
         />
       ) : <Label key={text} size={FONT_SIZES.small}>{`  - ${text}`}</Label>)}
     </View>
@@ -148,7 +154,7 @@ function UnfoldedCard({ card, width, onFold, onBought }: CardProps) {
       <View style={{ flexDirection: 'row', height: height + 2 * margin, padding: margin, gap: margin }}>
         <View style={{ gap: margin }}>
           <Touchable
-            onPress={() => openRoomInformation(id)}
+            onPress={() => openRoomInformation(game, id)}
             label={TEXT.data.accessibility.information.replace('@', title)}
             style={{
               borderRadius: 3 * unit, borderWidth: LINES.thin * unit, borderColor: COLORS.white,

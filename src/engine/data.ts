@@ -24,6 +24,7 @@ export type ActivityData = {
   level_job?: number;
   research_progress?: number;
   rivals_malus?: number;
+  is_honest?: boolean;
 };
 export const ACTIVITIES_DATA = activities as unknown as Record<string, ActivityData>;
 
@@ -73,9 +74,16 @@ export const NAMES: Record<string, string[]> = {
 type RoomLevel = {
   price: number;
   unlocked_activities?: string[];
+  /** Activities replacing the previous ones, in the same order, after the ending of Ariane. */
+  honest_activities?: string[];
   effects?: [string, number][];
 };
 export const ROOMS = rooms as unknown as Record<string, Record<string, RoomLevel>>;
+/** Honest version of each shady activity. */
+export const HONEST_ACTIVITIES: Record<string, string> = Object.fromEntries(
+  Object.values(ROOMS).flatMap(levels => Object.values(levels)).flatMap(
+    ({ unlocked_activities: activitiesIds = [], honest_activities: honestIds = [] }) =>
+      honestIds.map((id, index) => [activitiesIds[index], id])));
 
 type ComplexLevel = {
   price: number;

@@ -4437,6 +4437,250 @@
             "background": "secret_affairs_room"
         }
     ],
+    "ariane_secret_room_after_ending": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "At last! No windows, a single lamp, and a swivel chair. Phil, all those years in a broom closet were not in vain.",
+            "background": "secret_affairs_room",
+            "music": "intrigue",
+            "enters": true
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "Phil? Simon told me I would find you... Oh.",
+            "background": "secret_affairs_room",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Ariane! It's not what you think!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "A secret room, with Narcisse in it. Now? But... we've already won! Honestly!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Mind you, I'm not angry. I know you, Phil. If there is an explanation, it must be a kind one, and a slightly embarrassing one.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "It's both.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Narcisse has earned his room. Not what he wanted to do in it. So I've thought about other activities. I made a list.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "A list? We already had a list!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "It's the same one. I only took the crimes out.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "We're keeping the little note for the committee. But we write it by hand, and it explains why our sport deserves its place.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "An envelope... with a letter in it?!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "As for the files on our rivals, we send them to the rivals. With nothing but compliments. Midas will read his ten times a day, he won't have any time left to train.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Disarming Midas with his own vanity... That's vile. Go on.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "And the seafood pizzas will be fresh.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "Fresh?! And where's the catch?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "There isn't one. But I dare anyone to jump very high after the fourth.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "Letters, compliments and a dinner! Narcisse, your secret services have become the best-mannered people at the FIGHT!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Not a word of this leaves this room!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "At last, a secret I'll be happy to keep.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Narcisse swivelled his chair around to sulk. Even from behind, I could see him choosing a stamp.)",
+            "background": "secret_affairs_room"
+        }
+    ],
+    "narcisse_honest_secret_room": [
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Phil. Sit down. No, not there, that's my chair.",
+            "background": "secret_affairs_room",
+            "music": "intrigue",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "You built me a secret room, and we won the gold without it. It's extremely hurtful.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "About that, Narcisse. I've been thinking. I'll never use it the way you had planned, so I've been looking for other activities.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "A pottery workshop, I suppose.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "That was my first idea.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "The second one is better: I keep your three projects, and I only take the crimes out.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "But, Phil... There will be nothing left!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "There will be the envelope. With a letter in it, written by hand, to convince the committee.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "An envelope, with a letter in it... In my whole career, I had never seen that one.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "As for the files, we send them to our rivals. With nothing but compliments. Midas will read his ten times a day, he won't have any time left to train.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Disarming Midas with his own vanity... That's vile. I love it.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "And the seafood pizzas will be fresh. And very, very filling.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "surprised",
+            "text": "I was walking past the \"Closet. Nothing to see.\", and I heard the word \"pizzas\". Phil?",
+            "background": "secret_affairs_room",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "They're fresh, Ariane! They're fresh!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "May I see that list? Letters, compliments, a dinner... The day I discovered this room, I told you that what it would become was entirely up to you.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "delighted",
+            "text": "I hadn't imagined it would smell of basil!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "angry",
+            "text": "Not a word of this leaves this room! I have a reputation to maintain!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Don't worry, Narcisse. Nobody would believe me.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(This time, she smiled at me. And as soon as she was gone, Narcisse spun his chair around. Two full turns.)",
+            "background": "secret_affairs_room"
+        }
+    ],
     "narcisse_first_bribe": [
         {
             "character": "narcisse",

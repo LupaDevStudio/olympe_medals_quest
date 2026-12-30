@@ -147,6 +147,7 @@
         "choose_sport": "Choose a sport"
     },
     "sports_complex": {
+        "honest_secret_room": "Narcisse's secret room, reviewed by Phil: lovely letters, compliments and fresh pizzas. No scandal possible.",
         "sports_category": "Category [CATEGORY] sports",
         "title": "Facilities",
         "sports_complex": "Sports complex",
@@ -936,6 +937,18 @@
         "secret_pizzas": {
             "name": "Pizza Delivery",
             "description": "Slightly expired seafood pizzas, offered to the athletes of the other countries. They will be in much worse shape at the next FIGHT.\n\nBut if the press finds out, the athlete's reputation will take a hit..."
+        },
+        "secret_letter": {
+            "name": "Love Letter",
+            "description": "A little note, but written by hand: a lovely letter explaining to the FIGHT steering committee why the sport in negotiation deserves its place.\n\nNo risk of scandal. Ariane even corrected the spelling."
+        },
+        "secret_praise": {
+            "name": "Flattering Files",
+            "description": "A complete file on each rival team, full of sincere compliments, and sent to the people concerned. Busy reading it again, they will train less before the next FIGHT.\n\nNo risk of scandal."
+        },
+        "secret_feast": {
+            "name": "Fresh Pizzas",
+            "description": "Delicious seafood pizzas, offered to the athletes of the other countries. They will have so many helpings that they will be a little heavy at the next FIGHT.\n\nNo risk of scandal, and everyone asks for the recipe."
         }
     },
     "activity_categories": {

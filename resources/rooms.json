@@ -173,17 +173,26 @@
             "unlocked_activities": [
                 "secret_bribe"
             ],
+            "honest_activities": [
+                "secret_letter"
+            ],
             "price": 15000
         },
         "2": {
             "unlocked_activities": [
                 "secret_files"
             ],
+            "honest_activities": [
+                "secret_praise"
+            ],
             "price": 60000
         },
         "3": {
             "unlocked_activities": [
                 "secret_pizzas"
+            ],
+            "honest_activities": [
+                "secret_feast"
             ],
             "price": 120000
         }

@@ -28,7 +28,7 @@
     },
     "narcisse_photo": {
         "character": "narcisse", "athlete": "best",
-        "conditions": {"seen_dialog": "ariane_reputation", "unlocked_characters": ["narcisse", "ariane"], "min_number_athletes": 2},
+        "conditions": {"not_ending": "ariane", "seen_dialog": "ariane_reputation", "unlocked_characters": ["narcisse", "ariane"], "min_number_athletes": 2},
         "choices": [
             {"probability": 0.6, "effects": {"money": 20000}, "failure": {"money": 20000, "athlete_reputation": -60}},
             {"effects": {"athlete_reputation": 25, "athlete_fatigue": 0.1}},
@@ -90,7 +90,7 @@
     },
     "narcisse_spy": {
         "character": "narcisse",
-        "conditions": {"seen_dialog": "narcisse_lobbying", "unlocked_characters": ["narcisse", "ariane"], "max_trimesters_before_fight": 6},
+        "conditions": {"not_ending": "ariane", "seen_dialog": "narcisse_lobbying", "unlocked_characters": ["narcisse", "ariane"], "max_trimesters_before_fight": 6},
         "choices": [
             {"effects": {"money": -15000, "rivals_malus": 0.03, "cheating": true}},
             {"probability": 0.5, "effects": {"money": 10000, "rivals_malus": 0.02, "cheating": true}, "failure": {"reputation": -50, "cheating": true}},

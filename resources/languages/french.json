@@ -147,6 +147,7 @@
         "choose_sport": "Choisir un sport"
     },
     "sports_complex": {
+        "honest_secret_room": "La pièce secrète de Narcisse, revue par Phil : de jolies lettres, des compliments et des pizzas fraîches. Aucun scandale possible.",
         "sports_category": "Sports de catégorie [CATEGORY]",
         "title": "Gestion des locaux",
         "sports_complex": "Complexe sportif",
@@ -936,6 +937,18 @@
         "secret_pizzas": {
             "name": "Livraison de pizzas",
             "description": "Des pizzas aux fruits de mer légèrement périmées, offertes aux athlètes des autres pays. Ils seront bien moins en forme au prochain FIGHT.\n\nMais si la presse l'apprend, la réputation de l'athlète en prendra un coup..."
+        },
+        "secret_letter": {
+            "name": "Billet doux",
+            "description": "Un petit billet, mais écrit à la main : une jolie lettre qui explique au comité de direction du FIGHT pourquoi le sport en négociation mérite sa place.\n\nAucun risque de scandale. Ariane a même corrigé les fautes."
+        },
+        "secret_praise": {
+            "name": "Dossiers élogieux",
+            "description": "Un dossier complet sur chaque équipe rivale, rempli de compliments sincères, et envoyé aux intéressés. Occupés à le relire, ils s'entraîneront moins avant le prochain FIGHT.\n\nAucun risque de scandale."
+        },
+        "secret_feast": {
+            "name": "Pizzas fraîches",
+            "description": "De délicieuses pizzas aux fruits de mer, offertes aux athlètes des autres pays. Ils se resserviront tant de fois qu'ils seront un peu lourds au prochain FIGHT.\n\nAucun risque de scandale, et tout le monde demande la recette."
         }
     },
     "activity_categories": {

@@ -12,7 +12,9 @@ import {
   TIME_TITLE_FORGOTTEN, TITLE_PER_VICTORY, TRIMESTER_COMPETITIONS, YEARS_BETWEEN_EDITIONS,
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
 } from './constants';
-import { ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS } from './data';
+import {
+  HONEST_ACTIVITIES, ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS,
+} from './data';
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
 } from './math';
@@ -614,6 +616,31 @@ export class Game {
       }
     }
     removeFrom(this.unlockedActivities, 'reeducation');
+    this.replaceShadyActivities();
+  }
+
+  /** Phil has found honest activities for the room of Narcisse, after the ending of Ariane. */
+  hasHonestActivities(): boolean {
+    return this.ending === 'ariane';
+  }
+
+  /** Activities unlocked by a level of a room, depending on the ending. */
+  getRoomActivities(roomId: string, level: number): string[] {
+    const { unlocked_activities: ids = [], honest_activities: honestIds } = ROOMS[roomId][level];
+    return this.hasHonestActivities() && honestIds !== undefined ? honestIds : ids;
+  }
+
+  replaceShadyActivities(): void {
+    if (!this.hasHonestActivities()) {
+      return;
+    }
+    const replace = (ids: string[]) => ids.map(id => HONEST_ACTIVITIES[id] ?? id);
+    this.unlockedActivities = [...new Set(replace(this.unlockedActivities))];
+    this.planningTemplates = this.planningTemplates.map(replace);
+    for (const athlete of this.team) {
+      athlete.currentPlanning = replace(athlete.currentPlanning);
+      athlete.previousPlanning = replace(athlete.previousPlanning);
+    }
   }
 
   /** Buy the next level of a room or of the sports complex. */
@@ -624,7 +651,7 @@ export class Game {
     } else {
       const room = this.sportsComplex.buyRoom(roomId);
       this.money -= room.price;
-      addOnce(this.unlockedActivities, room.unlockedActivities);
+      addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
     }
     this.updateAthletesBonus();
   }

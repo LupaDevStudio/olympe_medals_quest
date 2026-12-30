@@ -269,22 +269,27 @@ export class TribuneActivity extends Activity {
   }
 }
 
-/** Shady activity organised by Narcisse. */
+/** Activity organised by Narcisse, shady until Phil finds honest ones. */
 export class SecretActivity extends Activity {
   readonly researchProgress: number;
   readonly rivalsMalus: number;
+  readonly isHonest: boolean;
 
   constructor(id: string, data: ActivityData) {
     super(id, data, 'secrets');
     this.researchProgress = data.research_progress ?? 0;
     this.rivalsMalus = data.rivals_malus ?? 0;
+    this.isHonest = data.is_honest ?? false;
   }
 
   apply(athlete: Athlete, game: Game): void {
     super.apply(athlete, game);
-    game.hasCheated = true;
     game.progressInResearch(this.researchProgress);
     game.rivalsMalus = Math.min(game.rivalsMalus + this.rivalsMalus, MAX_RIVALS_MALUS);
+    if (this.isHonest) {
+      return;
+    }
+    game.hasCheated = true;
 
     // The press may discover what happened
     if (random() < PROBABILITY_SCANDAL) {
