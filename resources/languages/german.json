@@ -358,13 +358,18 @@
             "world": "Welt"
         },
         "reputation": "Follower: +@ bei Sieg, -€ ohne Podestplatz",
-        "chances": "Podest: [PODIUM] %  -  Sieg: [VICTORY] %",
         "favourite": "Zu schlagen: [NAME] ([COUNTRY])",
         "title": "Titelverteidigung: Rivalen um @ % stärker",
         "skip": "Alle überspringen",
         "victory": "Sieg! +€ ¤",
         "podium": "@ Platz! +€ ¤",
-        "place": "@ Platz, keine Belohnung"
+        "place": "@ Platz, keine Belohnung",
+        "forecasts": {
+            "gold": "Gold wahrscheinlich",
+            "podium": "Podest wahrscheinlich",
+            "possible": "Podest möglich",
+            "hard": "Podest schwierig"
+        }
     },
     "potential": {
         "name": "Körperliches Potenzial: [POTENTIAL] %",
@@ -384,7 +389,6 @@
         "prestige": "Deine letzten Medaillen locken bessere Rivalen an: +@ % Niveau.",
         "rivals_level": "Niveau der Rivalen",
         "our_chances": "Deine geschätzten Chancen",
-        "chance": "[NAME]: Medaille [MEDAL] %, Gold [GOLD] %",
         "scout_title": "Rivalen studieren",
         "scout_text": "Für @ ¤ studiert Narziss die Rivalen und schätzt die Chancen deiner Athleten in dieser Sportart ein.\n\nMöchtest du fortfahren?",
         "edition": "@. Ausgabe",

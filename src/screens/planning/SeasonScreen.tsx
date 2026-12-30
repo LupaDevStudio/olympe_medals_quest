@@ -8,6 +8,7 @@ import { getShortTitle, usePortraitPart } from '../../components/AthleteSummary'
 import { FIGHT_BACKGROUND } from '../../components/Background';
 import { Button } from '../../components/Button';
 import { Card, StackCard } from '../../components/Card';
+import { ForecastLabel } from '../../components/ForecastLabel';
 import { Label } from '../../components/Label';
 import { FatigueBar } from '../../components/Progress';
 import { Row } from '../../components/Row';
@@ -81,12 +82,9 @@ function CompetitionRow({ athlete, activity, width }: RowProps) {
   };
   return (
     <Row>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, gap: 4 * unit }}>
         <Label font="title">{competitions.types[activity.type]}</Label>
-        <Label size={FONT_SIZES.small} color={COLORS.grayText}>
-          {competitions.chances.replace('[PODIUM]', formatChance(podium))
-            .replace('[VICTORY]', formatChance(victory)).replace(/\s+-\s+/, '\n')}
-        </Label>
+        <ForecastLabel podium={podium} gold={victory} />
       </View>
       {isRegistered ? (
         <Button

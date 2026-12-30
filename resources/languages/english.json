@@ -358,13 +358,18 @@
             "world": "World"
         },
         "reputation": "Followers: +@ if victory, -€ off the podium",
-        "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",
         "skip": "Skip all",
         "victory": "Victory! +€ ¤",
         "podium": "@ place! +€ ¤",
-        "place": "@ place, no reward"
+        "place": "@ place, no reward",
+        "forecasts": {
+            "gold": "Gold likely",
+            "podium": "Podium likely",
+            "possible": "Podium possible",
+            "hard": "Podium unlikely"
+        }
     },
     "potential": {
         "name": "Physical potential: [POTENTIAL]%",
@@ -384,7 +389,6 @@
         "prestige": "Your latest medals attract better rivals: +@% in level.",
         "rivals_level": "Level of the rivals",
         "our_chances": "Your estimated chances",
-        "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
         "scout_title": "Study the rivals",
         "scout_text": "For @ ¤, Narcisse studies the rivals and estimates the chances of your athletes in this sport.\n\nWould you like to continue?",
         "edition": "Edition @",

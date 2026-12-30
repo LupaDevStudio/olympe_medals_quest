@@ -358,13 +358,18 @@
             "world": "Mundial"
         },
         "reputation": "Seguidores: +@ com vitória, -€ fora do pódio",
-        "chances": "Pódio: [PODIUM]%  -  Vitória: [VICTORY]%",
         "favourite": "A vencer: [NAME] ([COUNTRY])",
         "title": "Título a defender: rivais @% mais fortes",
         "skip": "Pular tudo",
         "victory": "Vitória! +€ ¤",
         "podium": "@ lugar! +€ ¤",
-        "place": "@ lugar, sem prêmio"
+        "place": "@ lugar, sem prêmio",
+        "forecasts": {
+            "gold": "Ouro provável",
+            "podium": "Pódio provável",
+            "possible": "Pódio possível",
+            "hard": "Pódio difícil"
+        }
     },
     "potential": {
         "name": "Potencial físico: [POTENTIAL]%",
@@ -384,7 +389,6 @@
         "prestige": "Suas últimas medalhas atraem rivais melhores: +@% de nível.",
         "rivals_level": "Nível dos rivais",
         "our_chances": "Suas chances estimadas",
-        "chance": "[NAME]: medalha [MEDAL]%, ouro [GOLD]%",
         "scout_title": "Estudar os rivais",
         "scout_text": "Por @ ¤, Narciso estuda os rivais e estima as chances dos seus atletas neste esporte.\n\nQuer continuar?",
         "edition": "@ª edição",

@@ -5,6 +5,7 @@ import { SESSION, useGame } from '../../app/session';
 import { AthletePortrait, Flag } from '../../components/AthletePortrait';
 import { Button } from '../../components/Button';
 import { StackCard } from '../../components/Card';
+import { ForecastLabel } from '../../components/ForecastLabel';
 import { Label } from '../../components/Label';
 import { Medal } from '../../components/Medal';
 import { Row } from '../../components/Row';
@@ -64,6 +65,8 @@ export function RivalsCard({ sportId, width }: { sportId: string; width: number 
     ({ id }) => getChampionMedals(game, sportId, id).length > 0);
   const prestige = game.getPrestigeFactor(sportId);
   const isScouted = game.scoutedSports.includes(sportId);
+  const scoutedAthletes = game.team.filter(
+    athlete => sportId in athlete.sports && !athlete.isHurt);
   const canAskScouting = !isScouted && isScoutingUnlocked(game);
   const price = PRICE_SCOUTING[category];
   const button = {
@@ -86,16 +89,20 @@ export function RivalsCard({ sportId, width }: { sportId: string; width: number 
           {texts.prestige.replace('@', formatChance(prestige - 1))}
         </Label>
       )}
-      {isScouted && game.team.filter(athlete => sportId in athlete.sports && !athlete.isHurt)
-        .map(athlete => {
-          const { medal, gold } = getProbabilities(sportId, athlete);
-          return (
-            <Label key={athlete.id} size={FONT_SIZES.small} color={COLORS.gold}>
-              {texts.chance.replace('[NAME]', athlete.fullName)
-                .replace('[MEDAL]', formatChance(medal)).replace('[GOLD]', formatChance(gold))}
+      {isScouted && scoutedAthletes.length > 0 && (
+        <Label font="title" size={FONT_SIZES.button}>{texts.our_chances}</Label>
+      )}
+      {isScouted && scoutedAthletes.map(athlete => {
+        const { medal, gold } = getProbabilities(sportId, athlete);
+        return (
+          <Row key={athlete.id}>
+            <Label size={FONT_SIZES.small} lines={1} style={{ flex: 1 }}>
+              {athlete.fullName}
             </Label>
-          );
-        })}
+            <ForecastLabel podium={medal} gold={gold} />
+          </Row>
+        );
+      })}
       <Row>
         <Button
           label={texts.auto} {...button}

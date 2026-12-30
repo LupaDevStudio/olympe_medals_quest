@@ -358,13 +358,18 @@
             "world": "Mondiale"
         },
         "reputation": "Followers : +@ si victoire, -€ hors du podium",
-        "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
         "favourite": "À battre : [NAME] ([COUNTRY])",
         "title": "Titre à défendre : rivaux plus forts de @ %",
         "skip": "Tout passer",
         "victory": "Victoire ! +€ ¤",
         "podium": "@ place ! +€ ¤",
-        "place": "@ place, sans récompense"
+        "place": "@ place, sans récompense",
+        "forecasts": {
+            "gold": "Or probable",
+            "podium": "Podium probable",
+            "possible": "Podium possible",
+            "hard": "Podium difficile"
+        }
     },
     "potential": {
         "name": "Potentiel physique : [POTENTIAL] %",
@@ -384,7 +389,6 @@
         "prestige": "Vos dernières médailles attirent de meilleurs rivaux : +@ % de niveau.",
         "rivals_level": "Niveau des rivaux",
         "our_chances": "Vos chances estimées",
-        "chance": "[NAME] : médaille [MEDAL] %, or [GOLD] %",
         "scout_title": "Étudier les rivaux",
         "scout_text": "Pour @ ¤, Narcisse étudie les rivaux et estime les chances de vos athlètes dans ce sport.\n\nVoulez-vous continuer ?",
         "edition": "@e édition",
