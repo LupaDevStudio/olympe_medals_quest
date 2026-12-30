@@ -18,7 +18,7 @@ import {
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
 } from './math';
-import { getDefaultPlanning, getNextPlanning } from './plannings';
+import { getDefaultPlanning, getNextPlanning, updateTreatment } from './plannings';
 import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
@@ -903,6 +903,7 @@ export class Game {
     const name = chooseWeighted(names, names.map(id => 1 / issues[id][1]));
     const time = timeAbsent ?? randomInteger(...issues[name]);
     athlete.makeUnavailable(name, time);
+    updateTreatment(this, athlete);
     // The injuries reduce the skills, contrary to the illnesses. The points of the next trimesters
     // are lost later, only if the athlete is not healed
     if (type === 'injury') {
@@ -960,6 +961,8 @@ export class Game {
         competitions.add(activityId);
       }
     }
+    // The money left depends on the plannings of the other athletes
+    this.team.forEach(athlete => updateTreatment(this, athlete));
   }
 
   /** Points won by the first athlete in each skill during the last trimester. */

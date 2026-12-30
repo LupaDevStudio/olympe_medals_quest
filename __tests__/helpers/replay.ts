@@ -11,6 +11,7 @@ import { Game } from '../../src/engine/game';
 import { addFirstAthlete } from '../../src/engine/generation';
 import { beginSponsors, claimRewards, signContract } from '../../src/engine/goals';
 import { finishDialog, launchNewPhase, unlockOfficialSport } from '../../src/engine/phases';
+import * as plannings from '../../src/engine/plannings';
 import { createSeededSource, setRandomSource } from '../../src/engine/random';
 import { startResearch } from '../../src/engine/sportsMenu';
 import { USER_DATA } from '../../src/engine/userData';
@@ -68,6 +69,8 @@ const NEW_SCENES = ['olympe_ferry'];
 /** Get the state of the game after each step. */
 export function replay({ seed, difficulty, heritage, steps }: Reference): object[] {
   NEW_SCENES.forEach(id => { delete EVENTS.story[id]; });
+  // The treatments were chosen by the user when this game was played
+  const updateTreatment = jest.spyOn(plannings, 'updateTreatment').mockImplementation(() => {});
   setRandomSource(createSeededSource(seed));
   USER_DATA.load({});
   let game = new Game({
@@ -80,5 +83,6 @@ export function replay({ seed, difficulty, heritage, steps }: Reference): object
     return JSON.parse(JSON.stringify(game.export()));
   });
   setRandomSource();
+  updateTreatment.mockRestore();
   return states;
 }

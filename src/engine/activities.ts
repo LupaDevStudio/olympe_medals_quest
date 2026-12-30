@@ -142,6 +142,10 @@ export class Activity {
   }
 }
 
+/** Time of absence left at the end of the trimester, some trimesters being healed. */
+export const getTimeAbsentLeft = (athlete: Athlete, trimestersHealed: number): number =>
+  Math.max(0, athlete.health.time_absent - trimestersHealed - 1);
+
 /** Compute the state of an athlete after the first activities of the planning. */
 export function computeState(athlete: Athlete, numberActivities: number): AthleteState {
   const getPoints = (skills: Record<string, Skill>) =>

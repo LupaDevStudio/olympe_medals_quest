@@ -1,7 +1,7 @@
 /** Texts describing the athletes, the activities and the report of the trimester. */
 import {
   ACTIVITIES, Activity, LearnSportActivity, SecretActivity, StatsActivity,
-  TribuneActivity, computeState,
+  TribuneActivity, computeState, getTimeAbsentLeft,
 } from './activities';
 import type { Athlete } from './athlete';
 import { REWARD_FIGHT } from './constants';
@@ -234,8 +234,7 @@ function getInjuryEffectText(
 /** Describe a treatment, and the absence which is left after it. */
 function getHealingTexts(athlete: Athlete, activity: Activity): string[] {
   const { schedule, general } = TEXT.data;
-  // One trimester goes by during the treatment
-  const timeLeft = Math.max(0, athlete.health.time_absent - activity.trimestersHealed - 1);
+  const timeLeft = getTimeAbsentLeft(athlete, activity.trimestersHealed);
   const isCured = activity.trimestersHealed === Infinity;
   return [
     isCured ? schedule[`cured_${activity.healedHealthType!}`] : schedule.healing,

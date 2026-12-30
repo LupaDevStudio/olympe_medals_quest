@@ -1,7 +1,7 @@
 /** Choice of the most suitable activity for an athlete, selected first in the popup. */
 import {
   ACTIVITIES, Activity, CompetitionActivity, computeState, InterviewActivity, JobActivity,
-  LearnSportActivity, SecretActivity, SponsorActivity, SportsActivity, StatsActivity,
+  getTimeAbsentLeft, LearnSportActivity, SecretActivity, SponsorActivity, SportsActivity, StatsActivity,
   TribuneActivity,
 } from './activities';
 import type { Athlete } from './athlete';
@@ -59,13 +59,26 @@ function suggestTraining(
   return [...levels].reverse().find(isUseful) ?? levels.at(-1) ?? best;
 }
 
-/** Choose the treatment of an ill or injured athlete, the cheapest one being often enough. */
+/**
+ * Choose the treatment with the shortest absence for an ill or injured athlete, the cheapest one
+ * being often enough. It is `undefined` if none of them is useful.
+ */
 function suggestTreatment(athlete: Athlete, treatments: Activity[]): Activity | undefined {
-  const timeAbsent = athlete.health.time_absent;
-  if (timeAbsent <= 1) {
-    return undefined;
-  }
-  return (timeAbsent === 2 ? minBy : maxBy)(treatments, ({ price }) => price);
+  const getTimeLeft = ({ trimestersHealed }: Activity) =>
+    getTimeAbsentLeft(athlete, trimestersHealed);
+  const useful = treatments.filter(
+    treatment => getTimeLeft(treatment) < getTimeAbsentLeft(athlete, 0));
+  const shortest = Math.min(...useful.map(getTimeLeft));
+  return minBy(
+    useful.filter(treatment => getTimeLeft(treatment) === shortest), ({ price }) => price);
+}
+
+/** Best treatment that an absent athlete can follow without any debt for the team. */
+export function getBestTreatment(game: Game, athlete: Athlete): Activity | undefined {
+  const budget = getBudget(game, athlete, 0);
+  return suggestTreatment(athlete, game.unlockedActivities.filter(id => id in ACTIVITIES)
+    .map(id => ACTIVITIES[id]).filter(activity => activity.healedHealthType !== null &&
+      activity.canBePerformed(athlete) && activity.price <= budget));
 }
 
 /** Interest of an activity, compared to the other ones of its category. */

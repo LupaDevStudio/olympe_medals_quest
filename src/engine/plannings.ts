@@ -5,6 +5,7 @@ import { ACTIVITIES_PER_TRIMESTER } from './constants';
 import type { Game } from './game';
 import { getFullActivitiesIds } from './labels';
 import { maxBy } from './math';
+import { getBestTreatment } from './suggestions';
 import { TEXT } from '../i18n/text';
 
 /** Part of the money that the team can spend for the activities chosen automatically. */
@@ -87,6 +88,21 @@ export function loadPlanning(game: Game, athlete: Athlete): void {
 export const getNextPlanning = (game: Game, athlete: Athlete): string[] =>
   (canFollowSavedPlanning(game, athlete)
     ? [...athlete.savedPlanning] : getDefaultPlanning(game, athlete));
+
+/**
+ * Choose the best treatment of an absent athlete, and rest once it is not useful anymore.
+ *
+ * The other activities, such as the interviews, have been chosen by the user.
+ */
+export function updateTreatment(game: Game, athlete: Athlete): void {
+  const canChange = athlete.currentPlanning.every(
+    id => id === 'vacation' || ACTIVITIES[id].healedHealthType !== null);
+  if (athlete.isHurt && canChange) {
+    const treatment = getBestTreatment(game, athlete);
+    athlete.currentPlanning = treatment === undefined
+      ? athlete.generateDefaultPlanning() : Array(ACTIVITIES_PER_TRIMESTER).fill(treatment.id);
+  }
+}
 
 /* Groups of athletes */
 

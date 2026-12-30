@@ -30,3 +30,52 @@ describe.each([['illness_flu', 'convalescence'], ['injury_1', 'reeducation']])('
       expect(text.includes(schedule.healing)).toBe(level === 1);
     });
 });
+
+describe('automatic treatment', () => {
+  const TREATMENTS = ['convalescence_1', 'convalescence_2', 'reeducation_1', 'reeducation_2'];
+
+  function createHurtAthlete(type: 'illness' | 'injury', time: number, data = {}) {
+    const game = new Game({
+      first_sport: SPORTS_IDS[0], money: 100000,
+      unlocked_activities: ['vacation', 'interview', ...TREATMENTS], ...data,
+    });
+    addFirstAthlete(game, SPORTS_IDS[0]);
+    const [athlete] = game.team;
+    game.hurtAthlete(athlete, type, time);
+    return { game, athlete };
+  }
+
+  test.each([
+    // A treatment would not shorten this absence
+    ['illness', 1, 'vacation'], ['injury', 1, 'vacation'],
+    // The first level is enough
+    ['illness', 2, 'convalescence_1'], ['injury', 2, 'reeducation_1'],
+    ['illness', 3, 'convalescence_2'], ['injury', 4, 'reeducation_2'],
+  ] as const)('%s of %i trimesters: %s', (type, time, id) => {
+    expect(createHurtAthlete(type, time).athlete.currentPlanning).toEqual(Array(3).fill(id));
+  });
+
+  test('it depends on the rooms and on the money', () => {
+    expect(createHurtAthlete('injury', 4, { unlocked_activities: ['vacation'] })
+      .athlete.currentPlanning).toEqual(Array(3).fill('vacation'));
+    expect(createHurtAthlete('injury', 4, { money: 5000 }).athlete.currentPlanning)
+      .toEqual(Array(3).fill('reeducation_1'));
+    expect(createHurtAthlete('injury', 4, { money: 0 }).athlete.currentPlanning)
+      .toEqual(Array(3).fill('vacation'));
+  });
+
+  test('it is updated at each trimester, without replacing the other activities', () => {
+    const { game, athlete } = createHurtAthlete('injury', 3, { money: 5000 });
+    expect(athlete.currentPlanning[0]).toBe('reeducation_1');
+    game.goToNextTrimester();
+    // One trimester is left, so there is nothing to pay anymore
+    expect(athlete.health.time_absent).toBe(1);
+    expect(athlete.currentPlanning).toEqual(Array(3).fill('vacation'));
+
+    const { game: otherGame, athlete: other } = createHurtAthlete('injury', 4);
+    const planning = ['interview', 'vacation', 'vacation'];
+    other.currentPlanning = [...planning];
+    otherGame.cleanPlannings();
+    expect(other.currentPlanning).toEqual(planning);
+  });
+});
