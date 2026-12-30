@@ -274,9 +274,9 @@
         "dialog_very_large": "Sehr groß",
         "language": "Sprache",
         "configuration": "Konfiguration",
-        "music": "Lautstärke der Musik",
-        "sound_effects": "Lautstärke der Geräusche",
-        "voices": "Lautstärke der Stimmen",
+        "music": "Musiklautstärke",
+        "sound_effects": "Effektlautstärke",
+        "voices": "Stimmenlautstärke",
         "tutorial": "Tutorial",
         "tutorial_categories": {
             "planning": "Planung",
@@ -453,9 +453,9 @@
             "description": "Jongliere, wirble und balanciere, während die Kugel auf dem Becher bleibt. Wie Zirkus trifft Jahrmarkt - nur ohne Clowns."
         },
         "zipline-bow": {
-            "name": "Seilbahn-Bogenschießen",
-            "the_name": "Seilbahn-Bogenschießen",
-            "a_name": "Seilbahn-Bogenschießen",
+            "name": "Bogenschießen am Seil",
+            "the_name": "Bogenschießen am Seil",
+            "a_name": "Bogenschießen am Seil",
             "description": "Wo Bogenschießen auf Adrenalin trifft. Triff die Ziele, während du an einem Seil hinabsaust. Robin Hood trifft Tarzan, mit einem Schuss Technik."
         },
         "ladder-race": {

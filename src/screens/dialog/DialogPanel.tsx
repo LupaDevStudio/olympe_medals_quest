@@ -6,7 +6,7 @@ import { Label } from '../../components/Label';
 import { USER_DATA } from '../../engine/userData';
 import { DialogFrame, TEXT, UNKNOWN_VALUE } from '../../i18n/text';
 import {
-  COLORS, DIALOG_RATIOS, fitText, FONT_SIZES, getLineHeight, LINES, RADIUS, useLayout,
+  COLORS, DIALOG_RATIOS, fitText, FONT_SIZES, getLineHeight, getTextWidth, LINES, RADIUS, useLayout,
 } from '../../theme';
 import { getCharacterImage, splitThoughts } from './frames';
 
@@ -73,6 +73,11 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
   const padding = PADDING * unit;
   const textSize = FONT_SIZES.dialog * ratio;
   const titleText = isTitleHidden ? UNKNOWN_VALUE : title;
+  const titleWidth = width / unit - 2 * PADDING;
+  const { size: titleSize } = fitText(titleText, {
+    font: 'text', size: FONT_SIZES.dialogTitle * ratio, height: headerHeight, width: titleWidth,
+    maxLines: 1,
+  });
   const align = isLeft ? 'left' : 'right';
   let position = 0;
   return (
@@ -116,10 +121,7 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
           </Label>
           <Label
             color={COLORS.grayText} align={align} lines={1}
-            size={fitText(titleText, {
-              font: 'text', size: FONT_SIZES.dialogTitle * ratio, height: headerHeight,
-              width: width / unit - 2 * PADDING, maxLines: 1,
-            }).size}>
+            size={Math.min(titleSize, titleWidth / getTextWidth(titleText, 'text', 1))}>
             {titleText}
           </Label>
         </View>

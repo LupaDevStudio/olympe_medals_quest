@@ -5,7 +5,7 @@ import { StyleProp, View, ViewStyle } from 'react-native';
 import { MIN_FATIGUE_TIRED } from '../engine/constants';
 import { TEXT } from '../i18n/text';
 import { COLORS, FONT_SIZES, RADIUS, useUnit } from '../theme';
-import { Label } from './Label';
+import { FittedLabel, Label } from './Label';
 import { Row } from './Row';
 
 /** The fatigue begins to be important, before being too high. */
@@ -94,6 +94,7 @@ export function FatigueBar({
 }: FatigueProps) {
   const unit = useUnit();
   const name = TEXT.data.general.fatigue;
+  const margin = hasBackground ? FATIGUE_MARGIN * unit : 0;
   const description = [fatigue, ...newFatigue === undefined ? [] : [newFatigue]]
     .map(value => `${Math.round(100 * value)}${TEXT.percentUnit}`).join(' -> ');
   return (
@@ -103,11 +104,16 @@ export function FatigueBar({
       style={[{
         width, height, alignItems: 'center', gap: (isVertical ? 5 : FATIGUE_MARGIN) * unit,
         flexDirection: isVertical ? 'column' : 'row',
-        justifyContent: 'center', paddingHorizontal: hasBackground ? FATIGUE_MARGIN * unit : 0,
+        justifyContent: 'center', paddingHorizontal: margin,
         borderRadius: Math.min(RADIUS.button * unit, height / 2),
         backgroundColor: hasBackground ? COLORS.pill : undefined,
       }, style]}>
-      <Label size={size} lines={1}>{name}</Label>
+      {isVertical && width !== undefined ? (
+        <FittedLabel
+          size={size} width={width - 2 * margin} height={height} maxLines={1}>
+          {name}
+        </FittedLabel>
+      ) : <Label size={size} lines={1}>{name}</Label>}
       <View style={isVertical ? { alignSelf: 'stretch', flexDirection: 'row' } : { flex: 1, flexDirection: 'row' }}>
         <Bar parts={getFatigueParts(fatigue, newFatigue)} height={FATIGUE_BAR_HEIGHT * unit} />
       </View>
