@@ -76,7 +76,7 @@ function SkillRow({
           ))}
         </View>
         <FittedLabel
-          font="title" width={nameWidth - 8 * unit} height={height}
+          font="title" width={nameWidth - 10 * unit} height={height}
           style={{ width: nameWidth - 10 * unit }}>
           {name}
         </FittedLabel>
