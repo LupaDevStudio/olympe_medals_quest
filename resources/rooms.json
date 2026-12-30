@@ -393,10 +393,15 @@
         },
         "3": {
             "unlocked_activities": [
-                "sports_3_training_3",
-                "sports_3_training_4"
+                "sports_3_training_3"
             ],
             "price": 900000
+        },
+        "4": {
+            "unlocked_activities": [
+                "sports_3_training_4"
+            ],
+            "price": 1500000
         }
     }
 }

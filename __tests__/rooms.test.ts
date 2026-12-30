@@ -3,6 +3,7 @@ import { SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
 import { getRoomLevels, SPORTS_COMPLEX_ID } from '../src/engine/rooms';
+import { SportsComplex } from '../src/engine/sportsComplex';
 
 const game = new Game({ first_sport: SPORTS_IDS[0] });
 const getLevels = (id: string, level: number, isOwned: boolean) =>
@@ -31,9 +32,9 @@ test('the sports complex is compared to its previous level', () => {
   expect(getLevels(SPORTS_COMPLEX_ID, 3, true)).toHaveLength(1);
 });
 
-test.each([[1, 1], [2, 2], [3, 4]])(
-  'the level %i of the Hall of Champions gives access to the trainings until the level %i',
-  (level, lastTraining) => {
+test.each([1, 2, 3, 4])(
+  'the level %i of the Hall of Champions gives access to the trainings until this level',
+  level => {
     const game = new Game({
       last_time_played: 'x',
       sports_complex: {
@@ -44,7 +45,7 @@ test.each([[1, 1], [2, 2], [3, 4]])(
     });
     const trainings = game.unlockedActivities.filter(id => id.startsWith('sports_3_training')).sort();
     expect(trainings).toEqual(
-      [1, 2, 3, 4].slice(0, lastTraining).map(training => `sports_3_training_${training}`));
+      [1, 2, 3, 4].slice(0, level).map(training => `sports_3_training_${training}`));
   });
 
 test('the trainings already planned remain possible', () => {
@@ -57,4 +58,13 @@ test('the trainings already planned remain possible', () => {
     unlocked_activities: ['sports_3_training_1', 'sports_3_training_2'],
   });
   expect(team[0].currentPlanning).toEqual(Array(3).fill('sports_3_boxing_training_1'));
+});
+
+test('the four levels of the Hall of Champions are bought one after the other', () => {
+  const complex = new SportsComplex({ current_level: 5 });
+  for (const level of [1, 2, 3, 4]) {
+    expect(complex.roomsUnlocked.sports_3_room.level).toBe(level);
+    complex.buyRoom('sports_3_room');
+  }
+  expect(complex.roomsUnlocked.sports_3_room).toBeUndefined();
 });
