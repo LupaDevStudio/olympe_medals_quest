@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Audio, AudioTagHandle } from 'react-native-audio-api';
 
 import { MUSICS } from '../assets/sounds';
-import { followAppState, getAudioContext } from './context';
+import { followAppState, getMusicContext } from './context';
 import { MUSIC, Track } from './music';
 
 function TrackPlayer({ track }: { track: Track }) {
@@ -17,7 +17,7 @@ function TrackPlayer({ track }: { track: Track }) {
   return (
     <Audio
       ref={handle}
-      context={getAudioContext()}
+      context={getMusicContext()}
       source={MUSICS[track.id]}
       autoPlay
       loop={track.isLooping}

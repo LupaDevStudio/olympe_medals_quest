@@ -4,7 +4,7 @@ import type { AudioBuffer } from 'react-native-audio-api';
 import { DIALOG_SOUNDS, EFFECTS, SHAKE_SOUNDS } from '../assets/sounds';
 import { USER_DATA } from '../engine/userData';
 import type { ReportEvent } from '../engine/types';
-import { getAudioContext, playBuffer, PlayingSound, stopSound } from './context';
+import { getEffectsContext, playBuffer, PlayingSound, stopSound } from './context';
 
 export type EffectId =
   | 'achievement' | 'back' | 'click' | 'crowd' | 'defeat' | 'fight_start' | 'injury'
@@ -25,7 +25,7 @@ function loadBuffer(file: number): Promise<AudioBuffer | null> {
   let buffer = buffers.get(file);
   if (buffer === undefined) {
     // The game can continue without its sounds
-    buffer = getAudioContext().decodeAudioData(file).catch(() => null);
+    buffer = getEffectsContext().decodeAudioData(file).catch(() => null);
     buffers.set(file, buffer);
   }
   return buffer;
