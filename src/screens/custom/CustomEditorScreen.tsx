@@ -18,9 +18,9 @@ import { USER_DATA } from '../../engine/userData';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
 import {
-  Appearance, BEARDS, CLOTHES, CLOTHES_COLORS, EARRINGS, EYEBROWS, EYES, EYES_COLORS,
-  FANCY_HAIR_COLORS, generateAppearance, GLASSES, HAIRCUTS, HAIRCUTS_WITHOUT_HEADBAND,
-  HEADBAND_COLORS, HEADS, MOUTHS, NATURAL_HAIR_COLORS, NOSES, SKIN_COLORS,
+  ALL_CLOTHES_COLORS, ALL_EYES_COLORS, ALL_HAIR_COLORS, ALL_HAIRCUTS, Appearance, BEARDS, CLOTHES,
+  EARRINGS, EYEBROWS, EYES, generateAppearance, GLASSES, HAIRCUTS_WITHOUT_HEADBAND,
+  HEADBAND_COLORS, HEADS, MOUTHS, NOSES, SKIN_COLORS,
 } from '../../portraits/features';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout } from '../../theme';
 import { CustomPortrait } from './CustomPortrait';
@@ -36,13 +36,13 @@ const mergeGenders = (shapes: Record<Gender, string[]>) =>
   [...new Set([...shapes.female, ...shapes.male])];
 const SHAPES = {
   heads: mergeGenders(HEADS), eyebrows: mergeGenders(EYEBROWS), mouths: mergeGenders(MOUTHS),
-  haircuts: mergeGenders(HAIRCUTS), beards: [null, ...BEARDS], glasses: [null, ...GLASSES],
+  haircuts: mergeGenders(ALL_HAIRCUTS), beards: [null, ...BEARDS], glasses: [null, ...GLASSES],
   earrings: [null, ...EARRINGS],
 };
 const toColors = (colors: string[]) => colors.map(color => [color]);
 const COLORS_OPTIONS = {
-  skin: toColors(SKIN_COLORS), eyes: toColors(EYES_COLORS),
-  hair: toColors([...NATURAL_HAIR_COLORS, ...FANCY_HAIR_COLORS]),
+  skin: toColors(SKIN_COLORS), eyes: toColors(ALL_EYES_COLORS),
+  hair: toColors(ALL_HAIR_COLORS),
   headband: [null, ...toColors(HEADBAND_COLORS)],
 };
 
@@ -119,7 +119,7 @@ function Features({ tab, appearance, onChange }: FeaturesProps) {
             onSelect={clothes => onChange({ clothes })}
           />
           <ColorsRow
-            name={texts.clothes_color} colors={CLOTHES_COLORS} selected={appearance.clothesColor}
+            name={texts.clothes_color} colors={ALL_CLOTHES_COLORS} selected={appearance.clothesColor}
             onSelect={color => onChange({ clothesColor: color![0], detailsColor: color![1] })}
           />
           {HAIRCUTS_WITHOUT_HEADBAND.includes(appearance.haircut) ? (

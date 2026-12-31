@@ -93,6 +93,8 @@ export function drawPortrait(
   add(`body/${features.clothes}_secondary`, features.detailsColor);
 
   /* Head */
+  // Hair behind the ears, but before the shoulders
+  add(`hair/${features.haircut}_middle`, hairColor);
   add(`head/${features.head}`, skinColor);
   const frontHair = LAYERS[`hair/${features.haircut}_front`];
   if (frontHair !== undefined) {
@@ -150,7 +152,6 @@ export function drawPortrait(
     add(`extra/${features.glasses}`, '', eyesOffset);
   }
   add(`hair/${features.haircut}_front`, hairColor);
-  add(`hair/${features.haircut}_over`, hairColor);
   if (features.earrings !== null) {
     add(`extra/${features.earrings}`);
   }

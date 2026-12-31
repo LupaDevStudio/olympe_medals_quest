@@ -76,9 +76,12 @@ export function sample<T>(list: readonly T[], number: number): T[] {
   return shuffle(list).slice(0, number);
 }
 
+/** Version of the UUID of the athletes, the ones of the version 1.1.3 and before having a 4. */
+export const ID_VERSION = '8';
+
 /** Create a unique id, with the format of a UUID. */
 export function generateId(): string {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, letter => {
+  return `xxxxxxxx-xxxx-${ID_VERSION}xxx-yxxx-xxxxxxxxxxxx`.replace(/[xy]/g, letter => {
     const digit = Math.floor(source() * 16);
     return (letter === 'x' ? digit : (digit % 4) + 8).toString(16);
   });
