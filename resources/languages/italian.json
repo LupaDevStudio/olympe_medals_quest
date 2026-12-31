@@ -59,7 +59,8 @@
             "Dic."
         ],
         "trimester_progress": "Progressi del trimestre",
-        "touch_to_continue": "Tocca lo schermo per continuare"
+        "touch_to_continue": "Tocca lo schermo per continuare",
+        "short_age": "@ anni"
     },
     "home": {
         "play": "Gioca"

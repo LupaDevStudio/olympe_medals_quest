@@ -59,7 +59,8 @@
             "Dec."
         ],
         "trimester_progress": "Progress of the quarter",
-        "touch_to_continue": "Touch the screen to continue"
+        "touch_to_continue": "Touch the screen to continue",
+        "short_age": "@ years"
     },
     "home": {
         "play": "Play"

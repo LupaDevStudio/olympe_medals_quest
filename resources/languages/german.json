@@ -59,7 +59,8 @@
             "Dez."
         ],
         "trimester_progress": "Fortschritte des Quartals",
-        "touch_to_continue": "Zum Fortfahren tippen"
+        "touch_to_continue": "Zum Fortfahren tippen",
+        "short_age": "@ Jahre"
     },
     "home": {
         "play": "Spielen"

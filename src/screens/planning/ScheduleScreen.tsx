@@ -34,7 +34,7 @@ import {
 } from '../../engine/trainingCenter';
 import { TEXT } from '../../i18n/text';
 import { openChoice, openMessage, openPopup } from '../../popups';
-import { COLORS, FONT_SIZES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
+import { COLORS, FONT_SIZES, getTextWidth, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
 import { ActivityPopup } from './ActivityPopup';
 import { getActivityWarning } from './activityWarning';
 
@@ -243,7 +243,10 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
       {({ width, height }) => {
         const contentWidth = 0.9 * width;
         const moneyWidth = 0.3 * width;
-        const nameWidth = width - moneyWidth - 24 * unit;
+        const age = TEXT.data.general.short_age.replace('@', String(athlete.age));
+        const ageGap = 8 * unit;
+        const ageWidth = getTextWidth(age, 'text', FONT_SIZES.label * unit);
+        const nameWidth = width - moneyWidth - 24 * unit - ageGap - ageWidth;
         const rowHeight = SIZES.button * unit;
         return (
           <Card width={width} style={{ height }}>
@@ -253,12 +256,17 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
                 paddingHorizontal: 6 * unit, gap: 6 * unit, borderBottomWidth: 2.2 * unit,
                 borderBottomColor: COLORS.border,
               }}>
-              <View style={{ flex: 1, paddingLeft: 4 * unit }}>
+              <View
+                style={{
+                  flex: 1, flexDirection: 'row', alignItems: 'center', gap: ageGap,
+                  paddingLeft: 4 * unit,
+                }}>
                 <FittedLabel
                   font="title" size={FONT_SIZES.subtitle} width={nameWidth} isHeader
                   height={0.9 * SIZES.header * unit}>
                   {athlete.fullName}
                 </FittedLabel>
+                <Label lines={1} color={COLORS.grayText} style={{ flexShrink: 0 }}>{age}</Label>
               </View>
               <Money
                 amount={Math.abs(money)} mode={money < 0 ? 'expense' : money > 0 ? 'gain' : undefined}
