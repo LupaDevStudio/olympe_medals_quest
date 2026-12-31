@@ -18,8 +18,8 @@ import { USER_DATA } from '../../engine/userData';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
 import {
-  ALL_HAIR_COLORS, ALL_HAIRCUTS, Appearance, BEARDS, CLOTHES, CUSTOM_CLOTHES_COLORS,
-  CUSTOM_EYES_COLORS, EARRINGS, EYEBROWS, EYES, generateAppearance, GLASSES, HAIRCUTS_WITHOUT_HEADBAND,
+  ALL_HAIRCUTS, Appearance, BEARDS, CLOTHES, CUSTOM_CLOTHES_COLORS, CUSTOM_EYES_COLORS,
+  CUSTOM_HAIR_COLORS, EARRINGS, EYEBROWS, EYES, generateAppearance, GLASSES, HAIRCUTS_WITHOUT_HEADBAND,
   HEADBAND_COLORS, HEADS, MOUTHS, NOSES, SKIN_COLORS,
 } from '../../portraits/features';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout } from '../../theme';
@@ -42,7 +42,7 @@ const SHAPES = {
 const toColors = (colors: string[]) => colors.map(color => [color]);
 const COLORS_OPTIONS = {
   skin: toColors(SKIN_COLORS), eyes: toColors(CUSTOM_EYES_COLORS),
-  hair: toColors(ALL_HAIR_COLORS),
+  hair: toColors(CUSTOM_HAIR_COLORS),
   headband: [null, ...toColors(HEADBAND_COLORS)],
 };
 

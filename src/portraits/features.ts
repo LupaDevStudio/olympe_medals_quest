@@ -77,6 +77,7 @@ export const ALL_HAIR_COLORS = [...NATURAL_HAIR_COLORS, ...FANCY_HAIR_COLORS, WH
 export const ALL_EYES_COLORS = [...EYES_COLORS, PURPLE_EYES_COLOR];
 export const ALL_CLOTHES_COLORS = [...CLOTHES_COLORS, ...NEW_CLOTHES_COLORS];
 /** The user has more choices: adding them above would change the faces of the other athletes. */
+export const CUSTOM_HAIR_COLORS = [...ALL_HAIR_COLORS, '#b5e0f7'];
 export const CUSTOM_EYES_COLORS = [...ALL_EYES_COLORS, '#e3ac1c', '#c42a2e', '#e2562a'];
 export const CUSTOM_CLOTHES_COLORS = [
   ...ALL_CLOTHES_COLORS, ['#b07d2e', '#f6e6bd'], ['#7c5422', '#e2b54c'], ['#e0492a', '#1b1e27']];
