@@ -6,7 +6,7 @@
  */
 
 export type Difficulty = 'easy' | 'medium' | 'difficult';
-export type Heritage = '' | 'money' | 'experience' | 'network';
+export type Heritage = '' | 'subsidies' | 'experience' | 'network';
 export type Ending = '' | 'olympe' | 'ariane';
 export type Gender = 'male' | 'female';
 export type MedalType = 'gold' | 'silver' | 'bronze';

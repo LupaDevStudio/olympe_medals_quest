@@ -75,9 +75,9 @@
         "heritage_title": "Your heritage",
         "heritage_text": "You have already led Elysia to glory. Which heritage do you bring into this new game?",
         "heritages": {
-            "money": {
-                "name": "War chest",
-                "description": "30,000 ¤ from the start"
+            "subsidies": {
+                "name": "Olympe's favour",
+                "description": "Olympe's yearly subsidy doubled"
             },
             "experience": {
                 "name": "Proven method",

@@ -137,7 +137,8 @@ export const COUNTRIES_STRENGTH: Record<string, number> = {
 
 /* New game after an ending */
 
-export const HERITAGE_MONEY = 30000;
+/** Factor of the yearly subsidy, which begins after the first years without any money. */
+export const HERITAGE_SUBSIDIES = 2;
 export const HERITAGE_EXPERIENCE = 0.1;
 export const HERITAGE_NETWORK = 1.25;
 

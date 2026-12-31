@@ -1,6 +1,5 @@
 /** Data of the user: settings, achievements and saves. */
 import type { Language } from '../i18n/text';
-import { HERITAGE_MONEY } from './constants';
 import { CustomAthlete, MAX_CUSTOM_ATHLETES } from './customAthletes';
 import { Game } from './game';
 import { addOnce, sum } from './math';
@@ -105,9 +104,7 @@ class UserData {
   /** Create a game in the first free place. */
   startGame(difficulty: Difficulty, heritage: Heritage = ''): GameId {
     const id = GAMES_IDS.find(place => this.games[place] === null) ?? 3;
-    this.games[id] = new Game({
-      difficulty, heritage, money: heritage === 'money' ? HERITAGE_MONEY : 0,
-    });
+    this.games[id] = new Game({ difficulty, heritage });
     return id;
   }
 

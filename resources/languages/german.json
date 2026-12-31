@@ -75,9 +75,9 @@
         "heritage_title": "Dein Erbe",
         "heritage_text": "Du hast Elysia schon einmal zum Ruhm geführt. Welches Erbe nimmst du mit in dieses neue Spiel?",
         "heritages": {
-            "money": {
-                "name": "Kriegskasse",
-                "description": "30.000 ¤ zum Start"
+            "subsidies": {
+                "name": "Olympes Gunst",
+                "description": "Olympes jährlicher Zuschuss verdoppelt"
             },
             "experience": {
                 "name": "Bewährte Methode",

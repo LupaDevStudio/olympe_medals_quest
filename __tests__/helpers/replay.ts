@@ -73,9 +73,7 @@ export function replay({ seed, difficulty, heritage, steps }: Reference): object
   const updateTreatment = jest.spyOn(plannings, 'updateTreatment').mockImplementation(() => {});
   setRandomSource(createSeededSource(seed));
   USER_DATA.load({});
-  let game = new Game({
-    difficulty, heritage, money: heritage === 'money' ? 30000 : 0, last_time_played: 'x',
-  });
+  let game = new Game({ difficulty, heritage, last_time_played: 'x' });
   const states = steps.map(({ actions }) => {
     for (const [name, ...values] of actions) {
       game = ACTIONS[name](game, ...values) ?? game;

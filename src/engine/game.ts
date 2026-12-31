@@ -5,7 +5,7 @@ import { releaseTrainedAthletes, rememberBalances, updateAutomaticPlannings } fr
 import {
   AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DEFAULT_MAX_FATIGUE, DIALOGS_UNLOCKING_ROOMS,
   DIALOGS_UNLOCKING_ROOM_LEVELS, DIALOG_OBJECTIVES, DIALOG_SPORTS_CATEGORY_2,
-  HERITAGE_EXPERIENCE, HERITAGE_NETWORK, ILLNESSES, INJURIES, LEVEL_SPONSORS,
+  HERITAGE_EXPERIENCE, HERITAGE_NETWORK, HERITAGE_SUBSIDIES, ILLNESSES, INJURIES, LEVEL_SPONSORS,
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
   NUMBER_EDITIONS_PRESTIGE, OLD_ACTIVITIES, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS,
   POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION,
@@ -956,7 +956,8 @@ export class Game {
     }
     // Olympe supports the sports complex every year
     if (this.year >= YEAR_BEGIN_SUBSIDY) {
-      const subsidy = SUBSIDY_PER_LEVEL[this.difficulty] * this.sportsComplex.level;
+      const factor = this.heritage === 'subsidies' ? HERITAGE_SUBSIDIES : 1;
+      const subsidy = factor * SUBSIDY_PER_LEVEL[this.difficulty] * this.sportsComplex.level;
       this.money += subsidy;
       this.addToReport('subsidy', { MONEY: subsidy });
     }

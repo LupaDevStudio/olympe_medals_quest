@@ -75,9 +75,9 @@
         "heritage_title": "Votre héritage",
         "heritage_text": "Vous avez déjà mené Elysia à la gloire. Quel héritage emportez-vous dans cette nouvelle partie ?",
         "heritages": {
-            "money": {
-                "name": "Trésor de guerre",
-                "description": "30 000 ¤ dès le départ"
+            "subsidies": {
+                "name": "Faveurs d'Olympe",
+                "description": "Subvention annuelle d'Olympe doublée"
             },
             "experience": {
                 "name": "Méthode éprouvée",

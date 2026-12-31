@@ -75,9 +75,9 @@
         "heritage_title": "Tu herencia",
         "heritage_text": "Ya has llevado a Elysia a la gloria. ¿Qué herencia te llevas a esta nueva partida?",
         "heritages": {
-            "money": {
-                "name": "Tesoro de guerra",
-                "description": "30 000 ¤ desde el principio"
+            "subsidies": {
+                "name": "Favor de Olympe",
+                "description": "Subvención anual de Olympe duplicada"
             },
             "experience": {
                 "name": "Método probado",
