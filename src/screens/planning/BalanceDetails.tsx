@@ -3,10 +3,11 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { useGame } from '../../app/session';
+import { Card } from '../../components/Card';
 import { Label } from '../../components/Label';
 import { Money } from '../../components/Money';
 import { Row } from '../../components/Row';
-import { getAutomationBalance, getTotalBalance } from '../../engine/automation';
+import { getAutomationBalance, getAutomationRoom, getTotalBalance } from '../../engine/automation';
 import { sum } from '../../engine/math';
 import type { AutomationId } from '../../engine/types';
 import { TEXT } from '../../i18n/text';
@@ -14,7 +15,7 @@ import { FONT_SIZES, SIZES, useUnit } from '../../theme';
 
 const ROW_HEIGHT = 24;
 
-export function BalanceDetails({ id }: { id: AutomationId }) {
+function BalanceDetails({ id }: { id: AutomationId }) {
   const unit = useUnit();
   const game = useGame();
   const { automation: texts } = TEXT.data;
@@ -42,5 +43,14 @@ export function BalanceDetails({ id }: { id: AutomationId }) {
         </Row>
       ))}
     </View>
+  );
+}
+
+/** Name of the building, with its balance. */
+export function BalanceCard({ id, width }: { id: AutomationId; width: number }) {
+  return (
+    <Card width={width} title={TEXT.data.rooms[getAutomationRoom(id)].name}>
+      <View style={{ paddingHorizontal: 0.05 * width }}><BalanceDetails id={id} /></View>
+    </Card>
   );
 }

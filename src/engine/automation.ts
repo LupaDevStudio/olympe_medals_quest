@@ -33,19 +33,28 @@ export const getAutomaticAthletes = (game: Game, id: AutomationId): Athlete[] =>
 export const isPlanningAutomatic = (athlete: Athlete): boolean =>
   athlete.automation !== null && getRegistration(athlete) === null;
 
-/** Whether the user has to choose the activities: nobody else does it, nor any competition. */
-export const isPlanningManual = (athlete: Athlete): boolean =>
-  athlete.automation === null && getRegistration(athlete) === null;
+/** Who chooses the planning of an athlete this trimester. */
+export type PlanningGroupId = 'manual' | 'competitions' | AutomationId;
 
-/** Get the previous or the next athlete whose planning is chosen by the user, if there is one. */
-export function getNextManualAthlete(
-  game: Game, athlete: Athlete, offset: number,
+export const getPlanningGroup = (athlete: Athlete): PlanningGroupId =>
+  getRegistration(athlete) !== null ? 'competitions' : athlete.automation ?? 'manual';
+
+export const getAthletesOfGroup = (game: Game, id: PlanningGroupId): Athlete[] =>
+  game.team.filter(athlete => getPlanningGroup(athlete) === id);
+
+/**
+ * Get the previous or the next athlete of a group, if there is another one.
+ *
+ * The current athlete may have just left this group.
+ */
+export function getNextAthlete(
+  game: Game, athlete: Athlete, group: PlanningGroupId, offset: number,
 ): Athlete | undefined {
   const { team } = game;
   const start = team.indexOf(athlete);
   return range(team.length - 1)
     .map(index => team[modulo(start + offset * (index + 1), team.length)])
-    .find(isPlanningManual);
+    .find(other => getPlanningGroup(other) === group);
 }
 
 /** Choose again the plannings of all the athletes of the buildings, without any debt. */

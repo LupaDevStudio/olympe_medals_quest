@@ -189,7 +189,12 @@
         "warning_question": "¿Confirmar el trimestre de todas formas?",
         "locked": "Se podrá cambiar a partir del próximo trimestre.",
         "group_competitions": "Competiciones",
-        "warning_center_budget": "[ROOM]: presupuesto demasiado bajo para entrenar a @ atleta(s)"
+        "warning_center_budget": "[ROOM]: presupuesto demasiado bajo para entrenar a @ atleta(s)",
+        "empty": {
+            "manual": "No hay ningún horario que elegir este trimestre: todo el equipo ya está ocupado.",
+            "agency": "Ningún atleta en la agencia este trimestre. Para confiarle uno, abre su horario.",
+            "center": "Ningún atleta en la academia este trimestre. Para enviar a alguien, abre su horario."
+        }
     },
     "schedule": {
         "progression": "Progresión",

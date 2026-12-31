@@ -26,9 +26,11 @@ test('an athlete is entrusted to the agency, then given back', async () => {
   expect(athlete.automation).toBe('agency');
   // Two athletes still have their three months to choose
   await goTo('planification');
-  expect(getTexts()).toContain(`${texts.rooms.job_room.name} (1)`);
+  expect(getTexts()).toContain(`${texts.navigation.team} (2)`);
+  expect(getTexts()).not.toContain(athlete.fullName);
   expect(getTexts()).not.toContain(texts.automation.total);
-  await press(`${texts.rooms.job_room.name} (1)`);
+  await press(`${texts.automation.filters.agency} (1)`);
+  expect(getTexts()).toContain(athlete.fullName);
   expect(getTexts()).toContain(texts.automation.total);
   await goTo('schedule', { athlete });
   await expect(press(texts.schedule.change)).rejects.toThrow();
@@ -61,7 +63,8 @@ test('an athlete is sent to the training center in a sport, as long as there is 
   expect(athlete.automation).toBe('center');
   expect(athlete.centerSport in athlete.sports).toBe(true);
   await goTo('planification');
-  expect(getTexts()).toContain(`${rooms.training_center.name} (1)`);
+  await press(`${automation.filters.center} (1)`);
+  expect(getTexts()).toContain(rooms.training_center.name);
 
   ROOMS.training_center[1].places = 1;
   await goTo('schedule', { athlete: other });
@@ -69,7 +72,7 @@ test('an athlete is sent to the training center in a sport, as long as there is 
   ROOMS.training_center[1].places = 5;
 });
 
-test('the arrows only go through the plannings chosen by the user', async () => {
+test('the arrows stay among the athletes of the same group', async () => {
   const game = createAgency();
   const [first, second, third] = game.team;
   startAutomation(game, second, 'agency');
@@ -88,5 +91,13 @@ test('the arrows only go through the plannings chosen by the user', async () => 
   await press(next);
   expect(getDisplayed()).toBe(first);
   // There is nobody else to manage
+  await expect(press(next)).rejects.toThrow();
+  // From the agency, only its athletes are displayed, even if one of them is taken back
+  await goTo('schedule', { athlete: second });
+  await press(next);
+  expect(getDisplayed()).toBe(third);
+  await press(TEXT.data.automation.stop);
+  await press(next);
+  expect(getDisplayed()).toBe(second);
   await expect(press(next)).rejects.toThrow();
 });

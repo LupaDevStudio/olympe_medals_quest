@@ -189,7 +189,12 @@
         "warning_question": "Confirm this quarter anyway?",
         "locked": "Can be changed from the next quarter.",
         "group_competitions": "Competitions",
-        "warning_center_budget": "[ROOM]: budget too low to train @ athlete(s)"
+        "warning_center_budget": "[ROOM]: budget too low to train @ athlete(s)",
+        "empty": {
+            "manual": "No schedule to choose this quarter: the whole team is already busy.",
+            "agency": "No athlete at the agency this quarter. To entrust one to it, open their schedule.",
+            "center": "No athlete at the academy this quarter. To send someone there, open their schedule."
+        }
     },
     "schedule": {
         "progression": "Progress",

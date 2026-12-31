@@ -189,7 +189,12 @@
         "warning_question": "Dieses Quartal trotzdem bestätigen?",
         "locked": "Ab dem nächsten Quartal änderbar.",
         "group_competitions": "Wettkämpfe",
-        "warning_center_budget": "[ROOM]: Budget zu niedrig, um @ (Athlet|Athleten) zu trainieren"
+        "warning_center_budget": "[ROOM]: Budget zu niedrig, um @ (Athlet|Athleten) zu trainieren",
+        "empty": {
+            "manual": "In diesem Quartal ist kein Zeitplan zu wählen: Das ganze Team ist schon beschäftigt.",
+            "agency": "Kein Athlet bei der Agentur in diesem Quartal. Öffne einen Zeitplan, um ihr jemanden anzuvertrauen.",
+            "center": "Kein Athlet in der Akademie in diesem Quartal. Öffne einen Zeitplan, um jemanden hinzuschicken."
+        }
     },
     "schedule": {
         "progression": "Fortschritte",

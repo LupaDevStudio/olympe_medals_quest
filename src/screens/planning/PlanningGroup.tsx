@@ -22,11 +22,9 @@ type Props = {
   width: number;
   isFolded: boolean;
   onFold: () => void;
-  /** Details displayed above the athletes. */
-  children?: ReactNode;
 };
 
-export function PlanningGroup({ title, athletes, width, isFolded, onFold, children }: Props) {
+export function PlanningGroup({ title, athletes, width, isFolded, onFold }: Props) {
   const unit = useUnit();
   const money = sum(athletes.map(athlete => athlete.getTrimesterMoney()));
   const moneyWidth = MONEY_WIDTH * width;
@@ -44,11 +42,8 @@ export function PlanningGroup({ title, athletes, width, isFolded, onFold, childr
             height={0.65 * SIZES.header * unit}
           />
         ),
-      }}>
-      {!isFolded && children !== undefined && (
-        <View style={{ paddingHorizontal: 0.05 * width }}>{children}</View>
-      )}
-    </Card>
+      }}
+    />
   );
 }
 

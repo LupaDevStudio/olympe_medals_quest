@@ -189,7 +189,12 @@
         "warning_question": "Valider quand même ce trimestre ?",
         "locked": "Modifiable à partir du prochain trimestre.",
         "group_competitions": "Compétitions",
-        "warning_center_budget": "[ROOM] : budget trop faible pour entraîner @ athlète(s)"
+        "warning_center_budget": "[ROOM] : budget trop faible pour entraîner @ athlète(s)",
+        "empty": {
+            "manual": "Aucun planning à choisir ce trimestre : toute l'équipe est déjà occupée.",
+            "agency": "Aucun athlète à l'agence ce trimestre. Pour lui en confier un, ouvrez son emploi du temps.",
+            "center": "Aucun athlète à l'académie ce trimestre. Pour y envoyer quelqu'un, ouvrez son emploi du temps."
+        }
     },
     "schedule": {
         "progression": "Progression",

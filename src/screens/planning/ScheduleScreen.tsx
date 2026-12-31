@@ -1,5 +1,5 @@
 /** Activities of an athlete during the trimester, and their effects. */
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 
 import { ROUTER, ScreensParams } from '../../app/router';
@@ -19,8 +19,8 @@ import { SkillsList } from '../../components/Skills';
 import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
 import {
-  AUTOMATIONS, getNextManualAthlete, isAutomationUnlocked, isPlanningAutomatic, startAutomation,
-  stopAutomation,
+  AUTOMATIONS, getNextAthlete, getPlanningGroup, isAutomationUnlocked, isPlanningAutomatic,
+  startAutomation, stopAutomation,
 } from '../../engine/automation';
 import {
   getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
@@ -217,9 +217,10 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const money = athlete.getTrimesterMoney();
   const isAutomatic = isPlanningAutomatic(athlete);
 
-  // The athletes of the buildings and of the competitions are skipped
+  // The arrows stay in the group of the first athlete, even if one of them is entrusted or taken back
+  const [group] = useState(() => getPlanningGroup(athlete));
   const goToAthlete = (offset: number) =>
-    ROUTER.updateParams({ athlete: getNextManualAthlete(game, athlete, offset) ?? athlete });
+    ROUTER.updateParams({ athlete: getNextAthlete(game, athlete, group, offset) ?? athlete });
   const changeActivity = (positions: number[], activityId: string) => {
     const nextPlanning = getNextPlanning(game, athlete);
     positions.forEach(position => athlete.changeActivity(position, activityId, nextPlanning));
@@ -231,7 +232,8 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
       onBack={() => ROUTER.goBack()}
       footer={(
-        <ArrowsFooter hasArrows={getNextManualAthlete(game, athlete, 1) !== undefined} onMove={goToAthlete}>
+        <ArrowsFooter
+          hasArrows={getNextAthlete(game, athlete, group, 1) !== undefined} onMove={goToAthlete}>
           {(width, height) => (
             <Button
               label={texts.back} color="gold" width={width} height={height}
