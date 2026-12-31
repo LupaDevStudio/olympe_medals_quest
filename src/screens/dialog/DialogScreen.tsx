@@ -86,7 +86,7 @@ export function DialogScreen({
     () => getDialogFrames(game, dialog.id, athleteName), [game, dialog.id, athleteName]);
   const frame = frames[Math.min(index, frames.length - 1)];
   const text = frame.text ?? '';
-  const [number, displayAll] = useTalkingText(frame);
+  const { letters, isFinished, displayAll } = useTalkingText(frame);
   const { shake, isShaking, style: shakeStyle } = useShake();
   // The dialogs already seen during another game can be skipped
   const [canSkip] = useState(() => isPreview || USER_DATA.seenDialogs.includes(dialogId));
@@ -103,7 +103,7 @@ export function DialogScreen({
       return;
     }
     stopDialogSound();
-    if (frame.mode === undefined && number < text.length) {
+    if (frame.mode === undefined && !isFinished) {
       displayAll();
     } else if (frame.mode !== 'card') {
       goToNextFrame();
@@ -168,7 +168,7 @@ export function DialogScreen({
           />
           {frame.mode === undefined && (
             <DialogPanel
-              frame={frame} number={number} isFinished={number >= text.length}
+              frame={frame} letters={letters} isFinished={isFinished}
               hint={dialogId === FIRST_DIALOG ? TEXT.data.general.touch_to_continue : ''}
             />
           )}

@@ -6,7 +6,7 @@ import { act, create, ReactTestRenderer } from 'react-test-renderer';
 import type { DialogFrame } from '../src/i18n/text';
 import { LayoutProvider } from '../src/theme';
 import { DialogPanel } from '../src/screens/dialog/DialogPanel';
-import { useTalkingText } from '../src/screens/dialog/useTalkingText';
+import { Letters, useNumberLetters, useTalkingText } from '../src/screens/dialog/useTalkingText';
 
 const FRAMES: DialogFrame[] = [
   { character: 'olympe', expression: 'happy', text: 'A first line, quite long.', background: 'office' },
@@ -24,7 +24,8 @@ test('a new line begins without any letter, even just after a line displayed at 
   const displays: [string, number][] = [];
   let displayAll = () => {};
   function Line({ frame }: { frame: DialogFrame }) {
-    const [number, finish] = useTalkingText(frame);
+    const { letters, displayAll: finish } = useTalkingText(frame);
+    const number = useNumberLetters(letters, frame);
     displayAll = finish;
     displays.push([frame.text!, number]);
     return null;
@@ -42,7 +43,7 @@ test('a new line begins without any letter, even just after a line displayed at 
 test('a character who enters is hidden from the first display', async () => {
   const opacities: number[] = [];
   const getPanel = (frame: DialogFrame) => (
-    <LayoutProvider><DialogPanel frame={frame} number={0} isFinished={false} hint="" /></LayoutProvider>
+    <LayoutProvider><DialogPanel frame={frame} letters={new Letters()} isFinished={false} hint="" /></LayoutProvider>
   );
   const animate = jest.spyOn(Animated, 'timing').mockImplementation(value => {
     // Value during the first display, before the beginning of the animation
@@ -55,4 +56,20 @@ test('a character who enters is hidden from the first display', async () => {
   expect(opacities).toEqual([0]);
   expect(setValue).not.toHaveBeenCalled();
   [animate, setValue].forEach(mock => mock.mockRestore());
+});
+
+test('only the text is drawn again while a character is talking', async () => {
+  let number = 0;
+  function Line() {
+    useTalkingText(FRAMES[0]);
+    number += 1;
+    return null;
+  }
+  await act(async () => { renderer = create(<Line />); });
+  number = 0;
+  await act(async () => { jest.advanceTimersByTime(300); });
+  expect(number).toBe(0);
+  // Once at the end, to display the arrow
+  await act(async () => { jest.advanceTimersByTime(5000); });
+  expect(number).toBe(1);
 });

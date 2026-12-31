@@ -9,6 +9,7 @@ import {
   COLORS, DIALOG_RATIOS, fitText, FONT_SIZES, getLineHeight, getTextWidth, LINES, RADIUS, useLayout,
 } from '../../theme';
 import { getCharacterImage, splitThoughts } from './frames';
+import { Letters, useNumberLetters } from './useTalkingText';
 
 const PORTRAIT_SIZE = 235;
 const HEADER_HEIGHT = 64;
@@ -22,8 +23,11 @@ const BOTTOM_SPACE = 30;
 /** Distance covered by a new character. */
 const SLIDE = 25;
 
-/** Animation going back and forth. */
-function useLoop(isRunning: boolean, duration: number): Animated.Value {
+/** Time between two movements of the arrow: the screen is not drawn meanwhile. */
+const PAUSE = 1600;
+
+/** Animation going back and forth from time to time, a permanent one would use the battery. */
+function usePulse(isRunning: boolean, duration: number): Animated.Value {
   const [value] = useState(() => new Animated.Value(0));
   useEffect(() => {
     if (!isRunning) {
@@ -32,23 +36,47 @@ function useLoop(isRunning: boolean, duration: number): Animated.Value {
     value.setValue(0);
     const move = (toValue: number) => Animated.timing(value, {
       toValue, duration, easing: Easing.inOut(Easing.sin), useNativeDriver: true });
-    const animation = Animated.loop(Animated.sequence([move(1), move(0)]));
-    animation.start();
-    return () => animation.stop();
+    const animation = Animated.sequence([move(1), move(0)]);
+    const start = () => {
+      animation.reset();
+      animation.start();
+    };
+    start();
+    const timer = setInterval(start, 2 * duration + PAUSE);
+    return () => {
+      clearInterval(timer);
+      animation.stop();
+    };
   }, [isRunning, duration, value]);
   return value;
 }
 
 type Props = {
   frame: DialogFrame;
-  /** Number of letters displayed. */
-  number: number;
+  /** Letters displayed. */
+  letters: Letters;
   isFinished: boolean;
   /** Instructions displayed when the text is finished. */
   hint: string;
 };
 
-export function DialogPanel({ frame, number, isFinished, hint }: Props) {
+/** Beginning of the text, the end being transparent so that the words do not move. */
+function DialogText({ frame, letters }: Pick<Props, 'frame' | 'letters'>) {
+  const number = useNumberLetters(letters, frame);
+  let position = 0;
+  return splitThoughts(frame.text ?? '').map((part, index) => {
+    const visible = Math.max(0, number - position);
+    position += part.text.length;
+    return (
+      <Text key={index} style={part.isThought && { color: COLORS.thought }}>
+        {part.text.slice(0, visible)}
+        <Text style={{ color: COLORS.transparent }}>{part.text.slice(visible)}</Text>
+      </Text>
+    );
+  });
+}
+
+export function DialogPanel({ frame, letters, isFinished, hint }: Props) {
   const { width: windowWidth, unit, insets } = useLayout();
   const width = 0.94 * windowWidth;
   const ratio = DIALOG_RATIOS[USER_DATA.settings.dialog_size];
@@ -66,8 +94,8 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
       }).start();
     }
   }, [frame, entrance]);
-  const arrow = useLoop(isFinished, 450);
-  const hintOpacity = useLoop(isFinished && hint !== '', 600);
+  const arrow = usePulse(isFinished, 450);
+  const hintOpacity = usePulse(isFinished && hint !== '', 600);
 
   const headerHeight = HEADER_HEIGHT * ratio * unit;
   const padding = PADDING * unit;
@@ -79,7 +107,6 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
     maxLines: 1,
   });
   const align = isLeft ? 'left' : 'right';
-  let position = 0;
   return (
     <View
       style={{
@@ -129,17 +156,7 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
           <Label
             size={textSize}
             style={{ minHeight: MIN_LINES * getLineHeight('text', textSize * unit) }}>
-            {/* The end of the text already takes its place, so that the words do not move */}
-            {splitThoughts(text).map((part, index) => {
-              const visible = Math.max(0, number - position);
-              position += part.text.length;
-              return (
-                <Text key={index} style={part.isThought && { color: COLORS.thought }}>
-                  {part.text.slice(0, visible)}
-                  <Text style={{ color: COLORS.transparent }}>{part.text.slice(visible)}</Text>
-                </Text>
-              );
-            })}
+            <DialogText frame={frame} letters={letters} />
           </Label>
         </View>
         {isFinished && (
@@ -160,7 +177,7 @@ export function DialogPanel({ frame, number, isFinished, hint }: Props) {
         {isFinished && hint !== '' && (
           <Animated.View
             style={{
-              opacity: hintOpacity.interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }),
+              opacity: hintOpacity.interpolate({ inputRange: [0, 1], outputRange: [1, 0.35] }),
             }}>
             <Label
               font="title" align="center"
