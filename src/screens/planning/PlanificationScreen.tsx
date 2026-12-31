@@ -13,7 +13,7 @@ import { Screen } from '../../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import type { Athlete } from '../../engine/athlete';
 import {
-  AUTOMATIONS, getAutomaticAthletes, getAutomationRoom, isPlanningAutomatic,
+  AUTOMATIONS, getAutomaticAthletes, getAutomationRoom, isPlanningAutomatic, isPlanningManual,
 } from '../../engine/automation';
 import { sum } from '../../engine/math';
 import type { Game } from '../../engine/game';
@@ -108,10 +108,8 @@ function getItems(game: Game, isGroupOpen: (id: string) => boolean): Item[] {
       id, athletes: getAutomaticAthletes(game, id).filter(isPlanningAutomatic) })),
   ];
   const createItem = (athlete: Athlete): Item => ({ key: athlete.id, athlete });
-  const others = game.team.filter(
-    athlete => !groups.some(({ athletes }) => athletes.includes(athlete)));
   return [
-    ...others.map(createItem),
+    ...game.team.filter(isPlanningManual).map(createItem),
     ...groups.filter(({ athletes }) => athletes.length > 0).flatMap(group => [
       { key: group.id, group }, ...isGroupOpen(group.id) ? group.athletes.map(
         (athlete, index): Item => ({

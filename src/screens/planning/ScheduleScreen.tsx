@@ -19,14 +19,15 @@ import { SkillsList } from '../../components/Skills';
 import { Touchable } from '../../components/Touchable';
 import type { Athlete } from '../../engine/athlete';
 import {
-  AUTOMATIONS, isAutomationUnlocked, isPlanningAutomatic, startAutomation, stopAutomation,
+  AUTOMATIONS, getNextManualAthlete, isAutomationUnlocked, isPlanningAutomatic, startAutomation,
+  stopAutomation,
 } from '../../engine/automation';
 import {
   getAbsenceTexts, getActivityText, getInjuryLabel, getReputationLabel,
 } from '../../engine/labels';
 import { ROOM_CENTER } from '../../engine/constants';
 import type { Game } from '../../engine/game';
-import { modulo, sum } from '../../engine/math';
+import { sum } from '../../engine/math';
 import { getNextPlanning } from '../../engine/plannings';
 import {
   getCenterAthletes, getCenterPlaces, getCenterSports,
@@ -216,10 +217,9 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
   const money = athlete.getTrimesterMoney();
   const isAutomatic = isPlanningAutomatic(athlete);
 
-  const goToAthlete = (offset: number) => {
-    const { team } = game;
-    ROUTER.updateParams({ athlete: team[modulo(team.indexOf(athlete) + offset, team.length)] });
-  };
+  // The athletes of the buildings and of the competitions are skipped
+  const goToAthlete = (offset: number) =>
+    ROUTER.updateParams({ athlete: getNextManualAthlete(game, athlete, offset) ?? athlete });
   const changeActivity = (positions: number[], activityId: string) => {
     const nextPlanning = getNextPlanning(game, athlete);
     positions.forEach(position => athlete.changeActivity(position, activityId, nextPlanning));
@@ -231,7 +231,7 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
       money={game.money} remainingMoney={game.money + game.getTrimesterTotalMoney()}
       onBack={() => ROUTER.goBack()}
       footer={(
-        <ArrowsFooter hasArrows={game.team.length > 1} onMove={goToAthlete}>
+        <ArrowsFooter hasArrows={getNextManualAthlete(game, athlete, 1) !== undefined} onMove={goToAthlete}>
           {(width, height) => (
             <Button
               label={texts.back} color="gold" width={width} height={height}

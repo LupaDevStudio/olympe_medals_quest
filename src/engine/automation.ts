@@ -3,7 +3,7 @@ import { getAgencyPlanning } from './agency';
 import type { Athlete } from './athlete';
 import { ROOM_CENTER } from './constants';
 import type { Game } from './game';
-import { sum } from './math';
+import { modulo, range, sum } from './math';
 import { getNextPlanning } from './plannings';
 import { getRegistration } from './season';
 import { canProgress, updateCenterPlannings } from './trainingCenter';
@@ -32,6 +32,21 @@ export const getAutomaticAthletes = (game: Game, id: AutomationId): Athlete[] =>
 /** Whether the planning of this trimester is chosen by the game: the competitions are not. */
 export const isPlanningAutomatic = (athlete: Athlete): boolean =>
   athlete.automation !== null && getRegistration(athlete) === null;
+
+/** Whether the user has to choose the activities: nobody else does it, nor any competition. */
+export const isPlanningManual = (athlete: Athlete): boolean =>
+  athlete.automation === null && getRegistration(athlete) === null;
+
+/** Get the previous or the next athlete whose planning is chosen by the user, if there is one. */
+export function getNextManualAthlete(
+  game: Game, athlete: Athlete, offset: number,
+): Athlete | undefined {
+  const { team } = game;
+  const start = team.indexOf(athlete);
+  return range(team.length - 1)
+    .map(index => team[modulo(start + offset * (index + 1), team.length)])
+    .find(isPlanningManual);
+}
 
 /** Choose again the plannings of all the athletes of the buildings, without any debt. */
 export function updateAutomaticPlannings(game: Game): void {

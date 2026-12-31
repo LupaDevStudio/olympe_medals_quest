@@ -1,4 +1,6 @@
 /** Buttons entrusting an athlete to a building, settings and groups. */
+import { ROUTER, ScreensParams } from '../src/app/router';
+import { startAutomation } from '../src/engine/automation';
 import { ROOMS } from '../src/engine/data';
 import { TEXT } from '../src/i18n/text';
 import { closeApp, createGame, getTexts, goTo, openApp, press } from './helpers/interface';
@@ -65,4 +67,26 @@ test('an athlete is sent to the training center in a sport, as long as there is 
   await goTo('schedule', { athlete: other });
   expect(getTexts()).toContain(automation.full.center);
   ROOMS.training_center[1].places = 5;
+});
+
+test('the arrows only go through the plannings chosen by the user', async () => {
+  const game = createAgency();
+  const [first, second, third] = game.team;
+  startAutomation(game, second, 'agency');
+  await openApp(game);
+  const { next, previous } = TEXT.data.accessibility;
+  const getDisplayed = () => (ROUTER.current.params as ScreensParams['schedule']).athlete;
+  await goTo('schedule', { athlete: first });
+  await press(next);
+  expect(getDisplayed()).toBe(third);
+  await press(previous);
+  expect(getDisplayed()).toBe(first);
+  await press(previous);
+  expect(getDisplayed()).toBe(third);
+  // The next one is still reachable just after having entrusted an athlete
+  await press(TEXT.data.automation.start.agency);
+  await press(next);
+  expect(getDisplayed()).toBe(first);
+  // There is nobody else to manage
+  await expect(press(next)).rejects.toThrow();
 });
