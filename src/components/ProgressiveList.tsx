@@ -1,6 +1,6 @@
 /** Long lists whose elements are created one after the other, to display the screen faster. */
 import React, { Fragment, memo, ReactNode, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { View, ViewStyle } from 'react-native';
 
 import { getMoveTime } from './movingList';
 
@@ -27,10 +27,14 @@ type Props<T> = {
    * when it contains many shapes.
    */
   isCached?: boolean;
+  /** Style of the cached elements, for instance to stick some of them together. */
+  getStyle?: (item: T) => ViewStyle | undefined;
   children: (item: T, index: number) => ReactNode;
 };
 
-export function ProgressiveList<T>({ items, getKey, isCached = false, children }: Props<T>) {
+export function ProgressiveList<T>({
+  items, getKey, isCached = false, getStyle, children,
+}: Props<T>) {
   const [number, setNumber] = useState(FIRST_ELEMENTS);
   const isComplete = number >= items.length;
   useEffect(() => {
@@ -57,7 +61,9 @@ export function ProgressiveList<T>({ items, getKey, isCached = false, children }
   return items.slice(0, number).map((item, index) => {
     const element = <ListElement item={item} index={index} render={children} />;
     return isCached ? (
-      <View key={getKey(item)} renderToHardwareTextureAndroid collapsable={false}>
+      <View
+        key={getKey(item)} renderToHardwareTextureAndroid collapsable={false}
+        style={getStyle?.(item)}>
         {element}
       </View>
     ) : <Fragment key={getKey(item)}>{element}</Fragment>;

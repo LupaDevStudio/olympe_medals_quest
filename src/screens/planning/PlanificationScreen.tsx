@@ -24,11 +24,11 @@ import { getPlanningsWarnings } from '../../engine/warnings';
 import type { AutomationId } from '../../engine/types';
 import { TEXT } from '../../i18n/text';
 import { openMessage, openQuestion } from '../../popups';
-import { RATIOS, useLayout } from '../../theme';
+import { RATIOS, SIZES, useLayout } from '../../theme';
 import { checkWaitingCharacter } from '../immediateDialogs';
 import { BalanceDetails } from './BalanceDetails';
 import { PlanningCard } from './PlanningCard';
-import { PlanningGroup } from './PlanningGroup';
+import { PlanningGroup, PlanningGroupMember } from './PlanningGroup';
 
 const MAX_WARNINGS = 5;
 
@@ -89,8 +89,13 @@ function askFinishTrimester(game: Game): void {
 }
 
 type Group = { id: 'competitions' | AutomationId; athletes: Athlete[] };
-/** Card of an athlete, or header of a group. */
-type Item = { key: string; athlete?: Athlete; group?: Group };
+/** Card of an athlete, who can be inside a group, or header of a group. */
+type Item = {
+  key: string;
+  athlete?: Athlete;
+  group?: Group;
+  position?: 'inside' | 'last';
+};
 
 const getGroupName = (id: Group['id']): string => id === 'competitions'
   ? TEXT.data.planification.group_competitions : TEXT.data.rooms[getAutomationRoom(id)].name;
@@ -108,7 +113,11 @@ function getItems(game: Game, isGroupOpen: (id: string) => boolean): Item[] {
   return [
     ...others.map(createItem),
     ...groups.filter(({ athletes }) => athletes.length > 0).flatMap(group => [
-      { key: group.id, group }, ...isGroupOpen(group.id) ? group.athletes.map(createItem) : []]),
+      { key: group.id, group }, ...isGroupOpen(group.id) ? group.athletes.map(
+        (athlete, index): Item => ({
+          ...createItem(athlete),
+          position: index === group.athletes.length - 1 ? 'last' : 'inside',
+        })) : []]),
   ];
 }
 
@@ -133,16 +142,27 @@ export function PlanificationScreen() {
       )}>
       {area => {
         const width = area.width - LIST_MARGINS * unit;
+        const renderAthlete = (athlete: Athlete, cardWidth: number, index: number) => (
+          <PlanningCard
+            athlete={athlete} width={cardWidth}
+            isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
+            guideId={index === 0 ? 'planning_card' : undefined}
+          />
+        );
         return (
           <Card width={area.width} title={planification.planification} style={{ height: area.height }}>
             <ScrollArea isMain isLong>
-              <ProgressiveList isCached items={items} getKey={({ key }) => key}>
-                {({ group, athlete }, index) => athlete !== undefined ? (
-                  <PlanningCard
-                    athlete={athlete} width={width}
-                    isFolded={isFolded(athlete.id)} onFold={() => toggle(athlete.id)}
-                    guideId={index === 0 ? 'planning_card' : undefined}
-                  />
+              <ProgressiveList
+                isCached items={items} getKey={({ key }) => key}
+                // The pieces of a group are stuck together
+                getStyle={({ position }) =>
+                  position === undefined ? undefined : { marginTop: -SIZES.margin * unit }}>
+                {({ group, athlete, position }, index) => athlete !== undefined ? (
+                  position === undefined ? renderAthlete(athlete, width, index) : (
+                    <PlanningGroupMember width={width} isLast={position === 'last'}>
+                      {cardWidth => renderAthlete(athlete, cardWidth, index)}
+                    </PlanningGroupMember>
+                  )
                 ) : (
                   <PlanningGroup
                     title={getGroupName(group!.id)} athletes={group!.athletes}
