@@ -1885,7 +1885,10 @@
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter.",
         "agency_button": "Tu m'confies ton athlète avec c'bouton. J'm'occupe du boulot, du repos et des soins.",
         "center_button": "Ce bouton envoie ton athlète à l'académie : il s'y entraîne tout seul ! Mais il rate mes compétitions d'été. Je ne pleure pas, c'est la poussière.",
-        "distribution_tile": "Voici mon tableau. En rouge, les sports que personne ne pratique. Touche-les pour voir les candidats, et vite : ils me font mal aux yeux."
+        "distribution_tile": "Voici mon tableau. En rouge, les sports que personne ne pratique. Touche-les pour voir les candidats, et vite : ils me font mal aux yeux.",
+        "pin_portrait": "Le badge sur le portrait montre son meilleur sport. Mais cet athlète en pratique plusieurs, et il y a de la place pour quatre badges !",
+        "pin_sport": "Touche « @ » pour l'épingler sur le portrait, à côté du premier.",
+        "pin_end": "Et voilà ! Les sports avec une épingle dorée sont sur le portrait. Touche-les à nouveau pour les enlever. Moi, personne ne m'a jamais épinglé."
     },
     "accessibility": {
         "back": "Retour",

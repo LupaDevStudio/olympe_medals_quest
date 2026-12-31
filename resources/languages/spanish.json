@@ -1885,7 +1885,10 @@
         "sports_complex_extension": "Y si amplía el complejo, tendrá más plazas para sus atletas y nuevas salas que comprar.",
         "agency_button": "Con este botón me dejas a tu atleta. Yo m'encargo del trabajo, el descanso y los cuidaos.",
         "center_button": "Este botón envía a tu atleta a la academia: ¡allí entrena él solo! Pero se pierde mis competiciones de verano. No lloro, es el polvo.",
-        "distribution_tile": "Este es mi tablero. En rojo, los deportes que nadie practica. Tócalos para ver a los candidatos, y rápido: me hacen daño a la vista."
+        "distribution_tile": "Este es mi tablero. En rojo, los deportes que nadie practica. Tócalos para ver a los candidatos, y rápido: me hacen daño a la vista.",
+        "pin_portrait": "La insignia del retrato muestra su mejor deporte. Pero este atleta practica varios, ¡y hay sitio para cuatro insignias!",
+        "pin_sport": "Toca «@» para fijarlo en el retrato, junto al primero.",
+        "pin_end": "¡Ya está! Los deportes con un alfiler dorado están en el retrato. Tócalos otra vez para quitarlos. A mí nadie me ha fijado nunca."
     },
     "accessibility": {
         "back": "Volver",

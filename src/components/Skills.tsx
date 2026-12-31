@@ -115,7 +115,7 @@ function SkillRow({
             {isPinned !== undefined && (
               <Icon
                 name="pin" size={LEVEL_UP_WIDTH * width}
-                color={isPinned ? COLORS.gold : COLORS.disabled}
+                color={isPinned ? COLORS.gold : COLORS.grayText}
               />
             )}
           </View>
@@ -154,8 +154,11 @@ export function SkillsList({
           key={id} id={id} skill={skill} gain={gains[id] ?? 0}
           hasLevelUp={hasLevelUp || onPin !== undefined}
           {...onPin !== undefined && id in SPORTS
-            ? { isPinned: pinnedSports?.includes(id) ?? false, onPress: () => onPin(id) } : {}}
-          width={width} guideId={hasGuide && id === firstTalent ? 'flames' : undefined}
+            ? {
+              isPinned: pinnedSports?.includes(id) ?? false, onPress: () => onPin(id),
+              guideId: `pin_${id}`,
+            } : { guideId: hasGuide && id === firstTalent ? 'flames' : undefined }}
+          width={width}
           isUseless={mainSport !== '' && id in TEXT.data.stats &&
             !SPORTS[mainSport].stats.includes(id as StatId)}
         />

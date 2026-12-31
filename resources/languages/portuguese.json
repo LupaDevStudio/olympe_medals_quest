@@ -1885,7 +1885,10 @@
         "sports_complex_extension": "E, ampliando o complexo, o senhor terá mais vagas para seus atletas e novas salas para comprar.",
         "agency_button": "Com esse botão ocê deixa seu atleta comigo. Eu cuido do trabalho, do descanso e do tratamento.",
         "center_button": "Este botão manda seu atleta para a academia: lá ele treina sozinho! Mas perde minhas competições de verão. Não estou chorando, é a poeira.",
-        "distribution_tile": "Aqui está meu quadro. Em vermelho, os esportes que ninguém pratica. Toque neles para ver os candidatos, e rápido: eles me doem nos olhos."
+        "distribution_tile": "Aqui está meu quadro. Em vermelho, os esportes que ninguém pratica. Toque neles para ver os candidatos, e rápido: eles me doem nos olhos.",
+        "pin_portrait": "O emblema no retrato mostra seu melhor esporte. Mas este atleta pratica vários, e há lugar para quatro emblemas!",
+        "pin_sport": "Toque em “@” para fixá-lo no retrato, ao lado do primeiro.",
+        "pin_end": "Pronto! Os esportes com um alfinete dourado estão no retrato. Toque neles de novo para tirá-los. A mim, ninguém nunca fixou."
     },
     "accessibility": {
         "back": "Voltar",

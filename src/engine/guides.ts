@@ -3,6 +3,7 @@ import { ACTIVITIES } from './activities';
 import type { Athlete } from './athlete';
 import { SPORTS } from './data';
 import type { Game } from './game';
+import { maxBy } from './math';
 import type { ActivityCategory } from './types';
 import { MenuId, mustChooseSport } from './tasks';
 
@@ -167,6 +168,16 @@ export const EXPLANATIONS: Record<string, Explanation> = {
 export const POPUP_TUTORIALS = ['endless'];
 /** Guides finished when the state of the game changes, and not when a screen is displayed. */
 export const STATE_GUIDES = ['talk', ...Object.keys(PLANNING_GUIDES), 'inscription', 'sport'];
+
+/** Guide showing how to pin the sports on the portrait of an athlete. */
+export const GUIDE_PIN = 'pin';
+
+/** Best sport which is not on the portrait of an athlete, `null` if there is not any. */
+export function getSportToPin(game: Game, athlete: Athlete): string | null {
+  const displayed = athlete.getDisplayedSports(game.unlockedSports);
+  const others = Object.keys(athlete.sports).filter(id => !displayed.includes(id));
+  return maxBy(others, id => athlete.sports[id].points) ?? null;
+}
 
 /** Athlete whose planning is explained, only while there is nobody else in the team. */
 export function getGuidedAthlete(game: Game): Athlete | null {

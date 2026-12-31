@@ -1,14 +1,15 @@
 /** Next thing to show to the user: what to do now, or explanation of something new. */
-import { ROUTER, ScreenId } from '../app/router';
+import { ROUTER, ScreenId, ScreensParams } from '../app/router';
 import { OVERLAYS } from '../app/overlays';
 import { SESSION } from '../app/session';
 import { SPORTS, SPORTS_IDS } from '../engine/data';
 import type { Game } from '../engine/game';
 import {
   EXPLANATIONS, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
-  getPendingExplanations, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
+  getPendingExplanations, getSportToPin, GUIDE_PIN, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
   STATE_GUIDES,
 } from '../engine/guides';
+import { TEXT } from '../i18n/text';
 import { getAthletesForFight } from '../engine/sorting';
 import { USER_DATA } from '../engine/userData';
 import { ACTIVITY_POPUP_STATE } from './popupState';
@@ -69,7 +70,7 @@ class GuideManager {
       step = this.getExplanation(
         game, isActivityPopup ? PLACE_ACTIVITY_POPUP : screenId, visitKey);
     }
-    step ??= this.getGuideStep(game, screenId, isActivityPopup);
+    step ??= this.getGuideStep(game, screenId, isActivityPopup) ?? this.getPinStep(game, visitKey);
     return step && {
       characterId: GUIDE_CHARACTERS[this.guideId ?? ''] ?? DEFAULT_CHARACTER, activityName: '',
       isExplanation: false, ...step,
@@ -293,6 +294,37 @@ class GuideManager {
       step = show(`${guideId}_confirm`, `group_${selectedName}`, 'confirm_button');
     }
     return step && { ...step, activityName };
+  }
+
+  /** Pin a sport from the profile of the first athlete who practises several ones. */
+  private getPinStep(game: Game, visitKey: number): Step | null {
+    const { current } = ROUTER;
+    if (current.id !== 'athlete' || OVERLAYS.top !== undefined || this.guideId !== null ||
+        game.finishedGuides.includes(GUIDE_PIN) || this.explainedVisit === visitKey) {
+      return null;
+    }
+    const { athlete } = current.params as ScreensParams['athlete'];
+    if (!game.team.includes(athlete) || Object.keys(athlete.sports).length < 2) {
+      return null;
+    }
+    const hasPinned = game.team.some(({ pinnedSports }) => pinnedSports !== null);
+    if (!this.explainedMessages.has('pin_portrait')) {
+      // The user may have found how to do it alone
+      return hasPinned ? this.finishGuide(game, GUIDE_PIN)
+        : this.explain('pin_portrait', 'portrait');
+    }
+    if (hasPinned) {
+      this.scrollTo('portrait');
+      return this.explain('pin_end', 'portrait') ?? this.finishGuide(game, GUIDE_PIN);
+    }
+    const sportId = getSportToPin(game, athlete);
+    if (sportId === null) {
+      return null;
+    }
+    const target = `pin_${sportId}`;
+    this.scrollTo(target);
+    const step = show('pin_sport', target);
+    return step && { ...step, activityName: TEXT.data.sports[sportId].name };
   }
 
   private getInscriptionStep(game: Game): Step | null {

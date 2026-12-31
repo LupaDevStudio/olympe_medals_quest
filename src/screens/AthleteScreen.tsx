@@ -71,7 +71,9 @@ function MainInformation({ athlete, width }: { athlete: Athlete; width: number }
     <Card width={width}>
       <Row gap={SIZES.margin} style={{ padding: margin }}>
         <View style={{ gap: margin }}>
-          <AthletePortrait athlete={athlete} size={portraitSize} hasBadge hasHurtIcon />
+          <Touchable guideId="portrait" style={{}}>
+            <AthletePortrait athlete={athlete} size={portraitSize} hasBadge hasHurtIcon />
+          </Touchable>
           {canFire && (
             <Button
               label={TEXT.data.athlete.fire} color="red" width={portraitSize}

@@ -1885,7 +1885,10 @@
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy.",
         "agency_button": "You leave me your athlete with this button. I'll handle work, rest and care.",
         "center_button": "This button sends your athlete to the academy, to train on their own! But they miss my summer competitions. I'm not crying, it's the dust.",
-        "distribution_tile": "Here is my board. In red, the sports nobody practises. Touch them to see the candidates, and quickly: they hurt my eyes."
+        "distribution_tile": "Here is my board. In red, the sports nobody practises. Touch them to see the candidates, and quickly: they hurt my eyes.",
+        "pin_portrait": "The badge on the portrait shows the best sport. But this athlete practises several, and there is room for four badges!",
+        "pin_sport": "Touch “@” to pin it to the portrait, next to the first one.",
+        "pin_end": "There you go! The sports with a golden pin are on the portrait. Touch them again to remove them. Nobody has ever pinned me."
     },
     "accessibility": {
         "back": "Back",
