@@ -71,11 +71,15 @@ export const HAIRCUTS_WITHOUT_HEADBAND = [
   'long_fringe', 'bowl', 'bald', 'buzz', 'mohawk', 'messy', 'side_swept', 'pixie', 'spiky',
   'bob_fringe', 'side_braid', 'curtains', 'mullet'];
 
-/* Everything which can be drawn, the last items being only given to the recent athletes */
+/* Everything which can be chosen randomly, the last items being only given to the recent athletes */
 
 export const ALL_HAIR_COLORS = [...NATURAL_HAIR_COLORS, ...FANCY_HAIR_COLORS, WHITE_HAIR_COLOR];
 export const ALL_EYES_COLORS = [...EYES_COLORS, PURPLE_EYES_COLOR];
 export const ALL_CLOTHES_COLORS = [...CLOTHES_COLORS, ...NEW_CLOTHES_COLORS];
+/** The user has more choices: adding them above would change the faces of the other athletes. */
+export const CUSTOM_EYES_COLORS = [...ALL_EYES_COLORS, '#e3ac1c', '#c42a2e', '#e2562a'];
+export const CUSTOM_CLOTHES_COLORS = [
+  ...ALL_CLOTHES_COLORS, ['#b07d2e', '#f6e6bd'], ['#7c5422', '#e2b54c'], ['#e0492a', '#1b1e27']];
 export const ALL_HAIRCUTS: Record<Gender, string[]> = {
   female: [...HAIRCUTS.female, ...NEW_HAIRCUTS.female],
   male: [...HAIRCUTS.male, ...NEW_HAIRCUTS.male],

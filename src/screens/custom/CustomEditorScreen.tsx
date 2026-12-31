@@ -18,8 +18,8 @@ import { USER_DATA } from '../../engine/userData';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
 import {
-  ALL_CLOTHES_COLORS, ALL_EYES_COLORS, ALL_HAIR_COLORS, ALL_HAIRCUTS, Appearance, BEARDS, CLOTHES,
-  EARRINGS, EYEBROWS, EYES, generateAppearance, GLASSES, HAIRCUTS_WITHOUT_HEADBAND,
+  ALL_HAIR_COLORS, ALL_HAIRCUTS, Appearance, BEARDS, CLOTHES, CUSTOM_CLOTHES_COLORS,
+  CUSTOM_EYES_COLORS, EARRINGS, EYEBROWS, EYES, generateAppearance, GLASSES, HAIRCUTS_WITHOUT_HEADBAND,
   HEADBAND_COLORS, HEADS, MOUTHS, NOSES, SKIN_COLORS,
 } from '../../portraits/features';
 import { COLORS, FONT_SIZES, RATIOS, SIZES, useLayout } from '../../theme';
@@ -41,7 +41,7 @@ const SHAPES = {
 };
 const toColors = (colors: string[]) => colors.map(color => [color]);
 const COLORS_OPTIONS = {
-  skin: toColors(SKIN_COLORS), eyes: toColors(ALL_EYES_COLORS),
+  skin: toColors(SKIN_COLORS), eyes: toColors(CUSTOM_EYES_COLORS),
   hair: toColors(ALL_HAIR_COLORS),
   headband: [null, ...toColors(HEADBAND_COLORS)],
 };
@@ -119,7 +119,7 @@ function Features({ tab, appearance, onChange }: FeaturesProps) {
             onSelect={clothes => onChange({ clothes })}
           />
           <ColorsRow
-            name={texts.clothes_color} colors={ALL_CLOTHES_COLORS} selected={appearance.clothesColor}
+            name={texts.clothes_color} colors={CUSTOM_CLOTHES_COLORS} selected={appearance.clothesColor}
             onSelect={color => onChange({ clothesColor: color![0], detailsColor: color![1] })}
           />
           {HAIRCUTS_WITHOUT_HEADBAND.includes(appearance.haircut) ? (
