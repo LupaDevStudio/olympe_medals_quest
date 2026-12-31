@@ -26,6 +26,7 @@ import { SportsMenuScreen } from '../screens/sports/SportsMenuScreen';
 import { SportsComplexScreen } from '../screens/SportsComplexScreen';
 import { TeamScreen } from '../screens/TeamScreen';
 import { TutorialScreen } from '../screens/TutorialScreen';
+import { DialogsViewerScreen } from '../screens/viewer/DialogsViewerScreen';
 import { ScreenId, ScreensParams, useCurrentVisit } from './router';
 
 const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
@@ -37,6 +38,7 @@ const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
   custom_athletes: CustomAthletesScreen,
   custom_editor: CustomEditorScreen,
   save: SaveScreen,
+  dialogs_viewer: DialogsViewerScreen,
   game: GameScreen,
   dialog: DialogScreen,
   team: TeamScreen,

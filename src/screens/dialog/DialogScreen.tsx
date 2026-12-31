@@ -2,6 +2,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 
+import { useScreenBack } from '../../app/back';
 import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION } from '../../app/session';
 import { playDialogSound, playShake, stopDialogSound } from '../../audio/effects';
@@ -26,13 +27,18 @@ import { useTalkingText } from './useTalkingText';
 /** The instructions are only displayed during this dialog. */
 const FIRST_DIALOG = 'introduction';
 
+const closePreview = () => ROUTER.goBack();
+
 type CurrentDialog = { id: string; onEnd: () => void };
 
 export function DialogScreen({
-  dialogId, athleteName = '', isDilemma = false, nextScreen,
+  dialogId, athleteName = '', isDilemma = false, nextScreen, previewGame,
 }: ScreensParams['dialog']) {
   const { height, width, insets } = useLayout();
-  const { game } = SESSION;
+  const game = previewGame ?? SESSION.game;
+  // Nothing is saved while the dialogs are only being read
+  const isPreview = previewGame !== undefined;
+  useScreenBack(isPreview ? closePreview : undefined);
 
   const openProfile = useCallback((athlete: Athlete, onClose: () => void) => openAthlete({
     athlete, skills: athlete.getSkills(athlete.getMainSport(game.unlockedSports)), onClose,
@@ -57,6 +63,10 @@ export function DialogScreen({
     ), goBack);
   };
   const finish = () => {
+    if (isPreview) {
+      closePreview();
+      return;
+    }
     // The credits are displayed after the last dialog of the story
     const { ending } = getEvent(dialogId).effects ?? {};
     finishDialog(game, dialogId);
@@ -79,7 +89,7 @@ export function DialogScreen({
   const [number, displayAll] = useTalkingText(frame);
   const { shake, isShaking, style: shakeStyle } = useShake();
   // The dialogs already seen during another game can be skipped
-  const [canSkip] = useState(() => USER_DATA.seenDialogs.includes(dialogId));
+  const [canSkip] = useState(() => isPreview || USER_DATA.seenDialogs.includes(dialogId));
 
   const goToNextFrame = () => {
     if (index + 1 < frames.length) {

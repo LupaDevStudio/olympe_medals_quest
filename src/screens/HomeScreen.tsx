@@ -59,6 +59,9 @@ export function HomeScreen() {
   const olympeHeight = 0.66 * height;
   const playHeight = 0.085 * height;
   const iconSize = Math.min(0.07 * height, 0.145 * width);
+  // Just above the achievements and the settings
+  const secondRowBottom =
+    insets.bottom + 0.06 * height + (playHeight + iconSize) / 2 + 0.02 * height;
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.darkBlue, alignItems: 'center' }}>
       <Background name="elysia_island" />
@@ -77,15 +80,17 @@ export function HomeScreen() {
           height: logoWidth / LOGO_RATIO, transform: [{ scale: logoScale }],
         }}
       />
-      <View
-        style={{
-          position: 'absolute', left: 0.04 * width,
-          // Just above the achievements
-          bottom: insets.bottom + 0.06 * height + (playHeight + iconSize) / 2 + 0.02 * height,
-        }}>
+      <View style={{ position: 'absolute', left: 0.04 * width, bottom: secondRowBottom }}>
         <IconButton
           icon="recruit" label={custom.title} size={iconSize} iconRatio={0.6}
           onPress={() => ROUTER.navigate('custom_athletes')}
+        />
+      </View>
+      {/* Temporary menu used to read all the dialogs */}
+      <View style={{ position: 'absolute', right: 0.04 * width, bottom: secondRowBottom }}>
+        <IconButton
+          icon="tutorial" label="Relecture des dialogues" size={iconSize} iconRatio={0.6}
+          onPress={() => ROUTER.navigate('dialogs_viewer')}
         />
       </View>
       <View

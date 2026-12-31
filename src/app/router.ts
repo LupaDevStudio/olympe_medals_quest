@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react';
 
 import type { Athlete } from '../engine/athlete';
+import type { Game } from '../engine/game';
 import type { GroupId } from '../engine/plannings';
 import type { MenuId } from '../engine/tasks';
 import type { AutomationId } from '../engine/types';
@@ -27,6 +28,8 @@ export type ScreensParams = {
   /** Create a new athlete if the id is missing. */
   custom_editor: { customId?: string };
   save: NoParams;
+  /** Temporary menu used to read all the dialogs. */
+  dialogs_viewer: NoParams;
   /** Consequences of the last decision, displayed after its dialog. */
   game: { dilemmaEffects?: string };
   dialog: {
@@ -35,6 +38,8 @@ export type ScreensParams = {
     /** Whether the user has to take a decision at the end of the dialog. */
     isDilemma?: boolean;
     nextScreen: ScreenId;
+    /** Imaginary game used to read the dialog again, without any consequence. */
+    previewGame?: Game;
   };
   /** Filters chosen by a shortcut, which are not kept for the next visits. */
   team: { filters?: TeamFilters };

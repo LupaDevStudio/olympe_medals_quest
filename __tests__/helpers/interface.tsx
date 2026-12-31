@@ -91,3 +91,9 @@ export const findHosts = (predicate: (element: ReactTestInstance) => boolean) =>
 
 /** All the texts displayed. */
 export const getTexts = (): string => JSON.stringify(renderer.toJSON());
+
+/** Touch the scene of a dialog, which is not a button. */
+export async function pressDialog(): Promise<void> {
+  const [scene] = renderer.root.findAll(({ props }) => props.testID === 'dialog' && props.onPress);
+  await act(async () => scene.props.onPress());
+}

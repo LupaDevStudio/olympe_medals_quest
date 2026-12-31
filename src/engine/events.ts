@@ -23,7 +23,7 @@ const FIRST_PERFORMERS: Record<string, string[]> = {
 /** Limit of the raise of an athlete each year, the rest being asked the next year. */
 const MAX_YEARLY_RAISE = 0.5;
 /** Effects of the dialogs making some athletes unavailable. */
-const HARMFUL_EFFECTS = ['epidemic', 'partial_epidemic', 'injured_athlete'];
+export const HARMFUL_EFFECTS = ['epidemic', 'partial_epidemic', 'injured_athlete'];
 const PROBABILITY_PARTIAL_EPIDEMIC = 0.4;
 
 export function getEvent(dialogId: string): GameEvent {
