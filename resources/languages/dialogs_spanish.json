@@ -9222,7 +9222,8 @@
             "character": "ariane",
             "expression": "delighted",
             "text": "Y... ¡corten! ¡Ya lo tenemos! ¡Dos semanas de rodaje!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "clapperboard"
         },
         {
             "character": "phil_coach",

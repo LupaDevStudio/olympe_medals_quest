@@ -49,6 +49,7 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "bubbles": (AMBIENCE, 0.5, [(150, 11.3, 18.4, 0, 1, 1)]),
     "carpentry": (EVENT, 0.2, [(559, 3.02, 6, 0, 1, 1), (5, 7.1, 9.5, 3.1, 1, 1)]),
     "chair": (EVENT, 0.1, [(3053, 0.27, 0.85, 0, 0.75, 1), (3053, 0.27, 0.85, 0.85, 0.88, 0.8)]),
+    "clapperboard": (EVENT, 0.2, [(1011, 16.15, 16.75, 0, 1, 1)]),
     "clay": (EVENT, 0.15, [(495, 7.78, 8.8, 0, 1, 1)]),
     "cutlery": (AMBIENCE, 1, [(1193, 11.4, 19.2, 0, 1, 1)]),
     "door_close": (EVENT, 0.2, [(1501, 0.15, 0.9, 0, 1, 1)]),

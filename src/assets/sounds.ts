@@ -26,6 +26,7 @@ export const DIALOG_SOUNDS: Record<string, number> = {
   'bubbles': require('../../resources/sounds/bubbles.wav'),
   'carpentry': require('../../resources/sounds/carpentry.wav'),
   'chair': require('../../resources/sounds/chair.wav'),
+  'clapperboard': require('../../resources/sounds/clapperboard.wav'),
   'clay': require('../../resources/sounds/clay.wav'),
   'cutlery': require('../../resources/sounds/cutlery.wav'),
   'door_close': require('../../resources/sounds/door_close.wav'),

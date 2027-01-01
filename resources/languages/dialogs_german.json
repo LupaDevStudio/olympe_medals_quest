@@ -9222,7 +9222,8 @@
             "character": "ariane",
             "expression": "delighted",
             "text": "Und ... Schnitt! Das ist im Kasten! Zwei Wochen Dreh!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "clapperboard"
         },
         {
             "character": "phil_coach",
