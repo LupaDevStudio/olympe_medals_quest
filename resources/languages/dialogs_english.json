@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... On nothing. I'll hold it. All day long.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(They are made for each other. She tidies up, and he no longer dares touch anything.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

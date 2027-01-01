@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... Sur rien. Je vais le tenir. Toute la journée.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Ils sont faits pour s'entendre. Elle range, et lui n'ose plus toucher à rien.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

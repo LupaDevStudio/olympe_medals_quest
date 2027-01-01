@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... Su niente. Lo terrò in mano. Tutto il giorno.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Sono fatti per intendersi. Lei mette in ordine, e lui non osa più toccare niente.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... De nada. Lo voy a sujetar. Todo el día.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Están hechos para entenderse. Ella ordena, y él ya no se atreve a tocar nada.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

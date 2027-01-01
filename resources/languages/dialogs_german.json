@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... Auf nichts. Ich halte ihn. Den ganzen Tag.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Die beiden passen perfekt zusammen. Sie räumt auf, und er traut sich nicht mehr, etwas anzufassen.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

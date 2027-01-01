@@ -1774,12 +1774,6 @@
             "expression": "embarrassed",
             "text": "... De nada. Vou ficar segurando. O dia inteiro.",
             "background": "training_center"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Foram feitos para se entender. Ela arruma, e ele não ousa mais tocar em nada.)",
-            "background": "training_center"
         }
     ],
     "narcisse_distribution": [
