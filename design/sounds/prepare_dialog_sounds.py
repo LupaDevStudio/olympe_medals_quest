@@ -72,7 +72,7 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "power_off": (EVENT, 0.2, [(1092, 0.27, 0.9, 0, 1, 1)]),
     "power_on": (EVENT, 0.2, [(1092, 2.4, 3, 0, 1, 1)]),
     # Somebody who is coming closer
-    "running": (EVENT, 0.1, [
+    "running": (EVENT - 6, 0.1, [
         (514, 5.64 + 0.36 * step, 6 + 0.36 * step, 0.36 * step, 1, 0.12 * 1.42**step) for step in range(7)]),
     "sea": (BACKGROUND, 4, [(267, 20, 45, 0, 1, 1)]),
     "ship_horn": (EVENT, 0.4, [(3507, 0, 4.4, 0, 1, 1)]),
