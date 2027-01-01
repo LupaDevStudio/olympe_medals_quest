@@ -36,7 +36,10 @@ const VOWELS_GROUPS: Record<string, string> = {
 const LETTERS_PER_SYLLABLE = 5;
 const MIN_SYLLABLE_DURATION = 0.125;
 const MAX_SYLLABLE_DURATION = 0.17;
-/** Time during which two syllables are mixed, to link them. */
+/**
+ * Time during which two syllables are mixed, to link them. Their pitch slides from one to the other
+ * meanwhile, since two different pitches heard together would crackle.
+ */
 const LINK_DURATION = 0.045;
 const START_DURATION = 0.012;
 const END_DURATION = 0.09;
@@ -144,24 +147,87 @@ function getPitch(position: number, left: number, mark: string, expression: stri
   return average * (1 + amplitude * variation);
 }
 
-type SyllableSound = { start: number; duration: number; isFirst: boolean; isLast: boolean };
+type SyllableSound = {
+  /** Beginning of the syllable in the speech, and in its phrase. */
+  start: number;
+  begin: number;
+  duration: number;
+  isFirst: boolean;
+  isLast: boolean;
+};
 
-/** Mix a syllable with the speech, with another pitch. */
+/** Number of vibrations per second of the voice in a file. */
+export function measureFrequency(voice: Float32Array): number {
+  // The first syllable of the file is a vowel, which is the same after each vibration
+  const [start, size] = [Math.round(0.02 * SAMPLE_RATE), Math.round(0.06 * SAMPLE_RATE)];
+  const shortest = Math.floor(SAMPLE_RATE / 450);
+  const similarities: number[] = [];
+  for (let shift = 0; shift <= SAMPLE_RATE / 70; shift++) {
+    let [product, energy] = [0, 1e-9];
+    for (let index = start; index < start + size; index++) {
+      product += voice[index] * voice[index + shift];
+      energy += voice[index + shift] ** 2;
+    }
+    similarities.push(shift < shortest ? 0 : product / Math.sqrt(energy));
+  }
+  // The voice is also the same after two vibrations: keep the shortest shift
+  const best = Math.max(...similarities);
+  let shift = similarities.findIndex(value => value > 0.9 * best);
+  while (similarities[shift + 1] > similarities[shift]) {
+    shift += 1;
+  }
+  const [before, top, after] = [-1, 0, 1].map(offset => similarities[shift + offset]);
+  return SAMPLE_RATE / (shift + (before - after) / (2 * (before - 2 * top + after)));
+}
+const frequencies = new WeakMap<Float32Array, number>();
+function getFrequency(voice: Float32Array): number {
+  const frequency = frequencies.get(voice) ?? measureFrequency(voice);
+  frequencies.set(voice, frequency);
+  return frequency;
+}
+
+/**
+ * Position in the vibrations of the voice for each sample of a phrase, whose pitch slides from a
+ * syllable to the next one.
+ */
+function getPositions(pitches: number[], duration: number, length: number): Float64Array {
+  const link = Math.round(LINK_DURATION * SAMPLE_RATE);
+  const positions = new Float64Array(length + 1);
+  for (let index = 0; index < length; index++) {
+    const number = Math.min(Math.floor(index / duration), pitches.length - 1);
+    const previous = pitches[Math.max(number - 1, 0)];
+    const ratio = Math.min(1, (index - number * duration) / link);
+    positions[index + 1] = positions[index] + previous + ratio * (pitches[number] - previous);
+  }
+  return positions;
+}
+
+/**
+ * Mix a syllable with the speech. `positions` is common to the whole phrase, so the vibrations of
+ * two syllables are always at the same point when they are mixed.
+ */
 function addSyllable(
   speech: Float32Array, voice: Float32Array, { consonant, vowel }: Omit<Syllable, 'position'>,
-  pitch: number, { start, duration, isFirst, isLast }: SyllableSound,
+  positions: Float64Array, { start, begin, duration, isFirst, isLast }: SyllableSound,
 ): void {
+  // Begin with a whole number of vibrations
+  const period = SAMPLE_RATE / getFrequency(voice);
+  const firstPosition = Math.floor(positions[begin] / period) * period;
   const offset = SYLLABLE_SIZE * (
     CONSONANTS.indexOf(consonant) * VOWELS.length + VOWELS.indexOf(vowel));
   const fadeIn = Math.round((isFirst ? START_DURATION : LINK_DURATION) * SAMPLE_RATE);
   const fadeOut = Math.round((isLast ? END_DURATION : LINK_DURATION) * SAMPLE_RATE);
+  let available = begin;
+  while (available < positions.length && positions[available] - firstPosition < SYLLABLE_SIZE - 1) {
+    available += 1;
+  }
   const length = Math.min(
-    Math.floor((SYLLABLE_SIZE - 1) / pitch),
+    available - begin,
     duration + (isLast ? Math.floor(fadeOut / 2) : fadeOut),
     speech.length - start);
   const endFade = Math.min(fadeOut, length - fadeIn);
   for (let index = 0; index < length; index++) {
-    const position = index * pitch;
+    const position = positions[begin + index] - firstPosition;
     const first = Math.floor(position);
     const ratio = position - first;
     const sample = voice[offset + first] * (1 - ratio) + voice[offset + first + 1] * ratio;
@@ -204,14 +270,20 @@ export function createSpeech(
     const phraseDuration = times[end - 1] + delay - times[start];
     // The syllables are regular, so some of them are not said if the text is too fast
     const number = Math.max(1, round(phraseDuration / duration));
-    const step = limitDuration(phraseDuration / number);
+    const step = Math.round(limitDuration(phraseDuration / number) * SAMPLE_RATE);
+    const phraseVoice = isThinking && thoughtsVoice ? thoughtsVoice : voice;
+    const positions = getPositions(
+      Array.from({ length: number }, (_, index) =>
+        getPitch(index / number, number - 1 - index, mark, expression)),
+      step, number * step + Math.round(END_DURATION * SAMPLE_RATE));
     for (let index = 0; index < number; index++) {
       addSyllable(
-        speech, isThinking && thoughtsVoice ? thoughtsVoice : voice,
+        speech, phraseVoice,
         phraseSyllables[Math.floor(index * phraseSyllables.length / number)],
-        getPitch(index / number, number - 1 - index, mark, expression), {
-          start: Math.round((times[start] + index * step) * SAMPLE_RATE),
-          duration: Math.round(step * SAMPLE_RATE),
+        positions, {
+          start: Math.round(times[start] * SAMPLE_RATE) + index * step,
+          begin: index * step,
+          duration: step,
           isFirst: index === 0,
           isLast: index === number - 1,
         });

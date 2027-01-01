@@ -4,7 +4,7 @@ import type { AudioBuffer } from 'react-native-audio-api';
 import { DIALOG_SOUNDS, EFFECTS, SHAKE_SOUNDS } from '../assets/sounds';
 import { USER_DATA } from '../engine/userData';
 import type { ReportEvent } from '../engine/types';
-import { getEffectsContext, playBuffer, PlayingSound, stopSound } from './context';
+import { getEffectsContext, playBuffer, PlayingSound, SoundEngineId, stopSound } from './context';
 
 export type EffectId =
   | 'achievement' | 'back' | 'click' | 'crowd' | 'defeat' | 'fight_start' | 'injury'
@@ -31,14 +31,16 @@ function loadBuffer(file: number): Promise<AudioBuffer | null> {
   return buffer;
 }
 
-async function playFile(file: number | undefined): Promise<PlayingSound | null> {
+async function playFile(
+  file: number | undefined, engine: SoundEngineId = 'effects',
+): Promise<PlayingSound | null> {
   const volume = USER_DATA.settings.sound_volume;
   if (file === undefined || volume === 0) {
     return null;
   }
   const buffer = await loadBuffer(file);
   try {
-    return buffer === null ? null : playBuffer(buffer, volume);
+    return buffer === null ? null : playBuffer(buffer, volume, engine);
   } catch {
     return null;
   }
@@ -54,7 +56,7 @@ export function playEffect(id: EffectId): void {
 }
 
 export function playShake(type: string): void {
-  playFile(SHAKE_SOUNDS[SHAKES[type]]);
+  playFile(SHAKE_SOUNDS[SHAKES[type]], 'dialogs');
 }
 
 /** Play the sound of the most important event of the trimester. */
@@ -79,10 +81,10 @@ let ambience: DialogSound = null;
 export function playDialogSound(id: string): void {
   if (AMBIENCES.includes(id)) {
     stopDialogAmbience();
-    ambience = playFile(DIALOG_SOUNDS[id]);
+    ambience = playFile(DIALOG_SOUNDS[id], 'dialogs');
   } else {
     stopLineSound();
-    lineSound = playFile(DIALOG_SOUNDS[id]);
+    lineSound = playFile(DIALOG_SOUNDS[id], 'dialogs');
   }
 }
 

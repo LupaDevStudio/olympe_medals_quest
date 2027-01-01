@@ -1,7 +1,7 @@
 /** The engine of the effects must not work all the time, to save the battery. */
 import { AudioBuffer, AudioContext } from 'react-native-audio-api';
 
-import { getEffectsContext, getMusicContext, playBuffer } from '../src/audio/context';
+import { getDialogsContext, getEffectsContext, getMusicContext, playBuffer } from '../src/audio/context';
 
 const buffer = { duration: 2 } as AudioBuffer;
 
@@ -25,5 +25,16 @@ test('the engine of the effects is stopped some seconds after the last sound', (
   jest.advanceTimersByTime(6000);
   expect(effects).toHaveBeenCalledTimes(2);
   expect(music).not.toHaveBeenCalled();
+  jest.useRealTimers();
+});
+
+test('the dialogs have their own engine, stopped in the same way', () => {
+  jest.useFakeTimers();
+  const effects = jest.spyOn(getEffectsContext() as AudioContext, 'suspend').mockClear();
+  const dialogs = jest.spyOn(getDialogsContext() as AudioContext, 'suspend');
+  playBuffer(buffer, 1, 'dialogs');
+  jest.advanceTimersByTime(8000);
+  expect(dialogs).toHaveBeenCalledTimes(1);
+  expect(effects).not.toHaveBeenCalled();
   jest.useRealTimers();
 });
