@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Ocê só aperta um botão, na agenda deles. E se quiser um pra uma competição, pode levar. Depois eu boto ele pra trabalhar de novo.",
+            "text": "Ocê só me dá um toque. E se quiser um pra uma competição, pode levar. Depois eu boto ele pra trabalhar de novo.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Esquenta não, é normal. Tá tudo no menu Instalações. Inté!",
+            "text": "Esquenta não, é normal. Inté!",
             "background": "sports_complex"
         }
     ],

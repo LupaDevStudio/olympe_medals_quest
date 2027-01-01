@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "All you've got is one button to push, in their schedule. And if you want one for a competition, take 'em. I'll put 'em back to work after.",
+            "text": "All you've gotta do is give me a shout. And if you want one for a competition, take 'em. I'll put 'em back to work after.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "No worries. It's all in the Facilities menu. See ya!",
+            "text": "No worries. See ya!",
             "background": "sports_complex"
         }
     ],

@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Tu devi solo premere 'n bottone, nel loro programma. E se ne vuoi uno per 'na gara, te lo prendi. Dopo lo rimetto a lavorare.",
+            "text": "Tu devi solo farmi 'n cenno. E se ne vuoi uno per 'na gara, te lo prendi. Dopo lo rimetto a lavorare.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Figurati, è normale. È tutto nel menu Strutture. Ciao!",
+            "text": "Figurati, è normale. Ciao!",
             "background": "sports_complex"
         }
     ],

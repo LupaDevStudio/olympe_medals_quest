@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Du drückst nur 'nen Knopf, in ihrem Zeitplan. Und wenn du einen für 'nen Wettkampf willst, nimmst du ihn. Danach schick' ich ihn wieder arbeiten.",
+            "text": "Du gibst mir nur Bescheid. Und wenn du einen für 'nen Wettkampf willst, nimmst du ihn. Danach schick' ich ihn wieder arbeiten.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Passt schon. Steht alles im Menü Gebäude. Tschüss!",
+            "text": "Passt schon. Tschüss!",
             "background": "sports_complex"
         }
     ],

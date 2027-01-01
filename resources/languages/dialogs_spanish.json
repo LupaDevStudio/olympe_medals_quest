@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Tú solo tienes que darle a un botón, en su horario. Y si quieres a uno pa una competición, te lo llevas. Luego lo pongo otra vez a trabajar.",
+            "text": "Tú solo tienes que darme un toque. Y si quieres a uno pa una competición, te lo llevas. Luego lo pongo otra vez a trabajar.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Na, de na. Está to en el menú Locales. ¡Hasta luego!",
+            "text": "Na, de na. ¡Hasta luego!",
             "background": "sports_complex"
         }
     ],

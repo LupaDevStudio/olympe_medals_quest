@@ -1588,7 +1588,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Toi, t'as juste un bouton à pousser, dans leur emploi du temps. Et si t'en veux un pour une compétition, tu l'prends. J'le r'mets au boulot après.",
+            "text": "Toi, t'as juste à m'faire signe. Et si t'en veux un pour une compétition, tu l'prends. J'le r'mets au boulot après.",
             "background": "job_room"
         },
         {
@@ -2897,7 +2897,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "T'inquiète, c'est normal. Tout est dans l'menu Locaux. À plus !",
+            "text": "T'inquiète, c'est normal. À plus !",
             "background": "sports_complex"
         }
     ],
