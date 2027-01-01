@@ -4,7 +4,7 @@ import { ACTIVITIES } from '../src/engine/activities';
 import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { isDilemmaPossible } from '../src/engine/dilemmas';
 import {
-  addImmediateNotifications, getKnownTutorials, updateNotifications,
+  addImmediateNotifications, applyDialog, getKnownTutorials, updateNotifications,
 } from '../src/engine/events';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
@@ -224,4 +224,20 @@ test('a dialog which has been removed does not block the games where it was wait
   expect(getKnownTutorials([createGame()])).not.toContain('templates');
   expect(getKnownTutorials([createGame({ seen_dialogs: ['hector_competitions'] })]))
     .toContain('templates');
+});
+
+test('the failed potion only makes about half of the healthy athletes ill', () => {
+  let [ill, total] = [0, 0];
+  for (let index = 0; index < 100; index += 1) {
+    const game = createGame();
+    const [injured, ...healthy] = game.team;
+    game.hurtAthlete(injured, 'injury', 3);
+    const { health } = injured;
+    applyDialog(game, 'diana_potions_bad');
+    expect(injured.health).toEqual(health);
+    ill += healthy.filter(({ isHurt }) => isHurt).length;
+    total += healthy.length;
+  }
+  expect(ill / total).toBeGreaterThan(0.3);
+  expect(ill / total).toBeLessThan(0.7);
 });

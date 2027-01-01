@@ -1232,7 +1232,10 @@
             },
             "probability": 0.02,
             "effects": {
-                "epidemic": 1
+                "partial_epidemic": [
+                    1,
+                    0.5
+                ]
             }
         },
         "diana_epidemic": {
@@ -1251,7 +1254,10 @@
             },
             "probability": 0.015,
             "effects": {
-                "partial_epidemic": 2
+                "partial_epidemic": [
+                    2,
+                    0.4
+                ]
             }
         },
         "theresa_banquet": {

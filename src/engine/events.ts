@@ -24,7 +24,6 @@ const FIRST_PERFORMERS: Record<string, string[]> = {
 const MAX_YEARLY_RAISE = 0.5;
 /** Effects of the dialogs making some athletes unavailable. */
 export const HARMFUL_EFFECTS = ['epidemic', 'partial_epidemic', 'injured_athlete'];
-const PROBABILITY_PARTIAL_EPIDEMIC = 0.4;
 
 export function getEvent(dialogId: string): GameEvent {
   return Object.values(EVENTS).find(events => dialogId in events)?.[dialogId] ?? {};
@@ -283,8 +282,9 @@ const EFFECTS: Record<string, Effect> = {
   objectives: game => generateObjectives(game),
   recruits: addBasicRecruits,
   epidemic: (game, value) => spreadEpidemic(game, value),
-  partial_epidemic: (game, value) =>
-    spreadEpidemic(game, value, PROBABILITY_PARTIAL_EPIDEMIC),
+  // Duration, and probability for each athlete who is not already ill or injured
+  partial_epidemic: (game, [timeAbsent, probability]) =>
+    spreadEpidemic(game, timeAbsent, probability),
   injured_athlete: (game, value, athleteId) => {
     const athlete = game.team.find(({ id }) => id === athleteId);
     if (athlete !== undefined && !athlete.isHurt) {
