@@ -168,6 +168,7 @@ export function PlanificationScreen() {
               <SegmentedControl
                 role="tab" options={tabs.map(id => ({ id, name: getTabName(game, id) }))}
                 selectedId={tab} onSelect={setTab} width={area.width} height={tabsHeight}
+                getGuideId={id => `tab_planning_${id}`}
                 style={{ marginBottom: tabsSpace - tabsHeight }}
               />
             )}

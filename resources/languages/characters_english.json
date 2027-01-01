@@ -78,5 +78,10 @@
         "name": "Icarus",
         "title": "Trainee",
         "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clio",
+        "title": "Director of the Oboulo Agency",
+        "voice": "clio"
     }
 }

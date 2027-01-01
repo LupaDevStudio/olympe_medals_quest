@@ -279,6 +279,7 @@ const EFFECTS: Record<string, Effect> = {
   unlocked_menus: (game, value) => addOnce(game.unlockedMenus, value),
   unlocked_activities: (game, value) => addOnce(game.unlockedActivities, value),
   tutorials: (game, value) => { game.pendingTutorials.push(...value); },
+  guides: (game, value) => addOnce(game.pendingGuides, value),
   objectives: game => generateObjectives(game),
   recruits: addBasicRecruits,
   epidemic: (game, value) => spreadEpidemic(game, value),

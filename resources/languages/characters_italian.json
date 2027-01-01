@@ -78,5 +78,10 @@
         "name": "Icaro",
         "title": "Tirocinante",
         "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clio",
+        "title": "Direttrice dell'Agenzia Allavorho",
+        "voice": "clio"
     }
 }

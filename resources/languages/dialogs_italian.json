@@ -1536,7 +1536,7 @@
             "background": "office"
         }
     ],
-    "simon_agency": [
+    "clio_agency": [
         {
             "character": "phil_coach",
             "expression": "thinking",
@@ -1550,45 +1550,108 @@
             "background": "job_room"
         },
         {
-            "character": "simon",
+            "character": "clio",
             "expression": "neutral",
-            "text": "Ancora? È la quinta volta 'sta settimana.",
-            "background": "job_room"
+            "text": "I piedi.",
+            "background": "job_room",
+            "mystery": [
+                true,
+                true
+            ]
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Simone?! Lavori all'agenzia di collocamento?",
+            "text": "Prego?",
             "background": "job_room"
         },
         {
-            "character": "simon",
+            "character": "clio",
             "expression": "neutral",
-            "text": "Ero venuto a riparar la porta. Cercavano qualcuno.",
+            "text": "Sullo zerbino. Tre volte ciascuno. Col sinistro ne ha fatte quattro.",
+            "background": "job_room",
+            "mystery": [
+                true,
+                true
+            ]
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Clio, direttrice dell'Agenzia Allavorho. È la Sua quinta visita della settimana. E ha stropicciato cinque biglietti.",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "Dimmi... non avresti una soluzione per chi passa da un lavoretto all'altro? Ci perdo tutte le serate.",
+            "text": "Mi scusi. Ho otto atleti da tenere occupati, e ci perdo tutte le serate.",
             "background": "job_room"
         },
         {
-            "character": "simon",
-            "expression": "thinking",
-            "text": "Lasciami le schede. Gli trovo il lavoro meglio pagato, li mando a letto quando gli cala la palpebra, e dal dottore quando tossiscono.",
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Otto programmi? A mano? Con delle... cancellature?",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
-            "expression": "happy",
-            "text": "Lo faresti davvero? Per ognuno di loro?",
+            "expression": "neutral",
+            "text": "Ho una gomma.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Si sieda. No, non su quella sedia, è allineata.",
             "background": "job_room"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Tu devi solo farmi 'n cenno. E se ne vuoi uno per 'na gara, te lo prendi. Dopo lo rimetto a lavorare.",
+            "text": "Ecco fatto, signora Clio. La porta chiude.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Pende di due millimetri, Simone.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nah. La porta è dritta. È il muro che pende.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Il... muro?",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "E per i miei atleti, avrebbe una soluzione?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Me li affidi. Il lavoro meglio pagato, il letto prima dello sfinimento, il medico prima della febbre. Tutto sarà archiviato, controllato e ricontrollato.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "E se me ne serve uno per una gara?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Lei me lo prende in prestito. Me lo restituisce. Nelle stesse condizioni.",
             "background": "job_room"
         },
         {
@@ -1599,9 +1662,9 @@
             "enters": true
         },
         {
-            "character": "simon",
-            "expression": "thinking",
-            "text": "E Lei che sa fare?",
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Lei che cosa sa fare?",
             "background": "job_room"
         },
         {
@@ -1611,16 +1674,112 @@
             "background": "job_room"
         },
         {
-            "character": "simon",
-            "expression": "neutral",
-            "text": "Scrivo «riposo».",
-            "background": "job_room"
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Timbro «riposo».",
+            "background": "job_room",
+            "sound": "stamp"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Otto schede in meno sulla mia scrivania. E una nona, a nome di Ettore, che Simone non è mai riuscito a piazzare.)",
+            "text": "(Otto schede in meno sulla mia scrivania. Si è tenuta anche la mia gomma. Come prova.)",
             "background": "job_room"
+        }
+    ],
+    "clio_academy": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Ecco l'Accademia Dassolo, Phil! La migliore delle migliori accademie! Le mancava solo una direttrice!",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "E chi ha trovato?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Buongiorno. I Suoi manubri erano ordinati per colore. Li ho riordinati per peso. E poi per colore.",
+            "background": "training_center",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Clio?! Ma... e l'agenzia?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Le dirigo entrambe. L'agenzia la mattina, l'accademia il pomeriggio. Nel mezzo, pranzo. Undici minuti.",
+            "background": "training_center"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Ha corretto il nostro organigramma durante il colloquio di lavoro!",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Due frecce si incrociavano.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "E qui che cosa farà dei miei atleti?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Un atleta, uno sport. L'allenamento che serve, il riposo che serve, le cure che servono. Glielo restituisco quando non c'è più niente da correggere.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "E se resta sempre qualche cosina?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Allora resta anche lui. È la parte più bella del mestiere.",
+            "background": "training_center"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Signora direttrice? Ho appoggiato il mio caffè su...",
+            "background": "training_center",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "SU CHE COSA?!",
+            "background": "training_center",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Su niente. Lo terrò in mano. Tutto il giorno.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Sono fatti per intendersi. Lei mette in ordine, e lui non osa più toccare niente.)",
+            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

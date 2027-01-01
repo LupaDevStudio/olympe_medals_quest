@@ -608,6 +608,48 @@
                     "pose": "The head is slightly lowered."
                 }
             }
+        },
+        "clio": {
+            "description": "an elegant woman of about thirty with auburn shoulder-length wavy hair, side-swept bangs, bright green eyes, a strict and impeccable look, a perfectly ironed white shirt buttoned up to the collar and dark teal braces",
+            "original": {
+                "file": "clio.png",
+                "head": {
+                    "top": 0.078,
+                    "chin": 0.752,
+                    "center": 0.49
+                }
+            },
+            "eyes": "bright green eyes",
+            "features": "wavy auburn hair",
+            "expressions": {
+                "happy": {
+                    "face": "a small satisfied smile, eyes gently closed",
+                    "strength": 0.8
+                },
+                "proud": {
+                    "face": "a confident closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
+                    "strength": 0.7
+                },
+                "surprised": {
+                    "face": "horrified surprise, raised eyebrows, lips parted",
+                    "strength": 0.8
+                },
+                "sad": {
+                    "face": "a worried look, inner eyebrows raised, closed mouth",
+                    "pose": "The head is slightly lowered."
+                },
+                "disinterested": {
+                    "face": "an unimpressed look, one eyebrow slightly raised, eyes looking to the side, closed mouth",
+                    "pose": "The head is slightly turned to the side."
+                },
+                "angry": {
+                    "face": "a furious look, frowning eyebrows, closed mouth"
+                },
+                "malicious": {
+                    "face": "a sly closed-mouth smile, half-closed eyes"
+                }
+            }
         }
     },
     "images": {
@@ -881,6 +923,10 @@
         "backgrounds/job_room.jpg": {
             "kind": "room",
             "prompt": "A small open-plan office with a black table, a laptop, a pizza delivery bag, a mover's trolley with cardboard boxes, a pin board covered with small blank notes, daylight."
+        },
+        "backgrounds/training_center.jpg": {
+            "kind": "room",
+            "prompt": "The spotless hall of a modern sports academy, dumbbells perfectly sorted by size and colour on long racks, folded white towels in aligned piles, parallel white lines on a shining floor, small stands at the back, large windows, cool morning light."
         },
         "backgrounds/massage_room.jpg": {
             "kind": "room",

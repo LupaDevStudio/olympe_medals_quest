@@ -15,7 +15,8 @@
         "midas": 1,
         "clerk": 0.9,
         "inspector": 0.95,
-        "icarus": 1.25
+        "icarus": 1.25,
+        "clio": 1.15
     },
     "emotions": {
         "neutral": 1,

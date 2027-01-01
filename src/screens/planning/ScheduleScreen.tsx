@@ -176,7 +176,7 @@ function AutomationButtons({ athlete, width }: { athlete: Athlete; width: number
   if (athlete.automation !== null) {
     return (
       <Button
-        {...size} label={texts.stop} width={width}
+        {...size} label={texts.stop} width={width} guideId="automation_stop"
         onPress={() => {
           stopAutomation(game, athlete);
           SESSION.save();
@@ -290,6 +290,7 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
               </Card>
               <StateRow athlete={athlete} width={contentWidth} />
               <View style={{ gap: SIZES.margin * unit }}>
+                <Touchable guideId="planning" style={{ gap: SIZES.margin * unit }}>
                 {TEXT.getMonths(game.trimester, true).map((month, position) => (
                   <Row key={month} gap={0} style={{ width: contentWidth, justifyContent: 'space-between' }}>
                     <Label
@@ -315,6 +316,7 @@ export function ScheduleScreen({ athlete }: ScreensParams['schedule']) {
                     )}
                   </Row>
                 ))}
+                </Touchable>
                 <AutomationButtons athlete={athlete} width={contentWidth} />
               </View>
             </View>

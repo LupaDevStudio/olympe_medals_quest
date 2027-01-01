@@ -17,6 +17,7 @@ Un potier venu demander une subvention est pris pour « le meilleur des meilleur
 | **Narcisse** | Avocat et lobbyiste | Vaniteux et sans scrupules. Phil le soupçonne d'être un vampire. |
 | **Ariane** | Journaliste | Ancienne voix officielle du FIGHT, intègre, en conflit permanent avec Narcisse. |
 | **Simon** | Maçon officiel de l'île | Peu bavard, toujours prêt à construire. |
+| **Clio** | Directrice de l'agence Oboulo, puis de l'académie Sentrène | Perfectionniste et maniaque : elle compte, aligne et vérifie tout. |
 | **Thérèse** | Cuisinière | Soixante ans de métier. Sa cantine porte le nom de son chat, Gatho. |
 | **Atlas** | Président du FIGHT | Grand orateur. Sa petite-fille Cassie est à l'origine de tout. |
 | **Argus** | Agent du guichet 12 du FIGHT | Imperturbable. Il porte le nom du géant aux cent yeux, et n'a pourtant jamais remarqué Elysia, cachée pendant trente-deux ans sous sa tasse de café. |
@@ -51,6 +52,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Les athlètes réclament et obtiennent des augmentations, vieillissent, et participent chaque été, sauf l'année du FIGHT, à des compétitions nationales, continentales et mondiales.
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
 - Dès qu'un athlète dépasse trente ans, Diane explique à Phil que le potentiel physique baisse un peu chaque année. Hector, vexé, se console : le charme ne vieillit jamais.
+- Quand l'équipe compte huit athlètes, **Clio** reprend leurs plannings à l'agence Oboulo : elle tamponne « repos » sur la fiche d'Hector et confisque la gomme de Phil. Olympe lui confie ensuite l'académie Sentrène, qu'elle dirige l'après-midi, après onze minutes de déjeuner.
 - Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage. Le jour de son premier massage, terrifiée par un genou, elle demande à Phil d'attendre derrière la porte. Le genou fait « crac », mais un bon « crac » : elle n'a plus peur.
 - **Les sponsors** : à partir de l'année 9, une fois le complexe agrandi, Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée. Il leur faut un étage de plus à la salle de presse : c'est ce qui ouvre le niveau 2 d'Elysia News.
 

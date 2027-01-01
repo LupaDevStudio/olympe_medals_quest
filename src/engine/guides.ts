@@ -1,10 +1,12 @@
 /** Guides showing to the user what to do, when something new is introduced by the story. */
 import { ACTIVITIES } from './activities';
 import type { Athlete } from './athlete';
+import { AUTOMATIONS, getAutomaticAthletes, getAutomationRoom, isAutomationUnlocked } from './automation';
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { maxBy } from './math';
-import type { ActivityCategory } from './types';
+import { getCenterSports } from './trainingCenter';
+import type { ActivityCategory, AutomationId } from './types';
 import { MenuId, mustChooseSport } from './tasks';
 
 type PlanningGuide = {
@@ -60,15 +62,21 @@ export const EXPLANATIONS: Record<string, Explanation> = {
     character: 'hector',
     steps: [['planning_months', 'planning_card'], ['planning_budget', 'budget']],
   },
-  agency: {
-    place: 'schedule',
-    character: 'simon',
-    steps: [['agency_button', 'automation_agency']],
-  },
+  // Only for the users who have bought the academy without knowing its director
   center: {
     place: 'schedule',
     character: 'hector',
-    steps: [['center_button', 'automation_center']],
+    steps: [['center_hector', 'automation_center']],
+  },
+  agency_settings: {
+    place: 'sports_complex',
+    character: 'clio',
+    steps: [['agency_settings', `room_${getAutomationRoom('agency')}`]],
+  },
+  center_settings: {
+    place: 'sports_complex',
+    character: 'clio',
+    steps: [['center_settings', `room_${getAutomationRoom('center')}`]],
   },
   skills: {
     place: 'schedule',
@@ -169,6 +177,23 @@ export const POPUP_TUTORIALS = ['endless'];
 /** Guides finished when the state of the game changes, and not when a screen is displayed. */
 export const STATE_GUIDES = ['talk', ...Object.keys(PLANNING_GUIDES), 'inscription', 'sport'];
 
+/** Guides showing how to entrust a first athlete to each building, with the same ids. */
+export const isAutomationGuide = (guideId: string): guideId is AutomationId =>
+  (AUTOMATIONS as string[]).includes(guideId);
+
+/** Whether an athlete can be entrusted to a building, without leaving another one before. */
+export const canBeEntrusted = (game: Game, athlete: Athlete, id: AutomationId): boolean =>
+  athlete.automation === null && isAutomationUnlocked(game, id) &&
+  (id === 'agency' || getCenterSports(game, athlete).length > 0);
+
+/** A building is discovered once an athlete has been entrusted: its settings can be explained. */
+export function finishAutomationGuide(game: Game, id: AutomationId): void {
+  const tutorialId = `${id}_settings`;
+  if (!game.pendingTutorials.includes(tutorialId)) {
+    game.pendingTutorials.push(tutorialId);
+  }
+}
+
 /** Guide showing how to pin the sports on the portrait of an athlete. */
 export const GUIDE_PIN = 'pin';
 
@@ -253,7 +278,10 @@ export function getCurrentGuide(game: Game): string | null {
         candidates.push(id);
       }
     }
-    candidates.push(...game.pendingGuides);
+    // The planning can only be chosen once everybody has been listened to
+    candidates.push(...game.pendingGuides.filter(id => !isAutomationGuide(id) || (isFree &&
+      (getAutomaticAthletes(game, id).length > 0 ||
+        game.team.some(athlete => canBeEntrusted(game, athlete, id))))));
   }
   return candidates.find(id => !game.finishedGuides.includes(id)) ?? null;
 }

@@ -1536,7 +1536,7 @@
             "background": "office"
         }
     ],
-    "simon_agency": [
+    "clio_agency": [
         {
             "character": "phil_coach",
             "expression": "thinking",
@@ -1550,45 +1550,108 @@
             "background": "job_room"
         },
         {
-            "character": "simon",
+            "character": "clio",
             "expression": "neutral",
-            "text": "Encore ? C'est la cinquième fois c'te s'maine.",
-            "background": "job_room"
+            "text": "Vos pieds.",
+            "background": "job_room",
+            "mystery": [
+                true,
+                true
+            ]
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Simon ?! Tu travailles à l'agence pour l'emploi ?",
+            "text": "Pardon ?",
             "background": "job_room"
         },
         {
-            "character": "simon",
+            "character": "clio",
             "expression": "neutral",
-            "text": "J'étais v'nu réparer la porte. Y cherchaient quelqu'un.",
+            "text": "Sur le paillasson. Trois fois chacun. Vous en avez fait quatre à gauche.",
+            "background": "job_room",
+            "mystery": [
+                true,
+                true
+            ]
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Clio, directrice de l'agence Oboulo. C'est votre cinquième visite de la semaine. Et vous avez froissé cinq tickets.",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "Dis-moi... tu n'aurais pas une solution pour ceux qui enchaînent les petits boulots ? J'y passe mes soirées.",
+            "text": "Désolé. J'ai huit athlètes à occuper, et j'y passe mes soirées.",
             "background": "job_room"
         },
         {
-            "character": "simon",
-            "expression": "thinking",
-            "text": "Laisse-moi leurs fiches. J'leur trouve l'métier l'mieux payé, j'les envoie au lit quand y piquent du nez, et chez l'docteur quand y toussent.",
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Huit plannings ? À la main ? Avec des... ratures ?",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
-            "expression": "happy",
-            "text": "Tu ferais ça ? Pour chacun d'eux ?",
+            "expression": "neutral",
+            "text": "J'ai une gomme.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Asseyez-vous. Non, pas sur cette chaise, elle est alignée.",
             "background": "job_room"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Toi, t'as juste à m'faire signe. Et si t'en veux un pour une compétition, tu l'prends. J'le r'mets au boulot après.",
+            "text": "Ça y est, M'dame Clio. Vot' porte, elle ferme.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Elle penche de deux millimètres, Simon.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Nan. La porte, elle est droite. C'est l'mur qui penche.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Le... mur ?",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Et pour mes athlètes, vous auriez une solution ?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Confiez-les-moi. Le métier le mieux payé, le lit avant l'épuisement, le médecin avant la fièvre. Tout sera classé, vérifié, puis revérifié.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Et si j'en ai besoin d'un pour une compétition ?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Vous me l'empruntez. Vous me le rendez. Dans le même état.",
             "background": "job_room"
         },
         {
@@ -1599,9 +1662,9 @@
             "enters": true
         },
         {
-            "character": "simon",
-            "expression": "thinking",
-            "text": "T'sais faire quoi ?",
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Que savez-vous faire ?",
             "background": "job_room"
         },
         {
@@ -1611,16 +1674,112 @@
             "background": "job_room"
         },
         {
-            "character": "simon",
-            "expression": "neutral",
-            "text": "J'mets « repos ».",
-            "background": "job_room"
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Je tamponne « repos ».",
+            "background": "job_room",
+            "sound": "stamp"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Huit fiches de moins sur mon bureau. Et une neuvième, au nom d'Hector, que Simon n'a jamais réussi à placer.)",
+            "text": "(Huit fiches de moins sur mon bureau. Elle a aussi gardé ma gomme. Comme pièce à conviction.)",
             "background": "job_room"
+        }
+    ],
+    "clio_academy": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Voici l'académie Sentrène, Phil ! La meilleure des meilleures académies ! Il ne lui manquait plus qu'une directrice !",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et qui avez-vous trouvé ?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Bonjour. Vos haltères étaient rangés par couleur. Je les ai reclassés par poids. Puis par couleur.",
+            "background": "training_center",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Clio ?! Mais... et l'agence ?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Je dirige les deux. L'agence le matin, l'académie l'après-midi. Entre les deux, je déjeune. Onze minutes.",
+            "background": "training_center"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Elle a corrigé notre organigramme pendant son entretien d'embauche !",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Deux flèches se croisaient.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Et que ferez-vous de mes athlètes, ici ?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Un athlète, un sport. L'entraînement qu'il faut, le repos qu'il faut, les soins qu'il faut. Je vous le rends quand il n'y a plus rien à corriger.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Et s'il reste toujours un petit quelque chose ?",
+            "background": "training_center"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Alors il reste aussi. C'est la plus belle partie du métier.",
+            "background": "training_center"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madame la directrice ? J'ai posé mon café sur...",
+            "background": "training_center",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "SUR QUOI ?!",
+            "background": "training_center",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "... Sur rien. Je vais le tenir. Toute la journée.",
+            "background": "training_center"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Ils sont faits pour s'entendre. Elle range, et lui n'ose plus toucher à rien.)",
+            "background": "training_center"
         }
     ],
     "narcisse_distribution": [

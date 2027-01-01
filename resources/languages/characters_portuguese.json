@@ -78,5 +78,10 @@
         "name": "Ícaro",
         "title": "Estagiário",
         "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clio",
+        "title": "Diretora da Agência Aotrampo",
+        "voice": "clio"
     }
 }

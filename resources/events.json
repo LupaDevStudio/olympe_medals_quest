@@ -250,7 +250,7 @@
                 "objectives": true
             }
         },
-        "simon_agency": {
+        "clio_agency": {
             "immediate": true,
             "year": 5,
             "trimester": 2,
@@ -266,11 +266,36 @@
                 ]
             },
             "effects": {
+                "unlocked_characters": [
+                    "clio"
+                ],
                 "unlocked_modes": [
                     "agency"
                 ],
                 "tutorials": [
                     "agency"
+                ],
+                "guides": [
+                    "agency"
+                ]
+            }
+        },
+        "clio_academy": {
+            "character": "olympe",
+            "immediate": true,
+            "year": 5,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "clio_agency",
+                "min_room_level": [
+                    "training_center",
+                    1
+                ]
+            },
+            "effects": {
+                "guides": [
+                    "center"
                 ]
             }
         },

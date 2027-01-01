@@ -710,7 +710,8 @@ export class Game {
       const room = this.sportsComplex.buyRoom(roomId);
       this.money -= room.price;
       addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
-      if (roomId === ROOM_CENTER && room.level === 1) {
+      // Otherwise its director shows how it works
+      if (roomId === ROOM_CENTER && room.level === 1 && !this.unlockedCharacters.includes('clio')) {
         this.pendingTutorials.push('center');
       }
     }

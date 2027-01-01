@@ -3,10 +3,13 @@ import { ROUTER, ScreenId, ScreensParams } from '../app/router';
 import { OVERLAYS } from '../app/overlays';
 import { SESSION } from '../app/session';
 import { SPORTS, SPORTS_IDS } from '../engine/data';
+import { getAutomaticAthletes } from '../engine/automation';
 import type { Game } from '../engine/game';
+import type { AutomationId } from '../engine/types';
 import {
-  EXPLANATIONS, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
-  getPendingExplanations, getSportToPin, GUIDE_PIN, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
+  canBeEntrusted, EXPLANATIONS, finishAutomationGuide, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
+  getPendingExplanations, getSportToPin, GUIDE_PIN, isAutomationGuide, isPlanningReady, MENU_GUIDES,
+  PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
   STATE_GUIDES,
 } from '../engine/guides';
 import { TEXT } from '../i18n/text';
@@ -19,7 +22,7 @@ import { GuideTargetId, hasTarget, scrollToTarget } from './targets';
 const DEFAULT_CHARACTER = 'hector';
 const GUIDE_CHARACTERS: Record<string, string> = {
   talk: 'olympe', sport: 'narcisse', sports_complex: 'ariane',
-  objectives: 'olympe', sponsors: 'narcisse',
+  objectives: 'olympe', sponsors: 'narcisse', agency: 'clio', center: 'clio',
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
   'game', 'planification', 'schedule', 'team', 'recruit', 'distribution', 'sports_menu', 'sports_complex',
@@ -207,6 +210,9 @@ class GuideManager {
     if (guideId === 'sponsors') {
       return this.getSponsorsStep(game, screenId);
     }
+    if (isAutomationGuide(guideId)) {
+      return this.getAutomationStep(game, guideId, screenId);
+    }
     if (screenId === 'game') {
       const { menu } = MENU_GUIDES[guideId] ?? {};
       return menu === undefined
@@ -241,6 +247,44 @@ class GuideManager {
       }
     }
     return this.finishGuide(game, 'sponsors');
+  }
+
+  /** From the choice of the first athlete entrusted to a building, to the balance of the building. */
+  private getAutomationStep(game: Game, id: AutomationId, screenId: ScreenId): Step | null {
+    const hasAthletes = getAutomaticAthletes(game, id).length > 0;
+    if (!hasAthletes && this.explainedMessages.has(`${id}_planning`)) {
+      // The athlete has already been taken back
+      finishAutomationGuide(game, id);
+      return this.finishGuide(game, id);
+    }
+    if (screenId === 'game') {
+      return hasAthletes ? null : show(`${id}_begin`, 'main_button');
+    }
+    if (screenId === 'planification') {
+      if (!hasAthletes) {
+        // The user can then scroll to choose any athlete
+        const athlete = game.team.find(
+          member => canBeEntrusted(game, member, id) && hasTarget(`planning_${member.id}`));
+        return this.explain(
+          `${id}_card`, athlete === undefined ? 'planning_card' : `planning_${athlete.id}`);
+      }
+      const step = this.explain(`${id}_tab`, `tab_planning_${id}`);
+      if (step === null && this.explainedMessages.has(`${id}_tab`)) {
+        finishAutomationGuide(game, id);
+        return this.finishGuide(game, id);
+      }
+      return step;
+    }
+    if (ROUTER.current.id !== 'schedule') {
+      return null;
+    }
+    const { athlete } = ROUTER.current.params as ScreensParams['schedule'];
+    if (athlete.automation === id) {
+      return this.explain(`${id}_planning`, 'planning') ??
+        this.explain(`${id}_stop`, 'automation_stop');
+    }
+    return !hasAthletes && canBeEntrusted(game, athlete, id)
+      ? show(`${id}_button`, `automation_${id}`) : null;
   }
 
   private getMenuStep(game: Game, guideId: string, screenId: ScreenId): Step | null {

@@ -80,6 +80,7 @@ export const VOICES: Record<string, number> = {
   'ariane': require('../../resources/voices/ariane.wav'),
   'atlas': require('../../resources/voices/atlas.wav'),
   'clerk': require('../../resources/voices/clerk.wav'),
+  'clio': require('../../resources/voices/clio.wav'),
   'daphne': require('../../resources/voices/daphne.wav'),
   'diana': require('../../resources/voices/diana.wav'),
   'hector': require('../../resources/voices/hector.wav'),

@@ -78,5 +78,10 @@
         "name": "Ikarus",
         "title": "Praktikant",
         "voice": "icarus"
+    },
+    "clio": {
+        "name": "Klio",
+        "title": "Direktorin der Agentur Andiarbeit",
+        "voice": "clio"
     }
 }
