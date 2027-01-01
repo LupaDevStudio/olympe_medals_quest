@@ -1,4 +1,4 @@
-# Olympe's Medals Quest
+# Olympe's Medal Quest
 
 Mobile management game for Android and iPhone, made with React Native by LupaDevStudio.
 

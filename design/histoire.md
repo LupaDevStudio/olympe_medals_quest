@@ -1,4 +1,4 @@
-# Olympe's Medals Quest : résumé complet de l'histoire
+# Olympe's Medal Quest : résumé complet de l'histoire
 
 > Établi à partir des dialogues et des événements du jeu (`resources/events.json`, `resources/languages/dialogs_french.json`). Ce document révèle toute l'intrigue, y compris les deux fins.
 

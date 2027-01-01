@@ -14,7 +14,7 @@ import { Language, LANGUAGES, TEXT } from '../i18n/text';
 import { openChoice } from '../popups';
 import { COLORS, FONT_SIZES, useLayout } from '../theme';
 
-const LOGO_RATIO = 1392 / 577;
+const LOGO_RATIO = 1392 / 574;
 const OLYMPE_RATIO = 333 / 500;
 
 export const LANGUAGES_OPTIONS = Object.entries(LANGUAGES)
@@ -74,7 +74,7 @@ export function HomeScreen() {
       />
       <Animated.Image
         source={TITLE.logo} resizeMode="contain" fadeDuration={0}
-        accessible accessibilityLabel="Olympe's Medals Quest" accessibilityRole="header"
+        accessible accessibilityLabel="Olympe's Medal Quest" accessibilityRole="header"
         style={{
           marginTop: insets.top + 0.015 * height, width: logoWidth,
           height: logoWidth / LOGO_RATIO, transform: [{ scale: logoScale }],
