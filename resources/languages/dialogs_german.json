@@ -1776,6 +1776,224 @@
             "background": "training_center"
         }
     ],
+    "clio_wall": [
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Kommen Sie rein, Phil! Schnell! Sehen Sie sich diese Wand an!",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Sie ist ... gerade?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Vollkommen gerade! Endlich werde ich schlafen können!",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Letzter Nagel, Frau Klio.",
+            "background": "job_room",
+            "sound": "hammer"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Bravo, Simon! Das ist schöne Arbeit!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Ich habe es mit der Wasserwaage, dem Lot und der Murmel geprüft.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Mit der Murmel?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Ich lege sie auf den Boden, so. Wenn alles gerade ist, bewegt sie sich nicht.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Klio ... Sie bewegt sich.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Ach ja. Das is' der Boden.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Der ... Boden?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Der geht runter zum Meer. Is' 'ne Insel, Frau Klio. Da geht's überall runter.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Und was würde es kosten ... die Insel gerade zu rücken?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Muss ich erst messen.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Klio hat die Murmel gerade am Boden festgeklebt. So. Jetzt bewegt sich nichts mehr.)",
+            "background": "job_room"
+        }
+    ],
+    "clio_midas": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Guten Tag, Klio. Ich habe mir die Füße abgetreten. Dreimal jeden.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Ich weiß. Ich habe zugehört. Das letzte Mal war geschlampt.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Was für eine Ordnung! Was für eine Strenge! Phil, Sie gestatten? Ich nehme Ihnen Ihre Direktorin weg.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Midas! Sie ist nicht zu verkaufen!",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "Alles ist zu verkaufen, lieber Kollege. Gnädige Frau, ich biete Ihnen das doppelte Gehalt. Und einen Schreibtisch aus massivem Gold.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Das Doppelte. Ich habe ihr nur einen Radiergummi geschenkt. Und den hatte sie beschlagnahmt.)",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Zeigen Sie mir den Vertrag.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Hier ist er! Goldene Tinte auf goldenem Papier!",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Das kann man nicht lesen.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "proud",
+            "text": "Er ist vor allem zum Unterschreiben gedacht.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Zwei Zentimeter Rand links. Zweieinhalb rechts.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Aber ... niemand achtet auf die Ränder!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "...",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Das hätte er nicht sagen sollen.)",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "embarrassed",
+            "text": "Das Dreifache?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Kommen Sie her. Näher. Nicht bewegen.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "So. Ihre Krawatte hing schief, seit Sie da sind. Auf Wiedersehen, der Herr.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "angry",
+            "text": "Noch nie hat jemand mein Gold abgelehnt! Niemals!",
+            "background": "job_room",
+            "sound": "door_close"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Sie bleiben also, Klio?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Selbstverständlich. Ich muss noch Ihren Radiergummi beschriften.",
+            "background": "job_room"
+        }
+    ],
     "narcisse_distribution": [
         {
             "character": "narcisse",

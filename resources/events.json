@@ -299,6 +299,41 @@
                 ]
             }
         },
+        "clio_wall": {
+            "year": 10,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    1
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ]
+            },
+            "effects": {}
+        },
+        "clio_midas": {
+            "year": 12,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    2
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "midas"
+                ]
+            },
+            "effects": {}
+        },
         "narcisse_distribution": {
             "year": 5,
             "trimester": 3,

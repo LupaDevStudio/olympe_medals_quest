@@ -1776,6 +1776,224 @@
             "background": "training_center"
         }
     ],
+    "clio_wall": [
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Come in, Phil! Come in, quick! Look at this wall!",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "It's... straight?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Perfectly straight! I'm finally going to sleep!",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Last nail, Ma'am.",
+            "background": "job_room",
+            "sound": "hammer"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Well done, Simon! That's lovely work!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "I checked with the spirit level, the plumb line, and the marble.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "The marble?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "I put it on the floor, like this. If everything is straight, it doesn't move.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Clio... It's moving.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Oh yeah. It's the floor.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "The... floor?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "It slopes down to the sea. It's an island, Ma'am. It slopes everywhere.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "And how much would it cost... to straighten the island?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Gotta measure it first.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Clio has just glued the marble to the floor. There. Nothing moves anymore.)",
+            "background": "job_room"
+        }
+    ],
+    "clio_midas": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Hello, Clio. I wiped my feet. Three times each.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "I know. I listened. The last one was sloppy.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Such order! Such discipline! Phil, may I? I've come to take your director.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Midas! She's not for sale!",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "Everything is for sale, dear colleague. Madam, I offer you twice your salary. And a solid gold desk.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Twice as much. All I ever gave her was an eraser. And she had confiscated it.)",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Show me the contract.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Here it is! Golden ink, on golden paper!",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "It can't be read.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "proud",
+            "text": "It is mostly meant to be signed.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "A two-centimetre margin on the left. Two and a half on the right.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "But... nobody looks at the margins!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "...",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(He shouldn't have said that.)",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "embarrassed",
+            "text": "Three times?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Come closer. Closer. Don't move.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "There. Your tie has been crooked since you came in. Goodbye, Sir.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "angry",
+            "text": "Nobody has ever turned down my gold! Ever!",
+            "background": "job_room",
+            "sound": "door_close"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "So you're staying, Clio?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Of course. I still have your eraser to label.",
+            "background": "job_room"
+        }
+    ],
     "narcisse_distribution": [
         {
             "character": "narcisse",

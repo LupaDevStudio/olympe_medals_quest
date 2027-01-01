@@ -1776,6 +1776,224 @@
             "background": "training_center"
         }
     ],
+    "clio_wall": [
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Entri, Phil! Entri, presto! Guardi questo muro!",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "È... dritto?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Perfettamente dritto! Finalmente dormirò!",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Ultimo chiodo, signora Clio.",
+            "background": "job_room",
+            "sound": "hammer"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Bravo, Simone! È un bel lavoro!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Ho controllato con la livella, con il filo a piombo e con la biglia.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Con la biglia?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "La poso per terra, così. Se è tutto dritto, non si muove.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Clio... Si muove.",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Eh già. È il pavimento.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Il... pavimento?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Scende verso il mare. È un'isola, signora Clio. Scende dappertutto.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "E quanto ci vorrebbe... per raddrizzare l'isola?",
+            "background": "job_room"
+        },
+        {
+            "character": "simon",
+            "expression": "thinking",
+            "text": "Devo prender le misure.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Clio ha appena incollato la biglia al pavimento. Ecco. Non si muove più niente.)",
+            "background": "job_room"
+        }
+    ],
+    "clio_midas": [
+        {
+            "character": "phil_coach",
+            "expression": "neutral",
+            "text": "Buongiorno, Clio. Mi sono pulito i piedi. Tre volte ciascuno.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Lo so. Ho ascoltato. L'ultima era fatta alla bell'e meglio.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Che ordine! Che rigore! Phil, permette? Vengo a prendermi la Sua direttrice.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "phil_coach",
+            "expression": "angry",
+            "text": "Mida! Non è in vendita!",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "malicious",
+            "text": "Tutto si vende, caro collega. Signora, Le offro il doppio del Suo stipendio. E una scrivania in oro massiccio.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Il doppio. Io le ho regalato solo una gomma. E me l'aveva sequestrata.)",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Mi mostri il contratto.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "happy",
+            "text": "Eccolo! Inchiostro dorato su carta dorata!",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Non si riesce a leggere.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "proud",
+            "text": "È fatto soprattutto per essere firmato.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Due centimetri di margine a sinistra. Due e mezzo a destra.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Ma... nessuno guarda i margini!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "...",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Non avrebbe dovuto dirlo.)",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "embarrassed",
+            "text": "Il triplo?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Si avvicini. Di più. Non si muova.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Ecco. La Sua cravatta pendeva da quando è arrivato. Arrivederci, signore.",
+            "background": "job_room"
+        },
+        {
+            "character": "midas",
+            "expression": "angry",
+            "text": "Nessuno ha mai rifiutato il mio oro! Mai!",
+            "background": "job_room",
+            "sound": "door_close"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Allora resta, Clio?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Naturalmente. Devo ancora etichettare la Sua gomma.",
+            "background": "job_room"
+        }
+    ],
     "narcisse_distribution": [
         {
             "character": "narcisse",
