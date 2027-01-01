@@ -11268,7 +11268,8 @@
             "expression": "surprised",
             "text": "¡Phil! ¡Nos asedian! ¡Hay tiendas de campaña delante del complejo!",
             "background": "sports_complex",
-            "enters": true
+            "enters": true,
+            "sound": "fans"
         },
         {
             "character": "phil_coach",

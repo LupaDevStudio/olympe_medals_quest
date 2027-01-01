@@ -11268,7 +11268,8 @@
             "expression": "surprised",
             "text": "Phil! Estamos cercados! Tem barracas na frente do complexo!",
             "background": "sports_complex",
-            "enters": true
+            "enters": true,
+            "sound": "fans"
         },
         {
             "character": "phil_coach",

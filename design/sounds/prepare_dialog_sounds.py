@@ -42,6 +42,8 @@ EVENT, AMBIENCE, BACKGROUND = -17, -21, -28
 
 # Lowest frequency in hertz of the recordings where the wind or the steps make the microphone rumble
 HIGH_PASS = {514: 110}
+# Highest frequency in hertz of the recordings which must seem to come from behind a wall
+LOW_PASS = {6229: 2200}
 
 # Name in the game: (loudness, duration of the final fade, parts)
 # Part: (number of the recording, start, end, time in the result, speed, volume)
@@ -58,6 +60,8 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "door_close": (EVENT, 0.2, [(1501, 0.15, 0.9, 0, 1, 1)]),
     "drops": (AMBIENCE, 1, [(1382, 1.02, 9.6, 0, 1, 1)]),
     "duck": (EVENT, 0.2, [(276, 0.25, 3, 0, 1, 1)]),
+    # People shouting outside, from Pixabay
+    "fans": (AMBIENCE - 3, 2.5, [(6229, 0.4, 10.4, 0, 1, 1)]),
     "gavel": (EVENT, 0.1, [(1589, 0.02, 0.69, 0, 1, 1)]),
     "goat": (EVENT, 0.1, [(280, 0.17, 0.95, 0, 1, 1)]),
     "hammer": (EVENT, 0.2, [(5, 7.1, 10.1, 0, 1, 1)]),
@@ -97,7 +101,7 @@ def read_part(folder: Path, number: int, start: float, end: float, speed: float)
     folder : Path
         Folder of the recordings.
     number : int
-        Number of the sound in La Sonothèque.
+        Number of the sound in La Sonothèque, or in Pixabay.
     start : float
         Beginning of the part in seconds.
     end : float
@@ -110,7 +114,7 @@ def read_part(folder: Path, number: int, start: float, end: float, speed: float)
     np.ndarray
         Signal between -1 and 1.
     """
-    paths = list(folder.glob(f"*ID_{number:04d}_*.*"))
+    paths = [*folder.glob(f"*ID_{number:04d}_*.*"), *folder.glob(f"*-{number}.mp3")]
     if len(paths) != 1:
         raise SystemExit(
             f"There must be one file for the sound {number}: https://lasonotheque.org/s{number:04d}.html")
@@ -124,6 +128,9 @@ def read_part(folder: Path, number: int, start: float, end: float, speed: float)
     new_length = int(len(signal) * SAMPLE_RATE / rate / speed)
     spectrum = np.fft.rfft(signal)[:new_length // 2 + 1]
     spectrum[:int(HIGH_PASS.get(number, 0) * len(signal) / rate)] = 0
+    if number in LOW_PASS:
+        frequencies = np.arange(len(spectrum)) * rate / len(signal)
+        spectrum = spectrum / (1 + (frequencies / LOW_PASS[number])**4)
     return np.fft.irfft(spectrum, new_length) * new_length / len(signal)
 
 

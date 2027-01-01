@@ -11268,7 +11268,8 @@
             "expression": "surprised",
             "text": "Phil! Siamo assediati! Ci sono delle tende davanti al complesso!",
             "background": "sports_complex",
-            "enters": true
+            "enters": true,
+            "sound": "fans"
         },
         {
             "character": "phil_coach",

@@ -11268,7 +11268,8 @@
             "expression": "surprised",
             "text": "Phil! We're under siege! There are tents outside the complex!",
             "background": "sports_complex",
-            "enters": true
+            "enters": true,
+            "sound": "fans"
         },
         {
             "character": "phil_coach",

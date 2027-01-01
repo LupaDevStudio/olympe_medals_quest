@@ -11268,7 +11268,8 @@
             "expression": "surprised",
             "text": "Phil! Wir werden belagert! Vor dem Komplex stehen Zelte!",
             "background": "sports_complex",
-            "enters": true
+            "enters": true,
+            "sound": "fans"
         },
         {
             "character": "phil_coach",
