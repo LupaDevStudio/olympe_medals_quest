@@ -3490,10 +3490,15 @@
     ],
     "hector_inspector": [
         {
-            "character": "hector",
-            "expression": "happy",
-            "text": "Phil ! Tiens-toi droit ! Nous recevons la visite surprise d'un inspecteur de la Fédération mondiale des haltères !",
+            "character": "inspector",
+            "mystery": [
+                true,
+                true
+            ],
+            "expression": "neutral",
+            "text": "Bonjour, messieurs. Ne vous dérangez pas, je ne fais que passer. Fédération mondiale des haltères.",
             "background": "sports_complex",
+            "music": "catch_it",
             "enters": true
         },
         {
@@ -3503,12 +3508,17 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil ! Tiens-toi droit ! C'est une visite surprise !",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
             "character": "inspector",
             "expression": "neutral",
             "text": "Inspecteur Dimas, enchanté. Une simple visite de routine. Je viens vérifier que vos haltères sont bien... symétriques.",
-            "background": "sports_complex",
-            "music": "catch_it",
-            "enters": true
+            "background": "sports_complex"
         },
         {
             "character": "hector",

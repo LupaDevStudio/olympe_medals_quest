@@ -18,11 +18,12 @@ import { Screen } from '../../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { DILEMMAS, DilemmaChoice, EVENTS, EventType } from '../../engine/data';
 import { getDilemmaDialog, getEffectsText } from '../../engine/dilemmas';
+import { getDialogCharacter } from '../../engine/tasks';
 import { scrollToTarget } from '../../guides/targets';
 import { protectPunctuation, TEXT } from '../../i18n/text';
 import { COLORS, FONT_SIZES, SIZES, useUnit } from '../../theme';
 import {
-  getDilemmaConditions, getEventConditions, getPercentage, getTitle,
+  getDilemmaConditions, getEventConditions, getPercentage, getSpeaker, getTitle,
 } from './conditions';
 import { getGameOfYear, getPreviewAthlete, getPreviewGame } from './previewGame';
 
@@ -51,18 +52,23 @@ function readDialog(cardId: string, dialogId: string, year: number, athleteName:
 type DialogCardProps = {
   id: string;
   title: string;
+  /** Who wants to talk to the user, empty if it is not displayed. */
+  speaker: string;
   conditions: string[];
   width: number;
   onRead: () => void;
   children?: ReactNode;
 };
 
-function DialogCard({ id, title, conditions, width, onRead, children }: DialogCardProps) {
+function DialogCard({ id, title, speaker, conditions, width, onRead, children }: DialogCardProps) {
   const unit = useUnit();
   return (
     <StackCard backgroundColor={COLORS.cardInCard} gap={6} style={{ width }} guideId={`viewer_${id}`}>
       <Label font="title" size={FONT_SIZES.button}>{write(title)}</Label>
       <View style={{ gap: 3 * unit }}>
+        {speaker !== '' && (
+          <Label size={FONT_SIZES.small} color={COLORS.gold}>{write(speaker)}</Label>
+        )}
         {conditions.map(condition => (
           <Label key={condition} size={FONT_SIZES.small} color={COLORS.grayText}>
             {write(`• ${condition}`)}
@@ -85,6 +91,7 @@ function EventCard({ type, id, width }: EventCardProps) {
   return (
     <DialogCard
       id={id} title={getTitle(id)} conditions={getEventConditions(type, id)} width={width}
+      speaker={id === 'introduction' ? '' : getSpeaker(getDialogCharacter(id))}
       onRead={() => readDialog(
         id, id, year, athlete === undefined ? '' : getPreviewAthlete().fullName)}
     />
@@ -107,7 +114,8 @@ function DilemmaCard({ id, width }: { id: string; width: number }) {
   return (
     <DialogCard
       id={id} title={getTitle(getDilemmaDialog(id))} conditions={getDilemmaConditions(id)}
-      width={width} onRead={() => read(getDilemmaDialog(id))}>
+      speaker={getSpeaker(DILEMMAS[id].character)} width={width}
+      onRead={() => read(getDilemmaDialog(id))}>
       {choices.map((choice, index) => (
         <View key={index} style={{ gap: 4 * unit, marginTop: 4 * unit }}>
           <Label>

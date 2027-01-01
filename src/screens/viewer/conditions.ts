@@ -81,6 +81,10 @@ function getDate({ year, trimester = 1, conditions = {} }: GameEvent): string {
     : `À partir de l'année ${year}, trimestre ${trimester}`;
 }
 
+/** Name displayed in the menu before a dialog. */
+export const getSpeaker = (characterId: string): string =>
+  `Annoncé par ${TEXT.characters[characterId].name}`;
+
 /** Everything which is needed to see a dialog of the story or an event. */
 export function getEventConditions(type: EventType, dialogId: string): string[] {
   const event = EVENTS[type][dialogId];

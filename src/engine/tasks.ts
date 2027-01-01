@@ -1,7 +1,8 @@
 /** Unlocked menus, and tasks that the user should not forget. */
 import { isPlanningAutomatic } from './automation';
 import { MIN_FATIGUE_TIRED } from './constants';
-import { DILEMMAS, EVENTS, MAX_COMPLEX_LEVEL, SPORTS_COMPLEX_LEVELS } from './data';
+import { DILEMMAS, MAX_COMPLEX_LEVEL, SPORTS_COMPLEX_LEVELS } from './data';
+import { getEvent } from './events';
 import type { Game } from './game';
 import { areSponsorsUnlocked, canSignContract, getPendingRewards } from './goals';
 import { count, sum } from './math';
@@ -90,9 +91,9 @@ export function isTeamAtFight(game: Game): boolean {
 
 /* Characters */
 
-/** Character who begins a dialog of the story, from the point of view of the user. */
+/** Character who begins a dialog, the first one who talks to Phil. */
 export const getDialogCharacter = (dialogId: string): string =>
-  EVENTS.story[dialogId]?.character ?? dialogId.split('_')[0];
+  getEvent(dialogId).character ?? dialogId.split('_')[0];
 
 /** Character who wants to talk to the user. */
 export function getWaitingCharacter(game: Game): string | null {
@@ -104,7 +105,8 @@ export function getWaitingCharacter(game: Game): string | null {
 
 export function isCharacterKnown(game: Game, characterId: string): boolean {
   return game.unlockedCharacters.includes(characterId) ||
-    game.seenDialogs.some(id => getDialogCharacter(id) === characterId);
+    game.seenDialogs.some(id => TEXT.dialogs[id]?.some(
+      ({ character, mystery }) => character === characterId && !mystery?.[0]));
 }
 
 /** Name of the character waiting for the user, hidden before the first meeting. */

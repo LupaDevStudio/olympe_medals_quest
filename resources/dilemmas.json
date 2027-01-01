@@ -116,7 +116,7 @@
         ]
     },
     "theresa_vegetables": {
-        "character": "theresa",
+        "character": "diana",
         "conditions": {"min_year": 7, "min_room_level": ["canteen", 1], "unlocked_characters": ["theresa", "diana"], "min_number_athletes": 2},
         "choices": [
             {"effects": {"fatigue": -0.12}},

@@ -3490,10 +3490,15 @@
     ],
     "hector_inspector": [
         {
-            "character": "hector",
-            "expression": "happy",
-            "text": "Phil! Stai dritto! Riceviamo la visita a sorpresa di un ispettore della Federazione Mondiale dei Manubri!",
+            "character": "inspector",
+            "mystery": [
+                true,
+                true
+            ],
+            "expression": "neutral",
+            "text": "Buongiorno, signori. Non disturbatevi, sono solo di passaggio. Federazione Mondiale dei Manubri.",
             "background": "sports_complex",
+            "music": "catch_it",
             "enters": true
         },
         {
@@ -3503,12 +3508,17 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil! Stai dritto! È una visita a sorpresa!",
+            "background": "sports_complex",
+            "enters": true
+        },
+        {
             "character": "inspector",
             "expression": "neutral",
             "text": "Ispettore Dima, piacere. Una semplice visita di routine. Vengo a controllare che i vostri manubri siano ben... simmetrici.",
-            "background": "sports_complex",
-            "music": "catch_it",
-            "enters": true
+            "background": "sports_complex"
         },
         {
             "character": "hector",

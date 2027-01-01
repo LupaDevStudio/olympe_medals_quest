@@ -6,7 +6,10 @@ import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { getDilemmaDialog } from '../src/engine/dilemmas';
 import { EXPLANATIONS } from '../src/engine/guides';
 import { getRank } from '../src/engine/skills';
-import { getDialogCharacter } from '../src/engine/tasks';
+import { Game } from '../src/engine/game';
+import {
+  getDialogCharacter, getWaitingCharacter, getWaitingCharacterName, isCharacterKnown,
+} from '../src/engine/tasks';
 import { DialogFrame, getContent, Language, LANGUAGES, TEXT } from '../src/i18n/text';
 import { getBackground } from '../src/components/Background';
 import { getCharacterImage, splitThoughts } from '../src/screens/dialog/frames';
@@ -143,14 +146,28 @@ test('the seasonal competitions are the last category, so that the other ones do
   }
 });
 
-test('the characters waiting for the user take part in the dialogs, and are never Phil', () => {
+test('the character waiting for the user is the first one who talks to Phil', () => {
   // The introduction begins without any notification
   const ids = Object.values(EVENTS).flatMap(events => Object.keys(events))
     .filter(id => id !== 'introduction');
-  for (const id of ids) {
-    expect(dialogsFrench[id].map(({ character }) => character)).toContain(getDialogCharacter(id));
+  const speakers = [
+    ...ids.map(id => [id, getDialogCharacter(id)]),
+    ...Object.entries(DILEMMAS).map(([id, { character }]) => [`dilemma_${id}`, character])];
+  for (const [id, speaker] of speakers) {
+    const first = dialogsFrench[id].find(
+      ({ character }) => character !== undefined && !character.startsWith('phil'));
+    expect([id, first?.character]).toEqual([id, speaker]);
   }
-  const characters = [
-    ...ids.map(getDialogCharacter), ...Object.values(DILEMMAS).map(({ character }) => character)];
-  expect(characters.filter(character => character.startsWith('phil'))).toEqual([]);
+});
+
+test('a character is hidden until they have said their name', () => {
+  const game = new Game();
+  game.notificationsList = ['hector_inspector'];
+  expect(getWaitingCharacter(game)).toBe('inspector');
+  expect(getWaitingCharacterName(game)).toBe('???');
+  game.seenDialogs = ['introduction', 'hector_inspector'];
+  expect(isCharacterKnown(game, 'inspector')).toBe(true);
+  // The president of the FIGHT has been seen at the beginning of the story
+  expect(isCharacterKnown(game, 'atlas')).toBe(true);
+  expect(isCharacterKnown(game, 'ariane')).toBe(false);
 });
