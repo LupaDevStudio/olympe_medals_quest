@@ -150,6 +150,16 @@
                 "link": "https://lasonotheque.org/s0150.html"
             }
         ],
+        "carpentry": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0559.html"
+            },
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0005.html"
+            }
+        ],
         "chair": [
             {
                 "author": "Joseph Sardin",
@@ -236,12 +246,6 @@
             {
                 "author": "Joseph Sardin",
                 "link": "https://lasonotheque.org/s1092.html"
-            }
-        ],
-        "saw": [
-            {
-                "author": "Joseph Sardin",
-                "link": "https://lasonotheque.org/s0559.html"
             }
         ],
         "sea": [

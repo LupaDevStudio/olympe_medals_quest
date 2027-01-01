@@ -8341,7 +8341,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Simon? Warum ist da eine Tür drei Meter über dem Boden?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "carpentry"
         },
         {
             "character": "simon",
@@ -8371,15 +8372,13 @@
             "character": "icarus",
             "expression": "embarrassed",
             "text": "Die habe ich zersägt. Ich brauchte Holz für die Tür.",
-            "background": "sports_complex",
-            "sound": "saw"
+            "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "thinking",
             "text": "Er sollt mir 'nen Nagel halten. Den hat er verloren. Er hatt'n in der Hand.",
-            "background": "sports_complex",
-            "sound": "hammer"
+            "background": "sports_complex"
         },
         {
             "character": "icarus",

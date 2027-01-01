@@ -8341,7 +8341,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Simon? Why is there a door ten feet off the ground?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "carpentry"
         },
         {
             "character": "simon",
@@ -8371,15 +8372,13 @@
             "character": "icarus",
             "expression": "embarrassed",
             "text": "I sawed it up. I needed some wood for the door.",
-            "background": "sports_complex",
-            "sound": "saw"
+            "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "thinking",
             "text": "I asked him to hold a nail for me. He lost it. It was in his hand.",
-            "background": "sports_complex",
-            "sound": "hammer"
+            "background": "sports_complex"
         },
         {
             "character": "icarus",

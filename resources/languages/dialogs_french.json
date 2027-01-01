@@ -8341,7 +8341,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Simon ? Pourquoi y a-t-il une porte à trois mètres du sol ?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "carpentry"
         },
         {
             "character": "simon",
@@ -8371,15 +8372,13 @@
             "character": "icarus",
             "expression": "embarrassed",
             "text": "Je l'ai sciée. J'avais besoin de bois pour la porte.",
-            "background": "sports_complex",
-            "sound": "saw"
+            "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "thinking",
             "text": "J'lui ai d'mandé d'me tenir un clou. Y m'l'a perdu. Il l'avait dans la main.",
-            "background": "sports_complex",
-            "sound": "hammer"
+            "background": "sports_complex"
         },
         {
             "character": "icarus",

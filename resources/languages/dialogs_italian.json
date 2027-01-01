@@ -8341,7 +8341,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Simone? Perché c'è una porta a tre metri da terra?",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "carpentry"
         },
         {
             "character": "simon",
@@ -8371,15 +8372,13 @@
             "character": "icarus",
             "expression": "embarrassed",
             "text": "L'ho segata. Mi serviva del legno per la porta.",
-            "background": "sports_complex",
-            "sound": "saw"
+            "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "thinking",
             "text": "Gli ho chiesto di tenermi 'n chiodo. Me l'ha perso. Ce l'aveva in mano.",
-            "background": "sports_complex",
-            "sound": "hammer"
+            "background": "sports_complex"
         },
         {
             "character": "icarus",
