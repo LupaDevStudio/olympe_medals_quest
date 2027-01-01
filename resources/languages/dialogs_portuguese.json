@@ -7639,8 +7639,7 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Ela aperta forte, para alguém que uma escada esgota.)",
-            "background": "fight_night",
-            "sound": "fireworks"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",

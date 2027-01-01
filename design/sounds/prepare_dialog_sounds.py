@@ -51,7 +51,6 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "chair": (EVENT, 0.1, [(3053, 0.27, 0.85, 0, 0.75, 1), (3053, 0.27, 0.85, 0.85, 0.88, 0.8)]),
     "cutlery": (AMBIENCE, 1, [(1193, 11.4, 19.2, 0, 1, 1)]),
     "drops": (AMBIENCE, 1, [(1382, 1.02, 9.6, 0, 1, 1)]),
-    "fireworks": (AMBIENCE, 3, [(831, 34, 46, 0, 1, 1)]),
     "gavel": (EVENT, 0.1, [(1589, 0.02, 0.69, 0, 1, 1)]),
     "goat": (EVENT, 0.1, [(280, 0.17, 0.95, 0, 1, 1)]),
     "hammer": (EVENT, 0.2, [(5, 7.1, 10.1, 0, 1, 1)]),

@@ -7639,8 +7639,7 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Elle serre fort, pour quelqu'un qu'un escalier épuise.)",
-            "background": "fight_night",
-            "sound": "fireworks"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",

@@ -7639,8 +7639,7 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Sie drückt ganz schön fest, für jemanden, den eine Treppe fertigmacht.)",
-            "background": "fight_night",
-            "sound": "fireworks"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",

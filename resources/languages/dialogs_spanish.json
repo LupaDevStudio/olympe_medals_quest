@@ -7639,8 +7639,7 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Aprieta fuerte, para ser alguien a quien agota una escalera.)",
-            "background": "fight_night",
-            "sound": "fireworks"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",

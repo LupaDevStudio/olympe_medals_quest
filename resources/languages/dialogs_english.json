@@ -7639,8 +7639,7 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(She has a strong grip, for someone exhausted by a staircase.)",
-            "background": "fight_night",
-            "sound": "fireworks"
+            "background": "fight_night"
         },
         {
             "character": "phil_coach",

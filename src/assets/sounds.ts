@@ -30,7 +30,6 @@ export const DIALOG_SOUNDS: Record<string, number> = {
   'door_slam': require('../../resources/sounds/door_slam.wav'),
   'drops': require('../../resources/sounds/drops.wav'),
   'end_call': require('../../resources/sounds/end_call.wav'),
-  'fireworks': require('../../resources/sounds/fireworks.wav'),
   'gavel': require('../../resources/sounds/gavel.wav'),
   'goat': require('../../resources/sounds/goat.wav'),
   'hammer': require('../../resources/sounds/hammer.wav'),

@@ -67,7 +67,7 @@ export function playReportEffect(report: ReportEvent[]): void {
 
 /** Sounds of the dialogs which continue behind the next lines. */
 const AMBIENCES = [
-  'applause', 'bubbles', 'cutlery', 'drops', 'fireworks', 'pans', 'party', 'sea', 'ship_horn'];
+  'applause', 'bubbles', 'cutlery', 'drops', 'pans', 'party', 'sea', 'ship_horn'];
 const AMBIENCE_FADE = 0.5;
 
 type DialogSound = Promise<PlayingSound | null> | null;
