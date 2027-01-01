@@ -99,7 +99,7 @@ Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 
 **Fin d'Ariane, « L'homme qui regardait sécher les vases »**. Conditions : avoir entendu la proposition de Narcisse, ne jamais avoir mené d'activité secrète, ne jamais s'être retrouvé sans athlète, et avoir porté la salle de presse au niveau 3. Ariane remercie Phil d'avoir gagné honnêtement, puis lui avoue qu'elle l'aime. Il l'aime aussi. L'image finale les montre enlacés.
 
-**Fin d'Olympe, « Rêver à deux »**. C'est la fin obtenue dans tous les autres cas. Olympe raconte son enfance à Stygia : refusée comme entraîneuse à treize puis à seize ans, elle est partie pour Elysia et en est devenue présidente. Elle demande à Phil s'il souhaite partager « d'autres rêves » avec elle. Il met un moment à comprendre, puis accepte. Elle a déjà les plans de leur maison : un atelier pour ses vases, et aucun escalier.
+**Fin d'Olympe, « Le décret d'amitié »**. C'est la fin obtenue dans tous les autres cas. Olympe raconte son enfance à Stygia : refusée comme entraîneuse à treize puis à seize ans, elle est partie pour Elysia et en est devenue présidente. Elle avoue à Phil qu'elle n'a jamais pris le temps d'avoir un ami, et lui demande d'être le sien. Il l'est depuis longtemps, mais elle ne l'avait jamais laissé finir sa phrase. Il signe quand même son décret, en trois exemplaires, et ils se prennent dans les bras. Elle a déjà les plans de son nouvel atelier, à côté du bureau présidentiel, et sans aucun escalier.
 
 ## La vitrine complète
 

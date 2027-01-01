@@ -513,9 +513,11 @@ ICONS: dict[str, list[tuple]] = {
         (SECOND, line("M21 44 C21 80 79 80 79 44 M50 72 V90 M32 92 H68", 8)),
     ],
     "achievements/olympe_ending": [
-        (MAIN, fill("M50 88 C20 66 8 50 8 33 C8 19 18 10 30 10 C39 10 46 15 50 23 C54 15 61 10 70 10 "
-                    "C82 10 92 19 92 33 C92 50 80 66 50 88Z", 4)),
-        (CUT, line("M24 34 C24 28 28 25 33 25", 6))
+        (MAIN, fill("M20 6 H72 Q80 6 80 14 V82 Q80 90 72 90 H20 Q12 90 12 82 V14 Q12 6 20 6Z")),
+        (CUT, line("M28 24 H64", 9) + line("M26 42 H66 M26 57 H50", 6)),
+        (SECOND, fill("M60 76 H84 V98 L72 91 L60 98Z", 2), 4),
+        (MAIN, disc(72, 70, 17), 4),
+        (CUT, star(72, 70, 9))
     ],
     "achievements/ariane_ending": [
         (SECOND, fill("M80 34 H90 Q95 34 95 39 V80 Q95 91 85 91 H76Z")),

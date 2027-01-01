@@ -7613,74 +7613,75 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "Diese hier darfst du ablehnen. Das ist neu für mich, also sei nachsichtig. Möchtest du ... noch andere Träume mit mir teilen, Phil?",
+            "text": "Diese hier darfst du ablehnen. Das ist neu für mich, also sei nachsichtig.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Als ich in Elysia ankam, kannte ich niemanden. Seitdem habe ich ein Volk, einen Minister, einen Anwalt und sehr viele Ziegen gefunden. Aber einen Freund ... Ich habe mir nie die Zeit genommen, um einen zu bitten.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "Also dann. Phil, wollen wir ... Freunde sein?",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Andere Träume? Welche Sportart ist es diesmal?!",
+            "text": "Freunde? Wir beide?",
             "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "Ich ... ich glaube, du hast mich nicht ganz verstanden. Es ist keine Sportart.",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Wie ...? Oh!",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "embarrassed",
-            "text": "Sie meinen ... Sie und ... ich?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "embarrassed",
-            "text": "Meinen Sie das ernst?",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Mache ich den Eindruck, als wäre es ein Scherz?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "embarrassed",
-            "text": "Nein! Doch ... Also, ich ... Das kommt so unerwartet ... Ich habe noch Sahne von der Torte am Ärmel ...",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Du musst nur antworten, Phil. Ausnahmsweise warte ich, bis du deinen Satz beendet hast.",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "embarrassed",
-            "text": "Sie ...",
+            "text": "Lass dir Zeit. Ausnahmsweise warte ich, bis du deinen Satz beendet hast.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Ja, Olympe. Mit Freuden. Und ausnahmsweise weiß ich genau, wozu ich Ja sage.",
+            "text": "Olympe ... Sie kannten mich seit zehn Minuten und haben versprochen, dass meine Schwester ihr Studium beendet. Sie haben Wort gehalten. Und als die ganze Welt über unseren Sport lachte, haben Sie Strophen für ihn komponiert.",
+            "background": "fight_night"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Wir sind doch schon lange Freunde. Ich habe nur darauf gewartet, dass Sie mich einen Satz beenden lassen, um es Ihnen zu sagen.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Schon lange?! Aber ... ich hatte ein Dekret vorbereitet! In dreifacher Ausfertigung!",
+            "background": "fight_night"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Geben Sie her, ich unterschreibe alle drei. Und ausnahmsweise weiß ich genau, wozu ich Ja sage.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Oh, Phil! Lass dich umarmen! Das ist ein Befehl!",
+            "background": "fight_night",
+            "shake": "weak_no_sound"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Sie drückt ganz schön fest, für jemanden, den eine Treppe fertigmacht. Ich hatte noch Tortencreme am Ärmel. Jetzt haben wir beide welche.)",
             "background": "fight_night",
             "sound": "fireworks"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Siehst du, Phil, man muss immer an seine Träume glauben! Von nun an glauben wir gemeinsam an unsere. Und morgen zeige ich dir die Pläne für unser Haus! Es gibt eine Werkstatt für deine Vasen. Und keine einzige Treppe.",
+            "text": "Siehst du, Phil, man muss immer an seine Träume glauben! Komm, die anderen warten auf uns! Und morgen zeige ich dir die Pläne für deine neue Werkstatt, direkt neben meinem Büro! Da ist Platz für alle deine Vasen. Und keine einzige Treppe. Beschlossene Sache!",
             "background": "fight_night"
         }
     ],
