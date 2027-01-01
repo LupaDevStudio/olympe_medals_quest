@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Clio, director of the Oboulo Agency. This is your fifth visit this week. And you have crumpled five tickets.",
+            "text": "Clio, director of the Oboulo Agency. This is your fifth visit this week. And you always crumple your queue ticket.",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Congratulations, Phil. People only sabotage those they're afraid of.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(I'll ask him some other day how he knows her. A day when he doesn't have that look on his face.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "I only came to tidy a drawer. Behind it, there was another one.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "As for me, nobody else wanted me.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Gotta make the Medals Pavilion bigger. I'll go take the measurements.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "The podium leans by one degree. But today, I don't mind at all!",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

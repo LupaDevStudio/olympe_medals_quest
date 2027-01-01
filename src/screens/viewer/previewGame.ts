@@ -22,6 +22,8 @@ function createPreviewGame(): Game {
     [...new Set([game.firstSport, ...level1, ...level2, last])].map(id => [id, 1]));
   addFirstAthlete(game, game.firstSport);
   game.team.push(generateAthlete(game, { gender: 'male' }));
+  // Some lines are only said by the characters already met
+  game.unlockedCharacters.push('clio');
   // Some lines comment the progress of the first athlete
   const [athlete] = game.team;
   game.previousSkills = {

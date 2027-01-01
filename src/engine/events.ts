@@ -31,6 +31,9 @@ export function getEvent(dialogId: string): GameEvent {
 
 /* Conditions */
 
+/** Minimum number of trimesters between two events of the same group. */
+const TRIMESTERS_GROUP = 6;
+
 type Condition = (game: Game, value: any) => boolean;
 
 /** Number of years since the user has seen a dialog, `null` if it has not been seen. */
@@ -130,6 +133,14 @@ export function isStoryEventPossible(game: Game, eventId: string): boolean {
     (game.year > year || (game.year === year && game.trimester >= trimester));
 }
 
+/** Whether an event of the same group has just been seen, or is about to be seen. */
+function isGroupBusy(game: Game, eventId: string, events: string[]): boolean {
+  const { group } = EVENTS.story[eventId];
+  return group !== undefined && Object.keys(EVENTS.story).some(id =>
+    EVENTS.story[id].group === group && (events.includes(id) ||
+      (getTrimestersSince(game, id) ?? TRIMESTERS_GROUP) < TRIMESTERS_GROUP));
+}
+
 /** Choose the athlete concerned by a notification. */
 export function chooseNotificationData(game: Game, eventId: string): void {
   const mode = getEvent(eventId).pass_athlete_name;
@@ -148,7 +159,7 @@ export function chooseNotificationData(game: Game, eventId: string): void {
 function getStoryEvents(game: Game): string[] {
   const events: string[] = [];
   for (const [id, { conditions = {} }] of Object.entries(EVENTS.story)) {
-    if (!isStoryEventPossible(game, id)) {
+    if (!isStoryEventPossible(game, id) || isGroupBusy(game, id, events)) {
       continue;
     }
     // Some events are the direct continuation of another one of the same trimester

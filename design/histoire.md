@@ -114,7 +114,7 @@ Après la fin de l'histoire, si Elysia a gagné l'or dans **tous les sports**, O
 - **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 elys.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
 - **Les décisions** : vingt-deux scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
-- **Icare, l'éternel stagiaire** : de temps en temps (années 9, 12, 15, 16, 18 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, secrétaire, charpentier et entraîneur. Il rate tout avec le sourire, et personne n'explique ses changements de métier. À la fin, il avoue à Phil qu'il a tout essayé, puis trouve sa voie : conseiller d'orientation.
+- **Icare, l'éternel stagiaire** : de temps en temps (années 9, 12, 14, 17, 19 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, secrétaire, charpentier et entraîneur. Il rate tout avec le sourire, et personne n'explique ses changements de métier. À la fin, il avoue à Phil qu'il a tout essayé, puis trouve sa voie : conseiller d'orientation.
 - **L'équipe vide** : Hector s'effondre, Olympe est déçue, et Narcisse avance de quoi recruter à nouveau, sans dire d'où vient l'argent.
 
 ## Les thèmes

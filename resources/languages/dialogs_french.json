@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Clio, directrice de l'agence Oboulo. C'est votre cinquième visite de la semaine. Et vous avez froissé cinq tickets.",
+            "text": "Clio, directrice de l'agence Oboulo. C'est votre cinquième visite de la semaine. Et vous froissez toujours le ticket de la file d'attente.",
             "background": "job_room"
         },
         {
@@ -1953,7 +1953,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Il n'aurait pas dû dire cela.)",
+            "text": "(Il n'aurait pas dû dire ça.)",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Félicitations, Phil. On ne sabote que ceux dont on a peur.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Je lui demanderai un autre jour d'où il la connaît. Un jour où il n'aura pas cette tête-là.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Moi, je venais seulement ranger un tiroir. Derrière, il y en avait un autre.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "Moi, personne d'autre n'a voulu de moi.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Va falloir agrandir l'pavillon des médailles. J'vais prendre les mesures.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Le podium penche d'un degré. Mais aujourd'hui, cela m'est complètement égal !",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

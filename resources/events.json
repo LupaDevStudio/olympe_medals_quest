@@ -1172,7 +1172,8 @@
                 ],
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_cook": {
             "character": "theresa",
@@ -1190,11 +1191,12 @@
                     1
                 ]
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_journalist": {
             "character": "ariane",
-            "year": 15,
+            "year": 14,
             "trimester": 3,
             "order": 2,
             "conditions": {
@@ -1208,11 +1210,12 @@
                     1
                 ]
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_agency": {
             "character": "clio",
-            "year": 16,
+            "year": 17,
             "trimester": 1,
             "order": 2,
             "conditions": {
@@ -1226,18 +1229,20 @@
                 ],
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_carpenter": {
             "character": "simon",
-            "year": 18,
-            "trimester": 2,
+            "year": 19,
+            "trimester": 1,
             "order": 2,
             "conditions": {
                 "seen_dialog": "icarus_lawyer",
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_coach": {
             "year": 21,
@@ -1247,7 +1252,8 @@
                 "seen_dialog": "icarus_carpenter",
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         }
     },
     "repeatable_events": {

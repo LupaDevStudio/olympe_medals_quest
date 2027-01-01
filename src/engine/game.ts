@@ -245,6 +245,10 @@ export class Game {
         goal.target = Math.min(goal.target, this.maxAthletes);
       }
     }
+    // The agency was presented by Simon, before the arrival of its director
+    if (this.seenDialogs.includes('simon_agency')) {
+      addOnce(this.unlockedCharacters, ['clio']);
+    }
     // The missions have been given without any dialog
     if (this.objectives.length > 0) {
       addOnce(this.seenDialogs, [DIALOG_OBJECTIVES]);
@@ -711,7 +715,8 @@ export class Game {
       this.money -= room.price;
       addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
       // Otherwise its director shows how it works
-      if (roomId === ROOM_CENTER && room.level === 1 && !this.unlockedCharacters.includes('clio')) {
+      if (roomId === ROOM_CENTER && room.level === 1 &&
+          !this.seenDialogs.includes('clio_agency')) {
         this.pendingTutorials.push('center');
       }
     }

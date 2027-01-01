@@ -33,6 +33,8 @@ export type DialogFrame = {
   mode?: 'card' | 'image';
   card_type?: 'first_athlete' | 'progress';
   requires_progress?: boolean;
+  /** Character who has to be met to see this frame. */
+  requires_character?: string;
 };
 
 export type Character = { name: string; title: string; voice: string };

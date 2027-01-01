@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Clío, directora de la Agencia Alkurro. Es su quinta visita de la semana. Y ha arrugado cinco números.",
+            "text": "Clío, directora de la Agencia Alkurro. Es su quinta visita de la semana. Y siempre arruga el número de la cola.",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Enhorabuena, Phil. Solo se sabotea a quien se teme.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Otro día le preguntaré de qué la conoce. Un día en que no tenga esa cara.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Yo solo venía a ordenar un cajón. Detrás había otro.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "A mí no me quiso nadie más.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Va a haber que ampliar el pabellón de las medallas. Voy a tomar medidas.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "El podio está torcido un grado. ¡Pero hoy me da completamente igual!",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Clio, diretora da Agência Aotrampo. É a sua quinta visita da semana. E o senhor amassou cinco senhas.",
+            "text": "Clio, diretora da Agência Aotrampo. É a sua quinta visita da semana. E o senhor sempre amassa a senha da fila.",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Parabéns, Phil. Só se sabota quem se teme.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Outro dia pergunto a ele de onde a conhece. Um dia em que ele não estiver com essa cara.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Eu só vim arrumar uma gaveta. Atrás dela, havia outra.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "Quanto a mim, ninguém mais me quis.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Vai ter que aumentar o pavilhão das medalha. Vou tirar as medida.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "O pódio está um grau torto. Mas hoje não me importo nem um pouco!",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

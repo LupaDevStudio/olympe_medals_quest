@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Clio, direttrice dell'Agenzia Allavorho. È la Sua quinta visita della settimana. E ha stropicciato cinque biglietti.",
+            "text": "Clio, direttrice dell'Agenzia Allavorho. È la Sua quinta visita della settimana. E stropiccia sempre il numero della fila.",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Congratulazioni, Phil. Si sabota solo chi si teme.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Gli chiederò un altro giorno da dove la conosce. Un giorno in cui non avrà quella faccia.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Io ero venuta solo a riordinare un cassetto. Dietro, ce n'era un altro.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "Quanto a me, nessun altro mi ha voluto.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Toccherà ingrandire 'l padiglione delle medaglie. Vado a prender le misure.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Il podio pende di un grado. Ma oggi non me ne importa niente!",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

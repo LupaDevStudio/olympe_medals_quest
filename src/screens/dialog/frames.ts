@@ -57,6 +57,7 @@ export function getDialogFrames(game: Game, dialogId: string, athleteName: strin
   const hasProgress = Object.keys(game.getFirstAthleteProgress()).length > 0;
   return TEXT.dialogs[dialogId]
     .filter(frame => hasProgress || !frame.requires_progress)
+    .filter(({ requires_character: id }) => id === undefined || game.unlockedCharacters.includes(id))
     .map(frame => ({
       ...frame,
       text: Object.entries(replacements).reduce(

@@ -2,12 +2,13 @@
 import { act } from 'react-test-renderer';
 
 import { startAutomation, stopAutomation } from '../src/engine/automation';
-import { addImmediateNotifications, applyDialog } from '../src/engine/events';
+import { addImmediateNotifications, applyDialog, updateNotifications } from '../src/engine/events';
 import { Game } from '../src/engine/game';
 import { getCurrentGuide } from '../src/engine/guides';
 import { USER_DATA } from '../src/engine/userData';
 import { GUIDES } from '../src/guides/steps';
 import { LANGUAGES, Language, getContent, TEXT } from '../src/i18n/text';
+import { getDialogFrames } from '../src/screens/dialog/frames';
 import { closeApp, createGame, goTo, openApp, press } from './helpers/interface';
 
 function createAgency() {
@@ -53,10 +54,44 @@ test('Clio presents the agency, then she is given the academy', () => {
   expect(loaded.pendingGuides).toEqual(game.pendingGuides);
 });
 
-test('the academy is explained by Hector only to the users who do not know Clio', () => {
-  for (const [characters, expected] of [[[], true], [['clio'], false]] as const) {
+test('Clio is already known in the games where Simon presented the agency', () => {
+  const load = (dialogs: string[]) => new Game({ difficulty: 'medium', seen_dialogs: dialogs });
+  expect(load(['simon_agency']).allies).toContain('clio');
+  expect(load([]).allies).not.toContain('clio');
+});
+
+test('Clio only talks at the podium and around the candles if she is known', () => {
+  for (const id of ['olympe_medal_3_gold', 'theresa_blackout']) {
     const game = createAgency();
-    game.unlockedCharacters.push(...characters);
+    const isTalking = () =>
+      getDialogFrames(game, id, '').some(({ character }) => character === 'clio');
+    expect(isTalking()).toBe(false);
+    game.unlockedCharacters.push('clio');
+    expect(isTalking()).toBe(true);
+  }
+});
+
+test('Icarus never begins two trainings in a row, even if their rooms are built late', () => {
+  const game = createAgency();
+  game.unlockedCharacters.push('narcisse', 'ariane', 'theresa', 'clio');
+  ['canteen', 'conference_room', 'job_room'].forEach(id => game.sportsComplex.buyRoom(id));
+  const dates: number[] = [];
+  for (let trimester = 0; trimester < 80; trimester++) {
+    game.year = 17 + Math.floor(trimester / 4);
+    game.trimester = trimester % 4 + 1;
+    updateNotifications(game);
+    const ids = game.notificationsList.filter(id => id.startsWith('icarus'));
+    expect(ids.length).toBeLessThanOrEqual(1);
+    ids.forEach(id => { applyDialog(game, id); dates.push(trimester); });
+  }
+  expect(dates).toHaveLength(6);
+  expect(Math.min(...dates.slice(1).map((date, index) => date - dates[index]))).toBe(6);
+});
+
+test('the academy is explained by Hector only to the users who do not know Clio', () => {
+  for (const [dialogs, expected] of [[[], true], [['clio_agency'], false]] as const) {
+    const game = createAgency();
+    game.seenDialogs.push(...dialogs);
     game.buyRoom('training_center');
     expect(game.pendingTutorials.includes('center')).toBe(expected);
   }

@@ -211,7 +211,9 @@ test('the characters of a scene have already been met', () => {
   };
   for (const { id, ids } of SCENES) {
     const known = [...ALWAYS, ...getKnown(id)];
-    const unknown = getFrames(ids).map(({ character }) => character!)
+    // Some lines are only said by the characters already met
+    const unknown = getFrames(ids).filter(frame => frame.requires_character === undefined)
+      .map(({ character }) => character!)
       .filter(character => character !== undefined && !known.includes(character));
     expect([id, ...new Set(unknown)]).toEqual([id]);
   }

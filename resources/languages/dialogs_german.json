@@ -1578,7 +1578,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Klio, Direktorin der Agentur Andiarbeit. Das ist Ihr fünfter Besuch diese Woche. Und Sie haben fünf Wartenummern zerknittert.",
+            "text": "Klio, Direktorin der Agentur Andiarbeit. Das ist Ihr fünfter Besuch diese Woche. Und Sie zerknittern jedes Mal Ihre Wartenummer.",
             "background": "job_room"
         },
         {
@@ -3330,12 +3330,6 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Glückwunsch, Phil. Man sabotiert nur, wen man fürchtet.",
-            "background": "fight_desk"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Ich frage ihn ein andermal, woher er sie kennt. An einem Tag, an dem er nicht so ein Gesicht macht.)",
             "background": "fight_desk"
         }
     ],
@@ -5850,6 +5844,13 @@
             "background": "canteen_candles"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Ich wollte nur eine Schublade aufräumen. Dahinter war noch eine.",
+            "background": "canteen_candles",
+            "requires_character": "clio"
+        },
+        {
             "character": "hector",
             "expression": "sad",
             "text": "Mich wollte sonst niemand haben.",
@@ -7988,6 +7989,13 @@
             "expression": "happy",
             "text": "Dann muss der Medaillenpavillon größer werden. Ich nehm mal Maß.",
             "background": "fight_podium"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Das Podest steht ein Grad schief. Aber heute ist mir das völlig egal!",
+            "background": "fight_podium",
+            "requires_character": "clio"
         },
         {
             "character": "olympe",

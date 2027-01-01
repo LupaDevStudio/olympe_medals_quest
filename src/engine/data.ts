@@ -107,6 +107,8 @@ export type GameEvent = {
   /** Whether the report of the trimester waits for this dialog. */
   before_report?: boolean;
   only_once?: boolean;
+  /** The events with the same group never follow each other closely. */
+  group?: string;
   probability?: number;
   probability_per_level?: [string, number];
   pass_athlete_name?: string;
