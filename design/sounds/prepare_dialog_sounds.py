@@ -84,7 +84,8 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
         (170, 8.55, 10.15, 0, 1, 1), (170, 28.95, 30.45, 2.6, 1, 1), (170, 36.3, 37.75, 5.2, 1, 1)]),
     "stamp": (EVENT, 0.1, [(2460, 0.06, 0.5, 0, 1, 1)]),
     "toast": (EVENT, 0.1, [(1330, 0.03, 0.55, 0, 1, 1), (1330, 0.03, 0.55, 0.21, 1.06, 0.8)]),
-    "wheel": (AMBIENCE, 0.3, [(3323, 10.95, 19.55, 0, 1, 1)]),
+    # Only the beginning, where the wheel does not slow down yet
+    "wheel": (AMBIENCE, 1, [(140, 1, 11, 0, 1, 1)]),
 }
 
 #################
