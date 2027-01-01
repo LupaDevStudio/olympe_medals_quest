@@ -2660,7 +2660,8 @@
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Barely? They look like two cats in front of the same armchair.) My form? Let's see...",
-            "background": "fight_desk"
+            "background": "fight_desk",
+            "sound": "paper"
         },
         {
             "character": "phil_coach",
@@ -3202,7 +3203,8 @@
             "character": "diana",
             "expression": "happy",
             "text": "But a GOOD \"crack\"! Everything went back into place! [NAME_ATHLETE] said \"aaah\", and there's already some snoring!",
-            "background": "massage_room"
+            "background": "massage_room",
+            "sound": "snores"
         },
         {
             "character": "phil_coach",
@@ -3274,7 +3276,8 @@
             "expression": "neutral",
             "text": "May I? Two hundred and twelve pages. You've outdone yourself, Daphne.",
             "background": "office",
-            "enters": true
+            "enters": true,
+            "sound": "paper"
         },
         {
             "character": "daphne",
@@ -5432,7 +5435,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "Everyone fails their first one. Mine leaned so much that it had to be propped up with a book.",
-            "background": "pottery_studio"
+            "background": "pottery_studio",
+            "sound": "clay"
         },
         {
             "character": "ariane",
@@ -7876,7 +7880,8 @@
             "character": "hector",
             "expression": "proud",
             "text": "Phil! People are taking pictures of me! A little boy even asked if I was an original!",
-            "background": "medals"
+            "background": "medals",
+            "sound": "journalists_camera"
         },
         {
             "character": "phil_coach",
@@ -8495,7 +8500,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(It was the cupboard. But for once, I think he knows where he's going.)",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "door_close"
         }
     ],
     "dilemma_talent_scout": [
@@ -8987,7 +8993,8 @@
             "character": "daphne",
             "expression": "malicious",
             "text": "He's also the manager of my hotel. Smile, there's a photographer behind the window!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "journalists_camera"
         },
         {
             "character": "narcisse",
@@ -9319,8 +9326,9 @@
         {
             "character": "diana",
             "expression": "happy",
-            "text": "In great shape! It's running in its wheel!",
-            "background": "sports_complex"
+            "text": "In great shape! Look, it's running in its wheel!",
+            "background": "sports_complex",
+            "sound": "wheel"
         },
         {
             "character": "phil_coach",
@@ -9678,7 +9686,8 @@
             "character": "simon",
             "expression": "thinking",
             "text": "The duck took the biggest bucket.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "duck"
         }
     ],
     "dilemma_simon_leak_3": [
@@ -9796,7 +9805,8 @@
             "character": "hector",
             "expression": "sad",
             "text": "The baker is asking how to get out.",
-            "background": "roundabout"
+            "background": "roundabout",
+            "sound": "horn"
         },
         {
             "character": "olympe",
@@ -10047,7 +10057,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "It's three in the afternoon, Narcisse.",
-            "background": "office"
+            "background": "office",
+            "sound": "door_close"
         },
         {
             "character": "narcisse",
@@ -10243,7 +10254,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "I brought you a gift. It's a vase. I made it myself. And it's full of chocolates, just in case.",
-            "background": "gala_dinner"
+            "background": "gala_dinner",
+            "sound": "cutlery"
         },
         {
             "character": "atlas",
@@ -10768,7 +10780,8 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "Citizens of Elysia, here is PHIL! In marble! For all eternity!",
-            "background": "office"
+            "background": "office",
+            "sound": "applause"
         },
         {
             "character": "phil_coach",
@@ -11024,7 +11037,8 @@
             "character": "hector",
             "expression": "happy",
             "text": "WE WON! By three metres! I opened my eyes at the end!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "applause"
         },
         {
             "character": "midas",
@@ -11076,7 +11090,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Smile, my dear fellow. I'm taking a picture for your archives.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "journalists_camera"
         }
     ],
     "dilemma_midas_bet_2_failure": [
@@ -11169,7 +11184,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "The athletes are all asleep! They're smiling!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "snores"
         },
         {
             "character": "diana",

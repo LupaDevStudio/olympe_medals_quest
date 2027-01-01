@@ -166,16 +166,34 @@
                 "link": "https://lasonotheque.org/s3053.html"
             }
         ],
+        "clay": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0495.html"
+            }
+        ],
         "cutlery": [
             {
                 "author": "Joseph Sardin",
                 "link": "https://lasonotheque.org/s1193.html"
             }
         ],
+        "door_close": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1501.html"
+            }
+        ],
         "drops": [
             {
                 "author": "Joseph Sardin",
                 "link": "https://lasonotheque.org/s1382.html"
+            }
+        ],
+        "duck": [
+            {
+                "author": "DenisChardonnet",
+                "link": "https://lasonotheque.org/s0276.html"
             }
         ],
         "gavel": [
@@ -194,6 +212,12 @@
             {
                 "author": "Joseph Sardin",
                 "link": "https://lasonotheque.org/s0005.html"
+            }
+        ],
+        "horn": [
+            {
+                "author": "DenisChardonnet",
+                "link": "https://lasonotheque.org/s0254.html"
             }
         ],
         "knock": [
@@ -254,6 +278,12 @@
                 "link": "https://lasonotheque.org/s3507.html"
             }
         ],
+        "snores": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0170.html"
+            }
+        ],
         "stamp": [
             {
                 "author": "Joseph Sardin",
@@ -264,6 +294,12 @@
             {
                 "author": "Joseph Sardin",
                 "link": "https://lasonotheque.org/s1330.html"
+            }
+        ],
+        "wheel": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s3323.html"
             }
         ]
     }

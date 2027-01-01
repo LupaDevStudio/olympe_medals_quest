@@ -49,11 +49,15 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "bubbles": (AMBIENCE, 0.5, [(150, 11.3, 18.4, 0, 1, 1)]),
     "carpentry": (EVENT, 0.2, [(559, 3.02, 6, 0, 1, 1), (5, 7.1, 9.5, 3.1, 1, 1)]),
     "chair": (EVENT, 0.1, [(3053, 0.27, 0.85, 0, 0.75, 1), (3053, 0.27, 0.85, 0.85, 0.88, 0.8)]),
+    "clay": (EVENT, 0.15, [(495, 7.78, 8.8, 0, 1, 1)]),
     "cutlery": (AMBIENCE, 1, [(1193, 11.4, 19.2, 0, 1, 1)]),
+    "door_close": (EVENT, 0.2, [(1501, 0.15, 0.9, 0, 1, 1)]),
     "drops": (AMBIENCE, 1, [(1382, 1.02, 9.6, 0, 1, 1)]),
+    "duck": (EVENT, 0.2, [(276, 0.25, 3, 0, 1, 1)]),
     "gavel": (EVENT, 0.1, [(1589, 0.02, 0.69, 0, 1, 1)]),
     "goat": (EVENT, 0.1, [(280, 0.17, 0.95, 0, 1, 1)]),
     "hammer": (EVENT, 0.2, [(5, 7.1, 10.1, 0, 1, 1)]),
+    "horn": (EVENT, 0.03, [(254, 0.02, 0.2, 0, 1, 1), (254, 0.02, 0.2, 0.3, 1, 1)]),
     "knock": (EVENT, 0.1, [(15, 3.34, 4.1, 0, 1, 1)]),
     "meow": (EVENT, 0.05, [(494, 0, 0.5, 0, 1, 1)]),
     "pans": (EVENT, 0.3, [(380, 0, 0.75, index, 1, 1) for index in range(8)]),
@@ -65,8 +69,11 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "power_on": (EVENT, 0.2, [(1092, 2.4, 3, 0, 1, 1)]),
     "sea": (BACKGROUND, 4, [(267, 20, 45, 0, 1, 1)]),
     "ship_horn": (EVENT, 0.4, [(3507, 0, 4.4, 0, 1, 1)]),
+    "snores": (AMBIENCE, 0.3, [
+        (170, 8.55, 10.15, 0, 1, 1), (170, 28.95, 30.45, 2.6, 1, 1), (170, 36.3, 37.75, 5.2, 1, 1)]),
     "stamp": (EVENT, 0.1, [(2460, 0.06, 0.5, 0, 1, 1)]),
     "toast": (EVENT, 0.1, [(1330, 0.03, 0.55, 0, 1, 1), (1330, 0.03, 0.55, 0.21, 1.06, 0.8)]),
+    "wheel": (AMBIENCE, 0.3, [(3323, 10.95, 19.55, 0, 1, 1)]),
 }
 
 #################
@@ -104,6 +111,8 @@ def read_part(folder: Path, number: int, start: float, end: float, speed: float)
         rate = file.samplerate
         file.seek(int(start * rate))
         signal = file.read(int((end - start) * rate), always_2d=True).mean(axis=1)
+    # Some recordings are not centred on zero
+    signal = signal - signal.mean()
     # Remove the frequencies which are too high for the new sample rate
     new_length = int(len(signal) * SAMPLE_RATE / rate / speed)
     spectrum = np.fft.rfft(signal)[:new_length // 2 + 1]

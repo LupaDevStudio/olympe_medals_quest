@@ -11,7 +11,7 @@ test('the screen does not blink at the same time as the flashes', () => {
   for (const language of Object.keys(LANGUAGES) as Language[]) {
     const frames = Object.values(getContent(language).dialogs).flat()
       .filter(({ sound }) => sound === CAMERA_SOUND);
-    expect(frames).toHaveLength(7);
+    expect(frames).toHaveLength(10);
     expect(frames.filter(({ shake }) => shake === 'flash')).toEqual([]);
   }
 });

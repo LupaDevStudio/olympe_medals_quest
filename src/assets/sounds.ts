@@ -26,13 +26,17 @@ export const DIALOG_SOUNDS: Record<string, number> = {
   'bubbles': require('../../resources/sounds/bubbles.wav'),
   'carpentry': require('../../resources/sounds/carpentry.wav'),
   'chair': require('../../resources/sounds/chair.wav'),
+  'clay': require('../../resources/sounds/clay.wav'),
   'cutlery': require('../../resources/sounds/cutlery.wav'),
+  'door_close': require('../../resources/sounds/door_close.wav'),
   'door_slam': require('../../resources/sounds/door_slam.wav'),
   'drops': require('../../resources/sounds/drops.wav'),
+  'duck': require('../../resources/sounds/duck.wav'),
   'end_call': require('../../resources/sounds/end_call.wav'),
   'gavel': require('../../resources/sounds/gavel.wav'),
   'goat': require('../../resources/sounds/goat.wav'),
   'hammer': require('../../resources/sounds/hammer.wav'),
+  'horn': require('../../resources/sounds/horn.wav'),
   'journalists_camera': require('../../resources/sounds/journalists_camera.wav'),
   'knock': require('../../resources/sounds/knock.wav'),
   'meow': require('../../resources/sounds/meow.wav'),
@@ -45,8 +49,10 @@ export const DIALOG_SOUNDS: Record<string, number> = {
   'power_on': require('../../resources/sounds/power_on.wav'),
   'sea': require('../../resources/sounds/sea.wav'),
   'ship_horn': require('../../resources/sounds/ship_horn.wav'),
+  'snores': require('../../resources/sounds/snores.wav'),
   'stamp': require('../../resources/sounds/stamp.wav'),
   'toast': require('../../resources/sounds/toast.wav'),
+  'wheel': require('../../resources/sounds/wheel.wav'),
 };
 
 export const SHAKE_SOUNDS: Record<string, number> = {
