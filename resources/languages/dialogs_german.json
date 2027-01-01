@@ -2427,7 +2427,25 @@
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "Ja, sie hat gestern zugesagt! Sie hat sogar ein bisschen geweint. Wir finden, man sollte einen Presseraum bauen, um unsere Athleten zu interviewen und die Redaktion zu vergrößern. Wir sind nur zu zweit, wenn man die Kaffeemaschine mitzählt.",
+            "text": "Ja, sie hat gestern zugesagt! Sie hat sogar gesagt, es sei eine Ehre, die Beste der Besten aufzunehmen.",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "embarrassed",
+            "text": "Ich bin nicht sicher, ob ich so viel Lob verdiene ...",
+            "background": "sports_complex"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Ich glaube, der Einzige hier, der diesen Titel nie bekommen hat, ist Hektor ...)",
+            "background": "sports_complex"
+        },
+        {
+            "character": "ariane",
+            "expression": "neutral",
+            "text": "Wir finden, man sollte einen Presseraum bauen, um unsere Athleten zu interviewen und die Redaktion zu vergrößern. Wir sind nur zu zweit, wenn man die Kaffeemaschine mitzählt.",
             "background": "sports_complex"
         },
         {
@@ -2459,7 +2477,7 @@
         {
             "character": "ariane",
             "expression": "embarrassed",
-            "text": "Noch mal guten Tag, Phil ... Ich bin so fröhlich gegangen, dass ich ganz vergessen habe zu erklären, wozu ich gut bin. Alles eine Frage der Bekanntheit!",
+            "text": "Noch mal guten Tag, Phil ... Ich bin so schwungvoll gegangen, dass ich ganz vergessen habe zu erklären, wozu eine gute Presseabteilung da ist. Alles eine Frage der Bekanntheit!",
             "background": "sports_complex",
             "music": "ariane"
         },
@@ -2472,13 +2490,13 @@
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "Die Bekanntheit eines Athleten misst man an seinen Followern, und Interviews bringen welche. [NAME_ATHLETE] ist beim FIGHT schon aufgefallen: Ich habe elf Artikel gezählt, und in dreien ist der Name richtig geschrieben!",
+            "text": "Die Bekanntheit eines Athleten misst man an seinen Followern. Man gewinnt sie auf zwei Wegen: durch sportliche Glanzleistungen oder mit Interviews. [NAME_ATHLETE] ist beim FIGHT schon aufgefallen: Ich habe elf Artikel gezählt, und in dreien ist der Name richtig geschrieben!",
             "background": "sports_complex"
         },
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "Ob ein Interview gelingt, hängt natürlich vom Charme des Athleten ab. Und mit genug Followern locken wir Sponsoren an! Olympe hat mir geraten, mit einem gewissen Narziss darüber zu reden. Kennen Sie ihn?",
+            "text": "Ob ein Interview gelingt, hängt natürlich vom Charme des Athleten ab. Und mit genug Followern locken wir Sponsoren an, die das Team finanzieren! Olympe hat mir geraten, mit einem gewissen Narziss darüber zu reden. Kennen Sie ihn?",
             "background": "sports_complex"
         },
         {
@@ -2496,7 +2514,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Schönen Tag, Ariadne! (Heute Abend ... Nach Sonnenuntergang ... Ich habe sie gewarnt. Das heißt, eben nicht.)",
+            "text": "Schönen Tag, Ariadne! (Heute Abend ... Nach Sonnenuntergang ... Ich habe sie gewarnt. Das heißt, eben nicht ...)",
             "background": "sports_complex"
         }
     ],
@@ -2541,13 +2559,13 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Eine richtige warme Mahlzeit, jeden Mittag ... Alle wären viel weniger müde.",
+            "text": "Stimmt, mit einer richtigen warmen Mahlzeit, jeden Mittag ... Alle wären viel weniger müde.",
             "background": "sports_complex"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Wo ich schon dabei bin, kann ich 'n Mehrzweckraum hochziehen. Vier Wände, Stühle. Da verrät jeder seine Tricks, und alle werden schneller besser.",
+            "text": "Wo ich schon dabei bin, kann ich 'n Mehrzweckraum hochziehen. Vier Wände, Stühle. Da könnten die Pause machen und sich Tricks verraten.",
             "background": "sports_complex"
         },
         {
@@ -2599,7 +2617,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "(Oh, wieder so ein Tag ohne ... Was hat er denn heute? Diana, dein Schwung fehlt mir, ganz ehrlich ...)",
+            "text": "(Oh, wieder so ein trüber Tag ... Was hat er denn heute? Diana, dein Schwung fehlt mir, ganz ehrlich ...)",
             "background": "sports_complex"
         },
         {
@@ -2623,7 +2641,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Woher soll ich das wissen?! Ich bin kein Gewerkschafter, ich bin Minister! Und außerdem werden sie alt! Eines Tages verlieren sie ihre Fähigkeiten und strecken uns noch mit ihren runzligen Händchen die offene Hand hin!",
+            "text": "Woher soll ich das wissen?! Ich bin kein Gewerkschafter, ich bin Minister! Und außerdem werden sie alt! Eines Tages verlieren sie ihre Fähigkeiten und wollen dann immer noch Geld von uns!",
             "background": "sports_complex",
             "shake": "medium"
         },
@@ -2652,13 +2670,13 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "(Was ist passiert, dass er so gute Laune hat?! Hat sein Vetter etwas verloren?)",
+            "text": "(Was ist passiert, dass er so gute Laune hat?! Hat sein Vetter die Grippe?)",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "proud",
-            "text": "Heute Nacht hatte ich eine geniale Idee. In aller Bescheidenheit! Es ist meine erste, also lass mich sie genießen.",
+            "text": "Heute Nacht hatte ich eine geniale Idee. In aller Bescheidenheit! Das kommt selten vor, also lass es mich genießen.",
             "background": "sports_complex"
         },
         {
@@ -2675,14 +2693,14 @@
         },
         {
             "character": "phil_coach",
-            "expression": "neutral",
+            "expression": "disinterested",
             "text": "(Seit wann sind Sie noch mal Sportminister?)",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Sie finden jeden Sommer statt, außer im Jahr des FIGHT. Die Anmeldung kostet viel weniger, und zu gewinnen gibt es bis zu 60.000 ¤! Du solltest [NAME_ATHLETE] anmelden! Und wenn wir verlieren, sieht uns keiner zu. Ist das nicht wunderbar?",
+            "text": "Sie finden jeden Sommer statt, außer im Jahr des FIGHT. Die Anmeldung kostet viel weniger, und zu gewinnen gibt es bis zu 60.000 ¤! Du solltest [NAME_ATHLETE] anmelden! Und wenn wir verlieren, interessiert es keinen. Ist das nicht wunderbar?",
             "background": "sports_complex"
         }
     ],
@@ -2709,7 +2727,7 @@
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Alle unsere Athleten sind krank. Eine Epidemie von ... ich habe den Namen vergessen. Es endet auf „-itis“. Oder auf „-ose“. Das ist ein Desaster für unsere Vorbereitung auf den FIGHT! Olympe wird mich feuern ...",
+            "text": "Alle unsere Athleten sind krank. Eine Epidemie von ... ich habe den Namen vergessen. Es endet auf „-itis“. Das ist ein Desaster für unsere Vorbereitung auf den FIGHT! Olympe wird mich feuern ...",
             "background": "sports_complex"
         },
         {
@@ -2734,7 +2752,7 @@
         {
             "character": "hector",
             "expression": "disinterested",
-            "text": "Ein, zwei Wochen! Dein Optimismus ist ermüdend. Nein. Sechs Monate.",
+            "text": "Ein, zwei Wochen! Dann würde es nicht auf „-itis“ enden. Nein. Sechs Monate.",
             "background": "sports_complex"
         },
         {
@@ -3139,7 +3157,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Abgemacht! Ich taufe sie auf den Namen „Die Noch Majestätischere“!",
+            "text": "Abgemacht! Ich taufe sie auf den Namen „Die Super-Majestätische“!",
             "background": "office"
         },
         {
@@ -3152,19 +3170,19 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Die Vase hab ich trotzdem mitgenommen. Man weiß ja nie.",
+            "text": "Die Vase hab ich trotzdem mitgenommen. Für'n Notfall, man weiß ja nie.",
             "background": "ferry"
         },
         {
             "character": "hector",
             "expression": "embarrassed",
-            "text": "Und ... wer rudert?",
+            "text": "Und ... wo soll ich stehen?",
             "background": "ferry"
         },
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Keiner. Gibt doch Motoren.",
+            "text": "Brauchste nicht.",
             "background": "ferry"
         },
         {
@@ -3182,7 +3200,7 @@
         {
             "character": "hector",
             "expression": "embarrassed",
-            "text": "... Frau Präsidentin? Auf meinem Platz sitzt eine Ziege.",
+            "text": "... Frau Präsidentin? Mir läuft eine Ziege nach.",
             "background": "ferry",
             "sound": "goat"
         },
@@ -3195,7 +3213,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Zweihundert Plätze, und Hektor verbringt die Überfahrt wieder im Stehen.)",
+            "text": "(Zweihundert Plätze, und Hektor rennt im Kreis, um die Ziege abzuhängen.)",
             "background": "ferry"
         }
     ],
@@ -3229,13 +3247,13 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Midas, Trainer des großen, des gewaltigen, des bescheidenen Hesperia. Und Sie müssen der Töpfer sein! Hier, meine Karte. Mit Blattgold.",
+            "text": "Midas, Trainer des großen, des gewaltigen, des bescheidenen Hesperia. Und Sie müssen der Töpfer sein! Hier, meine Karte. Mit Feingold vergoldet.",
             "background": "fight_desk"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Sporttrainer. (Seit fünf Jahren sage ich allen das Gegenteil, und ausgerechnet ihm sage ich das ...)",
+            "text": "Sporttrainer. (Seit fünf Jahren sage ich allen das Gegenteil ...)",
             "background": "fight_desk"
         },
         {
@@ -3254,7 +3272,7 @@
         {
             "character": "phil_coach",
             "expression": "disinterested",
-            "text": "(Sie lächeln beide, aber nur mit den Zähnen.)",
+            "text": "(Sie lächeln beide, ihre Eckzähne sind normal, aber das beruhigt mich trotzdem nicht ...)",
             "background": "fight_desk"
         },
         {
@@ -3341,13 +3359,13 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Über vier Zeilen. In Großbuchstaben.",
+            "text": "Über vier Zeilen.",
             "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
-            "text": "Der Nächste! Ah, Elysia. Das Land unter meiner Tasse. Geben Sie her, ich mache Ihnen ein sauberes Formular.",
+            "text": "Der Nächste! Ah, Elysia. Das Kaffeeland. Geben Sie her, ich mache Ihnen ein sauberes Formular.",
             "background": "fight_desk"
         },
         {
@@ -3359,7 +3377,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Vor fünf Jahren hatte ich eine überschwemmte Werkstatt. Heute habe ich internationale Feinde.)",
+            "text": "(Vor fünf Jahren hatte ich eine überschwemmte Werkstatt. Heute habe ich internationale Rivalen.)",
             "background": "fight_desk"
         },
         {
@@ -3499,7 +3517,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Bestens. Die Frau Präsidentin will den Sportkomplex ausbauen. Sagt, nach zwei FIGHT hintereinander is' man kein Amateur mehr. Hab nix gesagt.",
+            "text": "Bestens. Die Frau Präsidentin will den Sportkomplex ausbauen. Sagt, nach zwei FIGHT hintereinander is' man kein Amateur mehr.",
             "background": "sports_complex"
         },
         {
@@ -3745,7 +3763,7 @@
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "Und wenn ich eine Massagepraxis aufmache? Die Athleten wären entspannter, sie würden sich seltener verletzen, und ich könnte sogar Reha machen! Mit Kerzen! Was meinst du?",
+            "text": "Und wenn ich eine Massagepraxis aufmache? Die Athleten wären entspannter, sie würden sich seltener verletzen, und ich könnte sogar Reha machen! Mit Heidelbeerkerzen! Was meinst du?",
             "background": "sports_complex"
         },
         {
@@ -3790,7 +3808,7 @@
         {
             "character": "diana",
             "expression": "sad",
-            "text": "Aufsagen ist leicht! Dabei schreien sie nicht!",
+            "text": "Aufsagen ist leicht! Dabei knacken sie nicht!",
             "background": "massage_room"
         },
         {
@@ -3808,13 +3826,13 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Ich habe nicht mehr an die zerbrochene Vase gedacht. Ich habe an die gedacht, die halten würde.",
+            "text": "Ich habe mehr Ton genommen!",
             "background": "massage_room"
         },
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "... Okay. Ich denke an das Knie, das hält. Warte vor der Tür. Aber nicht zu weit weg!",
+            "text": "... Okay. Ich zünde ... mehr Kerzen an! Warte vor der Tür. Aber nicht zu weit weg!",
             "background": "massage_room"
         },
         {
@@ -3880,12 +3898,6 @@
             "text": "Hm. Ich habe bis in den Flur ein „aaah“ gehört. Braucht man da einen Termin?",
             "background": "massage_room",
             "enters": true
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Meine kleine Schwester braucht mich nicht mehr vor der Tür. Ich bleibe trotzdem noch ein bisschen.)",
-            "background": "massage_room"
         }
     ],
     "olympe_contract": [
@@ -4606,33 +4618,8 @@
         },
         {
             "character": "narcisse",
-            "expression": "neutral",
-            "text": "Dann hätten Sie eben früher daran denken müssen! Aber nein. Angesichts des finanziellen Desasters Ihrer Abteilung mussten Sie auf meine Talente zurückgreifen.",
-            "background": "conference_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "angry",
-            "text": "Auf Ihre Talente zurückgreifen?! Sie sind zu mir gekommen! Ich war beim Mittagessen! Und Sie haben meinen Nachtisch gegessen!",
-            "background": "conference_room",
-            "shake": "medium"
-        },
-        {
-            "character": "ariane",
-            "expression": "sad",
-            "text": "Nein ... Verzeihung, Phil. Sie haben es nicht verdient, das mit anzusehen.",
-            "background": "conference_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "neutral",
-            "text": "Reden wir bitte wieder ernsthaft.",
-            "background": "conference_room"
-        },
-        {
-            "character": "narcisse",
             "expression": "malicious",
-            "text": "Dann geben Sie zu, dass Sie unrecht haben, meine liebe Ariadne.",
+            "text": "Aber Sie haben nicht daran gedacht ... Erkennen Sie die Bedeutung meines Beitrags an!",
             "background": "conference_room"
         },
         {
@@ -4662,7 +4649,7 @@
         {
             "character": "ariane",
             "expression": "angry",
-            "text": "Schon gut, schon gut, ich gebe es zu, Narziss! Bitte! Und jetzt hören Sie auf, unsere Zeit zu verschwenden!",
+            "text": "Schon gut, schon gut, Sie hatten eine gute Idee, Narziss! Bitte! Und jetzt hören Sie auf, unsere Zeit zu verschwenden!",
             "background": "conference_room"
         },
         {
@@ -7191,7 +7178,7 @@
         {
             "character": "theresa",
             "expression": "happy",
-            "text": "Herein, herein, junger Mann! Sie sind ja nur Haut und Knochen! Setzen Sie sich, ich tue Ihnen auf. Nein, nicht antworten, ich tue Ihnen auf.",
+            "text": "Herein, herein, junger Mann! Sie sind ja nur Haut und Knochen! Setzen Sie sich, ich tue Ihnen auf. Nein, nicht danken, ich tue Ihnen auf.",
             "background": "canteen",
             "music": "canteen",
             "sound": "cutlery"
@@ -7212,7 +7199,7 @@
         {
             "character": "narcisse",
             "expression": "disinterested",
-            "text": "Könnte jemand diese scheußliche Musik ausmachen? Ich versuche, mit Phil über Geld zu reden.",
+            "text": "Könnte jemand diese scheußliche Musik ausmachen? Ich wollte mit Phil über Geld reden.",
             "background": "canteen",
             "enters": true
         },
@@ -7238,7 +7225,7 @@
         {
             "character": "theresa",
             "expression": "happy",
-            "text": "Und Ihren Sportlern koche ich etwas Feines. Sie werden sehen, die sind dann viel weniger müde! Und wenn ich Lust habe, gibt es vielleicht sogar ein Festessen.",
+            "text": "Und Ihren Sportlern koche ich etwas Feines. Sie werden sehen, die sind dann viel weniger müde! Und wenn ich Lust habe, gibt es vielleicht sogar einen Kuchen.",
             "background": "canteen"
         }
     ],
@@ -8737,7 +8724,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Sehr erfreut, Ikarus! Sie sind also bei Narziss? Wie läuft das Praktikum?",
+            "text": "Sehr erfreut, Ikarus! Sie arbeiten also mit Narziss? Wie läuft das Praktikum?",
             "background": "corridor_office"
         },
         {
@@ -8759,21 +8746,27 @@
             "background": "corridor_office"
         },
         {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "(Ich kenne da jemanden, der in einem Sarg enden wird.)",
+            "background": "corridor_office"
+        },
+        {
             "character": "icarus",
-            "expression": "embarrassed",
-            "text": "Eine Rechnung habe ich auch korrigiert. Da waren viel zu viele Nullen, also habe ich zwei gestrichen.",
+            "expression": "proud",
+            "text": "Ich habe auch unseren Zeugen vorbereitet. Ich habe ihm erklärt, dass er die ganze Wahrheit sagen muss.",
             "background": "corridor_office"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Eine Rechnung, die wir bezahlen mussten?",
+            "text": "Und, hat er sie gesagt?",
             "background": "corridor_office"
         },
         {
             "character": "icarus",
-            "expression": "neutral",
-            "text": "Nein, eine, die man uns bezahlen musste. Warum?",
+            "expression": "embarrassed",
+            "text": "Ja. Herr Anwalt Narziss sucht jetzt einen anderen Zeugen.",
             "background": "corridor_office"
         },
         {
@@ -8819,7 +8812,8 @@
             "character": "narcisse",
             "expression": "sad",
             "text": "...",
-            "background": "corridor_office"
+            "background": "corridor_office",
+            "sound": "body_fall"
         },
         {
             "character": "phil_coach",

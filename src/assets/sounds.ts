@@ -22,6 +22,7 @@ export const EFFECTS: Record<string, number> = {
 export const DIALOG_SOUNDS: Record<string, number> = {
   'angry_cat': require('../../resources/sounds/angry_cat.wav'),
   'applause': require('../../resources/sounds/applause.wav'),
+  'body_fall': require('../../resources/sounds/body_fall.wav'),
   'bone_crack': require('../../resources/sounds/bone_crack.wav'),
   'bubbles': require('../../resources/sounds/bubbles.wav'),
   'carpentry': require('../../resources/sounds/carpentry.wav'),

@@ -50,6 +50,8 @@ LOW_PASS = {6229: 2200}
 SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float, float]]]] = {
     "angry_cat": (EVENT, 0.15, [(1901, 3.82, 5.5, 0, 1, 1)]),
     "applause": (EVENT, 3, [(21, 2, 11, 0, 1, 1)]),
+    # Somebody who drops to the floor
+    "body_fall": (EVENT, 0.2, [(2453, 0.1, 1, 0, 1, 1)]),
     "bone_crack": (EVENT, 0.2, [(596, 26.53, 27.25, 0, 1, 1)]),
     "bubbles": (AMBIENCE, 0.5, [(150, 11.3, 18.4, 0, 1, 1)]),
     "carpentry": (EVENT, 0.2, [(559, 3.02, 6, 0, 1, 1), (5, 7.1, 9.5, 3.1, 1, 1)]),
