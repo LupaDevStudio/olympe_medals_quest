@@ -41,7 +41,9 @@ import screens.opening
 from lupa_libraries import (
     LoadingPopup
 )
+from lupa_libraries.custom_widgets.achievement_notification import AchievementNotifier
 from lupa_libraries.guide import GuideManager
+from screens.achievements import CATEGORIES_ACHIEVEMENTS
 
 #################
 ### Constants ###
@@ -146,6 +148,12 @@ class MainApp(App, Widget):
         # Show the user what to do during the first trimesters
         self.guide_manager = GuideManager()
         self.guide_manager.start()
+
+        # Notify the user of the achievements unlocked
+        self.achievement_notifier = AchievementNotifier(dict_icons={
+            achievement_id: icon for icons in CATEGORIES_ACHIEVEMENTS.values()
+            for achievement_id, icon in icons.items()})
+        self.achievement_notifier.start()
 
         # Handle the back button of the phone
         Window.bind(on_keyboard=self.press_key)

@@ -34,6 +34,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
     OlympeCard,
     SportLabelButton,
+    fill_sport_tabs,
     SmallRoomCard,
     CompleteRoomCard,
     MedalSlot,
@@ -65,7 +66,6 @@ from lupa_libraries.custom_widgets.olympe_popups import (
     OlympeMessagePopup,
     OlympeYesNoPopup,
     OlympeSpinnerPopup,
-    OlympePlanificationPopup,
     OlympeAthletePopup
 )
 from lupa_libraries.custom_widgets.olympe_panels import (
@@ -77,12 +77,16 @@ from lupa_libraries.custom_widgets.olympe_panels import (
     IconOption,
     NavigationBar,
     OlympeContentPopup,
+    OptionsGrid,
     RowLayout,
     SegmentedControl,
     SortControl,
     StackCard,
     TaskCard,
     create_button_row
+)
+from lupa_libraries.custom_widgets.planification_popup import (
+    OlympePlanificationPopup
 )
 from .sports_tree import (
     SportsScrollView,

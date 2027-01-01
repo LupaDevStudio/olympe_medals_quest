@@ -40,6 +40,7 @@ from lupa_libraries.custom_widgets import (
     SmallInscriptionCard,
     PlanificationCard,
     SportLabelButton,
+    fill_sport_tabs,
     SmallRoomCard,
     CompleteRoomCard,
     MedalSlot,

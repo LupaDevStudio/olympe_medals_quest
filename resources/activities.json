@@ -151,7 +151,7 @@
         ]
     },
     "strength_job": {
-        "condition": 30,
+        "condition": 50,
         "gain": 4000,
         "effects": [
             [
@@ -161,7 +161,7 @@
         ]
     },
     "speed_job": {
-        "condition": 30,
+        "condition": 50,
         "gain": 4000,
         "effects": [
             [
@@ -171,7 +171,7 @@
         ]
     },
     "technique_job": {
-        "condition": 30,
+        "condition": 50,
         "gain": 4000,
         "effects": [
             [
@@ -181,7 +181,7 @@
         ]
     },
     "precision_job": {
-        "condition": 30,
+        "condition": 50,
         "gain": 4000,
         "effects": [
             [
@@ -191,7 +191,7 @@
         ]
     },
     "charm_job_1": {
-        "condition": 30,
+        "condition": 50,
         "gain": 4000,
         "effects": [
             [
@@ -201,7 +201,7 @@
         ]
     },
     "charm_job_2": {
-        "condition": 50,
+        "condition": 70,
         "level_job": 2,
         "gain": 8000,
         "effects": [
@@ -501,6 +501,32 @@
             [
                 "injury_risk",
                 0.04
+            ]
+        ]
+    },
+    "sports_3_training_3": {
+        "price": 20000,
+        "effects": [
+            [
+                "fatigue",
+                0.07
+            ],
+            [
+                "injury_risk",
+                0.05
+            ]
+        ]
+    },
+    "sports_3_training_4": {
+        "price": 30000,
+        "effects": [
+            [
+                "fatigue",
+                0.08
+            ],
+            [
+                "injury_risk",
+                0.06
             ]
         ]
     },

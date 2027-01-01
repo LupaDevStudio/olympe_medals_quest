@@ -25,6 +25,8 @@ from tools.constants import (
 from tools.data_structures import (
     Game,
     NB_YEARS_BETWEEN_EDITION,
+    POINTS_PER_RANK,
+    RANKS,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
     convert_points_to_tier_rank
@@ -46,7 +48,6 @@ MAX_REPUTATION_GOAL = 900
 
 ### Missions of Olympe ###
 
-YEAR_BEGIN_OBJECTIVES = 5
 NUMBER_OBJECTIVES = 3
 # Rewards multiplied by the level of the sports complex
 REWARD_OBJECTIVE = 15000
@@ -54,12 +55,13 @@ REWARD_ALL_OBJECTIVES = 30000
 
 ### Sponsors ###
 
-DIALOG_SPONSORS = "narcisse_sponsors"
 MAX_CONTRACTS = 2
 NUMBER_SPONSOR_OFFERS = 3
 # Minimum and maximum advances, multiplied by the level of the sports complex
 ADVANCE_CONTRACT = (15000, 30000)
 RATIO_BONUS_CONTRACT = 1
+# The best rank asked for a skill, S
+MAX_SKILL_GOAL = (len(RANKS) - 1) * POINTS_PER_RANK
 RATIO_PENALTY_CONTRACT = 1.25
 # Part of the advance given for each type of goal, some of them being much easier than others
 FACTORS_GOALS = {
@@ -161,7 +163,7 @@ def is_goal_available(GAME: Game, type_goal: str) -> bool:
     if type_goal == "sports":
         return "narcisse" in GAME.unlocked_characters and len(GAME.unlocked_sports) < len(SPORTS)
     if type_goal == "skill_rank":
-        return get_goal_value(GAME=GAME, type_goal=type_goal) < 60
+        return get_goal_value(GAME=GAME, type_goal=type_goal) < MAX_SKILL_GOAL
     return True
 
 
@@ -214,7 +216,9 @@ def generate_goal(
         target = min(50 * math.ceil((value + 60 * difficulty) / 50), 950)
     else:
         # Reach the next rank, or the one after if it is too close
-        target = min(10 * math.ceil((value + 5 * difficulty) / 10), 60)
+        target = min(
+            POINTS_PER_RANK * math.ceil((value + 5 * difficulty) / POINTS_PER_RANK),
+            MAX_SKILL_GOAL)
     return {
         "type": type_goal,
         "target": int(target),
@@ -289,7 +293,6 @@ def check_goals(GAME: Game) -> None:
         add_reward(GAME=GAME, money=get_reward_objective(GAME=GAME), goal=objective)
         if all(other_objective["done"] for other_objective in GAME.objectives):
             add_reward(GAME=GAME, money=get_reward_all_objectives(GAME=GAME))
-            GAME.increase_counter("all_objectives")
 
     for contract in GAME.contracts.copy():
         if get_goal_progress(GAME=GAME, goal=contract) >= contract["target"]:
@@ -409,34 +412,34 @@ def update_objectives(GAME: Game) -> None:
     """
     Check the missions, and give new ones after each FIGHT.
 
+    The first ones are given by Olympe in a dialog.
+
     Parameters
     ----------
     GAME : Game
         Current game.
     """
-    if GAME.year < YEAR_BEGIN_OBJECTIVES:
-        return
-    # The first missions come after the trimester when the second sport and the recruits arrive
-    if GAME.objectives == [] and "recruit" not in GAME.unlocked_menus:
+    if GAME.objectives == []:
         return
 
     check_goals(GAME=GAME)
     replace_old_objectives(GAME=GAME)
     if GAME.objectives_edition != get_next_edition(GAME=GAME):
-        if GAME.objectives == []:
-            GAME.pending_tutorials.append("objectives")
-        else:
-            GAME.add_to_report(
-                "objectives_end",
-                NUMBER=sum(objective["done"] for objective in GAME.objectives),
-                TOTAL=len(GAME.objectives))
+        GAME.add_to_report(
+            "objectives_end",
+            NUMBER=sum(objective["done"] for objective in GAME.objectives),
+            TOTAL=len(GAME.objectives))
         generate_objectives(GAME=GAME)
 
 ### Sponsors ###
 
 
 def are_sponsors_unlocked(GAME: Game) -> bool:
-    return DIALOG_SPONSORS in GAME.seen_dialogs
+    """
+    Check that the sponsors can be received, or that some contracts have already been signed.
+    """
+    return GAME.can_receive_sponsors() or GAME.contracts != [] or \
+        get_pending_rewards(GAME=GAME, from_sponsors=True) != []
 
 
 def generate_sponsor_offers(GAME: Game) -> None:
@@ -563,8 +566,8 @@ def update_contracts(GAME: Game) -> None:
                 MONEY=contract["penalty"])
             GAME.contracts.remove(contract)
 
-    # The offers of the first year are created when the sponsors are introduced
-    if are_sponsors_unlocked(GAME=GAME) and GAME.trimester == 1:
+    # The offers of the first year are created when the room of the sponsors is extended
+    if GAME.can_receive_sponsors() and GAME.trimester == 1:
         generate_sponsor_offers(GAME=GAME)
 
 
@@ -579,9 +582,9 @@ def get_time_left_text(GAME: Game, contract: dict) -> str:
 
 def begin_sponsors(GAME: Game) -> None:
     """
-    Create the first offers, for the games where the sponsors have just been introduced.
+    Create the first offers, as soon as the room of the sponsors is extended.
     """
-    if are_sponsors_unlocked(GAME=GAME) and "sponsors" not in GAME.counters:
+    if GAME.can_receive_sponsors() and "sponsors" not in GAME.counters:
         GAME.increase_counter("sponsors")
         generate_sponsor_offers(GAME=GAME)
-        GAME.pending_tutorials.append("contracts")
+        GAME.pending_guides.append("sponsors")

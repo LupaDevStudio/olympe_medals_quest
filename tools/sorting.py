@@ -20,7 +20,7 @@ from tools.data_structures import (
 # Smallest list for which the sorts and the filters are useful
 MIN_ATHLETES_TO_SORT = 4
 # Orders beginning with the highest values, contrary to the other ones
-DECREASING_ORDERS = ["level", "fatigue", "salary"]
+DECREASING_ORDERS = ["level", "fatigue", "salary", "reputation"]
 
 #################
 ### Functions ###
@@ -47,7 +47,8 @@ def sort_athletes(
     list_athletes : list[Athlete]
         Athletes to sort.
     order : str
-        "level", "sport", "fatigue", "salary", "price", "cheap_salary", "age" or "departure".
+        "level", "sport", "fatigue", "salary", "reputation", "price", "cheap_salary", "age" or
+        "departure".
     list_sports : list[str]
         Sports accepted at the FIGHT, to find the main sport of each athlete.
     sport_id : str, optional (default is "")
@@ -71,6 +72,8 @@ def sort_athletes(
             return athlete.fatigue
         if order in ["salary", "cheap_salary"]:
             return athlete.salary
+        if order == "reputation":
+            return athlete.reputation
         if order == "price":
             return athlete.recruit_price
         if order == "age":

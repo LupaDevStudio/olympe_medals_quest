@@ -8,9 +8,9 @@ Module to create a custom scrollview with appropriate colors and size.
 
 ### Python imports ###
 
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import islice
-from typing import Iterator
+from typing import Callable, Iterator
 
 ### Kivy imports ###
 
@@ -31,6 +31,7 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.image import Image
 from kivy.uix.relativelayout import RelativeLayout
+from kivy.uix.scrollview import ScrollView
 from kivy.uix.floatlayout import FloatLayout
 from kivy.uix.widget import Widget
 from kivy.core.window import Window
@@ -54,6 +55,8 @@ from tools.constants import (
 from tools.data_structures import (
     Medal,
     Athlete,
+    LEARNING_RATE_DOUBLE_FLAME,
+    LEARNING_RATE_FLAME,
     MIN_FATIGUE_TIRED_PORTRAIT,
     SPORTS,
     convert_points_to_tier_rank
@@ -108,6 +111,9 @@ WIDTH_FLAME_STATS = 0.09
 WIDTH_STATS = 0.6
 RADIUS_STAT_BAR = 2
 # Size of the badge with the best sport, compared to the portrait
+# Tabs of the sports
+SIZE_ICON_TAB = 34
+MARGIN_TAB = 10
 SIZE_SPORT_BADGE = 0.4
 # Position of its center, so that it partly goes out of the portrait and does not hide the athlete
 POSITION_SPORT_BADGE = 0.92
@@ -507,10 +513,13 @@ class SeparationLine(RelativeLayout):
 
 
 class SportLabelButton(ButtonBehavior, RelativeLayout):
+    """
+    Tab of a sport, with its icon and its name. Its width depends on the length of the name.
+    """
 
+    sport_id = StringProperty()
     is_selected = BooleanProperty(False)
 
-    text = StringProperty()
     font_ratio = NumericProperty(1)
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
@@ -522,11 +531,72 @@ class SportLabelButton(ButtonBehavior, RelativeLayout):
 
     release_function = ObjectProperty(lambda: 1 + 1)
 
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        if self.sport_id == "":
+            return
+        text = TEXT.sports[self.sport_id]["name"]
+        text_width = get_text_width(text, self.text_font_name) * self.font_size
+        x_text = SIZE_ICON_TAB + 2 * MARGIN_TAB
+        self.size_hint_x = None
+        self.width = (x_text + text_width + MARGIN_TAB) * self.font_ratio
+        self.add_widget(SportBadge(
+            sport_id=self.sport_id,
+            size_hint=(None, None),
+            size=(SIZE_ICON_TAB * self.font_ratio, SIZE_ICON_TAB * self.font_ratio),
+            x=MARGIN_TAB * self.font_ratio,
+            pos_hint={"center_y": 0.5}))
+        self.add_widget(Label(
+            text=text,
+            font_name=self.text_font_name,
+            font_size=self.font_size * self.font_ratio,
+            color=self.font_color,
+            size_hint=(None, 1),
+            width=text_width * self.font_ratio,
+            x=x_text * self.font_ratio))
+
     def on_release(self):
         # Nothing to do if this sport is already displayed
         if self.collide_point(self.last_touch.x, self.last_touch.y) and not self.is_selected:
             play_effect("click")
             self.release_function()
+
+
+def fill_sport_tabs(
+        scrollview: ScrollView, list_sports: list[str], selected_index: int, font_ratio: float,
+        select_function: Callable[[int], None]) -> None:
+    """
+    Fill a horizontal list with the tabs of the sports, and scroll to the selected one.
+
+    Parameters
+    ----------
+    scrollview : ScrollView
+        Scrollview containing the layout to fill.
+    list_sports : list[str]
+        Ids of the sports.
+    selected_index : int
+        Position of the sport displayed.
+    font_ratio : float
+        Ratio of the sizes on this screen.
+    select_function : Callable[[int], None]
+        Function called with the position of a sport to display it.
+    """
+    layout = scrollview.children[0]
+    list_tabs = [
+        SportLabelButton(
+            sport_id=sport_id, font_ratio=font_ratio, is_selected=index == selected_index,
+            release_function=partial(select_function, index))
+        for index, sport_id in enumerate(list_sports)]
+    for tab in list_tabs:
+        layout.add_widget(tab)
+    # The positions are known once the layout is updated
+    layout.do_layout()
+    # The list is as wide as the window, but its size is still unknown during the first opening
+    hidden_width = layout.width - Window.width
+    if hidden_width > 0:
+        # Display the selected tab in the middle
+        position = list_tabs[selected_index].center_x - layout.x - Window.width / 2
+        scrollview.scroll_x = min(max(position / hidden_width, 0), 1)
 
 
 class LabelWithTutorial(RelativeLayout):
@@ -654,9 +724,9 @@ class CharacterStats(RelativeLayout):
 
         ### Images, only if they are needed ###
 
-        if self.learning_rate == 2:
+        if self.learning_rate == LEARNING_RATE_DOUBLE_FLAME:
             self.add_icon(name="flame", x=0, width=WIDTH_FLAME_STATS)
-        if self.learning_rate >= 1.5:
+        if self.learning_rate >= LEARNING_RATE_FLAME:
             self.add_icon(name="flame", x=WIDTH_FLAME_STATS, width=WIDTH_FLAME_STATS)
         if self.will_level_up:
             self.add_icon(name="level_up", x=0.9, width=0.1)
@@ -728,8 +798,8 @@ class CharacterSkillsLayout(RelativeLayout):
             # The name stops before the flames, or before the rank
             x_stats = 0.4 if self.show_level_up else 0.4 + 0.6 * 0.17
             learning_rate = self.skills_dict[skill]["learning_rate"]
-            x_first_icon = 0 if learning_rate == 2 else \
-                WIDTH_FLAME_STATS if learning_rate >= 1.5 else X_RANK_STATS
+            x_first_icon = 0 if learning_rate == LEARNING_RATE_DOUBLE_FLAME else \
+                WIDTH_FLAME_STATS if learning_rate >= LEARNING_RATE_FLAME else X_RANK_STATS
             skill_label = Label(
                 text=text,
                 font_size=self.font_size * self.font_ratio,

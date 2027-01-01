@@ -25,7 +25,11 @@ from kivy.uix.widget import Widget
 ### Local imports ###
 
 import test
-from lupa_libraries.custom_widgets import calendar_animation, competition_animation
+from lupa_libraries.custom_widgets import (
+    achievement_notification,
+    calendar_animation,
+    competition_animation
+)
 from lupa_libraries.custom_widgets._common import fit_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
@@ -35,6 +39,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterSkillsLayout,
     CharacterStats,
     OlympeCard,
+    SportBadge,
     SportLabelButton
 )
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
@@ -45,16 +50,18 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.game import GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
-from test.test_features import prepare_game
+from screens.team import TeamScreen
+from test.test_features import LEARNING_RATES, prepare_game
 from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
 from tools.data_structures import SPORTS
 from tools.graphics import COLORS
-from tools.olympe import generate_athlete, get_report_text
+from tools.olympe import generate_athlete
 from tools.path import PATH_ICONS, PATH_TEXT_FONT
 
 #################
@@ -185,6 +192,64 @@ class TestTexts(unittest.TestCase):
                 self.assertIn(name, get_text())
         self.assertIn(TEXT.rooms["canteen"]["name"], get_text())
 
+    def test_notifications_of_the_achievements(self):
+        module = "lupa_libraries.custom_widgets.achievement_notification."
+        notifier = achievement_notification.AchievementNotifier(
+            dict_icons={achievement_id: achievement_id for achievement_id in TEXT.achievements})
+        notifier.show = mock.Mock()
+        game = prepare_game()
+        game.competition_results, game.notifications_list = [{}], []
+        manager = mock.Mock(spec=achievement_notification.ScreenManager, current="dialog")
+        manager.current_screen = mock.Mock(font_ratio=1)
+        new_achievements = ["money", "removed_achievement", "team_5"]
+        with mock.patch(module + "USER_DATA", mock.Mock(
+                new_achievements=new_achievements)), \
+                mock.patch(module + "SHARED_DATA", mock.Mock(GAME=game)), \
+                mock.patch(module + "Window", mock.Mock(children=[manager])) as window:
+            # The dialogs, the results and the animations are not disturbed
+            notifier.update()
+            manager.current = "game"
+            notifier.update()
+            game.competition_results = []
+            window.children = [mock.Mock(is_animation=True), manager]
+            notifier.update()
+            notifier.show.assert_not_called()
+
+            window.children = [manager]
+            for _ in range(4):
+                notifier.update()
+            self.assertEqual(
+                [call.kwargs["icon"] for call in notifier.show.call_args_list],
+                ["money", "team_5"])
+            self.assertEqual(new_achievements, [])
+
+            # Only one notification for many achievements
+            new_achievements += list(TEXT.achievements)[:6]
+            notifier.update()
+            self.assertEqual(notifier.show.call_count, 3)
+            self.assertIn("6", notifier.show.call_args.kwargs["title"])
+            self.assertEqual(new_achievements, [])
+
+    def test_first_injury_and_its_tutorial_are_in_the_same_popup(self):
+        for number_injuries, number_popups in ((1, 1), (2, 2)):
+            with self.subTest(number_injuries=number_injuries):
+                game = prepare_game(year=9)
+                game.trimester_report, game.competition_results = [], []
+                game.notifications_list, game.pending_tutorials = [], ["injury"]
+                for athlete in game.team[:1] * number_injuries:
+                    game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=2)
+                screen = mock.Mock(GAME=game, dilemma_effects="")
+                with mock.patch("screens.game.USER_DATA"), \
+                        mock.patch("screens.game.play_report_effect"):
+                    for _ in range(3):
+                        GameScreen.display_pending_popups(screen)
+                calls = screen.create_message_popup.call_args_list
+                self.assertEqual(len(calls), number_popups)
+                # Nothing is lost
+                text = "\n".join(call.kwargs["text"] for call in calls)
+                self.assertIn(game.team[0].full_name, text)
+                self.assertIn(TEXT.tutorial["injury"]["text"], text)
+
     def test_filters_of_the_recruits_do_not_disappear(self):
         game = prepare_game(year=8)
         athletes = [generate_athlete(GAME=game) for _ in range(4)]
@@ -229,10 +294,10 @@ class TestTexts(unittest.TestCase):
         self.assertEqual(SportsComplexScreen.get_level_text(
             screen, "canteen", level=2, is_owned=False), "Niveau 1 -> 2")
 
-        # The activities of all the levels are described
+        # The interviews of the first level, then the sponsors and their contracts
         game.buy_sports_complex(room_id="conference_room")
         details = SportsComplexScreen.get_info_from_owned_room(screen, "conference_room")
-        self.assertEqual(len(details), 2)
+        self.assertEqual(len(details), 3)
 
     def test_bars_of_a_competition_climb_until_their_points(self):
         climb_duration = \
@@ -266,18 +331,17 @@ class TestTexts(unittest.TestCase):
         self.assertEqual((size, is_too_long), (14, False))
         self.assertTrue(fit_text("Anticonstitutionnellement", PATH_TEXT_FONT, 20, 30, 30)[1])
 
-    def test_report_of_many_competitions(self):
+    def test_sort_of_the_team_by_reputation(self):
         game = prepare_game()
-        for position in range(1, 6):
-            game.add_to_report(
-                "competition_won" if position <= 3 else "competition_lost", NAME=f"N{position}",
-                SPORT=game.first_sport, POSITION=position, MONEY=1000 if position <= 3 else 0)
-        game.add_to_report("subsidy", MONEY=1)
-        text = get_report_text(GAME=game)
-        self.assertIn("3 podiums sur 5", text)
-        self.assertIn("N1 (1), N2 (2), N3 (3)", text)
-        self.assertEqual(len(text.split("\n\n")), 2)
-        self.assertNotIn("[", text)
+        athlete = game.team[0]
+        athlete.reputation = 321.4
+        for modes, sort_key in ((["reputation"], "reputation"), ([], "level")):
+            game.unlocked_modes = modes
+            screen = mock.Mock(GAME=game, sort_key=sort_key)
+            # The reputation is introduced during the story
+            self.assertEqual("reputation" in TeamScreen.get_sorts(screen), modes != [])
+            information = TeamScreen.get_information(screen, athlete=athlete)
+            self.assertEqual("321" in information, sort_key == "reputation")
 
     def test_months_of_the_trimesters(self):
         self.assertEqual(TEXT.get_months(trimester=3), ["Juillet", "Août", "Septembre"])
@@ -386,7 +450,7 @@ class TestWidgets(unittest.TestCase):
         self.load_graphics()
         self.addCleanup(TEXT.change_language, TEXT.language)
         for language, learning_rate, show_level_up in itertools.product(
-                ("french", "english"), (1, 1.5, 2), (True, False)):
+                ("french", "english"), LEARNING_RATES, (True, False)):
             TEXT.change_language(language)
             # Same size as on the schedule of an athlete
             layout = CharacterSkillsLayout(
@@ -410,6 +474,22 @@ class TestWidgets(unittest.TestCase):
                     self.assertFalse(fit_text(
                         label.text, label.font_name, layout.font_size,
                         label.width - label.padding[0], label.height)[1])
+
+    def test_tabs_of_the_sports(self):
+        for language in ("french", "english"):
+            self.addCleanup(TEXT.change_language, TEXT.language)
+            TEXT.change_language(language)
+            for sport_id in SPORTS:
+                tab = SportLabelButton(sport_id=sport_id)
+                label = next(child for child in tab.children if isinstance(child, Label))
+                badge = next(child for child in tab.children if isinstance(child, SportBadge))
+                label.texture_update()
+                with self.subTest(sport_id=sport_id, language=language):
+                    self.assertEqual(label.text, TEXT.sports[sport_id]["name"])
+                    # The name does not cover the icon
+                    self.assertGreater(label.x, badge.right)
+                    self.assertLessEqual(label.texture_size[0], label.width + 2)
+                    self.assertLess(label.right, tab.width)
 
     def test_selected_options_do_nothing(self):
         for widget_class in (SportLabelButton, SegmentOption, ChoiceCard):

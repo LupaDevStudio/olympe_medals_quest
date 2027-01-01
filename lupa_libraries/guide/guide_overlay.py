@@ -43,6 +43,8 @@ from tools.path import (
 DARKNESS = (0.02, 0.04, 0.07, 0.74)
 # Space around the widgets to use, and between them and the message
 HOLE_MARGIN = 4
+# Space between the instructions and the help below
+HELP_GAP = 6
 MESSAGE_GAP = 16
 MESSAGE_PADDING = 12
 PORTRAIT_SIZE = 56
@@ -113,7 +115,9 @@ class GuideOverlay:
         self.holes: list[Box] = []
         self.content: tuple | None = None
 
-    def show(self, holes: list[Box], message: str, character_id: str, font_ratio: float) -> None:
+    def show(
+            self, holes: list[Box], message: str, character_id: str, font_ratio: float,
+            help_text: str = "") -> None:
         """
         Display the layer, which is only drawn again if something has changed.
 
@@ -127,6 +131,8 @@ class GuideOverlay:
             Character giving the instructions.
         font_ratio : float
             Ratio of the sizes on this screen.
+        help_text : str, optional
+            Text displayed below the instructions, by default "".
         """
         margin = HOLE_MARGIN * font_ratio
         holes = [
@@ -135,11 +141,13 @@ class GuideOverlay:
             for left, bottom, right, top in holes]
         content = (
             [tuple(round(value) for value in hole) for hole in holes], message, character_id,
-            Window.size)
+            help_text, Window.size)
         if content != self.content:
             self.content = content
             self.holes = holes
-            self.draw(message=message, character_id=character_id, font_ratio=font_ratio)
+            self.draw(
+                message=message, character_id=character_id, font_ratio=font_ratio,
+                help_text=help_text)
         if not self.is_displayed:
             # Everything added to the window later is still below
             Window.canvas.after.add(self.group)
@@ -159,7 +167,8 @@ class GuideOverlay:
         return any(
             left <= x <= right and bottom <= y <= top for left, bottom, right, top in self.holes)
 
-    def draw(self, message: str, character_id: str, font_ratio: float) -> None:
+    def draw(
+            self, message: str, character_id: str, font_ratio: float, help_text: str) -> None:
         self.group.clear()
         self.group.add(Color(*DARKNESS))
         for left, bottom, right, top in get_dark_boxes(
@@ -174,18 +183,29 @@ class GuideOverlay:
                 rounded_rectangle=(
                     left, bottom, right - left, top - bottom, RADIUS * font_ratio),
                 width=2 * font_ratio))
-        self.draw_message(message=message, character_id=character_id, font_ratio=font_ratio)
+        self.draw_message(
+            message=message, character_id=character_id, font_ratio=font_ratio,
+            help_text=help_text)
 
-    def draw_message(self, message: str, character_id: str, font_ratio: float) -> None:
+    def draw_message(
+            self, message: str, character_id: str, font_ratio: float, help_text: str) -> None:
         padding, portrait = MESSAGE_PADDING * font_ratio, PORTRAIT_SIZE * font_ratio
         width = MESSAGE_WIDTH * Window.width
         label = CoreLabel(
             text=message, font_name=PATH_TEXT_FONT, font_size=FONTS_SIZES.label * font_ratio,
             text_size=(width - portrait - 3 * padding, None), halign="left")
         label.refresh()
-        texture = label.texture
+        list_textures = [(COLORS.white, label.texture)]
+        if help_text != "":
+            help_label = CoreLabel(
+                text=help_text, font_name=PATH_TEXT_FONT,
+                font_size=FONTS_SIZES.small_label * font_ratio)
+            help_label.refresh()
+            list_textures.append((COLORS.gray_text, help_label.texture))
+        gap = HELP_GAP * font_ratio
+        text_height = sum(texture.height + gap for _, texture in list_textures) - gap
 
-        height = max(texture.height, portrait) + 2 * padding
+        height = max(text_height, portrait) + 2 * padding
         x = (Window.width - width) / 2
         y = get_message_y(
             holes=self.holes, message_height=height, height=Window.height,
@@ -201,9 +221,13 @@ class GuideOverlay:
         self.group.add(RoundedRectangle(
             pos=portrait_pos, size=(portrait, portrait), radius=[RADIUS * font_ratio],
             source=f"{PATH_CHARACTERS_IMAGES}{character_id}/neutral.png"))
-        self.group.add(Rectangle(
-            texture=texture, size=texture.size,
-            pos=(x + portrait + 2 * padding, y + (height - texture.height) / 2)))
+        y_text = y + (height + text_height) / 2
+        for color, texture in list_textures:
+            y_text -= texture.height
+            self.group.add(Color(*color))
+            self.group.add(Rectangle(
+                texture=texture, size=texture.size, pos=(x + portrait + 2 * padding, y_text)))
+            y_text -= gap
         self.group.add(Color(*COLORS.gold))
         self.group.add(Line(
             rounded_rectangle=(x, y, width, height, radius[0]), width=font_ratio))

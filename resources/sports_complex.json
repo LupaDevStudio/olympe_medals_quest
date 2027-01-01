@@ -73,7 +73,7 @@
                 1
             ]
         ],
-        "price": 200000
+        "price": 150000
     },
     "3": {
         "max_number_athletes": 16,
@@ -229,6 +229,10 @@
             [
                 "precision_room",
                 4
+            ],
+            [
+                "sports_3_room",
+                3
             ]
         ],
         "price": 1500000

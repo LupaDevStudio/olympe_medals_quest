@@ -148,6 +148,17 @@ class TestContent(unittest.TestCase):
                 with self.subTest(category=category, event_id=event_id):
                     self.assertIn(event_id, DIALOGS_DICT["french"])
 
+    def test_new_job_of_ariane_is_a_surprise(self):
+        for dialogs in DIALOGS_DICT.values():
+            lines = [
+                frame for frame in dialogs["ariane_interviews"]
+                if frame["character"] == "ariane"]
+            index = next(
+                index for index, frame in enumerate(lines) if "Elysia News" in frame["text"])
+            for position, frame in enumerate(lines):
+                self.assertEqual(
+                    frame.get("mystery", [False, False]), [False, position <= index])
+
     def test_assets_of_dialogs_exist(self):
         for dialog_id, list_frames in DIALOGS_DICT["french"].items():
             for frame in list_frames:

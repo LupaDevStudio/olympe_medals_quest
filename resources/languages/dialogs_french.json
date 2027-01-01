@@ -477,15 +477,35 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "Mais d'abord, le bilan de ses trois mois d'entraînement. Regarde.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Tu vois les barres dorées ? Ce sont ses progrès. À chaque fois qu'elle en remplit dix, elle passe au rang supérieur : de H à G, puis F... et tout au bout, S, le rang des championnes. C'est loin, le S.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "[NAME_ATHLETE] pense qu'on ne progresse pas en répétant toujours la même chose, même pour [THE_NEW_SPORT]. Je voulais votre avis d'expert.",
+            "text": "[NAME_ATHLETE] pense qu'on finit par ne plus progresser en répétant toujours la même chose, même pour [THE_NEW_SPORT]. Je voulais votre avis d'expert.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Hum, elle a peut-être raison. Il faut aussi qu'elle progresse en [SKILL_NEW_SPORT], c'est essentiel pour ce sport. Entraîne-la à fond là-dessus pour qu'elle rattrape son retard, puis alterne les deux types d'entraînement. Tu me suis ?",
+            "text": "Hum, elle a peut-être raison. Il faut aussi qu'elle progresse en [SKILL_NEW_SPORT], c'est essentiel pour ce sport. Entraîne-la à fond là-dessus pendant trois mois pour qu'elle rattrape son retard, puis alterne les deux types d'entraînement. Tu me suis ?",
             "background": "sports_complex"
         },
         {
@@ -577,9 +597,22 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Et cela se voit, Madame la Présidente ! Regardez toutes ces barres dorées : ce sont ses progrès en trois mois !",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "olympe",
             "expression": "happy",
-            "text": "Oh, ne t'embête pas avec tous ces détails techniques, je suis sûre que tu fais un travail extraordinaire ! Après tout, tu as été choisi avec le plus grand soin !",
+            "text": "Oh, ne m'embêtez pas avec tous ces détails techniques ! Phil, je suis sûre que tu fais un travail extraordinaire ! Après tout, tu as été choisi avec le plus grand soin !",
             "background": "sports_complex"
         },
         {
@@ -1442,6 +1475,63 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_missions": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil ! Entre, assieds-toi ! J'ai pensé à ton équipe toute la nuit, et j'ai tout noté dans ce carnet !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... Ce carnet fait deux cents pages.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "J'ai écrit petit ! Voici donc trois missions à accomplir avant le prochain FIGHT. Pour chaque mission réussie, je te verse une récompense. Et si tu les réussis toutes les trois, j'ajoute une belle prime !",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Trois missions... Et le reste du carnet ?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Les couplets de notre hymne ! J'en suis au quarante-deuxième !",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madame la Présidente... Et moi ? Je n'ai pas de mission ?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Bien sûr que si, Hector ! La plus importante de toutes : c'est toi qui vas écouter les couplets.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... Tous ?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Trois missions, de l'argent à la clé, et pas un seul couplet. Je n'ai jamais été aussi motivé.)",
+            "background": "office"
+        }
+    ],
     "simon_planning_board": [
         {
             "character": "phil_coach",
@@ -1518,7 +1608,11 @@
             "text": "Bonjour...",
             "background": "sports_complex",
             "music": "ariane",
-            "enters": true
+            "enters": true,
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1537,7 +1631,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "Je l'étais, oui. Ariane, enchantée. J'ai démissionné.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1549,7 +1647,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "J'ai adoré votre performance au FIGHT, l'année dernière. Alors j'ai demandé à rejoindre l'équipe d'Elysia News.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -2279,7 +2381,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil. Garde ce formulaire.",
+            "text": "Phil. Reprends ce formulaire.",
             "background": "fight_desk",
             "enters": true
         },
@@ -2517,7 +2619,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "C'est vrai que nous manquons de place. Hier, deux athlètes ont fait des pompes dans le placard. Tu pourrais construire une annexe ?",
+            "text": "C'est vrai que nous manquons de place. Hier, deux athlètes ont fait des tractions dans le placard. Tu pourrais construire une annexe ?",
             "background": "sports_complex"
         },
         {

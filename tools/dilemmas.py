@@ -29,7 +29,8 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     check_event_conditions,
-    generate_athlete
+    generate_athlete,
+    update_achievements
 )
 from tools.path import (
     PATH_DILEMMAS
@@ -218,37 +219,64 @@ def capitalize_text(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
-def get_choice_consequences(GAME: Game, choice: dict) -> str:
+def get_choice_price(GAME: Game, choice: dict) -> int:
     """
-    Describe all the possible consequences of a choice, with their probabilities.
+    Get the price of a choice, which is 0 if it is free or if the loss of money is uncertain.
     """
-    if "probability" not in choice:
-        return capitalize_text(get_effects_text(GAME=GAME, effects=choice["effects"]))
-    probability = round(100 * choice["probability"])
-    percentage = " % : " if TEXT.language == "french" else "%: "
-    return "\n".join([
-        f"{chance}{percentage}{get_effects_text(GAME=GAME, effects=effects)}"
-        for chance, effects in (
-            (probability, choice["effects"]), (100 - probability, choice["failure"]))])
+    if "probability" in choice:
+        return 0
+    return max(-get_amount(
+        GAME=GAME, effect_id="money", value=choice["effects"].get("money", 0)), 0)
 
 
 def can_afford_choice(GAME: Game, choice: dict) -> bool:
+    price = get_choice_price(GAME=GAME, choice=choice)
+    return price == 0 or price <= GAME.money
+
+
+def get_choice_help(GAME: Game, choice: dict) -> str:
     """
-    Check that the team has enough money for a choice whose price is certain.
+    Get the price of a choice. The other consequences are only revealed after the decision.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    choice : dict
+        Choice of a dilemma.
+
+    Returns
+    -------
+    str
+        Text to display, empty if the choice is free.
     """
-    price = -get_amount(GAME=GAME, effect_id="money", value=choice["effects"].get("money", 0))
-    return price <= 0 or price <= GAME.money
+    price = get_choice_price(GAME=GAME, choice=choice)
+    if price == 0:
+        return ""
+    text_id = "price" if can_afford_choice(GAME=GAME, choice=choice) else "price_too_high"
+    return TEXT.dilemmas[text_id].replace("@", TEXT.format_number(price))
 
 
 def add_talented_recruit(GAME: Game, bonus: float) -> None:
     """
-    Add to the team an athlete better than the other ones.
+    Add to the team a prodigy, much better than the other recruits.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    bonus : float
+        Difference with the average level of the best athletes, which is the highest level of the
+        other recruits.
     """
     athlete = generate_athlete(
         GAME=GAME,
         max_level=GAME.compute_average_level() + bonus,
         main_sport=rd.choice(GAME.unlocked_sports),
         recruit_price=0,
+        # The dialogs talk about a young woman
+        gender="female",
+        is_prodigy=True,
         age=rd.randint(MIN_AGE_ATHLETE, 21))
     GAME.team.append(athlete)
     GAME.update_athletes_bonus()
@@ -329,8 +357,7 @@ def solve_dilemma(GAME: Game, choice_index: int) -> tuple[str, str]:
     effects = choice["effects"] if is_success else choice["failure"]
 
     # The effects are described before being applied, since they can change the team
-    effects_text = "" if effects == {} else capitalize_text(
-        get_effects_text(GAME=GAME, effects=effects))
+    effects_text = capitalize_text(get_effects_text(GAME=GAME, effects=effects))
     apply_dilemma_effects(
         GAME=GAME, effects=effects, athlete=get_dilemma_athlete(GAME=GAME))
 
@@ -343,5 +370,6 @@ def solve_dilemma(GAME: Game, choice_index: int) -> tuple[str, str]:
 
     GAME.dilemmas_dates[dilemma_id] = GAME.date
     GAME.dilemma = {}
+    update_achievements(GAME=GAME)
     USER_DATA.save_changes()
     return dialog_code, effects_text

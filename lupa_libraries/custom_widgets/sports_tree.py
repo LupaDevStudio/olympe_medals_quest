@@ -40,6 +40,7 @@ from tools.graphics import (
 from tools.data_structures import (
     PRICE_FIGHT_SELECTION,
     SPORTS,
+    START_LOBBYING,
     Sport,
     clamp
 )
@@ -145,11 +146,15 @@ class SportProgressBar(SportCardPart, CustomProgressBar):
     pass
 
 
+class SportTimeLabel(SportCardPart, Label):
+    pass
+
+
 # Widgets displayed for each state of a sport
 PARTS_STATES = {
     "locked": [SportIcon, SportInfoButton, SportUnlockButton],
     "unlocked": [SportIcon, SportInfoButton, SportStateLabel],
-    "in_research": [SportIcon, SportInfoButton, SportStateLabel, SportProgressBar]
+    "in_research": [SportIcon, SportInfoButton, SportStateLabel, SportProgressBar, SportTimeLabel]
 }
 
 
@@ -174,6 +179,8 @@ class SportCard(RelativeLayout):
     sport_name_text = StringProperty()
     unlocked_text = StringProperty()
     unlocking_text = StringProperty()
+    # Time before the end of the negotiation
+    time_left_text = StringProperty()
 
     # Font
     font_size = FONTS_SIZES.button
@@ -254,7 +261,7 @@ class SportCard(RelativeLayout):
         # Delete the progress in the current sport
         if sport_in_research is not None:
             del SHARED_DATA.GAME.sports_unlocking_progress[sport_in_research]
-        SHARED_DATA.GAME.sports_unlocking_progress[self.sport_id] = 0.001
+        SHARED_DATA.GAME.sports_unlocking_progress[self.sport_id] = START_LOBBYING
         self.refresh_screen()
         USER_DATA.save_changes()
 
@@ -276,6 +283,12 @@ class SportCard(RelativeLayout):
             self.research_progress = SHARED_DATA.GAME.sports_unlocking_progress[self.sport_id]
         else:
             self.research_progress = 0
+
+        if self.state == "in_research":
+            time_left = SHARED_DATA.GAME.get_lobbying_time(sport_id=self.sport_id)
+            self.time_left_text = TEXT.sports_menu[
+                "time_left_one" if time_left == 1 else "time_left"].replace(
+                "[TIME]", str(time_left))
 
     def update_state(self):
         self.state = get_sport_state(self.sport_id)
@@ -323,6 +336,11 @@ class SportCard(RelativeLayout):
         if self.state == "in_research":
             list_lines.append(TEXT.sports_menu["progress"].replace(
                 "[PROGRESS]", str(int(self.research_progress * 100))))
+        # The user knows the duration before choosing a sport
+        if self.state in ("locked", "in_research") and sport.category != 3:
+            list_lines.append(TEXT.sports_menu[
+                "time_left_help" if self.state == "in_research" else "time_needed"].replace(
+                "[TIME]", str(SHARED_DATA.GAME.get_lobbying_time(sport_id=self.sport_id))))
 
         self.get_current_screen().create_content_popup(
             title=TEXT.sports[self.sport_id]["name"],

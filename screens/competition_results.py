@@ -6,10 +6,6 @@ Module to create the competition results screen.
 ### Imports ###
 ###############
 
-### Python imports ###
-
-from functools import partial
-
 ### Kivy imports ###
 
 from kivy.properties import (
@@ -25,7 +21,7 @@ from kivy.uix.image import Image
 
 from lupa_libraries import (
     OlympeScreen,
-    SportLabelButton,
+    fill_sport_tabs,
     CharacterButtonWithIcon,
     FramedImage,
     OlympeCard
@@ -112,46 +108,10 @@ class CompetitionResultsScreen(OlympeScreen):
         play_effect("victory" if has_medal else "crowd")
 
     def fill_scrollview_vertical(self):
-        scrollview_layout = self.ids["scrollview_layout_vertical"]
-        margin_label = 10
-        total_label_width = 0
-
-        for counter_sport in range(len(self.list_sports)):
-            sport_id = self.list_sports[counter_sport]
-
-            pos_x = self.font_ratio * (
-                total_label_width + margin_label * (counter_sport+1))
-            
-            sport_name = TEXT.sports[sport_id]["name"]
-            width_label = 11 * len(sport_name)
-            if len(sport_name) <= 7:
-                width_label += 8
-            elif len(sport_name) >= 22:
-                width_label -= 28
-            elif len(sport_name) >= 17:
-                width_label -= 15
-            elif len(sport_name) >= 13:
-                width_label -= 7
-            number_long_letters = sport_name.count("m") + sport_name.count("w")
-            if number_long_letters >= 2:
-                width_label += 2.5 * number_long_letters
-            total_label_width += width_label
-
-            sport_button = SportLabelButton(
-                text=sport_name,
-                size_hint=(None, 1),
-                x=pos_x,
-                width=width_label*self.font_ratio,
-                pos_hint={"center_y": 0.5},
-                font_ratio=self.font_ratio,
-                is_selected=counter_sport == self.selected_sport_id,
-                release_function=partial(self.select_sport, counter_sport)
-            )
-
-            if counter_sport == self.selected_sport_id:
-                self.ids.scrollview_vertical.scroll_to(sport_button)
-
-            scrollview_layout.add_widget(sport_button)
+        fill_sport_tabs(
+            scrollview=self.ids.scrollview_vertical, list_sports=self.list_sports,
+            selected_index=self.selected_sport_id, font_ratio=self.font_ratio,
+            select_function=self.select_sport)
 
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]

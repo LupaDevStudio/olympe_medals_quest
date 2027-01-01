@@ -49,7 +49,11 @@ from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
     Athlete
 )
-from tools.navigation import must_choose_sport
+from tools.navigation import (
+    get_character_name,
+    get_waiting_character,
+    must_choose_sport
+)
 from tools.olympe import (
     convert_ratio_to_percentage,
     launch_new_phase
@@ -317,7 +321,15 @@ class PlanificationScreen(OlympeScreen):
         return list_warnings
 
     def ask_validate_planning(self):
-        # This screen can also be opened with the shortcuts
+        # This screen can also be opened with the shortcuts, or from the profile of an athlete
+        character_id = get_waiting_character(GAME=self.GAME)
+        if character_id is not None:
+            self.create_message_popup(
+                title=TEXT.popup["waiting_character"]["title"],
+                text=TEXT.popup["waiting_character"]["text"].replace(
+                    "@", get_character_name(character_id=character_id)),
+                confirm_function=partial(self.go_to_next_screen, screen_name="game"))
+            return
         if must_choose_sport(GAME=self.GAME):
             self.create_message_popup(
                 code="choose_sport",

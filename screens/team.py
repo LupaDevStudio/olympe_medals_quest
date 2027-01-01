@@ -83,12 +83,24 @@ class TeamScreen(OlympeScreen):
 
         self.can_sort = self.GAME.number_athletes >= MIN_ATHLETES_TO_SORT
         self.sort_label = my_text["sort_by"]
-        self.sort_values = list(my_text["sort"].values())
+        dict_sorts = self.get_sorts()
+        # This sort may come from another game
+        if self.sort_key not in dict_sorts:
+            self.sort_key = "level"
+        self.sort_values = list(dict_sorts.values())
         self.sort_text = my_text["sort"][self.sort_key]
 
         number_athletes_current = self.GAME.number_athletes
         self.team_title = str(number_athletes_current) + " / " + str(
             self.GAME.max_athletes) + my_text["athletes"]
+
+    def get_sorts(self) -> dict[str, str]:
+        """
+        Get the text of each possible sort. The reputation is introduced during the story.
+        """
+        return {
+            sort_key: text for sort_key, text in TEXT.team["sort"].items()
+            if sort_key != "reputation" or "reputation" in self.GAME.unlocked_modes}
 
     def sort_athletes(self, sort_text: str) -> None:
         """
@@ -108,8 +120,13 @@ class TeamScreen(OlympeScreen):
         # The first athlete does not have any trait before they are introduced
         if athlete.trait != "":
             list_information.append(TEXT.traits[athlete.trait]["name"])
-        list_information.append(
-            TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
+        # Display the value used to sort the athletes
+        if self.sort_key == "reputation":
+            list_information.append(
+                TEXT.general["reputation"].replace("@", str(int(athlete.reputation))))
+        else:
+            list_information.append(
+                TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
         elif "fatigue" in self.GAME.unlocked_modes:

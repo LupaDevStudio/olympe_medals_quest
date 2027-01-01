@@ -1,0 +1,59 @@
+#:kivy 2.2.1
+#:import Window kivy.core.window.Window
+#:import fit_text lupa_libraries.custom_widgets._common.fit_text
+#:set NOTIFICATION_HEIGHT 66
+#:set NOTIFICATION_MARGIN 10
+#:set NOTIFICATION_ICON_SIZE 44
+
+<AchievementNotification>:
+
+    size_hint: (None, None)
+    size: 0.92*Window.width, NOTIFICATION_HEIGHT*self.font_ratio
+    pos: 0.04*Window.width, Window.height - self.visible_ratio*(self.height + NOTIFICATION_MARGIN*self.font_ratio)
+
+    canvas.before:
+        Color:
+            rgba: (*COLORS.popup[:3], 1)
+        RoundedRectangle:
+            pos: 0, 0
+            size: self.size
+            radius: [RADIUS_CARD*self.font_ratio]
+        Color:
+            rgba: COLORS.gold
+        Line:
+            rounded_rectangle: 0, 0, self.width, self.height, RADIUS_CARD*self.font_ratio
+            width: 1.5*self.font_ratio
+        SmoothEllipse:
+            pos: 12*self.font_ratio, (self.height - NOTIFICATION_ICON_SIZE*self.font_ratio)/2
+            size: NOTIFICATION_ICON_SIZE*self.font_ratio, NOTIFICATION_ICON_SIZE*self.font_ratio
+
+    Image:
+        source: root.icon_source
+        size_hint: (None, None)
+        size: 0.6*NOTIFICATION_ICON_SIZE*root.font_ratio, 0.6*NOTIFICATION_ICON_SIZE*root.font_ratio
+        pos: (12 + 0.2*NOTIFICATION_ICON_SIZE)*root.font_ratio, (root.height - self.height)/2
+        color: COLORS.dark_blue
+
+    Label:
+        text: root.title
+        size_hint: (None, None)
+        size: root.width - (NOTIFICATION_ICON_SIZE + 36)*root.font_ratio, 0.36*root.height
+        pos: (NOTIFICATION_ICON_SIZE + 24)*root.font_ratio, 0.54*root.height
+        font_name: PATH_TEXT_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.label*root.font_ratio, self.width, self.height)[0]
+        color: COLORS.gray_text
+        text_size: self.size
+        halign: "left"
+        valign: "middle"
+
+    Label:
+        text: root.text
+        size_hint: (None, None)
+        size: root.width - (NOTIFICATION_ICON_SIZE + 36)*root.font_ratio, 0.42*root.height
+        pos: (NOTIFICATION_ICON_SIZE + 24)*root.font_ratio, 0.12*root.height
+        font_name: PATH_TITLE_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.subtitle*root.font_ratio, self.width, self.height)[0]
+        color: COLORS.gold
+        text_size: self.size
+        halign: "left"
+        valign: "middle"

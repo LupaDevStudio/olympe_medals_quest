@@ -38,6 +38,8 @@ from tools.data_structures import (
     Sport,
     LearnSportActivity,
     SecretActivity,
+    SportsActivity,
+    StatsActivity,
     TribuneActivity,
     ACTIVITIES,
     COUNTRIES_STRENGTH,
@@ -53,7 +55,10 @@ from tools.data_structures import (
     MIN_LEVEL_ATHLETE,
     MIN_LEVEL_SPECIALIST,
     MIN_LEVEL_BI_SPECIALIST,
+    LEARNING_RATE_DOUBLE_FLAME,
+    LEARNING_RATE_FLAME,
     POINTS_PER_RANK,
+    RANKS,
     ROOMS_EVOLUTION_DICT,
     SPORTS,
     SPORTS_COMPLEX_EVOLUTION_DICT,
@@ -119,11 +124,16 @@ SALARY_FIRST_ATHLETE = 1200
 MIN_REST_LOST = 0.005
 # Limit of the raise of an athlete each year, the rest being asked the next year
 MAX_YEARLY_RAISE = 0.5
-# Events of the report about the competitions
-REPORT_COMPETITIONS = ["competition_first", "competition_won", "competition_lost"]
-MAX_COMPETITIONS_REPORT = 3
 # Panic of Hector when the team is empty
 DIALOGS_NO_ATHLETES = ("hector_no_athletes", "hector_no_athletes_early")
+# Dialog following a successful decision, for each achievement which needs it
+DIALOGS_DILEMMAS = {
+    "cooking_contest": "dilemma_theresa_competition_2",
+    "sandcastle": "dilemma_simon_sand_3",
+    "honour_bet": "dilemma_midas_bet_2",
+    "fake_athletes": "dilemma_daphne_training_2",
+    "speech": "dilemma_atlas_invitation_2"
+}
 # Each one with a different job
 DIALOGS_ICARUS = (
     "icarus_lawyer", "icarus_cook", "icarus_journalist", "icarus_carpenter", "icarus_coach")
@@ -220,6 +230,17 @@ def get_fatigue_and_injury_labels(athlete: Athlete, fatigue: float, injury_risk:
             injury_risk=injury_risk, fatigue=fatigue)))
     return fatigue_label, injury_label
 
+def get_reputation_label(reputation: float, new_reputation: float) -> str:
+    """
+    Build the label showing how the reputation of an athlete will evolve.
+    """
+    # A decimal is displayed for the small variations
+    number_decimals = int(
+        round(reputation) == round(new_reputation) and reputation != new_reputation)
+    return TEXT.general["reputation_evolution"].replace(
+        "@", TEXT.format_decimal(reputation, number_decimals=number_decimals)).replace(
+        "€", TEXT.format_decimal(new_reputation, number_decimals=number_decimals))
+
 def format_money(money: int) -> str:
     """
     Separate the thousands of an amount of money according to the language.
@@ -276,32 +297,13 @@ def get_report_text(GAME: Game) -> str:
         Text to display, empty if nothing happened.
     """
     list_lines = []
-    report = GAME.trimester_report
-
-    # The results of the competitions are summarized when there are too many of them
-    competitions = [
-        event["parameters"] for event in report if event["code"] in REPORT_COMPETITIONS]
-    if len(competitions) > MAX_COMPETITIONS_REPORT:
-        podiums = [result for result in competitions if result["MONEY"] > 0]
-        report = [event for event in report if event["code"] not in REPORT_COMPETITIONS]
-        report.insert(0, {"code": "competitions_summary", "parameters": {
-            "PODIUMS": len(podiums),
-            "NUMBER": len(competitions),
-            "MONEY": sum(result["MONEY"] for result in podiums),
-            "NAMES": ", ".join(
-                f"{result['NAME']} ({result['POSITION']})" for result in sorted(
-                    podiums, key=lambda result: (result["POSITION"], -result["MONEY"]))
-            ) or "-"}})
-
-    for event in report:
+    for event in GAME.trimester_report:
         text: str = TEXT.report[event["code"]]
         for key, value in event["parameters"].items():
             if key == "SPORT":
                 value = TEXT.sports[value]["name"]
             elif key == "HEALTH":
                 value = TEXT.injuries[value].lower()
-            elif key == "ACHIEVEMENT":
-                value = TEXT.achievements[value]["name"]
             elif key == "MONEY":
                 value = format_money(value)
             elif key == "GOAL":
@@ -425,6 +427,13 @@ def split_activity_name(full_activity_id: str) -> tuple[str, str]:
     if full_activity_id.startswith("competition_"):
         _, type_competition, sport_id, _ = full_activity_id.split("_")
         return TEXT.sports[sport_id]["name"], TEXT.competitions["types"][type_competition]
+    for generic_id in ("start_new_sport", "transfer_sport"):
+        if full_activity_id.startswith(f"{generic_id}_"):
+            sport_id = full_activity_id.removeprefix(f"{generic_id}_")
+            return TEXT.sports[sport_id]["name"], TEXT.schedule[generic_id]
+    activity = ACTIVITIES.get(full_activity_id)
+    if isinstance(activity, StatsActivity) and activity.second_stat is not None:
+        return TEXT.stats[activity.first_stat], f"+ {TEXT.stats[activity.second_stat]}"
     common_name, _, level = name.rpartition(" - ")
     if common_name == "" or not level.startswith(TEXT.general["short_level"]):
         return name, ""
@@ -443,7 +452,8 @@ def group_activities(list_full_ids: list[str]) -> list[dict]:
     -------
     list[dict]
         "name" of each group, and its "options" with the ids of the activities and the texts to
-        choose between them. The name is complete if there is only one option.
+        choose between them. The name is complete if there is only one option. "sport_id" is empty
+        if the group does not concern a sport.
     """
     dict_groups = {}
     for activity_id in list_full_ids:
@@ -457,8 +467,84 @@ def group_activities(list_full_ids: list[str]) -> list[dict]:
         options.sort(key=lambda option: order[option[0]])
         if len(options) == 1:
             name = get_activity_name_or_description(full_activity_id=options[0][0])
-        list_groups.append({"name": name, "options": options})
+        list_groups.append({
+            "name": name,
+            "options": options,
+            "sport_id": getattr(ACTIVITIES[options[0][0]], "sport_id", None) or ""})
     return list_groups
+
+def get_default_group(GAME: Game, athlete: Athlete, list_groups: list[dict]) -> dict:
+    """
+    Choose the most useful activity of a category for an athlete.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    athlete : Athlete
+        Athlete who would perform the activity.
+    list_groups : list[dict]
+        Groups of activities of the category.
+
+    Returns
+    -------
+    dict
+        Group of the main sport of the athlete, or of the weakest skill required by this sport. It
+        is the first one for the other categories.
+    """
+    main_sport = athlete.get_main_sport(list_sports=GAME.unlocked_sports)
+    list_stats = [] if main_sport == "" else sorted(
+        SPORTS[main_sport].stats, key=lambda stat: athlete.stats[stat]["points"])
+
+    def get_priority(group: dict) -> int:
+        activity: Activity = ACTIVITIES[group["options"][0][0]]
+        if isinstance(activity, StatsActivity):
+            return list_stats.index(activity.first_stat) \
+                if activity.first_stat in list_stats else len(list_stats)
+        return 0 if group["sport_id"] == main_sport else 1
+
+    return min(list_groups, key=get_priority)
+
+def get_default_option(athlete: Athlete, group: dict, activity_pos_in_planning: int) -> str:
+    """
+    Choose the level of an activity for an athlete.
+
+    Parameters
+    ----------
+    athlete : Athlete
+        Athlete who would perform the activity.
+    group : dict
+        Group containing the levels of the activity.
+    activity_pos_in_planning : int
+        Position of the activity in the planning.
+
+    Returns
+    -------
+    str
+        Id of the highest level, among the ones which are useful for a training. It is the first
+        option if they are not levels.
+    """
+    list_ids = [
+        activity_id for activity_id, text in group["options"]
+        if text.startswith(TEXT.general["short_level"])]
+    if list_ids == []:
+        return group["options"][0][0]
+
+    def is_useful(activity_id: str) -> bool:
+        activity: Activity = ACTIVITIES[activity_id]
+        if isinstance(activity, SportsActivity):
+            gains, skill_id = activity.get_gain_sports(
+                athlete, activity_pos_in_planning), activity.sport_id
+        elif isinstance(activity, StatsActivity):
+            gains, skill_id = activity.get_gain_stats(
+                athlete, activity_pos_in_planning), activity.first_stat
+        else:
+            return True
+        return gains.get(skill_id, 0) > 0
+
+    return next(
+        (activity_id for activity_id in reversed(list_ids) if is_useful(activity_id)),
+        list_ids[-1])
 
 def get_generic_activity_name_or_description(activity_id: str, mode: Literal["name", "description"] = "name") -> str:
     """
@@ -575,9 +661,11 @@ def get_activity_effects_text(GAME: Game, athlete: Athlete, activity: Activity, 
         points = round(activity.get_dict_new_sport(athlete=athlete)["points"])
         add_effect(TEXT.sports[activity.sport_id]["name"], points)
 
-    if "reputation" in GAME.unlocked_modes:
-        add_effect(
-            TEXT.schedule["reputation"], round(activity.get_gain_reputation(athlete=athlete)))
+    if "reputation" in GAME.unlocked_modes and activity.get_gain_reputation(athlete=athlete) != 0:
+        previous_activities = athlete.current_planning[:activity_pos_in_planning]
+        list_effects.append(get_reputation_label(*[
+            athlete.get_virtual_reputation(list_activities=list_activities)
+            for list_activities in (previous_activities, previous_activities + [activity.id])]))
     if "fatigue" in GAME.unlocked_modes:
         add_effect(
             TEXT.schedule["fatigue"], round(100*activity.get_gain_fatigue(athlete=athlete)),
@@ -678,23 +766,23 @@ def generate_stats_sports(main_sport: str, second_sport: str | None, level: floa
     # Choose randomly the values (points) according to level and type of profile
     if profile == "homogeneous":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+            b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+                b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
     elif profile == "specialist":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_specialist-a_specialist)+a_specialist)*70, 3)
+            b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         # Second sport non specialist
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_non_specialist-a_non_specialist)+a_non_specialist)*70, 3)
+                b_non_specialist-a_non_specialist)+a_non_specialist)*MAX_XP, 3)
     elif profile == "bi-specialist":
         sports_dict[main_sport]["points"] = round((rd.random()*(
-            b_specialist-a_specialist)+a_specialist)*70, 3)
+            b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         if second_sport is not None:
             sports_dict[second_sport]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
 
     ### Stats ###
 
@@ -712,29 +800,29 @@ def generate_stats_sports(main_sport: str, second_sport: str | None, level: floa
         # If the stat is related to the second sport for the bi-specialist profile
         if second_sport is not None and profile == "bi-specialist" and key in stats_related_to_second_sport:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         
         # If the stat is related to the first sport for the specialists profiles
         elif profile in ["specialist", "bi-specialist"] and key in stats_related_to_main_sport:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_specialist-a_specialist)+a_specialist)*70, 3)
+                b_specialist-a_specialist)+a_specialist)*MAX_XP, 3)
         
         # If the stat is not related to any sport for specialists profiles
         elif profile in ["specialist", "bi-specialist"]:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_non_specialist-a_non_specialist)+a_non_specialist)*70, 3)
+                b_non_specialist-a_non_specialist)+a_non_specialist)*MAX_XP, 3)
         
         # If the profile is homogeneous
         else:
             stats_dict[key]["points"] = round((rd.random()*(
-                b_homogeneous-a_homogeneous)+a_homogeneous)*70, 3)
+                b_homogeneous-a_homogeneous)+a_homogeneous)*MAX_XP, 3)
 
     return stats_dict, sports_dict
 
 def generate_reputation(charm_dict: dict) -> int:
     charm = charm_dict["points"]
     # Maximum 250 points of reputation (to avoid very high salaries at the beginning)
-    basis_reputation = 0.25 * charm * MAX_REPUTATION / 70
+    basis_reputation = 0.25 * charm * MAX_REPUTATION / MAX_XP
     random_number = rd.random() * MAX_REPUTATION * 0.05
     plus_mode = rd.randint(0, 1) == 1
     if plus_mode:
@@ -785,11 +873,13 @@ def generate_athlete(
         main_sport: str = "random",
         second_sport: str | None = "random",
         gender: Literal["male", "female"] | None = None,
-        trait: str | None = None) -> Athlete:
+        trait: str | None = None,
+        is_prodigy: bool = False) -> Athlete:
     """
     Generate an athlete of our country who can be recruited.
 
-    The level of the athlete depends on the current level of the team.
+    The level of the athlete depends on the current level of the team. A prodigy always has the
+    maximum level, specialised skills, and flames in the main sport and in its skills.
     """
 
     ### Athlete identity ###
@@ -813,7 +903,7 @@ def generate_athlete(
         max_level = GAME.compute_average_level()
     a = max(MIN_LEVEL_ATHLETE, (max_level-MIN_LEVEL_ATHLETE))
     b = min(max_level, 1)
-    level = rd.random()*(b-a) + a
+    level = b if is_prodigy else rd.random()*(b-a) + a
 
     # Change the level of the athlete depending on the difficulty of the game
     if GAME.difficulty == "easy":
@@ -827,7 +917,7 @@ def generate_athlete(
         list_profiles.append("specialist")
     if level > MIN_LEVEL_BI_SPECIALIST:
         list_profiles.append("bi-specialist")
-    profile = rd.choice(list_profiles)
+    profile = "specialist" if is_prodigy else rd.choice(list_profiles)
 
     ### Stats and sports ###
 
@@ -846,6 +936,15 @@ def generate_athlete(
         second_sport=second_sport,
         level=level,
         profile=profile)
+    if is_prodigy:
+        sports[main_sport]["learning_rate"] = LEARNING_RATE_DOUBLE_FLAME
+        for stat in SPORTS[main_sport].stats:
+            stats[stat]["learning_rate"] = max(
+                stats[stat]["learning_rate"], LEARNING_RATE_FLAME)
+        # The other skills are not neglected, contrary to those of the specialists
+        for dict_stat in stats.values():
+            min_points = MAX_XP * max(level - rd.uniform(0.1, 0.2), 0)
+            dict_stat["points"] = max(dict_stat["points"], round(min_points, 3))
 
     ### Reputation ###
 
@@ -1365,6 +1464,11 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
         elif key_effect == "tutorials":
             GAME.pending_tutorials += value_effect
 
+        elif key_effect == "objectives":
+            # Imported here because the missions do not depend on this module
+            from tools.goals import generate_objectives
+            generate_objectives(GAME=GAME)
+
         elif key_effect == "recruits":
             add_basic_recruits(GAME=GAME, **value_effect)
 
@@ -1491,7 +1595,6 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
     points_beginners = [
         dict_sport["points"] for athlete in GAME.team for dict_sport in athlete.sports.values()
         if dict_sport.get("is_beginner", False)]
-    number_objectives_done = sum(objective["done"] for objective in GAME.objectives)
     list_points = [
         skill["points"] for athlete in GAME.team for skill in athlete.get_skills().values()]
     max_reputation = max((athlete.reputation for athlete in GAME.team), default=0)
@@ -1514,15 +1617,13 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "medals_50": (len(GAME.medals), 50),
         "team_5": (GAME.number_athletes, 5),
         "team_20": (GAME.number_athletes, 20),
-        "from_zero": (max(points_beginners, default=0), 5 * POINTS_PER_RANK),
+        "from_zero": (max(points_beginners, default=0), RANKS.index("A") * POINTS_PER_RANK),
         "athlete_sports": (max((len(athlete.sports) for athlete in GAME.team), default=0), 4),
         "retired_champion": (int(any(
             medals_athletes[athlete.id] > 0 for athlete in GAME.retired_team)), 1),
         "hurt_team": (sum(athlete.is_hurt for athlete in GAME.team), 3),
         "all_rooms": (len(GAME.sports_complex.rooms_bought), len(ROOMS_EVOLUTION_DICT)),
         "contracts": (GAME.counters.get("contracts", 0), 5),
-        "all_objectives": (1, 1) if GAME.counters.get("all_objectives", 0) > 0 else
-        (number_objectives_done, max(len(GAME.objectives), 1)),
         "money": (max(GAME.money, 0), 1000000),
         "sports_10": (len(GAME.unlocked_sports), 10),
         "sports_all": (len(GAME.unlocked_sports), len(SPORTS)),
@@ -1535,8 +1636,12 @@ def get_achievements_progress(GAME: Game) -> dict[str, tuple[float, float]]:
         "icarus": (
             sum(dialog_id in GAME.seen_dialogs for dialog_id in DIALOGS_ICARUS),
             len(DIALOGS_ICARUS)),
+        # The dialogs of the decisions are only saved for all the games
+        **{
+            achievement_id: (int(dialog_id in USER_DATA.seen_dialogs), 1)
+            for achievement_id, dialog_id in DIALOGS_DILEMMAS.items()},
         "reputation": (max_reputation, 900),
-        "rank_s": (max(list_points, default=0), 60),
+        "rank_s": (max(list_points, default=0), RANKS.index("S") * POINTS_PER_RANK),
         "secrets": (int(GAME.has_cheated), 1),
         "olympe_ending": (int(GAME.ending == "olympe"), 1),
         "ariane_ending": (int(GAME.ending == "ariane"), 1),
@@ -1555,7 +1660,7 @@ def get_unlocked_achievements(GAME: Game) -> list[str]:
 
 def update_achievements(GAME: Game) -> None:
     """
-    Unlock the new achievements and add them to the report.
+    Unlock the new achievements, whose notifications are displayed as soon as possible.
 
     Parameters
     ----------
@@ -1565,7 +1670,7 @@ def update_achievements(GAME: Game) -> None:
     for achievement_id in get_unlocked_achievements(GAME=GAME):
         if achievement_id not in USER_DATA.achievements:
             USER_DATA.achievements.append(achievement_id)
-            GAME.add_to_report("achievement", ACHIEVEMENT=achievement_id)
+            USER_DATA.new_achievements.append(achievement_id)
 
 #############
 ### Phase ###

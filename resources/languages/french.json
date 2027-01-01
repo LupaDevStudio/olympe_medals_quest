@@ -18,6 +18,7 @@
         "level": "Niveau",
         "short_level": "Niv.",
         "fatigue_evolution": "Fatigue : @ % -> € %",
+        "reputation_evolution": "Réputation : @ -> €",
         "injury_evolution": "Risque de blessure : @ % -> € %",
         "unlock": "Débloquer",
         "unlocked": "Débloqué",
@@ -57,6 +58,7 @@
             "Nov.",
             "Déc."
         ],
+        "trimester_progress": "Progrès du trimestre",
         "touch_to_continue": "Touchez l'écran pour continuer"
     },
     "home": {
@@ -158,6 +160,7 @@
         "less_fatigue": "Fatigue accumulée : -[VALUE] %",
         "more_experience": "Expérience gagnée : +[VALUE] %",
         "official_sports": "Accès aux sports officiels du FIGHT",
+        "sponsor_contracts": "Contrats des sponsors",
         "buy_title": "Achat",
         "buy_text": "[ROOM]\n\nVoulez-vous dépenser [PRICE] $ ?",
         "expansion_description": "Chaque agrandissement permet d'accueillir plus d'athlètes, d'acheter de nouvelles salles et d'augmenter la subvention annuelle de l'île.",
@@ -181,8 +184,6 @@
         "progression": "Progression",
         "back": "Retour au planning",
         "change": "Modifier",
-        "category": "Catégorie",
-        "activity": "Activité",
         "take_all_trimester": "Cette activité durera l'intégralité du trimestre.",
         "effects_month": "Effets sur 1 mois",
         "effects_trimester": "Effets sur les 3 mois",
@@ -195,6 +196,8 @@
         "rest_lost": "La fatigue tombera à 0 % : le reste du repos est perdu.",
         "research": "Avancement de la négociation",
         "rivals": "Niveau des rivaux",
+        "start_new_sport": "Apprendre",
+        "transfer_sport": "Transfert",
         "three_times": "Les 3 mois",
         "save_template": "Enregistrer"
     },
@@ -207,7 +210,8 @@
             "level": "Niveau",
             "sport": "Sport",
             "fatigue": "Fatigue",
-            "salary": "Salaire"
+            "salary": "Salaire",
+            "reputation": "Réputation"
         },
         "fatigue": "Fatigue @ %",
         "available_in": "Indisponible"
@@ -221,7 +225,7 @@
             "price": "Prix",
             "cheap_salary": "Salaire",
             "age": "Âge",
-            "departure": "Départ"
+            "departure": "Temps restant"
         },
         "athlete": " athlète",
         "athletes": " athlètes",
@@ -273,6 +277,10 @@
         "cancel_research_title": "Changer de négociation",
         "cancel_research_text": "Narcisse négocie déjà ce sport : [SPORT] (avancement : [PROGRESS] %).\n\nSi vous choisissez @, tout cet avancement sera perdu. Voulez-vous vraiment changer ?",
         "progress": "Avancement de la négociation : [PROGRESS] %",
+        "time_left": "[TIME] trimestres restants",
+        "time_left_one": "Dernier trimestre",
+        "time_left_help": "Trimestres restants, au maximum : [TIME]",
+        "time_needed": "Durée de la négociation, en trimestres : [TIME]",
         "negotiate": "Négocier",
         "official_locked": "Ce sport officiel du FIGHT sera accessible dès que le Hall des Champions aura été construit.",
         "requirements": "Sports requis : [SPORTS]",
@@ -306,6 +314,7 @@
             "continental": "Continentale",
             "world": "Mondiale"
         },
+        "reputation": "Réputation : +@ si victoire, -€ hors du podium",
         "chances": "Podium : [PODIUM] %  -  Victoire : [VICTORY] %",
         "favourite": "À battre : [NAME] ([COUNTRY])",
         "title": "Titre à défendre : rivaux plus forts de @ %",
@@ -727,35 +736,35 @@
         },
         "sports_training_1": {
             "name": "[SPORT] - Niv. 1",
-            "description": "Commencez votre voyage sportif en [SPORT_LOWER] avec un entraînement de base. Pas de quoi beaucoup transpirer, mais un bon début pour découvrir la discipline !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Commencez votre voyage sportif en [SPORT_LOWER] avec un entraînement de base. Pas de quoi beaucoup transpirer, mais un bon début pour découvrir la discipline !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "sports_training_2": {
             "name": "[SPORT] - Niv. 2",
-            "description": "Un niveau supérieur d'entraînement pour les sportifs en herbe. Faites chauffer les muscles et préparez-vous à progresser au risque de quelques courbatures !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Un niveau supérieur d'entraînement pour les sportifs en herbe. Faites chauffer les muscles et préparez-vous à progresser au risque de quelques courbatures !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "sports_training_3": {
             "name": "[SPORT] - Niv. 3",
-            "description": "Augmentez l'intensité et sentez la différence. C'est là que les résultats commencent à se faire sentir malgré les douleurs musculaires !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Augmentez l'intensité et sentez la différence. C'est là que les résultats commencent à se faire sentir malgré les douleurs musculaires !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "sports_training_4": {
             "name": "[SPORT] - Niv. 4",
-            "description": "Le sommet de l'entraînement sportif en [SPORT_LOWER] ! Préparez-vous à repousser vos limites et à ressentir le vrai défi sportif, moyennant un large investissement financier.\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Le sommet de l'entraînement sportif en [SPORT_LOWER] ! Préparez-vous à repousser vos limites et à ressentir le vrai défi sportif, moyennant un large investissement financier.\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_strength_1": {
             "name": "Force - Niv. 1",
-            "description": "Développez votre puissance musculaire de base. Le premier pas vers des bras plus forts !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Développez votre puissance musculaire de base. Le premier pas vers des bras plus forts !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_strength_2": {
             "name": "Force - Niv. 2",
-            "description": "Direction la salle de musculation ! Augmentez votre force avec des entraînements plus intenses. Vous commencerez à soulever des objets plus lourds sans effort !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de musculation ! Augmentez votre force avec des entraînements plus intenses. Vous commencerez à soulever des objets plus lourds sans effort !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_strength_3": {
             "name": "Force - Niv. 3",
-            "description": "Force maximale en approche ! Préparez-vous à être le Hercules de votre groupe.\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Force maximale en approche ! Préparez-vous à être le Hercules de votre groupe.\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_strength_4": {
             "name": "Force - Niv. 4",
-            "description": "Atteignez le sommet de la force physique. Vous pourriez soulever une voiture si vous le vouliez !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Atteignez le sommet de la force physique. Vous pourriez soulever une voiture si vous le vouliez !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_strength_speed": {
             "name": "Force & Vitesse",
@@ -771,19 +780,19 @@
         },
         "stats_speed_1": {
             "name": "Vitesse - Niv. 1",
-            "description": "Développez vos réflexes et votre rapidité de base. Le début de votre carrière de sprinteur !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Développez vos réflexes et votre rapidité de base. Le début de votre carrière de sprinteur !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_speed_2": {
             "name": "Vitesse - Niv. 2",
-            "description": "Direction la salle de cardio-training ! Accélérez vos performances avec un entraînement de vitesse amélioré. Vous serez le premier à franchir la ligne d'arrivée !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de cardio-training ! Accélérez vos performances avec un entraînement de vitesse amélioré. Vous serez le premier à franchir la ligne d'arrivée !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_speed_3": {
             "name": "Vitesse - Niv. 3",
-            "description": "La vitesse prend une nouvelle dimension. Préparez-vous à battre tous les records !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "La vitesse prend une nouvelle dimension. Préparez-vous à battre tous les records !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_speed_4": {
             "name": "Vitesse - Niv. 4",
-            "description": "Vitesse maximale ! Vous courrez plus vite que l'éclair. Soyez prêt pour les compétitions de haut niveau !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Vitesse maximale ! Vous courrez plus vite que l'éclair. Soyez prêt pour les compétitions de haut niveau !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_speed_strength": {
             "name": "Vitesse & Force",
@@ -799,19 +808,19 @@
         },
         "stats_technique_1": {
             "name": "Technique - Niv. 1",
-            "description": "Perfectionnez vos compétences techniques de base. Le premier pas vers devenir un expert dans votre domaine !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Perfectionnez vos compétences techniques de base. Le premier pas vers devenir un expert dans votre domaine !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_technique_2": {
             "name": "Technique - Niv. 2",
-            "description": "Direction la salle de fitness ! Augmentez vos compétences avec des techniques plus avancées. Le progrès est à portée de main !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de fitness ! Augmentez vos compétences avec des techniques plus avancées. Le progrès est à portée de main !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_technique_3": {
             "name": "Technique - Niv. 3",
-            "description": "Atteignez des niveaux élevés de maîtrise technique. Vous serez le Picasso de votre sport !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Atteignez des niveaux élevés de maîtrise technique. Vous serez le Picasso de votre sport !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_technique_4": {
             "name": "Technique - Niv. 4",
-            "description": "La perfection technique est à vous. Vous aurez une maîtrise complète et impressionnante !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "La perfection technique est à vous. Vous aurez une maîtrise complète et impressionnante !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_technique_strength": {
             "name": "Technique & Force",
@@ -827,19 +836,19 @@
         },
         "stats_precision_1": {
             "name": "Précision - Niv. 1",
-            "description": "Affinez votre précision de base pour des tirs et des mouvements plus justes. Le début d'une visée parfaite !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Affinez votre précision de base pour des tirs et des mouvements plus justes. Le début d'une visée parfaite !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_precision_2": {
             "name": "Précision - Niv. 2",
-            "description": "Direction la salle de méditation ! Améliorez votre précision avec des techniques avancées. Vous toucherez la cible avec une aisance croissante !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction la salle de méditation ! Améliorez votre précision avec des techniques avancées. Vous toucherez la cible avec une aisance croissante !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_precision_3": {
             "name": "Précision - Niv. 3",
-            "description": "Perfectionnez votre précision jusqu'à atteindre presque la perfection. Préparez-vous à être le maître des détails !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Perfectionnez votre précision jusqu'à atteindre presque la perfection. Préparez-vous à être le maître des détails !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_precision_4": {
             "name": "Précision - Niv. 4",
-            "description": "Atteignez le summum de la précision. Vos gestes et tirs seront impeccables !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Atteignez le summum de la précision. Vos gestes et tirs seront impeccables !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "stats_precision_strength": {
             "name": "Précision & Force",
@@ -855,19 +864,19 @@
         },
         "stats_charm_1": {
             "name": "Charme - Niv. 1",
-            "description": "Mettez en avant votre charme de base. C'est le début pour séduire et impressionner !\n\nCet entraînement n'aura plus d'effets à partir du rang A."
+            "description": "Mettez en avant votre charme de base. C'est le début pour séduire et impressionner !\n\nCet entraînement n'aura plus d'effets à partir du rang C."
         },
         "stats_charm_2": {
             "name": "Charme - Niv. 2",
-            "description": "Direction le studio ! Augmentez votre pouvoir de charme avec plus d'assurance. Vous deviendrez le centre de l'attention !\n\nCet entraînement n'aura pas d'effets avant le rang E, et n'en aura plus à partir du rang S."
+            "description": "Direction le studio ! Augmentez votre pouvoir de charme avec plus d'assurance. Vous deviendrez le centre de l'attention !\n\nCet entraînement n'aura pas d'effets avant le rang F, et n'en aura plus à partir du rang A."
         },
         "stats_charm_3": {
             "name": "Charme - Niv. 3",
-            "description": "Votre timbre, vos gestes et vos sourires ; voici les nouvelles manières à peaufiner pour accroître votre charme déjà inné !\n\nCet entraînement n'aura pas d'effets avant le rang D."
+            "description": "Votre timbre, vos gestes et vos sourires ; voici les nouvelles manières à peaufiner pour accroître votre charme déjà inné !\n\nCet entraînement n'aura pas d'effets avant le rang D, et n'en aura plus à partir du rang S."
         },
         "stats_charm_4": {
             "name": "Charme - Niv. 4",
-            "description": "Il est temps d'acquérir les dernières pratiques pour faire de vous l'athlète le plus charmant du plateau !\n\nCet entraînement n'aura pas d'effets avant le rang C."
+            "description": "Il est temps d'acquérir les dernières pratiques pour faire de vous l'athlète le plus charmant du plateau !\n\nCet entraînement n'aura pas d'effets avant le rang B."
         },
         "start_new_sport": {
             "name": "Apprendre [THE_SPORT]",
@@ -935,11 +944,11 @@
     "tutorial": {
         "planning": {
             "title": "Planifier les activités",
-            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang F au rang S."
+            "text": "Un trimestre dure trois mois : chaque athlète pratique une activité par mois. Les salaires sont versés à la fin du trimestre.\n\nLes entraînements sportifs font progresser dans un sport, et ceux des compétences améliorent la force, la vitesse, la technique, la précision ou le charme. Les niveaux vont du rang H au rang S."
         },
         "skills": {
             "title": "Lire les compétences",
-            "text": "Chaque sport et chaque compétence a un rang, de F à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,5 fois plus vite. Avec deux flammes, il progresse 2 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
+            "text": "Chaque sport et chaque compétence a un rang, de H à S. Une barre remplie vaut un point : il en faut dix pour passer au rang suivant.\n\nUne flamme signale un talent : l'athlète progresse 1,25 fois plus vite. Avec deux flammes, il progresse 1,5 fois plus vite.\n\nAu FIGHT, la performance dépend à 60 % du niveau dans le sport, et à 40 % des compétences qu'il demande. Entraînez les deux !"
         },
         "templates": {
             "title": "Plannings types",
@@ -991,7 +1000,7 @@
         },
         "competitions": {
             "title": "Compétitions",
-            "text": "Inscrivez un athlète à une compétition nationale, continentale ou mondiale pour gagner de l'argent et de la réputation. Il s'y consacrera tout le trimestre.\n\nLes compétitions ont toutes lieu au troisième trimestre, sauf l'année du FIGHT. Les athlètes que vous n'inscrivez pas suivent leur planning habituel. Pensez à reposer les autres juste avant !\n\nUn seul athlète par saison peut représenter Elysia dans chaque compétition. Seul le podium est récompensé.\n\nUne compétition est toujours moins difficile que le FIGHT dans le même sport. Mais plus le niveau du sport est élevé, plus les rivaux sont forts.\n\nAvant l'inscription, vous voyez les chances de votre athlète et le nom de son principal rival.\n\nChaque fois que vous gagnez une compétition, vos adversaires y seront un peu plus forts la fois suivante. Si vous cessez de la gagner, leur niveau redescend peu à peu."
+            "text": "Chaque année, au troisième trimestre, inscrivez vos athlètes à des compétitions depuis leur emploi du temps pour gagner de l'argent et de la réputation. Il n'y en a pas l'année du FIGHT.\n\nChaque compétition n'accepte qu'un seul de vos athlètes, qui s'y consacre tout le trimestre. Seul le podium est récompensé."
         },
         "illness": {
             "title": "Maladies",
@@ -999,7 +1008,7 @@
         },
         "injury": {
             "title": "Blessures",
-            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Une blessure éloigne l'athlète des terrains. À chaque trimestre d'absence, il perd 3 points dans tous ses sports et dans toutes ses compétences, sauf le charme.\n\nLes congés diminuent un peu ce risque, et les massages bien davantage. Cet effet ne disparaît pas avec le temps, mais les entraînements suivants font remonter le risque. La cryothérapie, elle, enlève surtout la fatigue.\n\nLa rééducation raccourcit l'absence, et donc la perte de points."
+            "text": "Le risque de blessure augmente avec les entraînements intenses et la fatigue. Les congés le diminuent un peu, et les massages bien davantage.\n\nLa rééducation raccourcit l'absence d'un athlète blessé."
         },
         "expansion": {
             "title": "Agrandissement",
@@ -1097,6 +1106,10 @@
             "title": "Équipe vide",
             "text": "Il ne reste plus aucun athlète dans votre équipe. Si vous passez au trimestre suivant sans recruter personne, vous n'aurez rien à planifier. Souhaitez-vous continuer ?"
         },
+        "waiting_character": {
+            "title": "Quelqu'un vous attend",
+            "text": "@ souhaite vous voir. Allez lui parler avant de passer au prochain trimestre."
+        },
         "choose_sport": {
             "title": "Choisissez un sport",
             "text": "Narcisse attend votre décision ! Avant de passer au prochain trimestre, choisissez dans le menu Sports celui qu'il doit faire accepter au FIGHT."
@@ -1116,10 +1129,7 @@
     "report": {
         "fight_rewards": "Médailles gagnées au FIGHT : [NUMBER]. Gains : [MONEY] $ !",
         "scandal": "Scandale ! La presse a découvert les activités secrètes de [NAME], qui perd [REPUTATION] points de réputation.",
-        "competition_first": "[NAME] devance [FAVOURITE], remporte sa compétition ([SPORT]) et rapporte [MONEY] $ !",
-        "competition_won": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rapporte [MONEY] $ !",
-        "competitions_summary": "Compétitions : [PODIUMS] podiums sur [NUMBER], et [MONEY] $ gagnés.\nSur le podium : [NAMES]",
-        "competition_lost": "[NAME] termine à la place n°[POSITION] de sa compétition ([SPORT]) et rentre bredouille.",
+        "competitions_money": "Vos athlètes ont gagné [MONEY] $ au total en compétition !",
         "new_sport_learned": "[NAME] maîtrise désormais les bases d'un nouveau sport : [SPORT].",
         "sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] ! De nouveaux athlètes sont disponibles au recrutement.",
         "first_sport_unlocked": "Le comité du FIGHT a accepté un nouveau sport : [SPORT] !",
@@ -1131,7 +1141,6 @@
         "unpaid_departure": "Faute de salaire, [NAME] a quitté l'équipe.",
         "retirement": "À [AGE] ans, [NAME] prend une retraite bien méritée.",
         "experience_bonus": "Vos athlètes sont motivés : ils ont gagné [BONUS] % d'expérience supplémentaire ce trimestre.",
-        "achievement": "Accomplissement débloqué : [ACHIEVEMENT]",
         "subsidy": "Olympe vous verse la subvention annuelle de l'île : [MONEY] $.",
         "objectives_end": "Olympe fait le bilan des missions accomplies : [NUMBER] / [TOTAL]. De nouvelles missions vous attendent dans le menu Objectifs.",
         "contract_failed": "Vous n'avez pas rempli le contrat avec [SPONSOR] et payez une pénalité de [MONEY] $.",
@@ -1141,6 +1150,9 @@
         "decline": "[NAME] a [AGE] ans : son potentiel physique commence à baisser. Pensez à préparer la relève."
     },
     "achievements_menu": {
+        "notification": "Accomplissement débloqué",
+        "notification_several": "@ accomplissements débloqués",
+        "notification_help": "Découvrez-les depuis l'écran titre",
         "title": "Accomplissements",
         "unlocked": "Débloqués",
         "percentage": "@ %",
@@ -1208,7 +1220,7 @@
         },
         "from_zero": {
             "name": "De zéro à héros",
-            "description": "Amener un athlète du rang F au rang A dans un sport."
+            "description": "Amener un athlète du rang H au rang A dans un sport."
         },
         "athlete_sports": {
             "name": "Couteau suisse",
@@ -1230,10 +1242,6 @@
             "name": "Homme-sandwich",
             "description": "Remplir 5 contrats de sponsors."
         },
-        "all_objectives": {
-            "name": "Ministre modèle",
-            "description": "Accomplir toutes les missions d'Olympe avant un FIGHT."
-        },
         "no_money": {
             "name": "Le carton d'Hector",
             "description": "Ne plus avoir de quoi payer les salaires."
@@ -1241,6 +1249,26 @@
         "bad_potion": {
             "name": "Mauvais cocktail",
             "description": "Goûter la potion ratée de Diane."
+        },
+        "cooking_contest": {
+            "name": "Sans raisins secs",
+            "description": "Laisser Thérèse gagner le concours de gratin."
+        },
+        "sandcastle": {
+            "name": "L'eau courante",
+            "description": "Voir Simon gagner le concours de châteaux de sable."
+        },
+        "honour_bet": {
+            "name": "Une petite tache sur le talon",
+            "description": "Faire nettoyer des chaussures à Midas."
+        },
+        "fake_athletes": {
+            "name": "Le club de pétanque",
+            "description": "Berner Daphnée avec de faux athlètes."
+        },
+        "speech": {
+            "name": "Ce n'est pas une blague",
+            "description": "Faire rire tout le dîner d'Atlas avec un discours improvisé."
         },
         "icarus": {
             "name": "Stagiaire à vie",
@@ -1299,7 +1327,7 @@
             "description": "Terminer l'histoire avec Olympe."
         },
         "ariane_ending": {
-            "name": "Intégrité récompensée",
+            "name": "L'homme qui regardait sécher les vases",
             "description": "Terminer l'histoire avec Ariane."
         },
         "difficult": {
@@ -1519,13 +1547,13 @@
         "effects": {
             "nothing": "aucune conséquence",
             "money": "@ $",
-            "fatigue": "@ % de fatigue pour l'équipe",
-            "reputation": "@ de réputation pour l'équipe",
+            "fatigue": "@ % de fatigue pour chaque athlète",
+            "reputation": "@ de réputation pour chaque athlète",
             "experience_bonus": "@ % d'expérience ce trimestre",
             "rivals_malus": "@ % pour les rivaux au FIGHT",
             "cheating": "action malhonnête",
             "research": "@ % pour le sport en négociation",
-            "talent": "un athlète prometteur rejoint l'équipe",
+            "talent": "une prodige à double flamme rejoint l'équipe",
             "ill_athlete": "un athlète tombe malade",
             "athlete_fatigue": "@ % de fatigue pour l'athlète",
             "athlete_reputation": "@ de réputation pour l'athlète",
@@ -1615,6 +1643,8 @@
                 "Décliner l'invitation"
             ]
         },
+        "price": "Prix : @ $",
+        "price_too_high": "Prix : @ $ (pas assez d'argent)",
         "choose": "Que décidez-vous ?",
         "hector_sock": {
             "choices": [
@@ -1697,23 +1727,26 @@
     "guides": {
         "talk_begin": "Phil ! Touche ce bouton quand tu es prêt à m'écouter. Et tu es prêt.",
         "training_begin": "Un nouveau trimestre commence. Voyons ce que notre athlète va faire de ses journées.",
-        "training_end": "J'ai déjà rempli son planning : de l'entraînement pendant trois mois. Tu n'as plus qu'à passer au trimestre suivant.",
+        "training_planning": "J'ai déjà rempli son planning : de l'entraînement pendant trois mois.",
+        "training_end": "Tu n'as plus qu'à passer au trimestre suivant.",
         "skills_begin": "Il est temps de varier l'entraînement ! Va dans la planification.",
         "schedule": "Ouvre son emploi du temps pour le modifier.",
-        "skills_month": "Un mois sur deux, cela suffira. Change l'activité du deuxième mois.",
+        "skills_month": "Commence par modifier son premier mois.",
         "skills_category": "Choisis la catégorie « Entraînement des compétences ».",
-        "skills_confirm": "Choisis la compétence à travailler, puis valide.",
+        "skills_activity": "Choisis « @ » : c'est la compétence qu'il faut pour son sport.",
+        "skills_confirm": "« Les 3 mois » donne la même activité à tout le trimestre. Pratique !",
         "schedule_validate": "Parfait. Tout est noté, retourne au planning.",
         "skills_end": "Tout est prêt. Passe au trimestre suivant !",
         "job_begin": "Les caisses sont vides : il faut l'envoyer travailler. Va dans la planification.",
         "job_month": "Remplace un mois d'entraînement par un petit boulot.",
         "job_category": "Choisis la catégorie « Métiers ».",
         "job_confirm": "Aucun diplôme demandé, et ça rapporte ! Valide ce petit boulot.",
-        "job_end": "Voilà de quoi payer son salaire. Passe au trimestre suivant.",
+        "job_budget": "Voici le budget : l'argent d'aujourd'hui, puis celui de la fin du trimestre. Avec ce petit boulot, on peut payer son salaire !",
+        "job_end": "Les caisses sont sauvées. Passe au trimestre suivant.",
         "vacation_begin": "Elle est épuisée. Accorde-lui des congés dans la planification.",
         "vacation_month": "Commence par modifier son premier mois.",
         "vacation_category": "Choisis la catégorie « Repos ».",
-        "vacation_confirm": "« Les 3 mois » donne la même activité à tout le trimestre. Pratique !",
+        "vacation_confirm": "Il lui faut trois mois entiers. Touche « Les 3 mois ».",
         "vacation_end": "Trois mois de congés. J'en serais presque jaloux. Passe au trimestre suivant.",
         "inscription_begin": "Le FIGHT commence ! Va inscrire notre athlète.",
         "inscription_athlete": "Inscris notre athlète à son épreuve.",
@@ -1722,8 +1755,17 @@
         "sport_choice": "Fais glisser l'arbre dans tous les sens, puis touche « Négocier » sous le sport de ton choix.",
         "recruit_menu": "Les candidats attendent dans le menu Équipe.",
         "recruit_tab": "C'est ici que tu pourras les recruter.",
+        "objectives_menu": "Mes missions t'attendent dans ce nouveau menu !",
+        "objectives_missions": "Les voici ! Tu peux suivre ici leur avancement, et ce qu'elles te rapporteront.",
+        "objectives_rewards": "Une pastille rouge apparaîtra ici dès qu'une mission sera réussie. Reviens alors toucher « Compléter les objectifs » pour recevoir ta récompense !",
+        "sponsors_menu": "Les sponsors n'attendaient que cette salle, Phil. Leurs offres sont dans le menu Objectifs.",
+        "sponsors_tab": "Olympe d'un côté, les millions de l'autre. Ouvre l'onglet Sponsors.",
+        "sponsors_offer": "Une avance tout de suite, puis une prime si l'objectif est atteint à temps. Sinon, il faudra rembourser plus que l'avance. Lis les petites lignes !",
+        "sponsors_number": "Tu peux signer deux contrats à la fois, pas davantage. Choisis avec goût.",
         "templates_begin": "L'tableau est accroché dans la planification. Viens voir.",
         "templates_button": "Y a tout là. Un planning, et hop, pour toute l'équipe.",
-        "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !"
+        "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
+        "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
+        "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."
     }
 }

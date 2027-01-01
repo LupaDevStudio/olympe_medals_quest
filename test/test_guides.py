@@ -8,25 +8,32 @@ Check the guides of the first trimesters.
 
 ### Python imports ###
 
+import copy
 import os
 import re
 import unittest
+from unittest import mock
 
 ### Local imports ###
 
 import test
+from lupa_libraries.guide import GuideManager
+from lupa_libraries.guide.guide_manager import EXPLANATIONS_ROOMS
 from lupa_libraries.guide.guide_overlay import (
     get_dark_boxes,
     get_message_y
 )
 from test.test_features import prepare_game
 from tools.basic_tools import load_json_file
-from tools.data_structures import EVENTS_DICT
+from tools.data_structures import EVENTS_DICT, SPORTS, Game, UserData
 from tools.guides import (
+    FIRST_MEETING,
     MENU_GUIDES,
     PLANNING_GUIDES,
     get_current_guide,
-    is_planning_ready
+    get_guided_activity,
+    is_planning_ready,
+    is_tutorial_replaced
 )
 from tools.path import PATH_LANGUAGE
 
@@ -52,7 +59,58 @@ class TestGuides(unittest.TestCase):
         game.seen_dialogs.append(dialog)
         return game
 
+    def test_only_the_first_meeting_is_explained(self):
+        game = self.prepare_guide(date=(3, 1), dialog="introduction")
+        game.notifications_list = [FIRST_MEETING, "hector_sports_activities"]
+        self.assertEqual(get_current_guide(GAME=game), "talk")
+        game.notifications_list = ["hector_sports_activities"]
+        self.assertIsNone(get_current_guide(GAME=game))
+        # The planning is explained after the last dialog
+        game.notifications_list = []
+        game.seen_dialogs.append("hector_sports_activities")
+        self.assertEqual(get_current_guide(GAME=game), "training")
+
+    def test_popup_replaced_by_a_guide(self):
+        date = MENU_GUIDES["templates"]["date"]
+        game = self.prepare_guide(date=date, dialog=MENU_GUIDES["templates"]["dialog"])
+        for tutorial_id, trimester, finished_guides, is_replaced in (
+                ("templates", date[1], [], True),
+                ("templates", date[1] + 1, [], False),
+                ("templates", date[1] + 1, ["templates"], True),
+                ("recruit", date[1], ["recruit"], False)):
+            game.trimester, game.finished_guides = trimester, finished_guides
+            self.assertEqual(
+                is_tutorial_replaced(GAME=game, tutorial_id=tutorial_id), is_replaced)
+
+    def test_guides_of_each_game(self):
+        date, dialog = PLANNING_GUIDES["skills"]["date"], PLANNING_GUIDES["skills"]["dialog"]
+        first_game = self.prepare_guide(date=date, dialog=dialog)
+        manager = GuideManager()
+        manager.GAME, manager.guide_id = first_game, "skills"
+        with mock.patch("lupa_libraries.guide.guide_manager.USER_DATA"):
+            manager.finish_guide(guide_id="skills")
+        first_game = Game(copy.deepcopy(first_game.export_dict()))
+        self.assertIsNone(get_current_guide(GAME=first_game))
+        # The guides are displayed again in another game
+        self.assertEqual(
+            get_current_guide(GAME=self.prepare_guide(date=date, dialog=dialog)), "skills")
+
+        # The games already started with an old version do not display them again
+        old_game = first_game.export_dict()
+        del old_game["finished_guides"]
+        data = {
+            "settings": {}, "tutorial": {"guides": ["talk", "skills"]}, "game_1": old_game,
+            "game_2": {**old_game, "finished_guides": []}}
+        with mock.patch("tools.data_structures.load_json_file", return_value=data), \
+                mock.patch.object(UserData, "save_changes"):
+            user_data = UserData()
+        self.assertEqual(user_data.game_1.finished_guides, ["talk", "skills"])
+        self.assertEqual(user_data.game_2.finished_guides, [])
+        user_data.start_new_game(difficulty="medium")
+        self.assertEqual(user_data.game_3.finished_guides, [])
+
     def test_dates_of_the_dialogs(self):
+        self.assertIn(FIRST_MEETING, EVENTS_DICT["story"])
         for guide_id, guide in {**PLANNING_GUIDES, **MENU_GUIDES}.items():
             event = EVENTS_DICT["story"][guide["dialog"]]
             self.assertEqual((event["year"], event["trimester"]), guide["date"], guide_id)
@@ -61,22 +119,32 @@ class TestGuides(unittest.TestCase):
         for guide_id, guide in PLANNING_GUIDES.items():
             with self.subTest(guide_id=guide_id):
                 game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
-                self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
-                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[guide_id]))
+                self.assertEqual(get_current_guide(GAME=game), guide_id)
+                game.finished_guides = [guide_id]
+                self.assertIsNone(get_current_guide(GAME=game))
+                game.finished_guides = []
                 # The characters come first, and an athlete who is hurt cannot follow the guide
                 game.notifications_list = ["hector_fatigue"]
-                self.assertNotEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+                self.assertNotEqual(get_current_guide(GAME=game), guide_id)
                 game.notifications_list = []
                 game.hurt_athlete(game.team[0], "injury")
-                self.assertIsNone(get_current_guide(GAME=game, finished_guides=[]))
+                self.assertIsNone(get_current_guide(GAME=game))
 
     def test_instructions_of_the_plannings(self):
         athlete = prepare_game(number_athletes=1).team[0]
         training = athlete.current_planning[0]
+        # The skill advised by Hector in the dialog
+        sport_id = next(iter(athlete.sports))
+        skill = f"stats_{SPORTS[sport_id].stats[0]}_1"
+        self.assertEqual(get_guided_activity(guide_id="skills", athlete=athlete), skill)
+        other_skill = next(
+            f"stats_{stat}_1" for stat in athlete.stats if stat not in SPORTS[sport_id].stats)
         for guide_id, planning, is_ready in (
                 ("training", [training] * 3, True),
                 ("skills", [training] * 3, False),
-                ("skills", [training, "stats_speed_1", training], True),
+                ("skills", [training, skill, training], False),
+                ("skills", [skill] * 3, True),
+                ("skills", [other_skill] * 3, False),
                 ("job", [training, training, "basic_job"], True),
                 ("vacation", ["vacation", training, training], False),
                 ("vacation", ["vacation"] * 3, True)):
@@ -87,7 +155,12 @@ class TestGuides(unittest.TestCase):
     def test_menus(self):
         for guide_id, guide in MENU_GUIDES.items():
             game = self.prepare_guide(date=guide["date"], dialog=guide["dialog"])
-            self.assertEqual(get_current_guide(GAME=game, finished_guides=[]), guide_id)
+            self.assertEqual(get_current_guide(GAME=game), guide_id)
+            # The new menus are shown before the next conversation
+            game.notifications_list = ["ariane_reputation"]
+            self.assertEqual(
+                get_current_guide(GAME=game),
+                guide_id if "menu" in guide else None)
 
     def test_messages_of_all_the_steps(self):
         with open(PATH_GUIDE_MANAGER, encoding="utf-8") as file:
@@ -97,6 +170,7 @@ class TestGuides(unittest.TestCase):
             set(texts), set(load_json_file(f"{PATH_LANGUAGE}english.json")["guides"]))
         for message_id in re.findall(r"\], \"(\w+)\"", code):
             self.assertIn(message_id, texts)
+        self.assertLessEqual(set(EXPLANATIONS_ROOMS), set(texts))
         for guide_id in ("talk", *PLANNING_GUIDES, "inscription", "sport"):
             self.assertIn(f"{guide_id}_begin", texts)
         for guide_id, guide in PLANNING_GUIDES.items():
@@ -107,6 +181,155 @@ class TestGuides(unittest.TestCase):
             for step in ("menu", "tab") if "tab" in guide else (
                     ("menu",) if "menu" in guide else ("begin", "button")):
                 self.assertIn(f"{guide_id}_{step}", texts)
+
+
+class TestExplanation(unittest.TestCase):
+
+    def test_planning_explained_in_two_steps(self):
+        manager = GuideManager()
+        manager.overlay = mock.Mock(is_displayed=True)
+        manager.overlay.is_allowed.return_value = False
+        manager.GAME = mock.Mock(team=[mock.Mock(id="1", is_hurt=False)])
+        manager.guide_id, card = "training", mock.Mock()
+        manager.screen = mock.Mock(folded_dict={"1": [False, card]}, font_ratio=1)
+        manager.get_step = lambda: manager.get_step_planning(screen_name="planification")
+        module = "lupa_libraries.guide.guide_manager."
+        with mock.patch(module + "Clock") as clock, \
+                mock.patch(module + "Window", mock.Mock(children=[])), \
+                mock.patch(module + "get_box", return_value=(0, 0, 1, 1)):
+            clock.get_time.return_value = 10
+            manager.update()
+            self.assertEqual(manager.get_step(), ([card], "training_planning"))
+            # A double touch on the previous button does not hide the explanation
+            clock.get_time.return_value = 10.1
+            self.assertTrue(manager.filter_touch(None, mock.Mock()))
+            self.assertEqual(manager.get_step()[1], "training_planning")
+            # The touch closing the explanation does not reach the screen
+            clock.get_time.return_value = 11
+            self.assertTrue(manager.filter_touch(None, mock.Mock()))
+            self.assertEqual(
+                manager.get_step(), ([manager.screen.ids.validate_button], "training_end"))
+            manager.overlay.is_allowed.return_value = True
+            self.assertFalse(manager.filter_touch(None, mock.Mock()))
+
+    def test_budget_explained_after_the_job(self):
+        manager = GuideManager()
+        athlete = prepare_game(number_athletes=1).team[0]
+        manager.GAME = mock.Mock(team=[athlete])
+        manager.guide_id = "job"
+        manager.screen = mock.Mock(folded_dict={athlete.id: [False, mock.Mock()]})
+        # The job has to be chosen first
+        self.assertEqual(manager.get_step_planning(screen_name="planification")[1], "schedule")
+        self.assertFalse(manager.is_explanation)
+        athlete.current_planning = ["basic_job", *athlete.current_planning[1:]]
+        ids = manager.screen.ids
+        self.assertEqual(
+            manager.get_step_planning(screen_name="planification"),
+            ([ids.money_frame], "job_budget"))
+        self.assertTrue(manager.is_explanation)
+        manager.explained_messages.add("job_budget")
+        self.assertEqual(
+            manager.get_step_planning(screen_name="planification"),
+            ([ids.validate_button], "job_end"))
+
+    def test_steps_to_choose_an_activity(self):
+        manager = GuideManager()
+        athlete = prepare_game(number_athletes=1).team[0]
+        skill = get_guided_activity(guide_id="skills", athlete=athlete)
+        other_skill = next(
+            f"stats_{stat}_1" for stat in athlete.stats if f"stats_{stat}_1" != skill)
+        groups = {
+            activity_id: {"name": activity_id, "options": [(activity_id, "")]}
+            for activity_id in (skill, other_skill, "basic_job")}
+        popup = mock.Mock(
+            athlete=athlete, category_buttons={"stats": "stats", "job": "job"},
+            activity_groups=list(groups.values()), activity_buttons={
+                activity_id: activity_id for activity_id in groups})
+        confirm, confirm_all = popup.ids.confirm_button, popup.ids.confirm_all_button
+        for guide_id, category, activity_id, step in (
+                ("skills", "sports", skill, (["stats"], "skills_category")),
+                ("skills", "stats", other_skill, ([skill], "skills_activity")),
+                ("skills", "stats", skill, ([confirm_all], "skills_confirm")),
+                ("job", "job", "basic_job", (["basic_job", confirm], "job_confirm"))):
+            with self.subTest(step=step[1]):
+                manager.guide_id, popup.selected_category = guide_id, category
+                popup.get_group.return_value = groups[activity_id]
+                self.assertEqual(manager.get_step_popup(popup), step)
+
+    def test_rooms_explained_in_their_menu(self):
+        manager = GuideManager()
+        manager.guide_id = "sports_complex"
+        manager.screen = mock.Mock(room_cards={})
+        ids = manager.screen.ids
+        ids.scrollview.height, ids.scrollview_layout.height = 100, 50
+        # The cards are not created yet
+        self.assertEqual(
+            manager.get_step_menu(screen_name="sports_complex"), ([], "sports_complex_room"))
+        manager.screen.room_cards = {
+            card_id: mock.Mock() for card_id in EXPLANATIONS_ROOMS.values()}
+        with mock.patch.object(manager, "finish_guide") as finish_guide:
+            for message_id, card_id in EXPLANATIONS_ROOMS.items():
+                self.assertEqual(
+                    manager.get_step_menu(screen_name="sports_complex"),
+                    ([manager.screen.room_cards[card_id]], message_id))
+                finish_guide.assert_not_called()
+                manager.explained_messages.add(message_id)
+            manager.get_step_menu(screen_name="sports_complex")
+            finish_guide.assert_called_once_with(guide_id="sports_complex")
+        ids.scrollview.scroll_to.assert_not_called()
+        ids.scrollview_layout.height = 200
+        manager.find_room(card_id="sports_complex")
+        ids.scrollview.scroll_to.assert_called_once()
+
+    def test_sponsors_explained_after_the_purchase(self):
+        game = prepare_game(number_athletes=1)
+        game.notifications_list = ["ariane_reputation"]
+        self.assertIsNone(get_current_guide(GAME=game))
+        game.pending_guides = ["sponsors"]
+        self.assertEqual(get_current_guide(GAME=game), "sponsors")
+        game.finished_guides = ["sponsors"]
+        self.assertIsNone(get_current_guide(GAME=game))
+
+        manager = GuideManager()
+        manager.guide_id = "sponsors"
+        offer, title, item, tab = (mock.Mock() for _ in range(4))
+        manager.screen = mock.Mock(offer_cards=[offer, mock.Mock()], offers_card=title)
+        with mock.patch.object(manager, "find_menu", return_value=[item]), \
+                mock.patch.object(manager, "find_tab", return_value=[tab]), \
+                mock.patch.object(manager, "scroll_to"), \
+                mock.patch.object(manager, "finish_guide") as finish_guide:
+            # The guide begins in the menu of the rooms
+            for screen_name, expected in (
+                    ("sports_complex", ([item], "sponsors_menu")),
+                    ("game", ([item], "sponsors_menu")),
+                    ("objectives", ([tab], "sponsors_tab")),
+                    ("sponsors", ([offer], "sponsors_offer")),
+                    ("sponsors", ([title], "sponsors_number"))):
+                self.assertEqual(manager.get_step_sponsors(screen_name=screen_name), expected)
+                manager.explained_messages.add(expected[1])
+            finish_guide.assert_not_called()
+            manager.get_step_sponsors(screen_name="sponsors")
+            finish_guide.assert_called_once_with(guide_id="sponsors")
+
+    def test_missions_explained_in_their_menu(self):
+        manager = GuideManager()
+        manager.GAME = prepare_game()
+        manager.guide_id = "objectives"
+        card, item = mock.Mock(), mock.Mock()
+        manager.screen = mock.Mock()
+        manager.screen.ids.scrollview_layout.children = [mock.Mock(), card]
+        with mock.patch.object(manager, "find_menu", return_value=[item]), \
+                mock.patch.object(manager, "finish_guide") as finish_guide:
+            self.assertEqual(manager.get_step_game(), ([item], "objectives_menu"))
+            for widget, message_id in (
+                    (card, "objectives_missions"), (item, "objectives_rewards")):
+                self.assertEqual(
+                    manager.get_step_menu(screen_name="objectives"), ([widget], message_id))
+                self.assertTrue(manager.is_explanation)
+                finish_guide.assert_not_called()
+                manager.explained_messages.add(message_id)
+            self.assertEqual(manager.get_step_menu(screen_name="objectives"), ([], ""))
+            finish_guide.assert_called_once_with(guide_id="objectives")
 
 
 class TestOverlay(unittest.TestCase):

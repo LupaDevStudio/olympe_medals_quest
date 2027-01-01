@@ -40,6 +40,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 
 ## Acte II : l'équipe se construit (années 5 à 9)
 
+- **Olympe** confie à Phil trois missions à accomplir avant le prochain FIGHT, notées dans un carnet de deux cents pages. Le reste du carnet contient les couplets de son hymne, que Hector est chargé d'écouter.
 - Phil réécrit les mêmes plannings tous les trimestres. **Simon** lui fabrique un tableau pour y noter des plannings types, avant même qu'il ait fini de le demander.
 - **Narcisse** rejoint l'équipe juste après la première médaille. Il fait pression sur le comité du FIGHT pour faire accepter d'autres sports où Elysia a ses chances. Il promet de faire au plus vite, d'ici le prochain FIGHT, et revient au bout de trois mois avec un deuxième sport accepté : une prouesse, obtenue en menaçant le comité de rester.
 - Hector annonce alors les premières recrues, dont certaines pratiquent déjà ce nouveau sport.
@@ -96,7 +97,7 @@ Une médaille d'argent ou de bronze y fait déjà pleurer Hector, qui accuse une
 
 Pendant la fête, Phil s'isole. La personne qui le rejoint dépend de la partie.
 
-**Fin d'Ariane, « Intégrité récompensée »**. Conditions : avoir entendu la proposition de Narcisse, ne jamais avoir mené d'activité secrète, ne jamais s'être retrouvé sans athlète, et avoir porté la salle de presse au niveau 3. Ariane remercie Phil d'avoir gagné honnêtement, puis lui avoue qu'elle l'aime. Il l'aime aussi. L'image finale les montre enlacés.
+**Fin d'Ariane, « L'homme qui regardait sécher les vases »**. Conditions : avoir entendu la proposition de Narcisse, ne jamais avoir mené d'activité secrète, ne jamais s'être retrouvé sans athlète, et avoir porté la salle de presse au niveau 3. Ariane remercie Phil d'avoir gagné honnêtement, puis lui avoue qu'elle l'aime. Il l'aime aussi. L'image finale les montre enlacés.
 
 **Fin d'Olympe, « Rêver à deux »**. C'est la fin obtenue dans tous les autres cas. Olympe raconte son enfance à Stygia : refusée comme entraîneuse à treize puis à seize ans, elle est partie pour Elysia et en est devenue présidente. Elle demande à Phil s'il souhaite partager « d'autres rêves » avec elle. Il met un moment à comprendre, puis accepte. Elle a déjà les plans de leur maison : un atelier pour ses vases, et aucun escalier.
 

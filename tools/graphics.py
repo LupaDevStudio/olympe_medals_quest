@@ -106,6 +106,8 @@ class Colors():
         self.tier_rank_d = (214 / 255, 226 / 255, 235 / 255, 1)
         self.tier_rank_e = (168 / 255, 189 / 255, 205 / 255, 1)
         self.tier_rank_f = (168 / 255, 189 / 255, 205 / 255, 1)
+        self.tier_rank_g = (134 / 255, 157 / 255, 175 / 255, 1)
+        self.tier_rank_h = (96 / 255, 116 / 255, 134 / 255, 1)
 
         self.tier_ranks = {
             "S": self.tier_rank_s,
@@ -115,6 +117,8 @@ class Colors():
             "D": self.tier_rank_d,
             "E": self.tier_rank_e,
             "F": self.tier_rank_f,
+            "G": self.tier_rank_g,
+            "H": self.tier_rank_h,
         }
 
         self.stats_strength = (235 / 255, 85 / 255, 92 / 255, 1)

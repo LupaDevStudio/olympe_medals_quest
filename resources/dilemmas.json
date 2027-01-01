@@ -3,8 +3,8 @@
         "character": "hector",
         "conditions": {"unlocked_menus": ["recruit"], "min_year": 6, "place_in_team": true},
         "choices": [
-            {"effects": {"money": -12000, "talent": 0.12}},
-            {"probability": 0.5, "effects": {"talent": 0.12}, "failure": {}},
+            {"effects": {"money": -12000, "talent": 0.18}},
+            {"probability": 0.5, "effects": {"talent": 0.18}, "failure": {}},
             {"effects": {}}
         ]
     },

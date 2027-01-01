@@ -120,6 +120,27 @@ def must_choose_sport(GAME: Game) -> bool:
     return needs_research(GAME=GAME) and len(GAME.unlocked_sports) == 1
 
 
+def get_waiting_character(GAME: Game) -> str | None:
+    """
+    Get the character to listen to before planning anything.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+
+    Returns
+    -------
+    str | None
+        Id of the first character with a dialog or a dilemma, None if nobody is waiting.
+    """
+    if GAME.notifications_list != []:
+        return GAME.notifications_list[0].split("_")[0]
+    if GAME.dilemma != {}:
+        return DILEMMAS_DICT[GAME.dilemma["id"]]["character"]
+    return None
+
+
 def get_navigation_menus(GAME: Game) -> dict[str, int]:
     """
     Get the items of the navigation bar, with their number of things to see.
@@ -191,20 +212,20 @@ def get_tasks(GAME: Game) -> list[dict]:
             "rewards", "objectives" if has_missions else "sponsors",
             get_number_goals_reached(GAME=GAME))
 
-    # The planning is not useful during the FIGHT
-    is_fight = GAME.get_main_action() != "plan"
+    # The planning is not useful during the FIGHT, and the characters have to be listened to before
+    can_plan = GAME.get_main_action() == "plan" and get_waiting_character(GAME=GAME) is None
 
-    if GAME.money + GAME.get_trimester_gained_total_money() < 0 and not is_fight:
+    if GAME.money + GAME.get_trimester_gained_total_money() < 0 and can_plan:
         add_task("money", "planification", is_urgent=True)
 
     number_tired = sum(
         athlete.fatigue >= MIN_FATIGUE_TIRED_PORTRAIT and not athlete.is_hurt
         for athlete in GAME.team)
-    if number_tired > 0 and not is_fight:
+    if number_tired > 0 and can_plan:
         add_task("tired", "planification", number_tired, is_urgent=True)
 
     # The competitions only take place once a year
-    if GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
+    if can_plan and GAME.is_competition_season() and GAME.are_competitions_unlocked() and not any(
             ACTIVITIES[athlete.current_planning[0]].category == "competition"
             for athlete in GAME.team):
         add_task("season", "planification", is_urgent=True)

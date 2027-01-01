@@ -163,8 +163,8 @@ class TestEffects(unittest.TestCase):
         self.assertEqual(list_sounds[1].number_plays, 2)
 
     def test_report(self):
-        sounds.play_report_effect([{"code": "sport_unlocked"}, {"code": "achievement"}])
-        self.assertEqual(list(sounds.loaded_effects), ["achievement"])
+        sounds.play_report_effect([{"code": "injury"}, {"code": "sport_unlocked"}])
+        self.assertEqual(list(sounds.loaded_effects), ["objective"])
         sounds.play_report_effect([{"code": "subsidy"}])
         self.assertEqual(len(sounds.loaded_effects), 1)
 

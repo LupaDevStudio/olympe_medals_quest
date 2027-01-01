@@ -9,6 +9,7 @@ Module to create the dialog screen.
 ### Python imports ###
 
 import copy
+from collections.abc import Callable
 from functools import partial
 
 ### Kivy imports ###
@@ -55,7 +56,7 @@ from tools.data_structures import (
 from tools.dilemmas import (
     DILEMMAS_DICT,
     can_afford_choice,
-    get_choice_consequences,
+    get_choice_help,
     get_choice_label,
     solve_dilemma
 )
@@ -121,6 +122,11 @@ class DialogScreen(OlympeScreen):
         # The original content must not be modified, since it depends on the game
         self.dialog_content_list = copy.deepcopy(
             DIALOGS_DICT[TEXT.language][self.dialog_code])
+        # Some frames comment the progress of the first athlete
+        if self.GAME.get_first_athlete_progress() == {}:
+            self.dialog_content_list = [
+                frame for frame in self.dialog_content_list
+                if not frame.get("requires_progress", False)]
         self.post_treat_dialog_text()
 
         dialog_layout: DialogLayout = self.ids.dialog_layout
@@ -209,14 +215,14 @@ class DialogScreen(OlympeScreen):
 
     def open_dilemma_popup(self) -> None:
         """
-        Display the choices of the dilemma, with their consequences.
+        Display the choices of the dilemma, whose consequences are revealed later.
         """
         self.selected_choice = None
         self.choice_cards = [
             ChoiceCard(
                 font_ratio=self.font_ratio,
                 title=get_choice_label(GAME=self.GAME, choice_index=index),
-                subtitle=get_choice_consequences(GAME=self.GAME, choice=choice),
+                subtitle=get_choice_help(GAME=self.GAME, choice=choice),
                 is_disabled=not can_afford_choice(GAME=self.GAME, choice=choice),
                 release_function=partial(self.select_choice, index))
             for index, choice in enumerate(DILEMMAS_DICT[self.GAME.dilemma["id"]]["choices"])]
@@ -224,7 +230,7 @@ class DialogScreen(OlympeScreen):
         self.dilemma_popup = self.create_content_popup(
             title=TEXT.dilemmas["choose"],
             list_widgets=self.choice_cards,
-            popup_height=0.6,
+            popup_height=0.45,
             cancel_button_text=TEXT.general["later"],
             cancel_function=partial(self.go_to_next_screen, "game"),
             confirm_button_text=TEXT.general["validate"],
@@ -241,10 +247,17 @@ class DialogScreen(OlympeScreen):
         """
         Apply the choice and play the dialog telling its consequences.
         """
+        previous_team = list(self.GAME.team)
         self.dialog_code, effects_text = solve_dilemma(
             GAME=self.GAME, choice_index=self.selected_choice)
         self.is_dilemma = False
         self.on_dialog_end = partial(self.finish_dilemma, effects_text)
+        # Show the profile of the athlete who has just joined the team, once the dialog is finished
+        new_athlete = next(
+            (athlete for athlete in self.GAME.team if athlete not in previous_team), None)
+        if new_athlete is not None:
+            self.on_dialog_end = partial(
+                self.create_athlete_popup, new_athlete, self.on_dialog_end)
         self.start_dialog()
 
     def finish_dilemma(self, effects_text: str) -> None:
@@ -277,15 +290,50 @@ class DialogScreen(OlympeScreen):
         self.ids.dialog_layout.on_dialog_end()
 
     def create_first_athlete_popup(self):
-        first_athlete: Athlete = self.GAME.team[0]
-        popup = OlympeAthletePopup(
-            font_ratio=self.font_ratio,
-            title=first_athlete.full_name,
-            image=first_athlete.image,
-            age=TEXT.general["age"].replace("@", str(first_athlete.age)),
-            salary=first_athlete.salary,
-            title_skills=TEXT.general["skills"],
-            skills_dict=first_athlete.get_skills(),
-            confirm_function=self.ids.dialog_layout.go_to_next_frame
-        )
+        self.create_athlete_popup(
+            athlete=self.GAME.team[0], confirm_function=self.ids.dialog_layout.go_to_next_frame)
+
+    def create_progress_popup(self):
+        """
+        Display the profile of the first athlete, with the points won during the last trimester.
+        """
+        athlete = self.GAME.get_first_athlete()
+        gains = self.GAME.get_first_athlete_progress()
+        # The new points are added to the previous ones by the widgets
+        skills_dict = {
+            skill_id: {**skill, "points": skill["points"] - gains.get(skill_id, 0)}
+            for skill_id, skill in athlete.get_skills(
+                main_sport=athlete.get_main_sport(
+                    list_sports=self.GAME.unlocked_sports)).items()}
+        self.create_athlete_popup(
+            athlete=athlete, confirm_function=self.ids.dialog_layout.go_to_next_frame,
+            title_skills=TEXT.general["trimester_progress"], skills_dict=skills_dict,
+            gain_skills_dict=gains)
+
+    def create_athlete_popup(
+            self, athlete: Athlete, confirm_function: Callable, **kwargs) -> None:
+        """
+        Display the profile of a new athlete of the team.
+
+        Parameters
+        ----------
+        athlete : Athlete
+            Athlete to display.
+        confirm_function : Callable
+            Function called once the popup is closed.
+        **kwargs
+            Properties of the popup to replace.
+        """
+        popup = OlympeAthletePopup(**{
+            "font_ratio": self.font_ratio,
+            "title": athlete.full_name,
+            "image": athlete.image,
+            "age": TEXT.general["age"].replace("@", str(athlete.age)),
+            "salary": athlete.salary,
+            "title_skills": TEXT.general["skills"],
+            "skills_dict": athlete.get_skills(
+                main_sport=athlete.get_main_sport(list_sports=self.GAME.unlocked_sports)),
+            "confirm_function": confirm_function,
+            **kwargs
+        })
         popup.open()

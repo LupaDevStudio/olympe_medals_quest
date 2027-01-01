@@ -15,7 +15,7 @@ from kivy.uix.widget import Widget
 
 ### Local imports ###
 
-from lupa_libraries.custom_widgets.olympe_popups import (
+from lupa_libraries.custom_widgets.planification_popup import (
     OlympePlanificationPopup
 )
 from lupa_libraries.custom_widgets.pressed_buttons import (
@@ -35,6 +35,7 @@ from tools.guides import (
     PLANNING_GUIDES,
     STATE_GUIDES,
     get_current_guide,
+    get_guided_activity,
     get_guided_athlete,
     is_planning_ready
 )
@@ -46,10 +47,18 @@ from tools.navigation import get_navigation_menus
 
 # Character explaining each guide, Hector by default
 GUIDE_CHARACTERS = {"talk": "olympe", "sport": "narcisse", "templates": "simon",
-                    "sports_complex": "ariane"}
+                    "sports_complex": "ariane", "objectives": "olympe", "sponsors": "narcisse"}
 SCREENS_WITH_GUIDES = [
     "game", "planification", "schedule", "team", "recruit", "sports_menu", "sports_complex",
-    "competition_inscriptions"]
+    "competition_inscriptions", "objectives", "sponsors"]
+
+# Explanations about the rooms, with the card to show
+EXPLANATIONS_ROOMS = {
+    "sports_complex_room": "conference_room",
+    "sports_complex_extension": "sports_complex"
+}
+# Minimum duration in seconds of an explanation, which must not be closed by a double touch
+EXPLANATION_DURATION = 0.6
 
 #################
 ### Functions ###
@@ -93,6 +102,13 @@ class GuideManager:
         self.guide_id: str | None = None
         self.GAME = None
         self.last_scrolled_widget: Widget | None = None
+        # Explanation closed by touching the screen anywhere, contrary to the other steps
+        self.is_explanation = False
+        self.explanation_start = 0
+        self.explained_messages = set()
+        self.message_id = ""
+        # Name of the activity to choose, empty if the user is free
+        self.activity_name = ""
 
     def start(self) -> None:
         Window.bind(on_touch_down=self.filter_touch)
@@ -108,18 +124,30 @@ class GuideManager:
         top_widget = Window.children[0] if Window.children else None
         if self.guide_id is not None and not getattr(top_widget, "_is_open", True):
             return True
+        if self.overlay.is_displayed and self.is_explanation:
+            if Clock.get_time() - self.explanation_start >= EXPLANATION_DURATION:
+                self.explained_messages.add(self.message_id)
+                self.update()
+            return True
         return self.overlay.is_displayed and not self.overlay.is_allowed(x=touch.x, y=touch.y)
 
     def update(self, *_) -> None:
+        was_explanation, self.is_explanation = self.is_explanation, False
+        previous_message_id = self.message_id
         widgets, message_id = self.get_step()
+        self.message_id = message_id
+        if self.is_explanation and not (was_explanation and message_id == previous_message_id):
+            self.explanation_start = Clock.get_time()
         holes = [box for box in map(get_box, widgets) if box is not None]
         if holes == []:
             self.overlay.hide()
             return
         character_id = GUIDE_CHARACTERS.get(self.guide_id, "hector")
         self.overlay.show(
-            holes=holes, message=TEXT.guides[message_id], character_id=character_id,
-            font_ratio=self.screen.font_ratio)
+            holes=holes, message=TEXT.guides[message_id].replace("@", self.activity_name),
+            character_id=character_id,
+            font_ratio=self.screen.font_ratio,
+            help_text=TEXT.general["touch_to_continue"] if self.is_explanation else "")
 
     ### State ###
 
@@ -129,19 +157,16 @@ class GuideManager:
         """
         GAME = SHARED_DATA.GAME
         previous_guide_id = self.guide_id if GAME is self.GAME else None
+        if GAME is not self.GAME:
+            self.explained_messages = set()
         self.GAME = GAME
-        self.guide_id = get_current_guide(
-            GAME=GAME, finished_guides=self.finished_guides) if GAME is not None else None
+        self.guide_id = get_current_guide(GAME=GAME) if GAME is not None else None
         if previous_guide_id in STATE_GUIDES and previous_guide_id != self.guide_id:
             self.finish_guide(guide_id=previous_guide_id)
 
-    @property
-    def finished_guides(self) -> list[str]:
-        return USER_DATA.tutorial.setdefault("guides", [])
-
     def finish_guide(self, guide_id: str) -> None:
-        if guide_id not in self.finished_guides:
-            self.finished_guides.append(guide_id)
+        if guide_id not in self.GAME.finished_guides:
+            self.GAME.finished_guides.append(guide_id)
             USER_DATA.save_changes()
         self.guide_id = None
 
@@ -163,7 +188,7 @@ class GuideManager:
             return [], ""
 
         if isinstance(top_widget, PressedDropDown):
-            return self.get_step_dropdown(top_widget)
+            return [], ""
         if isinstance(top_widget, OlympePlanificationPopup) and top_widget._is_open:
             return self.get_step_popup(top_widget)
         if top_widget is not manager:
@@ -174,6 +199,8 @@ class GuideManager:
             return [], ""
         if manager.current == "game":
             return self.get_step_game()
+        if self.guide_id == "sponsors":
+            return self.get_step_sponsors(screen_name=manager.current)
         if self.guide_id in PLANNING_GUIDES:
             return self.get_step_planning(screen_name=manager.current)
         if self.guide_id in MENU_GUIDES:
@@ -184,24 +211,90 @@ class GuideManager:
             return self.get_step_inscription()
         return [], ""
 
+    def get_step_sponsors(self, screen_name: str) -> tuple[list[Widget], str]:
+        """
+        Show the offers of the sponsors, from the screen where their room has been bought.
+        """
+        if screen_name == "sponsors":
+            for message_id, card in (
+                    ("sponsors_offer", next(iter(self.screen.offer_cards), None)),
+                    ("sponsors_number", self.screen.offers_card)):
+                if card is not None and self.must_explain(message_id):
+                    self.scroll_to(card)
+                    return [card], message_id
+            self.finish_guide(guide_id=self.guide_id)
+            return [], ""
+        if screen_name == "objectives":
+            return self.find_tab(tab="sponsors"), "sponsors_tab"
+        return self.find_menu(menu="objectives"), "sponsors_menu"
+
     def get_step_game(self) -> tuple[list[Widget], str]:
+        if self.guide_id == "sponsors":
+            return self.get_step_sponsors(screen_name="game")
         menu = MENU_GUIDES.get(self.guide_id, {}).get("menu")
         if menu is not None:
-            index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
-            return find_child(self.screen.navigation_bar, index=index), f"{self.guide_id}_menu"
+            return self.find_menu(menu=menu), f"{self.guide_id}_menu"
         return [self.screen.ids.main_button], f"{self.guide_id}_begin"
+
+    def find_menu(self, menu: str) -> list[Widget]:
+        index = list(get_navigation_menus(GAME=self.GAME)).index(menu)
+        return find_child(self.screen.navigation_bar, index=index)
+
+    def find_tab(self, tab: str) -> list[Widget]:
+        if self.screen.tabs is None:
+            return []
+        list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
+        return find_child(self.screen.tabs, index=list_tabs.index(tab)) \
+            if tab in list_tabs else []
+
+    def scroll_to(self, card: Widget) -> None:
+        """
+        Make a card visible, only once to let the user scroll.
+        """
+        ids = self.screen.ids
+        # A short list is already entirely visible
+        if card is not self.last_scrolled_widget and \
+                ids.scrollview_layout.height > ids.scrollview.height:
+            self.last_scrolled_widget = card
+            ids.scrollview.scroll_to(card, animate=False)
+
+    def find_room(self, card_id: str) -> list[Widget]:
+        """
+        Get the card of a room and make it visible. The cards are progressively created.
+        """
+        card = self.screen.room_cards.get(card_id)
+        if card is None:
+            return []
+        self.scroll_to(card)
+        return [card]
+
+    def must_explain(self, message_id: str) -> bool:
+        """
+        Check whether an explanation has to be displayed, until the user touches the screen.
+        """
+        self.is_explanation = message_id not in self.explained_messages
+        return self.is_explanation
 
     def get_step_menu(self, screen_name: str) -> tuple[list[Widget], str]:
         guide = MENU_GUIDES[self.guide_id]
         if self.guide_id == "templates" and screen_name == "planification":
             return [self.screen.ids.templates_button], "templates_button"
         if screen_name == guide.get("tab", guide.get("menu")):
+            if self.guide_id == "objectives":
+                if self.must_explain("objectives_missions"):
+                    # The first widget added is at the end
+                    return self.screen.ids.scrollview_layout.children[-1:], "objectives_missions"
+                if self.must_explain("objectives_rewards"):
+                    return self.find_menu(menu="objectives"), "objectives_rewards"
+            if self.guide_id == "sports_complex":
+                for message_id, card_id in EXPLANATIONS_ROOMS.items():
+                    if self.must_explain(message_id):
+                        return self.find_room(card_id=card_id), message_id
             self.finish_guide(guide_id=self.guide_id)
         elif screen_name == guide.get("menu") and self.screen.tabs is not None:
-            list_tabs = [option_id for option_id, _ in self.screen.tabs.options]
-            if guide["tab"] in list_tabs:
-                return find_child(
-                    self.screen.tabs, index=list_tabs.index(guide["tab"])), f"{self.guide_id}_tab"
+            tab = self.find_tab(tab=guide["tab"])
+            if tab != []:
+                return tab, f"{self.guide_id}_tab"
         return [], ""
 
     def get_step_planning(self, screen_name: str) -> tuple[list[Widget], str]:
@@ -209,9 +302,15 @@ class GuideManager:
         is_ready = is_planning_ready(guide_id=self.guide_id, athlete=athlete)
         ids = self.screen.ids
         if screen_name == "planification":
+            _, card = self.screen.folded_dict.get(athlete.id, (False, None))
+            # Show the planning already filled, or the money after the salary
+            if self.guide_id == "training" and card is not None and \
+                    self.must_explain("training_planning"):
+                return [card], "training_planning"
+            if self.guide_id == "job" and is_ready and self.must_explain("job_budget"):
+                return [ids.money_frame], "job_budget"
             if is_ready:
                 return [ids.validate_button], f"{self.guide_id}_end"
-            _, card = self.screen.folded_dict.get(athlete.id, (False, None))
             if card is None:
                 return [], ""
             # The button is hidden if the card is folded
@@ -230,31 +329,28 @@ class GuideManager:
         Choose the category of the activity, then the activity and its duration.
         """
         guide = PLANNING_GUIDES.get(self.guide_id)
-        if guide is None or guide["category"] not in popup.code_values_category:
+        if guide is None or guide["category"] not in popup.category_buttons:
             return [], ""
-        if popup.code_default_category != guide["category"]:
-            return [popup.ids.category_spinner], f"{self.guide_id}_category"
+        if popup.selected_category != guide["category"]:
+            return [popup.category_buttons[guide["category"]]], f"{self.guide_id}_category"
+        self.activity_name = self.get_activity_name(popup=popup)
+        selected_name = popup.get_group()["name"]
+        if self.activity_name not in ("", selected_name):
+            return [popup.activity_buttons[self.activity_name]], "skills_activity"
         if guide["position"] is None:
             return [popup.ids.confirm_all_button], f"{self.guide_id}_confirm"
         return [
-            popup.ids.activity_spinner, popup.ids.confirm_button
+            popup.activity_buttons[selected_name], popup.ids.confirm_button
         ], f"{self.guide_id}_confirm"
 
-    def get_step_dropdown(self, dropdown: PressedDropDown) -> tuple[list[Widget], str]:
-        guide = PLANNING_GUIDES.get(self.guide_id)
-        popup = next(
-            (widget for widget in Window.children
-             if isinstance(widget, OlympePlanificationPopup)), None)
-        if guide is None or guide["category"] is None or popup is None:
-            return [], ""
-        # The ids only contain weak references
-        category_spinner = popup.ids.category_spinner.__self__
-        if dropdown.attach_to is category_spinner:
-            name = TEXT.activity_categories[guide["category"]]["name"]
-            return [
-                option for option in dropdown.container.children if option.text == name
-            ], f"{self.guide_id}_category"
-        return [dropdown], f"{self.guide_id}_confirm"
+    def get_activity_name(self, popup: OlympePlanificationPopup) -> str:
+        """
+        Get the name of the exact activity to choose, empty if the user is free.
+        """
+        guided_activity = get_guided_activity(guide_id=self.guide_id, athlete=popup.athlete)
+        return next(
+            (group["name"] for group in popup.activity_groups
+             if guided_activity in [option[0] for option in group["options"]]), "")
 
     def get_step_inscription(self) -> tuple[list[Widget], str]:
         sport_id = self.GAME.first_sport

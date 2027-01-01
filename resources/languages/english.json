@@ -18,6 +18,7 @@
         "level": "Level",
         "short_level": "Lvl.",
         "fatigue_evolution": "Fatigue: @% -> €%",
+        "reputation_evolution": "Reputation: @ -> €",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
         "unlocked": "Unlocked",
@@ -57,6 +58,7 @@
             "Nov.",
             "Dec."
         ],
+        "trimester_progress": "Progress of the quarter",
         "touch_to_continue": "Touch the screen to continue"
     },
     "home": {
@@ -103,7 +105,7 @@
         "sponsors": "Sponsors",
         "team": "Team",
         "recruit": "Recruit",
-        "sports_complex": "Premises",
+        "sports_complex": "Facilities",
         "sports_menu": "Sports",
         "activities_menu": "Activities",
         "medals": "Medals",
@@ -146,7 +148,7 @@
     },
     "sports_complex": {
         "sports_category": "Category [CATEGORY] sports",
-        "title": "Premises",
+        "title": "Facilities",
         "sports_complex": "Sports complex",
         "expand": "Expand",
         "buy": "Buy",
@@ -158,6 +160,7 @@
         "less_fatigue": "Fatigue gained: -[VALUE]%",
         "more_experience": "Experience gained: +[VALUE]%",
         "official_sports": "Access to the official FIGHT sports",
+        "sponsor_contracts": "Contracts of the sponsors",
         "buy_title": "Purchase",
         "buy_text": "[ROOM]\n\nWould you like to spend $[PRICE]?",
         "expansion_description": "Each expansion lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy.",
@@ -181,8 +184,6 @@
         "progression": "Progress",
         "back": "Back to the planning",
         "change": "Change",
-        "category": "Category",
-        "activity": "Activity",
         "take_all_trimester": "This activity will last the whole quarter.",
         "effects_month": "Effects over 1 month",
         "effects_trimester": "Effects over the 3 months",
@@ -195,6 +196,8 @@
         "rest_lost": "The fatigue will drop to 0%: the rest of the recovery is lost.",
         "research": "Negotiation progress",
         "rivals": "Level of the rivals",
+        "start_new_sport": "Learn",
+        "transfer_sport": "Transfer",
         "three_times": "All 3 months",
         "save_template": "Save"
     },
@@ -207,7 +210,8 @@
             "level": "Level",
             "sport": "Sport",
             "fatigue": "Fatigue",
-            "salary": "Salary"
+            "salary": "Salary",
+            "reputation": "Reputation"
         },
         "fatigue": "Fatigue @%",
         "available_in": "Unavailable"
@@ -221,7 +225,7 @@
             "price": "Price",
             "cheap_salary": "Salary",
             "age": "Age",
-            "departure": "Departure"
+            "departure": "Time left"
         },
         "athlete": " athlete",
         "athletes": " athletes",
@@ -273,6 +277,10 @@
         "cancel_research_title": "Switch negotiations",
         "cancel_research_text": "Narcisse is already negotiating this sport: [SPORT] (progress: [PROGRESS]%).\n\nIf you choose @, all this progress will be lost. Do you really want to switch?",
         "progress": "Negotiation progress: [PROGRESS]%",
+        "time_left": "[TIME] quarters left",
+        "time_left_one": "Last quarter",
+        "time_left_help": "Quarters left, at most: [TIME]",
+        "time_needed": "Duration of the negotiation, in quarters: [TIME]",
         "negotiate": "Negotiate",
         "official_locked": "This official FIGHT sport will be available once the Hall of Champions has been built.",
         "requirements": "Required sports: [SPORTS]",
@@ -306,6 +314,7 @@
             "continental": "Continental",
             "world": "World"
         },
+        "reputation": "Reputation: +@ if victory, -€ off the podium",
         "chances": "Podium: [PODIUM]%  -  Victory: [VICTORY]%",
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",
@@ -727,35 +736,35 @@
         },
         "sports_training_1": {
             "name": "[SPORT] - Lvl. 1",
-            "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank A."
+            "description": "Start your sporting journey in [SPORT_LOWER] with basic training. Not much sweat involved, but a good start to discover the discipline!\n\nThis training will no longer have any effect from rank C."
         },
         "sports_training_2": {
             "name": "[SPORT] - Lvl. 2",
-            "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "A higher level of training for budding athletes. Warm up those muscles and get ready to improve, at the risk of a few aches!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "sports_training_3": {
             "name": "[SPORT] - Lvl. 3",
-            "description": "Turn up the intensity and feel the difference. This is where the results start to show, despite the sore muscles!\n\nThis training has no effect before rank D."
+            "description": "Turn up the intensity and feel the difference. This is where the results start to show, despite the sore muscles!\n\nThis training has no effect before rank D, and none from rank S."
         },
         "sports_training_4": {
             "name": "[SPORT] - Lvl. 4",
-            "description": "The pinnacle of training in [SPORT_LOWER]! Get ready to push your limits and take on the real challenge, for a large financial investment.\n\nThis training has no effect before rank C."
+            "description": "The pinnacle of training in [SPORT_LOWER]! Get ready to push your limits and take on the real challenge, for a large financial investment.\n\nThis training has no effect before rank B."
         },
         "stats_strength_1": {
             "name": "Strength - Lvl. 1",
-            "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank A."
+            "description": "Build up your basic muscle power. The first step towards stronger arms!\n\nThis training will no longer have any effect from rank C."
         },
         "stats_strength_2": {
             "name": "Strength - Lvl. 2",
-            "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "Off to the weight room! Increase your strength with more intense training. You'll start lifting heavier things effortlessly!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "stats_strength_3": {
             "name": "Strength - Lvl. 3",
-            "description": "Maximum strength incoming! Get ready to be the Hercules of your group.\n\nThis training has no effect before rank D."
+            "description": "Maximum strength incoming! Get ready to be the Hercules of your group.\n\nThis training has no effect before rank D, and none from rank S."
         },
         "stats_strength_4": {
             "name": "Strength - Lvl. 4",
-            "description": "Reach the peak of physical strength. You could lift a car if you wanted to!\n\nThis training has no effect before rank C."
+            "description": "Reach the peak of physical strength. You could lift a car if you wanted to!\n\nThis training has no effect before rank B."
         },
         "stats_strength_speed": {
             "name": "Strength & Speed",
@@ -771,19 +780,19 @@
         },
         "stats_speed_1": {
             "name": "Speed - Lvl. 1",
-            "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank A."
+            "description": "Develop your reflexes and basic speed. The beginning of your sprinting career!\n\nThis training will no longer have any effect from rank C."
         },
         "stats_speed_2": {
             "name": "Speed - Lvl. 2",
-            "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "Off to the cardio room! Speed up your performance with improved training. You'll be the first to cross the finish line!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "stats_speed_3": {
             "name": "Speed - Lvl. 3",
-            "description": "Speed takes on a new dimension. Get ready to break every record!\n\nThis training has no effect before rank D."
+            "description": "Speed takes on a new dimension. Get ready to break every record!\n\nThis training has no effect before rank D, and none from rank S."
         },
         "stats_speed_4": {
             "name": "Speed - Lvl. 4",
-            "description": "Maximum speed! You'll run faster than lightning. Be ready for top-level competitions!\n\nThis training has no effect before rank C."
+            "description": "Maximum speed! You'll run faster than lightning. Be ready for top-level competitions!\n\nThis training has no effect before rank B."
         },
         "stats_speed_strength": {
             "name": "Speed & Strength",
@@ -799,19 +808,19 @@
         },
         "stats_technique_1": {
             "name": "Technique - Lvl. 1",
-            "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank A."
+            "description": "Perfect your basic technical skills. The first step towards becoming an expert in your field!\n\nThis training will no longer have any effect from rank C."
         },
         "stats_technique_2": {
             "name": "Technique - Lvl. 2",
-            "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "Off to the fitness room! Improve your skills with more advanced techniques. Progress is within reach!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "stats_technique_3": {
             "name": "Technique - Lvl. 3",
-            "description": "Reach high levels of technical mastery. You'll be the Picasso of your sport!\n\nThis training has no effect before rank D."
+            "description": "Reach high levels of technical mastery. You'll be the Picasso of your sport!\n\nThis training has no effect before rank D, and none from rank S."
         },
         "stats_technique_4": {
             "name": "Technique - Lvl. 4",
-            "description": "Technical perfection is yours. You'll have complete and impressive mastery!\n\nThis training has no effect before rank C."
+            "description": "Technical perfection is yours. You'll have complete and impressive mastery!\n\nThis training has no effect before rank B."
         },
         "stats_technique_strength": {
             "name": "Technique & Strength",
@@ -827,19 +836,19 @@
         },
         "stats_precision_1": {
             "name": "Precision - Lvl. 1",
-            "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank A."
+            "description": "Refine your basic precision for more accurate shots and movements. The beginning of a perfect aim!\n\nThis training will no longer have any effect from rank C."
         },
         "stats_precision_2": {
             "name": "Precision - Lvl. 2",
-            "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "Off to the meditation room! Improve your precision with advanced techniques. You'll hit the target with growing ease!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "stats_precision_3": {
             "name": "Precision - Lvl. 3",
-            "description": "Hone your precision until you are close to perfection. Get ready to be the master of details!\n\nThis training has no effect before rank D."
+            "description": "Hone your precision until you are close to perfection. Get ready to be the master of details!\n\nThis training has no effect before rank D, and none from rank S."
         },
         "stats_precision_4": {
             "name": "Precision - Lvl. 4",
-            "description": "Reach the pinnacle of precision. Your movements and shots will be flawless!\n\nThis training has no effect before rank C."
+            "description": "Reach the pinnacle of precision. Your movements and shots will be flawless!\n\nThis training has no effect before rank B."
         },
         "stats_precision_strength": {
             "name": "Precision & Strength",
@@ -855,19 +864,19 @@
         },
         "stats_charm_1": {
             "name": "Charm - Lvl. 1",
-            "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank A."
+            "description": "Show off your basic charm. This is the start of winning people over and impressing them!\n\nThis training will no longer have any effect from rank C."
         },
         "stats_charm_2": {
             "name": "Charm - Lvl. 2",
-            "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank E, and none from rank S."
+            "description": "Off to the studio! Increase your charm with more confidence. You'll become the centre of attention!\n\nThis training has no effect before rank F, and none from rank A."
         },
         "stats_charm_3": {
             "name": "Charm - Lvl. 3",
-            "description": "Your voice, your gestures and your smiles: here are the new things to polish to increase your already innate charm!\n\nThis training has no effect before rank D."
+            "description": "Your voice, your gestures and your smiles: here are the new things to polish to increase your already innate charm!\n\nThis training has no effect before rank D, and none from rank S."
         },
         "stats_charm_4": {
             "name": "Charm - Lvl. 4",
-            "description": "It's time to learn the latest practices that will make you the most charming athlete around!\n\nThis training has no effect before rank C."
+            "description": "It's time to learn the latest practices that will make you the most charming athlete around!\n\nThis training has no effect before rank B."
         },
         "start_new_sport": {
             "name": "Learn [THE_SPORT]",
@@ -935,11 +944,11 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank F to rank S."
+            "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank H to rank S."
         },
         "skills": {
             "title": "Reading the skills",
-            "text": "Each sport and each skill has a rank, from F to S. A filled bar is worth one point: ten of them are needed to reach the next rank.\n\nA flame shows a talent: the athlete improves 1.5 times faster. With two flames, they improve twice as fast.\n\nAt the FIGHT, the performance depends 60% on the level in the sport, and 40% on the skills it requires. Train both!"
+            "text": "Each sport and each skill has a rank, from H to S. A filled bar is worth one point: ten of them are needed to reach the next rank.\n\nA flame shows a talent: the athlete improves 1.25 times faster. With two flames, they improve 1.5 times faster.\n\nAt the FIGHT, the performance depends 60% on the level in the sport, and 40% on the skills it requires. Train both!"
         },
         "templates": {
             "title": "Schedule templates",
@@ -979,7 +988,7 @@
         },
         "sports_complex": {
             "title": "Sports complex",
-            "text": "The Premises menu lets you buy rooms, which unlock new activities or help the whole team.\n\nExpanding the sports complex offers more places for your athletes and gives access to new rooms."
+            "text": "The Facilities menu lets you buy rooms, which unlock new activities or help the whole team.\n\nExpanding the sports complex offers more places for your athletes and gives access to new rooms."
         },
         "reputation": {
             "title": "Reputation",
@@ -991,7 +1000,7 @@
         },
         "competitions": {
             "title": "Competitions",
-            "text": "Enter an athlete in a national, continental or world competition to earn money and reputation. It will keep them busy for the whole quarter.\n\nThe competitions all take place in the third quarter, except in the year of the FIGHT. The athletes you do not enter follow their usual planning. Remember to rest the others just before!\n\nOnly one athlete per season can represent Elysia in each competition. Only the podium is rewarded.\n\nA competition is always less difficult than the FIGHT in the same sport. But the higher the level of the sport, the stronger the rivals.\n\nBefore the registration, you can see your athlete's chances and the name of their main rival.\n\nEach time you win a competition, your opponents will be a little stronger there the next time. If you stop winning it, their level gradually goes back down."
+            "text": "Every year, in the third quarter, register your athletes for competitions from their schedule to earn money and reputation. There are none in the year of the FIGHT.\n\nEach competition only accepts one of your athletes, who devotes the whole quarter to it. Only the podium is rewarded."
         },
         "illness": {
             "title": "Illnesses",
@@ -999,11 +1008,11 @@
         },
         "injury": {
             "title": "Injuries",
-            "text": "The risk of injury increases with intense training and fatigue. An injury keeps the athlete off the field. For each quarter of absence, they lose 3 points in all their sports and in all their skills, except charm.\n\nHolidays reduce this risk a little, and massages reduce it much more. This effect does not wear off over time, but the next trainings make the risk go up again. Cryotherapy mostly takes away the fatigue.\n\nPhysiotherapy shortens the absence, and so the loss of points."
+            "text": "The risk of injury increases with intense training and fatigue. Holidays reduce it a little, and massages much more.\n\nPhysiotherapy shortens the absence of an injured athlete."
         },
         "expansion": {
             "title": "Expansion",
-            "text": "Simon can now expand the sports complex from the Premises menu.\n\nEach expansion is expensive, but it lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy."
+            "text": "Simon can now expand the sports complex from the Facilities menu.\n\nEach expansion is expensive, but it lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy."
         },
         "fire": {
             "title": "Dismissing an athlete",
@@ -1097,6 +1106,10 @@
             "title": "Empty team",
             "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
         },
+        "waiting_character": {
+            "title": "Someone is waiting for you",
+            "text": "@ wants to see you. Go and talk to them before going to the next quarter."
+        },
         "choose_sport": {
             "title": "Choose a sport",
             "text": "Narcisse is waiting for your decision! Before going to the next quarter, choose in the Sports menu the one he has to get accepted at the FIGHT."
@@ -1116,10 +1129,7 @@
     "report": {
         "fight_rewards": "Medals won at the FIGHT: [NUMBER]. Rewards: $[MONEY]!",
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] reputation points.",
-        "competition_first": "[NAME] beat [FAVOURITE], the favourite, won the competition ([SPORT]) and brings back $[MONEY]!",
-        "competition_won": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and brings back $[MONEY]!",
-        "competitions_summary": "Competitions: [PODIUMS] podiums out of [NUMBER], and $[MONEY] won.\nOn the podium: [NAMES]",
-        "competition_lost": "[NAME] finished no. [POSITION] in the competition ([SPORT]) and comes home empty-handed.",
+        "competitions_money": "Your athletes have won a total of $[MONEY] in competitions!",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
         "first_sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]!",
@@ -1131,7 +1141,6 @@
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
-        "achievement": "Achievement unlocked: [ACHIEVEMENT]",
         "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY].",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
         "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
@@ -1141,6 +1150,9 @@
         "decline": "[NAME] is [AGE] years old: their physical potential is starting to drop. Think about preparing the next generation."
     },
     "achievements_menu": {
+        "notification": "Achievement unlocked",
+        "notification_several": "@ achievements unlocked",
+        "notification_help": "Discover them from the title screen",
         "title": "Achievements",
         "unlocked": "Unlocked",
         "percentage": "@%",
@@ -1208,7 +1220,7 @@
         },
         "from_zero": {
             "name": "From zero to hero",
-            "description": "Take an athlete from rank F to rank A in a sport."
+            "description": "Take an athlete from rank H to rank A in a sport."
         },
         "athlete_sports": {
             "name": "Swiss army knife",
@@ -1230,10 +1242,6 @@
             "name": "Sandwich man",
             "description": "Fulfil 5 sponsor contracts."
         },
-        "all_objectives": {
-            "name": "Model minister",
-            "description": "Complete all of Olympe's missions before a FIGHT."
-        },
         "no_money": {
             "name": "Hector's cardboard box",
             "description": "No longer have enough money to pay the salaries."
@@ -1241,6 +1249,26 @@
         "bad_potion": {
             "name": "Bad cocktail",
             "description": "Taste Diana's failed potion."
+        },
+        "cooking_contest": {
+            "name": "Hold the raisins",
+            "description": "Let Theresa win the gratin contest."
+        },
+        "sandcastle": {
+            "name": "Running water",
+            "description": "See Simon win the sandcastle contest."
+        },
+        "honour_bet": {
+            "name": "You missed a spot",
+            "description": "Make Midas clean some shoes."
+        },
+        "fake_athletes": {
+            "name": "The bowls club",
+            "description": "Fool Daphne with fake athletes."
+        },
+        "speech": {
+            "name": "It's not a joke",
+            "description": "Make Atlas's whole dinner laugh with an improvised speech."
         },
         "icarus": {
             "name": "Eternal intern",
@@ -1299,7 +1327,7 @@
             "description": "Finish the story with Olympe."
         },
         "ariane_ending": {
-            "name": "Integrity rewarded",
+            "name": "The man who watched vases dry",
             "description": "Finish the story with Ariane."
         },
         "difficult": {
@@ -1519,13 +1547,13 @@
         "effects": {
             "nothing": "no consequence",
             "money": "$@",
-            "fatigue": "@% fatigue for the team",
-            "reputation": "@ reputation for the team",
+            "fatigue": "@% fatigue for each athlete",
+            "reputation": "@ reputation for each athlete",
             "experience_bonus": "@% experience this quarter",
             "rivals_malus": "@% for the rivals at the FIGHT",
             "cheating": "dishonest action",
             "research": "@% for the sport in negotiation",
-            "talent": "a promising athlete joins the team",
+            "talent": "a prodigy with a double flame joins the team",
             "ill_athlete": "an athlete falls ill",
             "athlete_fatigue": "@% fatigue for the athlete",
             "athlete_reputation": "@ reputation for the athlete",
@@ -1615,6 +1643,8 @@
                 "Decline the invitation"
             ]
         },
+        "price": "Price: $@",
+        "price_too_high": "Price: $@ (not enough money)",
         "choose": "What do you decide?",
         "hector_sock": {
             "choices": [
@@ -1697,23 +1727,26 @@
     "guides": {
         "talk_begin": "Someone wants to talk to you! Touch this button to listen.",
         "training_begin": "A new quarter begins. Let's see how our athlete is going to spend her days.",
-        "training_end": "I have already filled in her schedule: three months of training. You only have to go to the next quarter.",
+        "training_planning": "I have already filled in her schedule: three months of training.",
+        "training_end": "You only have to go to the next quarter.",
         "skills_begin": "Time to vary the training! Go to the planning.",
         "schedule": "Open her schedule to change it.",
-        "skills_month": "Every other month will be enough. Change the activity of the second month.",
+        "skills_month": "Start by changing her first month.",
         "skills_category": "Choose the \"Skills training\" category.",
-        "skills_confirm": "Choose the skill to work on, then validate.",
+        "skills_activity": "Choose \"@\": it is the skill needed for her sport.",
+        "skills_confirm": "\"All 3 months\" gives the same activity to the whole quarter. Handy!",
         "schedule_validate": "Perfect. It is all written down, go back to the planning.",
         "skills_end": "Everything is ready. Go to the next quarter!",
         "job_begin": "The coffers are empty: we have to send her to work. Go to the planning.",
         "job_month": "Replace one activity with an odd job.",
         "job_category": "Choose the \"Jobs\" category.",
         "job_confirm": "It's free, and it pays! Validate this job.",
-        "job_end": "That will pay her salary. Go to the next quarter.",
+        "job_budget": "Here is the budget: today's money, then the money at the end of the quarter. With this odd job, we can pay her salary!",
+        "job_end": "The coffers are saved. Go to the next quarter.",
         "vacation_begin": "She is exhausted. Give her some time off in the planning.",
         "vacation_month": "Change her first month.",
         "vacation_category": "Choose the \"Rest\" category.",
-        "vacation_confirm": "\"All 3 months\" gives the same activity for the whole quarter. Handy!",
+        "vacation_confirm": "She needs three whole months. Touch \"All 3 months\".",
         "vacation_end": "Three months off. I'm almost jealous. Go to the next quarter.",
         "inscription_begin": "The FIGHT is starting! Go and register our athlete.",
         "inscription_athlete": "Register our athlete for her event.",
@@ -1722,8 +1755,17 @@
         "sport_choice": "Slide the tree in all directions, then touch \"Negotiate\" under the sport of your choice.",
         "recruit_menu": "The candidates are waiting in the Team menu.",
         "recruit_tab": "This is where you can recruit them.",
+        "objectives_menu": "My missions are waiting for you in this new menu!",
+        "objectives_missions": "Here they are! You can follow their progress here, and see what they will bring you.",
+        "objectives_rewards": "A red dot will appear here as soon as a mission is completed. Then come back and touch \"Complete the goals\" to receive your reward!",
+        "sponsors_menu": "The sponsors were only waiting for this room, Phil. Their offers are in the Goals menu.",
+        "sponsors_tab": "Olympe on one side, millions on the other. Open the Sponsors tab.",
+        "sponsors_offer": "An advance right away, then a bonus if the goal is reached in time. Otherwise, you will have to pay back more than the advance. Read the small print!",
+        "sponsors_number": "You can sign two contracts at a time, no more. Choose with taste.",
         "templates_begin": "Board's hangin' in the planning. Come and see.",
         "templates_button": "It's all there. One schedule, and done, for the whole team.",
-        "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!"
+        "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
+        "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
+        "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."
     }
 }

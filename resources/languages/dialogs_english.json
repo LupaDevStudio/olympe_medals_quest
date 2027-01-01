@@ -477,15 +477,35 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "neutral",
+            "text": "But first, the results of her three months of training. Look.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "See the golden bars? That's her progress. Every time she fills ten of them, she moves up a rank: from H to G, then F... and at the very end, S, the rank of champions. S is a long way off.",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "[NAME_ATHLETE] thinks you can't improve by always repeating the same thing, even in [THE_NEW_SPORT]. I wanted your expert opinion.",
+            "text": "[NAME_ATHLETE] thinks you eventually stop improving if you always repeat the same thing, even in [THE_NEW_SPORT]. I wanted your expert opinion.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Hmm, she may be right. She also needs to work on [SKILL_NEW_SPORT], it's essential for this sport. Train her hard on that so she can catch up, then alternate between the two kinds of training. Are you following me?",
+            "text": "Hmm, she may be right. She also needs to work on [SKILL_NEW_SPORT], it's essential for this sport. Train her hard on that for three months so she can catch up, then alternate between the two kinds of training. Are you following me?",
             "background": "sports_complex"
         },
         {
@@ -577,9 +597,22 @@
             "background": "sports_complex"
         },
         {
+            "character": "hector",
+            "expression": "happy",
+            "text": "And it shows, Madam President! Look at all these golden bars: that's her progress in three months!",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
+            "mode": "card",
+            "card_type": "progress",
+            "background": "sports_complex",
+            "requires_progress": true
+        },
+        {
             "character": "olympe",
             "expression": "happy",
-            "text": "Oh, don't bother with all those technical details, I'm sure you're doing an extraordinary job! After all, you were chosen with the utmost care!",
+            "text": "Oh, spare me all those technical details! Phil, I'm sure you're doing an extraordinary job! After all, you were chosen with the utmost care!",
             "background": "sports_complex"
         },
         {
@@ -1442,6 +1475,63 @@
             "background": "sports_complex"
         }
     ],
+    "olympe_missions": [
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Phil! Come in, sit down! I thought about your team all night long, and I wrote everything down in this notebook!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Olympe... This notebook is two hundred pages long.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "I wrote in small letters! So here are three missions to accomplish before the next FIGHT. For each mission you complete, I'll give you a reward. And if you complete all three, I'll add a handsome bonus!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "Three missions... And the rest of the notebook?",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "The verses of our anthem! I'm on the forty-second!",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Madam President... What about me? Don't I have a mission?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Of course you do, Hector! The most important of all: you're the one who'll listen to the verses.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "... All of them?",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Three missions, money at stake, and not a single verse. I've never been so motivated.)",
+            "background": "office"
+        }
+    ],
     "simon_planning_board": [
         {
             "character": "phil_coach",
@@ -1518,7 +1608,11 @@
             "text": "Hello...",
             "background": "sports_complex",
             "music": "ariane",
-            "enters": true
+            "enters": true,
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1537,7 +1631,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "I was, yes. Ariane, pleased to meet you. I resigned.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -1549,7 +1647,11 @@
             "character": "ariane",
             "expression": "happy",
             "text": "I loved your performance at the FIGHT last year. So I asked to join the team of Elysia News.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "mystery": [
+                false,
+                true
+            ]
         },
         {
             "character": "phil_coach",
@@ -2279,7 +2381,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil. Hold on to that form.",
+            "text": "Phil. Take that form back.",
             "background": "fight_desk",
             "enters": true
         },
@@ -2517,7 +2619,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "It's true that we're short of space. Yesterday, two athletes were doing push-ups in the cupboard. Could you build an extension?",
+            "text": "It's true that we're short of space. Yesterday, two athletes were doing pull-ups in the cupboard. Could you build an extension?",
             "background": "sports_complex"
         },
         {

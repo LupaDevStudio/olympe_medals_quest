@@ -70,9 +70,11 @@ from tools.graphics import (
     COLORS,
     FONTS_SIZES
 )
+from tools.guides import is_tutorial_replaced
 from tools.navigation import (
     get_character_name,
     get_tasks,
+    get_waiting_character,
     must_choose_sport
 )
 from tools.olympe import (
@@ -227,8 +229,12 @@ class GameScreen(OlympeScreen):
         Open one after the other the effects of the last decision, the results of the
         competitions, the report of the last trimester and the new tutorials.
 
+        A report with only one event is in the same popup as the tutorial explaining this event.
         The report waits for the dialogs which would lose their surprise.
         """
+        self.GAME.pending_tutorials = [
+            tutorial_id for tutorial_id in self.GAME.pending_tutorials
+            if not is_tutorial_replaced(GAME=self.GAME, tutorial_id=tutorial_id)]
         is_report_delayed = any(
             get_events_dict(dialog_code=dialog_id).get("before_report", False)
             for dialog_id in self.GAME.notifications_list)
@@ -243,11 +249,17 @@ class GameScreen(OlympeScreen):
             self.open_competition_animation()
             return
         if self.GAME.trimester_report != [] and not is_report_delayed:
+            title = TEXT.popup["report"]["title"]
             text = get_report_text(GAME=self.GAME)
             play_report_effect(report=self.GAME.trimester_report)
+            list_codes = [event["code"] for event in self.GAME.trimester_report]
+            if list_codes == self.GAME.pending_tutorials[:1]:
+                tutorial = TEXT.tutorial[self.GAME.pending_tutorials.pop(0)]
+                title = tutorial["title"]
+                text += "\n\n" + tutorial["text"]
             self.GAME.trimester_report = []
             self.create_message_popup(
-                title=TEXT.popup["report"]["title"],
+                title=title,
                 text=text,
                 confirm_function=self.display_pending_popups)
         elif self.GAME.pending_tutorials != []:
@@ -338,7 +350,7 @@ class GameScreen(OlympeScreen):
         )
 
     def get_dialog_character(self) -> str:
-        return self.GAME.notifications_list[0].split("_")[0]
+        return get_waiting_character(GAME=self.GAME)
 
     def update_background(self) -> None:
         # Olympe's office at the beginning of the story
