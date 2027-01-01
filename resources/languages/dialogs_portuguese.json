@@ -355,7 +355,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "Simão está muito falante hoje. Venham comigo, vou mostrar tudo a vocês!",
+            "text": "Venham comigo, vou mostrar tudo a vocês!",
             "background": "office"
         },
         {
@@ -422,9 +422,9 @@
             "shake": "weak"
         },
         {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "(Ela disse mesmo \"decentemente\"? Mas onde foi que eu me meti?)",
+            "character": "olympe",
+            "expression": "thinking",
+            "text": "Aliás, agora preciso arranjar uma nova secretária...",
             "background": "sports_complex"
         }
     ],
@@ -444,19 +444,13 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Sinceramente? Nada, porque não sou treinador esportivo. Sou oleiro. Sei planejar uma queima, centralizar um bloco de argila e colar uma alça quebrada.",
+            "text": "Sinceramente? Nada, porque não sou treinador esportivo. Sou oleiro. Só sei planejar uma queima, centralizar um bloco de argila e colar uma alça quebrada.",
             "background": "sports_complex"
         },
         {
             "character": "hector",
             "expression": "neutral",
             "text": "Ah, é, eu tinha esquecido. Enfim. Os atletas precisam progredir no esporte em que são melhores: no caso de [NAME_ATHLETE], [THE_NEW_SPORT]. Ponha nossa recruta para treinar por três meses, vai fazer bem a ela. E evite colocá-la no forno.",
-            "background": "sports_complex"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "sad",
-            "text": "(E ele é mesmo ministro do Esporte? Ah, Diana... tomara que Olympe cumpra a promessa...)",
             "background": "sports_complex"
         }
     ],
@@ -483,9 +477,15 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Está vendo as barras douradas? São os progressos dela. Cada vez que ela enche dez, passa para a classe superior: de H para G, depois F... e lá no fim, S, a classe das campeãs. É longe, a S.",
+            "text": "Está vendo as barras douradas? São os progressos dela. Cada vez que ela enche dez, passa para a classe superior: de H para G, depois F... e lá no fim, S, a classe das campeãs.",
             "background": "sports_complex",
             "requires_progress": true
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "É longe, a S...",
+            "background": "sports_complex"
         },
         {
             "character": "phil_coach",
@@ -502,7 +502,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Está claríssimo, obrigado. (E obrigado pelo entusiasmo neste projeto em que o senhor me alistou à força... Ainda bem que ele paga seus estudos, Diana...)",
+            "text": "Não custa tentar.",
             "background": "sports_complex"
         }
     ],
@@ -545,7 +545,7 @@
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Sem dinheiro, sem atleta, sem equipe! Olympe vai nos matar... Depois vai me demitir... Vou acabar no fundo do poço, e meu primo virá me olhar lá de cima...",
+            "text": "Sem dinheiro, sem atleta, sem equipe! Olympe vai nos matar... Depois vai me demitir... Vou acabar num buraco, e meu primo virá me olhar lá de cima...",
             "background": "sports_complex"
         },
         {
@@ -609,7 +609,7 @@
         {
             "character": "phil_coach",
             "expression": "disinterested",
-            "text": "(Com o maior cuidado, claro... Eu era a primeira pessoa sentada no corredor.)",
+            "text": "(Com o maior cuidado, claro... Eu era a primeira pessoa no corredor.)",
             "background": "sports_complex"
         },
         {
@@ -621,7 +621,7 @@
         {
             "character": "olympe",
             "expression": "sad",
-            "text": "Como assim? Algo que ameaça nosso programa?",
+            "text": "Como assim? Algo que ameaça nosso maravilhoso programa?",
             "background": "sports_complex",
             "shake": "weak_no_sound"
         },
@@ -667,7 +667,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Está bem. Obrigado, Olympe. (Espera... ela vai trabalhar, nos dar o salário dela, e nós vamos devolver um pedaço? Isso é legal?)",
+            "text": "Está bem. Obrigado, Olympe. (Espera... ela vai trabalhar, nos dar o salário dela, e nós vamos devolver uma parte? Isso é legal?)",
             "background": "sports_complex"
         },
         {
@@ -817,7 +817,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "E Heitor se ofereceu para remar de pé!",
+            "text": "E Heitor se ofereceu para ficar de pé!",
             "background": "boat"
         },
         {
@@ -935,13 +935,13 @@
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "Sim! Algumas centenas! E muitas cabras!",
+            "text": "Sim! Algumas centenas! E cabras também!",
             "background": "fight_desk"
         },
         {
             "character": "clerk",
             "expression": "neutral",
-            "text": "Senhor, este é o mapa oficial do mundo. No lugar que o senhor me mostra, há uma mancha de café.",
+            "text": "Senhor, este é o meu mapa. No lugar que o senhor me mostra, há uma mancha de café.",
             "background": "fight_desk"
         },
         {
@@ -965,13 +965,13 @@
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "Hã... (Nós temos um hino?)",
+            "text": "Hã... (Dá mesmo para chamar aquele desastre musical de hino?)",
             "background": "fight_desk"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Claro que temos um hino! Compus hoje de manhã no barco! Tem nove estrofes!",
+            "text": "Claro que temos um hino! Ele já tem nove estrofes! E com certeza logo terá mais!",
             "background": "fight_desk",
             "shake": "weak",
             "enters": true
@@ -979,7 +979,19 @@
         {
             "character": "clerk",
             "expression": "neutral",
-            "text": "Marquei \"sim\". Por piedade, não cante. Modalidade?",
+            "text": "Marquei \"sim\". Artigo 89-F: o canto amador de um hino no salão de inscrições levará à exclusão imediata da nação.",
+            "background": "fight_desk"
+        },
+        {
+            "character": "olympe",
+            "expression": "sad",
+            "text": "O senhor está perdendo uma estreia mundial, sabia?!",
+            "background": "fight_desk"
+        },
+        {
+            "character": "clerk",
+            "expression": "neutral",
+            "text": "Modalidade?",
             "background": "fight_desk"
         },
         {
@@ -997,19 +1009,19 @@
         {
             "character": "clerk",
             "expression": "neutral",
-            "text": "Recapitulando. Uma atleta, um treinador e uma presidente que compõe. É só isso?",
+            "text": "Recapitulando. Uma atleta, um treinador e uma presidente que canta. É só isso?",
             "background": "fight_desk"
         },
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "E meu ministro do Esporte! Ele está ali, atrás da planta.",
+            "text": "E meu ministro do Esporte! Ele está escondido ali, atrás da planta.",
             "background": "fight_desk"
         },
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Não estou me escondendo. Estou esperando acabar.",
+            "text": "Não estou me escondendo. Só estou esperando acabar.",
             "background": "fight_desk"
         },
         {
@@ -1022,7 +1034,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Nós existimos! É oficial, nós existimos!)",
+            "text": "(Acho que é a primeira vez que consigo resolver uma papelada.)",
             "background": "fight_desk"
         }
     ],
@@ -1092,7 +1104,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Demitir vocês?! Que ideia esquisita! Vocês ficam, meus dois queridinhos! Desfaça essa caixa, Heitor, e vamos voltar a Elysia para festejar esta vitória!",
+            "text": "Demitir vocês?! Que ideia esquisita! Vocês ficam, meus dois queridinhos! Depois você desfaz essa caixa, Heitor! Vamos voltar a Elysia para festejar esta vitória!",
             "background": "fight_podium"
         }
     ],
@@ -1296,13 +1308,31 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Apresento a você Narciso, o melhor advogado de Elysia! E Narciso, este é Phil, o melhor dos melhores treinadores esportivos.",
+            "text": "Apresento a você Narciso, o melhor advogado de Elysia! E o primeiro de todos! Ele decidiu se juntar a nós depois do nosso desempenho...",
             "background": "office"
         },
         {
-            "character": "phil_coach",
+            "character": "narcisse",
             "expression": "neutral",
-            "text": "(Sou eu, ou para ela todo mundo é o melhor?)",
+            "text": "O resto é confidencial, senhora presidente.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "surprised",
+            "text": "Quando foi que eu aceitei uma coisa dessas?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Meu contrato de trabalho com a sua assinatura está na sua mesa.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "neutral",
+            "text": "Bom, continuando. Narciso, este é Phil, o melhor dos melhores treinadores esportivos.",
             "background": "office"
         },
         {
@@ -1371,7 +1401,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Phil, senhora presidente, sentem-se. O que vou anunciar merece silêncio.",
+            "text": "Phil, senhora presidente, sentem-se. O que vou anunciar merece toda a sua atenção.",
             "background": "office"
         },
         {
@@ -1451,7 +1481,7 @@
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Obrigado por comentar. Já passou.",
+            "text": "Obrigado por notar. Já passou.",
             "background": "sports_complex"
         },
         {
@@ -1526,7 +1556,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Três missões, dinheiro em jogo e nem uma estrofe sequer. Nunca estive tão motivado.)",
+            "text": "(Três missões, dinheiro em jogo e nem uma estrofe para aguentar. Nunca estive tão motivado.)",
             "background": "office"
         }
     ],
@@ -1534,7 +1564,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Oito atletas, oito agendas, a cada três meses. Recito todas dormindo. E mal, aliás.)",
+            "text": "(Oito atletas, oito agendas, a cada três meses. Estou começando a contar todas para pegar no sono.)",
             "background": "job_room"
         },
         {
@@ -1562,7 +1592,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "No capacho. Três vezes cada um. Com o esquerdo o senhor fez quatro.",
+            "text": "No capacho. Três vezes cada um. Com o esquerdo o senhor só fez duas.",
             "background": "job_room",
             "mystery": [
                 true,
@@ -1578,7 +1608,7 @@
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "Desculpe. Tenho oito atletas para ocupar, e perco todas as minhas noites com isso.",
+            "text": "Desculpe. Tenho oito atletas para treinar, e perco todas as minhas noites com isso.",
             "background": "job_room"
         },
         {
@@ -1595,7 +1625,7 @@
         },
         {
             "character": "clio",
-            "expression": "sad",
+            "expression": "disinterested",
             "text": "Sente-se. Não, nessa cadeira não, ela está alinhada.",
             "background": "job_room"
         },
@@ -1608,7 +1638,7 @@
         },
         {
             "character": "clio",
-            "expression": "disinterested",
+            "expression": "sad",
             "text": "Ela está dois milímetros torta, Simão.",
             "background": "job_room"
         },
@@ -1633,7 +1663,7 @@
         {
             "character": "clio",
             "expression": "proud",
-            "text": "Confie-os a mim. O trabalho mais bem pago, a cama antes do esgotamento, o médico antes da febre. Tudo será arquivado, conferido e conferido de novo.",
+            "text": "Confie-os a mim. Vão trabalhar com todo o seu potencial. Sem nunca esquecer as férias, é claro. Tudo será arquivado, conferido e conferido de novo.",
             "background": "job_room"
         },
         {
@@ -1645,7 +1675,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "O senhor pega emprestado. O senhor me devolve. No mesmo estado.",
+            "text": "O senhor pega emprestado. O senhor me devolve. No mesmo estado. Vou cuidar disso.",
             "background": "job_room"
         },
         {
@@ -1664,7 +1694,7 @@
         {
             "character": "hector",
             "expression": "embarrassed",
-            "text": "Hã... presidir? Um pouco? De manhã?",
+            "text": "Hã... administrar? Um pouco? De manhã?",
             "background": "job_room"
         },
         {
@@ -1734,7 +1764,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Um atleta, um esporte. O treino certo, o descanso certo, o tratamento certo. Devolvo quando não houver mais nada a corrigir.",
+            "text": "A cada atleta, o seu esporte. O treino certo, o descanso certo, o tratamento certo. Devolvo quando não houver mais nada a corrigir.",
             "background": "training_center"
         },
         {
@@ -2253,7 +2283,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Obrigado, que espontâneo. Uma pergunta, por simples curiosidade: quem os pratica?",
+            "text": "Obrigado, gosto de elogios espontâneos. Uma pergunta, por simples curiosidade: quem os pratica?",
             "background": "office"
         },
         {
@@ -2265,7 +2295,7 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Quais? E em quais esportes? Jantei três anos com o comitê para conseguir alguns deles, Phil. Três anos de suflê de aipo.",
+            "text": "Quais? E em quais esportes?",
             "background": "office"
         },
         {
@@ -2276,8 +2306,20 @@
         },
         {
             "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Jantei três anos com o comitê para conseguir alguns deles, Phil. Três anos de suflê de aipo. É preciso um retorno do investimento!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Ainda bem que eles não fazem suflê de alho!)",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
             "expression": "proud",
-            "text": "Era o que eu temia. Por isso mandei fazer um quadro de distribuição: todos os nossos esportes, com o nosso melhor atleta em cada um. E, em vermelho, aqueles de que ninguém cuida.",
+            "text": "Então é mesmo o que eu temia. Mandei fazer um quadro de distribuição: todos os nossos esportes, com o nosso melhor atleta em cada um. E, em vermelho, aqueles de que ninguém cuida.",
             "background": "office"
         },
         {
@@ -2296,7 +2338,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Vou pendurá-lo ao lado da lista da equipe. Basta tocar em um esporte para achar os atletas dele, ou candidatos para contratar.",
+            "text": "Vou pendurá-lo ao lado da lista da equipe. Basta localizar um esporte para achar os atletas dele, ou candidatos para contratar.",
             "background": "office"
         },
         {
@@ -7417,7 +7459,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Misturas? (O que será que inventaram agora... E, principalmente, quem bebeu o quê?)",
+            "text": "Misturas? (Estamos falando de esportes ou de coquetéis? O que será que inventaram agora...)",
             "background": "office"
         },
         {
