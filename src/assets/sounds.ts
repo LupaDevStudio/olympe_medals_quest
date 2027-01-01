@@ -48,6 +48,7 @@ export const DIALOG_SOUNDS: Record<string, number> = {
   'phone_ringing': require('../../resources/sounds/phone_ringing.mp3'),
   'power_off': require('../../resources/sounds/power_off.wav'),
   'power_on': require('../../resources/sounds/power_on.wav'),
+  'running': require('../../resources/sounds/running.wav'),
   'sea': require('../../resources/sounds/sea.wav'),
   'ship_horn': require('../../resources/sounds/ship_horn.wav'),
   'snores': require('../../resources/sounds/snores.wav'),

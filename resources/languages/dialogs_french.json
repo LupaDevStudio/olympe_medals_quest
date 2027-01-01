@@ -8118,7 +8118,8 @@
             "text": "ICARE !",
             "background": "corridor_office",
             "shake": "medium",
-            "enters": true
+            "enters": true,
+            "sound": "running"
         },
         {
             "character": "icarus",

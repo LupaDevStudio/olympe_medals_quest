@@ -40,6 +40,9 @@ SAMPLE_RATE = 32000
 # Loudness in LUFS of the events, of the sounds heard behind the voices, and of the continuous ones
 EVENT, AMBIENCE, BACKGROUND = -17, -21, -28
 
+# Lowest frequency in hertz of the recordings where the wind or the steps make the microphone rumble
+HIGH_PASS = {514: 110}
+
 # Name in the game: (loudness, duration of the final fade, parts)
 # Part: (number of the recording, start, end, time in the result, speed, volume)
 SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float, float]]]] = {
@@ -68,6 +71,9 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
         (1553, 0.05, 0.8, 0.5, 1.15, 0.9), (21, 3, 6, 0.1, 1, 0.5)]),
     "power_off": (EVENT, 0.2, [(1092, 0.27, 0.9, 0, 1, 1)]),
     "power_on": (EVENT, 0.2, [(1092, 2.4, 3, 0, 1, 1)]),
+    # Somebody who is coming closer
+    "running": (EVENT, 0.1, [
+        (514, 5.64 + 0.36 * step, 6 + 0.36 * step, 0.36 * step, 1, 0.12 * 1.42**step) for step in range(7)]),
     "sea": (BACKGROUND, 4, [(267, 20, 45, 0, 1, 1)]),
     "ship_horn": (EVENT, 0.4, [(3507, 0, 4.4, 0, 1, 1)]),
     "snores": (AMBIENCE, 0.3, [
@@ -117,6 +123,7 @@ def read_part(folder: Path, number: int, start: float, end: float, speed: float)
     # Remove the frequencies which are too high for the new sample rate
     new_length = int(len(signal) * SAMPLE_RATE / rate / speed)
     spectrum = np.fft.rfft(signal)[:new_length // 2 + 1]
+    spectrum[:int(HIGH_PASS.get(number, 0) * len(signal) / rate)] = 0
     return np.fft.irfft(spectrum, new_length) * new_length / len(signal)
 
 
