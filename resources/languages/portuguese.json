@@ -1362,6 +1362,10 @@
             "name": "Não é piada",
             "description": "Fazer todo o jantar de Atlas rir com um discurso improvisado."
         },
+        "seagulls": {
+            "name": "Duzentas e doze gaivotas",
+            "description": "Dar férias de verdade à Clio, fechando a agência."
+        },
         "icarus": {
             "name": "Estagiário vitalício",
             "description": "Encontrar Ícaro em seus seis empregos."

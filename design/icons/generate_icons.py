@@ -36,6 +36,8 @@ EXPORT_SIZE = 256
 
 RED = (226, 48, 56, 255)
 
+SEAGULL = "M4 38 C18 12 40 14 50 40 C60 14 82 12 96 38 C80 28 64 36 50 64 C36 36 20 28 4 38Z"
+
 # Opacities of the layers
 MAIN = 1
 SECOND = 0.45
@@ -511,6 +513,13 @@ ICONS: dict[str, list[tuple]] = {
         (MAIN, box(35, 6, 30, 52, 15)),
         (CUT, line("M44 24 H56 M44 38 H56", 5)),
         (SECOND, line("M21 44 C21 80 79 80 79 44 M50 72 V90 M32 92 H68", 8)),
+    ],
+    # One of them does not fly straight
+    "achievements/seagulls": [
+        (MAIN, '<g transform="translate(1 0) scale(0.62)">' + fill(SEAGULL, 4) + "</g>"),
+        (MAIN, '<g transform="translate(58 30) rotate(28) scale(0.46)">' + fill(SEAGULL, 5) + "</g>"),
+        (SECOND, line("M8 84 C15 76 22 76 29 84 C36 92 43 92 50 84 C57 76 64 76 71 84 "
+                      "C78 92 85 92 92 84", 9))
     ],
     "achievements/olympe_ending": [
         (MAIN, box(6, 12, 88, 60, 18) + fill("M24 66 H50 L26 92Z", 3)),

@@ -1362,6 +1362,10 @@
             "name": "Ce n'est pas une blague",
             "description": "Faire rire tout le dîner d'Atlas avec un discours improvisé."
         },
+        "seagulls": {
+            "name": "Deux cent douze mouettes",
+            "description": "Offrir de vraies vacances à Clio, en fermant l'agence."
+        },
         "icarus": {
             "name": "Stagiaire à vie",
             "description": "Croiser Icare dans ses six métiers."

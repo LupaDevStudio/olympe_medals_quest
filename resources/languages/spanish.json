@@ -1362,6 +1362,10 @@
             "name": "No es ningún chiste",
             "description": "Hacer reír a toda la cena de Atlas con un discurso improvisado."
         },
+        "seagulls": {
+            "name": "Doscientas doce gaviotas",
+            "description": "Darle a Clío unas vacaciones de verdad, cerrando la agencia."
+        },
         "icarus": {
             "name": "Becario eterno",
             "description": "Cruzarte con Ícaro en sus seis trabajos."

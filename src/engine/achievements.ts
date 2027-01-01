@@ -12,6 +12,7 @@ export const DIALOGS_DILEMMAS: Record<string, string> = {
   honour_bet: 'dilemma_midas_bet_2',
   fake_athletes: 'dilemma_daphne_training_2',
   speech: 'dilemma_atlas_invitation_2',
+  seagulls: 'dilemma_clio_holidays_3',
 };
 /** Each one with a different job. */
 const DIALOGS_ICARUS = [

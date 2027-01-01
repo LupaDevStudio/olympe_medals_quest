@@ -170,6 +170,7 @@ export const ICONS: Record<string, ImageSourcePropType> = {
   'achievements/rank_s': require('../../resources/images/icons/achievements/rank_s.png'),
   'achievements/retired_champion': require('../../resources/images/icons/achievements/retired_champion.png'),
   'achievements/sandcastle': require('../../resources/images/icons/achievements/sandcastle.png'),
+  'achievements/seagulls': require('../../resources/images/icons/achievements/seagulls.png'),
   'achievements/speech': require('../../resources/images/icons/achievements/speech.png'),
   'achievements/sports_all': require('../../resources/images/icons/achievements/sports_all.png'),
   'achievements/team_20': require('../../resources/images/icons/achievements/team_20.png'),

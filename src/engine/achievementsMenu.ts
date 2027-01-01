@@ -53,6 +53,7 @@ export const ACHIEVEMENTS_ICONS: Record<AchievementCategory, Record<string, stri
     honour_bet: 'achievements/honour_bet',
     fake_athletes: 'achievements/fake_athletes',
     speech: 'achievements/speech',
+    seagulls: 'achievements/seagulls',
     icarus: 'categories/job',
     secrets: 'categories/secrets',
     olympe_ending: 'achievements/olympe_ending',
