@@ -2020,19 +2020,5 @@
         "candidates": "@ (Kandidat|Kandidaten)",
         "athletes": "@ (Athlet|Athleten)",
         "nobody_text": "Niemand übt diese Sportart im Team aus, und auch keiner der Kandidaten.\n\nEiner deiner Athleten kann sie über seinen Zeitplan lernen, in der Kategorie „Sonstiges“."
-    },
-    "places": {
-        "office": "Büro von Olympe",
-        "corridor_office": "Flur des Präsidialamts",
-        "sports_complex": "Sportkomplex",
-        "medals": "Medaillenpavillon",
-        "boat": "An Bord der Majestätischen",
-        "fight_harbour": "Ankunft beim FIGHT",
-        "ferry": "An Bord der Noch Majestätischeren",
-        "massage_room": "Massageraum",
-        "canteen": "Kantine",
-        "conference_room": "Presseraum",
-        "roundabout": "Kreisverkehr von Elysia",
-        "gala_dinner": "Galadinner des Komitees"
     }
 }

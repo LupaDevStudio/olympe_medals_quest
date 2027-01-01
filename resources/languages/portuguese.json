@@ -2020,19 +2020,5 @@
         "candidates": "@ candidato(s)",
         "athletes": "@ atleta(s)",
         "nobody_text": "Ninguém pratica este esporte na equipe, nem entre os candidatos.\n\nUm dos seus atletas pode aprendê-lo pela agenda dele, na categoria \"Outros\"."
-    },
-    "places": {
-        "office": "Escritório da Olympe",
-        "corridor_office": "Corredor da presidência",
-        "sports_complex": "Complexo esportivo",
-        "medals": "Pavilhão das medalhas",
-        "boat": "A bordo do Majestoso",
-        "fight_harbour": "Chegada ao FIGHT",
-        "ferry": "A bordo do Mais Majestoso",
-        "massage_room": "Sala de massagem",
-        "canteen": "Cantina",
-        "conference_room": "Sala de imprensa",
-        "roundabout": "Rotatória de Elysia",
-        "gala_dinner": "Jantar do comitê"
     }
 }

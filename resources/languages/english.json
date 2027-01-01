@@ -2020,19 +2020,5 @@
         "candidates": "@ candidate(s)",
         "athletes": "@ athlete(s)",
         "nobody_text": "Nobody practises this sport in the team, nor among the candidates for recruitment.\n\nOne of your athletes can learn it from their schedule, in the Others category."
-    },
-    "places": {
-        "office": "Olympe's office",
-        "corridor_office": "Presidential corridor",
-        "sports_complex": "Sports complex",
-        "medals": "Medals Pavilion",
-        "boat": "Aboard The Majestic",
-        "fight_harbour": "Arrival at the FIGHT",
-        "ferry": "Aboard The Even More Majestic",
-        "massage_room": "Massage room",
-        "canteen": "Canteen",
-        "conference_room": "Press room",
-        "roundabout": "Elysia's roundabout",
-        "gala_dinner": "Committee dinner"
     }
 }
