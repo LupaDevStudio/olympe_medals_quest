@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Te remplacer ? Jamais ! Ne bouge surtout pas, Simon va construire autour de toi !",
+            "text": "Te remplacer ? Jamais ! Ne bouge surtout pas, Simon construit déjà autour de toi !",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Alors je l'ai tamponnée ! « ACCEPTÉE » ! Avec un tout petit peu de retard. Que vas-tu en faire ?",
+            "text": "Alors je la tamponne ! « ACCEPTÉE » ! Avec un tout petit peu de retard. Que vas-tu en faire ?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, le chat de Thérèse, a refusé de goûter la soupe. Puis il a essayé de l'enterrer.)",
+            "text": "(Gatho, le chat de Thérèse, refuse de goûter la soupe. Et maintenant, il essaie de l'enterrer.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Et voilà, c'est fini ! Tout neuf, ton toit. Tu peux danser d'ssus, si ça t'chante.",
+            "text": "Encore un clou... Et voilà, c'est fini ! Tout neuf, ton toit. Tu peux danser d'ssus, si ça t'chante.",
             "background": "sports_complex",
             "sound": "hammer"
         },

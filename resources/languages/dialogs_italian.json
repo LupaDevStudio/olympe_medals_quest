@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Sostituirti? Mai! Non muoverti assolutamente, Simone costruirà intorno a te!",
+            "text": "Sostituirti? Mai! Non muoverti assolutamente, Simone sta già costruendo intorno a te!",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Allora l'ho timbrata! «ACCETTATA»! Con un pochino di ritardo. Cosa ne farai?",
+            "text": "Allora la timbro! «ACCETTATA»! Con un pochino di ritardo. Cosa ne farai?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, il gatto di Teresa, si è rifiutato di assaggiare la zuppa. Poi ha provato a seppellirla.)",
+            "text": "(Gatho, il gatto di Teresa, si rifiuta di assaggiare la zuppa. E adesso prova a seppellirla.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Ecco, finito! Nuovo di zecca, il tuo tetto. Puoi ballarci sopra, se ti va.",
+            "text": "Ancora un chiodo... Ecco, finito! Nuovo di zecca, il tuo tetto. Puoi ballarci sopra, se ti va.",
             "background": "sports_complex",
             "sound": "hammer"
         },

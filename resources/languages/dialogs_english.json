@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Replace you? Never! Don't move an inch, Simon will build around you!",
+            "text": "Replace you? Never! Don't move an inch, Simon is already building around you!",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "So I stamped it! \"ACCEPTED\"! Just a tiny bit late. What are you going to do with it?",
+            "text": "So I'm stamping it! \"ACCEPTED\"! Just a tiny bit late. What are you going to do with it?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, Theresa's cat, refused to taste the soup. Then he tried to bury it.)",
+            "text": "(Gatho, Theresa's cat, is refusing to taste the soup. And now he's trying to bury it.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "There you go, all done! Good as new, your roof. You can dance on it, if you feel like it.",
+            "text": "One last nail... There you go, all done! Good as new, your roof. You can dance on it, if you feel like it.",
             "background": "sports_complex",
             "sound": "hammer"
         },

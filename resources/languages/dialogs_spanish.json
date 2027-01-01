@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "¿Sustituirte? ¡Jamás! ¡Sobre todo no te muevas, Simón va a construir a tu alrededor!",
+            "text": "¿Sustituirte? ¡Jamás! ¡Sobre todo no te muevas, Simón ya está construyendo a tu alrededor!",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "¡Así que la he sellado! ¡«ACEPTADA»! Con un pelín de retraso. ¿Qué vas a hacer con ella?",
+            "text": "¡Así que la sello! ¡«ACEPTADA»! Con un pelín de retraso. ¿Qué vas a hacer con ella?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, el gato de Teresa, se ha negado a probar la sopa. Luego ha intentado enterrarla.)",
+            "text": "(Gatho, el gato de Teresa, se niega a probar la sopa. Y ahora intenta enterrarla.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "¡Hala, terminao! Nuevecito, tu tejao. Pues bailar encima, si te da la gana.",
+            "text": "Un clavo más... ¡Hala, terminao! Nuevecito, tu tejao. Pues bailar encima, si te da la gana.",
             "background": "sports_complex",
             "sound": "hammer"
         },

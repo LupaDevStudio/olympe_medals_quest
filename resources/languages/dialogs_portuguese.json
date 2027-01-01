@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Substituir você? Nunca! Não se mexa, Simão vai construir em volta de você!",
+            "text": "Substituir você? Nunca! Não se mexa, Simão já está construindo em volta de você!",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Então eu o carimbei! \"ACEITO\"! Com um tiquinho de atraso. O que vai fazer com ele?",
+            "text": "Então eu o carimbo! \"ACEITO\"! Com um tiquinho de atraso. O que vai fazer com ele?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, o gato de Teresa, se recusou a provar a sopa. Depois tentou enterrá-la.)",
+            "text": "(Gatho, o gato de Teresa, se recusa a provar a sopa. E agora está tentando enterrá-la.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "Pronto, acabei! Novinho, seu telhado. Pode até dançar em cima, se quiser.",
+            "text": "Só mais um prego... Pronto, acabei! Novinho, seu telhado. Pode até dançar em cima, se quiser.",
             "background": "sports_complex",
             "sound": "hammer"
         },

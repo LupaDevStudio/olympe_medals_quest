@@ -7886,7 +7886,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Dich ersetzen? Niemals! Rühr dich nicht vom Fleck, Simon baut um dich herum!",
+            "text": "Dich ersetzen? Niemals! Rühr dich nicht vom Fleck, Simon baut schon um dich herum!",
             "background": "medals",
             "sound": "hammer"
         },
@@ -8021,7 +8021,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Also habe ich ihn abgestempelt! „BEWILLIGT“! Mit einer klitzekleinen Verspätung. Was machst du damit?",
+            "text": "Also stemple ich ihn ab! „BEWILLIGT“! Mit einer klitzekleinen Verspätung. Was machst du damit?",
             "background": "medals",
             "sound": "stamp"
         },
@@ -8256,7 +8256,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(Gatho, Theresas Kater, wollte die Suppe nicht probieren. Dann hat er versucht, sie zu vergraben.)",
+            "text": "(Gatho, Theresas Kater, will die Suppe nicht probieren. Und jetzt versucht er, sie zu vergraben.)",
             "background": "canteen",
             "sound": "angry_cat"
         }
@@ -9656,7 +9656,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "So, fertig! Nagelneu, dein Dach. Kannst drauf tanzen, wenn du magst.",
+            "text": "Noch ein Nagel ... So, fertig! Nagelneu, dein Dach. Kannst drauf tanzen, wenn du magst.",
             "background": "sports_complex",
             "sound": "hammer"
         },
