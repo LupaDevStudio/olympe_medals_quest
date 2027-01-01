@@ -8,7 +8,6 @@
             ],
             "text": "Signore e signori, onorevoli ospiti, atleti eccezionali e appassionati fan del mondo intero!",
             "background": "president_speech",
-            "shake": "flash",
             "sound": "journalists_camera",
             "music": "fight_ceremony"
         },
@@ -21,7 +20,6 @@
             "character": "atlas",
             "text": "Senza dimenticare tutti i nostri straordinari sponsor: Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck e Poopsy! Grazie a loro!",
             "background": "president_speech",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -371,7 +369,6 @@
             "expression": "happy",
             "text": "Ed ecco la vostra nuova casa!",
             "background": "sports_complex",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -7289,7 +7286,6 @@
             "expression": "surprised",
             "text": "... A ELYSIA!",
             "background": "fight_podium",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -7860,8 +7856,7 @@
             "expression": "delighted",
             "text": "Un mese di lavori, e la nuova ala è finalmente aperta! Quattrocento visitatori! E sa davanti a cosa si fermano più a lungo, Phil?",
             "background": "medals",
-            "sound": "journalists_camera",
-            "shake": "flash"
+            "sound": "journalists_camera"
         },
         {
             "character": "hector",
@@ -7914,7 +7909,6 @@
             "expression": "delighted",
             "text": "Nemmeno uno! La medaglia d'oro in tutti gli sport del FIGHT! Nessun paese c'era mai riuscito! Atlante ha controllato due volte. Ha perfino ritrovato gli occhiali!",
             "background": "medals",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {

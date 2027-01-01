@@ -18,6 +18,7 @@ import { USER_DATA } from '../../engine/userData';
 import { TEXT } from '../../i18n/text';
 import { openAthlete, openPopup } from '../../popups';
 import { COLORS, RATIOS, useLayout } from '../../theme';
+import { CAMERA_SOUND, CameraFlashes } from './CameraFlashes';
 import { DialogPanel } from './DialogPanel';
 import { DilemmaPopup } from './DilemmaPopup';
 import { getDialogFrames } from './frames';
@@ -166,6 +167,8 @@ export function DialogScreen({
             name={frame.background === 'sports_complex'
               ? getComplexBackground(game) : frame.background}
           />
+          {/* They stop with their sound, when the next line begins */}
+          {frame.sound === CAMERA_SOUND && <CameraFlashes key={index} />}
           {frame.mode === undefined && (
             <DialogPanel
               frame={frame} letters={letters} isFinished={isFinished}

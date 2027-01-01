@@ -8,7 +8,6 @@
             ],
             "text": "Senhoras e senhores, ilustres convidados, atletas excepcionais e fãs apaixonados do mundo inteiro!",
             "background": "president_speech",
-            "shake": "flash",
             "sound": "journalists_camera",
             "music": "fight_ceremony"
         },
@@ -21,7 +20,6 @@
             "character": "atlas",
             "text": "Sem esquecer todos os nossos extraordinários patrocinadores: Choco-Cola, Toy-Yoda, Samsquash, Fosa, Alphamega, Hairbnb, Intelephant, Alligagator, McDuck e Poopsy! Obrigado a todos!",
             "background": "president_speech",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -371,7 +369,6 @@
             "expression": "happy",
             "text": "E aqui está o novo lar de vocês!",
             "background": "sports_complex",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -7289,7 +7286,6 @@
             "expression": "surprised",
             "text": "... PARA ELYSIA!",
             "background": "fight_podium",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
@@ -7860,8 +7856,7 @@
             "expression": "delighted",
             "text": "Um mês de obras, e a nova ala finalmente está aberta! Quatrocentos visitantes! E sabe na frente de quê eles param por mais tempo, Phil?",
             "background": "medals",
-            "sound": "journalists_camera",
-            "shake": "flash"
+            "sound": "journalists_camera"
         },
         {
             "character": "hector",
@@ -7914,7 +7909,6 @@
             "expression": "delighted",
             "text": "Nenhum! Medalha de ouro em todos os esportes do FIGHT! Nenhum país jamais tinha conseguido isso! Atlas conferiu duas vezes. Ele até achou os óculos!",
             "background": "medals",
-            "shake": "flash",
             "sound": "journalists_camera"
         },
         {
