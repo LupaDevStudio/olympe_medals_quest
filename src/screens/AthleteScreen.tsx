@@ -189,13 +189,6 @@ export function AthleteScreen({ athlete }: ScreensParams['athlete']) {
                         onPin: (sportId: string) => togglePinnedSport(game, athlete, sportId),
                       } : {}}
                     />
-                    {game.team.includes(athlete) && (
-                      <Label
-                        size={FONT_SIZES.small} color={COLORS.grayText}
-                        style={{ marginTop: 6 * unit }}>
-                        {texts.pin_help.replace('@', String(MAX_PINNED_SPORTS))}
-                      </Label>
-                    )}
                   </View>
                 )}
               </Card>

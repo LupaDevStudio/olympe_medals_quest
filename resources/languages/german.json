@@ -273,7 +273,6 @@
         "health": "Gesundheit: @",
         "trait": "Charakterzug",
         "plan": "Zeitplan",
-        "pin_help": "Tippe auf eine Sportart, um sie ans Porträt zu heften oder zu entfernen (höchstens @).",
         "pin_full_title": "Porträt voll",
         "pin_full": "Das Porträt zeigt schon @ Sportarten. Entferne eine, bevor du eine andere anheftest."
     },

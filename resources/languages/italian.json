@@ -273,7 +273,6 @@
         "health": "Salute: @",
         "trait": "Tratto del carattere",
         "plan": "Programma",
-        "pin_help": "Tocca uno sport per fissarlo sul ritratto, o per toglierlo (@ al massimo).",
         "pin_full_title": "Ritratto al completo",
         "pin_full": "Il ritratto mostra già @ sport. Togline uno prima di fissarne un altro."
     },

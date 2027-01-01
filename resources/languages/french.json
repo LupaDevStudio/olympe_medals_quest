@@ -273,7 +273,6 @@
         "health": "Santé : @",
         "trait": "Trait de caractère",
         "plan": "Emploi du temps",
-        "pin_help": "Touchez un sport pour l'épingler sur le portrait, ou pour l'enlever (@ au maximum).",
         "pin_full_title": "Portrait complet",
         "pin_full": "Le portrait affiche déjà @ sports. Enlevez-en un avant d'en épingler un autre."
     },

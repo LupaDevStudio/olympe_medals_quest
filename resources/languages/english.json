@@ -273,7 +273,6 @@
         "health": "Health: @",
         "trait": "Personality trait",
         "plan": "Schedule",
-        "pin_help": "Touch a sport to pin it to the portrait, or to remove it (@ at most).",
         "pin_full_title": "Portrait full",
         "pin_full": "The portrait already shows @ sports. Remove one before pinning another."
     },

@@ -273,7 +273,6 @@
         "health": "Saúde: @",
         "trait": "Traço de personalidade",
         "plan": "Agenda",
-        "pin_help": "Toque em um esporte para fixá-lo no retrato, ou para tirá-lo (no máximo @).",
         "pin_full_title": "Retrato completo",
         "pin_full": "O retrato já mostra @ esportes. Tire um antes de fixar outro."
     },
