@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Io, Mida, in ginocchio davanti a tutti, a lucidarle le scarpe!",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "C'è ancora una macchiolina, Mida. Lì. Sul tallone.",
+            "text": "Una scommessa è una scommessa. E resta una macchiolina. Lì. Sul tallone.",
             "background": "sports_complex"
         },
         {

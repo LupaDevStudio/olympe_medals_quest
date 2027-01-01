@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Moi, Midas, à genoux devant tout le monde, à cirer vos chaussures !",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Il reste une petite tache, Midas. Là. Sur le talon.",
+            "text": "Un pari est un pari. Et il reste une petite tache. Là. Sur le talon.",
             "background": "sports_complex"
         },
         {

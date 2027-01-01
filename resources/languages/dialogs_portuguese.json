@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Eu, Midas, de joelhos na frente de todo mundo, engraxando os seus sapatos!",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Faltou uma manchinha, Midas. Ali. No calcanhar.",
+            "text": "Aposta é aposta. E ainda tem uma manchinha. Ali. No calcanhar.",
             "background": "sports_complex"
         },
         {

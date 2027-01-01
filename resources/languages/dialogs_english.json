@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Me, Midas, on my knees in front of everyone, polishing your shoes!",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "You missed a spot, Midas. There. On the heel.",
+            "text": "A bet is a bet. And there's still a little stain. There. On the heel.",
             "background": "sports_complex"
         },
         {

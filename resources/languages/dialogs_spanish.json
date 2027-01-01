@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "¡Yo, Midas, de rodillas delante de todos, limpiándole los zapatos!",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Se ha dejado una mancha, Midas. Ahí. En el talón.",
+            "text": "Una apuesta es una apuesta. Y queda una manchita. Ahí. En el talón.",
             "background": "sports_complex"
         },
         {

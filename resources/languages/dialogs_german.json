@@ -11077,9 +11077,15 @@
     ],
     "dilemma_midas_bet_2": [
         {
+            "character": "midas",
+            "expression": "surprised",
+            "text": "Ich, Midas, auf den Knien vor allen Leuten, und putze Ihre Schuhe!",
+            "background": "sports_complex"
+        },
+        {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Da ist noch ein Fleck, Midas. Da. An der Ferse.",
+            "text": "Wette ist Wette. Und da ist noch ein kleiner Fleck. Da. An der Ferse.",
             "background": "sports_complex"
         },
         {
