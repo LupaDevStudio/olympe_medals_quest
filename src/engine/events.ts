@@ -155,6 +155,13 @@ export function chooseNotificationData(game: Game, eventId: string): void {
   }
 }
 
+/** Get the dialog played just after another one, which also happens alone if it is possible later. */
+export function getContinuation(game: Game, dialogId: string): string | undefined {
+  const id = EVENTS.story[dialogId]?.continued_by;
+  return id !== undefined && !game.seenDialogs.includes(id) &&
+    checkConditions(game, EVENTS.story[id].conditions ?? {}) ? id : undefined;
+}
+
 /** Get the dialogs of the story which can take place now, in the order of the file. */
 function getStoryEvents(game: Game): string[] {
   const events: string[] = [];
@@ -169,7 +176,7 @@ function getStoryEvents(game: Game): string[] {
       events.push(id);
     }
   }
-  return events;
+  return events.filter(id => !events.some(other => getContinuation(game, other) === id));
 }
 
 function chooseRandomEvent(game: Game): string | undefined {
@@ -346,6 +353,7 @@ export const KNOWN_EFFECTS = Object.keys(EFFECTS);
  * The introduction is also followed by the first trimester.
  */
 export function applyDialog(game: Game, dialogId: string): void {
+  const continuation = getContinuation(game, dialogId);
   USER_DATA.markDialogsAsSeen([dialogId]);
   addOnce(game.seenDialogs, [dialogId]);
   game.dialogsDates[dialogId] = game.date;
@@ -357,6 +365,9 @@ export function applyDialog(game: Game, dialogId: string): void {
   beginSponsors(game);
   removeFrom(game.notificationsList, dialogId);
   updateAchievements(game);
+  if (continuation !== undefined) {
+    applyDialog(game, continuation);
+  }
 }
 
 /** Get the tutorials that the user has already discovered, to not reveal the rest of the story. */

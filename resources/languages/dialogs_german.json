@@ -2444,7 +2444,7 @@
         },
         {
             "character": "ariane",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "Wir finden, man sollte einen Presseraum bauen, um unsere Athleten zu interviewen und die Redaktion zu vergrößern. Wir sind nur zu zweit, wenn man die Kaffeemaschine mitzählt.",
             "background": "sports_complex"
         },
@@ -7984,18 +7984,6 @@
             "shake": "medium"
         },
         {
-            "character": "hector",
-            "expression": "proud",
-            "text": "Oh, ich freue mich schon auf das nächste Familienessen. Ich setze mich genau gegenüber von meinem Vetter und lege die Medaille zwischen uns. Neben das Salz.",
-            "background": "fight_podium"
-        },
-        {
-            "character": "ariane",
-            "expression": "happy",
-            "text": "Und ich freue mich auf all die Interviews mit unserem Champion! Für morgen sind schon zwölf geplant. Nein, fünfzehn! Ein bisschen schlafen sollte man auch noch.",
-            "background": "fight_podium"
-        },
-        {
             "character": "diana",
             "expression": "happy",
             "text": "Phil, du hast es geschafft! Du bist wirklich der Beste der Besten!",
@@ -8008,17 +7996,109 @@
             "background": "fight_podium"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Das Podest steht ein Grad schief. Aber heute ist mir das völlig egal!",
+            "background": "fight_podium",
+            "requires_character": "clio"
+        },
+        {
             "character": "simon",
             "expression": "happy",
             "text": "Dann muss der Medaillenpavillon größer werden. Ich nehm mal Maß.",
             "background": "fight_podium"
         },
         {
-            "character": "clio",
-            "expression": "happy",
-            "text": "Das Podest steht ein Grad schief. Aber heute ist mir das völlig egal!",
+            "character": "hector",
+            "expression": "sad",
+            "text": "Und ich gehe ... die Stühle wegräumen. Einer muss es ja machen.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "angry",
+            "text": "Hektor! Komm sofort zurück!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Was habe ich jetzt wieder angestellt?",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Ich hatte den besten der besten Sporttrainer verlangt, und du hast ihn mir in zehn Minuten gebracht! Hektor, du bist der beste der besten Sportminister!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "... Ich?!",
             "background": "fight_podium",
-            "requires_character": "clio"
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Ich war der Erste im Flur. Das muss ich jetzt nicht erwähnen.)",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "So etwas Nettes hat mir noch nie jemand gesagt. Normalerweise bittet man mich, den Raum zu verlassen.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "Das haben wir auf Film, Hektor! Perfekt für den Anfang der Reportage, gleich vor den Interviews mit unserem Champion. Für morgen sind schon zwölf geplant. Nein, fünfzehn!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Davon brauche ich eine Kopie! Ich freue mich schon auf das nächste Familienessen. Ich setze mich genau gegenüber von meinem Vetter und lege die Medaille zwischen uns. Neben das Salz.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "clerk",
+            "expression": "neutral",
+            "text": "Übergabe der Goldmedaille, nächster Schritt: die Hymne der Siegernation.",
+            "background": "fight_podium",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "MEINE Hymne?! Hier?! Vor der ganzen Welt?!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "clerk",
+            "expression": "neutral",
+            "text": "Artikel 89-F gilt nur in der Anmeldehalle. Ich habe ihn dreimal nachgelesen. Da ist nichts zu machen.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "atlas",
+            "expression": "embarrassed",
+            "text": "Meine Damen und Herren, bitte erheben Sie sich für die Hymne von Elysia ... Neun Strophen?! Bitte setzen Sie sich wieder.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "„O Elysia, du auf den Wellen ...“",
+            "background": "fight_podium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(Wir haben alle mitgesungen. Falsch, aber bis zum Schluss. Bei der siebten Strophe habe ich sogar gesehen, wie Narziss die Lippen bewegte.)",
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
@@ -8065,6 +8145,24 @@
             "character": "diana",
             "expression": "happy",
             "text": "An einen Herrn, der ein Schwimmbad daraus gemacht hat!",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "midas",
+            "expression": "disinterested",
+            "text": "Und der da drüben, der die Medaille der Suppenschüssel vorstellt?",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Das ist Hektor. Der beste der besten Sportminister.",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "daphne",
+            "expression": "surprised",
+            "text": "... Er hat es auf sein Namensschild geschrieben. Mit Kugelschreiber.",
             "background": "fight_banquet"
         },
         {

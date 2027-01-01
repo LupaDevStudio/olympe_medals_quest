@@ -2444,7 +2444,7 @@
         },
         {
             "character": "ariane",
-            "expression": "neutral",
+            "expression": "thinking",
             "text": "We think we should build a press room, to interview our athletes and expand the newsroom. There are only two of us, counting the coffee machine.",
             "background": "sports_complex"
         },
@@ -7984,18 +7984,6 @@
             "shake": "medium"
         },
         {
-            "character": "hector",
-            "expression": "proud",
-            "text": "Oh, I can't wait for the next family dinner. I'm going to sit right across from my cousin, and I'll put the medal between us. Next to the salt.",
-            "background": "fight_podium"
-        },
-        {
-            "character": "ariane",
-            "expression": "happy",
-            "text": "And I can't wait to follow all the interviews of our athlete! I already have twelve lined up for tomorrow. No, fifteen! We'll have to think about sleeping too, a little.",
-            "background": "fight_podium"
-        },
-        {
             "character": "diana",
             "expression": "happy",
             "text": "Phil, you did it! You really are the best of the best!",
@@ -8008,17 +7996,109 @@
             "background": "fight_podium"
         },
         {
+            "character": "clio",
+            "expression": "happy",
+            "text": "The podium leans by one degree. But today, I don't mind at all!",
+            "background": "fight_podium",
+            "requires_character": "clio"
+        },
+        {
             "character": "simon",
             "expression": "happy",
             "text": "Gotta make the Medals Pavilion bigger. I'll go take the measurements.",
             "background": "fight_podium"
         },
         {
-            "character": "clio",
-            "expression": "happy",
-            "text": "The podium leans by one degree. But today, I don't mind at all!",
+            "character": "hector",
+            "expression": "sad",
+            "text": "And I'll go... put the chairs away. Somebody has to do it.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "angry",
+            "text": "Hector! Come back here right now!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "What have I done now?",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "I asked you for the best of the best of sports coaches, and you brought him to me in ten minutes! Hector, you are the best of the best of Ministers of Sports!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "surprised",
+            "text": "... Me?!",
             "background": "fight_podium",
-            "requires_character": "clio"
+            "shake": "weak"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(I was the first person in the corridor. Now is not the time to mention it.)",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Nobody has ever said anything so kind to me. Usually people ask me to leave the room.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "ariane",
+            "expression": "happy",
+            "text": "It's on film, Hector! It'll be perfect to open the report, just before our athlete's interviews. I already have twelve lined up for tomorrow. No, fifteen!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "I need a copy! I can't wait for the next family dinner. I'm going to sit right across from my cousin, and I'll put the medal between us. Next to the salt.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "clerk",
+            "expression": "neutral",
+            "text": "Presentation of the gold, next step: the anthem of the winning nation.",
+            "background": "fight_podium",
+            "enters": true
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "MY anthem?! Here?! In front of the whole world?!",
+            "background": "fight_podium"
+        },
+        {
+            "character": "clerk",
+            "expression": "neutral",
+            "text": "Article 89-F only applies in the registration hall. I've read it again three times. There's nothing to be done.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "atlas",
+            "expression": "embarrassed",
+            "text": "Ladies and gentlemen, please rise for the anthem of Elysia... Nine verses?! Please sit back down.",
+            "background": "fight_podium"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "\"O Elysia, thou who floatest...\"",
+            "background": "fight_podium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(We all sang it. Out of tune, but to the very end. At the seventh verse, I even saw Narcisse move his lips.)",
+            "background": "fight_podium"
         },
         {
             "character": "olympe",
@@ -8065,6 +8145,24 @@
             "character": "diana",
             "expression": "happy",
             "text": "To a gentleman who turned it into a swimming pool!",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "midas",
+            "expression": "disinterested",
+            "text": "And him, over there, introducing the medal to the soup tureen?",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "That's Hector. The best of the best of Ministers of Sports.",
+            "background": "fight_banquet"
+        },
+        {
+            "character": "daphne",
+            "expression": "surprised",
+            "text": "... He wrote it on his badge. In pen.",
             "background": "fight_banquet"
         },
         {

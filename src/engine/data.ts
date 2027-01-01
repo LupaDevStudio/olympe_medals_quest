@@ -104,6 +104,8 @@ export type GameEvent = {
   trimester?: number;
   order?: number;
   immediate?: boolean;
+  /** Dialog played just after this one, without any interruption, if its conditions are met. */
+  continued_by?: string;
   /** Whether the report of the trimester waits for this dialog. */
   before_report?: boolean;
   only_once?: boolean;

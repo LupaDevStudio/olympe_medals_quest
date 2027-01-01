@@ -86,7 +86,8 @@ export function DialogScreen({
   const [index, setIndex] = useState(0);
   // The team can change at the end of the dialog
   const frames = useMemo(
-    () => getDialogFrames(game, dialog.id, athleteName), [game, dialog.id, athleteName]);
+    () => getDialogFrames(game, dialog.id, athleteName, isPreview),
+    [game, dialog.id, athleteName, isPreview]);
   const frame = frames[Math.min(index, frames.length - 1)];
   const text = frame.text ?? '';
   const { letters, isFinished, displayAll } = useTalkingText(frame);

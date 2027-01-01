@@ -241,3 +241,45 @@ test('the failed potion only makes about half of the healthy athletes ill', () =
   expect(ill / total).toBeGreaterThan(0.3);
   expect(ill / total).toBeLessThan(0.7);
 });
+
+describe('the gold medal in an official sport', () => {
+  const GOLD = 'olympe_medal_3_gold';
+  const CAKE = 'midas_defeat';
+
+  const createGoldGame = (isHotelSeen: boolean) => {
+    const sportId = SPORTS_IDS.find(id => SPORTS[id].category === 3)!;
+    const game = createGame({
+      year: 16, trimester: 4,
+      unlocked_characters: ['simon', 'narcisse', 'ariane', 'diana', 'theresa', 'midas'],
+      seen_dialogs: Object.keys(EVENTS.story).filter(
+        id => ![GOLD, CAKE].includes(id) && (isHotelSeen || id !== 'midas_hotel')),
+      medals: [{ type_medal: 'gold', edition: 4, sport_id: sportId, athlete_id: '' }],
+    });
+    game.sportsComplex.buyRoom('canteen');
+    updateNotifications(game);
+    return game;
+  };
+  const isCakeServed = (game: Game) =>
+    getDialogFrames(game, GOLD, '').some(({ character }) => character === 'midas');
+
+  test('the banquet directly follows the podium', () => {
+    const game = createGoldGame(true);
+    expect(game.notificationsList).toContain(GOLD);
+    expect(game.notificationsList).not.toContain(CAKE);
+    expect(isCakeServed(game)).toBe(true);
+    applyDialog(game, GOLD);
+    expect(game.seenDialogs).toContain(CAKE);
+    updateNotifications(game);
+    expect(game.notificationsList).not.toContain(CAKE);
+  });
+
+  test('the banquet waits for the scene of the hotel', () => {
+    const game = createGoldGame(false);
+    expect(isCakeServed(game)).toBe(false);
+    applyDialog(game, GOLD);
+    expect(game.seenDialogs).not.toContain(CAKE);
+    game.seenDialogs.push('midas_hotel');
+    updateNotifications(game);
+    expect(game.notificationsList).toContain(CAKE);
+  });
+});

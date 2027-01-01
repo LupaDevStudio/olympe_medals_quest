@@ -95,7 +95,7 @@ Une première médaille dans un sport de niveau 2 change tout : même le cousin 
 
 **La boutique de poterie** : juste après cette première médaille, Phil vend sa boutique inondée à un acheteur qui veut en faire une piscine. Il ne la gardait plus qu'« au cas où ». Olympe est ravie qu'il prenne enfin son rôle au sérieux, et son tout premier vase, celui qui penche, rejoint le pavillon des médailles.
 
-Une médaille d'argent ou de bronze y fait déjà pleurer Hector, qui accuse une poussière dans l'œil quand Diane le remarque. Puis vient **l'or** : la plus petite nation du FIGHT bat les plus grandes du monde. Ariane en oublie son objectivité, et Olympe invite toute l'île au banquet. Midas et Daphnée viennent féliciter l'équipe à contrecœur et repartent avec une part de gâteau.
+Une médaille d'argent ou de bronze y fait déjà pleurer Hector, qui accuse une poussière dans l'œil quand Diane le remarque. Puis vient **l'or** : la plus petite nation du FIGHT bat les plus grandes du monde. Ariane en oublie son objectivité. Olympe rattrape Hector, parti ranger les chaises, et le nomme « meilleur des meilleurs des ministres des Sports », le seul titre qu'il n'avait jamais reçu. Argus relit trois fois l'article 89-F sans trouver comment l'éviter : les neuf couplets de l'hymne résonnent dans tout le stade. Puis toute l'île est invitée au banquet, où la même scène se poursuit : Midas et Daphnée viennent féliciter l'équipe à contrecœur et repartent avec une part de gâteau.
 
 ## Les deux fins
 

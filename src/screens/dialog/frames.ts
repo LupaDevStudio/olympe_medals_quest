@@ -1,7 +1,8 @@
 /** Preparation of the content of the dialogs. */
 import talkingSpeed from '../../../resources/talking_speed.json';
 import { CHARACTERS } from '../../assets/images';
-import { SPORTS } from '../../engine/data';
+import { EVENTS, SPORTS } from '../../engine/data';
+import { getContinuation } from '../../engine/events';
 import type { Game } from '../../engine/game';
 import { DialogFrame, TEXT } from '../../i18n/text';
 
@@ -51,11 +52,17 @@ function getReplacements(game: Game, athleteName: string): Record<string, string
   return replacements;
 }
 
-export function getDialogFrames(game: Game, dialogId: string, athleteName: string): DialogFrame[] {
+/** Get the content of a dialog and of its continuation, which is always shown in the previews. */
+export function getDialogFrames(
+  game: Game, dialogId: string, athleteName: string, isPreview = false,
+): DialogFrame[] {
   const replacements = getReplacements(game, athleteName);
   // Some frames comment the progress of the first athlete
   const hasProgress = Object.keys(game.getFirstAthleteProgress()).length > 0;
-  return TEXT.dialogs[dialogId]
+  const continuation = isPreview
+    ? EVENTS.story[dialogId]?.continued_by : getContinuation(game, dialogId);
+  return [dialogId, ...continuation === undefined ? [] : [continuation]]
+    .flatMap(id => TEXT.dialogs[id])
     .filter(frame => hasProgress || !frame.requires_progress)
     .filter(({ requires_character: id }) => id === undefined || game.unlockedCharacters.includes(id))
     .map(frame => ({
