@@ -871,7 +871,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Terre ! Terre ! Regardez-moi ce stade ! Il est plus grand que notre île !",
+            "text": "Terre ! Terre ! Regardez-moi ce stade ! Il est magnifique !",
             "background": "fight_harbour",
             "shake": "weak_no_sound",
             "sound": "ship_horn"
@@ -879,7 +879,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Olympe... Il est VRAIMENT plus grand que notre île.",
+            "text": "Olympe... Ça, c'est le parking. Le stade est derrière.",
             "background": "fight_harbour"
         },
         {

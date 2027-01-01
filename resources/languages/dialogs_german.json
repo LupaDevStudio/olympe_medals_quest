@@ -871,7 +871,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Land! Land! Seht euch dieses Stadion an! Es ist größer als unsere Insel!",
+            "text": "Land! Land! Seht euch dieses Stadion an! Es ist prachtvoll!",
             "background": "fight_harbour",
             "shake": "weak_no_sound",
             "sound": "ship_horn"
@@ -879,7 +879,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "Olympe ... Es ist WIRKLICH größer als unsere Insel.",
+            "text": "Olympe ... Das ist das Parkhaus. Das Stadion ist dahinter.",
             "background": "fight_harbour"
         },
         {
