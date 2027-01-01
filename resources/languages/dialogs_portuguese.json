@@ -805,7 +805,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Olympe... É esse o navio presidencial?",
-            "background": "boat"
+            "background": "boat",
+            "sound": "sea"
         },
         {
             "character": "olympe",
@@ -878,7 +879,8 @@
             "expression": "delighted",
             "text": "Terra! Terra! Olhem só esse estádio! É maior que a nossa ilha!",
             "background": "fight_harbour",
-            "shake": "weak_no_sound"
+            "shake": "weak_no_sound",
+            "sound": "ship_horn"
         },
         {
             "character": "phil_coach",
@@ -1020,7 +1022,8 @@
             "character": "clerk",
             "expression": "neutral",
             "text": "Carimbado. Bem-vinda ao FIGHT, Elysia. E, se serve de consolo... mudei minha xícara de lugar.",
-            "background": "fight_desk"
+            "background": "fight_desk",
+            "sound": "stamp"
         },
         {
             "character": "phil_coach",
@@ -1036,7 +1039,8 @@
             "text": "Medalha de ouro! Phil, é incrível! Meus parabéns, sou a mais feliz das presidentes! Você está contratado em definitivo!",
             "background": "fight_podium",
             "shake": "weak_no_sound",
-            "music": "fight_ceremony"
+            "music": "fight_ceremony",
+            "sound": "applause"
         },
         {
             "character": "phil_coach",
@@ -1082,7 +1086,8 @@
             "text": "Ganhamos uma medalha! É incrível! Meus parabéns, Phil! E a vocês também, Heitor e [NAME_ATHLETE]! Formamos um timaço, não é?",
             "background": "fight_podium",
             "shake": "weak_no_sound",
-            "music": "fight_ceremony"
+            "music": "fight_ceremony",
+            "sound": "applause"
         },
         {
             "character": "hector",
@@ -1142,7 +1147,8 @@
             "expression": "sad",
             "text": "(A balsa volta para Elysia. Nenhuma medalha, desta vez. E Olympe não diz uma palavra há três horas. Isso é que é o pior.)",
             "background": "elysia_island",
-            "music": "emotion"
+            "music": "emotion",
+            "sound": "sea"
         },
         {
             "character": "diana",
@@ -1209,7 +1215,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "(Estão todos lá. O padeiro, o carteiro, as cabras. E uma faixa enorme, meio torta.)",
-            "background": "elysia_island"
+            "background": "elysia_island",
+            "sound": "applause"
         },
         {
             "character": "ariane",
@@ -2483,7 +2490,8 @@
             "character": "diana",
             "expression": "happy",
             "text": "Olhe, maninho! Tem até enfermaria! E o chão está seco!",
-            "background": "ferry"
+            "background": "ferry",
+            "sound": "ship_horn"
         },
         {
             "character": "simon",
@@ -2519,7 +2527,8 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "... Senhora presidente? Tem uma cabra no meu lugar.",
-            "background": "ferry"
+            "background": "ferry",
+            "sound": "goat"
         },
         {
             "character": "narcisse",
@@ -3168,7 +3177,8 @@
             "expression": "surprised",
             "text": "(\"CREC\"?! Ah, não.)",
             "background": "corridor_office",
-            "shake": "weak"
+            "shake": "weak_no_sound",
+            "sound": "bone_crack"
         },
         {
             "character": "phil_coach",
@@ -3332,7 +3342,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Sem dúvida. Por isso preparei uma versão corrigida. Uma única página. Assine, em sinal de amizade.",
-            "background": "office"
+            "background": "office",
+            "sound": "paper"
         },
         {
             "character": "daphne",
@@ -3693,8 +3704,9 @@
             "expression": "happy",
             "text": "SURPRESA! Feliz aniversário, maninho!",
             "background": "canteen_birthday",
-            "shake": "medium",
-            "music": "canteen"
+            "shake": "weak_no_sound",
+            "music": "canteen",
+            "sound": "party"
         },
         {
             "character": "phil_coach",
@@ -3820,7 +3832,8 @@
             "character": "theresa",
             "expression": "proud",
             "text": "Para a mesa! E o senhor, doutor advogado, traga seu prato. Tem um pedaço para todos, até para quem foi insuportável hoje cedo.",
-            "background": "canteen_birthday"
+            "background": "canteen_birthday",
+            "sound": "cutlery"
         },
         {
             "character": "narcisse",
@@ -4133,7 +4146,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "(Não. Eles não vão... Eles têm panelas. TODOS eles têm panelas.)",
-            "background": "stadium"
+            "background": "stadium",
+            "sound": "pans"
         },
         {
             "character": "hector",
@@ -4946,7 +4960,8 @@
         },
         {
             "mode": "image",
-            "background": "stygia_letter"
+            "background": "stygia_letter",
+            "sound": "paper"
         },
         {
             "character": "phil_coach",
@@ -5115,7 +5130,8 @@
             "text": "(Nem uma luz acesa na ilha inteira. Na véspera da partida para o FIGHT, é claro.)",
             "background": "canteen_candles",
             "music": "canteen",
-            "volume": 0
+            "volume": 0,
+            "sound": "power_off"
         },
         {
             "character": "hector",
@@ -5297,7 +5313,8 @@
             "text": "Ó. Voltou sozinha.",
             "background": "canteen",
             "shake": "flash",
-            "volume": 1
+            "volume": 1,
+            "sound": "power_on"
         },
         {
             "character": "hector",
@@ -5322,7 +5339,8 @@
             "expression": "happy",
             "text": "(Amanhã, vamos enfrentar o mundo inteiro. Hoje à noite, apagamos a luz de propósito.)",
             "background": "canteen_candles",
-            "volume": 0
+            "volume": 0,
+            "sound": "power_off"
         }
     ],
     "ariane_pottery": [
@@ -5594,7 +5612,8 @@
             "character": "hector",
             "expression": "sad",
             "text": "\"Adoro esta equipe. O dono do meu apartamento, um pouco menos.\" E tem um desenho de uma carteira chorando.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "paper"
         },
         {
             "character": "phil_coach",
@@ -6313,13 +6332,15 @@
             "text": "Bom dia a todos! Preparei uma nova poção que deve devolver a energia à equipe inteira! Tomem!",
             "background": "canteen",
             "music": "panic",
-            "enters": true
+            "enters": true,
+            "sound": "bubbles"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "(Isso é preocupante... Da última vez que bebi uma das poções milagrosas dela, fiquei semanas grudado na cama...)",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "toast"
         },
         {
             "character": "theresa",
@@ -6353,13 +6374,15 @@
             "text": "Bom dia a todos! Preparei uma nova poção que deve devolver a energia à equipe inteira! Tomem!",
             "background": "canteen",
             "music": "panic",
-            "enters": true
+            "enters": true,
+            "sound": "bubbles"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "(Isso é preocupante... Da última vez que bebi uma das poções milagrosas dela, fiquei semanas grudado na cama...)",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "toast"
         },
         {
             "character": "theresa",
@@ -6399,13 +6422,15 @@
             "text": "Bom dia a todos! Preparei uma nova poção que deve devolver a energia à equipe inteira! Tomem!",
             "background": "canteen",
             "music": "panic",
-            "enters": true
+            "enters": true,
+            "sound": "bubbles"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "(Isso é preocupante... Da última vez que bebi uma das poções milagrosas dela, fiquei semanas grudado na cama...)",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "toast"
         },
         {
             "character": "ariane",
@@ -6504,7 +6529,8 @@
             "expression": "happy",
             "text": "Entre, entre, meu jovem! O senhor está pele e osso! Sente-se, eu sirvo. Não, não responda, eu sirvo.",
             "background": "canteen",
-            "music": "canteen"
+            "music": "canteen",
+            "sound": "cutlery"
         },
         {
             "character": "phil_coach",
@@ -6516,7 +6542,8 @@
             "character": "theresa",
             "expression": "proud",
             "text": "A melhor, a melhor... Cozinho há sessenta anos, só isso! Dei a este lugar o nome do meu gato, Gatho. É ele quem prova tudo primeiro.",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "meow"
         },
         {
             "character": "narcisse",
@@ -6589,7 +6616,8 @@
             "character": "theresa",
             "expression": "proud",
             "text": "Esportista bem alimentado aprende muito mais rápido, dizia minha mãe. Vamos, para a mesa! E o primeiro que deixar o gratinado vai fazer flexões!",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "cutlery"
         }
     ],
     "theresa_restaurant": [
@@ -6605,7 +6633,8 @@
             "expression": "happy",
             "text": "Mais um pouco de gratinado, meus pequenos?",
             "background": "canteen",
-            "enters": true
+            "enters": true,
+            "sound": "cutlery"
         },
         {
             "character": "narcisse",
@@ -7204,7 +7233,8 @@
             "text": "Phil... me belisque. Uma medalha... num esporte oficial do FIGHT?!",
             "background": "fight_podium",
             "shake": "weak_no_sound",
-            "music": "fight_ceremony"
+            "music": "fight_ceremony",
+            "sound": "applause"
         },
         {
             "character": "phil_coach",
@@ -7292,7 +7322,8 @@
             "character": "ariane",
             "expression": "delighted",
             "text": "Vitória histórica! A menor nação do FIGHT acaba de vencer as maiores do mundo! Perdão, preciso ser objetiva... NÓS GANHAMOS!",
-            "background": "fight_podium"
+            "background": "fight_podium",
+            "sound": "applause"
         },
         {
             "character": "hector",
@@ -7351,7 +7382,8 @@
             "text": "Phil. Fazíamos questão de lhe dar os parabéns. Sinceramente.",
             "background": "fight_banquet",
             "music": "catch_it",
-            "enters": true
+            "enters": true,
+            "sound": "toast"
         },
         {
             "character": "daphne",
@@ -7442,7 +7474,8 @@
             "character": "hector",
             "expression": "proud",
             "text": "E não é só isso! Meu primo me mandou um telegrama! Uma única palavra: \"Bravo.\" Vou mandar emoldurar!",
-            "background": "fight_banquet"
+            "background": "fight_banquet",
+            "sound": "paper"
         },
         {
             "character": "phil_coach",
@@ -7638,7 +7671,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "Sim, Olympe. Com alegria. E, desta vez, sei exatamente a que estou dizendo sim.",
-            "background": "fight_night"
+            "background": "fight_night",
+            "sound": "fireworks"
         },
         {
             "character": "olympe",
@@ -7761,7 +7795,8 @@
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Eu também. Quer dizer... Eu também amo você, Ariadne.",
-            "background": "fight_night"
+            "background": "fight_night",
+            "sound": "fireworks"
         }
     ],
     "simon_bigger_pavilion": [
@@ -7849,7 +7884,8 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Substituir você? Nunca! Não se mexa, Simão vai construir em volta de você!",
-            "background": "medals"
+            "background": "medals",
+            "sound": "hammer"
         },
         {
             "character": "ariane",
@@ -7964,7 +8000,8 @@
             "character": "phil_coach",
             "expression": "surprised",
             "text": "\"Pedido de subsídio. Motivo: loja de cerâmica inundada.\" É... é o meu!",
-            "background": "medals"
+            "background": "medals",
+            "sound": "paper"
         },
         {
             "character": "olympe",
@@ -7982,7 +8019,8 @@
             "character": "olympe",
             "expression": "happy",
             "text": "Então eu o carimbei! \"ACEITO\"! Com um tiquinho de atraso. O que vai fazer com ele?",
-            "background": "medals"
+            "background": "medals",
+            "sound": "stamp"
         },
         {
             "character": "phil_coach",
@@ -8000,7 +8038,8 @@
             "character": "hector",
             "expression": "surprised",
             "text": "Por falar nisso, senhora presidente, tem alguém aí! Uma florista. O vento levou o telhado da estufa dela, e ela queria saber se...",
-            "background": "medals"
+            "background": "medals",
+            "sound": "knock"
         },
         {
             "character": "olympe",
@@ -8147,7 +8186,8 @@
             "expression": "neutral",
             "text": "Prove esta sopa, meu pequeno. E seja sincero.",
             "background": "canteen",
-            "music": "canteen"
+            "music": "canteen",
+            "sound": "cutlery"
         },
         {
             "character": "phil_coach",
@@ -8214,7 +8254,8 @@
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Gatho, o gato de Teresa, se recusou a provar a sopa. Depois tentou enterrá-la.)",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "angry_cat"
         }
     ],
     "icarus_journalist": [
@@ -8327,13 +8368,15 @@
             "character": "icarus",
             "expression": "embarrassed",
             "text": "Eu serrei. Precisava de madeira para a porta.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "saw"
         },
         {
             "character": "simon",
             "expression": "thinking",
             "text": "Pedi pra ele segurar um prego. Ele perdeu. Tava na mão dele.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "hammer"
         },
         {
             "character": "icarus",
@@ -9275,7 +9318,8 @@
             "text": "Phil! Inventei uma nova poção! Contra o cansaço! Ela é rosa e faz bolhas!",
             "background": "sports_complex",
             "music": "diana",
-            "enters": true
+            "enters": true,
+            "sound": "bubbles"
         },
         {
             "character": "phil_coach",
@@ -9480,7 +9524,8 @@
             "character": "theresa",
             "expression": "happy",
             "text": "Vamos, mais um prato! Ninguém sai desta mesa andando em linha reta!",
-            "background": "canteen"
+            "background": "canteen",
+            "sound": "cutlery"
         },
         {
             "character": "diana",
@@ -9577,7 +9622,8 @@
             "character": "simon",
             "expression": "neutral",
             "text": "Chove dentro. Um pouco em todo lugar. Bom, tem um canto que num pinga. Marquei com um xis, se ocê quiser ficar no seco.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "drops"
         },
         {
             "character": "hector",
@@ -9609,7 +9655,8 @@
             "character": "simon",
             "expression": "happy",
             "text": "Pronto, acabei! Novinho, seu telhado. Pode até dançar em cima, se quiser.",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "hammer"
         },
         {
             "character": "phil_coach",
@@ -9635,7 +9682,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "Vinte e sete baldes, e o problema está resolvido! Olhem, nossos atletas estão fazendo slalom, isso trabalha os apoios!",
-            "background": "sports_complex"
+            "background": "sports_complex",
+            "sound": "drops"
         },
         {
             "character": "diana",
@@ -11341,7 +11389,8 @@
             "character": "ariane",
             "expression": "neutral",
             "text": "\"Oi, [NAME_ATHLETE], eu corro mais devagar que todo mundo da minha turma. Você também era assim antes? Assinado: Leo, oito anos e meio.\"",
-            "background": "conference_room"
+            "background": "conference_room",
+            "sound": "paper"
         },
         {
             "character": "phil_coach",
@@ -11499,7 +11548,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Vendido! O balde saiu por onze mil! Onze mil, Phil! Ele estava furado!",
-            "background": "office"
+            "background": "office",
+            "sound": "gavel"
         },
         {
             "character": "simon",

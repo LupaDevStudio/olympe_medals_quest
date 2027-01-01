@@ -1,6 +1,7 @@
 /** Consistency of the texts, of the dialogs and of the images. */
+import credits from '../licenses/credits.json';
 import { CHARACTERS, ICONS } from '../src/assets/images';
-import { VOICES } from '../src/assets/sounds';
+import { DIALOG_SOUNDS, VOICES } from '../src/assets/sounds';
 import { ACTIVITIES } from '../src/engine/activities';
 import {
   DILEMMAS, EVENTS, GameEvent, ROOMS, SPORTS, SPORTS_IDS,
@@ -110,6 +111,18 @@ test('the images and the voices of the dialogs exist', () => {
   for (const { character } of Object.values(EXPLANATIONS)) {
     expect(CHARACTERS[`${character}/neutral`]).toBeDefined();
   }
+});
+
+test('the sounds of the dialogs exist, are in all the languages and have an author', () => {
+  const getSounds = (dialogs: Record<string, DialogFrame[]>) => Object.entries(dialogs).flatMap(
+    ([id, frames]) => frames.flatMap(({ sound }, index) => sound === undefined ? [] : [{ id, index, sound }]));
+  const sounds = getSounds(dialogsFrench);
+  for (const language of TRANSLATIONS) {
+    expect(getSounds(getContent(language).dialogs)).toEqual(sounds);
+  }
+  const used = new Set(sounds.map(({ sound }) => sound));
+  expect([...used].filter(sound => !(sound in DIALOG_SOUNDS))).toEqual([]);
+  expect(Object.keys(credits.sounds).filter(sound => !used.has(sound))).toEqual([]);
 });
 
 test('the guides have a message', () => {

@@ -20,11 +20,33 @@ export const EFFECTS: Record<string, number> = {
 };
 
 export const DIALOG_SOUNDS: Record<string, number> = {
+  'angry_cat': require('../../resources/sounds/angry_cat.wav'),
+  'applause': require('../../resources/sounds/applause.wav'),
+  'bone_crack': require('../../resources/sounds/bone_crack.wav'),
+  'bubbles': require('../../resources/sounds/bubbles.wav'),
+  'cutlery': require('../../resources/sounds/cutlery.wav'),
   'door_slam': require('../../resources/sounds/door_slam.wav'),
+  'drops': require('../../resources/sounds/drops.wav'),
   'end_call': require('../../resources/sounds/end_call.wav'),
+  'fireworks': require('../../resources/sounds/fireworks.wav'),
+  'gavel': require('../../resources/sounds/gavel.wav'),
+  'goat': require('../../resources/sounds/goat.wav'),
+  'hammer': require('../../resources/sounds/hammer.wav'),
   'journalists_camera': require('../../resources/sounds/journalists_camera.wav'),
+  'knock': require('../../resources/sounds/knock.wav'),
+  'meow': require('../../resources/sounds/meow.wav'),
+  'pans': require('../../resources/sounds/pans.wav'),
+  'paper': require('../../resources/sounds/paper.wav'),
+  'party': require('../../resources/sounds/party.wav'),
   'phone_composing': require('../../resources/sounds/phone_composing.mp3'),
   'phone_ringing': require('../../resources/sounds/phone_ringing.mp3'),
+  'power_off': require('../../resources/sounds/power_off.wav'),
+  'power_on': require('../../resources/sounds/power_on.wav'),
+  'saw': require('../../resources/sounds/saw.wav'),
+  'sea': require('../../resources/sounds/sea.wav'),
+  'ship_horn': require('../../resources/sounds/ship_horn.wav'),
+  'stamp': require('../../resources/sounds/stamp.wav'),
+  'toast': require('../../resources/sounds/toast.wav'),
 };
 
 export const SHAKE_SOUNDS: Record<string, number> = {

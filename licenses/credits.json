@@ -124,5 +124,143 @@
             "author": "Point3D Commercial Imaging Ltd.",
             "link": "https://unsplash.com/fr/@3dottawa?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash"
         }
+    },
+    "sounds": {
+        "angry_cat": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1901.html"
+            }
+        ],
+        "applause": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0021.html"
+            }
+        ],
+        "bone_crack": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0596.html"
+            }
+        ],
+        "bubbles": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0150.html"
+            }
+        ],
+        "cutlery": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1193.html"
+            }
+        ],
+        "drops": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1382.html"
+            }
+        ],
+        "fireworks": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0831.html"
+            }
+        ],
+        "gavel": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1589.html"
+            }
+        ],
+        "goat": [
+            {
+                "author": "DenisChardonnet",
+                "link": "https://lasonotheque.org/s0280.html"
+            }
+        ],
+        "hammer": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0005.html"
+            }
+        ],
+        "knock": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0015.html"
+            }
+        ],
+        "meow": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0494.html"
+            }
+        ],
+        "pans": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0380.html"
+            }
+        ],
+        "paper": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0785.html"
+            }
+        ],
+        "party": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1553.html"
+            },
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0021.html"
+            }
+        ],
+        "power_off": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1092.html"
+            }
+        ],
+        "power_on": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1092.html"
+            }
+        ],
+        "saw": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s0559.html"
+            }
+        ],
+        "sea": [
+            {
+                "author": "DenisChardonnet",
+                "link": "https://lasonotheque.org/s0267.html"
+            }
+        ],
+        "ship_horn": [
+            {
+                "author": "Le tiroir du fond",
+                "link": "https://lasonotheque.org/s3507.html"
+            }
+        ],
+        "stamp": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s2460.html"
+            }
+        ],
+        "toast": [
+            {
+                "author": "Joseph Sardin",
+                "link": "https://lasonotheque.org/s1330.html"
+            }
+        ]
     }
 }
