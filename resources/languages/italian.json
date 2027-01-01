@@ -1814,6 +1814,13 @@
                 "Lasciare Ettore nell'inventario",
                 "Esporre Ettore al pubblico"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Affidare l'agenzia a Ettore",
+                "Affidare l'agenzia a Narciso",
+                "Chiudere l'agenzia per una settimana"
+            ]
         }
     },
     "navigation": {

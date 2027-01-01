@@ -1814,6 +1814,13 @@
                 "Hektor im Inventar lassen",
                 "Hektor öffentlich ausstellen"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Hektor die Agentur überlassen",
+                "Narziss die Agentur überlassen",
+                "Die Agentur eine Woche schließen"
+            ]
         }
     },
     "navigation": {

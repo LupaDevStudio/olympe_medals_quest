@@ -58,7 +58,8 @@ test('a dialog is read without any game, then the menu is displayed again', asyn
   expect(getTexts()).toContain(getTitle('olympe_new_funds'));
   await press('Décisions');
   await press('Lire');
-  expect(ROUTER.current).toMatchObject({ params: { dialogId: 'dilemma_clio_artwork' } });
+  expect(ROUTER.current).toMatchObject({
+    params: { dialogId: getDilemmaDialog(Object.keys(DILEMMAS).at(-1)!) } });
   await act(async () => ROUTER.goBack());
   expect(save).not.toHaveBeenCalled();
   expect(USER_DATA.listGames).toHaveLength(0);

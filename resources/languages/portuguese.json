@@ -1814,6 +1814,13 @@
                 "Deixar o Heitor no inventário",
                 "Expor o Heitor ao público"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Confiar a agência ao Heitor",
+                "Confiar a agência ao Narciso",
+                "Fechar a agência por uma semana"
+            ]
         }
     },
     "navigation": {

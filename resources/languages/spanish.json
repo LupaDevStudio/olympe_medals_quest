@@ -1814,6 +1814,13 @@
                 "Dejar a Héctor en el inventario",
                 "Exponer a Héctor al público"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Dejar la agencia a Héctor",
+                "Dejar la agencia a Narciso",
+                "Cerrar la agencia una semana"
+            ]
         }
     },
     "navigation": {

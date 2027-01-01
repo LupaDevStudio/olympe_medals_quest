@@ -1814,6 +1814,13 @@
                 "Leave Hector in the inventory",
                 "Put Hector on display"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Leave the agency to Hector",
+                "Leave the agency to Narcisse",
+                "Close the agency for a week"
+            ]
         }
     },
     "navigation": {

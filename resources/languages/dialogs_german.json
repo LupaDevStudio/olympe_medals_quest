@@ -12492,5 +12492,168 @@
             "text": "Mein Cousin. Er hat gefragt, ob ich zu verkaufen bin, und dann gelacht.",
             "background": "office"
         }
+    ],
+    "dilemma_clio_holidays": [
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Phil. Ich habe einen Brief bekommen. Man beschuldigt mich.",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Sie?! Aber weswegen?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Weil ich noch nie einen einzigen Tag Urlaub genommen habe.",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "So will es das Gesetz, gnädige Frau. Eine Woche Urlaub. Verpflichtend.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Eine WOCHE? Aber was macht man denn eine Woche lang?",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Man geht spazieren. Man schaut aufs Meer.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Das Meer steht nie auf derselben Höhe, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Ich kann Sie vertreten, Frau Klio! Ich habe schon einmal auf eine Zimmerpflanze aufgepasst!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Oder ich. Ich habe da ein paar Ideen für Ihre Kartei.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Klio drückt ihren Stempel an sich. Wer passt auf die Agentur auf?)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_1": [
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Alles ist gut gelaufen, Frau Klio! Ich habe alle in den Urlaub geschickt!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Alle?!",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Das war der einzige Stempel, der bei mir funktioniert hat.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "... Sie haben auch die Pflanze gestempelt.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Ich habe unsere Athleten für drei Hochzeiten und eine Beerdigung vermietet. Ein Triumph.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Eine Beerdigung?!",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Die Familie wollte eine Zugabe.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Die Rechnungen sind tadellos. Ich weiß nicht mehr, was ich denken soll.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2_failure": [
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "Eine alte Dame verlangt einen Klempner! Sie haben ihr einen Athleten geschickt!",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Er kann schwimmen, gnädige Frau. Beim Zustand der Küche war das die richtige Wahl.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Ich gehe mal aufwischen.)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_3": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "Die hat die ganze Woche vor der Tür gesessen, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Klio! Sie sollten sich doch ausruhen!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Aber ich bin sehr erholt! Ich habe die Möwen gezählt!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Zweihundertzwölf. Eine davon fliegt schief.",
+            "background": "job_room"
+        }
     ]
 }

@@ -12492,5 +12492,168 @@
             "text": "Mi primo. Preguntó si estaba en venta y luego se rio.",
             "background": "office"
         }
+    ],
+    "dilemma_clio_holidays": [
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Phil. He recibido una carta. Me acusan.",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "¿¡A usted!? ¿Y de qué?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "De no haber cogido nunca un solo día de vacaciones.",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Es la ley, señora. Una semana de descanso. Obligatoria.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "¿Una SEMANA? ¿Y qué se hace durante una semana?",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "Se pasea. Se mira el mar.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "El mar nunca está al mismo nivel, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "¡Puedo sustituirla, señora Clío! ¡Ya he cuidado una planta!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "O yo. Tengo algunas ideas para su fichero.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Clío aprieta su sello contra el pecho. ¿Quién va a cuidar de la agencia?)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_1": [
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "¡Todo ha ido bien, señora Clío! ¡He puesto a todo el mundo a descansar!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "¿¡A todo el mundo!?",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Es el único sello que supe hacer funcionar.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "... También ha sellado la planta.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "He alquilado a nuestros atletas para tres bodas y un entierro. Un triunfo.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "¿¡Un entierro!?",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "La familia pidió un bis.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Las facturas son impecables. Ya no sé qué pensar.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2_failure": [
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "¡Una anciana pide un fontanero! ¡Usted le ha enviado un atleta!",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Sabe nadar, señora. Visto el estado de la cocina, era la elección correcta.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(Voy a ir a fregar.)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_3": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "S'ha pasao to la semana sentá delante de la puerta, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "¡Clío! ¡Tenía que descansar!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "¡Pero si estoy muy descansada! ¡He contado las gaviotas!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Doscientas doce. Hay una que vuela torcida.",
+            "background": "job_room"
+        }
     ]
 }

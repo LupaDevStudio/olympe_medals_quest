@@ -12492,5 +12492,168 @@
             "text": "My cousin. He asked if I was for sale, then he laughed.",
             "background": "office"
         }
+    ],
+    "dilemma_clio_holidays": [
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Phil. I've received a letter. I'm being accused.",
+            "background": "job_room",
+            "sound": "paper"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "You?! Of what?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Of never having taken a single day off.",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "It's the law, Madam. One week of rest. Compulsory.",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "A WEEK? But what does one do for a week?",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "You go for walks. You look at the sea.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "The sea is never at the same level, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "I can replace you, Ms Clio! I've looked after a plant before!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "malicious",
+            "text": "Or I can. I have a few ideas for your files.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Clio is clutching her stamp. Who will look after the agency?)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_1": [
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "Everything went well, Ms Clio! I put everyone to rest!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Everyone?!",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "It's the only stamp I could get to work.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "... You stamped the plant too.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2": [
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "I hired out our athletes for three weddings and a funeral. A triumph.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "A funeral?!",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "The family asked for an encore.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "The invoices are impeccable. I don't know what to think anymore.",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_2_failure": [
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "An old lady is asking for a plumber! You sent her an athlete!",
+            "background": "job_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "He can swim, Madam. Given the state of the kitchen, it was the right choice.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "sad",
+            "text": "(I'll go and mop up.)",
+            "background": "job_room"
+        }
+    ],
+    "dilemma_clio_holidays_3": [
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "She sat in front of the door all week, Phil.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Clio! You were supposed to rest!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "But I am very well rested! I counted the seagulls!",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Two hundred and twelve. One of them flies crooked.",
+            "background": "job_room"
+        }
     ]
 }

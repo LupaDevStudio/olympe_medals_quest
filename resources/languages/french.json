@@ -1814,6 +1814,13 @@
                 "Laisser Hector à l'inventaire",
                 "Exposer Hector au public"
             ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Confier l'agence à Hector",
+                "Confier l'agence à Narcisse",
+                "Fermer l'agence une semaine"
+            ]
         }
     },
     "navigation": {

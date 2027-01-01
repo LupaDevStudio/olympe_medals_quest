@@ -204,5 +204,14 @@
             {"probability": 0.5, "effects": {"money": 18000}, "failure": {"money": -14000, "reputation": -15}},
             {"probability": 0.5, "effects": {"money": 5000, "reputation": 25}, "failure": {"reputation": -10}}
         ]
+    },
+    "clio_holidays": {
+        "character": "clio",
+        "conditions": {"min_year": 12, "seen_dialog": "clio_agency", "unlocked_characters": ["clio", "narcisse", "simon"], "min_number_athletes": 3, "min_room_level": ["job_room", 1]},
+        "choices": [
+            {"effects": {"fatigue": -0.2, "money": -5000}},
+            {"probability": 0.55, "effects": {"money": 16000}, "failure": {"money": -4000, "reputation": -15}},
+            {"effects": {"experience_bonus": 0.1, "money": -3000}}
+        ]
     }
 }
