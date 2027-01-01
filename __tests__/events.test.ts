@@ -3,7 +3,9 @@ import { getAchievementsProgress } from '../src/engine/achievements';
 import { ACTIVITIES } from '../src/engine/activities';
 import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { isDilemmaPossible } from '../src/engine/dilemmas';
-import { addImmediateNotifications, updateNotifications } from '../src/engine/events';
+import {
+  addImmediateNotifications, getKnownTutorials, updateNotifications,
+} from '../src/engine/events';
 import { Game } from '../src/engine/game';
 import { generateAthlete } from '../src/engine/generation';
 import { finishDialog } from '../src/engine/phases';
@@ -208,4 +210,18 @@ test('the athletes retire when they turn 46, as announced by Hector', () => {
   game.goToNextTrimester();
   expect(game.team.map(({ age }) => age)).toEqual([32]);
   expect(JSON.stringify(game.trimesterReport).match(/"retirement"/g)).toHaveLength(3);
+});
+
+test('a dialog which has been removed does not block the games where it was waiting', () => {
+  const save = createGame({
+    notifications_list: ['simon_planning_board', 'olympe_missions'],
+    seen_dialogs: ['simon_planning_board'],
+  });
+  const game = new Game(JSON.parse(JSON.stringify(save.export())));
+  expect(game.notificationsList).toEqual(['olympe_missions']);
+  // What it explained is still in the menu
+  expect(getKnownTutorials([game])).toContain('templates');
+  expect(getKnownTutorials([createGame()])).not.toContain('templates');
+  expect(getKnownTutorials([createGame({ seen_dialogs: ['hector_competitions'] })]))
+    .toContain('templates');
 });

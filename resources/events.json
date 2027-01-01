@@ -249,23 +249,6 @@
                 "objectives": true
             }
         },
-        "simon_planning_board": {
-            "immediate": true,
-            "year": 5,
-            "trimester": 2,
-            "order": 1,
-            "conditions": {
-                "min_number_athletes": 2,
-                "unlocked_characters": [
-                    "simon"
-                ]
-            },
-            "effects": {
-                "tutorials": [
-                    "templates"
-                ]
-            }
-        },
         "simon_agency": {
             "immediate": true,
             "year": 5,
@@ -402,7 +385,8 @@
                     "competition_world_3"
                 ],
                 "tutorials": [
-                    "competitions"
+                    "competitions",
+                    "templates"
                 ]
             }
         },

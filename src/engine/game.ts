@@ -14,7 +14,7 @@ import {
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
 } from './constants';
 import {
-  HONEST_ACTIVITIES, ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS,
+  EVENTS, HONEST_ACTIVITIES, ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS,
 } from './data';
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
@@ -236,7 +236,9 @@ export class Game {
       addOnce(this.seenDialogs, ['olympe_medal_2', 'olympe_official_sports']);
     }
     this.notificationsList = this.notificationsList.map(
-      id => id === OLD_DIALOG_MEDAL_2 ? 'olympe_medal_2' : id);
+      id => id === OLD_DIALOG_MEDAL_2 ? 'olympe_medal_2' : id)
+      // Some dialogs have been removed
+      .filter(id => Object.values(EVENTS).some(events => id in events));
     // The team could be bigger: nobody leaves, but these goals would be impossible
     for (const goal of [...this.objectives, ...this.contracts, ...this.sponsorOffers]) {
       if (goal.type === 'team_size') {

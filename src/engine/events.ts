@@ -351,6 +351,8 @@ export function applyDialog(game: Game, dialogId: string): void {
 export function getKnownTutorials(games: Game[]): string[] {
   const known = new Set(games.flatMap(game => [
     ...game.seenDialogs.flatMap(id => getEvent(id).effects?.tutorials ?? []),
+    // Dialog of the previous versions, which has been removed
+    ...(game.seenDialogs.includes('simon_planning_board') ? ['templates'] : []),
     // These ones do not depend on a dialog
     ...(game.objectives.length > 0 ? ['objectives'] : []),
     ...('sponsors' in game.counters ? ['contracts'] : []),
