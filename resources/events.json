@@ -341,6 +341,9 @@
                 "tutorials": [
                     "reputation"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "simon_first_rooms": {
@@ -366,6 +369,9 @@
                 "tutorials": [
                     "salary"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "hector_competitions": {
@@ -389,6 +395,9 @@
                     "competitions",
                     "templates"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "hector_illness": {
@@ -502,7 +511,12 @@
             "year": 9,
             "trimester": 1,
             "order": 1,
-            "effects": {}
+            "effects": {},
+            "conditions": {
+                "unlocked_characters": [
+                    "diana"
+                ]
+            }
         },
         "diana_massages": {
             "year": 9,
@@ -510,7 +524,10 @@
             "order": 1,
             "pass_athlete_name": "most_tired_athlete",
             "conditions": {
-                "min_number_athletes": 1
+                "min_number_athletes": 1,
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {
                 "injured_athlete": 2,
@@ -535,7 +552,11 @@
                     "reeducation_1",
                     "reeducation_2"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "massage_room",
+                    1
+                ]
             },
             "effects": {
                 "fatigue": -0.1
@@ -598,6 +619,10 @@
                     "ariane",
                     "simon",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "effects": {
@@ -719,7 +744,11 @@
                 "performed_activities": [
                     "secret_bribe"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ]
             },
             "effects": {}
         },
@@ -747,7 +776,11 @@
                     "simon",
                     "theresa"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
             },
             "effects": {
                 "fatigue": -0.2
@@ -953,7 +986,10 @@
                         "bronze"
                     ]
                 ],
-                "not_seen_dialog": "olympe_medal_3_gold"
+                "not_seen_dialog": "olympe_medal_3_gold",
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {}
         },
@@ -968,6 +1004,9 @@
                     [
                         "gold"
                     ]
+                ],
+                "unlocked_characters": [
+                    "diana"
                 ]
             },
             "effects": {}
@@ -993,7 +1032,10 @@
             "order": 1,
             "conditions": {
                 "gold_all_sports": true,
-                "before_ending": false
+                "before_ending": false,
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {}
         },
@@ -1008,6 +1050,14 @@
                     [
                         "gold"
                     ]
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
+                ],
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
                 ]
             },
             "effects": {}
@@ -1034,7 +1084,11 @@
                     "theresa"
                 ],
                 "seen_dialog": "icarus_lawyer",
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
             },
             "effects": {}
         },
@@ -1048,7 +1102,11 @@
                     "ariane"
                 ],
                 "seen_dialog": "icarus_lawyer",
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "conference_room",
+                    1
+                ]
             },
             "effects": {}
         },
@@ -1133,6 +1191,10 @@
                 "unlocked_characters": [
                     "diana",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.03,
@@ -1145,6 +1207,10 @@
                 "unlocked_characters": [
                     "diana",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.03,
@@ -1158,6 +1224,10 @@
                 ],
                 "unlocked_modes": [
                     "illness"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.02,
@@ -1212,6 +1282,10 @@
                 "unlocked_characters": [
                     "narcisse",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.05,

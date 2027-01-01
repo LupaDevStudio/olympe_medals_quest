@@ -2,7 +2,9 @@
 import { CHARACTERS, ICONS } from '../src/assets/images';
 import { VOICES } from '../src/assets/sounds';
 import { ACTIVITIES } from '../src/engine/activities';
-import { DILEMMAS, EVENTS, SPORTS, SPORTS_IDS } from '../src/engine/data';
+import {
+  DILEMMAS, EVENTS, GameEvent, ROOMS, SPORTS, SPORTS_IDS,
+} from '../src/engine/data';
 import { getDilemmaDialog } from '../src/engine/dilemmas';
 import { EXPLANATIONS } from '../src/engine/guides';
 import { getRank } from '../src/engine/skills';
@@ -157,6 +159,60 @@ test('the character waiting for the user is the first one who talks to Phil', ()
     const first = dialogsFrench[id].find(
       ({ character }) => character !== undefined && !character.startsWith('phil'));
     expect([id, first?.character]).toEqual([id, speaker]);
+  }
+});
+
+/** All the dialogs which can be played, with their conditions. */
+const SCENES = [
+  ...Object.values(EVENTS).flatMap(events => Object.entries(events).map(
+    ([id, event]) => ({ id, ids: [id], ...event }))),
+  ...Object.entries(DILEMMAS).map(([id, { conditions, choices }]): GameEvent & { id: string; ids: string[] } => ({
+    id, conditions, ids: [getDilemmaDialog(id), ...choices.flatMap((_, index) =>
+      [getDilemmaDialog(id, index), getDilemmaDialog(id, index, false)])] }))];
+const getFrames = (ids: string[]) => ids.flatMap(id => dialogsFrench[id] ?? []);
+
+test('a scene taking place in a room waits for this room', () => {
+  const rooms = Object.keys(ROOMS);
+  for (const { id, ids, conditions = {} } of SCENES) {
+    const places = getFrames(ids).map(({ background = '' }) =>
+      background.startsWith('canteen') ? 'canteen' : background).filter(place => rooms.includes(place));
+    for (const place of places) {
+      expect([id, conditions.min_room_level?.[0]]).toEqual([id, place]);
+    }
+  }
+});
+
+test('the characters of a scene have already been met', () => {
+  // Nothing can prevent these ones from coming before the fifth year
+  const ALWAYS = [
+    'phil', 'phil_coach', 'olympe', 'hector', 'simon', 'narcisse', 'journalist', 'atlas', 'clerk',
+    'inspector', 'icarus'];
+  const getKnown = (id: string): string[] => {
+    const { year = 5, trimester = 1, conditions = {}, effects = {} } = SCENES.find(scene => scene.id === id)!;
+    const previous = conditions.seen_dialog ?? conditions.years_since_dialog?.[0];
+    const known = [
+      ...conditions.unlocked_characters ?? [], ...effects.unlocked_characters ?? [],
+      ...previous === undefined ? [] : getKnown(previous)];
+    // Ariane comes at the end of the fifth year, before Diana
+    return 4 * year + trimester >= 23 || known.includes('diana') ? [...known, 'ariane'] : known;
+  };
+  for (const { id, ids } of SCENES) {
+    const known = [...ALWAYS, ...getKnown(id)];
+    const unknown = getFrames(ids).map(({ character }) => character!)
+      .filter(character => character !== undefined && !known.includes(character));
+    expect([id, ...new Set(unknown)]).toEqual([id]);
+  }
+});
+
+test('a scene with the name of an athlete waits for somebody in the team', () => {
+  for (const { id, ids, year = 5, conditions = {} } of SCENES) {
+    // The first athlete does not leave the team before the fifth year
+    if (year < 5 || !getFrames(ids).some(({ text }) => text?.includes('[NAME_ATHLETE]'))) {
+      continue;
+    }
+    const hasAthlete = ['min_number_athletes', 'min_age', 'performed_activities'].some(
+      name => name in conditions);
+    expect([id, hasAthlete]).toEqual([id, true]);
   }
 });
 
