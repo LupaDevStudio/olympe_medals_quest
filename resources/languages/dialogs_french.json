@@ -4543,8 +4543,7 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Moi ? Jamais. J'ai un fauteuil qui pivote.",
-            "background": "secret_affairs_room",
-            "sound": "chair"
+            "background": "secret_affairs_room"
         },
         {
             "character": "phil_coach",

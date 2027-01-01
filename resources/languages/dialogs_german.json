@@ -4543,8 +4543,7 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Ich? Niemals. Ich habe einen Drehsessel.",
-            "background": "secret_affairs_room",
-            "sound": "chair"
+            "background": "secret_affairs_room"
         },
         {
             "character": "phil_coach",
