@@ -56,7 +56,7 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "hammer": (EVENT, 0.2, [(5, 7.1, 10.1, 0, 1, 1)]),
     "knock": (EVENT, 0.1, [(15, 3.34, 4.1, 0, 1, 1)]),
     "meow": (EVENT, 0.05, [(494, 0, 0.5, 0, 1, 1)]),
-    "pans": (EVENT, 0.3, [(380, 0, 0.75, 0.5 * index, 1, 1) for index in range(8)]),
+    "pans": (EVENT, 0.3, [(380, 0, 0.75, index, 1, 1) for index in range(8)]),
     "paper": (EVENT, 0.2, [(785, 13.5, 15, 0, 1, 1)]),
     "party": (EVENT, 1.2, [
         (1553, 0.05, 0.8, 0, 1, 1), (1553, 0.05, 0.8, 0.22, 0.87, 0.8),
