@@ -5,7 +5,9 @@ import { Animated, Pressable, View } from 'react-native';
 import { useScreenBack } from '../../app/back';
 import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION } from '../../app/session';
-import { playDialogSound, playShake, stopDialogSound } from '../../audio/effects';
+import {
+  playDialogSound, playShake, stopDialogAmbience, stopDialogSounds, stopLineSound,
+} from '../../audio/effects';
 import { MUSIC } from '../../audio/music';
 import { Background, getComplexBackground } from '../../components/Background';
 import { IconButton } from '../../components/Button';
@@ -104,6 +106,7 @@ export function DialogScreen({
     if (place === undefined) {
       change();
     } else {
+      stopDialogAmbience();
       transition.start(place, change);
     }
   };
@@ -118,7 +121,7 @@ export function DialogScreen({
     if (isShaking.current || transition.finish()) {
       return;
     }
-    stopDialogSound();
+    stopLineSound();
     if (frame.mode === undefined && !isFinished) {
       displayAll();
     } else if (frame.mode !== 'card') {
@@ -141,7 +144,7 @@ export function DialogScreen({
   useEffect(() => {
     MUSIC.fadeForDialog();
     return () => {
-      stopDialogSound();
+      stopDialogSounds();
       MUSIC.restoreVolume();
     };
   }, []);
@@ -202,7 +205,7 @@ export function DialogScreen({
           }}
           onPress={() => {
             transition.cancel();
-            stopDialogSound();
+            stopDialogSounds();
             displayAll();
             dialog.onEnd();
           }}

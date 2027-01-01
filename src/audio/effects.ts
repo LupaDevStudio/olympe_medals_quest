@@ -65,15 +65,39 @@ export function playReportEffect(report: ReportEvent[]): void {
   }
 }
 
-let dialogSound: Promise<PlayingSound | null> | null = null;
+/** Sounds of the dialogs which continue behind the next lines. */
+const AMBIENCES = [
+  'applause', 'bubbles', 'cutlery', 'drops', 'fireworks', 'pans', 'party', 'sea', 'ship_horn'];
+const AMBIENCE_FADE = 0.5;
 
-/** Only one sound of the dialogs is played at the same time. */
+type DialogSound = Promise<PlayingSound | null> | null;
+let lineSound: DialogSound = null;
+let ambience: DialogSound = null;
+
+/** Only one sound and one ambience of the dialogs are played at the same time. */
 export function playDialogSound(id: string): void {
-  stopDialogSound();
-  dialogSound = playFile(DIALOG_SOUNDS[id]);
+  if (AMBIENCES.includes(id)) {
+    stopDialogAmbience();
+    ambience = playFile(DIALOG_SOUNDS[id]);
+  } else {
+    stopLineSound();
+    lineSound = playFile(DIALOG_SOUNDS[id]);
+  }
 }
 
-export function stopDialogSound(): void {
-  dialogSound?.then(sound => sound !== null && stopSound(sound));
-  dialogSound = null;
+/** Stop the sound of the current line, but not the ambience. */
+export function stopLineSound(): void {
+  lineSound?.then(sound => sound !== null && stopSound(sound));
+  lineSound = null;
+}
+
+/** Stop the ambience when the characters leave the place. */
+export function stopDialogAmbience(): void {
+  ambience?.then(sound => sound !== null && stopSound(sound, AMBIENCE_FADE));
+  ambience = null;
+}
+
+export function stopDialogSounds(): void {
+  stopLineSound();
+  stopDialogAmbience();
 }
