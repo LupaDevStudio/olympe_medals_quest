@@ -17,11 +17,12 @@ Un potier venu demander une subvention est pris pour « le meilleur des meilleur
 | **Narcisse** | Avocat et lobbyiste | Vaniteux et sans scrupules. Phil le soupçonne d'être un vampire. |
 | **Ariane** | Journaliste | Ancienne voix officielle du FIGHT, intègre, en conflit permanent avec Narcisse. |
 | **Simon** | Maçon officiel de l'île | Peu bavard, toujours prêt à construire. |
-| **Clio** | Directrice de l'agence Oboulo, puis de l'académie Sentrène | Perfectionniste et maniaque : elle compte, aligne et vérifie tout. |
 | **Thérèse** | Cuisinière | Soixante ans de métier. Sa cantine porte le nom de son chat, Gatho. |
+| **Clio** | Directrice de l'agence Oboulo, puis de l'académie Sentrène | Perfectionniste et maniaque jusqu'à l'obsession : elle compte, aligne et vérifie tout. Une trentaine d'années, cheveux auburn ondulés et yeux verts. |
+| **Icare** | Stagiaire à vie | Toujours souriant, toujours catastrophique. Il revient à chaque fois dans un nouveau métier. |
 | **Atlas** | Président du FIGHT | Grand orateur. Sa petite-fille Cassie est à l'origine de tout. |
 | **Argus** | Agent du guichet 12 du FIGHT | Imperturbable. Il porte le nom du géant aux cent yeux, et n'a pourtant jamais remarqué Elysia, cachée pendant trente-deux ans sous sa tasse de café. |
-| **Midas** | Entraîneur d'Hesperia | Blazer rouge, faux compliments. Aussi malin que ses déguisements. |
+| **Midas** | Entraîneur d'Hesperia | Blazer rouge, faux compliments et goût prononcé pour le doré. Aussi malin que ses déguisements. |
 | **Daphnée** | Conseillère d'Hesperia | Le Narcisse d'en face. Ils ont étudié ensemble, et elle a signé son mémoire à sa place. |
 
 ## Prologue : un malentendu (année 2)
@@ -52,7 +53,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Les athlètes réclament et obtiennent des augmentations, vieillissent, et participent chaque été, sauf l'année du FIGHT, à des compétitions nationales, continentales et mondiales.
 - **La rupture (année 7)** : une épidémie frappe l'équipe. Hector n'a pas vu le médecin, seulement un mot orné d'un microbe souriant. C'est Diane, qui n'a pas fini ses études. Phil explose : Olympe a trahi leur accord. Pour la première fois, elle reconnaît son erreur et fait encadrer le stage. Diane, ravie, veut rester auprès de son frère.
 - Dès qu'un athlète dépasse trente ans, Diane explique à Phil que le potentiel physique baisse un peu chaque année. Hector, vexé, se console : le charme ne vieillit jamais.
-- Quand l'équipe compte huit athlètes, **Clio** reprend leurs plannings à l'agence Oboulo : elle tamponne « repos » sur la fiche d'Hector et confisque la gomme de Phil. Olympe lui confie ensuite l'académie Sentrène, qu'elle dirige l'après-midi, après onze minutes de déjeuner. Plus tard, Simon redresse enfin le mur de l'agence, mais une bille posée par terre révèle que toute l'île est en pente. Midas tente de débaucher Clio avec le double de son salaire : elle refuse, parce que les marges de son contrat ne sont pas égales, et redresse sa cravate avant de le congédier. Elle réunit ensuite toute l'équipe pour dénoncer ses comptes : le budget d'Hector se termine par « Pardon », la facture de Simon est gravée sur une planche, Narcisse ne note que des « Divers » et Olympe arrondit tout à zéro. Elle retrouve ainsi 12 000 ¤ oubliés. En découvrant la salle des affaires secrètes, une seule chose la scandalise : les dossiers n'y sont pas classés par ordre alphabétique. Enfin, **Icare**, son stagiaire, coupe les noms de quatre mille fiches et place Hector comme épouvantail. Tout est à reclasser, et Clio n'a jamais été aussi heureuse.
+- **Clio** reprend les plannings à l'agence Oboulo dès que l'équipe compte huit athlètes. Elle tamponne « repos » sur la fiche d'Hector et confisque la gomme de Phil. Olympe lui confie ensuite l'académie Sentrène, qu'elle dirige l'après-midi, après onze minutes de déjeuner.
 - Simon propose de remplacer le hangar par un vrai complexe. Diane obtient son diplôme, puis fond en larmes devant sa première blessure grave et imagine une clinique de massage. Le jour de son premier massage, terrifiée par un genou, elle demande à Phil d'attendre derrière la porte. Le genou fait « crac », mais un bon « crac » : elle n'a plus peur.
 - **Les sponsors** : à partir de l'année 9, une fois le complexe agrandi, Ariane et Narcisse s'affrontent au sujet des sponsors, dont chacun revendique l'idée. Il leur faut un étage de plus à la salle de presse : c'est ce qui ouvre le niveau 2 d'Elysia News.
 
@@ -61,6 +62,7 @@ Atlas présente en direct la 21e édition du **FIGHT**, le Festival Internationa
 - Hector explique comment licencier un athlète, tout en suppliant Phil de ne pas le faire.
 - Une fois un premier sport « mélangé » à portée, Narcisse vise des disciplines plus prestigieuses.
 - **Le dilemme moral (année 14)** : Narcisse propose une salle secrète pour corrompre le comité, compromettre les rivaux ou leur livrer des pizzas périmées. Ariane est indignée. Olympe, gênée, laisse Phil décider. S'il tarde à construire la salle, Ariane vient le remercier et Narcisse vient insister. S'il la construit, elle descend la voir. Elle n'arrive même plus à se mettre en colère : « Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. » Rien n'est encore perdu, tant que Phil ne s'en sert pas. Au premier « petit billet » glissé au comité, Ariane lui rend le portrait qu'elle écrivait sur lui, « l'histoire d'un homme honnête » : il lui faut une autre première phrase. Narcisse le range dans un dossier, sans rien dire.
+- **Clio** fait redresser le mur de l'agence, avant de découvrir que c'est toute l'île qui est en pente. Elle refuse l'offre de Midas à cause des marges de son contrat, puis réunit l'équipe pour dénoncer ses comptes : elle y retrouve 12 000 ¤ oubliés. Dans la salle secrète, une seule chose la scandalise : les dossiers ne sont pas classés par ordre alphabétique. Quand son stagiaire Icare coupe les noms de quatre mille fiches, tout est à reclasser, et elle n'a jamais été aussi heureuse.
 
 ## Les rivaux d'Hesperia (années 8 à 17)
 
@@ -113,7 +115,7 @@ Après la fin de l'histoire, si Elysia a gagné l'or dans **tous les sports**, O
 - **Le banquet de Thérèse** : il motive les athlètes.
 - **Le restaurant** : Narcisse tente de parler d'argent entre deux services de gratin, et Thérèse offre sa cagnotte de 15 000 elys.
 - **Les rappels à l'ordre** : Diane réclame son hôpital et sa clinique, Hector découvre des caisses vides, un athlète de 45 ans pense à la retraite.
-- **Les décisions** : vingt-deux scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
+- **Les décisions** : vingt-quatre scènes où un personnage demande à Phil de trancher, de la fuite du toit au rond-point d'Olympe, de la chaussette porte-bonheur d'Hector à la lettre du petit Léo.
 - **Icare, l'éternel stagiaire** : de temps en temps (années 9, 12, 14, 17, 19 et 21), il revient pour six mois dans un nouveau métier, tour à tour avocat, cuisinier, journaliste, secrétaire, charpentier et entraîneur. Il rate tout avec le sourire, et personne n'explique ses changements de métier. À la fin, il avoue à Phil qu'il a tout essayé, puis trouve sa voie : conseiller d'orientation.
 - **L'équipe vide** : Hector s'effondre, Olympe est déçue, et Narcisse avance de quoi recruter à nouveau, sans dire d'où vient l'argent.
 

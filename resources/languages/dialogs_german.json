@@ -63,12 +63,6 @@
             "background": "president_speech"
         },
         {
-            "character": "atlas",
-            "expression": "angry",
-            "text": "Cassie, für dich gibt es keinen Nachtisch mehr, bis du volljährig bist.",
-            "background": "president_speech"
-        },
-        {
             "character": "olympe",
             "expression": "thinking",
             "mystery": [

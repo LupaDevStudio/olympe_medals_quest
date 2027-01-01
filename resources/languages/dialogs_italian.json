@@ -63,12 +63,6 @@
             "background": "president_speech"
         },
         {
-            "character": "atlas",
-            "expression": "angry",
-            "text": "Cassie, niente dolce fino alla maggiore età.",
-            "background": "president_speech"
-        },
-        {
             "character": "olympe",
             "expression": "thinking",
             "mystery": [

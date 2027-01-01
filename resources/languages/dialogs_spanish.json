@@ -63,12 +63,6 @@
             "background": "president_speech"
         },
         {
-            "character": "atlas",
-            "expression": "angry",
-            "text": "Cassie, te quedas sin postre hasta la mayoría de edad.",
-            "background": "president_speech"
-        },
-        {
             "character": "olympe",
             "expression": "thinking",
             "mystery": [

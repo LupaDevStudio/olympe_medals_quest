@@ -63,12 +63,6 @@
             "background": "president_speech"
         },
         {
-            "character": "atlas",
-            "expression": "angry",
-            "text": "Cassie, no dessert for you until you come of age.",
-            "background": "president_speech"
-        },
-        {
             "character": "olympe",
             "expression": "thinking",
             "mystery": [
