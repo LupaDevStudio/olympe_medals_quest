@@ -2153,7 +2153,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Sulla pianta mancavano dodici metri quadrati. Eccoli.",
+            "text": "Ho rimisurato tutto il complesso sportivo, sala per sala. Mancavano dodici metri quadrati. Eccoli.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -9387,7 +9387,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "La porta. Non chiude. [NAME_ATHLETE], della sua squadra, mi interessa molto. A Hesperia abbiamo attrezzature che funzionano. E il riscaldamento. Con i termosifoni dorati.",
+            "text": "La porta. Non chiude. [NAME_ATHLETE], della sua squadra, mi interessa molto. A Hesperia abbiamo attrezzature che funzionano. E nel mio centro di allenamento perfino i termosifoni sono dorati.",
             "background": "sports_complex"
         },
         {
@@ -12324,7 +12324,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Novemila per un fischietto! L'acquirente portava un blazer rosso e una barba finta dorata.",
+            "text": "Novemila per un fischietto! L'acquirente portava un blazer rosso e una barba finta.",
             "background": "office"
         },
         {

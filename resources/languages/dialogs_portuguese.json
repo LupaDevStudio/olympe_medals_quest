@@ -2153,7 +2153,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Faltavam doze metros quadrados na planta. Aqui estão.",
+            "text": "Medi de novo todo o complexo esportivo, sala por sala. Faltavam doze metros quadrados. Aqui estão.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -9387,7 +9387,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "A porta. Ela não fecha. [NAME_ATHLETE], da sua equipe, me interessa muito. Em Hesperia, temos equipamentos que funcionam. E aquecimento. Com aquecedores dourados.",
+            "text": "A porta. Ela não fecha. [NAME_ATHLETE], da sua equipe, me interessa muito. Em Hesperia, temos equipamentos que funcionam. E no meu centro de treinamento, até os aquecedores são dourados.",
             "background": "sports_complex"
         },
         {
@@ -12324,7 +12324,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Nove mil por um apito! O comprador usava um blazer vermelho e uma barba falsa dourada.",
+            "text": "Nove mil por um apito! O comprador usava um blazer vermelho e uma barba falsa.",
             "background": "office"
         },
         {

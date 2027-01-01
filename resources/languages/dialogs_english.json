@@ -2153,7 +2153,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Twelve square metres were missing from the plan. Here they are.",
+            "text": "I measured the whole sports complex again, room by room. Twelve square metres were missing. Here they are.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -9387,7 +9387,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "The door. It doesn't close. Your athlete, [NAME_ATHLETE], interests me a great deal. In Hesperia, we have equipment that works. And heating. With golden radiators.",
+            "text": "The door. It doesn't close. Your athlete, [NAME_ATHLETE], interests me a great deal. In Hesperia, we have equipment that works. And in my training centre, even the radiators are golden.",
             "background": "sports_complex"
         },
         {
@@ -12324,7 +12324,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Nine thousand for a whistle! The buyer was wearing a red blazer and a false golden beard.",
+            "text": "Nine thousand for a whistle! The buyer was wearing a red blazer and a false beard.",
             "background": "office"
         },
         {

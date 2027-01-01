@@ -2153,7 +2153,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Auf dem Plan fehlten zwölf Quadratmeter. Hier sind sie.",
+            "text": "Ich habe den ganzen Sportkomplex neu vermessen, Raum für Raum. Es fehlten zwölf Quadratmeter. Hier sind sie.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -9387,7 +9387,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Die Tür. Sie schließt nicht. [NAME_ATHLETE] aus Ihrem Team interessiert mich sehr. In Hesperia haben wir Geräte, die funktionieren. Und eine Heizung. Mit goldenen Heizkörpern.",
+            "text": "Die Tür. Sie schließt nicht. [NAME_ATHLETE] aus Ihrem Team interessiert mich sehr. In Hesperia haben wir Geräte, die funktionieren. Und in meinem Trainingszentrum sind sogar die Heizkörper vergoldet.",
             "background": "sports_complex"
         },
         {
@@ -12324,7 +12324,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Neuntausend für eine Trillerpfeife! Der Käufer trug einen roten Blazer und einen falschen goldenen Bart.",
+            "text": "Neuntausend für eine Trillerpfeife! Der Käufer trug einen roten Blazer und einen falschen Bart.",
             "background": "office"
         },
         {
