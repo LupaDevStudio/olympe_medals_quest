@@ -195,5 +195,14 @@
             {"effects": {"reputation": 35}},
             {"effects": {"money": 9000}}
         ]
+    },
+    "clio_artwork": {
+        "character": "clio",
+        "conditions": {"min_year": 11, "seen_dialog": "clio_agency", "unlocked_characters": ["clio", "narcisse"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"money": -8000, "reputation": 25}},
+            {"probability": 0.5, "effects": {"money": 18000}, "failure": {"money": -14000, "reputation": -15}},
+            {"probability": 0.5, "effects": {"money": 5000, "reputation": 25}, "failure": {"reputation": -10}}
+        ]
     }
 }

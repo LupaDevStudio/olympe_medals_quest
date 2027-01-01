@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Ewiger Praktikant",
-            "description": "Begegne Ikarus in seinen fünf Berufen."
+            "description": "Begegne Ikarus in seinen sechs Berufen."
         },
         "medals_10": {
             "name": "Volle Vitrine",
@@ -1806,6 +1806,13 @@
                 "Versteigerung starten",
                 "Alles Jugendklubs schenken",
                 "Nur die Pfeife verkaufen"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Die Angabe berichtigen",
+                "Hektor im Inventar lassen",
+                "Hektor öffentlich ausstellen"
             ]
         }
     },

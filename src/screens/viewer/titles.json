@@ -39,9 +39,11 @@
   "clio_wall": "Clio – Le mur qui penche",
   "olympe_contract": "Olympe – Le traité d’amitié",
   "hector_fire": "Hector – Licenciements",
+  "clio_accounts": "Clio – La réunion des comptes",
   "hector_inspector": "Dimas – L’inspecteur des haltères",
   "diana_birthday": "Hector – L’anniversaire de Phil",
   "narcisse_sponsors": "Narcisse – Sponsors",
+  "clio_secret_room": "Narcisse – Les douze mètres carrés",
   "midas_hotel": "Midas et Daphnée – L’hôtel",
   "narcisse_offer": "Ariane – L’offre de Daphnée à Narcisse",
   "narcisse_lobbying": "Narcisse – Lobbying",
@@ -83,6 +85,7 @@
   "icarus_lawyer": "Icare – Stagiaire en droit",
   "icarus_cook": "Thérèse – Icare, stagiaire en cuisine",
   "icarus_journalist": "Ariane – Icare, stagiaire en journalisme",
+  "icarus_agency": "Clio – Icare, stagiaire à l’agence",
   "icarus_carpenter": "Simon – Icare, stagiaire charpentier",
   "icarus_coach": "Icare – Stagiaire de Phil",
   "dilemma_talent_scout": "Hector – La jeune prodige",
@@ -106,5 +109,6 @@
   "dilemma_diana_students": "Diane – Les douze étudiants",
   "dilemma_hector_fans": "Hector – Le siège des fans",
   "dilemma_ariane_school": "Ariane – La lettre de Léo",
-  "dilemma_narcisse_auction": "Narcisse – La vente aux enchères"
+  "dilemma_narcisse_auction": "Narcisse – La vente aux enchères",
+  "dilemma_clio_artwork": "Clio – L’œuvre d’art"
 }

@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Eternal intern",
-            "description": "Meet Icarus in his five jobs."
+            "description": "Meet Icarus in his six jobs."
         },
         "medals_10": {
             "name": "A full display case",
@@ -1806,6 +1806,13 @@
                 "Start the auction",
                 "Give everything to the youth clubs",
                 "Only sell the whistle"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Correct the declaration",
+                "Leave Hector in the inventory",
+                "Put Hector on display"
             ]
         }
     },

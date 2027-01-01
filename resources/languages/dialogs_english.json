@@ -1994,6 +1994,255 @@
             "background": "job_room"
         }
     ],
+    "clio_accounts": [
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Sit down. In order of seriousness.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "A meeting! What a good idea, Clio! What are we talking about?",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Your accounts. I did them all again. I had to lie down twice.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Hector. Your budget is twelve pages long. The last line is: \"Sorry.\"",
+            "background": "office",
+            "sound": "paper"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "I didn't know how to end it.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "With a total, Hector. One ends with a total.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Simon. Your invoice is carved on a plank. There is no price.",
+            "background": "office"
+        },
+        {
+            "character": "simon",
+            "expression": "neutral",
+            "text": "The price is on the other plank. I used it for the shelf.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "Narcisse! Line 1: \"Miscellaneous\". Line 2: \"Miscellaneous\". Line 3: \"Other miscellaneous\"!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Miscellaneous, Madam, is an art.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "An expense has a name, a date and an amount. You have imagination.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "proud",
+            "text": "Luckily, mine are perfect! I even rounded them off, to make them pretty!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Yes. To zero.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "embarrassed",
+            "text": "... I did think everything was very affordable.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(She hasn't looked at me yet. If I don't move...)",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Phil.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Yes, Ma'am!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Your accounts are correct. But there is clay on every page.",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "The result: under all these errors, there were 12,000 ¤ that had been forgotten.",
+            "background": "office"
+        },
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "12,000 ¤?! Let's celebrate! Let's buy balloons!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "NOBODY IS BUYING ANYTHING!",
+            "background": "office",
+            "shake": "weak"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "Ms Clio? I've done a total. The first one in my life. Is it good?",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "... It's wrong, Hector. But it's very nicely underlined.",
+            "background": "office"
+        }
+    ],
+    "clio_secret_room": [
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "Someone's knocking. Are you expecting anybody, Phil?",
+            "background": "secret_affairs_room",
+            "sound": "knock"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Here?! It's a secret room!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Twelve square metres were missing from the plan. Here they are.",
+            "background": "secret_affairs_room",
+            "enters": true
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "A mere cupboard, Madam. It says so on the door.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "With a swivel armchair?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "Our brooms have been working very hard.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "And this drawer? \"Secrets of our rivals\"?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Clio, I can explain everything...",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "This is a SCANDAL!",
+            "background": "secret_affairs_room",
+            "shake": "weak"
+        },
+        {
+            "character": "narcisse",
+            "expression": "sad",
+            "text": "Here we go. Go on, Madam. I'm used to it.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "Midas is filed BEFORE Daphne!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "surprised",
+            "text": "... I beg your pardon?",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "How do you ever find a secret in there?!",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "embarrassed",
+            "text": "I... look for it. For hours, sometimes.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Give me an hour, and some dividers.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "Phil. This woman is a treasure.",
+            "background": "secret_affairs_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(She has already started. She has just stuck a label on the lamp. \"Lamp\".)",
+            "background": "secret_affairs_room"
+        }
+    ],
     "narcisse_distribution": [
         {
             "character": "narcisse",
@@ -8688,6 +8937,100 @@
             "background": "conference_room"
         }
     ],
+    "icarus_agency": [
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "Don't touch anything, Phil. There is nothing left to touch.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Clio? What happened here?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "I took on a trainee.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "disinterested",
+            "text": "Don't tell me. He smiles all the time?",
+            "background": "job_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "happy",
+            "text": "Hello, Mr Phil! I've found my true calling: administration!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "I put away all four thousand files! Some were sticking out of the binder, so I cut off what was sticking out.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Those were the names.",
+            "background": "job_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "embarrassed",
+            "text": "But I've already found someone a job! Mr Hector!",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "Hector?! As what?",
+            "background": "job_room"
+        },
+        {
+            "character": "icarus",
+            "expression": "proud",
+            "text": "A scarecrow! They found him very natural.",
+            "background": "job_room"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "Phil! They're giving me a trial! The hat is included!",
+            "background": "job_room",
+            "enters": true
+        },
+        {
+            "character": "icarus",
+            "expression": "sad",
+            "text": "I'm sorry about your files, Ms Clio. Everything will have to be sorted again.",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "surprised",
+            "text": "Sort everything... again? All four thousand?",
+            "background": "job_room"
+        },
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Icarus. This is the most beautiful gift anyone has ever given me.",
+            "background": "job_room"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "happy",
+            "text": "(She has just thrown us out and locked the door. We can hear her humming.)",
+            "background": "job_room"
+        }
+    ],
     "icarus_carpenter": [
         {
             "character": "phil_coach",
@@ -11994,6 +12337,159 @@
             "character": "narcisse",
             "expression": "malicious",
             "text": "He's hoping to find your secret in it. I didn't tell him that the ball has been stuck for ten years.",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork": [
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "Phil. I was checking our taxes. There is a work of art on page 8.",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "We have a work of art?",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "\"Seated Minister, mixed media\".",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "But... that's Hector!",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "proud",
+            "text": "A minister is taxable, Phil. A work of art is not.",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "I'm a work of art?",
+            "background": "office",
+            "enters": true
+        },
+        {
+            "character": "clio",
+            "expression": "angry",
+            "text": "You are a false declaration, Hector! It must be corrected!",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "thinking",
+            "text": "(Clio is handing me a form. Narcisse is handing Hector a feather duster. What should I do?)",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork_1": [
+        {
+            "character": "clio",
+            "expression": "happy",
+            "text": "Signed. Dated. Stamped. What a lovely day!",
+            "background": "office",
+            "sound": "stamp"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "So I'm not a work of art anymore?",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "You are still an original, Hector. That's rarer.",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork_2": [
+        {
+            "character": "narcisse",
+            "expression": "happy",
+            "text": "The inspector has just left. He walked around Hector three times and found him \"striking\".",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "proud",
+            "text": "I didn't breathe once!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "sad",
+            "text": "I'm going to file this. Under \"S\". For \"shame\".",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork_2_failure": [
+        {
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "The inspector has just left. The work of art sneezed.",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "embarrassed",
+            "text": "It was the feather duster!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "neutral",
+            "text": "The fine is in the name of the artist. Apparently that's you, Phil.",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork_3": [
+        {
+            "character": "olympe",
+            "expression": "delighted",
+            "text": "Three hundred visitors, Phil! They're queueing to see \"Seated Minister\"!",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "happy",
+            "text": "A lady found me deeply moving! I hadn't even said anything yet!",
+            "background": "office"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "So the declaration is accurate. And the queue is perfectly straight.",
+            "background": "office"
+        }
+    ],
+    "dilemma_clio_artwork_3_failure": [
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "Three visitors, Phil. Two of them were looking for the toilets.",
+            "background": "office"
+        },
+        {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "And the third one?",
+            "background": "office"
+        },
+        {
+            "character": "hector",
+            "expression": "sad",
+            "text": "My cousin. He asked if I was for sale, then he laughed.",
             "background": "office"
         }
     ]

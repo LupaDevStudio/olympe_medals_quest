@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Stagiaire à vie",
-            "description": "Croiser Icare dans ses cinq métiers."
+            "description": "Croiser Icare dans ses six métiers."
         },
         "medals_10": {
             "name": "Vitrine bien remplie",
@@ -1806,6 +1806,13 @@
                 "Lancer les enchères",
                 "Offrir les affaires aux jeunes clubs",
                 "Vendre seulement le sifflet"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Corriger la déclaration",
+                "Laisser Hector à l'inventaire",
+                "Exposer Hector au public"
             ]
         }
     },

@@ -15,7 +15,8 @@ export const DIALOGS_DILEMMAS: Record<string, string> = {
 };
 /** Each one with a different job. */
 const DIALOGS_ICARUS = [
-  'icarus_lawyer', 'icarus_cook', 'icarus_journalist', 'icarus_carpenter', 'icarus_coach'];
+  'icarus_lawyer', 'icarus_cook', 'icarus_journalist', 'icarus_agency', 'icarus_carpenter',
+  'icarus_coach'];
 /** Panic of Hector when the team is empty. */
 export const DIALOGS_NO_ATHLETES = ['hector_no_athletes', 'hector_no_athletes_early'];
 

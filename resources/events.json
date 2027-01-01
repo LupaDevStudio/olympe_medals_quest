@@ -334,6 +334,46 @@
             },
             "effects": {}
         },
+        "clio_accounts": {
+            "year": 14,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    2
+                ],
+                "unlocked_characters": [
+                    "narcisse",
+                    "simon"
+                ]
+            },
+            "effects": {
+                "money": 12000
+            }
+        },
+        "clio_secret_room": {
+            "character": "narcisse",
+            "year": 15,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "ariane_secret_room_built",
+                    1
+                ],
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "narcisse",
+                    "clio"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
         "narcisse_distribution": {
             "year": 5,
             "trimester": 3,
@@ -1167,6 +1207,24 @@
                     "conference_room",
                     1
                 ]
+            },
+            "effects": {}
+        },
+        "icarus_agency": {
+            "character": "clio",
+            "year": 16,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_lawyer",
+                "unlocked_characters": [
+                    "clio"
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
+                "before_ending": true
             },
             "effects": {}
         },

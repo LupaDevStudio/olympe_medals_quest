@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Becario eterno",
-            "description": "Cruzarte con Ícaro en sus cinco trabajos."
+            "description": "Cruzarte con Ícaro en sus seis trabajos."
         },
         "medals_10": {
             "name": "Vitrina bien llena",
@@ -1806,6 +1806,13 @@
                 "Empezar la subasta",
                 "Regalarlo a los clubes juveniles",
                 "Vender solo el silbato"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Corregir la declaración",
+                "Dejar a Héctor en el inventario",
+                "Exponer a Héctor al público"
             ]
         }
     },

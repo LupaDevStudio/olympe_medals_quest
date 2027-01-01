@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Estagiário vitalício",
-            "description": "Encontrar Ícaro em seus cinco empregos."
+            "description": "Encontrar Ícaro em seus seis empregos."
         },
         "medals_10": {
             "name": "Vitrine cheia",
@@ -1806,6 +1806,13 @@
                 "Começar o leilão",
                 "Dar tudo aos clubes juvenis",
                 "Vender só o apito"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Corrigir a declaração",
+                "Deixar o Heitor no inventário",
+                "Expor o Heitor ao público"
             ]
         }
     },

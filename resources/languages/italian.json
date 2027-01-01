@@ -1364,7 +1364,7 @@
         },
         "icarus": {
             "name": "Stagista a vita",
-            "description": "Incrociare Icaro nei suoi cinque lavori."
+            "description": "Incrociare Icaro nei suoi sei lavori."
         },
         "medals_10": {
             "name": "Vetrina ben fornita",
@@ -1806,6 +1806,13 @@
                 "Aprire l'asta",
                 "Regalare tutto ai club giovanili",
                 "Vendere solo il fischietto"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Correggere la dichiarazione",
+                "Lasciare Ettore nell'inventario",
+                "Esporre Ettore al pubblico"
             ]
         }
     },
