@@ -37,8 +37,8 @@ from audio_tools import (
 SOUNDS_FOLDER = Path(__file__).resolve().parent.parent.parent / "resources" / "sounds"
 SAMPLE_RATE = 32000
 
-# Loudness in LUFS of the events, and of the sounds heard behind the voices
-EVENT, AMBIENCE = -17, -21
+# Loudness in LUFS of the events, of the sounds heard behind the voices, and of the continuous ones
+EVENT, AMBIENCE, BACKGROUND = -17, -21, -28
 
 # Name in the game: (loudness, duration of the final fade, parts)
 # Part: (number of the recording, start, end, time in the result, speed, volume)
@@ -64,7 +64,7 @@ SOUNDS: dict[str, tuple[float, float, list[tuple[int, float, float, float, float
     "power_off": (EVENT, 0.2, [(1092, 0.27, 0.9, 0, 1, 1)]),
     "power_on": (EVENT, 0.2, [(1092, 2.4, 3, 0, 1, 1)]),
     "saw": (EVENT, 0.15, [(559, 1.75, 6, 0, 1, 1)]),
-    "sea": (AMBIENCE, 4, [(267, 20, 45, 0, 1, 1)]),
+    "sea": (BACKGROUND, 4, [(267, 20, 45, 0, 1, 1)]),
     "ship_horn": (EVENT, 0.4, [(3507, 0, 4.4, 0, 1, 1)]),
     "stamp": (EVENT, 0.1, [(2460, 0.06, 0.5, 0, 1, 1)]),
     "toast": (EVENT, 0.1, [(1330, 0.03, 0.55, 0, 1, 1), (1330, 0.03, 0.55, 0.21, 1.06, 0.8)]),

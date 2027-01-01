@@ -12,7 +12,7 @@ Pour remplacer un bruitage par un enregistrement, posez un fichier WAV du même 
 
 ## Les bruitages des dialogues
 
-Ils viennent de [La Sonothèque](https://lasonotheque.org), sous licence CC0. `prepare_dialog_sounds.py` découpe les enregistrements et leur donne le même volume : environ -17 LUFS pour les événements, -21 LUFS pour les ambiances. Les passages gardés sont dans `SOUNDS`, et les liens dans `licenses/credits.json`. Pour changer une découpe, téléchargez les enregistrements dans un dossier, puis :
+Ils viennent de [La Sonothèque](https://lasonotheque.org), sous licence CC0. `prepare_dialog_sounds.py` découpe les enregistrements et leur donne le même volume : environ -17 LUFS pour les événements, -21 LUFS pour les ambiances, -28 LUFS pour la mer, qui est continue. Les passages gardés sont dans `SOUNDS`, et les liens dans `licenses/credits.json`. Pour changer une découpe, téléchargez les enregistrements dans un dossier, puis :
 
 ```bash
 python design/sounds/prepare_dialog_sounds.py "CHEMIN/VERS/LES/ENREGISTREMENTS"
