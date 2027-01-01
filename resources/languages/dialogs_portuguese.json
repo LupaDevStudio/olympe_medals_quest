@@ -1898,7 +1898,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Tudo se vende, caro colega. Senhora, ofereço o dobro do seu salário. E uma mesa de ouro maciço.",
+            "text": "Tudo se vende, caro colega. Senhora, ofereço o dobro do seu salário. E uma mesa folheada a ouro.",
             "background": "job_room"
         },
         {
@@ -1916,14 +1916,14 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Aqui está! Tinta dourada em papel dourado!",
+            "text": "Aqui está! Tudo em tinta dourada! Até as vírgulas!",
             "background": "job_room",
             "sound": "paper"
         },
         {
             "character": "clio",
             "expression": "disinterested",
-            "text": "Não dá para ler.",
+            "text": "Brilha. Não dá para ler.",
             "background": "job_room"
         },
         {
@@ -2944,7 +2944,7 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Midas, treinador da grande, da imensa, da modesta Hesperia. E o senhor deve ser o oleiro!",
+            "text": "Midas, treinador da grande, da imensa, da modesta Hesperia. E o senhor deve ser o oleiro! Tome, meu cartão. Folheado a ouro.",
             "background": "fight_desk"
         },
         {
@@ -4519,7 +4519,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "(Não. Eles não vão... Eles têm panelas. TODOS eles têm panelas.)",
+            "text": "(Não. Eles não vão... Eles têm panelas. TODOS eles têm panelas. Douradas.)",
             "background": "stadium",
             "sound": "pans"
         },
@@ -7839,7 +7839,7 @@
         {
             "character": "midas",
             "expression": "neutral",
-            "text": "... De vinte e quatro centímetros?",
+            "text": "... De vinte e quatro centímetros? Dá para dourar?",
             "background": "fight_banquet"
         },
         {
@@ -9044,7 +9044,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "A porta. Ela não fecha. [NAME_ATHLETE], da sua equipe, me interessa muito. Em Hesperia, temos equipamentos que funcionam. E aquecimento.",
+            "text": "A porta. Ela não fecha. [NAME_ATHLETE], da sua equipe, me interessa muito. Em Hesperia, temos equipamentos que funcionam. E aquecimento. Com aquecedores dourados.",
             "background": "sports_complex"
         },
         {
@@ -11395,7 +11395,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Ele trouxe o melhor corredor dele, Phil. Mas pôs tênis novos nele hoje cedo. Eu não disse nada.",
+            "text": "Ele trouxe o melhor corredor dele, Phil. Mas pôs tênis novos nele hoje cedo. Dourados. Eu não disse nada.",
             "background": "sports_complex"
         },
         {
@@ -11416,7 +11416,7 @@
         {
             "character": "midas",
             "expression": "angry",
-            "text": "Foram os tênis! Eram novos demais!",
+            "text": "Foram os tênis! Eram novos demais! E dourados demais!",
             "background": "sports_complex"
         },
         {
@@ -11981,7 +11981,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Nove mil por um apito! O comprador usava um blazer vermelho e uma barba falsa.",
+            "text": "Nove mil por um apito! O comprador usava um blazer vermelho e uma barba falsa dourada.",
             "background": "office"
         },
         {

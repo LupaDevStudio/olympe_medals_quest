@@ -1898,7 +1898,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Todo se vende, querido colega. Señora, le ofrezco el doble de su sueldo. Y un escritorio de oro macizo.",
+            "text": "Todo se vende, querido colega. Señora, le ofrezco el doble de su sueldo. Y un escritorio chapado en oro.",
             "background": "job_room"
         },
         {
@@ -1916,14 +1916,14 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "¡Aquí lo tiene! ¡Tinta dorada sobre papel dorado!",
+            "text": "¡Aquí lo tiene! ¡Todo con tinta dorada! ¡Hasta las comas!",
             "background": "job_room",
             "sound": "paper"
         },
         {
             "character": "clio",
             "expression": "disinterested",
-            "text": "No se puede leer.",
+            "text": "Brilla. No se puede leer.",
             "background": "job_room"
         },
         {
@@ -2944,7 +2944,7 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Midas, entrenador de la grande, de la inmensa, de la modesta Hesperia. ¡Y usted debe de ser el alfarero!",
+            "text": "Midas, entrenador de la grande, de la inmensa, de la modesta Hesperia. ¡Y usted debe de ser el alfarero! Tenga, mi tarjeta. Con pan de oro.",
             "background": "fight_desk"
         },
         {
@@ -4519,7 +4519,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "(No. No irán a... Llevan cacerolas. TODOS llevan cacerolas.)",
+            "text": "(No. No irán a... Llevan cacerolas. TODOS llevan cacerolas. Doradas.)",
             "background": "stadium",
             "sound": "pans"
         },
@@ -7839,7 +7839,7 @@
         {
             "character": "midas",
             "expression": "neutral",
-            "text": "... ¿De veinticuatro centímetros?",
+            "text": "... ¿De veinticuatro centímetros? ¿Se podrán dorar?",
             "background": "fight_banquet"
         },
         {
@@ -9044,7 +9044,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "La puerta. No cierra. [NAME_ATHLETE], de su equipo, me interesa mucho. En Hesperia tenemos material que funciona. Y calefacción.",
+            "text": "La puerta. No cierra. [NAME_ATHLETE], de su equipo, me interesa mucho. En Hesperia tenemos material que funciona. Y calefacción. Con radiadores dorados.",
             "background": "sports_complex"
         },
         {
@@ -11395,7 +11395,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Ha traído a su mejor corredor, Phil. Pero esta mañana le ha puesto zapatillas nuevas. Yo no digo nada.",
+            "text": "Ha traído a su mejor corredor, Phil. Pero esta mañana le ha puesto zapatillas nuevas. Doradas. Yo no digo nada.",
             "background": "sports_complex"
         },
         {
@@ -11416,7 +11416,7 @@
         {
             "character": "midas",
             "expression": "angry",
-            "text": "¡Han sido las zapatillas! ¡Eran demasiado nuevas!",
+            "text": "¡Han sido las zapatillas! ¡Eran demasiado nuevas! ¡Y demasiado doradas!",
             "background": "sports_complex"
         },
         {
@@ -11981,7 +11981,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "¡Nueve mil por un silbato! El comprador llevaba un blazer rojo y una barba postiza.",
+            "text": "¡Nueve mil por un silbato! El comprador llevaba un blazer rojo y una barba postiza dorada.",
             "background": "office"
         },
         {

@@ -1898,7 +1898,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Alles ist zu verkaufen, lieber Kollege. Gnädige Frau, ich biete Ihnen das doppelte Gehalt. Und einen Schreibtisch aus massivem Gold.",
+            "text": "Alles ist zu verkaufen, lieber Kollege. Gnädige Frau, ich biete Ihnen das doppelte Gehalt. Und einen vergoldeten Schreibtisch.",
             "background": "job_room"
         },
         {
@@ -1916,14 +1916,14 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Hier ist er! Goldene Tinte auf goldenem Papier!",
+            "text": "Hier ist er! Ganz mit goldener Tinte! Sogar die Kommas!",
             "background": "job_room",
             "sound": "paper"
         },
         {
             "character": "clio",
             "expression": "disinterested",
-            "text": "Das kann man nicht lesen.",
+            "text": "Das glänzt. Man kann es nicht lesen.",
             "background": "job_room"
         },
         {
@@ -2944,7 +2944,7 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Midas, Trainer des großen, des gewaltigen, des bescheidenen Hesperia. Und Sie müssen der Töpfer sein!",
+            "text": "Midas, Trainer des großen, des gewaltigen, des bescheidenen Hesperia. Und Sie müssen der Töpfer sein! Hier, meine Karte. Mit Blattgold.",
             "background": "fight_desk"
         },
         {
@@ -4519,7 +4519,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "(Nein. Sie werden doch nicht ... Sie haben Kochtöpfe. Sie haben ALLE Kochtöpfe.)",
+            "text": "(Nein. Sie werden doch nicht ... Sie haben Kochtöpfe. Sie haben ALLE Kochtöpfe. Goldene.)",
             "background": "stadium",
             "sound": "pans"
         },
@@ -7839,7 +7839,7 @@
         {
             "character": "midas",
             "expression": "neutral",
-            "text": "... Vierundzwanzig Zentimeter?",
+            "text": "... Vierundzwanzig Zentimeter? Darf man sie vergolden?",
             "background": "fight_banquet"
         },
         {
@@ -9044,7 +9044,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Die Tür. Sie schließt nicht. [NAME_ATHLETE] aus Ihrem Team interessiert mich sehr. In Hesperia haben wir Geräte, die funktionieren. Und eine Heizung.",
+            "text": "Die Tür. Sie schließt nicht. [NAME_ATHLETE] aus Ihrem Team interessiert mich sehr. In Hesperia haben wir Geräte, die funktionieren. Und eine Heizung. Mit goldenen Heizkörpern.",
             "background": "sports_complex"
         },
         {
@@ -11395,7 +11395,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Er hat seinen besten Läufer dabei, Phil. Aber der trägt seit heute Morgen nagelneue Schuhe. Ich sag's ja nur.",
+            "text": "Er hat seinen besten Läufer dabei, Phil. Aber der trägt seit heute Morgen nagelneue Schuhe. Goldene. Ich sag's ja nur.",
             "background": "sports_complex"
         },
         {
@@ -11416,7 +11416,7 @@
         {
             "character": "midas",
             "expression": "angry",
-            "text": "Es lag an den Schuhen! Sie waren zu neu!",
+            "text": "Es lag an den Schuhen! Sie waren zu neu! Und zu golden!",
             "background": "sports_complex"
         },
         {
@@ -11981,7 +11981,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Neuntausend für eine Trillerpfeife! Der Käufer trug einen roten Blazer und einen falschen Bart.",
+            "text": "Neuntausend für eine Trillerpfeife! Der Käufer trug einen roten Blazer und einen falschen goldenen Bart.",
             "background": "office"
         },
         {

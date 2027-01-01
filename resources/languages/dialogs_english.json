@@ -1898,7 +1898,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Everything is for sale, dear colleague. Madam, I offer you twice your salary. And a solid gold desk.",
+            "text": "Everything is for sale, dear colleague. Madam, I offer you twice your salary. And a gold-plated desk.",
             "background": "job_room"
         },
         {
@@ -1916,14 +1916,14 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Here it is! Golden ink, on golden paper!",
+            "text": "Here it is! All in golden ink! Even the commas!",
             "background": "job_room",
             "sound": "paper"
         },
         {
             "character": "clio",
             "expression": "disinterested",
-            "text": "It can't be read.",
+            "text": "It shines. It can't be read.",
             "background": "job_room"
         },
         {
@@ -2944,7 +2944,7 @@
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Midas, coach of the great, the immense, the modest Hesperia. And you must be the potter!",
+            "text": "Midas, coach of the great, the immense, the modest Hesperia. And you must be the potter! Here, my card. In gold leaf.",
             "background": "fight_desk"
         },
         {
@@ -4519,7 +4519,7 @@
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "(No. They're not going to... They have saucepans. They ALL have saucepans.)",
+            "text": "(No. They're not going to... They have saucepans. They ALL have saucepans. Golden ones.)",
             "background": "stadium",
             "sound": "pans"
         },
@@ -7839,7 +7839,7 @@
         {
             "character": "midas",
             "expression": "neutral",
-            "text": "... Twenty-four-centimetre ones?",
+            "text": "... Twenty-four-centimetre ones? Could we gild them?",
             "background": "fight_banquet"
         },
         {
@@ -9044,7 +9044,7 @@
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "The door. It doesn't close. Your athlete, [NAME_ATHLETE], interests me a great deal. In Hesperia, we have equipment that works. And heating.",
+            "text": "The door. It doesn't close. Your athlete, [NAME_ATHLETE], interests me a great deal. In Hesperia, we have equipment that works. And heating. With golden radiators.",
             "background": "sports_complex"
         },
         {
@@ -11395,7 +11395,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "He's brought his best runner, Phil. But he gave them brand-new shoes this morning. Just an observation.",
+            "text": "He's brought his best runner, Phil. But he gave them brand-new shoes this morning. Golden ones. Just an observation.",
             "background": "sports_complex"
         },
         {
@@ -11416,7 +11416,7 @@
         {
             "character": "midas",
             "expression": "angry",
-            "text": "It was the shoes! They were too new!",
+            "text": "It was the shoes! They were too new! And too golden!",
             "background": "sports_complex"
         },
         {
@@ -11981,7 +11981,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Nine thousand for a whistle! The buyer was wearing a red blazer and a false beard.",
+            "text": "Nine thousand for a whistle! The buyer was wearing a red blazer and a false golden beard.",
             "background": "office"
         },
         {
