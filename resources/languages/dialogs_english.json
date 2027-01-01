@@ -4451,7 +4451,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "That's the whole point! No more brooms! I even have a swivel chair. Look, I can turn around slowly.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "ariane",
@@ -4542,7 +4543,8 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Me? Never. I have a swivel chair.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "phil_coach",
@@ -4673,7 +4675,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Narcisse swivelled his chair around to sulk. Even from behind, I could see him choosing a stamp.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_honest_secret_room": [
@@ -4792,7 +4795,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(This time, she smiled at me. And as soon as she was gone, Narcisse spun his chair around. Two full turns.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_first_bribe": [

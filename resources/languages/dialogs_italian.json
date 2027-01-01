@@ -4451,7 +4451,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "È proprio questo il bello! Basta scope! Ho perfino una poltrona girevole. Guarda, posso voltarmi lentamente.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "ariane",
@@ -4542,7 +4543,8 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Io? Mai. Ho una poltrona girevole.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "phil_coach",
@@ -4673,7 +4675,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Narciso ha girato la poltrona per tenere il broncio. Anche di spalle, l'ho visto scegliere un francobollo.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_honest_secret_room": [
@@ -4792,7 +4795,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Stavolta mi ha sorriso. E appena è uscita, Narciso ha fatto girare la poltrona. Due giri completi.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_first_bribe": [

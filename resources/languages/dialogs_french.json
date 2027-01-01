@@ -4451,7 +4451,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "C'est tout l'intérêt ! Fini, les balais ! J'ai même un fauteuil qui pivote. Regarde, je peux me retourner lentement.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "ariane",
@@ -4542,7 +4543,8 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Moi ? Jamais. J'ai un fauteuil qui pivote.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "phil_coach",
@@ -4673,7 +4675,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Narcisse a fait pivoter son fauteuil pour bouder. De dos, je l'ai quand même vu choisir un timbre.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_honest_secret_room": [
@@ -4792,7 +4795,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Cette fois, elle m'a souri. Et dès qu'elle est partie, Narcisse a fait tourner son fauteuil. Deux tours complets.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_first_bribe": [

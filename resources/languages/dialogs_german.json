@@ -4451,7 +4451,8 @@
             "character": "narcisse",
             "expression": "happy",
             "text": "Das ist ja der Sinn der Sache! Schluss mit den Besen! Ich habe sogar einen Drehsessel. Schau, ich kann mich langsam umdrehen.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "ariane",
@@ -4542,7 +4543,8 @@
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Ich? Niemals. Ich habe einen Drehsessel.",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         },
         {
             "character": "phil_coach",
@@ -4673,7 +4675,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Narziss hat seinen Sessel umgedreht, um zu schmollen. Trotzdem habe ich von hinten gesehen, wie er eine Briefmarke aussuchte.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_honest_secret_room": [
@@ -4792,7 +4795,8 @@
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Diesmal hat sie mich angelächelt. Und kaum war sie weg, hat Narziss seinen Sessel gedreht. Zwei ganze Runden.)",
-            "background": "secret_affairs_room"
+            "background": "secret_affairs_room",
+            "sound": "chair"
         }
     ],
     "narcisse_first_bribe": [
