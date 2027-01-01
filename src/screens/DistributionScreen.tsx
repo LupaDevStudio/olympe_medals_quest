@@ -13,6 +13,7 @@ import { Touchable } from '../components/Touchable';
 import { SPORTS, SPORTS_IDS } from '../engine/data';
 import { getRank } from '../engine/skills';
 import { getAthletesForFight } from '../engine/sorting';
+import type { GuideTargetId } from '../guides/targets';
 import { TEXT } from '../i18n/text';
 import { openMessage } from '../popups';
 import { COLORS, FONT_SIZES, LINES, RADIUS, RANK_COLORS, useUnit } from '../theme';
@@ -26,11 +27,10 @@ const BADGE_SIZE = 46;
 type TileProps = {
   sportId: string;
   size: number;
-  /** Whether the guide shows this sport. */
-  isExplained: boolean;
+  guideId?: GuideTargetId;
 };
 
-function Tile({ sportId, size, isExplained }: TileProps) {
+function Tile({ sportId, size, guideId }: TileProps) {
   const unit = useUnit();
   const game = useGame();
   const texts = TEXT.data.distribution;
@@ -43,7 +43,7 @@ function Tile({ sportId, size, isExplained }: TileProps) {
     : recruits > 0 ? TEXT.replaceNumber(texts.candidates, recruits) : texts.nobody;
   return (
     <Touchable
-      label={`${name}, ${text}`} guideId={isExplained ? 'distribution_tile' : undefined}
+      label={`${name}, ${text}`} guideId={guideId}
       onPress={() => {
         if (isCovered) {
           ROUTER.navigate('team', { filters: { sportId, group: 'all' } });
@@ -98,8 +98,10 @@ export function DistributionScreen() {
   const { distribution: texts, general } = TEXT.data;
   const sports = SPORTS_IDS.filter(id => game.unlockedSports.includes(id));
   const covered = sports.filter(id => game.team.some(athlete => id in athlete.sports));
-  // The guide is about the sports without anybody
+  // The guide shows a sport with somebody, then one without anybody
   const explainedSport = sports.find(id => !covered.includes(id)) ?? sports[0];
+  const getGuideId = (id: string) => id === explainedSport ? 'distribution_tile'
+    : id === covered[0] ? 'distribution_covered' : undefined;
   const levels = [1, 2, 3].map(level => sports.filter(id => SPORTS[id].category === level));
   return (
     <Screen
@@ -118,8 +120,8 @@ export function DistributionScreen() {
                 <View key={index} style={{ gap: GAP * unit }}>
                   <Label font="title" color={COLORS.grayText}>{`${general.level} ${index + 1}`}</Label>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: GAP * unit }}>
-                    {ids.map(id => 
-                      <Tile key={id} sportId={id} size={size} isExplained={id === explainedSport} />)}
+                    {ids.map(id =>
+                      <Tile key={id} sportId={id} size={size} guideId={getGuideId(id)} />)}
                   </View>
                 </View>
               ))}

@@ -1921,7 +1921,10 @@
         "center_stop": "Pour le reprendre avant, c'est ici. Il manque les compétitions d'été, mais vous pouvez l'inscrire au FIGHT.",
         "center_tab": "Voici l'onglet de mes élèves, avec leur bilan. L'excellence a un coût. Il est juste là, aligné à droite.",
         "center_settings": "Les réglages de l'académie sont ici : le mode Économie ou Performance, et le budget à partager entre mes élèves.",
-        "distribution_tile": "Voici mon tableau. En rouge, les sports que personne ne pratique. Touche-les pour voir les candidats, et vite : ils me font mal aux yeux.",
+        "distribution_menu": "Mon tableau est accroché dans le menu Équipe. Après toi.",
+        "distribution_tab": "Un onglet entier, rien que pour lui : Répartition. C'est la moindre des choses.",
+        "distribution_covered": "Chaque case est un sport. En dessous : le rang de notre meilleur athlète, et combien le pratiquent. Touche-la pour les voir.",
+        "distribution_tile": "En rouge, les sports que personne ne pratique. Touche-les pour voir les candidats, et vite : ils me font mal aux yeux.",
         "pin_portrait": "Le badge sur le portrait montre son meilleur sport. Mais cet athlète en pratique plusieurs, et il y a de la place pour quatre badges !",
         "pin_sport": "Touche « @ » pour l'épingler sur le portrait, à côté du premier.",
         "pin_end": "Et voilà ! Les sports avec une épingle dorée sont sur le portrait. Touche-les à nouveau pour les enlever. Moi, personne ne m'a jamais épinglé."

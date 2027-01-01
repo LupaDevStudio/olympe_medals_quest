@@ -1921,7 +1921,10 @@
         "center_stop": "To take them back earlier, it's here. They miss the summer competitions, but you can enter them in the FIGHT.",
         "center_tab": "Here is the tab of my pupils, with their balance. Excellence has a cost. It's right there, aligned to the right.",
         "center_settings": "The academy's settings are here: the Economy or Performance mode, and the budget shared between my pupils.",
-        "distribution_tile": "Here is my board. In red, the sports nobody practises. Touch them to see the candidates, and quickly: they hurt my eyes.",
+        "distribution_menu": "My board is hanging in the Team menu. After you.",
+        "distribution_tab": "A whole tab, just for it: Distribution. It's the least it deserves.",
+        "distribution_covered": "Each tile is a sport. Below: the rank of our best athlete, and how many practise it. Touch it to see them.",
+        "distribution_tile": "In red, the sports nobody practises. Touch them to see the candidates, and quickly: they hurt my eyes.",
         "pin_portrait": "The badge on the portrait shows the best sport. But this athlete practises several, and there is room for four badges!",
         "pin_sport": "Touch “@” to pin it to the portrait, next to the first one.",
         "pin_end": "There you go! The sports with a golden pin are on the portrait. Touch them again to remove them. Nobody has ever pinned me."

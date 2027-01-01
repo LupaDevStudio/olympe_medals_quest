@@ -1921,7 +1921,10 @@
         "center_stop": "Para recuperarlo antes, es aquí. Se pierde las competiciones de verano, pero puede inscribirlo en el FIGHT.",
         "center_tab": "Esta es la pestaña de mis alumnos, con su balance. La excelencia tiene un coste. Está justo ahí, alineado a la derecha.",
         "center_settings": "Aquí están los ajustes de la academia: el modo Económico o Rendimiento, y el presupuesto que se reparten mis alumnos.",
-        "distribution_tile": "Este es mi tablero. En rojo, los deportes que nadie practica. Tócalos para ver a los candidatos, y rápido: me hacen daño a la vista.",
+        "distribution_menu": "Mi tablero está colgado en el menú Equipo. Tú primero.",
+        "distribution_tab": "Una pestaña entera, solo para él: Reparto. Es lo mínimo.",
+        "distribution_covered": "Cada casilla es un deporte. Debajo: el rango de nuestro mejor atleta y cuántos lo practican. Tócala para verlos.",
+        "distribution_tile": "En rojo, los deportes que nadie practica. Tócalos para ver a los candidatos, y rápido: me hacen daño a la vista.",
         "pin_portrait": "La insignia del retrato muestra su mejor deporte. Pero este atleta practica varios, ¡y hay sitio para cuatro insignias!",
         "pin_sport": "Toca «@» para fijarlo en el retrato, junto al primero.",
         "pin_end": "¡Ya está! Los deportes con un alfiler dorado están en el retrato. Tócalos otra vez para quitarlos. A mí nadie me ha fijado nunca."

@@ -31,12 +31,19 @@ export const PLANNING_GUIDES: Record<string, PlanningGuide> = {
 /** Dialog of the first character who wants to talk to the user. */
 const FIRST_MEETING = 'olympe_first_donation';
 
-type MenuGuide = { dialog: string; date: [number, number]; menu?: MenuId; tab?: string };
+type MenuGuide = {
+  /** Dialog launching the guide at a given date, otherwise it is launched by an effect. */
+  dialog?: string;
+  date?: [number, number];
+  menu?: MenuId;
+  tab?: string;
+};
 /** Menus to discover, once the dialog introducing them has been seen. */
 export const MENU_GUIDES: Record<string, MenuGuide> = {
   recruit: { dialog: 'hector_recruit', date: [5, 1], menu: 'team', tab: 'recruit' },
   objectives: { dialog: 'olympe_missions', date: [5, 2], menu: 'objectives' },
   sports_complex: { dialog: 'ariane_interviews', date: [5, 3], menu: 'sports_complex' },
+  distribution: { menu: 'team', tab: 'distribution' },
 };
 
 /** Place of the explanations displayed in the popup used to choose an activity. */
@@ -154,7 +161,8 @@ export const EXPLANATIONS: Record<string, Explanation> = {
   distribution: {
     place: 'distribution',
     character: 'narcisse',
-    steps: [['distribution_tile', 'distribution_tile']],
+    steps: [
+      ['distribution_covered', 'distribution_covered'], ['distribution_tile', 'distribution_tile']],
   },
   official_sports: {
     place: 'sports_menu',
@@ -274,7 +282,8 @@ export function getCurrentGuide(game: Game): string | null {
   if (!isFight) {
     // A new menu is shown just after its dialog, even if someone else is waiting
     for (const [id, { date, dialog, menu }] of Object.entries(MENU_GUIDES)) {
-      if (isNow(date) && game.seenDialogs.includes(dialog) && (isFree || menu !== undefined)) {
+      if (date !== undefined && isNow(date) && game.seenDialogs.includes(dialog!) &&
+          (isFree || menu !== undefined)) {
         candidates.push(id);
       }
     }

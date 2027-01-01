@@ -1921,7 +1921,10 @@
         "center_stop": "Per riprenderlo prima, è qui. Si perde le gare estive, ma può iscriverlo al FIGHT.",
         "center_tab": "Ecco la scheda dei miei allievi, con il loro bilancio. L'eccellenza ha un costo. È proprio lì, allineato a destra.",
         "center_settings": "Le impostazioni dell'accademia sono qui: la modalità Economia o Prestazione, e il budget da dividere tra i miei allievi.",
-        "distribution_tile": "Ecco il mio tabellone. In rosso, gli sport che nessuno pratica. Toccali per vedere i candidati, e in fretta: mi feriscono gli occhi.",
+        "distribution_menu": "Il mio tabellone è appeso nel menu Squadra. Dopo di te.",
+        "distribution_tab": "Una scheda intera, tutta per lui: Ripartizione. È il minimo.",
+        "distribution_covered": "Ogni casella è uno sport. Sotto: il rango del nostro miglior atleta e quanti lo praticano. Toccala per vederli.",
+        "distribution_tile": "In rosso, gli sport che nessuno pratica. Toccali per vedere i candidati, e in fretta: mi feriscono gli occhi.",
         "pin_portrait": "Il distintivo sul ritratto mostra il suo sport migliore. Ma questo atleta ne pratica diversi, e c'è posto per quattro distintivi!",
         "pin_sport": "Tocca «@» per fissarlo sul ritratto, accanto al primo.",
         "pin_end": "Ecco fatto! Gli sport con una puntina dorata sono sul ritratto. Toccali di nuovo per toglierli. Nessuno ha mai fissato me."

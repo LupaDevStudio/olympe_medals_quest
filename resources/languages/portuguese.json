@@ -1921,7 +1921,10 @@
         "center_stop": "Para pegá-lo de volta antes, é aqui. Ele perde as competições de verão, mas o senhor pode inscrevê-lo no FIGHT.",
         "center_tab": "Esta é a aba dos meus alunos, com o balanço deles. A excelência tem um custo. Está logo ali, alinhado à direita.",
         "center_settings": "As configurações da academia estão aqui: o modo Econômico ou Desempenho, e o orçamento dividido entre os meus alunos.",
-        "distribution_tile": "Aqui está meu quadro. Em vermelho, os esportes que ninguém pratica. Toque neles para ver os candidatos, e rápido: eles me doem nos olhos.",
+        "distribution_menu": "Meu quadro está pendurado no menu Equipe. Primeiro você.",
+        "distribution_tab": "Uma aba inteira, só para ele: Distribuição. É o mínimo.",
+        "distribution_covered": "Cada quadrado é um esporte. Embaixo: a classe do nosso melhor atleta e quantos o praticam. Toque nele para vê-los.",
+        "distribution_tile": "Em vermelho, os esportes que ninguém pratica. Toque neles para ver os candidatos, e rápido: eles me doem nos olhos.",
         "pin_portrait": "O emblema no retrato mostra seu melhor esporte. Mas este atleta pratica vários, e há lugar para quatro emblemas!",
         "pin_sport": "Toque em “@” para fixá-lo no retrato, ao lado do primeiro.",
         "pin_end": "Pronto! Os esportes com um alfinete dourado estão no retrato. Toque neles de novo para tirá-los. A mim, ninguém nunca fixou."

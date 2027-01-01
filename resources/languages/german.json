@@ -1921,7 +1921,10 @@
         "center_stop": "Hier holen Sie ihn früher zurück. Er verpasst die Wettkämpfe im Sommer, aber Sie können ihn zum FIGHT anmelden.",
         "center_tab": "Hier ist der Reiter meiner Schüler, mit ihrer Bilanz. Exzellenz hat ihren Preis. Er steht gleich hier, rechtsbündig.",
         "center_settings": "Hier sind die Einstellungen der Akademie: der Modus Sparsam oder Leistung und das Budget, das sich meine Schüler teilen.",
-        "distribution_tile": "Hier ist meine Tafel. In Rot die Sportarten, die niemand ausübt. Tippe sie an, um die Kandidaten zu sehen, und zwar schnell: Sie tun mir in den Augen weh.",
+        "distribution_menu": "Meine Tafel hängt im Menü Team. Nach dir.",
+        "distribution_tab": "Ein ganzer Reiter, nur für sie: Verteilung. Das ist ja wohl das Mindeste.",
+        "distribution_covered": "Jedes Feld ist eine Sportart. Darunter: der Rang unseres besten Athleten und wie viele sie ausüben. Tippe es an, um sie zu sehen.",
+        "distribution_tile": "In Rot die Sportarten, die niemand ausübt. Tippe sie an, um die Kandidaten zu sehen, und zwar schnell: Sie tun mir in den Augen weh.",
         "pin_portrait": "Das Abzeichen auf dem Porträt zeigt die beste Sportart. Aber hier werden mehrere ausgeübt, und es ist Platz für vier Abzeichen!",
         "pin_sport": "Tippe auf „@“, um diese Sportart neben die erste ans Porträt zu heften.",
         "pin_end": "Na bitte! Die Sportarten mit goldener Nadel sind auf dem Porträt. Tippe sie noch einmal an, um sie zu entfernen. Mich hat noch nie jemand angeheftet."

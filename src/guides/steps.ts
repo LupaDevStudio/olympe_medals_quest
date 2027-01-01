@@ -23,6 +23,7 @@ const DEFAULT_CHARACTER = 'hector';
 const GUIDE_CHARACTERS: Record<string, string> = {
   talk: 'olympe', sport: 'narcisse', sports_complex: 'ariane',
   objectives: 'olympe', sponsors: 'narcisse', agency: 'clio', center: 'clio',
+  distribution: 'narcisse',
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
   'game', 'planification', 'schedule', 'team', 'recruit', 'distribution', 'sports_menu', 'sports_complex',
@@ -151,9 +152,11 @@ class GuideManager {
       this.scrollTo(id);
       return [id];
     }
-    if (id === 'distribution_tile') {
-      this.scrollTo(id);
-      return [id];
+    if (id.startsWith('distribution_')) {
+      // The same sport is shown twice if all of them have somebody, or none of them
+      const target = hasTarget(id) ? id : 'distribution_tile';
+      this.scrollTo(target);
+      return [target];
     }
     if (id.startsWith('sport_level_')) {
       const sports = SPORTS_IDS.filter(
