@@ -7613,75 +7613,51 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "Este, você tem o direito de recusar. É novidade para mim, então tenha paciência.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "neutral",
-            "text": "Quando desembarquei em Elysia, eu não conhecia ninguém. Desde então, encontrei um povo, um ministro, um advogado e muitas cabras. Mas um amigo... nunca parei para pedir um.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Então, lá vai. Phil, você aceitaria... ser meu amigo?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Seu amigo?",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Não tenha pressa. Desta vez, vou esperar você terminar a frase.",
+            "text": "Não, não... Nada oficial, desta vez. Posso ficar um pouco aqui, com você? Sem discurso.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Olympe... A senhora me conhecia há dez minutos e prometeu que minha irmã terminaria os estudos. Cumpriu a palavra. E quando o mundo inteiro ria do nosso esporte, a senhora compunha estrofes para ele.",
+            "text": "Claro, Olympe.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "A senhora é minha amiga há muito tempo. Eu só estava esperando que me deixasse terminar uma frase para dizer isso.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "surprised",
-            "text": "Há muito tempo?! Mas... eu tinha preparado um decreto! Em três vias!",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Passe para cá, eu assino as três. E, desta vez, sei exatamente a que estou dizendo sim.",
+            "text": "(Ficamos olhando as luzes da festa. Ela não disse nada por três minutos inteiros. É o recorde dela.)",
             "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Ah, Phil! Venha cá me dar um abraço! É uma ordem!",
+            "text": "Ah, quer saber? Venha cá me dar um abraço, Phil! É uma ordem!",
             "background": "fight_night",
             "shake": "weak_no_sound"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Ela aperta forte, para alguém que uma escada esgota. Eu ainda tinha creme do bolo na manga. Agora nós dois temos.)",
+            "text": "(Ela aperta forte, para alguém que uma escada esgota.)",
             "background": "fight_night",
             "sound": "fireworks"
         },
         {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Olympe... Ainda tenho creme do bolo na manga.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Eu sei. Agora, eu também.",
+            "background": "fight_night"
+        },
+        {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Está vendo, Phil, a gente sempre tem que acreditar nos sonhos! Vamos, os outros estão nos esperando! E amanhã mostro a planta do seu novo ateliê, bem ao lado do meu escritório! Vai ter lugar para todos os seus vasos. E nenhuma escada. Está decidido!",
+            "text": "Está vendo, Phil, a gente sempre tem que acreditar nos sonhos! Vamos, o Heitor já deve estar nos procurando embaixo das mesas! E amanhã, vamos atrás da próxima medalha! Está decidido!",
             "background": "fight_night"
         }
     ],

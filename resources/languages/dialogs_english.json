@@ -7613,75 +7613,51 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "This one, you're allowed to refuse. That's new for me, so bear with me.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "neutral",
-            "text": "When I landed in Elysia, I didn't know anybody. Since then, I've found a people, a minister, a lawyer and a great many goats. But a friend... I never took the time to ask for one.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "So, here goes. Phil, would you... be my friend?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Your friend?",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Take your time. For once, I'll wait until you've finished your sentence.",
+            "text": "No, no... Nothing official, this time. Can I stay here with you for a while? No speech.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Olympe... You had known me for ten minutes, and you promised that my sister would finish her studies. You kept your word. And when the whole world was laughing at our sport, you were writing verses for it.",
+            "text": "Of course, Olympe.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "You've been my friend for a long time. I was only waiting for you to let me finish a sentence so I could tell you.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "surprised",
-            "text": "For a long time?! But... I had prepared a decree! In triplicate!",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Give them here, I'll sign all three. And for once, I know exactly what I'm saying yes to.",
+            "text": "(We watched the lights of the party. She didn't say a word for three whole minutes. It's her record.)",
             "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Oh, Phil! Come here and give me a hug! That's an order!",
+            "text": "Oh, never mind! Come here and give me a hug, Phil! That's an order!",
             "background": "fight_night",
             "shake": "weak_no_sound"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(She has a strong grip, for someone exhausted by a staircase. I still had cake cream on my sleeve. Now we both do.)",
+            "text": "(She has a strong grip, for someone exhausted by a staircase.)",
             "background": "fight_night",
             "sound": "fireworks"
         },
         {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Olympe... I still have cake cream on my sleeve.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "I know. Now, so do I.",
+            "background": "fight_night"
+        },
+        {
             "character": "olympe",
             "expression": "delighted",
-            "text": "You see, Phil, you must always believe in your dreams! Come on, the others are waiting for us! And tomorrow, I'll show you the plans for your new workshop, right next to my office! There'll be room for all your vases. And no stairs. It's settled!",
+            "text": "You see, Phil, you must always believe in your dreams! Come on, Hector must already be looking for us under the tables! And tomorrow, we go after the next medal! It's settled!",
             "background": "fight_night"
         }
     ],

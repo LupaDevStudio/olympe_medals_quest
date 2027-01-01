@@ -7613,75 +7613,51 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "Diese hier darfst du ablehnen. Das ist neu für mich, also sei nachsichtig.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "neutral",
-            "text": "Als ich in Elysia ankam, kannte ich niemanden. Seitdem habe ich ein Volk, einen Minister, einen Anwalt und sehr viele Ziegen gefunden. Aber einen Freund ... Ich habe mir nie die Zeit genommen, um einen zu bitten.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Also dann. Phil, wollen wir ... Freunde sein?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Freunde? Wir beide?",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Lass dir Zeit. Ausnahmsweise warte ich, bis du deinen Satz beendet hast.",
+            "text": "Nein, nein ... Diesmal nichts Offizielles. Darf ich ein bisschen hier bei dir bleiben? Ohne Rede.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Olympe ... Sie kannten mich seit zehn Minuten und haben versprochen, dass meine Schwester ihr Studium beendet. Sie haben Wort gehalten. Und als die ganze Welt über unseren Sport lachte, haben Sie Strophen für ihn komponiert.",
+            "text": "Natürlich, Olympe.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Wir sind doch schon lange Freunde. Ich habe nur darauf gewartet, dass Sie mich einen Satz beenden lassen, um es Ihnen zu sagen.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "surprised",
-            "text": "Schon lange?! Aber ... ich hatte ein Dekret vorbereitet! In dreifacher Ausfertigung!",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Geben Sie her, ich unterschreibe alle drei. Und ausnahmsweise weiß ich genau, wozu ich Ja sage.",
+            "text": "(Wir haben uns die Lichter des Festes angesehen. Sie hat drei ganze Minuten lang nichts gesagt. Das ist ihr Rekord.)",
             "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Oh, Phil! Lass dich umarmen! Das ist ein Befehl!",
+            "text": "Ach, was soll's! Lass dich umarmen, Phil! Das ist ein Befehl!",
             "background": "fight_night",
             "shake": "weak_no_sound"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Sie drückt ganz schön fest, für jemanden, den eine Treppe fertigmacht. Ich hatte noch Tortencreme am Ärmel. Jetzt haben wir beide welche.)",
+            "text": "(Sie drückt ganz schön fest, für jemanden, den eine Treppe fertigmacht.)",
             "background": "fight_night",
             "sound": "fireworks"
         },
         {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Olympe ... Ich habe noch Tortencreme am Ärmel.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Ich weiß. Jetzt habe ich auch welche.",
+            "background": "fight_night"
+        },
+        {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Siehst du, Phil, man muss immer an seine Träume glauben! Komm, die anderen warten auf uns! Und morgen zeige ich dir die Pläne für deine neue Werkstatt, direkt neben meinem Büro! Da ist Platz für alle deine Vasen. Und keine einzige Treppe. Beschlossene Sache!",
+            "text": "Siehst du, Phil, man muss immer an seine Träume glauben! Komm, Hektor sucht uns bestimmt schon unter den Tischen! Und morgen holen wir uns die nächste Medaille! Beschlossene Sache!",
             "background": "fight_night"
         }
     ],

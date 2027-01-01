@@ -7613,75 +7613,51 @@
         {
             "character": "olympe",
             "expression": "embarrassed",
-            "text": "Celle-ci, tu as le droit de la refuser. C'est nouveau, pour moi, alors sois indulgent.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "neutral",
-            "text": "Quand j'ai débarqué à Elysia, je ne connaissais personne. Depuis, j'ai trouvé un peuple, un ministre, un avocat et beaucoup de chèvres. Mais un ami... je n'ai jamais pris le temps d'en demander un.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Alors, voilà. Phil, accepterais-tu... d'être mon ami ?",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "surprised",
-            "text": "Votre ami ?",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Prends ton temps. Pour une fois, j'attendrai que tu aies fini ta phrase.",
+            "text": "Non, non... Rien d'officiel, cette fois. Est-ce que je peux rester un peu ici, avec toi ? Sans discours.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Olympe... Vous me connaissiez depuis dix minutes, et vous avez promis que ma sœur finirait ses études. Vous avez tenu parole. Et quand le monde entier riait de notre sport, vous, vous lui composiez des couplets.",
+            "text": "Bien sûr, Olympe.",
             "background": "fight_night"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Vous êtes mon amie depuis longtemps. J'attendais seulement que vous me laissiez finir une phrase pour vous le dire.",
-            "background": "fight_night"
-        },
-        {
-            "character": "olympe",
-            "expression": "surprised",
-            "text": "Depuis longtemps ?! Mais... j'avais préparé un décret ! En trois exemplaires !",
-            "background": "fight_night"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "Donnez, je signe les trois. Et pour une fois, je sais exactement à quoi je dis oui.",
+            "text": "(Nous avons regardé les lumières de la fête. Elle n'a rien dit pendant trois minutes entières. C'est son record.)",
             "background": "fight_night"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Oh, Phil ! Dans mes bras ! C'est un ordre !",
+            "text": "Oh, et puis zut ! Dans mes bras, Phil ! C'est un ordre !",
             "background": "fight_night",
             "shake": "weak_no_sound"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "(Elle serre fort, pour quelqu'un qu'un escalier épuise. J'avais encore de la crème du gâteau sur la manche. Maintenant, nous en avons tous les deux.)",
+            "text": "(Elle serre fort, pour quelqu'un qu'un escalier épuise.)",
             "background": "fight_night",
             "sound": "fireworks"
         },
         {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "Olympe... J'ai encore de la crème du gâteau sur la manche.",
+            "background": "fight_night"
+        },
+        {
+            "character": "olympe",
+            "expression": "happy",
+            "text": "Je sais. Maintenant, moi aussi.",
+            "background": "fight_night"
+        },
+        {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Tu vois, Phil, il faut toujours croire en ses rêves ! Allez, viens, les autres nous attendent ! Et demain, je te montre les plans de ton nouvel atelier, juste à côté de mon bureau ! Il y aura de la place pour tous tes vases. Et aucun escalier. C'est acté !",
+            "text": "Tu vois, Phil, il faut toujours croire en ses rêves ! Allez, viens, Hector doit déjà nous chercher sous les tables ! Et demain, on s'attaque à la médaille suivante ! C'est acté !",
             "background": "fight_night"
         }
     ],
