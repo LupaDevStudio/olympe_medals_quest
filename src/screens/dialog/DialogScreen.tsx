@@ -22,6 +22,8 @@ import { CAMERA_SOUND, CameraFlashes } from './CameraFlashes';
 import { DialogPanel } from './DialogPanel';
 import { DilemmaPopup } from './DilemmaPopup';
 import { getDialogFrames } from './frames';
+import { getNewPlace } from './places';
+import { usePlaceTransition } from './usePlaceTransition';
 import { useShake } from './useShake';
 import { useTalkingText } from './useTalkingText';
 
@@ -53,9 +55,11 @@ export function DialogScreen({
     const finish = () => ROUTER.navigate('game', { dilemmaEffects: effectsText });
     // Show the profile of the athlete who has just joined the team
     const newAthlete = game.team.find(athlete => !previousTeam.includes(athlete));
-    setDialog({
-      id, onEnd: newAthlete === undefined ? finish : () => openProfile(newAthlete, finish) });
-    setIndex(0);
+    const onEnd = newAthlete === undefined ? finish : () => openProfile(newAthlete, finish);
+    changeLine(TEXT.dialogs[id][0].background, () => {
+      setDialog({ id, onEnd });
+      setIndex(0);
+    });
   };
   const openDilemma = () => {
     const goBack = () => ROUTER.navigate('game');
@@ -92,15 +96,26 @@ export function DialogScreen({
   // The dialogs already seen during another game can be skipped
   const [canSkip] = useState(() => isPreview || USER_DATA.seenDialogs.includes(dialogId));
 
+  const transition = usePlaceTransition();
+  /** Display another line, after a transition if it happens in another place. */
+  const changeLine = (background: string, change: () => void) => {
+    const place = getNewPlace(
+      frames.slice(0, index + 1).map(previous => previous.background), background);
+    if (place === undefined) {
+      change();
+    } else {
+      transition.start(place, change);
+    }
+  };
   const goToNextFrame = () => {
     if (index + 1 < frames.length) {
-      setIndex(index + 1);
+      changeLine(frames[index + 1].background, () => setIndex(index + 1));
     } else {
       dialog.onEnd();
     }
   };
   const press = () => {
-    if (isShaking.current) {
+    if (isShaking.current || transition.finish()) {
       return;
     }
     stopDialogSound();
@@ -177,6 +192,7 @@ export function DialogScreen({
           )}
         </Pressable>
       </Animated.View>
+      {transition.screen}
       {canSkip && (
         <IconButton
           icon="skip" label={TEXT.data.accessibility.skip} size={buttonSize}
@@ -185,6 +201,7 @@ export function DialogScreen({
             top: insets.top + RATIOS.margin * height,
           }}
           onPress={() => {
+            transition.cancel();
             stopDialogSound();
             displayAll();
             dialog.onEnd();
