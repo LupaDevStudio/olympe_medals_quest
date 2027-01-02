@@ -135,6 +135,8 @@ const getUrl = (name, { number, version }, isFull) =>
 const getImage = name => state.images.find(image => image.name === name);
 const getGroupName = id => description.groups[id] ?? GROUPS[id];
 const isTodo = image => image.choice === null;
+/** Images which must be chosen before the generation of this one. */
+const getMissing = name => description.images[name].needs.filter(need => getImage(need).choice === null);
 const isOld = image => image.variants.some(variant =>
   variant.is_old && (image.choice === null || image.choice === variant.number));
 const getGroupImages = id => state.images.filter(({ name }) => description.images[name].group === id);
@@ -179,11 +181,14 @@ function createRow(image) {
   const isRunning = state.current?.name === name;
   const status = isRunning ? 'Génération en cours…' : isWaiting ? 'En attente' : choice !== null ? `Variante ${choice} choisie`
     : variants.length === 0 ? 'Pas encore générée' : 'À choisir';
+  const missing = getMissing(name);
+  const advice = missing.length > 0 ? ` – choisissez d'abord « ${missing.map(getLabel).join(' », « ')} », son modèle`
+    : isOld(image) ? ' – créée avant le modèle actuel' : '';
   const head = create('div', {},
     create('h3', { textContent: getLabel(name) }),
     create('span', {
       className: choice !== null ? 'state chosen' : 'state',
-      textContent: status + (isOptional ? ' (facultative)' : '') + (isOld(image) ? ' – créée avant la référence actuelle' : '') }),
+      textContent: status + (isOptional ? ' (facultative)' : '') + advice }),
     create('button', { textContent: variants.length === 0 ? 'Générer' : 'Ajouter', onclick: () => generate([name], 'add') }));
   if (variants.length > 0) {
     head.append(create('button', { textContent: 'Remplacer', onclick: () => generate([name], 'replace') }));
@@ -227,7 +232,7 @@ function update(newState) {
     filter === 'all' || (filter === 'todo' ? isTodo(image) : isOld(image)));
   const rows = new Map([...$('list').children].map(row => [row.dataset.name, row]));
   const wanted = images.map(image => {
-    const signature = JSON.stringify([image, state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
+    const signature = JSON.stringify([image, getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
     let row = rows.get(image.name);
     // Only what has changed is displayed again, to keep the scroll and the text being written
     if (row === undefined || signatures.get(image.name) !== signature) {
@@ -291,11 +296,11 @@ $('filter').onchange = () => update(state);
 function getTodo() {
   const names = getGroupImages(group)
     .filter(image => isTodo(image) && !description.images[image.name].is_optional).map(({ name }) => name);
-  const ready = names.filter(name => description.images[name].needs.every(need => getImage(need).choice !== null));
+  const ready = names.filter(name => getMissing(name).length === 0);
   if (ready.length < names.length) {
-    showMessage(`${names.length - ready.length} image(s) attendent que vous choisissiez d'abord leur modèle : ${
-      [...new Set(names.filter(name => !ready.includes(name)).flatMap(name => description.images[name].needs))]
-        .filter(name => getImage(name).choice === null).map(getLabel).join(', ')}.`);
+    const waiting = names.filter(name => !ready.includes(name));
+    showMessage(`Pas générées : ${waiting.map(getLabel).join(', ')}.\nChoisissez d'abord leur modèle : ${
+      [...new Set(waiting.flatMap(getMissing))].map(getLabel).join(', ')}.`, true);
   }
   return ready;
 }

@@ -104,6 +104,18 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.get_numbers(), [2, 8, 9, 10, 11])
         self.assertEqual(len(set(self.studio.comfy.seeds)), 2)
 
+    def test_portrait_made_from_the_chosen_expression(self):
+        name = "characters/frame_phil.jpg"
+        self.create_variants(name, 2)
+        self.studio.comfy = FakeComfyUI()
+        self.studio.choose(NAME, 2)
+        with mock.patch.object(
+                self.studio.comfy, "upload", side_effect=lambda path: path.name) as upload:
+            self.studio.execute({"name": name, "action": "replace", "count": 4})
+        self.assertEqual(self.studio.messages, [])
+        upload.assert_called_once_with(self.output / "variants" / NAME / "2.png")
+        self.assertEqual([path.stem for path in kit.get_variants(name)], ["3", "4", "5", "6"])
+
     def test_nothing_is_removed_after_an_error(self):
         self.studio.add_jobs([NAME, "references/phil"], "replace")
         # The references are generated before the images which need them
