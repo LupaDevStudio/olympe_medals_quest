@@ -99,7 +99,9 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.studio.messages, [])
         self.assertEqual(self.get_numbers(), [1, 2, 3, 4, 5, 6, 7])
         self.studio.choose(NAME, 2)
+        self.studio.write_note(NAME, "Too happy")
         self.studio.execute({"name": NAME, "action": "replace", "count": 4})
+        self.assertEqual(self.studio.get_notes(), {})
         # The chosen variant is kept
         self.assertEqual(self.get_numbers(), [2, 8, 9, 10, 11])
         self.assertEqual(len(set(self.studio.comfy.seeds)), 2)
@@ -167,7 +169,7 @@ class TestApp(unittest.TestCase):
         self.assertEqual(images["characters/frame_phil.jpg"]["needs"], [NAME])
         self.assertEqual(
             images["characters/ariane/embarrassed_clay.png"]["needs"],
-            ["characters/ariane/happy_clay.png"])
+            ["characters/ariane/embarrassed.png", "characters/ariane/happy_clay.png"])
 
     def test_server(self):
         server = ThreadingHTTPServer((app.HOST, 0), app.Handler)

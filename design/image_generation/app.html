@@ -110,7 +110,7 @@ const FEMININE = {
   Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
 const KINDS = {
   reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
-let description, state = { images: [], jobs: [], messages: [], current: null };
+let description, state = { images: [], notes: {}, jobs: [], messages: [], current: null };
 let group = localStorage.getItem('group'), viewed = null;
 const seenMessages = new Set();
 const signatures = new Map();
@@ -203,9 +203,9 @@ function createRow(image) {
     create('button', {
       className: 'zoom', textContent: 'Agrandir', onclick: () => openViewer(name, variant.number) }))));
   const note = create('input', {
-    className: 'note', value: description.notes[name] ?? '', placeholder: 'Remarque, par exemple « pas assez de barbe »',
+    className: 'note', value: state.notes[name] ?? '', placeholder: 'Remarque, par exemple « pas assez de barbe »',
     ariaLabel: `Remarque sur ${getLabel(name)}`,
-    onchange: event => { description.notes[name] = event.target.value; send('/note', { name, text: event.target.value }); } });
+    onchange: event => { send('/note', { name, text: event.target.value }); } });
   return create('section', {
     className: ['room', 'arena', 'flag'].includes(kind) ? 'row wide' : 'row' },
   head, list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
@@ -232,7 +232,7 @@ function update(newState) {
     filter === 'all' || (filter === 'todo' ? isTodo(image) : isOld(image)));
   const rows = new Map([...$('list').children].map(row => [row.dataset.name, row]));
   const wanted = images.map(image => {
-    const signature = JSON.stringify([image, getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
+    const signature = JSON.stringify([image, state.notes[image.name], getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
     let row = rows.get(image.name);
     // Only what has changed is displayed again, to keep the scroll and the text being written
     if (row === undefined || signatures.get(image.name) !== signature) {
@@ -312,8 +312,8 @@ $('install').onclick = () => {
   }
 };
 $('copy').onclick = async () => {
-  const lines = state.images.filter(({ name, choice, variants }) => description.notes[name] || (choice === null && variants.length > 0))
-    .map(({ name, choice }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${choice}`}${description.notes[name] ? ` (${description.notes[name]})` : ''}`);
+  const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0))
+    .map(({ name, choice }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${choice}`}${state.notes[name] ? ` (${state.notes[name]})` : ''}`);
   await navigator.clipboard.writeText(lines.join('\n') || 'Toutes les images générées sont choisies.');
   showMessage('Bilan copié : images sans choix et remarques.');
 };

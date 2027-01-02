@@ -213,6 +213,8 @@ class Studio():
             comfy=self.comfy, images={name: self.images[name]},
             number_variants=last_number + count, batch_size=self.batch_size,
             first_number=last_number + 1)
+        # The remark was about the previous variants
+        self.write_note(name, "")
         if action == "replace":
             with self.lock:
                 chosen = kit.get_choices().get(name)
@@ -284,8 +286,7 @@ class Studio():
                         alternative["prompt"] for alternative in image.get("alternatives", [image])],
                     "needs": self.get_needs(image),
                     "is_optional": image.get("is_optional", False)}
-                for name, image in self.images.items()},
-            "notes": self.get_notes()}
+                for name, image in self.images.items()}}
 
     def get_needs(self, image: dict) -> list[str]:
         """
@@ -307,7 +308,8 @@ class Studio():
         return {
             "images": [
                 get_state_of_image(name, image, choices) for name, image in self.images.items()],
-            "jobs": self.jobs, "current": self.current, "messages": self.messages}
+            "notes": self.get_notes(), "jobs": self.jobs, "current": self.current,
+            "messages": self.messages}
 
     def get_image(self, name: str, number: str, version: str, size: int) -> bytes:
         self.check_name(name)

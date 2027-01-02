@@ -121,6 +121,9 @@ HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
 # Size of the images compared to align an expression with its reference
 ALIGNMENT_SIZE = 96
+# Part of the image containing the eyes, and change of colour ignored around them
+EYES_BAND = (0.27, 0.47)
+EYES_THRESHOLD = 16
 # Part of the image containing the head, starting from the top
 ALIGNMENT_HEAD = 0.6
 ALIGNMENT_ZOOMS = (0.8, 1.35)
@@ -161,13 +164,25 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
     character : dict
         Description of the character.
     details : dict
-        Face, and optionally pose, gesture and strength of the expression.
+        Face, and optionally pose, gesture and strength of the expression. An expression made from
+        others has their names in "based_on", and only the description of what changes in "edit".
 
     Returns
     -------
     dict
         Prompts with the expression and with a neutral face, strength and presence of a pose.
     """
+    if "edit" in details:
+        prompt, neutral_prompt = (
+            prompts["edit"].format(eyes="", features=character["features"], edit=edit)
+            for edit in (details["edit"], prompts["no_edit"]))
+        return {
+            "prompt": prompt,
+            "neutral_prompt": neutral_prompt,
+            "has_pose": False,
+            "strength": details.get("strength", 1),
+            "closes_one_eye": details.get("closes_one_eye", False)
+        }
     # The two prompts only differ by the face, to not reduce the pose and the gesture
     prompt, neutral_prompt = (
         prompts["expression"].format(
@@ -180,7 +195,6 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
         "prompt": prompt,
         "neutral_prompt": neutral_prompt,
         "has_pose": "pose" in details,
-        **({"based_on": details["based_on"]} if "based_on" in details else {}),
         "strength": details.get("strength", EXPRESSION_STRENGTH)
     }
 
@@ -254,8 +268,8 @@ def load_images_dict() -> dict[str, dict]:
                 "kind": "expression",
                 # An expression can be made from another one, to keep its details
                 "references": [
-                    f"characters/{character_id}/{alternatives[0]['based_on']}.png"
-                    if "based_on" in alternatives[0] else character_id],
+                    f"characters/{character_id}/{model}.png" for model in details["based_on"]]
+                if "based_on" in details else [character_id],
                 "alternatives": alternatives,
                 **alternatives[0]
             }
@@ -726,6 +740,42 @@ def align_image(
     bottom = int(center_y + y * image.height + (image.height - center_y) * zoom) - 2
     return extend_bottom(result, bottom)
 
+def close_one_eye(reference: Image.Image, image: Image.Image) -> Image.Image:
+    """
+    Make a wink, which the model does not understand, from the same face with open and closed eyes.
+
+    Parameters
+    ----------
+    reference : Image.Image
+        Face with its eyes open.
+    image : Image.Image
+        Same face with its eyes closed, at the same place.
+
+    Returns
+    -------
+    Image.Image
+        First image, with the eye on the right side of the second one.
+    """
+    reference = reference.convert("RGB").resize(image.size, Image.Resampling.LANCZOS)
+    width, height = image.size
+    size = ALIGNMENT_SIZE
+    top, bottom = (round(ratio * size) for ratio in EYES_BAND)
+    difference = ImageChops.difference(reference, image.convert("RGB")).convert("L").resize(
+        (size, size), Image.Resampling.BOX)
+    # The two eyes are what changes the most, so the middle of the changes is between them
+    weights = [
+        sum(max(0, difference.getpixel((x, y)) - EYES_THRESHOLD) for y in range(top, bottom))
+        for x in range(size)]
+    if sum(weights) == 0:
+        raise SystemExit("The eyes are not closed in the generated image.")
+    middle = sum((x + 0.5) * weight for x, weight in enumerate(weights)) / sum(weights) / size
+    mask = Image.new("L", image.size, 0)
+    ImageDraw.Draw(mask).rectangle(
+        (round(middle * width), round(EYES_BAND[0] * height), width, round(EYES_BAND[1] * height)),
+        fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(0.012 * width))
+    return Image.composite(image.convert("RGB"), reference, mask)
+
 ##################
 ### Generation ###
 ##################
@@ -820,6 +870,8 @@ def generate_images(
                     with Image.open(get_reference_paths(image)[0]) as reference:
                         result = align_image(
                             reference, result, has_pose=image.get("has_pose", False))
+                        if image.get("closes_one_eye", False):
+                            result = close_one_eye(reference, result)
                 result.save(path)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "

@@ -21,8 +21,13 @@ const BACKGROUNDS = { normal: 'office', olympe: 'olympe_ending', ariane: 'ariane
 /** Position of the bottom of the images of the characters along the text, from its end. */
 const CHARACTERS_POSITIONS = {
   olympe: 0.93, phil: 0.78, hector: 0.715, ariane: 0.63, narcisse: 0.52, diana: 0.475,
-  simon: 0.41, theresa: 0.35, atlas: 0.3, midas: 0.11, daphne: 0.02,
+  simon: 0.41, theresa: 0.35, atlas: 0.3, clio: 0.28, clerk: 0.215, icarus: 0.15, midas: 0.11,
+  daphne: 0.02,
 };
+
+/** The portraits which are not drawn yet are not displayed. */
+const CHARACTERS_IN_CREDITS = Object.entries(CHARACTERS_POSITIONS).filter(
+  ([id]) => `frame_${id}` in CHARACTERS);
 
 type Line = { text: string; size: number };
 
@@ -109,7 +114,7 @@ export function CreditsScreen({ mode }: ScreensParams['credits']) {
             // An empty line at the end is only displayed if it contains something
             <Label key={index} size={size} align="center">{text.replace(/\n$/, '\n ')}</Label>
           ))}
-          {Object.entries(CHARACTERS_POSITIONS).map(([id, ratio], index) => (
+          {CHARACTERS_IN_CREDITS.map(([id, ratio], index) => (
             <Image
               key={id} source={CHARACTERS[`frame_${id}`]}
               style={{
