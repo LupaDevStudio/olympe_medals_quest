@@ -173,6 +173,7 @@ Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/ge
 - **Portraits du générique** : ils partent de l'expression `happy` choisie, pour que tout le monde sourie. Choisissez-la avant de les générer.
 - **Refaire un visage de zéro** : ne partez pas de la description seule, qui donne un dessin animé. Mettez `"is_new_character": true` avec le portrait d'un autre personnage, pour son style. `original` peut aussi être une liste de portraits : la variante 1 utilise le premier, la 2 le deuxième, etc. C'est le cas d'Olympe, à partir de Daphnée et d'Ariane.
 - **Corriger une référence** : `changes` ajoute une consigne au prompt de la référence, par exemple pour l'âge.
+- **Fond entre les mèches** : le détourage laisse parfois du fond gris entre les cheveux longs. L'installation le retire pour les personnages qui ont `hair_bottom` dans `prompts.json` : c'est la limite basse des cheveux, pour ne pas toucher aux vêtements clairs.
 - **Cadrage des expressions** : le modèle recule souvent un peu quand les bras sont visibles. Le script compare chaque expression à sa référence, puis remet la tête à la même place et à la même taille.
 - **Nouveau personnage** : sans portrait de départ, mettez `"is_new_character": true` dans `original` et indiquez le portrait dont il doit reprendre le style.
 - **Vitesse** : les variantes d'une même image sont calculées en un seul lot (`--batch 4` par défaut), et les expressions en 768 x 768. Pour aller encore plus vite pendant les essais, demandez une seule variante avec `--variants 1`.

@@ -333,7 +333,7 @@ function update(newState) {
   $('progress').hidden = job === null && jobs.length === 0;
   if (job !== null || jobs.length > 0) {
     const shown = job ?? jobs[0];
-    const text = shown.action === 'install' ? 'Installation dans le jeu'
+    const text = shown.action === 'install' ? `Installation dans le jeu ${shown.progress ?? ''} : attendez la fin avant de les envoyer`
       : `${getGroupName(description.images[shown.name].group)}, ${getLabel(shown.name).toLowerCase()}`;
     $('progress').replaceChildren(create('b', { textContent: text }), create('span', { textContent: `${jobs.length} en attente` }),
       ...(jobs.length > 0 ? [create('button', { textContent: 'Vider la file', onclick: () => send('/cancel') })] : []));

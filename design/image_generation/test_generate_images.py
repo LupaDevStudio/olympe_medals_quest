@@ -28,6 +28,7 @@ from PIL import (
 ### Local imports ###
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cutouts
 import generate_images as kit
 import harmonize
 
@@ -275,6 +276,27 @@ class TestImagePrompts(unittest.TestCase):
                     [place_name])
                 with Image.open(output / "game" / place_name) as result:
                     self.assertGreater(result.getpixel((500, 200))[2], 5)
+
+    def test_background_between_the_locks(self):
+        background, hair, line = (205, 205, 205), (230, 180, 90), (60, 40, 20)
+        portrait = Image.new("RGB", (400, 400), background)
+        draw = ImageDraw.Draw(portrait)
+        draw.rectangle((100, 50, 300, 399), fill=hair, outline=line, width=3)
+        # A gap near the outside, a light button, and a grey jacket under the hair
+        draw.ellipse((106, 120, 118, 180), fill=background, outline=line, width=2)
+        draw.ellipse((190, 190, 210, 210), fill=background, outline=line, width=2)
+        draw.rectangle((103, 320, 297, 399), fill=background)
+        cutout = portrait.copy()
+        mask = Image.new("L", portrait.size, 0)
+        ImageDraw.Draw(mask).rectangle((100, 50, 300, 399), fill=255)
+        cutout.putalpha(mask)
+        result = cutouts.remove_gaps(cutout, cutouts.find_background(portrait), bottom=0.7)
+        self.assertEqual(result.getpixel((112, 150))[3], 0)
+        for position in ((200, 200), (150, 150), (110, 350), (103, 150), (122, 150)):
+            self.assertEqual(result.getpixel(position), cutout.getpixel(position), position)
+        images = kit.load_images_dict()
+        self.assertIn("hair_bottom", images["characters/ariane/neutral.png"])
+        self.assertNotIn("hair_bottom", images["characters/phil/neutral.png"])
 
     def test_removed_details(self):
         image = Image.linear_gradient("L").convert("RGB")

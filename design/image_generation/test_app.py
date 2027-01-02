@@ -239,6 +239,26 @@ class TestApp(unittest.TestCase):
         self.assertEqual(list(collection.get_variants("office")), [3, 4])
         self.assertEqual(self.studio.get_media(name, "4", "1"), (b"video", "video/mp4"))
 
+    def test_installation_with_a_damaged_image(self):
+        names = ["backgrounds/office.jpg", "backgrounds/medals.jpg"]
+        for name in names:
+            self.create_variants(name, 1)
+            self.studio.choose(name, 1)
+        (self.output / "variants" / names[0] / "1.png").write_bytes(b"damaged")
+        folder = self.output.parent / "game"
+        install_images = kit.install_images
+        self.studio.current = {"name": "", "action": "install"}
+        with mock.patch.object(app.subprocess, "run", return_value=mock.Mock(returncode=0)), \
+                mock.patch.object(
+                    kit, "install_images",
+                    side_effect=lambda **arguments: install_images(folder=folder, **arguments)):
+            self.studio.execute(self.studio.current)
+        # The other images are installed, and the user knows which one is damaged
+        self.assertTrue((folder / names[1]).exists())
+        self.assertIn(names[0], self.studio.messages[-1]["text"])
+        self.assertTrue(self.studio.messages[-1]["is_error"])
+        self.assertIn("/", self.studio.current["progress"])
+
     def test_harmonization(self):
         name = "passes/ferry.jpg"
         self.create_variants("backgrounds/ferry.jpg", 1)

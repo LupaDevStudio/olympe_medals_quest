@@ -28,6 +28,7 @@ import urllib.parse
 import urllib.request
 import uuid
 import zlib
+from collections.abc import Callable
 from pathlib import Path
 
 ### Dependencies ###
@@ -383,6 +384,12 @@ def load_images_dict() -> dict[str, dict]:
                     [character["frame_scene"]] if "frame_scene" in character else []),
                 "color": character["frame_color"]
             }
+
+        for name, image in images.items():
+            if image["kind"] in ("neutral", "expression") and \
+                    name.startswith(f"characters/{character_id}/") and "hair_bottom" in character:
+                # The background is visible between the locks of long hair
+                image["hair_bottom"] = character["hair_bottom"]
 
     for name, image in data["images"].items():
         images[name] = {
@@ -1195,6 +1202,7 @@ def process_image(variant: Path, description: dict) -> Image.Image:
     """
     kind = description["kind"]
     size = GAME_SIZE[kind]
+    original = variant
     if kind in TRANSPARENT_KINDS or kind == "neutral":
         variant = get_cutout_path(variant)
     image = Image.open(variant)
@@ -1203,7 +1211,14 @@ def process_image(variant: Path, description: dict) -> Image.Image:
         return process_icon(image, description)
     if kind in ("expression", "neutral"):
         # All the expressions keep the same framing, so that the character does not move
-        return clean_cutout(image).resize(size, Image.Resampling.LANCZOS)
+        cutout = clean_cutout(image)
+        if "hair_bottom" in description:
+            from cutouts import find_background, remove_gaps  # pylint: disable=import-outside-toplevel
+
+            with Image.open(original) as portrait:
+                cutout = remove_gaps(
+                    cutout, find_background(portrait), description["hair_bottom"])
+        return cutout.resize(size, Image.Resampling.LANCZOS)
     if kind == "full_body":
         body = ImageOps.contain(crop_empty_borders(clean_cutout(image)), size)
         result = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -1251,7 +1266,10 @@ def compose_image(name: str, folder: Path) -> Image.Image:
     raise ValueError(f"Unknown composed image: {name}")
 
 
-def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> list[str]:
+def install_images(
+        images: dict[str, dict], folder: Path = IMAGES_FOLDER,
+        report: Callable[[int, int], None] | None = None,
+        problems: list[str] | None = None) -> list[str]:
     """
     Convert the chosen variants and put them in the game, after a copy of the old images.
 
@@ -1261,6 +1279,11 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         Images to install. Those which are not generated yet are ignored.
     folder : Path, optional (default is the folder of the images of the game)
         Folder in which to save the images.
+    report : Callable[[int, int], None] | None, optional (default is None)
+        Function called before each image, with the number of images done and the total.
+    problems : list[str] | None, optional (default is None)
+        List completed with the images which cannot be installed. Without it, the first problem
+        stops the installation.
 
     Returns
     -------
@@ -1272,7 +1295,9 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
     needs = {
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
-    for name, description in images.items():
+    for index, (name, description) in enumerate(images.items()):
+        if report is not None:
+            report(index, len(images))
         if description["kind"] in ("reference", "retouch", *PASS_KINDS):
             continue
         if description["kind"] == "compose":
@@ -1280,12 +1305,20 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
                 continue
             image = compose_image(name, folder)
         else:
-            variant = get_final_variant(
-                get_character_name(description["references"][0])
-                if description["kind"] == "neutral" else name)
-            if variant is None:
+            try:
+                variant = get_final_variant(
+                    get_character_name(description["references"][0])
+                    if description["kind"] == "neutral" else name)
+                if variant is None:
+                    continue
+                image = process_image(variant, description)
+                # The file is completely read here, to find if it is damaged
+                image.load()
+            except (OSError, ValueError) as error:
+                if problems is None:
+                    raise
+                problems.append(f"{name} : {error}")
                 continue
-            image = process_image(variant, description)
 
         path = folder / name
         # Only the images of before the first installation are kept

@@ -322,7 +322,11 @@ class Studio():
             if name in choices or image["kind"] == "compose" or (
                 image["kind"] == "neutral" and
                 kit.get_character_name(image["references"][0]) in choices)}
-        text = f"{len(kit.install_images(images=images))} images"
+        problems: list[str] = []
+        installed = kit.install_images(
+            images=images, problems=problems, report=lambda done, total: self.current is not None
+            and self.current.update(progress=f"{done}/{total}"))
+        text = f"{len(installed)} images"
         if "musics" in self.collections:
             text += f" et {self.collections['musics'].install()} musiques"
         result = subprocess.run(
@@ -330,7 +334,11 @@ class Studio():
         if result.returncode != 0:
             raise SystemExit(
                 f"{text} installées, mais la liste des fichiers du jeu n'a pas été mise à jour : {result.stderr.strip()[-300:]}")
-        self.add_message(f"{text} installées dans le jeu.")
+        if problems != []:
+            raise SystemExit(
+                f"{text} installées dans le jeu, sauf celles-ci, à générer de nouveau :\n"
+                + "\n".join(problems))
+        self.add_message(f"Installation terminée : {text} dans le jeu. Vous pouvez les envoyer.")
 
     def work(self) -> None:
         """
