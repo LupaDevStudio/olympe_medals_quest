@@ -227,6 +227,23 @@ class TestApp(unittest.TestCase):
         self.studio.choose(name, None)
         self.assertEqual(collection.get_choices(), {})
 
+    def test_soft_high_frequencies(self):
+        sys.path.append(str(kit.FOLDER.parent / "sounds"))
+        import audio_tools  # pylint: disable=import-outside-toplevel
+        rate = 44100
+        time = np.arange(3 * rate) / rate
+
+        def mix(level: float) -> np.ndarray:
+            low, high = (np.sin(2 * np.pi * frequency * time) for frequency in (500, 5657))
+            return np.stack([0.2 * (low + 10**(level / 20) * high)] * 2, axis=1)
+
+        # A music which is already soft does not change
+        for level, expected in ((-30, -30), (-10, -15), (0, -9)):
+            result = audio_tools.soften_treble(mix(level), rate)
+            spectrum = np.abs(np.fft.rfft(result[:, 0]))
+            self.assertAlmostEqual(
+                20 * np.log10(spectrum[3 * 5657] / spectrum[1500]), expected, delta=0.3)
+
     def test_musics_of_the_levels(self):
         sounds = media.generate_musics
         folder, credits_path = self.output.parent / "game", self.output.parent / "credits.json"

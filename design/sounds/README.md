@@ -87,7 +87,7 @@ python design/sounds/generate_musics.py install
 python scripts/generate_assets.py
 ```
 
-`install` retire les silences, mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.
+`install` retire les silences, adoucit les aigus s'ils dépassent ceux des premières musiques du jeu (`MAX_TREBLE_LEVELS` dans `audio_tools.py`), mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.
 
 | Nom | Où elle est jouée | En attendant |
 | --- | --- | --- |
@@ -97,6 +97,7 @@ python scripts/generate_assets.py
 | `olympe_ending` | Fin d'Olympe | Le thème d'Olympe |
 | `ariane_ending` | Fin d'Ariane | Le thème d'Ariane |
 | `game_1` à `game_5` | Menus de la partie, selon le niveau du complexe sportif | L'ancienne musique des menus, `game`, retirée quand les cinq sont installées |
+| `atlas_speech` | Discours d'Atlas, dans l'introduction | L'ancienne musique de la cérémonie |
 | `game_title`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
 
 Une musique installée remplace l'ancienne, qui est déplacée dans `output/backup`, et met à jour le générique (`licenses/credits.json`).
