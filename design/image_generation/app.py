@@ -58,9 +58,6 @@ def get_group(name: str, characters: list[str]) -> str:
     character_id = parts[-1].split("_")[-1] if len(parts) == 2 else parts[1] if len(parts) > 2 else ""
     if parts[0] in ("references", "retouches", "characters") and character_id in characters:
         return character_id
-    # Object added to a place, and place with it
-    if parts[0] in ("retouches", "objects"):
-        return "backgrounds"
     if parts[-1].startswith("arena_"):
         return "arenas"
     return parts[0] if parts[0] in ("backgrounds", "title") else "others"
@@ -163,6 +160,15 @@ class Studio():
         with self.lock:
             notes = {**self.get_notes(), name: str(text).strip()}
             kit.save_json(self.notes_path, {key: note for key, note in notes.items() if note})
+
+    def center_zoom(self, name: str, x: float, y: float) -> None:
+        """
+        Choose the point of the model on which a zoom is centred, in proportion of its size.
+        """
+        self.check_name(name)
+        point = [min(max(float(value), 0), 1) for value in (x, y)]
+        with self.lock:
+            kit.save_json(kit.OUTPUT_FOLDER / "zooms.json", {**kit.get_zooms(), name: point})
 
     def check_name(self, name: str) -> None:
         if name not in self.images:
@@ -289,7 +295,7 @@ class Studio():
                     "group": get_group(name, self.characters), "kind": image["kind"],
                     "prompts": [
                         alternative["prompt"] for alternative in image.get("alternatives", [image])],
-                    "needs": self.get_needs(image),
+                    "needs": self.get_needs(image), "is_zoom": "zoom" in image,
                     "is_optional": image.get("is_optional", False)}
                 for name, image in self.images.items()}}
 
@@ -313,7 +319,7 @@ class Studio():
         return {
             "images": [
                 get_state_of_image(name, image, choices) for name, image in self.images.items()],
-            "notes": self.get_notes(), "jobs": self.jobs, "current": self.current,
+            "notes": self.get_notes(), "zooms": kit.get_zooms(), "jobs": self.jobs, "current": self.current,
             "messages": self.messages}
 
     def get_image(self, name: str, number: str, version: str, size: int) -> bytes:
@@ -383,6 +389,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         actions = {
             "/choose": self.studio.choose, "/note": self.studio.write_note,
+            "/zoom": self.studio.center_zoom,
             "/jobs": self.studio.add_jobs, "/cancel": self.studio.cancel}
         try:
             actions[self.path](**json.loads(self.rfile.read(length)))

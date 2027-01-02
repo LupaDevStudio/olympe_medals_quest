@@ -862,46 +862,8 @@
         },
         "backgrounds/office.jpg": {
             "kind": "background",
-            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
-            "style": "model",
-            "installed_from": "retouches/office.jpg"
-        },
-        "objects/telephone.png": {
-            "kind": "object",
-            "references": [
-                "backgrounds/office.jpg"
-            ],
-            "prompt": "One single object, drawn in exactly the same style as the image: an old black rotary telephone with its handset on its cradle, a round white dial with ten holes and a short curly cord. Seen from the front, slightly from above, entirely visible, centred, filling most of the image. Shiny black surface with soft blue and warm reflections, as if it was lit by the window of the image. The background is plain, uniform and light grey: nothing of the room is visible, no table, no shadow on the ground."
-        },
-        "retouches/office.jpg": {
-            "kind": "assembly",
-            "references": [
-                "backgrounds/office.jpg",
-                "objects/telephone.png"
-            ],
-            "prompt": "The telephone is put on the desk without any model. Each variant is another position.",
-            "positions": [
-                [
-                    0.48,
-                    0.599,
-                    0.16
-                ],
-                [
-                    0.34,
-                    0.597,
-                    0.16
-                ],
-                [
-                    0.87,
-                    0.602,
-                    0.15
-                ],
-                [
-                    0.41,
-                    0.598,
-                    0.14
-                ]
-            ]
+            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, on which an old black rotary telephone with a white dial is clearly visible in the middle, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
+            "style": "model"
         },
         "backgrounds/corridor_office.jpg": {
             "kind": "background",
@@ -915,11 +877,15 @@
         "backgrounds/olympe_phone.jpg": {
             "kind": "background_edit",
             "references": [
-                "retouches/office.jpg"
+                "backgrounds/office.jpg"
+            ],
+            "zoom": [
+                0.48,
+                0.57,
+                0.4
             ],
             "keeps_colors": true,
-            "prompt": "Redraw the blurred parts of this enlarged image in high definition, with sharp edges and precise details: the desk, the wall, the curtains and the objects. Exactly the same composition, the same framing, the same objects at the same places, the same colours, the same light and the same drawing style. The main subject is the old black rotary telephone, which does not change.",
-            "zooms_on_object": true
+            "prompt": "Redraw this enlarged and blurred image in high definition, with sharp edges and precise details. Exactly the same composition, the same framing, the same objects at the same places, the same colours, the same light and the same drawing style. The main subject is the old black rotary telephone on the desk, with its white dial and its handset on its cradle."
         },
         "backgrounds/olympe_tv.jpg": {
             "kind": "background_edit",

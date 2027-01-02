@@ -63,7 +63,6 @@ TIMEOUT = 3600
 GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
-    "object": (1024, 1024),
     "arena": (1344, 768),
     "arena_edit": (1344, 768),
     "icon": (1024, 1024),
@@ -92,10 +91,10 @@ STYLE_OF_KIND = {
     "arena": "arena",
     "icon": "icon"
 }
-TRANSPARENT_KINDS = ["object", "reference", "retouch", "expression", "full_body"]
+TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = [
-    "background_edit", "object", "arena_edit", "reference", "retouch", "expression", "frame", "full_body",
+    "background_edit", "arena_edit", "reference", "retouch", "expression", "frame", "full_body",
     "ending"]
 # Kinds made from images already generated, without any model
 DERIVED_KINDS = ["compose", "neutral"]
@@ -108,8 +107,8 @@ ICON_LEVELS = (50, 190)
 EXPRESSION_STRENGTH = 0.7
 # The colours of a modified place are not corrected more than this
 COLOR_GAINS = (0.7, 1.4)
-# Width and vertical position of an object in the zoom of a place, in proportion of the image
-ZOOM_WIDTH, ZOOM_CENTER = 0.55, 0.36
+# Vertical position of the centre of a zoom, in proportion of the image
+ZOOM_CENTER = 0.36
 # Top of the head and height of the face in the references, in proportion of the image
 HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
@@ -197,7 +196,7 @@ def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None
         return f"{prompt} {data['styles'][style]}"
     if kind in EDIT_KINDS and kind != "background_edit":
         return prompt + " " + data["styles"]["character"]
-    if kind in ("background_edit", "object", "assembly", "arena_edit", "compose"):
+    if kind in ("background_edit", "arena_edit", "compose"):
         return prompt
     return f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
 
@@ -306,7 +305,7 @@ def load_images_dict() -> dict[str, dict]:
             images[name] = follow_style_models(data, image)
             continue
         images[name] = {
-            **image, "prompt": complete_prompt(
+            **image, "name": name, "prompt": complete_prompt(
                 data, kind=image["kind"], prompt=image["prompt"], style=image.get("style"))}
         # An image can have several compositions, to compare them
         if "alternatives" in image:
@@ -401,14 +400,6 @@ def get_character_name(character_id: str, use_retouch: bool = True) -> str:
     if use_retouch and character_id in get_retouched_characters() and get_variants(name) != []:
         return name
     return f"references/{character_id}"
-
-
-def get_installed_name(name: str, description: dict) -> str:
-    """
-    Get the name of the image put in the game, which is the corrected one if it is ready.
-    """
-    corrected_name = description.get("installed_from", name)
-    return corrected_name if get_variants(corrected_name) != [] else name
 
 
 def get_cutout_path(variant: Path) -> Path:
@@ -784,63 +775,45 @@ def align_image(
 ##############
 
 
-def put_object(
-        place: Image.Image, cutout: Image.Image, position: list[float],
-        is_zoomed: bool = False) -> Image.Image:
+def get_zooms() -> dict[str, list[float]]:
     """
-    Put an object in a place, with its shadow, without changing anything else.
+    Get the points on which the user has centred the zooms.
+    """
+    path = OUTPUT_FOLDER / "zooms.json"
+    return load_json(path) if path.exists() else {}
+
+
+def create_zoom(path: Path, name: str, zoom: list[float]) -> Path:
+    """
+    Enlarge a part of a place, whose centre is put in the upper half of the result.
 
     Parameters
     ----------
-    place : Image.Image
+    path : Path
         Image of the place.
-    cutout : Image.Image
-        Object on a transparent background.
-    position : list[float]
-        Horizontal centre, bottom and width of the object, in proportion of the place.
-    is_zoomed : bool, optional (default is False)
-        Whether the place is enlarged around the object, which stays sharp.
+    name : str
+        Name of the image to create.
+    zoom : list[float]
+        Default centre and width of the part, in proportion of the place.
 
     Returns
     -------
-    Image.Image
-        Image with the size of the place.
+    Path
+        Enlarged image, with the size of the place.
     """
-    place = place.convert("RGB")
-    width, height = place.size
-    cutout = crop_empty_borders(clean_cutout(cutout.convert("RGBA")))
-    center, bottom, object_width = position[0] * width, position[1] * height, position[2] * width
-    object_height = object_width * cutout.height / cutout.width
-    if is_zoomed:
-        ratio = position[2] / ZOOM_WIDTH
-        left = min(max(center - ratio * width / 2, 0), (1 - ratio) * width)
-        top = min(max(
-            bottom - object_height / 2 - ZOOM_CENTER * ratio * height, 0), (1 - ratio) * height)
-        place = place.resize(place.size, Image.Resampling.LANCZOS, box=(
-            left, top, left + ratio * width, top + ratio * height))
-        center, bottom = (center - left) / ratio, (bottom - top) / ratio
-        object_width, object_height = object_width / ratio, object_height / ratio
-
-    cutout = cutout.resize((round(object_width), round(object_height)), Image.Resampling.LANCZOS)
-    corner = (round(center - object_width / 2), round(bottom - object_height))
-    shadow = Image.new("L", place.size, 0)
-    ImageDraw.Draw(shadow).ellipse((
-        center - 0.56 * object_width, bottom - 0.13 * object_width,
-        center + 0.6 * object_width, bottom + 0.06 * object_width), fill=130)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(0.045 * object_width))
-    place = Image.composite(Image.new("RGB", place.size, "#101828"), place, shadow)
-    place.paste(cutout, corner, cutout)
-    return place
-
-
-def assemble_place(image: dict, number: int, is_zoomed: bool = False) -> Image.Image:
-    """
-    Put an object in a place already chosen. The number of the variant gives the position.
-    """
-    place_path, object_path = get_reference_paths(image)
-    with Image.open(place_path) as place, Image.open(get_cutout_path(object_path)) as cutout:
-        return put_object(
-            place, cutout, image["positions"][(number - 1) % len(image["positions"])], is_zoomed)
+    x, y = get_zooms().get(name, zoom[:2])
+    ratio = zoom[2]
+    with Image.open(path) as image:
+        width, height = image.size
+        left = min(max(x - ratio / 2, 0), 1 - ratio) * width
+        top = min(max(y - ZOOM_CENTER * ratio, 0), 1 - ratio) * height
+        result = image.convert("RGB").resize(
+            image.size, Image.Resampling.LANCZOS,
+            box=(left, top, left + ratio * width, top + ratio * height))
+    result_path = OUTPUT_FOLDER / "bases" / f"{Path(name).stem}_zoom.png"
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result.save(result_path)
+    return result_path
 
 
 def match_colors(reference: Image.Image, image: Image.Image) -> Image.Image:
@@ -883,13 +856,8 @@ def get_reference_paths(image: dict) -> list[Path]:
                 "Generate the reference first: generate "
                 f'"{get_character_name(character_id, use_retouch=False)}"')
         list_paths.append(path)
-    if image.get("zooms_on_object", False):
-        name, = image["references"]
-        zoom = assemble_place(
-            load_images_dict()[name], number=int(list_paths[0].stem), is_zoomed=True)
-        list_paths = [OUTPUT_FOLDER / "bases" / f"{Path(name).stem}_zoom.png"]
-        list_paths[0].parent.mkdir(parents=True, exist_ok=True)
-        zoom.save(list_paths[0])
+    if "zoom" in image:
+        list_paths[0] = create_zoom(list_paths[0], image["name"], image["zoom"])
     return list_paths
 
 
@@ -928,11 +896,6 @@ def generate_images(
     for index, (name, image) in enumerate(ordered):
         folder = OUTPUT_FOLDER / "variants" / name
         folder.mkdir(parents=True, exist_ok=True)
-        if image["kind"] == "assembly":
-            for number in range(first_number, number_variants + 1):
-                if not (folder / f"{number}.png").exists():
-                    assemble_place(image, number).save(folder / f"{number}.png")
-            continue
         strengths = image.get("strengths", [])
         # With several strengths, there is one variant for each, with the same seed
         is_comparison = len(strengths) > 1
@@ -1128,7 +1091,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] in ("reference", "retouch", "object", "assembly"):
+        if description["kind"] in ("reference", "retouch"):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):
@@ -1137,7 +1100,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         else:
             variant = get_chosen_variant(
                 get_character_name(description["references"][0])
-                if description["kind"] == "neutral" else get_installed_name(name, description))
+                if description["kind"] == "neutral" else name)
             if variant is None:
                 continue
             image = process_image(variant, description)

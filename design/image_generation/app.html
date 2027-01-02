@@ -110,7 +110,7 @@ const FEMININE = {
   Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
 const KINDS = {
   reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
-let description, state = { images: [], notes: {}, jobs: [], messages: [], current: null };
+let description, state = { images: [], notes: {}, zooms: {}, jobs: [], messages: [], current: null };
 let group = localStorage.getItem('group'), viewed = null;
 const seenMessages = new Set();
 const signatures = new Map();
@@ -128,7 +128,6 @@ function getLabel(name) {
     return WOMEN.includes(description.images[name].group)
       ? LABELS[id].replace(/^[^\s,]+/, word => FEMININE[word] ?? word) : LABELS[id];
   }
-  if (kind === 'assembly') { return `${id.replaceAll('_', ' ')}, avec l'objet`; }
   return KINDS[kind] ?? id.replaceAll('_', ' ');
 }
 const getUrl = (name, { number, version }, isFull) =>
@@ -194,6 +193,12 @@ function createRow(image) {
   if (variants.length > 0) {
     head.append(create('button', { textContent: 'Remplacer', onclick: () => generate([name], 'replace') }));
   }
+  const { is_zoom: isZoom, needs } = description.images[name];
+  if (isZoom && missing.length === 0) {
+    head.append(create('button', {
+      textContent: state.zooms[name] ? 'Zoom centré' : 'Centrer le zoom',
+      onclick: () => openViewer(needs[0], getImage(needs[0]).choice, name) }));
+  }
   const list = create('div', { className: 'variants' }, ...variants.map(variant => create('div',
     { className: variant.number === choice ? 'variant chosen' : 'variant' },
     create('button', {
@@ -233,7 +238,7 @@ function update(newState) {
     filter === 'all' || (filter === 'todo' ? isTodo(image) : isOld(image)));
   const rows = new Map([...$('list').children].map(row => [row.dataset.name, row]));
   const wanted = images.map(image => {
-    const signature = JSON.stringify([image, state.notes[image.name], getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
+    const signature = JSON.stringify([image, state.notes[image.name], state.zooms[image.name], getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
     let row = rows.get(image.name);
     // Only what has changed is displayed again, to keep the scroll and the text being written
     if (row === undefined || signatures.get(image.name) !== signature) {
@@ -275,19 +280,35 @@ function showViewed() {
   const url = getUrl(viewed.name, variant, true), image = $('viewer').querySelector('img');
   if (image.getAttribute('src') !== url) { image.src = url; }
   $('viewer').querySelector('strong').textContent = `${getLabel(viewed.name)}, variante ${viewed.number}`;
+  const { zoomed } = viewed;
+  if (zoomed) { $('viewer').querySelector('strong').textContent = 'Cliquez sur ce que le zoom doit montrer'; }
+  image.style.cursor = zoomed ? 'crosshair' : '';
+  document.querySelectorAll('[data-move], #pick').forEach(button => { button.hidden = Boolean(zoomed); });
   $('pick').textContent = choice === viewed.number ? 'Annuler ce choix' : 'Choisir';
 }
-function openViewer(name, number) { viewed = { name, number }; showViewed(); $('viewer').showModal(); }
+function openViewer(name, number, zoomed) { viewed = { name, number, zoomed }; showViewed(); $('viewer').showModal(); }
 function move(step) {
   const numbers = getImage(viewed.name).variants.map(({ number }) => number);
   viewed.number = numbers[(numbers.indexOf(viewed.number) + step + numbers.length) % numbers.length];
   showViewed();
 }
+$('viewer').querySelector('img').onclick = event => {
+  if (!viewed?.zoomed) { return; }
+  const { left, top, width, height } = event.target.getBoundingClientRect();
+  // The image can be smaller than its element
+  const ratio = Math.min(width / event.target.naturalWidth, height / event.target.naturalHeight);
+  const [shownWidth, shownHeight] = [ratio * event.target.naturalWidth, ratio * event.target.naturalHeight];
+  send('/zoom', {
+    name: viewed.zoomed, x: (event.clientX - left - (width - shownWidth) / 2) / shownWidth,
+    y: (event.clientY - top - (height - shownHeight) / 2) / shownHeight });
+  $('viewer').close();
+  showMessage('Zoom centré. Cliquez sur « Remplacer » pour le refaire.');
+};
 $('viewer').onclose = () => { viewed = null; };
 $('viewer').onclick = event => { if (event.target === $('viewer')) { $('viewer').close(); } };
 $('viewer').onkeydown = event => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  if (step) { event.preventDefault(); move(step); }
+  if (step && !viewed.zoomed) { event.preventDefault(); move(step); }
 };
 document.querySelectorAll('[data-move]').forEach(button => { button.onclick = () => move(Number(button.dataset.move)); });
 $('pick').onclick = () => choose(viewed.name, viewed.number);
