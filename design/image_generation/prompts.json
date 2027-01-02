@@ -1,12 +1,11 @@
 {
     "styles": {
-        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
+        "background": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: all the important details are in the upper half of the image. No text.",
-        "arena_smooth": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
-        "arena_render": "Background of a visual novel, made in 3D with a soft stylised rendering: smooth simple volumes, matte materials in plain colours, precise perspective, soft ambient shadows, soft cinematic lighting, rich but slightly desaturated colours. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo."
+        "scene": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: all the important details are in the upper half of the image. No text.",
+        "background_office": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -67,12 +66,18 @@
                 ],
                 "delighted": [
                     {
-                        "face": "a soft and peaceful happiness: a small closed-mouth smile of the same width as the neutral mouth, relaxed cheeks and eyebrows",
-                        "pose": "Her eyes are gently closed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 1
+                        "face": "a soft happy closed-mouth smile, raised cheeks",
+                        "pose": "Her eyes are gently closed and her eyebrows are relaxed.",
+                        "strength": 0.8
                     },
                     {
-                        "face": "a sincere light laugh: the mouth is small and slightly open, the eyes are bright and a little narrowed, the eyebrows are relaxed",
+                        "face": "a sincere smile, lips parted, raised cheeks, bright eyes, relaxed eyebrows",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.8
+                    },
+                    {
+                        "face": "relaxed and radiant, as if she had just heard wonderful news: a natural smile, soft lips, laughing eyes",
+                        "pose": "The head is slightly tilted to the side.",
                         "strength": 1
                     }
                 ],
@@ -131,12 +136,20 @@
                 ],
                 "embarrassed": [
                     {
-                        "face": "a discreet and realistic embarrassment: she looks away to the side, lips pressed together, inner eyebrows slightly raised",
+                        "face": "a shy embarrassed smile, lips pressed together, inner eyebrows raised, eyes looking down to the side, a light blush on the cheeks",
+                        "pose": "The head is slightly lowered.",
+                        "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image.",
                         "strength": 1
                     },
                     {
-                        "face": "a discreet and realistic embarrassment: she looks down to the side, with a tiny apologetic closed-mouth smile, inner eyebrows slightly raised",
-                        "gesture": "One hand tucks a strand of hair behind her ear. Her other arm stays down, out of the image.",
+                        "face": "an embarrassed look, a stiff closed-mouth smile, inner eyebrows clearly raised, eyes turned away to the side, a light blush on the cheeks",
+                        "pose": "The head is slightly turned to the side.",
+                        "gesture": "One hand loosens the knot of her tie. The other arm stays down, out of the image.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a very uncomfortable look, inner eyebrows raised, eyes looking down to the side, lips pressed together, a light blush on the cheeks",
+                        "pose": "The head is turned to the side and slightly lowered.",
                         "strength": 1
                     }
                 ]
@@ -871,15 +884,18 @@
         },
         "backgrounds/office.jpg": {
             "kind": "background",
-            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, on which an old black rotary telephone with a white dial is clearly visible in the middle, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk."
+            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, on which an old black rotary telephone with a white dial is clearly visible in the middle, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
+            "style": "background_office"
         },
         "backgrounds/corridor_office.jpg": {
             "kind": "background",
-            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor."
+            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor.",
+            "style": "background_office"
         },
         "backgrounds/medals.jpg": {
             "kind": "background",
-            "prompt": "The immense pavilion of medals of a presidential palace, as monumental as the nave of a great museum. {palace} A very high vaulted ceiling with a glass dome, several storeys of balconies, two endless rows of tall glass cabinets with empty velvet shelves, which get smaller and smaller up to the far end of the hall, a long blue carpet in the centre, shafts of light falling from the dome. Wide-angle view, a feeling of grandeur."
+            "prompt": "The immense pavilion of medals of a presidential palace, as monumental as the nave of a great museum. {palace} A very high vaulted ceiling with a glass dome, several storeys of balconies, two endless rows of tall glass cabinets with empty velvet shelves, which get smaller and smaller up to the far end of the hall, a long blue carpet in the centre, shafts of light falling from the dome. Wide-angle view, a feeling of grandeur.",
+            "style": "background_office"
         },
         "backgrounds/olympe_phone.jpg": {
             "kind": "zoom",
@@ -909,7 +925,8 @@
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
-            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light."
+            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light.",
+            "style": "background_office"
         },
         "backgrounds/president_speech.jpg": {
             "kind": "background_edit",
@@ -935,7 +952,8 @@
         },
         "backgrounds/canteen.jpg": {
             "kind": "background",
-            "prompt": "A warm and welcoming canteen in a sports centre. Long wooden tables with metal chairs, copper hanging lamps, a brick wall, steaming dishes and fresh bread on the counter, checked curtains, a cork board with an empty menu sheet."
+            "prompt": "A warm and welcoming canteen in a sports centre. Long wooden tables with metal chairs, copper hanging lamps, a brick wall, steaming dishes and fresh bread on the counter, checked curtains, a cork board with an empty menu sheet.",
+            "style": "background_office"
         },
         "backgrounds/conference_room.jpg": {
             "kind": "background",
@@ -943,11 +961,13 @@
         },
         "backgrounds/sport_complex_1.jpg": {
             "kind": "background",
-            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak."
+            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak.",
+            "style": "background_office"
         },
         "backgrounds/sport_complex_2.jpg": {
             "kind": "background",
-            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps."
+            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps.",
+            "style": "background_office"
         },
         "backgrounds/sport_complex_3.jpg": {
             "kind": "background",
@@ -967,7 +987,8 @@
         },
         "backgrounds/ferry.jpg": {
             "kind": "background",
-            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood."
+            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood.",
+            "style": "background_office"
         },
         "backgrounds/fight_harbour.jpg": {
             "kind": "background_edit",
@@ -1163,23 +1184,7 @@
         },
         "backgrounds/arena_pool.jpg": {
             "kind": "arena",
-            "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
-            "alternatives": [
-                {
-                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
-                    "label": "lisse",
-                    "style": "arena_smooth"
-                },
-                {
-                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
-                    "label": "volumes 3D",
-                    "style": "arena_render"
-                },
-                {
-                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
-                    "label": "style du bureau"
-                }
-            ]
+            "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights. At the far end, a plain dark blue wall. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of plain white starting blocks on a smooth light floor, which is empty and uncluttered, and one swim ring in the shape of a small yellow duck."
         },
         "backgrounds/arena_ring.jpg": {
             "kind": "arena",

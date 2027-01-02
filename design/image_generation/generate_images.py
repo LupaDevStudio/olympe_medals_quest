@@ -147,6 +147,21 @@ def save_json(path: Path, content: dict) -> None:
     temporary_path.replace(path)
 
 
+def save_png(path: Path, image: Image.Image, model: str = "") -> None:
+    """
+    Save an image in one go, like the other files, with the name of its model if there is one.
+    """
+    information = PngImagePlugin.PngInfo()
+    if model != "":
+        information.add_text("model", model)
+    temporary_path = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        image.save(temporary_path, format="PNG", pnginfo=information)
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
 def describe_expression(prompts: dict[str, str], character: dict, details: dict) -> dict:
     """
     Create the prompts of an expression.
@@ -211,8 +226,12 @@ def get_model_name(path: Path) -> str:
     """
     Get the name of the model which has generated a variant, empty for the oldest ones.
     """
-    with Image.open(path) as image:
-        return image.info.get("model", "")
+    try:
+        with Image.open(path) as image:
+            return image.info.get("model", "")
+    # The file is incomplete, for example if the generation was stopped while it was written
+    except OSError:
+        return ""
 
 
 def load_images_dict() -> dict[str, dict]:
@@ -959,13 +978,12 @@ def generate_images(
                 if image["kind"] == "zoom":
                     result = ImageOps.fit(
                         result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)
-                information = PngImagePlugin.PngInfo()
                 model = MODEL_NAMES.get(
                     image["kind"], "FLUX" if image["kind"] in EDIT_KINDS else "Z-Image")
                 # The label tells which description is compared
-                information.add_text(
-                    "model", f"{model}, {image['label']}" if "label" in image else model)
-                result.save(path, pnginfo=information)
+                save_png(
+                    path, result,
+                    model=f"{model}, {image['label']}" if "label" in image else model)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "
                 f"{(time.time() - start) / len(batch):.0f} s per image", flush=True)
@@ -975,7 +993,7 @@ def generate_images(
     for path in list_cutouts:
         workflow = load_json(WORKFLOWS_FOLDER / "remove_background.json")
         set_input(workflow, "Image", image=comfy.upload(path))
-        comfy.run(workflow)[0].convert("RGBA").save(get_cutout_path(path))
+        save_png(get_cutout_path(path), comfy.run(workflow)[0].convert("RGBA"))
     print("Done. Look at the variants with the command sheet.")
 
 ##################

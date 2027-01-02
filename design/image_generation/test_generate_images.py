@@ -197,20 +197,21 @@ class TestImagePrompts(unittest.TestCase):
                     self.assertEqual(zoom.getpixel(
                         (zoom.width // 2, round(kit.ZOOM_CENTER * zoom.height))), color)
 
-    def test_all_the_places_have_the_same_style(self):
+    def test_places_have_one_style(self):
         styles = kit.load_json(kit.FOLDER / "prompts.json")["styles"]
-        look = styles["background"].split(" Vertical composition")[0]
+        looks = [
+            styles[style].split(" Vertical composition")[0]
+            for style in ("background", "background_office")]
+        self.assertTrue(styles["arena"].startswith(looks[0]))
         for name, image in kit.load_images_dict().items():
             if image["kind"] in ("background", "arena"):
-                for description in image.get("alternatives", [image]):
-                    # Another style is only used to be compared
-                    self.assertEqual(
-                        description["prompt"].count(look), int("style" not in description), name)
-                    self.assertEqual("style" in description and "label" not in description, False)
+                self.assertEqual(sum(image["prompt"].count(look) for look in looks), 1, name)
 
-    def test_several_compositions_of_a_place(self):
+    def test_several_descriptions_of_an_image(self):
         name = "backgrounds/arena_pool.jpg"
-        image = kit.load_images_dict()[name]
+        image = {
+            **kit.load_images_dict()[name],
+            "alternatives": [{"prompt": "Day", "label": "day"}, {"prompt": "Night"}]}
         list_prompts: list[str] = []
 
         class FakeComfy():
@@ -222,14 +223,31 @@ class TestImagePrompts(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temporary_folder:
             with mock.patch.object(kit, "OUTPUT_FOLDER", Path(temporary_folder)):
-                number = len(image["alternatives"])
-                kit.generate_images(
-                    FakeComfy(), {name: image}, number_variants=number, batch_size=4)
+                kit.generate_images(FakeComfy(), {name: image}, number_variants=2, batch_size=4)
+                self.assertEqual(list_prompts, ["Day", "Night"])
                 self.assertEqual(
-                    list_prompts, [element["prompt"] for element in image["alternatives"]])
-                self.assertEqual(
-                    [kit.get_model_name(path) for path in kit.get_variants(name)],
-                    [f"Z-Image, {element['label']}" for element in image["alternatives"]])
+                    kit.get_model_name(kit.get_variants(name)[0]), "Z-Image, day")
+
+    def test_image_read_while_it_is_written(self):
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            path = Path(temporary_folder) / "1.png"
+            kit.save_png(path, Image.new("RGB", (64, 64)), model="first")
+            image = mock.Mock()
+
+            def write_half(temporary_path: Path, **_) -> None:
+                temporary_path.write_bytes(b"half")
+                # The previous image is still complete
+                self.assertEqual(kit.get_model_name(path), "first")
+                raise OSError("No space left")
+
+            image.save = write_half
+            with self.assertRaises(OSError):
+                kit.save_png(path, image)
+            self.assertEqual(kit.get_model_name(path), "first")
+            self.assertEqual(list(path.parent.iterdir()), [path])
+            # An incomplete image does not prevent from using the page
+            path.write_bytes(b"half")
+            self.assertEqual(kit.get_model_name(path), "")
 
     def test_style_from_several_portraits(self):
         image = kit.load_images_dict()["references/olympe"]
