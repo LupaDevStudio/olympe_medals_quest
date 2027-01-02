@@ -1,16 +1,15 @@
 {
     "styles": {
-        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
-        "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
+        "background": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, rich but slightly desaturated colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, vivid colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
-        "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame."
+        "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
+        "scene": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, rich but slightly desaturated colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Vertical composition: all the important details are in the upper half of the image. No text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
         "gym": "Interior view from the middle of the room, eye level, one-point perspective. No door and no entrance are visible. The room is well filled with equipment on both sides and at the back, only a path in the centre is free.",
-        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track.",
-        "anime": "Hand-painted 2D anime illustration for a visual novel, fine dark outlines, flat colours with soft painted shading, simplified shapes. Not a photograph, not a 3D render."
+        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track."
     },
     "character_prompts": {
         "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. The skin has one even colour, without any redness on the nose or on the cheeks. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
@@ -22,39 +21,46 @@
         "neutral_face": "a calm neutral expression, closed mouth",
         "edit": "This character has {eyes}{features}. {edit} Everything else stays identical: the same person, the same expression, the same head position, the same head size, the same hairstyle, the same clothes, the same gesture, the same framing, the same drawing style and the same plain light grey background.",
         "no_edit": "Do not change anything.",
-        "frame_scene": "Put the person of the first image in the room of the second image, which is slightly blurred behind her. Keep the same walls, curtains, desk and colours of the room. The person is in the foreground with exactly the same face, expression, hairstyle, accessories, clothes, pose, framing and drawing style as in the first image. Match the light of the room."
+        "frame_scene": "Put the person of the first image in the room of the second image, which is slightly blurred behind her. Keep the same walls, curtains, desk and colours of the room. The person is in the foreground with exactly the same face, expression, hairstyle, accessories, clothes, pose, framing and drawing style as in the first image. Match the light of the room.",
+        "from_text": "Portrait of one single character for a modern visual novel: painted semi-realistic anime illustration, fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Strictly front view of the head and the shoulders, perfectly centred: the head is straight, its height is about two fifths of the image, with a small space above the hair, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Neutral expression, relaxed eyebrows, closed mouth. No hand is visible. The character is {description}."
     },
     "characters": {
         "olympe": {
-            "description": "an elegant young woman of about twenty-five with a slender oval face, defined cheekbones and a defined jaw, a small delicate nose, silver grey hair in a chin-length bob with side-swept bangs, bright blue eyes of a moderate size with long eyelashes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
-            "changes": "Make her look a little older than in the original: she is a confident president of about twenty-five, not a teenager. The face is slightly less round, the eyes are slightly smaller.",
+            "description": "an elegant woman of twenty-five, president of a small country, with a slender oval face, high cheekbones, a small straight nose, natural pink lips, a pale even skin without any redness, silver grey hair in a chin-length bob with side-swept bangs, bright blue eyes of a realistic size with long eyelashes, soft thin eyebrows, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
             "original": {
                 "file": "olympe.png",
                 "head": {
                     "top": 0.093,
                     "chin": 0.673,
                     "center": 0.56
-                }
+                },
+                "is_from_text": true
             },
             "eyes": "blue eyes",
             "features": "thin black rectangular glasses",
             "frame_color": "#00356B",
             "expressions": {
-                "happy": {
-                    "face": "a small kind smile, lips just parted",
-                    "pose": "Her eyebrows are relaxed and slightly raised. The head is slightly tilted to the side.",
-                    "strength": 0.7
-                },
+                "happy": [
+                    {
+                        "face": "a natural gentle smile which changes the shape of her lips: the corners of the mouth are lifted in a soft curve, the lips are thinner, the cheeks are slightly raised, the eyes are slightly narrowed",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a natural warm smile, the lips open on the upper teeth in the shape of a crescent, the corners of the mouth lifted, the cheeks raised",
+                        "strength": 1
+                    }
+                ],
                 "delighted": {
-                    "face": "a small soft smile, lips closed",
+                    "face": "a natural joyful smile which changes the shape of her lips: the corners of the mouth are lifted in a clear curve, the lips are thinner, the cheeks are raised",
                     "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                    "strength": 0.8
+                    "strength": 1
                 },
                 "proud": {
-                    "face": "a confident closed-mouth smile, relaxed eyebrows",
+                    "face": "a confident closed-mouth smile, one corner of the mouth lifted higher than the other, relaxed eyebrows",
                     "pose": "The chin is slightly raised.",
                     "gesture": "One hand adjusts her glasses: two fingers hold the temple of her glasses at the side of her face. The other arm stays down, out of the image.",
-                    "strength": 0.7
+                    "strength": 1
                 },
                 "thinking": {
                     "face": "a calm look, eyes looking up to the side, a hint of a smile",
@@ -64,11 +70,11 @@
                 },
                 "surprised": [
                     {
-                        "face": "great surprise, both eyebrows raised very high, far above her glasses, eyes wide open with small pupils, mouth open in a round shape",
-                        "strength": 1
+                        "face": "surprise, both eyebrows raised, eyes a little wider than usual, lips slightly parted",
+                        "strength": 0.9
                     },
                     {
-                        "face": "shock, both eyebrows raised very high, eyes wide open, mouth wide open",
+                        "face": "slight astonishment, both eyebrows raised, lips parted in a small round shape, eyes of normal size",
                         "strength": 0.9
                     }
                 ],
@@ -139,11 +145,14 @@
                 },
                 "embarrassed": [
                     {
-                        "face": "great embarrassment, open eyes looking at the viewer, inner eyebrows raised high, a forced crooked smile showing clenched teeth, blushing cheeks",
-                        "strength": 0.95
+                        "face": "a discreet and realistic embarrassment: he looks away to the side, with a small apologetic half smile and closed lips, inner eyebrows slightly raised",
+                        "pose": "The head is slightly turned to the side.",
+                        "strength": 1
                     },
                     {
-                        "face": "great embarrassment, open eyes looking to the side, inner eyebrows raised high, lips pressed together, blushing cheeks, one drop of sweat on the temple",
+                        "face": "a discreet and realistic embarrassment: he looks down to the side, lips pressed together, inner eyebrows slightly raised",
+                        "pose": "The head is slightly lowered.",
+                        "gesture": "One hand is on the back of his neck. The other arm stays down, out of the image.",
                         "strength": 1
                     }
                 ],
@@ -827,7 +836,7 @@
                 "olympe",
                 "phil"
             ],
-            "prompt": "The woman of image 1 and the man of image 2 are old friends sharing a big cheerful friendly hug on a terrace at night, standing, both laughing with their eyes closed, arms around each other's shoulders. A warm platonic friendship, not a couple. She keeps her glasses and her navy blue suit, he wears his beige trench coat with a little cake cream on the sleeve. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the two friends in the centre."
+            "prompt": "The woman of image 1 and the man of image 2 are old friends sitting side by side on the stone steps of a terrace at night, both seen entirely from behind, looking up at the sky. Their faces are not visible. A small space between them: a warm friendship, not a couple. She has her silver grey bob and her navy blue suit, he has his short messy brown hair and his beige trench coat. Two small plates with cake crumbs next to them. In front of them, a huge deep blue starry sky with a few golden fireworks, and far below the warm lights of a party. Keep their hair, their clothes and the drawing style of the two images."
         },
         "opening.jpg": {
             "kind": "compose",
@@ -850,7 +859,8 @@
             "references": [
                 "backgrounds/office.jpg"
             ],
-            "prompt": "Close-up in the same office: an old black rotary telephone is ringing on the same desk as in the image, in the foreground. Behind it, the same walls, the same curtains, the same window and the same armchair, blurred. Keep the same colours and the same materials. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "Another view of the same office, from the armchair behind the desk. In the foreground, the leather top of the same desk, with an old black rotary telephone in the centre whose handset is lifted off its cradle and lies next to it, a fountain pen and a few sheets of paper. Behind the desk, everything is sharp: the rest of the room seen from the other side, with a closed double door, the same wall panels, the same mouldings, the same parquet and the same colours. Nobody.",
+            "style": "scene"
         },
         "backgrounds/olympe_tv.jpg": {
             "kind": "background_edit",
@@ -858,7 +868,8 @@
                 "backgrounds/office.jpg",
                 "olympe"
             ],
-            "prompt": "First-person view in the same office as in the first image: in the foreground, the hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. The hand is drawn in the same style as the woman of the second image. Her face is not visible. The same walls and curtains as in the first image, in a dim light. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "First-person view in the same office as in the first image: in the foreground, the realistic hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. Her face is not visible. The same walls and curtains, and exactly the same rendering style as in the first image, in a dim light.",
+            "style": "scene"
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
@@ -867,16 +878,20 @@
         "backgrounds/president_speech.jpg": {
             "kind": "background_edit",
             "references": [
+                "backgrounds/office.jpg",
                 "atlas"
             ],
-            "prompt": "A huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, dark simplified silhouettes drawn in the same style as the man. Spotlights. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "A new place, painted in exactly the same rendering style as the first image: a huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the second image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, in the shadow. Spotlights. Nothing of the room of the first image is visible.",
+            "style": "scene"
         },
         "backgrounds/president_speech_sheet.jpg": {
             "kind": "background_edit",
             "references": [
+                "backgrounds/office.jpg",
                 "atlas"
             ],
-            "prompt": "First-person view from a stage: in the foreground, the hand of the man of the image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. The hand is drawn in the same style as the man. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights, drawn in the same style. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "A new place, painted in exactly the same rendering style as the first image. First-person view from a stage: in the foreground, the realistic hand of the man of the second image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights. Nothing of the room of the first image is visible.",
+            "style": "scene"
         },
         "backgrounds/stadium.jpg": {
             "kind": "background",
@@ -912,18 +927,19 @@
         },
         "backgrounds/boat.jpg": {
             "kind": "background",
-            "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls. {anime}"
+            "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls."
         },
         "backgrounds/ferry.jpg": {
             "kind": "background",
-            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood. {anime}"
+            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood."
         },
         "backgrounds/fight_harbour.jpg": {
             "kind": "background_edit",
             "references": [
                 "backgrounds/boat.jpg"
             ],
-            "prompt": "The same wooden fishing boat, with the same bow and the same deck in the foreground, now arrives in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches dominates the car park, the city and the sea. Big luxurious white ships on both sides make the small boat look ridiculous. No flags. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "The same wooden fishing boat, with the same bow and the same deck in the foreground, now arrives in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches dominates the car park, the city and the sea. Big luxurious white ships on both sides make the small boat look ridiculous. No flags.",
+            "style": "scene"
         },
         "backgrounds/fight_reception.jpg": {
             "kind": "background",
@@ -934,11 +950,12 @@
             "references": [
                 "backgrounds/fight_reception.jpg"
             ],
-            "prompt": "A registration counter in the same hall as in the image, seen from the front by a person waiting in the queue: a white counter with golden edges and a glass window, in the same style as the reception desk, with a big rubber stamp, a tall pile of forms and a steaming coffee mug. A very tall green potted plant on the right, red queue ropes. The same white arches, the same floor and the same light as in the image. No map, no flags, nobody. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "A registration counter in the same hall as in the image, seen from the front by a person waiting in the queue: a white counter with golden edges and a glass window, in the same style as the reception desk, with a big rubber stamp, a tall pile of forms and a steaming coffee mug. A very tall green potted plant on the right, red queue ropes. The same white arches, the same floor and the same light as in the image. No map, no flags, nobody.",
+            "style": "scene"
         },
         "backgrounds/fight_podium.jpg": {
             "kind": "background",
-            "prompt": "{stadium} In the centre of the field, an empty white winners' podium with three steps in front of three tall flagpoles, golden confetti falling, spotlights crossing in a deep blue evening sky, a huge blurred cheering crowd in the stands."
+            "prompt": "{stadium} In the centre of the field, an empty white winners' podium with three steps, in the foreground. Far behind the podium, clearly separated from it, three tall flagpoles stand in a row on the grass. Around it, golden confetti falling, spotlights crossing in a deep blue evening sky, a huge blurred cheering crowd in the stands."
         },
         "backgrounds/fight_banquet.jpg": {
             "kind": "background",
@@ -1030,7 +1047,8 @@
             "references": [
                 "backgrounds/office.jpg"
             ],
-            "prompt": "Close-up in the same office: an official letter fills the upper half of the image, seen from the front, thick cream paper with illegible handwritten lines, a small crest at the top and a golden wax seal. Nobody holds it. Behind and below it, the same desk as in the image, blurred, with a tea cup and scattered sheets of paper. Keep the same colours. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
+            "prompt": "Close-up in the same office: an official letter fills the upper half of the image, seen from the front, thick cream paper with illegible handwritten lines, a small crest at the top and a golden wax seal. Nobody holds it. Behind and below it, the same desk as in the image, blurred, with a tea cup and scattered sheets of paper. Keep the same colours.",
+            "style": "scene"
         },
         "backgrounds/canteen_birthday.jpg": {
             "kind": "background_edit",
@@ -1052,59 +1070,59 @@
             "prompt": "A panoramic aerial view of a tiny charming island republic in the middle of a turquoise sea. White houses with blue shutters around a small harbour with one old ferry, a small slate blue presidential palace on the hill, an old wooden hangar, green meadows with a few goats, golden morning light, a feeling of adventure."
         },
         "backgrounds/hospital.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A clean infirmary room in a sports centre with one adjustable bed, mint green blanket, a drip stand, a pair of crutches, a skeleton model wearing a sports headband, soft daylight."
         },
         "backgrounds/strength_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A weights room with dumbbell racks, a squat rack, heavy plates, a huge tractor tyre, black rubber floor, red accents, dramatic light."
         },
         "backgrounds/speed_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A cardio room with treadmills lined up in front of a glass wall with a view of the sea, a short sprint lane with starting blocks, light blue accents."
         },
         "backgrounds/technique_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A coordination training room with an agility ladder on the floor, cones, balance boards, hanging rings, a large mirror, green accents."
         },
         "backgrounds/precision_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A calm wooden dojo with a bamboo garden behind large windows, archery targets at the end of the room, a dart board, yellow mats, warm light."
         },
         "backgrounds/charm_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A glamorous dressing room with mirrors surrounded by light bulbs, a rack of sparkling costumes, a make-up table, a small photo studio backdrop, purple accents."
         },
         "backgrounds/multisports_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "An indoor multi-sport hall with a green synthetic lane, court lines of many colours, a basketball hoop, a vaulting horse, a huge toy duck buoy in a corner, dynamic lighting."
         },
         "backgrounds/polyvalente_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A comfortable common room with red and black armchairs, low tables, board games, a small stage with a projector, large windows, evening light."
         },
         "backgrounds/job_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A small open-plan office with a black table, a laptop, a pizza delivery bag, a mover's trolley with cardboard boxes, a pin board covered with small blank notes, daylight."
         },
         "backgrounds/training_center.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "The spotless hall of a modern sports academy, dumbbells perfectly sorted by size and colour on long racks, folded white towels in aligned piles, parallel white lines on a shining floor, small stands at the back, large windows, cool morning light."
         },
         "backgrounds/massage_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A quiet massage room with a white table, rolled towels, candles, flowers, an ornate mirror, soft pink and cream colours, dim warm light."
         },
         "backgrounds/cryotherapy_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A futuristic cryotherapy room with a glowing ice bath and an icy vapour, blue tiled walls, frost on the windows, cold cyan light."
         },
         "backgrounds/secret_affairs_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A shady secret meeting room with a long dark table, black leather chairs, one hanging lamp, a closed briefcase, wooden walls, a switched-off screen, thick shadows, film noir mood."
         },
         "backgrounds/sports_3_room.jpg": {
-            "kind": "room",
+            "kind": "background",
             "prompt": "A grand hall of champions for official sports, all in one vast luxurious building: a boxing ring in the centre, a tall climbing wall on the left, a wall of ballroom mirrors with a dance barre on the right, a blue swimming pool behind a glass wall in the background, golden columns, white marble, championship atmosphere."
         },
         "backgrounds/arena_pool.jpg": {
@@ -1137,7 +1155,7 @@
         },
         "backgrounds/arena_hill.jpg": {
             "kind": "arena",
-            "prompt": "A very steep green hill set up for a competition, seen from the bottom, a big round yellow cheese wheel at the top next to a finish arch, straw bales on the sides, enormous tree trunks lying on the grass, small flags, countryside sky."
+            "prompt": "A very steep green hill set up for a competition, seen from the bottom, a finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre, straw bales on the sides, enormous tree trunks lying on the grass, small flags, countryside sky."
         },
         "backgrounds/arena_track.jpg": {
             "kind": "arena",

@@ -150,6 +150,14 @@ class TestImagePrompts(unittest.TestCase):
                     if isinstance(value, list):
                         self.assertIn(value[0], workflow)
 
+    def test_character_from_its_description(self):
+        image = kit.load_images_dict()["references/olympe"]
+        self.assertNotIn(image["kind"], kit.EDIT_KINDS)
+        self.assertNotIn("references", image)
+        workflow = kit.prepare_text_workflow(image, seed=1)
+        self.assertIn(
+            image["prompt"], [node["inputs"].get("text") for node in workflow.values()])
+
     def test_references_have_the_same_framing(self):
         characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
         for character_id, character in characters.items():

@@ -148,6 +148,8 @@ class Studio():
         with self.lock:
             if number is not None:
                 kit.choose_variant(name=name, number=int(number))
+                # The remark was about the variants which did not suit
+                self.write_note(name, "")
                 return
             choices = kit.get_choices()
             if choices.pop(name, None) is not None:

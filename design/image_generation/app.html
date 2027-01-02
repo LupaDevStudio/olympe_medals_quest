@@ -109,7 +109,7 @@ const FEMININE = {
   Ravi: 'Ravie', Fier: 'Fière', Songeur: 'Songeuse', Surpris: 'Surprise', Fâché: 'Fâchée', Embarrassé: 'Embarrassée',
   Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
 const KINDS = {
-  reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
+  reference: 'Référence', text_reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
 let description, state = { images: [], notes: {}, jobs: [], messages: [], current: null };
 let group = localStorage.getItem('group'), viewed = null;
 const seenMessages = new Set();
@@ -207,7 +207,7 @@ function createRow(image) {
     ariaLabel: `Remarque sur ${getLabel(name)}`,
     onchange: event => { send('/note', { name, text: event.target.value }); } });
   return create('section', {
-    className: ['room', 'arena'].includes(kind) ? 'row wide' : 'row' },
+    className: kind === 'arena' ? 'row wide' : 'row' },
   head, list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
     ...prompts.map((prompt, index) => create('p', {
       textContent: prompts.length > 1 ? `Description ${index + 1} : ${prompt}` : prompt }))));

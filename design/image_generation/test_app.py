@@ -86,8 +86,11 @@ class TestApp(unittest.TestCase):
         return [int(path.stem) for path in kit.get_variants(NAME)]
 
     def test_choice(self):
+        self.studio.write_note(NAME, "Too happy")
         self.studio.choose(NAME, 2)
         self.assertEqual(kit.get_choices(), {NAME: 2})
+        # The remark was about the other variants
+        self.assertEqual(self.studio.get_notes(), {})
         self.assertRaises(SystemExit, self.studio.choose, NAME, 9)
         self.assertRaises(SystemExit, self.studio.choose, "../secret", 1)
         self.studio.choose(NAME, None)

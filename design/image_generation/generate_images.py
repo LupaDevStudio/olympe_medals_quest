@@ -63,10 +63,10 @@ TIMEOUT = 3600
 GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
-    "room": (1216, 832),
     "arena": (1344, 768),
     "icon": (1024, 1024),
     "reference": (1024, 1024),
+    "text_reference": (1024, 1024),
     "retouch": (1024, 1024),
     "expression": (768, 768),
     "frame": (768, 768),
@@ -77,7 +77,6 @@ GENERATION_SIZE = {
 GAME_SIZE = {
     "background": (1080, 1920),
     "background_edit": (1080, 1920),
-    "room": (1080, 720),
     "arena": (1080, 617),
     "icon": (512, 512),
     "expression": (640, 640),
@@ -88,11 +87,10 @@ GAME_SIZE = {
 }
 STYLE_OF_KIND = {
     "background": "background",
-    "room": "room",
     "arena": "arena",
     "icon": "icon"
 }
-TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
+TRANSPARENT_KINDS = ["reference", "text_reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = ["background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
@@ -181,12 +179,14 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
     }
 
 
-def complete_prompt(data: dict, kind: str, prompt: str) -> str:
+def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None) -> str:
     """
-    Replace the variables of a prompt and add the style of its kind of image.
+    Replace the variables of a prompt and add its style, by default the one of its kind of image.
     """
     for variable, value in data["variables"].items():
         prompt = prompt.replace("{" + variable + "}", value)
+    if style is not None:
+        return f"{prompt} {data['styles'][style]}"
     if kind in EDIT_KINDS and kind != "background_edit":
         return prompt + " " + data["styles"]["character"]
     if kind in ("background_edit", "compose"):
@@ -209,6 +209,15 @@ def load_images_dict() -> dict[str, dict]:
     images: dict[str, dict] = {}
 
     for character_id, character in data["characters"].items():
+        # Without any portrait to start from, the character only comes from its description
+        if character["original"].get("is_from_text", False):
+            images[f"references/{character_id}"] = {
+                "kind": "text_reference",
+                "prompt": " ".join([
+                    prompts["from_text"].format(description=character["description"]),
+                    prompts["background"]])
+            }
+            continue
         template = prompts[
             "new_character" if character["original"].get("is_new_character", False)
             else "reference"]
@@ -270,7 +279,8 @@ def load_images_dict() -> dict[str, dict]:
 
     for name, image in data["images"].items():
         images[name] = {
-            **image, "prompt": complete_prompt(data, kind=image["kind"], prompt=image["prompt"])}
+            **image, "prompt": complete_prompt(
+                data, kind=image["kind"], prompt=image["prompt"], style=image.get("style"))}
         # An image can have several compositions, to compare them
         if "alternatives" in image:
             images[name]["alternatives"] = [
@@ -984,7 +994,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] in ("reference", "retouch"):
+        if description["kind"] in ("reference", "text_reference", "retouch"):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):

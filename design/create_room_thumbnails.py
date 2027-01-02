@@ -44,7 +44,10 @@ def create_thumbnail(path: Path) -> Image.Image:
     Crop the center of an image in a small square.
     """
     with Image.open(path) as image:
-        return ImageOps.fit(image.convert("RGB"), (SIZE_THUMBNAIL, SIZE_THUMBNAIL))
+        # The details of the images as tall as a phone are in their upper half
+        center_y = 0.3 if image.height > 1.7 * image.width else 0.5
+        return ImageOps.fit(
+            image.convert("RGB"), (SIZE_THUMBNAIL, SIZE_THUMBNAIL), centering=(0.5, center_y))
 
 
 def get_images() -> dict[str, Path]:
