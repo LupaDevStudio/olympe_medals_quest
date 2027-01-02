@@ -33,7 +33,7 @@ from tools.graphics import (
     BUTTON_LINE_WIDTH,
     SMALL_MARGIN
 )
-from ._common import fit_text
+from ._common import wrap_text
 
 #############
 ### Class ###
@@ -59,13 +59,13 @@ class SurroundedLabel(RelativeLayout):
 
     line_width = NumericProperty(BUTTON_LINE_WIDTH)
 
-    def get_fitted_text(self) -> tuple[float, bool]:
-        return fit_text(
+    def get_fitted_text(self) -> tuple[float, str]:
+        return wrap_text(
             text=self.text, font_name=self.text_font_name,
             font_size=self.font_size * self.font_ratio,
             width=self.width - SMALL_MARGIN * self.font_ratio, height=self.height)
 
-    # Size of the font, and whether the text must be shortened
+    # Size of the font, and text on two lines at most
     fitted_text = AliasProperty(
         get_fitted_text, None,
         bind=["text", "text_font_name", "font_size", "font_ratio", "width", "height"])

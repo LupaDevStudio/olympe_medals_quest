@@ -10,6 +10,7 @@ Module to create the popup used to choose an activity of a planning.
 
 from functools import partial
 import math
+from typing import Callable
 
 ### Kivy imports ###
 
@@ -68,10 +69,14 @@ from tools.path import (
 ### Constants ###
 #################
 
-NUMBER_COLUMNS_ICONS = 8
-SPACING_ICONS = 5
-# The end of the list has to be scrolled, with a part of the next row still visible
-MAX_ROWS_ICONS = 3.4
+SPACING_ICONS = 6
+# Buttons of the categories, which fill the width of the popup
+CATEGORY_HEIGHT = 46
+MAX_CATEGORIES_ROW = 4
+MIN_COLUMNS_CATEGORIES = 3
+# Buttons of the sports
+NUMBER_VISIBLE_SPORTS = 5
+MAX_SPORTS_ROW = 12
 
 ###############
 ### Classes ###
@@ -123,6 +128,8 @@ class OlympePlanificationPopup(OlympePopup):
         # Buttons of the current choices, by id of category and by name of group
         self.category_buttons: dict[str, Widget] = {}
         self.activity_buttons: dict[str, Widget] = {}
+        # The position in the list of the sports is lost with another category
+        self.displayed_category = ""
 
         self.build_groups()
         self.update_activity()
@@ -175,9 +182,9 @@ class OlympePlanificationPopup(OlympePopup):
 
     ### Display ###
 
-    def create_icons_grid(self, dict_icons: dict[str, str], selected_id: str, release_function) -> tuple[Widget, dict]:
+    def create_buttons(self, dict_icons: dict[str, str], selected_id: str, release_function: Callable, size: tuple[float, float]) -> dict[str, IconOption]:
         """
-        Create a grid of icons, which can be scrolled if it is too high.
+        Create the buttons of several options.
 
         Parameters
         ----------
@@ -187,40 +194,94 @@ class OlympePlanificationPopup(OlympePopup):
             Option currently selected.
         release_function : Callable
             Function called with the id of the option.
+        size : tuple[float, float]
+            Size of each button.
 
         Returns
         -------
-        tuple[Widget, dict]
-            Widget to display, and button of each option.
+        dict[str, IconOption]
+            Button of each option.
         """
-        spacing = SPACING_ICONS * self.font_ratio
-        number_rows = math.ceil(len(dict_icons) / NUMBER_COLUMNS_ICONS)
-        width = self.ids.choices_layout.width
-        if number_rows > MAX_ROWS_ICONS:
-            # Space for the scroll bar
-            width -= 2 * spacing
-        size = (width + spacing) / NUMBER_COLUMNS_ICONS - spacing
-        height = number_rows * (size + spacing) - spacing
-        grid = GridLayout(
-            cols=NUMBER_COLUMNS_ICONS, spacing=spacing, size_hint=(1, None), height=height)
-        dict_buttons = {}
-        for option_id, icon_source in dict_icons.items():
-            dict_buttons[option_id] = IconOption(
+        return {
+            option_id: IconOption(
                 font_ratio=self.font_ratio,
                 size_hint=(None, None),
-                size=(size, size),
+                size=size,
                 icon_source=icon_source,
                 is_selected=option_id == selected_id,
                 release_function=partial(release_function, option_id))
-            grid.add_widget(dict_buttons[option_id])
-        if number_rows <= MAX_ROWS_ICONS:
-            return grid, dict_buttons
+            for option_id, icon_source in dict_icons.items()}
+
+    def create_categories_grid(self) -> GridLayout:
+        """
+        Create the buttons of the categories, on two rows if they are numerous.
+        """
+        number_categories = len(self.list_categories)
+        number_rows = 1 if number_categories <= MAX_CATEGORIES_ROW else 2
+        number_columns = max(
+            math.ceil(number_categories / number_rows), MIN_COLUMNS_CATEGORIES)
+        spacing, height = SPACING_ICONS * self.font_ratio, CATEGORY_HEIGHT * self.font_ratio
+        width = (self.ids.choices_layout.width + spacing) / number_columns - spacing
+        self.category_buttons = self.create_buttons(
+            dict_icons={
+                category: PATH_CATEGORIES_ICONS + category + ".png"
+                for category in self.list_categories},
+            selected_id=self.selected_category,
+            release_function=self.choose_category,
+            size=(width, height))
+        grid = GridLayout(
+            cols=number_columns, spacing=spacing, size_hint=(1, None),
+            height=number_rows * (height + spacing) - spacing)
+        for button in self.category_buttons.values():
+            grid.add_widget(button)
+        return grid
+
+    def create_sports_list(self, selected_name: str, scroll_x: float) -> CustomScrollview:
+        """
+        Create the buttons of the sports, in a list which can be scrolled horizontally.
+
+        Parameters
+        ----------
+        selected_name : str
+            Name of the current activity.
+        scroll_x : float
+            Position of the list, kept when the user chooses another sport.
+
+        Returns
+        -------
+        CustomScrollview
+            List to display.
+        """
+        # All the sports that can be learned are too numerous for a single row
+        number_rows = 1 if len(self.activity_groups) <= MAX_SPORTS_ROW else 2
+        can_scroll = math.ceil(len(self.activity_groups) / number_rows) > NUMBER_VISIBLE_SPORTS
+        spacing = SPACING_ICONS * self.font_ratio
+        # A part of the next sport is visible if there are others
+        size = (self.ids.choices_layout.width + spacing) / (
+            NUMBER_VISIBLE_SPORTS + 0.5 * can_scroll) - spacing
+        self.activity_buttons = self.create_buttons(
+            dict_icons={
+                group["name"]: PATH_SPORTS_ICONS + group["sport_id"] + ".png"
+                for group in self.activity_groups},
+            selected_id=selected_name,
+            release_function=self.choose_group_from_name,
+            size=(size, size))
+        grid = GridLayout(
+            rows=number_rows, orientation="tb-lr", spacing=spacing, size_hint=(None, None),
+            height=number_rows * (size + spacing) - spacing)
+        grid.bind(minimum_width=grid.setter("width"))
+        for button in self.activity_buttons.values():
+            grid.add_widget(button)
         scrollview = CustomScrollview(
-            size_hint=(1, None), height=MAX_ROWS_ICONS * (size + spacing),
+            size_hint=(1, None),
+            # Space for the bar below the buttons
+            height=grid.height + 1.5*spacing*can_scroll,
+            do_scroll_x=can_scroll, do_scroll_y=False,
             bar_width=3*self.font_ratio, bar_color=COLORS.blue_olympe,
-            bar_inactive_color=COLORS.blue_pressed_olympe)
+            bar_inactive_color=COLORS.blue_pressed_olympe, scroll_x=scroll_x)
+        grid.pos_hint = {"top": 1}
         scrollview.add_widget(grid)
-        return scrollview, dict_buttons
+        return scrollview
 
     def build_choices(self, *args) -> None:
         """
@@ -228,18 +289,14 @@ class OlympePlanificationPopup(OlympePopup):
         """
         layout = self.ids.choices_layout
         # The position in the list of the sports is kept
-        previous_scroll = next(
-            (widget.scroll_y for widget in layout.children
-             if isinstance(widget, CustomScrollview)), 1)
+        scroll_x = next(
+            (widget.scroll_x for widget in layout.children
+             if isinstance(widget, CustomScrollview)), 0) \
+            if self.displayed_category == self.selected_category else 0
+        self.displayed_category = self.selected_category
         layout.clear_widgets()
 
-        grid, self.category_buttons = self.create_icons_grid(
-            dict_icons={
-                category: PATH_CATEGORIES_ICONS + category + ".png"
-                for category in self.list_categories},
-            selected_id=self.selected_category,
-            release_function=self.choose_category)
-        layout.add_widget(grid)
+        layout.add_widget(self.create_categories_grid())
         layout.add_widget(AutoLabel(
             text=TEXT.activity_categories[self.selected_category]["name"],
             font_ratio=self.font_ratio,
@@ -249,15 +306,8 @@ class OlympePlanificationPopup(OlympePopup):
 
         group = self.get_group()
         if all(other_group["sport_id"] != "" for other_group in self.activity_groups):
-            grid, self.activity_buttons = self.create_icons_grid(
-                dict_icons={
-                    other_group["name"]: PATH_SPORTS_ICONS + other_group["sport_id"] + ".png"
-                    for other_group in self.activity_groups},
-                selected_id=group["name"],
-                release_function=self.choose_group_from_name)
-            if isinstance(grid, CustomScrollview):
-                grid.scroll_y = previous_scroll
-            layout.add_widget(grid)
+            layout.add_widget(
+                self.create_sports_list(selected_name=group["name"], scroll_x=scroll_x))
         else:
             grid = OptionsGrid(
                 font_ratio=self.font_ratio,

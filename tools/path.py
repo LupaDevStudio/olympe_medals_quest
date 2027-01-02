@@ -57,9 +57,12 @@ PATH_THUMBNAILS = PATH_IMAGES + "thumbnails/"
 PATH_TITLE_IMAGES = PATH_IMAGES + "title/"
 PATH_TITLE_ILLUSTRATION = PATH_TITLE_IMAGES + "illustration.jpg"
 PATH_MEDALS_IMAGES = PATH_IMAGES + "medals/"
+# Building where the teams are welcomed, displayed in the menus during the FIGHT
+BACKGROUND_FIGHT = "fight_reception"
 # Images used while those of some places do not exist
 CLOSEST_BACKGROUNDS = {
     "fight_harbour": "stadium",
+    "fight_reception": "stadium",
     "fight_desk": "stadium",
     "fight_podium": "stadium",
     "fight_banquet": "stadium",

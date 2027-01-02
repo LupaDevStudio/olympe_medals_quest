@@ -17,6 +17,7 @@ from unittest import mock
 ### Kivy imports ###
 
 from kivy.base import EventLoop
+from kivy.core.text import Label as CoreLabel
 from kivy.lang import Builder
 from kivy.uix.image import Image
 from kivy.uix.label import Label
@@ -30,9 +31,10 @@ from lupa_libraries.custom_widgets import (
     calendar_animation,
     competition_animation
 )
-from lupa_libraries.custom_widgets._common import fit_text
+from lupa_libraries.custom_widgets._common import fit_text, wrap_text
 from lupa_libraries.custom_widgets.custom_scrollview import ExactScrollEffect
 from lupa_libraries.custom_widgets.framed_image import FramedImage
+from lupa_libraries.custom_widgets.fatigue_bar import FatigueBar
 from lupa_libraries.custom_widgets.olympe_panels import ChoiceCard, SegmentOption
 from lupa_libraries.custom_widgets.olympe_widgets import (
     CharacterButtonWithIcon,
@@ -50,7 +52,7 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
-from screens.game import GameScreen
+from screens.game import DIALOG_FIRST_TRIP, GameScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
@@ -59,10 +61,15 @@ from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
-from tools.data_structures import SPORTS
+from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
 from tools.graphics import COLORS
-from tools.olympe import generate_athlete
-from tools.path import PATH_ICONS, PATH_TEXT_FONT
+from tools.olympe import generate_athlete, get_activity_name_or_description
+from tools.path import (
+    BACKGROUND_FIGHT,
+    PATH_ICONS,
+    PATH_TEXT_FONT,
+    get_background_path
+)
 
 #################
 ### Constants ###
@@ -230,25 +237,40 @@ class TestTexts(unittest.TestCase):
             self.assertIn("6", notifier.show.call_args.kwargs["title"])
             self.assertEqual(new_achievements, [])
 
-    def test_first_injury_and_its_tutorial_are_in_the_same_popup(self):
-        for number_injuries, number_popups in ((1, 1), (2, 2)):
-            with self.subTest(number_injuries=number_injuries):
-                game = prepare_game(year=9)
-                game.trimester_report, game.competition_results = [], []
-                game.notifications_list, game.pending_tutorials = [], ["injury"]
-                for athlete in game.team[:1] * number_injuries:
-                    game.hurt_athlete(athlete=athlete, health_type="injury", time_absent=2)
-                screen = mock.Mock(GAME=game, dilemma_effects="")
-                with mock.patch("screens.game.USER_DATA"), \
-                        mock.patch("screens.game.play_report_effect"):
-                    for _ in range(3):
-                        GameScreen.display_pending_popups(screen)
-                calls = screen.create_message_popup.call_args_list
-                self.assertEqual(len(calls), number_popups)
-                # Nothing is lost
-                text = "\n".join(call.kwargs["text"] for call in calls)
-                self.assertIn(game.team[0].full_name, text)
-                self.assertIn(TEXT.tutorial["injury"]["text"], text)
+    def test_background_of_the_main_menu(self):
+        self.assertIn(DIALOG_FIRST_TRIP, EVENTS_DICT["story"])
+        # The closest image is used until this one is created
+        fight = Path(get_background_path(BACKGROUND_FIGHT)).stem
+        for year, trimester, notifications, background in (
+                (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], fight),
+                (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], fight), (8, 4, [], None),
+                (9, 3, [], None)):
+            with self.subTest(year=year, trimester=trimester, notifications=notifications):
+                game = prepare_game(year=year)
+                game.trimester, game.notifications_list = trimester, notifications
+                screen = mock.Mock(GAME=game)
+                GameScreen.update_background(screen)
+                list_paths = [call.args[0] for call in screen.set_back_image_path.call_args_list]
+                self.assertEqual(
+                    [Path(path).stem for path in list_paths],
+                    [] if background is None else [background])
+
+    def test_tutorials_are_not_displayed_in_popups(self):
+        game = prepare_game(year=9)
+        game.trimester_report, game.competition_results = [], []
+        # Some tutorials are already told by the dialogs, or explained in another screen
+        game.notifications_list, game.pending_tutorials = [], ["fire", "injury", "endless"]
+        game.hurt_athlete(athlete=game.team[0], health_type="injury", time_absent=2)
+        screen = mock.Mock(GAME=game, dilemma_effects="")
+        with mock.patch("screens.game.USER_DATA"), \
+                mock.patch("screens.game.play_report_effect"):
+            for _ in range(4):
+                GameScreen.display_pending_popups(screen)
+        report, tutorial = [
+            call.kwargs["text"] for call in screen.create_message_popup.call_args_list]
+        self.assertIn(game.team[0].full_name, report)
+        self.assertEqual(tutorial, TEXT.tutorial["endless"]["text"])
+        self.assertEqual(game.pending_tutorials, ["injury"])
 
     def test_filters_of_the_recruits_do_not_disappear(self):
         game = prepare_game(year=8)
@@ -331,6 +353,28 @@ class TestTexts(unittest.TestCase):
         self.assertEqual((size, is_too_long), (14, False))
         self.assertTrue(fit_text("Anticonstitutionnellement", PATH_TEXT_FONT, 20, 30, 30)[1])
 
+    def test_long_texts_on_two_lines(self):
+        for language in ("french", "english"):
+            self.addCleanup(TEXT.change_language, TEXT.language)
+            TEXT.change_language(language)
+            for activity_id in ACTIVITIES:
+                name = get_activity_name_or_description(activity_id)
+                for width in (90, 130, 300):
+                    size, text = wrap_text(name, PATH_TEXT_FONT, 17, width, 33)
+                    label = CoreLabel(font_name=PATH_TEXT_FONT, font_size=size)
+                    with self.subTest(name=name, width=width):
+                        lines = text.split("\n")
+                        self.assertLessEqual(len(lines), 2)
+                        for line in lines:
+                            self.assertLessEqual(label.get_extents(line)[0], width + 3)
+                        # The end is only hidden if there is not enough space
+                        if "..." not in text:
+                            self.assertEqual(text.replace("\n", " "), name)
+                        if width == 300:
+                            self.assertNotIn("...", text)
+        self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
+        self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
+
     def test_sort_of_the_team_by_reputation(self):
         game = prepare_game()
         athlete = game.team[0]
@@ -400,11 +444,25 @@ class TestWidgets(unittest.TestCase):
         Builder.load_string("\n".join(directives))
         list_files = [
             f"lupa_libraries/custom_widgets/{name}.kv" for name in (
-                "pressed_buttons", "money_layout", "surronded_label", "olympe_widgets")]
+                "pressed_buttons", "money_layout", "surronded_label", "fatigue_bar",
+                "olympe_widgets")]
         for file_name in list_files:
             path = str(PATH_PROJECT / file_name)
             Builder.load_file(path)
             self.addCleanup(Builder.unload_file, path)
+
+    def test_bar_of_the_fatigue(self):
+        for fatigue, color in ((0, COLORS.green_gain), (0.5, COLORS.gold), (0.7, COLORS.red)):
+            bar = FatigueBar(fatigue=fatigue)
+            self.assertEqual((bar.kept_ratio, bar.change_ratio), (fatigue, fatigue))
+            self.assertEqual(tuple(bar.kept_color), color)
+        # The variation is displayed after the current fatigue, or inside it
+        for new_fatigue, ratios, color in (
+                (0.6, (0.5, 0.6), COLORS.gold), (0.9, (0.5, 0.9), COLORS.red),
+                (0.2, (0.2, 0.5), COLORS.green_gain)):
+            bar = FatigueBar(fatigue=0.5, new_fatigue=new_fatigue)
+            self.assertEqual((bar.kept_ratio, bar.change_ratio), ratios)
+            self.assertEqual(tuple(bar.change_color), color)
 
     def test_hidden_parts_of_the_cards_are_not_created(self):
         self.load_graphics()

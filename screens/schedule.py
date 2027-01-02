@@ -41,11 +41,13 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     get_activity_name_or_description,
-    get_fatigue_and_injury_labels,
+    get_injury_label,
     get_list_full_activity_ids,
     get_reputation_label
 )
 from tools.plannings import (
+    MAX_PLANNING_TEMPLATES,
+    are_templates_full,
     can_save_template,
     save_template
 )
@@ -55,7 +57,7 @@ from tools.plannings import (
 #################
 
 # Height of the popup to choose an activity
-PLANNING_POPUP_HEIGHT = 540
+PLANNING_POPUP_HEIGHT = 600
 
 #################
 ### Functions ###
@@ -93,6 +95,8 @@ class ScheduleScreen(OlympeScreen):
     progression_label = StringProperty()
     change_text = StringProperty()
     fatigue_label = StringProperty()
+    current_fatigue = NumericProperty(0)
+    new_fatigue = NumericProperty(0)
     injury_label = StringProperty()
     reputation_label = StringProperty()
     activities_ids_list = ListProperty([])
@@ -124,12 +128,13 @@ class ScheduleScreen(OlympeScreen):
         self.athlete_money_gain = self.athlete.get_trimester_gained_money()
 
         virtual_state = self.athlete.get_virtual_state_after_planning()
-        fatigue_label, injury_label = get_fatigue_and_injury_labels(
+        self.fatigue_label = TEXT.general["fatigue"]
+        self.current_fatigue = self.athlete.fatigue
+        self.new_fatigue = virtual_state["fatigue"]
+        self.injury_label = split_label(get_injury_label(
             athlete=self.athlete,
             fatigue=virtual_state["fatigue"],
-            injury_risk=virtual_state["injury_risk"])
-        self.fatigue_label = split_label(fatigue_label)
-        self.injury_label = split_label(injury_label)
+            injury_risk=virtual_state["injury_risk"]))
         self.reputation_label = split_label(get_reputation_label(
             self.athlete.reputation,
             self.athlete.get_virtual_reputation(list_activities=self.athlete.current_planning)))
@@ -278,6 +283,11 @@ class ScheduleScreen(OlympeScreen):
         """
         planning = self.athlete.current_planning
         is_new = can_save_template(GAME=self.GAME, planning=planning)
+        if is_new and are_templates_full(GAME=self.GAME):
+            self.create_message_popup(
+                title=TEXT.plannings["full_title"],
+                text=TEXT.plannings["full_text"].replace("@", str(MAX_PLANNING_TEMPLATES)))
+            return
         if is_new:
             save_template(GAME=self.GAME, planning=planning)
             USER_DATA.save_changes()

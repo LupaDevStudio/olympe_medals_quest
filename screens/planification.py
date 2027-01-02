@@ -24,8 +24,10 @@ from lupa_libraries import (
     AutoLabel,
     CalendarAnimation,
     ChoiceCard,
+    FlatIconButton,
     OlympeScreen,
     PlanificationCard,
+    RowLayout,
     SegmentedControl
 )
 from tools.constants import (
@@ -49,18 +51,21 @@ from tools.data_structures import (
     MIN_FATIGUE_TIRED_PORTRAIT,
     Athlete
 )
+from tools.goals import (
+    get_contracts_warnings
+)
 from tools.navigation import (
-    get_character_name,
-    get_waiting_character,
     must_choose_sport
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
     launch_new_phase
 )
+from tools.path import PATH_ICONS
 from tools.plannings import (
     GROUPS,
     apply_template,
+    delete_template,
     get_athletes_from_group,
     get_group_templates,
     get_gain_from_planning,
@@ -72,6 +77,8 @@ from tools.plannings import (
 ### Constants ###
 #################
 
+# Button to delete a planning saved by the user
+DELETE_BUTTON_SIZE = 44
 # Problems displayed before the validation
 MAX_WARNINGS = 5
 
@@ -193,6 +200,7 @@ class PlanificationScreen(OlympeScreen):
             (group for group in GROUPS if get_athletes_from_group(GAME=self.GAME, group=group)),
             GROUPS[0])
         self.template_cards = {}
+        self.template_widgets = []
         self.preview_label = AutoLabel(font_ratio=self.font_ratio, color=COLORS.gold)
 
         self.templates_popup = self.create_content_popup(
@@ -217,8 +225,8 @@ class PlanificationScreen(OlympeScreen):
         Display the templates that the selected group can follow.
         """
         content_layout = self.templates_popup.ids.content_layout
-        for template_card in self.template_cards.values():
-            content_layout.remove_widget(template_card)
+        for widget in self.template_widgets:
+            content_layout.remove_widget(widget)
 
         self.templates_dict = {}
         for template in get_group_templates(GAME=self.GAME, group=self.selected_group):
@@ -239,8 +247,41 @@ class PlanificationScreen(OlympeScreen):
                 subtitle=description,
                 release_function=partial(self.select_template, template_id))
             for template_id, (_, name, description) in self.templates_dict.items()}
-        for template_card in self.template_cards.values():
-            content_layout.add_widget(template_card)
+        # The user can only delete the plannings which have been saved
+        self.template_widgets = [
+            template_card if isinstance(self.templates_dict[template_id][0], str) else
+            self.create_custom_row(template_id=template_id, template_card=template_card)
+            for template_id, template_card in self.template_cards.items()]
+        for widget in self.template_widgets:
+            content_layout.add_widget(widget)
+
+    def create_custom_row(self, template_id: str, template_card: ChoiceCard) -> RowLayout:
+        """
+        Add a button to delete a planning saved by the user, next to its card.
+        """
+        row = RowLayout(font_ratio=self.font_ratio)
+        row.add_widget(template_card)
+        row.add_widget(FlatIconButton(
+            font_ratio=self.font_ratio,
+            icon_source=PATH_ICONS + "delete.png",
+            size_hint=(None, None),
+            size=(DELETE_BUTTON_SIZE * self.font_ratio, DELETE_BUTTON_SIZE * self.font_ratio),
+            pos_hint={"center_y": 0.5},
+            release_function=partial(self.ask_delete_template, template_id)))
+        return row
+
+    def ask_delete_template(self, template_id: str) -> None:
+        template, name, description = self.templates_dict[template_id]
+        self.create_yes_no_popup(
+            title=TEXT.plannings["delete_title"],
+            text=TEXT.plannings["delete_text"].replace("[NAME]", name).replace(
+                "[PLANNING]", description),
+            confirm_function=partial(self.delete_template, template))
+
+    def delete_template(self, template: list[str]) -> None:
+        delete_template(GAME=self.GAME, template=template)
+        USER_DATA.save_changes()
+        self.select_group(self.selected_group)
 
     def select_group(self, group: str) -> None:
         self.selected_group = group
@@ -296,7 +337,14 @@ class PlanificationScreen(OlympeScreen):
         List the bad consequences of the plannings that the user may have missed.
         """
         my_text = TEXT.planification
+        # The money concerns the whole team, so it is displayed first
         list_warnings = []
+        final_money = self.GAME.money + self.GAME.get_trimester_gained_total_money()
+        if final_money < 0:
+            list_warnings.append(my_text["warning_debt"].replace(
+                "@", TEXT.format_number(final_money)))
+        list_warnings += get_contracts_warnings(GAME=self.GAME, final_money=final_money)
+
         for athlete in self.GAME.team:
             if athlete.is_hurt:
                 continue
@@ -313,22 +361,10 @@ class PlanificationScreen(OlympeScreen):
             elif "fatigue" in self.GAME.unlocked_modes and \
                     virtual_state["fatigue"] >= MIN_FATIGUE_TIRED_PORTRAIT:
                 list_warnings.append(my_text["warning_tired"].replace("@", athlete.full_name))
-
-        final_money = self.GAME.money + self.GAME.get_trimester_gained_total_money()
-        if final_money < 0:
-            list_warnings.append(my_text["warning_debt"].replace(
-                "@", TEXT.format_number(final_money)))
         return list_warnings
 
     def ask_validate_planning(self):
-        # This screen can also be opened with the shortcuts, or from the profile of an athlete
-        character_id = get_waiting_character(GAME=self.GAME)
-        if character_id is not None:
-            self.create_message_popup(
-                title=TEXT.popup["waiting_character"]["title"],
-                text=TEXT.popup["waiting_character"]["text"].replace(
-                    "@", get_character_name(character_id=character_id)),
-                confirm_function=partial(self.go_to_next_screen, screen_name="game"))
+        if self.check_waiting_character():
             return
         if must_choose_sport(GAME=self.GAME):
             self.create_message_popup(

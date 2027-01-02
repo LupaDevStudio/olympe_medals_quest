@@ -18,6 +18,7 @@ from kivy.properties import (
     ListProperty
 )
 from kivy.uix.image import Image
+from kivy.uix.widget import Widget
 
 ### Local imports ###
 
@@ -53,9 +54,11 @@ from tools.graphics import (
     FONTS_SIZES
 )
 from tools.path import (
+    BACKGROUND_FIGHT,
     PATH_FLAGS_IMAGES,
     PATH_MEDALS_IMAGES,
-    PATH_TITLE_FONT
+    PATH_TITLE_FONT,
+    get_background_path
 )
 from tools.data_structures import (
     Athlete,
@@ -68,9 +71,12 @@ from tools.data_structures import (
 )
 from tools.olympe import (
     format_money,
-    get_fatigue_and_injury_labels,
+    get_injury_label,
     get_health_string,
     get_rewards_text
+)
+from tools.goals import (
+    get_contracts_warnings
 )
 from tools.fight import (
     PRICE_SCOUTING,
@@ -113,11 +119,16 @@ class CompetitionInscriptionsScreen(OlympeScreen):
     list_sports = ListProperty([])
     selected_sport_counter = NumericProperty(0)
     athlete_folded_dict = {}
+    # Only displayed once Narcisse sells his files about the rivals
+    scouting_button: Widget | None = None
     spent_coins = NumericProperty()
     spent_coins_in_current_sport = NumericProperty(0)
     left_label = StringProperty()
     # Sport to display first
     first_displayed_sport: str | None = None
+
+    def __init__(self, **kw):
+        super().__init__(back_image_path=get_background_path(BACKGROUND_FIGHT), **kw)
 
     def reload_kwargs(self, dict_kwargs: dict) -> None:
         self.first_displayed_sport = dict_kwargs.get("sport_id")
@@ -249,11 +260,11 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         height = self.font_ratio * (
                             HEADER_HEIGHT + CHARACTER_HEIGHT + MARGIN*3 + BUTTON_HEIGHT)
 
-                    fatigue_label, injury_label = get_fatigue_and_injury_labels(
+                    new_fatigue = clamp(
+                        athlete.fatigue + FATIGUE_FIGHT * athlete.get_trait_factor("fatigue"))
+                    injury_label = get_injury_label(
                         athlete=athlete,
-                        fatigue=clamp(
-                            athlete.fatigue +
-                            FATIGUE_FIGHT * athlete.get_trait_factor("fatigue")),
+                        fatigue=new_fatigue,
                         injury_risk=athlete.injury_risk)
 
                     inscription_card = CompleteInscriptionCard(
@@ -266,7 +277,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                         health=get_health_string(athlete=athlete),
                         size_hint=(1, None),
                         height=height,
-                        fatigue_evolution=fatigue_label,
+                        fatigue_name=TEXT.general["fatigue"],
+                        fatigue=athlete.fatigue,
+                        new_fatigue=new_fatigue,
                         # Hidden before the introduction of the injuries
                         wound_risk=injury_label if "injury" in self.GAME.unlocked_modes else "",
                         button_text=button_text,
@@ -394,8 +407,9 @@ class CompetitionInscriptionsScreen(OlympeScreen):
                 "font_size": FONTS_SIZES.small_label,
                 "disable_button": not can_scout(GAME=self.GAME, sport_id=sport_id),
                 "release_function": partial(self.ask_scout, sport_id)})
-        card.add_widget(create_button_row(
-            font_ratio=self.font_ratio, list_buttons=list_buttons))
+        button_row = create_button_row(font_ratio=self.font_ratio, list_buttons=list_buttons)
+        self.scouting_button = button_row.children[0] if len(list_buttons) > 1 else None
+        card.add_widget(button_row)
         return card
 
     def create_champion_row(self, athlete: Athlete, medals: list[dict]) -> RowLayout:
@@ -486,9 +500,13 @@ class CompetitionInscriptionsScreen(OlympeScreen):
         USER_DATA.save_changes()
         number_athletes = sum(
             len(list_ids) for list_ids in self.GAME.selected_athletes_summer.values())
+        # A contract may end just after the FIGHT
+        list_warnings = get_contracts_warnings(GAME=self.GAME)
         if number_athletes == 0:
+            my_text = TEXT.popup["no_inscription"]
             self.create_yes_no_popup(
-                code="no_inscription",
+                title=my_text["title"],
+                text="\n\n".join([my_text["text"]] + list_warnings),
                 confirm_function=self.launch_fight)
             return
         text = TEXT.competition_inscriptions["launch_text"].replace(
@@ -499,6 +517,7 @@ class CompetitionInscriptionsScreen(OlympeScreen):
             for athlete_id in list_ids}
         if len(set_participants) < self.GAME.number_athletes:
             text += "\n\n" + TEXT.competition_inscriptions["supporters"]
+        text = "\n\n".join([text] + list_warnings)
         self.create_yes_no_popup(
             title=TEXT.competition_inscriptions["launch_title"],
             text=text,

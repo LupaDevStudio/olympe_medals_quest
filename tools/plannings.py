@@ -53,7 +53,7 @@ TEMPLATES_HURT = [CARE_TEMPLATE, "rest"]
 GROUPS = ["fit", "tired", "hurt"]
 # The other elements of the templates are the ids of activities
 GENERIC_ACTIVITIES = ["sport", "skill", "job"]
-MAX_PLANNING_TEMPLATES = 3
+MAX_PLANNING_TEMPLATES = 10
 # Part of the money that the team can spend for the activities chosen automatically
 RATIO_MONEY_ACTIVITIES = 0.25
 # Part of the money that can be spent for the treatment of each athlete
@@ -351,10 +351,23 @@ def can_save_template(GAME: Game, planning: list[str]) -> bool:
         not any(isinstance(ACTIVITIES[activity_id], LearnSportActivity) for activity_id in planning)
 
 
+def are_templates_full(GAME: Game) -> bool:
+    """
+    Check whether the user has to delete a planning before saving another one.
+    """
+    return len(GAME.planning_templates) >= MAX_PLANNING_TEMPLATES
+
+
 def save_template(GAME: Game, planning: list[str]) -> None:
     """
-    Save a planning to reuse it later, the oldest one being forgotten if there are too many.
+    Save a planning to reuse it later, if there is still some space.
     """
-    if can_save_template(GAME=GAME, planning=planning):
+    if can_save_template(GAME=GAME, planning=planning) and not are_templates_full(GAME=GAME):
         GAME.planning_templates.append(convert_planning_to_template(planning=planning))
-        GAME.planning_templates = GAME.planning_templates[-MAX_PLANNING_TEMPLATES:]
+
+
+def delete_template(GAME: Game, template: list[str]) -> None:
+    """
+    Forget a planning saved by the user. The current plannings of the athletes do not change.
+    """
+    GAME.planning_templates.remove(template)

@@ -30,11 +30,13 @@ from lupa_libraries import (
     TaskCard
 )
 from tools.path import (
+    BACKGROUND_FIGHT,
     PATH_CHARACTERS_IMAGES,
     PATH_ICONS,
     PATH_BACKGROUNDS,
     PATH_FLAGS_IMAGES,
-    PATH_TITLE_FONT
+    PATH_TITLE_FONT,
+    get_background_path
 )
 from tools.constants import (
     TEXT,
@@ -70,11 +72,12 @@ from tools.graphics import (
     COLORS,
     FONTS_SIZES
 )
-from tools.guides import is_tutorial_replaced
+from tools.guides import EXPLANATIONS, POPUP_TUTORIALS
 from tools.navigation import (
-    get_character_name,
     get_tasks,
     get_waiting_character,
+    get_waiting_character_name,
+    is_character_known,
     must_choose_sport
 )
 from tools.olympe import (
@@ -93,6 +96,9 @@ from tools import (
 #################
 ### Constants ###
 #################
+
+# Departure of the team for its first FIGHT
+DIALOG_FIRST_TRIP = "olympe_first_trip"
 
 # Icon of each task displayed on the screen
 TASKS_ICONS = {
@@ -180,7 +186,7 @@ class GameScreen(OlympeScreen):
         if self.GAME.notifications_list != []:
             self.next_step = "dialog"
             label = self.my_text["talk_to"].replace(
-                "@", get_character_name(character_id=self.get_dialog_character()))
+                "@", get_waiting_character_name(GAME=self.GAME))
         elif self.GAME.dilemma != {}:
             self.next_step = "dilemma"
             label = self.my_text["solve_dilemma"]
@@ -227,14 +233,21 @@ class GameScreen(OlympeScreen):
     def display_pending_popups(self) -> None:
         """
         Open one after the other the effects of the last decision, the results of the
-        competitions, the report of the last trimester and the new tutorials.
+        competitions, the report of the last trimester and the end of the story. The other
+        tutorials are explained in the screen that they concern.
 
-        A report with only one event is in the same popup as the tutorial explaining this event.
         The report waits for the dialogs which would lose their surprise.
         """
+        # Some of them are already explained by a dialog
+        list_explained = [
+            tutorial_id for explanation_id, explanation in EXPLANATIONS.items()
+            for tutorial_id in explanation.get("tutorials", [explanation_id])]
         self.GAME.pending_tutorials = [
             tutorial_id for tutorial_id in self.GAME.pending_tutorials
-            if not is_tutorial_replaced(GAME=self.GAME, tutorial_id=tutorial_id)]
+            if tutorial_id in list_explained + POPUP_TUTORIALS]
+        popup_tutorial = next((
+            tutorial_id for tutorial_id in self.GAME.pending_tutorials
+            if tutorial_id in POPUP_TUTORIALS), None)
         is_report_delayed = any(
             get_events_dict(dialog_code=dialog_id).get("before_report", False)
             for dialog_id in self.GAME.notifications_list)
@@ -249,21 +262,16 @@ class GameScreen(OlympeScreen):
             self.open_competition_animation()
             return
         if self.GAME.trimester_report != [] and not is_report_delayed:
-            title = TEXT.popup["report"]["title"]
             text = get_report_text(GAME=self.GAME)
             play_report_effect(report=self.GAME.trimester_report)
-            list_codes = [event["code"] for event in self.GAME.trimester_report]
-            if list_codes == self.GAME.pending_tutorials[:1]:
-                tutorial = TEXT.tutorial[self.GAME.pending_tutorials.pop(0)]
-                title = tutorial["title"]
-                text += "\n\n" + tutorial["text"]
             self.GAME.trimester_report = []
             self.create_message_popup(
-                title=title,
+                title=TEXT.popup["report"]["title"],
                 text=text,
                 confirm_function=self.display_pending_popups)
-        elif self.GAME.pending_tutorials != []:
-            tutorial = TEXT.tutorial[self.GAME.pending_tutorials.pop(0)]
+        elif popup_tutorial is not None:
+            self.GAME.pending_tutorials.remove(popup_tutorial)
+            tutorial = TEXT.tutorial[popup_tutorial]
             self.create_message_popup(
                 title=tutorial["title"],
                 text=tutorial["text"],
@@ -357,6 +365,10 @@ class GameScreen(OlympeScreen):
         if self.GAME.year == 3 and self.GAME.trimester == 1 and \
                 len(self.GAME.notifications_list) == 2:
             self.set_back_image_path(PATH_BACKGROUNDS + "office.jpg")
+        # The team is at the FIGHT, once the first trip has been told
+        elif self.GAME.get_main_action() != "plan" and \
+                DIALOG_FIRST_TRIP not in self.GAME.notifications_list:
+            self.set_back_image_path(get_background_path(BACKGROUND_FIGHT))
 
     ### Content of the screen ###
 
@@ -371,7 +383,8 @@ class GameScreen(OlympeScreen):
                 font_ratio=self.font_ratio,
                 image_source=PATH_CHARACTERS_IMAGES + character_id + "/neutral.png",
                 portrait_mode=True,
-                title=get_character_name(character_id=character_id),
+                is_hidden=not is_character_known(GAME=self.GAME, character_id=character_id),
+                title=get_waiting_character_name(GAME=self.GAME),
                 subtitle=self.my_text["talk_subtitle"] if number_dialogs == 1 else
                 self.my_text["talk_number"].replace("@", str(number_dialogs)),
                 accent_color=COLORS.gold,

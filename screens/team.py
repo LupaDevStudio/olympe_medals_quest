@@ -27,6 +27,7 @@ from lupa_libraries import (
     CharacterInfoButton,
     CharacterNameButton
 )
+from lupa_libraries.custom_widgets.fatigue_bar import UNKNOWN_FATIGUE
 from tools.constants import (
     TEXT,
     SCREEN_BACK_ARROW,
@@ -44,7 +45,6 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
-    convert_ratio_to_percentage,
     get_potential_text
 )
 from tools.sorting import (
@@ -129,9 +129,6 @@ class TeamScreen(OlympeScreen):
                 TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
-        elif "fatigue" in self.GAME.unlocked_modes:
-            list_information.insert(0, TEXT.team["fatigue"].replace(
-                "@", convert_ratio_to_percentage(athlete.fatigue)))
         information = "  -  ".join(list_information)
 
         # The effects of the age are on their own line
@@ -167,7 +164,9 @@ class TeamScreen(OlympeScreen):
             else:
                 skills_dict = athlete.get_best_sports()
                 information = self.get_information(athlete=athlete)
-                number_lines = 1 + information.count("\n")
+                # The time of absence is more important than the fatigue
+                has_fatigue = "fatigue" in self.GAME.unlocked_modes and not athlete.is_hurt
+                number_lines = 1 + information.count("\n") + has_fatigue
                 height = self.font_ratio * (
                     BIG_HEADER_HEIGHT + len(skills_dict) * SKILL_HEIGHT + MARGIN*2 +
                     number_lines * INFORMATION_HEIGHT)
@@ -180,6 +179,8 @@ class TeamScreen(OlympeScreen):
                     title_card=athlete.first_name + "\n" + athlete.name,
                     salary=athlete.salary,
                     information=information,
+                    fatigue_name=TEXT.general["fatigue"],
+                    fatigue=athlete.fatigue if has_fatigue else UNKNOWN_FATIGUE,
                     skills_dict=skills_dict,
                     font_ratio=self.font_ratio,
                     size_hint=(0.9, None),

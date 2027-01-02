@@ -333,8 +333,10 @@
         y: 4*MARGIN*root.font_ratio + 3*self.height
         x: salary_label.x
 
-    SurroundedLabel:
-        text: root.fatigue
+    FatigueLabel:
+        text: root.fatigue_text
+        fatigue: root.fatigue
+        font_size: FONTS_SIZES.label
         font_ratio: root.font_ratio
         size_hint: (None, None)
         width: salary_label.width
@@ -437,9 +439,22 @@
         line_width: root.line_width
         font_ratio: root.font_ratio
 
-    ### Trait or fatigue ###
+    ### Fatigue, trait and salary ###
+
+    FatigueLabel:
+        text: root.fatigue_name
+        fatigue: root.fatigue
+        has_background: False
+        font_size: FONTS_SIZES.small_label
+        font_ratio: root.font_ratio
+        size_hint: (0.9, None)
+        height: INFORMATION_HEIGHT*root.font_ratio
+        pos_hint: {"center_x": 0.5}
+        y: information_label.top
+        opacity: 1 if root.fatigue >= 0 else 0
 
     Label:
+        id: information_label
         text: root.information
         size_hint: (0.9, None)
         height: root.information_height*root.font_ratio
@@ -595,8 +610,11 @@
         x: root.width * 0.05 * 2 + character.width
         y: root.font_ratio * (MARGIN * 3 + len(root.skills_dict) * SKILL_HEIGHT + root.button_height + root.offset_labels + 2*root.character_height/3 + 6)
 
-    SurroundedLabel:
-        text: root.fatigue_evolution
+    FatigueLabel:
+        text: root.fatigue_name
+        fatigue: root.fatigue
+        new_fatigue: root.new_fatigue
+        font_size: FONTS_SIZES.label
         font_ratio: root.font_ratio
         size_hint: (None, None)
         height: health_label.height
@@ -670,9 +688,10 @@
         font_ratio: root.font_ratio
 
     AthleteStateRow:
-        fatigue_text: root.state.get("fatigue_text", "")
+        fatigue_name: root.state.get("fatigue_name", "")
+        fatigue: root.state.get("fatigue", 0)
+        new_fatigue: root.state.get("new_fatigue", 0)
         injury_text: root.state.get("injury_text", "")
-        is_tired: root.state.get("is_tired", False)
         is_at_risk: root.state.get("is_at_risk", False)
         font_ratio: root.font_ratio
         size_hint: (0.9, None)
@@ -829,9 +848,10 @@
         font_ratio: root.font_ratio
 
     AthleteStateRow:
-        fatigue_text: root.state.get("fatigue_text", "")
+        fatigue_name: root.state.get("fatigue_name", "")
+        fatigue: root.state.get("fatigue", 0)
+        new_fatigue: root.state.get("new_fatigue", 0)
         injury_text: root.state.get("injury_text", "")
-        is_tired: root.state.get("is_tired", False)
         is_at_risk: root.state.get("is_at_risk", False)
         font_ratio: root.font_ratio
         size_hint: (0.9, None)
@@ -844,11 +864,13 @@
 
     orientation: "horizontal"
 
-    StateLabel:
-        text: root.fatigue_text
+    FatigueLabel:
+        text: root.fatigue_name
+        fatigue: root.fatigue
+        new_fatigue: root.new_fatigue
+        has_background: False
+        font_size: FONTS_SIZES.small_label
         font_ratio: root.font_ratio
-        color: COLORS.red_expense if root.is_tired else COLORS.white
-        halign: "left"
 
     StateLabel:
         text: root.injury_text

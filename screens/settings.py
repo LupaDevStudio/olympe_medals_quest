@@ -82,6 +82,9 @@ class SettingsScreen(OlympeScreen):
 
     tutorial_label = StringProperty()
     see_tutorial_label = StringProperty()
+    # Ids and texts of the options, and current one
+    tutorial_options = ListProperty([])
+    tutorial_mode = StringProperty("on" if USER_DATA.settings["tutorial"] else "off")
 
     ### Credits ###
 
@@ -108,6 +111,8 @@ class SettingsScreen(OlympeScreen):
         self.voices_label = my_text["voices"]
         self.tutorial_label = my_text["tutorial"]
         self.see_tutorial_label = my_text["see_tutorial"]
+        self.tutorial_options = [
+            (mode, my_text[f"tutorial_{mode}"]) for mode in ("on", "off")]
         self.credits_label = my_text["credits"]
         self.see_credits_label = my_text["see_credits"]
 
@@ -209,6 +214,14 @@ class SettingsScreen(OlympeScreen):
 
     def launch_credits(self):
         self.go_to_next_screen(screen_name="credits", next_dict_kwargs={"mode": "normal"})
+
+    def change_tutorial_mode(self, mode: str) -> None:
+        """
+        Display or hide the guides and the explanations during all the games.
+        """
+        self.tutorial_mode = mode
+        USER_DATA.settings["tutorial"] = mode == "on"
+        USER_DATA.save_changes()
 
     def launch_tutorial(self):
         self.go_to_next_screen(screen_name="tutorial")

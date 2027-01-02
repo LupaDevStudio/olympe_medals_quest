@@ -17,7 +17,7 @@
         "previous": "Previous",
         "level": "Level",
         "short_level": "Lvl.",
-        "fatigue_evolution": "Fatigue: @% -> €%",
+        "fatigue": "Fatigue",
         "reputation_evolution": "Reputation: @ -> €",
         "injury_evolution": "Injury risk: @% -> €%",
         "unlock": "Unlock",
@@ -177,6 +177,8 @@
         "warning_tired": "@: exhausted at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
         "warning_debt": "You will end the quarter with $@.",
+        "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: $[PENALTY]",
+        "warning_penalty_debt": "With this penalty, you would have $@.",
         "warning_question": "Confirm this quarter anyway?",
         "locked": "Can be changed from the next quarter."
     },
@@ -213,7 +215,6 @@
             "salary": "Salary",
             "reputation": "Reputation"
         },
-        "fatigue": "Fatigue @%",
         "available_in": "Unavailable"
     },
     "recruit": {
@@ -234,7 +235,7 @@
     },
     "athlete": {
         "fire": "Fire",
-        "fatigue": "Fatigue: @%",
+        "fatigue": "Fatigue: @",
         "health": "Health: @",
         "trait": "Personality trait",
         "plan": "Schedule"
@@ -247,6 +248,8 @@
         "voices": "Voices volume",
         "tutorial": "Tutorial",
         "no_tutorial": "The explanations will appear here as you progress in the game.",
+        "tutorial_on": "On",
+        "tutorial_off": "Off",
         "see_tutorial": "Read the tutorial",
         "credits": "Credits",
         "see_credits": "See the credits"
@@ -1108,7 +1111,7 @@
         },
         "waiting_character": {
             "title": "Someone is waiting for you",
-            "text": "@ wants to see you. Go and talk to them before going to the next quarter."
+            "text": "@ wants to see you. Go and talk to them before dealing with the schedules."
         },
         "choose_sport": {
             "title": "Choose a sport",
@@ -1200,7 +1203,7 @@
         },
         "enemy_beaten": {
             "name": "Take that, cousin!",
-            "description": "Finish ahead of an athlete from Hesperia on a podium of the FIGHT."
+            "description": "Finish ahead of an athlete from Hesperia on the podium of an official FIGHT sport."
         },
         "fourth_place": {
             "name": "So close",
@@ -1461,6 +1464,10 @@
         "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
     },
     "plannings": {
+        "full_title": "The list is full",
+        "full_text": "You already have @ templates. Delete one from the planning templates, in the planning, then save this one.",
+        "delete_title": "Delete this template?",
+        "delete_text": "[NAME]: [PLANNING]\n\nThe plannings already given to the athletes will not change.",
         "button": "Templates",
         "title": "Schedule templates",
         "group": "For whom?",
@@ -1725,9 +1732,40 @@
         "objectives": "Goals"
     },
     "guides": {
+        "planning_months": "A quarter lasts three months: one activity per month. I have already filled in her schedule, with training.",
+        "planning_budget": "Here is today's money, then the money at the end of the quarter. In between, there are the salaries. Alas.",
+        "skills_flames": "A flame shows a talent: the athlete improves 1.25 times faster. With two flames, 1.5 times. I looked for mine. In vain.",
+        "skills_performance": "At the FIGHT, the level in the sport counts for 60%, and the skills it requires for 40%. You have to train both!",
+        "fatigue_effects": "This is the fatigue. A tired athlete improves more slowly, and their performance at the FIGHT collapses.",
+        "fatigue_rest": "Time off brings it back down. Remember to rest everyone just before the FIGHT!",
+        "event_rounds": "An event is played in three rounds, and the points add up. Choose a tactic before each one.",
+        "event_tactics": "\"All out\" brings more points, but it is irregular, exhausting and risky. \"Careful\" is steady, and allows to recover.",
+        "event_advice": "If we are behind, take risks. If we are ahead, protect our lead. As for me, I'm closing my eyes.",
+        "research_duration": "Convincing the committee takes about three years for a sport. Charm cannot be rushed.",
+        "research_single": "I only defend one at a time. Change your mind along the way, and all my work is lost.",
+        "learn_sport_category": "This is where an athlete can learn another sport of the FIGHT. It takes the whole quarter, and it is exhausting.",
+        "learn_sport_level": "Their starting level depends on their skills in this sport. If all of them are below rank D, they start from zero.",
+        "recruit_price": "You only pay the price once. The salary, written below, every quarter. Alas.",
+        "recruit_sport": "Their best sport. The colours around it are those of the skills to train for this sport.",
+        "recruit_trait": "Their personality trait: a quality and a flaw. Like everyone. Except my cousin, who only has the flaw.",
+        "recruit_places": "The candidates won't wait for us forever, and our places are limited. Choose well!",
+        "transfer_links": "A level 2 sport combines two level 1 sports. Follow the lines: both have to be unlocked first.",
+        "transfer_category": "The transfer is here! The athlete keeps 60% of their level in the better of the two sports, and 20% of the other. I checked.",
+        "official_sports_links": "At the very top, the official sports! We need the Hall of Champions, and the two sports linked just below. Can you imagine, Phil?",
+        "reputation_gain": "Here is the reputation! Interviews, victories and medals increase it. Time and defeats wear it down.",
+        "reputation_effects": "It attracts generous sponsors! But it also raises the salary they ask for...",
+        "salary_raise": "The salary is renegotiated every year, depending on the level and the reputation. No one has ever renegotiated mine.",
+        "salary_age": "After the age of 30, this potential drops every year, and the level in each sport with it. Prepare the next generation!",
+        "competitions_category": "My competitions! They are here, every summer, except in the year of the FIGHT. Choose this category, just to see.",
+        "competitions_details": "Here you can see the chances of a podium, the athlete to beat and the reputation at stake. Only the podium is rewarded.",
+        "competitions_unique": "Only one of our athletes per competition, and it takes their whole quarter. Choose the best one. Or the least bad.",
+        "illness_risk": "Keep an eye on the fatigue, Phil! The higher it gets, the more an athlete risks falling ill.",
+        "illness_cure": "As soon as we have a hospital, convalescence will cure the sick faster. And it is as restful as time off!",
+        "injury_risk": "This is the number that scares me... It rises with intense training and fatigue.",
+        "injury_care": "Massages will bring it right down! And rehabilitation will shorten the absence of the injured.",
+        "scouting_button": "Here are my files. You will know whether each athlete can win a medal, or the gold. Far cheaper than a useless registration.",
         "talk_begin": "Someone wants to talk to you! Touch this button to listen.",
         "training_begin": "A new quarter begins. Let's see how our athlete is going to spend her days.",
-        "training_planning": "I have already filled in her schedule: three months of training.",
         "training_end": "You only have to go to the next quarter.",
         "skills_begin": "Time to vary the training! Go to the planning.",
         "schedule": "Open her schedule to change it.",
@@ -1741,7 +1779,7 @@
         "job_month": "Replace one activity with an odd job.",
         "job_category": "Choose the \"Jobs\" category.",
         "job_confirm": "It's free, and it pays! Validate this job.",
-        "job_budget": "Here is the budget: today's money, then the money at the end of the quarter. With this odd job, we can pay her salary!",
+        "job_budget": "Look at the budget now: with this odd job, we can pay her salary!",
         "job_end": "The coffers are saved. Go to the next quarter.",
         "vacation_begin": "She is exhausted. Give her some time off in the planning.",
         "vacation_month": "Change her first month.",

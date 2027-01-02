@@ -25,6 +25,7 @@ from lupa_libraries import (
     MedalsCard,
     create_button_row
 )
+from lupa_libraries.custom_widgets.fatigue_bar import UNKNOWN_FATIGUE
 from tools.constants import (
     TEXT,
     UNKNOWN_VALUE,
@@ -53,7 +54,6 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
-    convert_ratio_to_percentage,
     get_potential_text,
     get_health_string
 )
@@ -78,6 +78,8 @@ class AthleteScreen(OlympeScreen):
     team_label = StringProperty()
     medals_folded = BooleanProperty(False)
     skills_folded = BooleanProperty(False)
+    # Only displayed once the effects of the age are known
+    potential_card: StackCard | None = None
 
     def reload_kwargs(self, dict_kwargs):
         self.athlete: Athlete = dict_kwargs["athlete"]
@@ -169,9 +171,9 @@ class AthleteScreen(OlympeScreen):
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
                 "@", str(int(self.athlete.reputation)) if reputation_unlocked else UNKNOWN_VALUE),
-            fatigue=self.my_text["fatigue"].replace(
-                "@", convert_ratio_to_percentage(self.athlete.fatigue)
-                if fatigue_unlocked else UNKNOWN_VALUE),
+            fatigue_text=TEXT.general["fatigue"] if fatigue_unlocked else
+            self.my_text["fatigue"].replace("@", UNKNOWN_VALUE),
+            fatigue=self.athlete.fatigue if fatigue_unlocked else UNKNOWN_FATIGUE,
             health=get_health_string(athlete=self.athlete) if health_unlocked else
             self.my_text["health"].replace("@", UNKNOWN_VALUE),
             font_ratio=self.font_ratio,
@@ -214,13 +216,14 @@ class AthleteScreen(OlympeScreen):
 
         ### Physical potential ###
 
+        self.potential_card = None
         potential_text = get_potential_text(
             GAME=self.GAME, athlete=self.athlete, mode="name")
         if potential_text != "":
-            potential_card = StackCard(
+            self.potential_card = StackCard(
                 font_ratio=self.font_ratio,
                 background_color=COLORS.card_in_card)
-            potential_card.add_widget(LabelWithTutorial(
+            self.potential_card.add_widget(LabelWithTutorial(
                 text=potential_text,
                 font_ratio=self.font_ratio,
                 font_size=FONTS_SIZES.button,
@@ -228,7 +231,7 @@ class AthleteScreen(OlympeScreen):
                 size_hint=(1, None),
                 height=LABEL_HEIGHT * self.font_ratio,
                 release_function=self.show_potential_details))
-            scrollview_layout.add_widget(potential_card)
+            scrollview_layout.add_widget(self.potential_card)
 
         ### Skills ###
 
@@ -270,6 +273,8 @@ class AthleteScreen(OlympeScreen):
             self.GAME.get_main_action() == "plan" and self.athlete in self.GAME.team
 
     def go_to_schedule(self) -> None:
+        if self.check_waiting_character():
+            return
         kwargs = {"athlete": self.athlete}
         self.go_to_next_screen(
             screen_name="schedule", current_dict_kwargs=kwargs, next_dict_kwargs=kwargs)

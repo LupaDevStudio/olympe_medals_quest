@@ -2661,7 +2661,7 @@
         {
             "character": "simon",
             "expression": "happy",
-            "text": "No worries. See ya!",
+            "text": "No worries. It's all in the Facilities menu. See ya!",
             "background": "sports_complex"
         }
     ],
@@ -4972,7 +4972,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "No, in the next few years! But I prefer to collapse in advance. Who retires at 45? I'll be working until I'm 70... Unless Olympe fires me first...",
+            "text": "No, but from the age of 46, it can happen any year! I prefer to collapse in advance. Who retires at 45? I'll be working until I'm 70... Unless Olympe fires me first...",
             "background": "sports_complex",
             "shake": "weak"
         },
@@ -5045,7 +5045,7 @@
         {
             "character": "hector",
             "expression": "angry",
-            "text": "Then find a solution! Send our athletes to work! Ask Narcisse, he always has a shady idea up his sleeve! Fire the lazy ones, sell my desk, I don't care! But fix this before Olympe notices!",
+            "text": "Then find a solution! Send our athletes to work! Ask Narcisse, he always has a shady idea up his sleeve! Fire the lazy ones, sell my desk, I don't care! But if our debt goes beyond a quarter of salaries, they will all end up leaving us! Fix this before Olympe notices!",
             "background": "sports_complex",
             "shake": "medium"
         }

@@ -104,6 +104,8 @@ class TaskCard(ButtonBehavior, BoxLayout):
     image_source = StringProperty()
     # The portraits are framed, contrary to the icons
     portrait_mode = BooleanProperty(False)
+    # Only the silhouette is displayed, on a gray background
+    is_hidden = BooleanProperty(False)
     title = StringProperty()
     subtitle = StringProperty()
     background_color = ColorProperty(COLORS.transparent_black)

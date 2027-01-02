@@ -12,6 +12,7 @@ import copy
 import json
 import os
 import random as rd
+import re
 import unittest
 from collections.abc import Callable
 from functools import partial
@@ -20,7 +21,10 @@ from unittest import mock
 ### Local imports ###
 
 import test
+from lupa_libraries import OlympeScreen
+from screens.athlete import AthleteScreen
 from screens.planification import PlanificationScreen
+from screens.schedule import ScheduleScreen
 from tools.competitions import (
     estimate_competition,
     get_competition_ranking,
@@ -38,6 +42,8 @@ from tools.data_structures import (
     LEARNING_RATE_FLAME,
     MAX_TITLES,
     MAX_XP,
+    RANKS_TRAININGS,
+    get_rank_limits,
     PRICE_FIGHT_SELECTION,
     Athlete,
     COUNTRIES_STRENGTH,
@@ -69,6 +75,7 @@ from tools.dilemmas import (
     DILEMMAS_DICT,
     add_talented_recruit,
     begin_dilemma,
+    choose_dilemma,
     check_dilemma_conditions,
     get_choice_help,
     get_choice_label,
@@ -101,6 +108,7 @@ from tools.goals import (
     begin_sponsors,
     check_goals,
     claim_rewards,
+    get_contracts_warnings,
     get_reward_text,
     get_goal_text,
     get_goal_value,
@@ -115,6 +123,7 @@ from tools.navigation import (
     get_navigation_menus,
     get_tab_badges,
     get_waiting_character,
+    get_waiting_character_name,
     is_menu_unlocked,
     must_choose_sport,
     get_tasks
@@ -127,7 +136,8 @@ from tools.olympe import (
     get_known_tutorials,
     generate_and_add_first_athlete,
     get_activity_effects_text,
-    get_fatigue_and_injury_labels,
+    get_injury_label,
+    is_story_event_possible,
     generate_rival,
     generate_age,
     generate_athlete,
@@ -146,9 +156,11 @@ from tools.olympe import (
     update_notifications
 )
 from tools.plannings import (
+    MAX_PLANNING_TEMPLATES,
     get_care_planning,
     TEMPLATES_DICT,
     apply_template,
+    delete_template,
     get_athletes_from_group,
     get_available_activities,
     get_group_templates,
@@ -335,6 +347,28 @@ class TestFight(unittest.TestCase):
         rivals_ids = [rival.id for rival in get_rivals(GAME=game, sport_id=sport_id)]
         for champion in champions:
             self.assertIn(champion["athlete"]["id"], rivals_ids)
+
+    def test_champions_of_the_first_fight_can_be_beaten(self):
+        rd.seed(2)
+        list_gold = []
+        for _ in range(10):
+            game = prepare_game(year=4)
+            sport_id = game.first_sport
+            game.trimester = 3
+            simulate_fight(GAME=game)
+            finish_fight(GAME=game)
+            game.year, game.trimester = 8, 3
+            prepare_rivals(GAME=game)
+            # Best level that can be reached in the first sports complex
+            athlete = game.team[0]
+            athlete.trait, athlete.fatigue = "", 0
+            max_points = get_rank_limits(*RANKS_TRAININGS[1])[1]
+            athlete.sports[sport_id]["points"] = max_points
+            for stat in SPORTS[sport_id].stats:
+                athlete.stats[stat]["points"] = max_points
+            list_gold.append(estimate_probabilities(
+                GAME=game, sport_id=sport_id, athlete=athlete)[1])
+        self.assertGreater(sum(list_gold) / len(list_gold), 0.6)
 
     def test_scouting(self):
         game = prepare_game(year=8)
@@ -636,10 +670,7 @@ class TestGoals(unittest.TestCase):
     def test_tutorials_do_not_reveal_the_story(self):
         game = prepare_game()
         game.seen_dialogs = ["introduction", "hector_sports_activities", "hector_fatigue"]
-        game.pending_tutorials = ["fatigue"]
         game.objectives, game.counters, game.ending = [], {}, ""
-        self.assertEqual(get_known_tutorials(list_games=[game]), ["planning"])
-        game.pending_tutorials = []
         self.assertEqual(get_known_tutorials(list_games=[game]), ["planning", "fatigue"])
         self.assertEqual(get_known_tutorials(list_games=[]), [])
 
@@ -652,7 +683,9 @@ class TestGoals(unittest.TestCase):
 
     def test_explanations_of_the_skills(self):
         # The numbers written in the explanations are the real ones
-        text = TEXT.tutorial["skills"]["text"]
+        text = TEXT.guides["skills_performance"] + TEXT.guides["skills_flames"]
+        self.assertTrue(all(
+            word in TEXT.tutorial["skills"]["text"] for word in re.findall(r"[\d.,]*\d", text)))
         for ratio in (WEIGHT_SPORT_PERFORMANCE, WEIGHT_STATS_PERFORMANCE):
             self.assertIn(f"{round(100 * ratio)}{TEXT.percent_unit}", text)
         self.assertEqual({generate_learning_rates() for _ in range(500)}, set(LEARNING_RATES))
@@ -991,6 +1024,32 @@ class TestStory(unittest.TestCase):
         self.assertEqual(game.team[0].salary, 100000)
         self.assertEqual(game.team[1].salary, 150)
 
+    def test_no_random_event_during_the_competitions(self):
+        for year in (12, 13):
+            for trimester in (1, 2, 3, 4):
+                with self.subTest(year=year, trimester=trimester):
+                    game = prepare_game(year=year)
+                    game.trimester = trimester
+                    game.unlocked_modes.append("illness")
+                    game.unlocked_characters += ["diana", "theresa", "narcisse"]
+                    # All the possible events of the story have already been seen
+                    game.seen_dialogs = list(EVENTS_DICT["story"])
+                    is_quiet = trimester == 3
+                    with mock.patch("tools.olympe.rd.random", return_value=0):
+                        update_notifications(GAME=game)
+                    self.assertEqual(game.notifications_list == [], is_quiet)
+                    game.notifications_list = []
+                    with mock.patch("tools.dilemmas.rd.random", return_value=0):
+                        choose_dilemma(GAME=game)
+                    self.assertEqual(game.dilemma == {}, is_quiet)
+
+        # The scene of the first injury waits for the end of the competitions
+        game = prepare_game(year=9)
+        for trimester in (3, 4):
+            game.trimester = trimester
+            self.assertEqual(
+                is_story_event_possible(GAME=game, event_id="diana_massages"), trimester == 4)
+
     def test_first_massage(self):
         game = prepare_game(year=11)
         game.seen_dialogs.append("diana_massages")
@@ -1214,6 +1273,29 @@ class TestPlannings(unittest.TestCase):
                     # One podium for each athlete and each season at most
                     self.assertLessEqual(goal["target"], seasons * game.number_athletes)
                 self.assertLess(game.objectives[0]["target"], 9)
+
+    def test_warning_before_the_penalty_of_a_contract(self):
+        game = prepare_game()
+        contract = {
+            "type": "podiums", "target": 9, "baseline": 0, "done": False, "sponsor": "mcduck",
+            "bonus": 1000, "penalty": 25000, "advance": 20000, "deadline": game.date + 2}
+        game.contracts = [contract]
+        self.assertEqual(get_contracts_warnings(GAME=game, final_money=0), [])
+        contract["deadline"] = game.date + 1
+        for money, number_warnings in ((None, 1), (30000, 1), (10000, 2), (-5000, 1)):
+            with self.subTest(money=money):
+                list_warnings = get_contracts_warnings(GAME=game, final_money=money)
+                self.assertEqual(len(list_warnings), number_warnings)
+                self.assertIn(TEXT.format_number(25000), list_warnings[0])
+                self.assertNotIn("[", "".join(list_warnings))
+        # The contract really ends at this moment, unless it is fulfilled
+        money = game.money
+        game.trimester += 1
+        update_contracts(GAME=game)
+        self.assertEqual(game.money, money - 25000)
+        contract.update({"deadline": game.date + 1, "target": 0})
+        game.contracts = [contract]
+        self.assertEqual(get_contracts_warnings(GAME=game, final_money=0), [])
 
     def test_money_of_all_the_competitions(self):
         rd.seed(2)
@@ -1568,10 +1650,10 @@ class TestPlannings(unittest.TestCase):
         for activity_id in ("vacation", "convalescence_1"):
             athlete.current_planning = [activity_id] * 3
             state = athlete.get_virtual_state_after_planning()
-            list_labels.append(get_fatigue_and_injury_labels(
+            list_labels.append(get_injury_label(
                 athlete=athlete, fatigue=state["fatigue"], injury_risk=state["injury_risk"]))
         self.assertEqual(list_labels[0], list_labels[1])
-        self.assertIn("->", list_labels[0][1])
+        self.assertIn("->", list_labels[0])
 
     def test_real_injury_risk_of_the_activities(self):
         game = prepare_game()
@@ -1708,18 +1790,23 @@ class TestPlannings(unittest.TestCase):
         self.check_unlocked(game, "medals_athlete", lambda: win([
             (sports[0], "gold", edition) for edition in range(5)], athlete_id="a"))
 
-        # The enemy must be below our athlete, on the podium
-        def count(nationalities: list[str]) -> None:
+        # The enemy must be below our athlete, on the podium of an official sport
+        sports_categories = {sport.category: sport_id for sport_id, sport in SPORTS.items()}
+
+        def count(nationalities: list[str], category: int = 3) -> None:
             game.get_athlete_from_id = lambda athlete_id: mock.Mock(nationality=athlete_id)
-            count_special_results(GAME=game, ranking=nationalities)
+            count_special_results(
+                GAME=game, sport_id=sports_categories[category], ranking=nationalities)
             del game.get_athlete_from_id
 
         count(["hesperia", COUNTRY_NAME, "x", "y", COUNTRY_NAME])
         count([COUNTRY_NAME, "x", "y", "hesperia"])
+        for category in (1, 2):
+            count(["x", COUNTRY_NAME, "hesperia", "y"], category=category)
         self.check_unlocked(
             game, "enemy_beaten", lambda: count(["x", COUNTRY_NAME, "hesperia", "y"]))
         self.check_unlocked(
-            game, "fourth_place", lambda: count(["x", "y", "z", COUNTRY_NAME]))
+            game, "fourth_place", lambda: count(["x", "y", "z", COUNTRY_NAME], category=1))
 
     def test_achievements_of_the_competitions(self):
         game, _, activity = self.prepare_competition()
@@ -2142,6 +2229,30 @@ class TestPlannings(unittest.TestCase):
         self.assertEqual(number_athletes, 4)
         self.assertEqual(game.team[0].current_planning[1:], planning[1:])
 
+        # It can be deleted, without any effect on the athletes
+        delete_template(GAME=game, template=list(game.planning_templates[0]))
+        self.assertEqual(game.planning_templates, [])
+        self.assertEqual(game.team[0].current_planning[1:], planning[1:])
+
+    def test_no_template_is_forgotten(self):
+        game = prepare_game()
+        activities = ["vacation", "basic_job", "interview"]
+        plannings = [
+            [first, second, third]
+            for first in activities for second in activities for third in activities]
+        screen = mock.Mock(GAME=game)
+        for planning in plannings[:MAX_PLANNING_TEMPLATES + 1]:
+            screen.athlete.current_planning = planning
+            with mock.patch("screens.schedule.USER_DATA"):
+                ScheduleScreen.save_planning(screen)
+        # The user is told to delete one of them
+        self.assertEqual(game.planning_templates, plannings[:MAX_PLANNING_TEMPLATES])
+        self.assertEqual(
+            screen.create_message_popup.call_args.kwargs["title"], TEXT.plannings["full_title"])
+        delete_template(GAME=game, template=plannings[0])
+        save_template(GAME=game, planning=planning)
+        self.assertEqual(game.planning_templates[-1], planning)
+
     def test_planning_is_given_back_after_an_injury(self):
         game = prepare_game()
         athlete = game.team[0]
@@ -2223,6 +2334,19 @@ class TestNavigation(unittest.TestCase):
         self.assertIn("midas", game.unlocked_characters)
         self.assertEqual(game.allies, allies)
 
+    def test_new_characters_are_not_revealed(self):
+        game = prepare_game(number_athletes=1, year=5)
+        game.unlocked_characters, game.seen_dialogs = ["hector"], []
+        for dialog_id in ("ariane_interviews", "diana_hospital", "icarus_lawyer"):
+            with self.subTest(dialog_id=dialog_id):
+                game.notifications_list = [dialog_id]
+                self.assertEqual(get_waiting_character_name(GAME=game), "???")
+                finish_dialog(GAME=game, dialog_code=dialog_id)
+                game.notifications_list = [dialog_id]
+                self.assertNotEqual(get_waiting_character_name(GAME=game), "???")
+        game.notifications_list = ["hector_fire"]
+        self.assertEqual(get_waiting_character_name(GAME=game), "Hector")
+
     def test_characters_before_the_planning(self):
         # The first time that the money is missing, Hector explains what to do
         game = prepare_game(number_athletes=1, year=3)
@@ -2240,8 +2364,14 @@ class TestNavigation(unittest.TestCase):
                 self.assertEqual("money" in tasks, character_id is None)
                 self.assertEqual("tired" in tasks, character_id is None)
 
-                # The planning can be read from other menus, but not validated
+                # The planning cannot be changed from other menus, or validated
                 screen = mock.Mock(GAME=game)
+                screen.check_waiting_character = partial(
+                    OlympeScreen.check_waiting_character, screen)
+                AthleteScreen.go_to_schedule(screen)
+                self.assertEqual(screen.go_to_next_screen.called, character_id is None)
+                self.assertEqual(screen.create_message_popup.called, character_id is not None)
+                screen.create_message_popup.reset_mock()
                 screen.get_warnings.return_value = []
                 PlanificationScreen.ask_validate_planning(screen)
                 self.assertEqual(screen.validate_planning.called, character_id is None)

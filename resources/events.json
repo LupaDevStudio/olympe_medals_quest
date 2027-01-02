@@ -464,7 +464,7 @@
         },
         "diana_massages": {
             "year": 9,
-            "trimester": 3,
+            "trimester": 4,
             "order": 1,
             "pass_athlete_name": "most_tired_athlete",
             "conditions": {
@@ -482,7 +482,7 @@
         },
         "diana_first_massage": {
             "year": 9,
-            "trimester": 3,
+            "trimester": 4,
             "order": 2,
             "pass_athlete_name": "first_massaged_athlete",
             "conditions": {
