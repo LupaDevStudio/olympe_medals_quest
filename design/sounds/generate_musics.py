@@ -34,6 +34,7 @@ FOLDER = Path(__file__).resolve().parent
 sys.path[:0] = [str(FOLDER), str(FOLDER.parent / "image_generation")]
 from audio_tools import (
     normalize,
+    remove_hiss,
     soften_treble
 )
 from generate_images import (
@@ -197,7 +198,7 @@ def create_loop(signal: np.ndarray, size: int) -> np.ndarray:
 
 def prepare_music(path: Path, is_looping: bool = True) -> bytes:
     """
-    Get a music as it is in the game: without silence nor shrill sounds, looped and with the right
+    Get a music as it is in the game: without silence, hiss nor shrill sounds, looped and with the right
     volume.
 
     Parameters
@@ -214,7 +215,8 @@ def prepare_music(path: Path, is_looping: bool = True) -> bytes:
         to mp3.
     """
     signal, sample_rate = soundfile.read(path, always_2d=True)
-    signal = soften_treble(trim_silence(signal), sample_rate=sample_rate)
+    signal = remove_hiss(trim_silence(signal), sample_rate=sample_rate)
+    signal = soften_treble(signal, sample_rate=sample_rate)
     if is_looping:
         signal = create_loop(signal, size=int(LOOP_OVERLAP * sample_rate))
     signal = normalize(signal, sample_rate=sample_rate, loudness=LOUDNESS)

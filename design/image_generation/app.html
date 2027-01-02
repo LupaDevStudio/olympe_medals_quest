@@ -155,8 +155,10 @@ function getLabel(name) {
   if (id === 'illustration') { return 'Affiche'; }
   return KINDS[kind] ?? id.replaceAll('_', ' ');
 }
+// To change with the treatment of the musics, because the browser keeps them one day
+const TREATMENT = 2;
 const getUrl = (name, { number, version }, isFull) =>
-  `/${isMedia(name) ? 'media' : 'image'}?${new URLSearchParams({ name, number, version, ...(isFull ? { full: 1 } : {}) })}`;
+  `/${isMedia(name) ? 'media' : 'image'}?${new URLSearchParams({ name, number, version, ...(isMedia(name) ? { treatment: TREATMENT } : {}), ...(isFull ? { full: 1 } : {}) })}`;
 const getImage = name => state.images.find(image => image.name === name);
 const getGroupName = id => description.groups[id] ?? GROUPS[id];
 const isTodo = image => image.choice === null;

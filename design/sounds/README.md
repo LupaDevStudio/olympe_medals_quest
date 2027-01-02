@@ -87,7 +87,7 @@ python design/sounds/generate_musics.py install
 python scripts/generate_assets.py
 ```
 
-`install` retire les silences, adoucit les aigus s'ils dépassent ceux des premières musiques du jeu (`MAX_TREBLE_LEVELS` dans `audio_tools.py`), mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.
+`install` retire les silences, supprime le souffle constant ajouté par le modèle (`remove_hiss` dans `audio_tools.py`), adoucit les aigus s'ils dépassent ceux des premières musiques du jeu (`MAX_TREBLE_LEVELS` dans `audio_tools.py`), mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.
 
 | Nom | Où elle est jouée | En attendant |
 | --- | --- | --- |

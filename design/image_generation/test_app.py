@@ -244,6 +244,37 @@ class TestApp(unittest.TestCase):
             self.assertAlmostEqual(
                 20 * np.log10(spectrum[3 * 5657] / spectrum[1500]), expected, delta=0.3)
 
+    def test_hiss(self):
+        sys.path.append(str(kit.FOLDER.parent / "sounds"))
+        import audio_tools  # pylint: disable=import-outside-toplevel
+        rate = 44100
+        time = np.arange(6 * rate) / rate
+        generator = np.random.default_rng(0)
+        hiss = 0.01 * generator.normal(size=(len(time), 2))
+        notes = sum(0.1 * np.sin(2 * np.pi * frequency * time) for frequency in (440, 5000))
+        # A percussion every half second
+        hits = 0.3 * np.exp(-(time % 0.5) / 0.01) * generator.normal(size=len(time))
+
+        def get_level(signal: np.ndarray, band: tuple[int, int]) -> float:
+            """Level of the first channel in the middle of the signal, in decibels."""
+            part = signal[2 * rate:4 * rate, 0]
+            frequencies = np.fft.rfftfreq(len(part), 1 / rate)
+            powers = np.abs(np.fft.rfft(part))**2
+            return 10 * np.log10(powers[(frequencies > band[0]) & (frequencies < band[1])].sum())
+
+        music = np.stack([notes] * 2, axis=1)
+        result = audio_tools.remove_hiss(music + hiss, rate)
+        self.assertEqual(result.shape, music.shape)
+        self.assertLess(
+            get_level(result, (7000, 20000)), get_level(hiss, (7000, 20000)) - 12)
+        for frequency in (440, 5000):
+            band = (frequency - 5, frequency + 5)
+            self.assertAlmostEqual(get_level(result, band), get_level(music, band), delta=0.3)
+        percussions = np.stack([hits] * 2, axis=1)
+        self.assertAlmostEqual(
+            get_level(audio_tools.remove_hiss(percussions + hiss, rate), (7000, 20000)),
+            get_level(percussions, (7000, 20000)), delta=1)
+
     def test_musics_of_the_levels(self):
         sounds = media.generate_musics
         folder, credits_path = self.output.parent / "game", self.output.parent / "credits.json"
