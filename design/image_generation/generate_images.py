@@ -65,7 +65,6 @@ GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
     "arena": (1344, 768),
-    "arena_edit": (1344, 768),
     "icon": (1024, 1024),
     "reference": (1024, 1024),
     "retouch": (1024, 1024),
@@ -80,7 +79,6 @@ GAME_SIZE = {
     "background": (1080, 1920),
     "background_edit": (1080, 1920),
     "arena": (1080, 617),
-    "arena_edit": (1080, 617),
     "icon": (512, 512),
     "expression": (640, 640),
     "neutral": (640, 640),
@@ -97,8 +95,7 @@ STYLE_OF_KIND = {
 TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = [
-    "background_edit", "arena_edit", "reference", "retouch", "expression", "frame", "full_body",
-    "ending"]
+    "background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Models of the other kinds, which are neither made from a text nor by modifying an image
 MODEL_NAMES = {"zoom": "Real-ESRGAN"}
 # Kinds made from images already generated, without any model
@@ -205,32 +202,9 @@ def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None
         return f"{prompt} {data['styles'][style]}"
     if kind in EDIT_KINDS and kind != "background_edit":
         return prompt + " " + data["styles"]["character"]
-    if kind in ("background_edit", "arena_edit", "compose", "zoom"):
+    if kind in ("background_edit", "compose", "zoom"):
         return prompt
     return f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
-
-
-def follow_style_models(data: dict, image: dict) -> dict:
-    """
-    Give to a place the style of others already chosen.
-
-    The variants compare two ways to do it, in turn: the model which has created these places, with
-    the same description of the style, and the one which modifies an image, with the place as model.
-    """
-    kind, prompt = image["kind"], image["prompt"]
-    models = data["style_models"]
-    alternatives = [{
-        "kind": kind, "references": [],
-        "prompt": complete_prompt(
-            data, kind=kind, prompt=prompt, style="model_arena" if kind == "arena" else "model")}]
-    alternatives += [{
-        "kind": f"{kind}_edit", "references": [reference],
-        "prompt": complete_prompt(
-            data, kind=kind, prompt=models["prompt"].replace("{prompt}", prompt))}
-        for reference in models["references"]]
-    return {
-        **alternatives[0], "kind": f"{kind}_edit", "references": models["references"],
-        "alternatives": alternatives}
 
 
 def get_model_name(path: Path) -> str:
@@ -323,31 +297,25 @@ def load_images_dict() -> dict[str, dict]:
             }
 
     for name, image in data["images"].items():
-        if image["kind"] in ("background", "arena") and "style" not in image:
-            images[name] = follow_style_models(data, image)
-            continue
         images[name] = {
             **image, "name": name, "prompt": complete_prompt(
                 data, kind=image["kind"], prompt=image["prompt"], style=image.get("style"))}
         # An image can have several compositions, to compare them
         if "alternatives" in image:
             images[name]["alternatives"] = [
-                {"references": image["references"], **alternative, "prompt": complete_prompt(
+                {"references": image.get("references", []), **alternative, "prompt": complete_prompt(
                     data, kind=image["kind"], prompt=alternative["prompt"])}
                 for alternative in image["alternatives"]]
             images[name].update(images[name]["alternatives"][0])
             # All the characters must be ready before the generation
-            images[name]["references"] = image["references"]
+            images[name]["references"] = image.get("references", [])
 
-    # The models of style are the first ones, the composed images need the others, and some
-    # portraits need a place
+    # The composed images need the others, and some portraits need a place
     def get_order(item: tuple[str, dict]) -> int:
-        name, image = item
+        _, image = item
         if image["kind"] == "compose":
-            return 3
-        if name in data["style_models"]["references"]:
-            return 0
-        return 2 if image["kind"] == "frame" and len(image["references"]) > 1 else 1
+            return 2
+        return int(image["kind"] == "frame" and len(image["references"]) > 1)
 
     return dict(sorted(images.items(), key=get_order))
 

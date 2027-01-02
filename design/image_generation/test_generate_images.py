@@ -116,11 +116,11 @@ class TestImagePrompts(unittest.TestCase):
         images = kit.load_images_dict()
         for sport_id, sport in SPORTS.items():
             self.assertEqual(
-                images[f"backgrounds/arena_{sport['arena']}.jpg"]["kind"], "arena_edit", sport_id)
+                images[f"backgrounds/arena_{sport['arena']}.jpg"]["kind"], "arena", sport_id)
         # All the arenas are used
         self.assertEqual(
             {f"backgrounds/arena_{sport['arena']}.jpg" for sport in SPORTS.values()},
-            {name for name, image in images.items() if image["kind"] == "arena_edit"})
+            {name for name, image in images.items() if image["kind"] == "arena"})
 
     def test_modified_background(self):
         images = kit.load_images_dict()
@@ -197,54 +197,35 @@ class TestImagePrompts(unittest.TestCase):
                     self.assertEqual(zoom.getpixel(
                         (zoom.width // 2, round(kit.ZOOM_CENTER * zoom.height))), color)
 
-    def test_places_follow_the_style_of_others(self):
-        images = kit.load_images_dict()
-        data = kit.load_json(kit.FOLDER / "prompts.json")
-        models = data["style_models"]["references"]
-        look = data["styles"]["model"].split(" Vertical composition")[0]
-        for name, kind in (
-                ("backgrounds/arena_pool.jpg", "arena"), ("backgrounds/ferry.jpg", "background")):
-            first, *others = images[name]["alternatives"]
-            # The same description as the models, without any image
-            self.assertEqual((first["kind"], first["references"]), (kind, []))
-            self.assertIn(look, first["prompt"])
-            self.assertEqual(
-                [(other["kind"], other["references"]) for other in others],
-                [(f"{kind}_edit", [model]) for model in models])
-            self.assertEqual(images[name]["references"], models)
-        # They do not depend on each other
-        for model in models:
-            self.assertEqual(images[model]["kind"], "background")
-            self.assertNotIn("references", images[model])
-            self.assertIn(look, images[model]["prompt"])
+    def test_all_the_places_have_the_same_style(self):
+        styles = kit.load_json(kit.FOLDER / "prompts.json")["styles"]
+        look = styles["background"].split(" Vertical composition")[0]
+        for name, image in kit.load_images_dict().items():
+            if image["kind"] in ("background", "arena"):
+                for description in image.get("alternatives", [image]):
+                    self.assertEqual(description["prompt"].count(look), 1, name)
 
-    def test_comparison_of_two_models(self):
+    def test_several_compositions_of_a_place(self):
         name = "backgrounds/arena_pool.jpg"
-        list_sizes: list[tuple[str, int]] = []
+        image = kit.load_images_dict()[name]
+        list_prompts: list[str] = []
 
         class FakeComfy():
-            def upload(self, path: Path) -> str:
-                return path.name
-
             def run(self, workflow: dict) -> list[Image.Image]:
-                is_edit = any(node["class_type"] == "ReferenceLatent" for node in workflow.values())
+                list_prompts.append(
+                    workflow[kit.get_node_id(workflow, "Prompt")]["inputs"]["text"])
                 size = workflow[kit.get_node_id(workflow, "Size")]["inputs"]
-                list_sizes.append(("FLUX" if is_edit else "Z-Image", size["width"]))
                 return [Image.new("RGB", (size["width"], size["height"]))]
 
         with tempfile.TemporaryDirectory() as temporary_folder:
-            output = Path(temporary_folder)
-            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
-                create_variant(
-                    folder=output, name="backgrounds/office.jpg", kind="background")
+            with mock.patch.object(kit, "OUTPUT_FOLDER", Path(temporary_folder)):
+                number = len(image["alternatives"])
                 kit.generate_images(
-                    FakeComfy(), {name: kit.load_images_dict()[name]}, number_variants=4,
-                    batch_size=4)
+                    FakeComfy(), {name: image}, number_variants=number, batch_size=4)
                 self.assertEqual(
-                    list_sizes, [("Z-Image", 1344)] * 2 + [("FLUX", 1344)] * 2)
+                    list_prompts, [element["prompt"] for element in image["alternatives"]])
                 self.assertEqual(
-                    [kit.get_model_name(path) for path in kit.get_variants(name)],
-                    ["Z-Image", "FLUX"] * 2)
+                    {kit.get_model_name(path) for path in kit.get_variants(name)}, {"Z-Image"})
 
     def test_style_from_several_portraits(self):
         image = kit.load_images_dict()["references/olympe"]

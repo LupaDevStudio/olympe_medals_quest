@@ -1,18 +1,10 @@
 {
     "styles": {
-        "background": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "arena": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is very far away and strongly blurred, only soft coloured dots. No athlete is visible. No text, no logo, no rings symbol.",
+        "background": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Vertical composition: all the important details are in the upper half of the image. No text.",
-        "model": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "model_arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is very far away and strongly blurred, only soft coloured dots. No athlete is visible. No text, no logo, no rings symbol."
-    },
-    "style_models": {
-        "references": [
-            "backgrounds/office.jpg"
-        ],
-        "prompt": "Create a new place, drawn in exactly the same style as the image, as if the same artist had drawn it for the same game: the same smooth clean surfaces, the same simple shapes, the same light, the same depth and contrast of the colours, the same amount of detail. The place, its furniture and its colours are different from the image. The new place: {prompt}"
+        "scene": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: all the important details are in the upper half of the image. No text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -863,13 +855,11 @@
         },
         "backgrounds/office.jpg": {
             "kind": "background",
-            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, on which an old black rotary telephone with a white dial is clearly visible in the middle, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
-            "style": "model"
+            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, on which an old black rotary telephone with a white dial is clearly visible in the middle, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk."
         },
         "backgrounds/corridor_office.jpg": {
             "kind": "background",
-            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor.",
-            "style": "model"
+            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor."
         },
         "backgrounds/medals.jpg": {
             "kind": "background",
@@ -903,8 +893,7 @@
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
-            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light.",
-            "style": "model"
+            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light."
         },
         "backgrounds/president_speech.jpg": {
             "kind": "background_edit",
@@ -938,13 +927,11 @@
         },
         "backgrounds/sport_complex_1.jpg": {
             "kind": "background",
-            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak.",
-            "style": "model"
+            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak."
         },
         "backgrounds/sport_complex_2.jpg": {
             "kind": "background",
-            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps.",
-            "style": "model"
+            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps."
         },
         "backgrounds/sport_complex_3.jpg": {
             "kind": "background",
@@ -1160,39 +1147,50 @@
         },
         "backgrounds/arena_pool.jpg": {
             "kind": "arena",
-            "prompt": "A long competition swimming pool in a huge glass hall, turquoise water with coloured lane ropes, starting blocks, a few giant yellow duck buoys floating at the side, light reflections on the ceiling."
+            "prompt": "A swimming hall with a high wooden roof and large windows on the left, golden morning sunlight falling on the deep turquoise water, with moving reflections on the walls. Close in the foreground, a white and blue starting block, wet tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away towards the other end of the pool.",
+            "alternatives": [
+                {
+                    "prompt": "A swimming hall with a high wooden roof and large windows on the left, golden morning sunlight falling on the deep turquoise water, with moving reflections on the walls. Close in the foreground, a white and blue starting block, wet tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away towards the other end of the pool."
+                },
+                {
+                    "prompt": "A swimming hall in the evening, before a final: the hall is dark and deep blue, the turquoise water of the pool is lit from below and glows, a few warm spotlights fall on the starting blocks. Close in the foreground, a starting block on wet reflecting tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away into the darkness."
+                },
+                {
+                    "prompt": "An outdoor competition swimming pool by the sea on a Mediterranean island, on a sunny morning. Close in the foreground, a white starting block, pale stone tiles, and a swim ring in the shape of a small yellow duck. Deep turquoise water, lanes separated by red and white ropes, and behind the pool a low white wall, cypress trees, the blue sea and a few light clouds."
+                }
+            ]
         },
         "backgrounds/arena_ring.jpg": {
             "kind": "arena",
-            "prompt": "A boxing ring with red, white and blue ropes in the centre of a dark arena, powerful white spotlights, light smoke. In a corner of the ring, a small table with a chessboard and a clock."
+            "prompt": "A boxing ring with red, white and blue ropes, seen from just outside one of its corners: the padded corner post is close in the foreground. In the centre of the ring, a small wooden table with a chessboard and a clock. Powerful white spotlights and light smoke above the ring, the rest of the hall disappears in a deep blue darkness."
         },
         "backgrounds/arena_stage.jpg": {
             "kind": "arena",
-            "prompt": "A large show stage with a shiny floor, purple and pink spotlights, red velvet curtains, a big glittering disco ball, a row of treadmills at the back of the stage, a long empty jury table in front of it."
+            "prompt": "A large show stage with a shiny dark floor reflecting purple and pink spotlights, heavy red velvet curtains on both sides, a big glittering disco ball, a row of treadmills at the back of the stage. In the foreground, the corner of a long empty jury table with a small lamp."
         },
         "backgrounds/arena_piste.jpg": {
             "kind": "arena",
-            "prompt": "A long narrow illuminated fencing piste on an elevated platform in an elegant dark hall, blue light along the edges, two empty weapon racks with foils and colourful umbrellas, the instruments of an orchestra in the background."
+            "prompt": "A long narrow fencing piste on an elevated platform, in an elegant dark hall with wooden panels, blue light along its edges. In the foreground, a weapon rack with foils and colourful umbrellas. In the background, chairs, music stands and a few instruments of an orchestra under a warm light."
         },
         "backgrounds/arena_gymnasium.jpg": {
             "kind": "arena",
-            "prompt": "A bright gymnastics arena, blue mats, a balance beam, uneven bars, hanging rings, a stretched slackline between two posts, a colourful hopscotch drawn on the floor."
+            "prompt": "A gymnastics hall with a wooden roof and high windows, golden sunlight falling on thick blue mats. A wooden balance beam in the foreground, uneven bars and hanging rings in the middle, a stretched slackline between two posts, a colourful hopscotch drawn on the floor."
         },
         "backgrounds/arena_climbing.jpg": {
             "kind": "arena",
-            "prompt": "A monumental indoor climbing wall with colourful holds, tall wooden ladders, urban parkour blocks and gaps in front of it, small round archery targets fixed on the wall, thick orange mats."
+            "prompt": "A monumental indoor climbing wall in warm grey with colourful holds, lit from above, tall wooden ladders leaning against it, a few small round archery targets fixed on the wall. In front of it, wooden parkour blocks with gaps between them and thick orange mats, one of the blocks close in the foreground."
         },
         "backgrounds/arena_targets.jpg": {
             "kind": "arena",
-            "prompt": "An outdoor shooting range on a green lawn, a row of big colourful archery targets, a zipline crossing the sky from a wooden tower, a stand with giant pink donuts hanging on hooks, forest edge, sunny day."
+            "prompt": "An outdoor shooting range on a green lawn at the edge of a forest, on a sunny morning. Close in the foreground, a wooden stand with giant pink donuts hanging on hooks. In the middle, a row of big round straw archery targets with colourful rings. A zipline crosses the sky from a wooden tower."
         },
         "backgrounds/arena_hill.jpg": {
             "kind": "arena",
-            "prompt": "A very steep green hill set up for a competition, seen from the bottom, a finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre, straw bales on the sides, enormous tree trunks lying on the grass, small flags, countryside sky."
+            "prompt": "A very steep green hill set up for a competition, seen from the bottom, in the countryside, late afternoon sun. A wooden finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre. Straw bales on both sides, one of them close in the foreground, enormous tree trunks lying on the grass, small coloured pennants."
         },
         "backgrounds/arena_track.jpg": {
             "kind": "arena",
-            "prompt": "A red athletics track with white lanes seen at ground level, starting blocks in the foreground, a high jump bar with a blue landing mat and a javelin field on the grass behind it, a large stadium, late afternoon sun."
+            "prompt": "A red athletics track with white lanes, seen close to the ground from the start line: a metal starting block is in the foreground. On the grass in the middle, a high jump bar with a thick blue landing mat and a few javelins planted in the lawn. In the background, the empty stands of a stadium in the shade, low golden sun and long shadows."
         }
     },
     "kept_images": {
