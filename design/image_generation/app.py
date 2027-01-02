@@ -291,7 +291,7 @@ class Studio():
         last_number = max((int(path.stem) for path in old_variants), default=0)
         image = self.images[name]
         if image["kind"] in kit.PASS_KINDS:
-            # All the intensities are compared, from the original place to the most modified one
+            # The original place is always compared with the other version
             count = len(image["alternatives"])
             last_number += -last_number % count
         kit.generate_images(
@@ -300,6 +300,10 @@ class Studio():
             first_number=last_number + 1)
         # The remark was about the previous variants
         self.write_note(name, "")
+        if image["kind"] in kit.PASS_KINDS and (
+                action == "replace" or name not in kit.get_choices()):
+            # The harmonized version is used by default, and the user only changes the exceptions
+            kit.choose_variant(name, last_number + count)
         if action == "replace":
             with self.lock:
                 chosen = kit.get_choices().get(name)

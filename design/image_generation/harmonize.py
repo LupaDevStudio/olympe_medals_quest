@@ -135,3 +135,66 @@ def keep_colors(reference: Image.Image, image: Image.Image) -> Image.Image:
     return to_image(
         to_array(image) - to_array(image.convert("RGB").filter(blur)) +
         to_array(reference.filter(blur)))
+
+
+def fill_hole(borders: np.ndarray) -> np.ndarray:
+    """
+    Fill an area with a smooth gradient between its borders.
+
+    Parameters
+    ----------
+    borders : np.ndarray
+        Area whose first and last rows and columns are kept. What is inside is ignored.
+
+    Returns
+    -------
+    np.ndarray
+        Filled area.
+    """
+    height, width = borders.shape[:2]
+    rows = np.linspace(0, 1, height)[:, None, None]
+    columns = np.linspace(0, 1, width)[None, :, None]
+    result = np.array(borders, dtype=np.float64)
+    vertical = (1 - rows) * result[:1] + rows * result[-1:]
+    horizontal = (1 - columns) * result[:, :1] + columns * result[:, -1:]
+    result[1:-1, 1:-1] = (vertical + horizontal)[1:-1, 1:-1] / 2
+    for _ in range(min(4 * max(height, width)**2, 6000)):
+        result[1:-1, 1:-1] = (
+            result[:-2, 1:-1] + result[2:, 1:-1] + result[1:-1, :-2] + result[1:-1, 2:]) / 4
+    return result
+
+
+def repair(image: Image.Image, repairs: list[dict]) -> Image.Image:
+    """
+    Remove some details of an image, such as false words.
+
+    Parameters
+    ----------
+    image : Image.Image
+        Image to correct.
+    repairs : list[dict]
+        Areas to remove, one after the other. "box" gives the left, the top, the right and the
+        bottom in proportion of the image. The area is filled with the colours around it, or with
+        another part of the image if "source" gives its left and its top. This part can be
+        mirrored with "is_mirrored".
+
+    Returns
+    -------
+    Image.Image
+        Corrected image.
+    """
+    array = to_array(image).astype(np.float64)
+    height, width = array.shape[:2]
+    for element in repairs:
+        left, top, right, bottom = (
+            round(value * size) for value, size in zip(element["box"], 2 * (width, height)))
+        area = array[top:bottom, left:right]
+        patch = np.zeros_like(area)
+        if "source" in element:
+            x, y = round(element["source"][0] * width), round(element["source"][1] * height)
+            patch = array[y:y + area.shape[0], x:x + area.shape[1]].copy()
+            if element.get("is_mirrored", False):
+                patch = patch[:, ::-1]
+        # The light of the patch is adapted to its new place
+        array[top:bottom, left:right] = patch + fill_hole(area - patch)
+    return to_image(array)

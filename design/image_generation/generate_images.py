@@ -235,17 +235,18 @@ def describe_passes(data: dict) -> dict[str, dict]:
     """
     Get the images giving the same rendering to all the places, from the chosen ones.
 
-    Their variants are the original place, the same one with other colours and without its small
-    textures, then this one more and more drawn again by the model.
+    Their variants are the original place, then the same one with other colours, without its small
+    textures and slightly drawn again by the model. The darkest places are not drawn again.
     """
     passes = {}
     for group in data["harmonization"].values():
         for name, text in group["places"].items():
             prompt = f"{text} {data['styles']['pass']}".strip()
-            labels = {"originale": None, "couleurs": 0, **group["strengths"]}
+            labels = {"originale": None, **(group["strengths"] or {"couleurs": 0})}
             passes[f"passes/{name}.jpg"] = {
                 "kind": "arena_pass" if name.startswith("arena_") else "background_pass",
                 "references": [f"backgrounds/{name}.jpg"], "prompt": prompt,
+                "correction": data["corrections"].get(f"backgrounds/{name}.jpg"),
                 "smoothing": group["smoothing"], "saturation": group["saturation"],
                 "alternatives": [
                     {"label": label, "denoise": denoise, "prompt": prompt}
@@ -628,11 +629,15 @@ def draw_again(comfy: ComfyUI, image: dict, seed: int) -> Image.Image:
         Place with the same composition as the chosen one.
     """
     # Numpy is only necessary for this part of the kit
-    from harmonize import keep_colors, prepare_place  # pylint: disable=import-outside-toplevel
+    from harmonize import keep_colors, prepare_place, repair  # pylint: disable=import-outside-toplevel
 
     source_path, = get_reference_paths(image)
     with Image.open(source_path) as source:
         source = source.convert("RGB")
+    # The details to remove are only at the same place in this variant
+    correction = image["correction"]
+    if correction is not None and correction["variant"] == int(source_path.stem):
+        source = repair(source, correction["repairs"])
     if image["denoise"] is None:
         return source
     place = prepare_place(source, image["smoothing"], image["saturation"])

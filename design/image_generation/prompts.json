@@ -1233,7 +1233,7 @@
         },
         "backgrounds/arena_piste.jpg": {
             "kind": "arena",
-            "prompt": "A long narrow fencing piste on an elevated platform, in a big elegant hall in a blue half-light, blue light along its edges. In the foreground, a weapon rack with foils and colourful umbrellas. In the background, chairs, music stands and a few instruments of an orchestra under a warm light. {stands}"
+            "prompt": "A long narrow fencing piste on an elevated platform, in a big elegant hall in a blue half-light, blue light along its edges. In the foreground, a weapon rack with foils and colourful umbrellas. In the background, the empty chairs and the music stands of an orchestra under a warm light, with a few instruments left on the chairs. {stands}"
         },
         "backgrounds/arena_gymnasium.jpg": {
             "kind": "arena",
@@ -1261,9 +1261,7 @@
             "smoothing": 0.04,
             "saturation": 1,
             "strengths": {
-                "légère": 0.15,
-                "moyenne": 0.22,
-                "forte": 0.3
+                "homogénéisée": 0.22
             },
             "places": {
                 "canteen": "A warm canteen with wooden tables, metal chairs, copper hanging lamps, a brick wall, a cork board and dishes on the counter.",
@@ -1293,9 +1291,7 @@
             "smoothing": 0.07,
             "saturation": 1.1,
             "strengths": {
-                "légère": 0.22,
-                "moyenne": 0.32,
-                "forte": 0.42
+                "homogénéisée": 0.32
             },
             "places": {
                 "olympe_tv": "A large television showing a stadium on a slate blue wall with thin gold mouldings, a low blue cabinet, plants, and a hand in a navy blue sleeve holding a black remote control.",
@@ -1331,6 +1327,158 @@
                 "canteen_dark": "",
                 "canteen_candles": ""
             }
+        }
+    },
+    "corrections": {
+        "backgrounds/arena_piste.jpg": {
+            "variant": 15,
+            "repairs": [
+                {
+                    "box": [
+                        0.2469,
+                        0.4475,
+                        0.2703,
+                        0.5757
+                    ],
+                    "source": [
+                        0.3086,
+                        0.4475
+                    ]
+                },
+                {
+                    "box": [
+                        0.4711,
+                        0.4475,
+                        0.5188,
+                        0.573
+                    ],
+                    "source": [
+                        0.4281,
+                        0.4475
+                    ]
+                },
+                {
+                    "box": [
+                        0.5453,
+                        0.442,
+                        0.5914,
+                        0.573
+                    ],
+                    "source": [
+                        0.4281,
+                        0.442
+                    ],
+                    "is_mirrored": true
+                }
+            ]
+        },
+        "backgrounds/arena_gymnasium.jpg": {
+            "variant": 11,
+            "repairs": [
+                {
+                    "box": [
+                        0.4594,
+                        0.7858,
+                        0.5344,
+                        0.8076
+                    ]
+                },
+                {
+                    "box": [
+                        0.4883,
+                        0.7831,
+                        0.4992,
+                        0.7954
+                    ],
+                    "source": [
+                        0.4883,
+                        0.8022
+                    ]
+                },
+                {
+                    "box": [
+                        0.4883,
+                        0.7926,
+                        0.4992,
+                        0.8049
+                    ],
+                    "source": [
+                        0.4883,
+                        0.8022
+                    ]
+                }
+            ]
+        },
+        "backgrounds/sport_complex_5.jpg": {
+            "variant": 18,
+            "repairs": [
+                {
+                    "box": [
+                        0.4444,
+                        0.5539,
+                        0.5333,
+                        0.568
+                    ],
+                    "source": [
+                        0.5347,
+                        0.5539
+                    ]
+                }
+            ]
+        },
+        "backgrounds/sports_3_room.jpg": {
+            "variant": 7,
+            "repairs": [
+                {
+                    "box": [
+                        0.4556,
+                        0.6586,
+                        0.525,
+                        0.6766
+                    ],
+                    "source": [
+                        0.5417,
+                        0.6586
+                    ]
+                }
+            ]
+        },
+        "backgrounds/speed_room.jpg": {
+            "variant": 7,
+            "repairs": [
+                {
+                    "box": [
+                        0.4958,
+                        0.6055,
+                        0.5583,
+                        0.618
+                    ]
+                },
+                {
+                    "box": [
+                        0.2694,
+                        0.5813,
+                        0.3139,
+                        0.593
+                    ]
+                },
+                {
+                    "box": [
+                        0.4833,
+                        0.55,
+                        0.5306,
+                        0.5602
+                    ]
+                },
+                {
+                    "box": [
+                        0.75,
+                        0.5656,
+                        0.8194,
+                        0.5789
+                    ]
+                }
+            ]
         }
     },
     "kept_images": {

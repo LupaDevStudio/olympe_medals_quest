@@ -239,6 +239,21 @@ class TestApp(unittest.TestCase):
         self.assertEqual(list(collection.get_variants("office")), [3, 4])
         self.assertEqual(self.studio.get_media(name, "4", "1"), (b"video", "video/mp4"))
 
+    def test_harmonization(self):
+        name = "passes/ferry.jpg"
+        self.create_variants("backgrounds/ferry.jpg", 1)
+        self.studio.comfy = FakeComfyUI()
+        self.studio.execute({"name": name, "action": "add", "count": 4})
+        self.assertEqual(self.studio.messages, [])
+        # The harmonized version is chosen by default, but the choice of the user is kept
+        self.assertEqual(kit.get_choices(), {name: 2})
+        self.studio.choose(name, 1)
+        self.studio.execute({"name": name, "action": "add", "count": 4})
+        self.assertEqual(kit.get_choices(), {name: 1})
+        self.studio.execute({"name": name, "action": "replace", "count": 4})
+        self.assertEqual(kit.get_choices(), {name: 6})
+        self.assertEqual([path.stem for path in kit.get_variants(name)], ["5", "6"])
+
     def test_export(self):
         images = self.studio.images
         self.assertRaises(SystemExit, app.create_archive, images)

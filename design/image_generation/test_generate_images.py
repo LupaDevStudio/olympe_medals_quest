@@ -20,6 +20,7 @@ from unittest import mock
 
 from PIL import (
     Image,
+    ImageChops,
     ImageDraw,
     ImageOps
 )
@@ -28,6 +29,7 @@ from PIL import (
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_images as kit
+import harmonize
 
 #################
 ### Constants ###
@@ -239,16 +241,17 @@ class TestImagePrompts(unittest.TestCase):
                 place = Image.new("RGB", size, "#406080")
                 ImageDraw.Draw(place).rectangle((0, 0, size[0], size[1] // 2), fill="#000000")
                 kit.save_png(kit.OUTPUT_FOLDER / "variants" / place_name / "1.png", place)
-                kit.generate_images(FakeComfy(), {name: images[name]}, 5, batch_size=4)
+                kit.generate_images(FakeComfy(), {name: images[name]}, 2, batch_size=4)
                 variants = kit.get_variants(name)
-                self.assertEqual([kit.get_model_name(path) for path in variants], [
-                    "originale", "couleurs", "Z-Image, légère", "Z-Image, moyenne",
-                    "Z-Image, forte"])
-                self.assertEqual(list_denoise, sorted(list_denoise))
-                self.assertEqual(len(list_denoise), 3)
+                self.assertEqual(
+                    [kit.get_model_name(path) for path in variants],
+                    ["originale", "Z-Image, homogénéisée"])
+                self.assertEqual(list_denoise, [0.32])
                 with Image.open(variants[0]) as result:
                     self.assertEqual(result.tobytes(), place.tobytes())
-                with Image.open(variants[1]) as colors, Image.open(variants[4]) as result:
+                colors = harmonize.prepare_place(
+                    place, images[name]["smoothing"], images[name]["saturation"])
+                with Image.open(variants[1]) as result:
                     # The shadows are never black
                     self.assertGreater(colors.getpixel((400, 200))[2], 15)
                     # The model does not change the light of the place
@@ -267,6 +270,19 @@ class TestImagePrompts(unittest.TestCase):
                     [place_name])
                 with Image.open(output / "game" / place_name) as result:
                     self.assertGreater(result.getpixel((500, 200))[2], 15)
+
+    def test_removed_details(self):
+        image = Image.linear_gradient("L").convert("RGB")
+        expected = image.copy()
+        ImageDraw.Draw(image).text((100, 100), "FALSE", fill="white")
+        box = [0.35, 0.35, 0.65, 0.5]
+        for element in ({"box": box}, {"box": box, "source": [0.02, 0.35], "is_mirrored": True}):
+            result = harmonize.repair(image, [element])
+            difference = ImageChops.difference(result, expected).convert("L")
+            self.assertLess(difference.getextrema()[1], 6)
+        images = kit.load_images_dict()
+        for name in kit.load_json(kit.FOLDER / "prompts.json")["corrections"]:
+            self.assertIsNotNone(images[f"passes/{Path(name).name}"]["correction"])
 
     def test_all_the_places_are_harmonized_once(self):
         images = kit.load_images_dict()
