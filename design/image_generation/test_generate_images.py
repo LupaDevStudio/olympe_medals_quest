@@ -264,12 +264,17 @@ class TestImagePrompts(unittest.TestCase):
                 kit.choose_variant(place_name, 1)
                 self.assertEqual(kit.get_final_variant(place_name).stem, "1")
                 kit.choose_variant(name, 2)
-                self.assertEqual(kit.get_final_variant(place_name), variants[1])
+                final_path = kit.get_final_variant(place_name)
+                self.assertEqual(final_path, kit.OUTPUT_FOLDER / "finished" / "ferry.jpg" / "2.png")
+                self.assertEqual(kit.get_model_name(final_path), "Z-Image, homogénéisée")
+                # The veil of the shadows is removed
+                with Image.open(final_path) as final, Image.open(variants[1]) as result:
+                    self.assertLess(final.getpixel((400, 200))[2], result.getpixel((400, 200))[2])
                 self.assertEqual(kit.install_images(
                     {key: images[key] for key in (place_name, name)}, output / "game"),
                     [place_name])
                 with Image.open(output / "game" / place_name) as result:
-                    self.assertGreater(result.getpixel((500, 200))[2], 15)
+                    self.assertGreater(result.getpixel((500, 200))[2], 5)
 
     def test_removed_details(self):
         image = Image.linear_gradient("L").convert("RGB")
@@ -282,6 +287,9 @@ class TestImagePrompts(unittest.TestCase):
             self.assertLess(difference.getextrema()[1], 6)
         images = kit.load_images_dict()
         for name in kit.load_json(kit.FOLDER / "prompts.json")["corrections"]:
+            self.assertIn(name, images)
+            if name.startswith("passes/"):
+                continue
             self.assertIsNotNone(images[f"passes/{Path(name).name}"]["correction"])
 
     def test_all_the_places_are_harmonized_once(self):

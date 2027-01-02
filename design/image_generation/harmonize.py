@@ -29,6 +29,8 @@ DAY_SHADOW, NIGHT_SHADOW = 30, 14
 NIGHT_LUMINANCE = 80
 # Blue tint of these shadows
 SHADOW_TINT = np.array([0.8, 1, 1.25])
+# The same shadows at the end, when the veil which they put on the image is removed
+FINAL_SHADOWS = {DAY_SHADOW: 16, NIGHT_SHADOW: 9}
 # Under this mean luminance, a place cannot be seen on a phone
 MIN_LUMINANCE = 16
 # Radius of the details which a model is allowed to change, in proportion of the width
@@ -111,6 +113,24 @@ def match_shadows(image: Image.Image, saturation: float = 1) -> Image.Image:
     array = array + lift * (1 - array / 255)
     grey = (array @ LUMINANCE)[..., None]
     return to_image(grey + saturation * (array - grey))
+
+
+def remove_veil(image: Image.Image) -> Image.Image:
+    """
+    Give back its depth and its sharpness to a place drawn again by the model.
+
+    Only the shadows become darker, and their blue tint is kept.
+    """
+    array = to_array(image) / 255
+    luminance = array @ LUMINANCE
+    target = FINAL_SHADOWS[DAY_SHADOW if 255 * luminance.mean() > NIGHT_LUMINANCE else NIGHT_SHADOW]
+    darkest = np.percentile(luminance, 1)
+    # A place without any dark area has not any veil
+    excess = max(darkest - target / 255, 0) if darkest < 1.3 * DAY_SHADOW / 255 else 0
+    wanted = np.clip(luminance - excess * np.clip(1 - luminance, 0, 1)**2, 0, 1)
+    ratio = (wanted / np.maximum(luminance, 1e-3))[..., None]
+    result = to_image(255 * array * ratio)
+    return result.filter(ImageFilter.UnsharpMask(radius=2, percent=50, threshold=1))
 
 
 def prepare_place(image: Image.Image, smoothing: float, saturation: float) -> Image.Image:

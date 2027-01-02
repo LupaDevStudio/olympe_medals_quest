@@ -255,13 +255,39 @@ def describe_passes(data: dict) -> dict[str, dict]:
     return passes
 
 
+def finish_pass(path: Path) -> Path:
+    """
+    Get the final version of a place drawn again by the model: deeper, sharper and corrected.
+
+    It is saved next to the other temporary images, and created again only if it has changed.
+    """
+    # The original place and the one which is not drawn again are already finished
+    if not get_model_name(path).startswith("Z-Image"):
+        return path
+    from harmonize import remove_veil, repair  # pylint: disable=import-outside-toplevel
+
+    name = path.parent.name
+    # The name of the file is the same, because it gives the number of the variant
+    final_path = OUTPUT_FOLDER / "finished" / name / path.name
+    if final_path.exists() and final_path.stat().st_mtime >= path.stat().st_mtime:
+        return final_path
+    with Image.open(path) as image:
+        result = image.convert("RGB")
+    correction = load_json(FOLDER / "prompts.json")["corrections"].get(f"passes/{name}")
+    if correction is not None and correction["variant"] == int(path.stem):
+        result = repair(result, correction["repairs"])
+    save_png(final_path, remove_veil(result), model=get_model_name(path))
+    return final_path
+
+
 def get_final_variant(name: str) -> Path | None:
     """
     Get the chosen variant of an image, or the one of its harmonization if it is chosen too.
     """
     pass_name = f"passes/{Path(name).stem}.jpg"
     if name.startswith("backgrounds/") and pass_name in get_choices():
-        return get_chosen_variant(pass_name)
+        path = get_chosen_variant(pass_name)
+        return None if path is None else finish_pass(path)
     return get_chosen_variant(name)
 
 

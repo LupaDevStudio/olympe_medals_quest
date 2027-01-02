@@ -413,6 +413,8 @@ class Studio():
         for path in kit.get_variants(name):
             if path.stem == number:
                 cutout = kit.get_cutout_path(path)
+                if name.startswith("passes/"):
+                    path = kit.finish_pass(path)
                 return create_thumbnail(cutout if cutout.exists() else path, version, size)
         raise SystemExit(f"Unknown variant: {number}")
 
