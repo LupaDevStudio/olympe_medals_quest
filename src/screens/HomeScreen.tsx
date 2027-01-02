@@ -1,6 +1,6 @@
 /** Title screen. */
 import React, { useEffect, useState } from 'react';
-import { Animated, Easing, Image, View } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
 
 import { ROUTER } from '../app/router';
 import { SESSION, useUserData } from '../app/session';
@@ -64,14 +64,23 @@ export function HomeScreen() {
     insets.bottom + 0.06 * height + (playHeight + iconSize) / 2 + 0.02 * height;
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.darkBlue, alignItems: 'center' }}>
-      <Background name="elysia_island" />
-      <Image
-        source={CHARACTERS.full_olympe} resizeMode="cover" fadeDuration={0}
-        style={{
-          position: 'absolute', bottom: 0, height: olympeHeight,
-          width: OLYMPE_RATIO * olympeHeight,
-        }}
-      />
+      {TITLE.illustration ? (
+        <Image
+          source={TITLE.illustration} resizeMode="cover" fadeDuration={0}
+          style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
+        />
+      ) : (
+        <>
+          <Background name="elysia_island" />
+          <Image
+            source={CHARACTERS.full_olympe} resizeMode="cover" fadeDuration={0}
+            style={{
+              position: 'absolute', bottom: 0, height: olympeHeight,
+              width: OLYMPE_RATIO * olympeHeight,
+            }}
+          />
+        </>
+      )}
       <Animated.Image
         source={TITLE.logo} resizeMode="contain" fadeDuration={0}
         accessible accessibilityLabel="Olympe's Medal Quest" accessibilityRole="header"

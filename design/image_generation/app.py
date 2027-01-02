@@ -43,7 +43,10 @@ HOST = "127.0.0.1"
 DEFAULT_PORT = 8350
 PAGE_PATH = kit.FOLDER / "app.html"
 NAMES_PATH = kit.PROJECT_FOLDER / "resources" / "languages" / "characters_french.json"
-ASSETS_SCRIPT = kit.PROJECT_FOLDER / "scripts" / "generate_assets.py"
+# Executed after the installation, in this order
+INSTALL_SCRIPTS = [
+    kit.PROJECT_FOLDER / "design" / "create_room_thumbnails.py",
+    kit.PROJECT_FOLDER / "scripts" / "generate_assets.py"]
 THUMBNAIL_SIZE = 360
 MAX_BODY_SIZE = 1_000_000
 MAX_VARIANTS = 12
@@ -329,9 +332,11 @@ class Studio():
         text = f"{len(installed)} images"
         if "musics" in self.collections:
             text += f" et {self.collections['musics'].install()} musiques"
-        result = subprocess.run(
-            [sys.executable, str(ASSETS_SCRIPT)], capture_output=True, text=True, check=False)
-        if result.returncode != 0:
+        for script in INSTALL_SCRIPTS:
+            result = subprocess.run(
+                [sys.executable, str(script)], capture_output=True, text=True, check=False)
+            if result.returncode == 0:
+                continue
             raise SystemExit(
                 f"{text} installées, mais la liste des fichiers du jeu n'a pas été mise à jour : {result.stderr.strip()[-300:]}")
         if problems != []:

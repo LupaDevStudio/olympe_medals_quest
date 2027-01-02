@@ -1248,12 +1248,20 @@ def compose_image(name: str, folder: Path) -> Image.Image:
         Image ready to be saved.
     """
     if name == "opening.jpg":
-        image = Image.open(folder / "backgrounds" / "stadium.jpg").convert("RGB")
-        image = ImageOps.fit(image, GAME_SIZE["background"])
-        olympe = Image.open(folder / "characters" / "full_olympe.png").convert("RGBA")
-        olympe = ImageOps.contain(olympe, (image.width, round(0.55 * image.height)))
-        image.paste(olympe, (-round(0.12 * olympe.width), image.height - olympe.height), olympe)
-        center = (image.width // 2, round(0.32 * image.height))
+        poster_path = folder / "title" / "illustration.jpg"
+        if poster_path.exists():
+            # The same image as the title screen, which has a dark sky at the top
+            image = ImageOps.fit(
+                Image.open(poster_path).convert("RGB"), GAME_SIZE["background"])
+            center = (image.width // 2, round(0.14 * image.height))
+        else:
+            image = Image.open(folder / "backgrounds" / "stadium.jpg").convert("RGB")
+            image = ImageOps.fit(image, GAME_SIZE["background"])
+            olympe = Image.open(folder / "characters" / "full_olympe.png").convert("RGBA")
+            olympe = ImageOps.contain(olympe, (image.width, round(0.55 * image.height)))
+            image.paste(
+                olympe, (-round(0.12 * olympe.width), image.height - olympe.height), olympe)
+            center = (image.width // 2, round(0.32 * image.height))
         draw = ImageDraw.Draw(image, "RGBA")
         draw.rectangle(
             (center[0] - 420, center[1] - 110, center[0] + 420, center[1] + 110),
@@ -1293,7 +1301,8 @@ def install_images(
     backup_folder = OUTPUT_FOLDER / "backup"
     list_installed: list[str] = []
     needs = {
-        "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
+        "opening.jpg": [
+            "backgrounds/stadium.jpg", "characters/full_olympe.png", "title/illustration.jpg"]
     }
     for index, (name, description) in enumerate(images.items()):
         if report is not None:
