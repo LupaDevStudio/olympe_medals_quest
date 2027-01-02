@@ -18,6 +18,7 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+import zipfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
@@ -237,6 +238,24 @@ class TestApp(unittest.TestCase):
         self.studio.execute({"name": name, "action": "replace", "count": 1, "size": "fast"})
         self.assertEqual(list(collection.get_variants("office")), [3, 4])
         self.assertEqual(self.studio.get_media(name, "4", "1"), (b"video", "video/mp4"))
+
+    def test_export(self):
+        images = self.studio.images
+        self.assertRaises(SystemExit, app.create_archive, images)
+        names = ["backgrounds/office.jpg", "backgrounds/arena_pool.jpg", "title/illustration.jpg"]
+        for name in names:
+            self.create_variants(name, 2)
+            self.studio.choose(name, 2)
+        self.create_variants("backgrounds/ferry.jpg", 1)
+        self.studio.choose(NAME, 1)
+        archive = zipfile.ZipFile(io.BytesIO(app.create_archive(images)))
+        # Neither the images without any choice nor the expressions are exported
+        self.assertEqual(sorted(archive.namelist()), [
+            "arenes/arena_pool.jpg", "decors/office.jpg", "descriptions.json",
+            "planches/arenes_1.jpg", "planches/decors_1.jpg", "planches/titre_1.jpg",
+            "titre/illustration.jpg"])
+        self.assertEqual(
+            json.loads(archive.read("descriptions.json"))["backgrounds/office.jpg"]["variant"], 2)
 
     def test_server(self):
         server = ThreadingHTTPServer((app.HOST, 0), app.Handler)

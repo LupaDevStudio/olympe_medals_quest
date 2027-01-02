@@ -45,6 +45,7 @@ python design/image_generation/app.py
 - **Ajouter** crée de nouvelles variantes. **Remplacer** fait de même, puis supprime les anciennes, sauf celle qui est choisie. Les nouvelles sont toujours différentes des précédentes.
 - **Compléter** et **Remplacer les non choisies** font la même chose pour tout un personnage, y compris pour les images choisies qui ont une remarque : leur choix est gardé en attendant.
 - **Remarque** : notez ce qui ne va pas, puis utilisez « Copier le bilan » pour tout récupérer.
+- **Exporter les choix** télécharge une archive avec les décors, les arènes, l'écran titre et les références choisis, et des planches pour comparer leur style.
 - **Installer dans le jeu** n'installe que les images choisies, et met à jour `src/assets/images.ts`.
 
 La page contient aussi deux autres sections, qui utilisent la même file d'attente :

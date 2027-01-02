@@ -94,6 +94,7 @@
     <button id="complete">Compléter les non choisies</button>
     <button id="renew">Remplacer les non choisies</button>
     <button id="copy">Copier le bilan</button>
+    <button id="export">Exporter les choix</button>
     <button id="install">Installer dans le jeu</button>
     <div id="progress" role="status"></div>
   </header>
@@ -403,6 +404,19 @@ $('install').onclick = () => {
   if (confirm('Les images et les musiques choisies seront mises dans le jeu. Les anciennes images sont copiées dans output/backup. Les images animées ne sont pas encore utilisées par le jeu. Continuer ?')) {
     send('/jobs', { names: [], action: 'install' });
   }
+};
+$('export').onclick = async () => {
+  showMessage('Préparation de l\'archive…');
+  $('export').disabled = true;
+  try {
+    const response = await fetch('/export');
+    if (!response.ok) { throw new Error((await response.json()).error); }
+    const content = await response.blob(), url = URL.createObjectURL(content);
+    create('a', { href: url, download: 'images_choisies.zip' }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    showMessage(`Archive de ${(content.size / 1e6).toFixed(1).replace('.', ',')} Mo téléchargée, et copiée dans design/image_generation/output/export.`);
+  } catch (error) { showMessage(error.message, true); }
+  $('export').disabled = false;
 };
 $('copy').onclick = async () => {
   const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0)

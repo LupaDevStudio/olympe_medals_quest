@@ -32,6 +32,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_images as kit
+from export import create_archive
 from media import MUSICS_ERROR, Collection, create_collections
 
 #################
@@ -494,6 +495,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.answer(self.studio.get_image(
                     query.get("name", ""), query.get("number", ""), query.get("version", ""),
                     0 if "full" in query else THUMBNAIL_SIZE), "image/webp")
+            except (SystemExit, OSError) as error:
+                self.answer_json({"error": str(error)}, 404)
+        elif url.path == "/export":
+            try:
+                content = create_archive(self.studio.images)
+                # The same file in the folder of the kit, in case the download is refused
+                kit.save_bytes(kit.OUTPUT_FOLDER / "export" / "images_choisies.zip", content)
+                self.answer(content, "application/zip")
             except (SystemExit, OSError) as error:
                 self.answer_json({"error": str(error)}, 404)
         elif url.path == "/media":
