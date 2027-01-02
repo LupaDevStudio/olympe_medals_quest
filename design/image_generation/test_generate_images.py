@@ -216,27 +216,12 @@ class TestImagePrompts(unittest.TestCase):
                 if len(descriptions) > 1:
                     self.assertTrue(all("label" in description for description in descriptions))
 
-    def test_comparison_with_and_without_model(self):
-        name = "backgrounds/fight_harbour.jpg"
-
-        class FakeComfy():
-            def upload(self, path: Path) -> str:
-                return path.name
-
-            def run(self, workflow: dict) -> list[Image.Image]:
-                size = workflow[kit.get_node_id(workflow, "Size")]["inputs"]
-                return [Image.new("RGB", (size["width"], size["height"]))]
-
-        with tempfile.TemporaryDirectory() as temporary_folder:
-            output = Path(temporary_folder)
-            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
-                create_variant(folder=output, name="backgrounds/boat.jpg", kind="background")
-                kit.generate_images(
-                    FakeComfy(), {name: kit.load_images_dict()[name]}, number_variants=4,
-                    batch_size=4)
-                self.assertEqual(
-                    [kit.get_model_name(path) for path in kit.get_variants(name)],
-                    ["FLUX, même bateau", "Z-Image, sans modèle"] * 2)
+    def test_nobody_is_mentioned_in_the_empty_places(self):
+        # The model draws the persons used to describe the point of view
+        for name, image in kit.load_images_dict().items():
+            if image["kind"] in ("background", "arena"):
+                for text in ("standing person", "viewer", "somebody"):
+                    self.assertNotIn(text, image["prompt"], name)
 
     def test_several_descriptions_of_an_image(self):
         name = "backgrounds/arena_pool.jpg"

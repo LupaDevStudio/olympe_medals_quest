@@ -46,7 +46,7 @@
             "character": "journalist",
             "expression": "happy",
             "text": "[THE_NEW_SPORT_CAPITALIZE]!",
-            "background": "president_speech_sheet",
+            "background": "president_speech",
             "shake": "weak_no_sound",
             "sound": "journalists_camera"
         },
@@ -894,85 +894,85 @@
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Guichê 12, inscrição das delegações. É aqui. Respire, Phil. É como um pedido de subsídio, só que maior.)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Bom dia! Vim inscrever uma atleta no FIGHT.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Nação?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Elysia.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "thinking",
             "text": "Elysia... Tenho Erebonia, tenho Hesperia... Não. Nada de Elysia. É uma marca de xampu?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "É uma ilha!",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "Uma ilha. Com gente em cima?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Sim! Algumas centenas! E cabras também!",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Senhor, este é o meu mapa. No lugar que o senhor me mostra, há uma mancha de café.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "Somos... somos nós. Logo embaixo. Raspe um pouco.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "... Ah. Veja só. Trinta e dois anos de casa, e eu pousava minha xícara em cima de um país.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Bom. Formulário 27-B, \"Nações descobertas no guichê\". Vocês têm um hino nacional?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Hã... (Dá mesmo para chamar aquele desastre musical de hino?)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "olympe",
             "expression": "delighted",
             "text": "Claro que temos um hino! Ele já tem nove estrofes! E com certeza logo terá mais!",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "shake": "weak",
             "enters": true
         },
@@ -980,62 +980,62 @@
             "character": "clerk",
             "expression": "neutral",
             "text": "Marquei \"sim\". Artigo 89-F: o canto amador de um hino no salão de inscrições levará à exclusão imediata da nação.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "olympe",
             "expression": "sad",
             "text": "O senhor está perdendo uma estreia mundial, sabia?!",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Modalidade?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "[THE_NEW_SPORT_CAPITALIZE].",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "surprised",
             "text": "...",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Recapitulando. Uma atleta, um treinador e uma presidente que canta. É só isso?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "olympe",
             "expression": "neutral",
             "text": "E meu ministro do Esporte! Ele está escondido ali, atrás da planta.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "hector",
             "expression": "sad",
             "text": "Não estou me escondendo. Só estou esperando acabar.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Carimbado. Bem-vinda ao FIGHT, Elysia. E, se serve de consolo... mudei minha xícara de lugar.",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "sound": "stamp"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "(Acho que é a primeira vez que consigo resolver uma papelada.)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         }
     ],
     "olympe_post_fight_gold": [
@@ -3234,19 +3234,19 @@
             "character": "hector",
             "expression": "embarrassed",
             "text": "Phil, se você cruzar com alguém de blazer vermelho, você não me conhece.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Por que um blazer vermelho?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "Heitor! Que alegria! Seu primo manda lembranças. Ele até se lembrou do seu nome quase na mesma hora.",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "music": "catch_it",
             "enters": true
         },
@@ -3254,149 +3254,149 @@
             "character": "hector",
             "expression": "sad",
             "text": "... Tarde demais.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "Midas, treinador da grande, da imensa, da modesta Hesperia. E o senhor deve ser o oleiro! Tome, meu cartão. Banhado a ouro fino.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Treinador esportivo. (Há cinco anos digo o contrário a todo mundo...)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "E eu sou Dafne, conselheira de Hesperia. Adoramos Elysia! É tão... pequenina. Dá vontade de guardar vocês num porta-joias.",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "enters": true
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "E a medalha de vocês! Nós choramos. Primeiro de rir. Depois de emoção, é claro.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "(Os dois sorriem, os caninos são normais, mas nem por isso fico tranquilo...)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "O senhor está com uma cara péssima, coitado. Esta fila, que horror! Dê-me seu formulário, eu entrego junto com o nosso. Entre vizinhos...",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
             "text": "Ah, é muita gentileza da sua par...",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Phil. Pegue esse formulário de volta.",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "enters": true
         },
         {
             "character": "daphne",
             "expression": "surprised",
             "text": "Narciso?!",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Dafne. Prestativa como sempre.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "daphne",
             "expression": "happy",
             "text": "E você, desconfiado como sempre. Que... deliciosa surpresa.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Vocês se conhecem?!",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
             "text": "Ah, tão pouco.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Mal. Releia seu formulário, Phil.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Mal? Parecem dois gatos diante da mesma poltrona.) Meu formulário? Vejamos...",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "sound": "paper"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "\"Nação: Elysia. Atletas: nenhum. Deseja assistir ao FIGHT na qualidade de... espectadores. Lugares em pé.\"",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "hector",
             "expression": "angry",
             "text": "EM PÉ?!",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "shake": "medium"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
             "text": "Ops. Minha caneta deve ter escorregado.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "Escorregou por quatro linhas.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "clerk",
             "expression": "neutral",
             "text": "Próximo! Ah, Elysia. O país do café. Dê aqui, vou refazer um formulário limpo.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "midas",
             "expression": "happy",
             "text": "Que mal-entendido divertido! Que vença o melhor. E boa sorte aos outros.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Cinco anos atrás, eu tinha uma loja inundada. Hoje, tenho rivais internacionais.)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "happy",
             "text": "Parabéns, Phil. Só se sabota quem se teme.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         }
     ],
     "narcisse_scouting": [
@@ -3404,112 +3404,112 @@
             "character": "narcisse",
             "expression": "neutral",
             "text": "Phil. Estou atrás de você. Entre naquela sala, e não olhe para trás.",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "music": "intrigue"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Por quê? Quem está nos observando?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "disinterested",
             "text": "Ninguém. E nós também não observamos ninguém, esse é o problema. Você ia inscrever nossos atletas ao acaso outra vez, não ia?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
             "text": "Ao acaso, não! Por instinto.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "disinterested",
             "text": "O instinto é o acaso das pessoas orgulhosas.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "proud",
             "text": "Felizmente, eu trabalho. Aqui estão minhas fichas sobre nossos adversários. Pontos fortes, pontos fracos, café da manhã.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
             "text": "Café da manhã?!",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "shake": "weak"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "Um campeão que não termina as torradas é um campeão preocupado.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Não quero saber como ele descobriu isso.) Narciso... Tudo isso é legal, certo?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Tudo é público, para quem sabe onde olhar. Debaixo das mesas, principalmente.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "hector",
             "expression": "embarrassed",
             "text": "E eu? Alguém tem uma ficha sobre mim?",
-            "background": "fight_desk",
+            "background": "fight_reception",
             "enters": true
         },
         {
             "character": "narcisse",
             "expression": "neutral",
             "text": "Naturalmente. Todas as nações têm a mesma. Uma única palavra: \"Inofensivo\".",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "hector",
             "expression": "happy",
             "text": "... Eles se deram ao trabalho de escrever?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "neutral",
             "text": "Então o senhor poderia me dizer se nossos atletas têm chance?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "proud",
             "text": "Em cada esporte, uma estimativa: uma medalha, ou o ouro. Em troca de uma modesta contribuição para minhas despesas, é claro.",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "disinterested",
             "text": "Suas despesas por baixo dos panos?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "narcisse",
             "expression": "malicious",
             "text": "De lavanderia, Phil. Já viu uma mesa por baixo?",
-            "background": "fight_desk"
+            "background": "fight_reception"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
             "text": "(Ainda sai mais barato do que inscrever alguém à toa. E, de agora em diante, vou terminar minhas torradas.)",
-            "background": "fight_desk"
+            "background": "fight_reception"
         }
     ],
     "simon_sports_complex": [

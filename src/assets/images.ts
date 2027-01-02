@@ -21,7 +21,6 @@ export const BACKGROUNDS: Record<string, ImageSourcePropType> = {
   'polyvalente_room': require('../../resources/images/backgrounds/polyvalente_room.jpg'),
   'precision_room': require('../../resources/images/backgrounds/precision_room.jpg'),
   'president_speech': require('../../resources/images/backgrounds/president_speech.jpg'),
-  'president_speech_sheet': require('../../resources/images/backgrounds/president_speech_sheet.jpg'),
   'secret_affairs_room': require('../../resources/images/backgrounds/secret_affairs_room.jpg'),
   'speed_room': require('../../resources/images/backgrounds/speed_room.jpg'),
   'sport_complex_1': require('../../resources/images/backgrounds/sport_complex_1.jpg'),
