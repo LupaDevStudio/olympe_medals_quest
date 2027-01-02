@@ -1065,71 +1065,23 @@
                 "phil",
                 "diana"
             ],
-            "prompt": "Poster of the title screen.",
+            "prompt": "Complete the lower part of the poster of image 1. The black band at the bottom disappears: the two people behind are now drawn entirely down to the bottom edge of the image. The man on the left has two legs in dark grey trousers, the young woman on the right has two legs in dark trousers, both standing behind the woman in the centre, whose navy blue trousers also continue down to the bottom edge. Behind their legs, the green grass and the white lines of the field of the stadium continue, in the same night light, a little darker towards the bottom. Everything else stays exactly the same: the three faces, the hair, the clothes, the medals, the arms, the sky, the spotlights, the confetti, the positions, the framing and the drawing style with fine dark outlines. No text.",
             "alternatives": [
                 {
-                    "label": "médaille levée",
-                    "references": [
-                        "olympe",
-                        "phil",
-                        "diana"
-                    ],
-                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up. She holds up her shining gold medal next to her face with one hand, its red and white ribbon hanging down, the other hand on her hip, with a confident smile. Just behind her on the left, the man of image 2, a silver medal around his neck, hands in his pockets, gives a small crooked smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                },
-                {
-                    "label": "retouche, sourires",
+                    "label": "jambes, haut d'origine",
                     "references": [
                         "title/illustration.jpg"
                     ],
-                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the woman in the centre has a more confident smile, and the man on the left has a small crooked smile. No text."
+                    "kept_top": 0.8,
+                    "prompt": "Complete the lower part of the poster of image 1. The black band at the bottom disappears: the two people behind are now drawn entirely down to the bottom edge of the image. The man on the left has two legs in dark grey trousers, the young woman on the right has two legs in dark trousers, both standing behind the woman in the centre, whose navy blue trousers also continue down to the bottom edge. Behind their legs, the green grass and the white lines of the field of the stadium continue, in the same night light, a little darker towards the bottom. Everything else stays exactly the same: the three faces, the hair, the clothes, the medals, the arms, the sky, the spotlights, the confetti, the positions, the framing and the drawing style with fine dark outlines. No text."
                 },
                 {
-                    "label": "dos à dos",
-                    "references": [
-                        "olympe",
-                        "phil",
-                        "diana"
-                    ],
-                    "prompt": "The woman of image 1 and the man of image 2 stand back to back in the centre, seen from the waist up, both looking at the viewer: she has her arms crossed, a gold medal around her neck and a confident smile, he has a silver medal around his neck and a small crooked smile. Between them, behind, the young woman of image 3 leans over their shoulders, laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                },
-                {
-                    "label": "retouche, stade",
+                    "label": "jambes",
                     "references": [
                         "title/illustration.jpg"
                     ],
-                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: behind them, the stadium is much bigger and more detailed, with crossing spotlights, a few golden fireworks low above the stands and more golden light on the hair and on the shoulders. No text."
-                },
-                {
-                    "label": "contre-plongée",
-                    "references": [
-                        "olympe",
-                        "phil",
-                        "diana"
-                    ],
-                    "prompt": "Seen from slightly below, like heroes. The woman of image 1 stands in the centre in front, seen from the knees up, a gold medal around her neck, arms crossed, chin raised, with a confident smile, her hair and her jacket blown by the wind. Just behind her on the left, the man of image 2, a silver medal around his neck, holds his coat against the wind with a small crooked smile. Just behind her on the right, the young woman of image 3 laughs with joy, both fists raised. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                },
-                {
-                    "label": "retouche, médaille mordue",
-                    "references": [
-                        "title/illustration.jpg"
-                    ],
-                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the man on the left bites the edge of his silver medal with a suspicious look, to check that it is real. No text."
-                },
-                {
-                    "label": "vase",
-                    "references": [
-                        "olympe",
-                        "phil",
-                        "diana"
-                    ],
-                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, arms crossed, with a confident smile. Just behind her on the left, the man of image 2 holds in his arms a leaning handmade clay vase full of medals, with a small embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                },
-                {
-                    "label": "retouche, médaille montrée",
-                    "references": [
-                        "title/illustration.jpg"
-                    ],
-                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the woman in the centre holds her gold medal in one hand in front of her chest and shows it to the viewer, her other arm is down. No text."
+                    "kept_top": 0,
+                    "prompt": "Complete the lower part of the poster of image 1. The black band at the bottom disappears: the two people behind are now drawn entirely down to the bottom edge of the image. The man on the left has two legs in dark grey trousers, the young woman on the right has two legs in dark trousers, both standing behind the woman in the centre, whose navy blue trousers also continue down to the bottom edge. Behind their legs, the green grass and the white lines of the field of the stadium continue, in the same night light, a little darker towards the bottom. Everything else stays exactly the same: the three faces, the hair, the clothes, the medals, the arms, the sky, the spotlights, the confetti, the positions, the framing and the drawing style with fine dark outlines. No text."
                 }
             ]
         },

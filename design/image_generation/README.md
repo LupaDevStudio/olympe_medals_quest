@@ -139,9 +139,7 @@ python scripts/generate_assets.py
 
 ### 5. L'écran titre
 
-L'affiche `title/illustration.jpg` montre Olympe devant, avec Phil et Diane. Ses variantes alternent entre quatre nouvelles compositions, faites à partir des références des trois personnages, et quatre retouches de l'affiche **choisie**. La page indique le nom de chacune : générez-en huit à la fois pour les avoir toutes.
-
-Il faut d'abord les références d'Olympe, de Phil et de Diane, et une affiche choisie pour les retouches.
+L'affiche `title/illustration.jpg` montre Olympe devant, avec Phil et Diane. Elle est déjà choisie : le prompt actuel complète seulement ses jambes. Une variante sur deux garde les 80 % du haut exactement comme dans l'affiche choisie (`kept_top`), l'autre laisse le modèle redessiner l'ensemble.
 
 ```bash
 python design/image_generation/generate_images.py generate "title/*" --variants 8

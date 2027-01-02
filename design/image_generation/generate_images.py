@@ -116,6 +116,8 @@ ICON_LEVELS = (50, 190)
 EXPRESSION_STRENGTH = 0.7
 # Vertical position of the centre of a zoom, in proportion of the image
 ZOOM_CENTER = 0.36
+# Height of the transition between the kept part of an image and the modified one
+TRANSITION = 0.04
 # Detection of a black object in a place: width of the reduced image, part of its height where the
 # object can be, maximum level of its colours and minimum number of pixels
 DETECTION_WIDTH = 200
@@ -687,6 +689,33 @@ def draw_again(comfy: ComfyUI, image: dict, seed: int) -> Image.Image:
     return keep_colors(place, comfy.run(workflow)[0])
 
 
+def keep_top(original: Image.Image, image: Image.Image, limit: float) -> Image.Image:
+    """
+    Only keep the changes of the lower part of an image, with a soft transition.
+
+    Parameters
+    ----------
+    original : Image.Image
+        Image before the modification.
+    image : Image.Image
+        Modified image, with the same framing.
+    limit : float
+        End of the part which does not change, in proportion of the height.
+
+    Returns
+    -------
+    Image.Image
+        Image whose upper part is the original one.
+    """
+    original = original.convert("RGB").resize(image.size, Image.Resampling.LANCZOS)
+    start, size = round(limit * image.height), max(round(TRANSITION * image.height), 1)
+    mask = Image.new("L", image.size, 255)
+    mask.paste(0, (0, 0, image.width, start))
+    gradient = Image.linear_gradient("L").resize((image.width, size))
+    mask.paste(gradient, (0, start))
+    return Image.composite(image, original, mask)
+
+
 def add_reference(workflow: dict, number: int, file_name: str) -> None:
     """
     Add a reference at the end of a workflow modifying at least two images.
@@ -1111,6 +1140,9 @@ def generate_images(
                     with Image.open(get_reference_paths(image)[0]) as reference:
                         result = align_image(
                             reference, result, has_pose=image.get("has_pose", False))
+                if image.get("kept_top", 0) > 0:
+                    with Image.open(get_reference_paths(image)[0]) as original:
+                        result = keep_top(original, result, image["kept_top"])
                 if image["kind"] == "zoom":
                     result = ImageOps.fit(
                         result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)

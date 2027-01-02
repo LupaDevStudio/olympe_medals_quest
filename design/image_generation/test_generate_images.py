@@ -463,12 +463,13 @@ class TestImagePrompts(unittest.TestCase):
         self.assertEqual(texts, [element["prompt"] for element in image["alternatives"]])
 
     def test_title_with_several_references(self):
-        image = kit.load_images_dict()["title/illustration.jpg"]
-        # New compositions, and small changes of the chosen poster, which is not needed for the others
-        self.assertEqual(
-            [alternative["references"] for alternative in image["alternatives"]],
-            [["olympe", "phil", "diana"], ["title/illustration.jpg"]] * 4)
-        self.assertEqual(image["references"], ["olympe", "phil", "diana"])
+        references = ["olympe", "phil", "diana", "hector"]
+        image = {
+            **kit.load_images_dict()["backgrounds/olympe_ending.png"],
+            "alternatives": [{
+                "references": references[:number],
+                "prompt": " ".join(f"image {index + 1}" for index in range(number))}
+                for number in (1, 3, 4, 2)]}
         description = image
         for alternative in image["alternatives"]:
             # Same succession as during the generation
@@ -494,6 +495,36 @@ class TestImagePrompts(unittest.TestCase):
                     found.append(workflow[resizer["inputs"]["image"][0]]["inputs"]["image"])
                     node = workflow[node["inputs"]["conditioning"][0]]
                 self.assertEqual(found[::-1], files)
+
+    def test_completed_poster(self):
+        name = "title/illustration.jpg"
+        size = kit.GENERATION_SIZE["ending"]
+
+        class FakeComfy():
+            def upload(self, path: Path) -> str:
+                return path.name
+
+            def run(self, workflow: dict) -> list[Image.Image]:
+                return [Image.new("RGB", size, "green")]
+
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            with mock.patch.object(kit, "OUTPUT_FOLDER", Path(temporary_folder)):
+                for element in (name, "references/olympe", "references/phil", "references/diana"):
+                    kit.save_png(
+                        kit.OUTPUT_FOLDER / "variants" / element / "2.png",
+                        Image.new("RGB", size, "red"))
+                kit.choose_variant(name, 2)
+                kit.generate_images(
+                    FakeComfy(), {name: kit.load_images_dict()[name]}, number_variants=4,
+                    batch_size=4, first_number=3)
+                images = [Image.open(path) for path in kit.get_variants(name)]
+                self.assertEqual(len(images), 3)
+                # Only the bottom changes in the first one
+                for image, top in zip(images[1:], ("red", "green")):
+                    for height, color in ((0.1, top), (0.79, top), (0.9, "green")):
+                        self.assertEqual(
+                            image.getpixel((400, round(height * size[1]))),
+                            Image.new("RGB", (1, 1), color).getpixel((0, 0)))
 
     def test_strength_of_the_expressions(self):
         image = kit.load_images_dict()["characters/hector/proud.png"]
