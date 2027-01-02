@@ -1,17 +1,17 @@
 {
     "styles": {
-        "background": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "arena": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is very far away and strongly blurred, only soft coloured dots. No athlete is visible. No text, no logo, no rings symbol.",
+        "background": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is very far away and strongly blurred, only soft coloured dots. No athlete is visible. No text, no logo, no rings symbol.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Vertical composition: all the important details are in the upper half of the image. No text.",
+        "scene": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, rich and deep colours, a clear contrast between the warm light and the cool shadows. Vertical composition: all the important details are in the upper half of the image. No text.",
         "model": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
     },
     "style_models": {
         "references": [
             "backgrounds/office.jpg"
         ],
-        "prompt": "Create a new place, drawn in exactly the same style as the image, as if the same artist had drawn it for the same game: the same smooth clean surfaces, the same simple shapes, the same soft light, the same freshness of the colours, the same amount of detail. The place, its furniture and its colours are different from the image. The new place: {prompt}"
+        "prompt": "Create a new place, drawn in exactly the same style as the image, as if the same artist had drawn it for the same game: the same smooth clean surfaces, the same simple shapes, the same light, the same depth and contrast of the colours, the same amount of detail. The place, its furniture and its colours are different from the image. The new place: {prompt}"
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -863,7 +863,45 @@
         "backgrounds/office.jpg": {
             "kind": "background",
             "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
-            "style": "model"
+            "style": "model",
+            "installed_from": "retouches/office.jpg"
+        },
+        "objects/telephone.png": {
+            "kind": "object",
+            "references": [
+                "backgrounds/office.jpg"
+            ],
+            "prompt": "One single object, drawn in exactly the same style as the image: an old black rotary telephone with its handset on its cradle, a round white dial with ten holes and a short curly cord. Seen from the front, slightly from above, entirely visible, centred, filling most of the image. Shiny black surface with soft blue and warm reflections, as if it was lit by the window of the image. The background is plain, uniform and light grey: nothing of the room is visible, no table, no shadow on the ground."
+        },
+        "retouches/office.jpg": {
+            "kind": "assembly",
+            "references": [
+                "backgrounds/office.jpg",
+                "objects/telephone.png"
+            ],
+            "prompt": "The telephone is put on the desk without any model. Each variant is another position.",
+            "positions": [
+                [
+                    0.48,
+                    0.599,
+                    0.16
+                ],
+                [
+                    0.34,
+                    0.597,
+                    0.16
+                ],
+                [
+                    0.87,
+                    0.602,
+                    0.15
+                ],
+                [
+                    0.41,
+                    0.598,
+                    0.14
+                ]
+            ]
         },
         "backgrounds/corridor_office.jpg": {
             "kind": "background",
@@ -877,10 +915,11 @@
         "backgrounds/olympe_phone.jpg": {
             "kind": "background_edit",
             "references": [
-                "backgrounds/office.jpg"
+                "retouches/office.jpg"
             ],
-            "prompt": "The same room in exactly the same drawing style, seen from closer: the camera has moved towards the desk, which now fills the width of the image. In the centre of the desk stands one single old black rotary telephone, big and clearly visible, with its handset on its cradle. The rest of the desk is empty. Keep the same blue desk with its leather top, the same armchair, the same blue walls with thin golden lines, the same windows, curtains, plant and painting, all sharp, and the same soft morning light.",
-            "style": "scene"
+            "keeps_colors": true,
+            "prompt": "Redraw the blurred parts of this enlarged image in high definition, with sharp edges and precise details: the desk, the wall, the curtains and the objects. Exactly the same composition, the same framing, the same objects at the same places, the same colours, the same light and the same drawing style. The main subject is the old black rotary telephone, which does not change.",
+            "zooms_on_object": true
         },
         "backgrounds/olympe_tv.jpg": {
             "kind": "background_edit",

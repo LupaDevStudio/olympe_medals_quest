@@ -58,6 +58,9 @@ def get_group(name: str, characters: list[str]) -> str:
     character_id = parts[-1].split("_")[-1] if len(parts) == 2 else parts[1] if len(parts) > 2 else ""
     if parts[0] in ("references", "retouches", "characters") and character_id in characters:
         return character_id
+    # Object added to a place, and place with it
+    if parts[0] in ("retouches", "objects"):
+        return "backgrounds"
     if parts[-1].startswith("arena_"):
         return "arenas"
     return parts[0] if parts[0] in ("backgrounds", "title") else "others"

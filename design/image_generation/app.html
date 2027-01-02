@@ -128,6 +128,7 @@ function getLabel(name) {
     return WOMEN.includes(description.images[name].group)
       ? LABELS[id].replace(/^[^\s,]+/, word => FEMININE[word] ?? word) : LABELS[id];
   }
+  if (kind === 'assembly') { return `${id.replaceAll('_', ' ')}, avec l'objet`; }
   return KINDS[kind] ?? id.replaceAll('_', ' ');
 }
 const getUrl = (name, { number, version }, isFull) =>

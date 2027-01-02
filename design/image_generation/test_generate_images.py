@@ -150,6 +150,50 @@ class TestImagePrompts(unittest.TestCase):
                     if isinstance(value, list):
                         self.assertIn(value[0], workflow)
 
+    def test_corrected_place(self):
+        images = kit.load_images_dict()
+        name, corrected_name = "backgrounds/office.jpg", "retouches/office.jpg"
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                self.assertEqual(kit.get_installed_name(name, images[name]), name)
+                create_variant(folder=output, name=name, kind="background")
+                create_variant(folder=output, name="objects/telephone.png", kind="object")
+                kit.generate_images(
+                    comfy=None, images={corrected_name: images[corrected_name]},
+                    number_variants=4, batch_size=4)
+                self.assertEqual(kit.get_installed_name(name, images[name]), corrected_name)
+                installed = kit.install_images(
+                    {key: images[key] for key in (name, corrected_name)}, folder=output / "game")
+                self.assertEqual(installed, [name])
+                # The telephone is enlarged from the corrected place
+                path, = kit.get_reference_paths(images["backgrounds/olympe_phone.jpg"])
+                self.assertEqual(path.name, "office_zoom.png")
+                with Image.open(path) as crop:
+                    self.assertEqual(crop.size, kit.GENERATION_SIZE["background"])
+
+    def test_changes_of_a_place(self):
+        reference = Image.linear_gradient("L").convert("RGB")
+        lighter = reference.point(lambda value: round(90 + 0.6 * value))
+        ImageDraw.Draw(lighter).rectangle((100, 100, 140, 140), fill="black")
+        matched = kit.match_colors(reference, lighter)
+        self.assertLess(
+            abs(matched.getpixel((10, 200))[0] - reference.getpixel((10, 200))[0]), 25)
+
+    def test_object_in_a_place(self):
+        size = (432, 768)
+        place = Image.linear_gradient("L").resize(size).convert("RGB")
+        cutout = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+        ImageDraw.Draw(cutout).rectangle((50, 100, 249, 199), fill="#00FF00")
+        result = kit.put_object(place, cutout, [0.5, 0.6, 0.2])
+        # Only the object and its shadow are added
+        self.assertEqual(result.getpixel((20, 460)), place.getpixel((20, 460)))
+        self.assertEqual(result.getpixel((216, 440)), (0, 255, 0))
+        self.assertNotEqual(result.getpixel((216, 463)), place.getpixel((216, 463)))
+        zoom = kit.put_object(place, cutout, [0.5, 0.6, 0.2], is_zoomed=True)
+        self.assertEqual(zoom.size, size)
+        self.assertEqual(zoom.getpixel((216, round(kit.ZOOM_CENTER * 768))), (0, 255, 0))
+
     def test_places_follow_the_style_of_others(self):
         images = kit.load_images_dict()
         models = kit.load_json(kit.FOLDER / "prompts.json")["style_models"]["references"]
