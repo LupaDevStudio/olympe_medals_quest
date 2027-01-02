@@ -66,7 +66,6 @@ GENERATION_SIZE = {
     "arena": (1344, 768),
     "icon": (1024, 1024),
     "reference": (1024, 1024),
-    "text_reference": (1024, 1024),
     "retouch": (1024, 1024),
     "expression": (768, 768),
     "frame": (768, 768),
@@ -90,7 +89,7 @@ STYLE_OF_KIND = {
     "arena": "arena",
     "icon": "icon"
 }
-TRANSPARENT_KINDS = ["reference", "text_reference", "retouch", "expression", "full_body"]
+TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = ["background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
@@ -209,17 +208,11 @@ def load_images_dict() -> dict[str, dict]:
     images: dict[str, dict] = {}
 
     for character_id, character in data["characters"].items():
-        # Without any portrait to start from, the character only comes from its description
-        if character["original"].get("is_from_text", False):
-            images[f"references/{character_id}"] = {
-                "kind": "text_reference",
-                "prompt": " ".join([
-                    prompts["from_text"].format(description=character["description"]),
-                    prompts["background"]])
-            }
-            continue
+        # A new character can take its style from several portraits, to compare them
+        originals = character["original"] if isinstance(character["original"], list) \
+            else [character["original"]]
         template = prompts[
-            "new_character" if character["original"].get("is_new_character", False)
+            "new_character" if originals[0].get("is_new_character", False)
             else "reference"]
         changed_hairstyle = character.get("changed_hairstyle", "")
         images[f"references/{character_id}"] = {
@@ -230,8 +223,12 @@ def load_images_dict() -> dict[str, dict]:
                     hairstyle="" if changed_hairstyle else "the same hairstyle, "),
                 changed_hairstyle, character.get("changes", ""),
                 prompts["background"]]).replace("  ", " ").replace("  ", " "),
-            "original": character["original"]
+            "original": originals[0]
         }
+        if len(originals) > 1:
+            images[f"references/{character_id}"]["alternatives"] = [
+                {"original": original, "prompt": images[f"references/{character_id}"]["prompt"]}
+                for original in originals]
 
     # Corrections of the chosen references, used instead of them for all the other images
     for character_id, character in data["characters"].items():
@@ -994,7 +991,7 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] in ("reference", "text_reference", "retouch"):
+        if description["kind"] in ("reference", "retouch"):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):

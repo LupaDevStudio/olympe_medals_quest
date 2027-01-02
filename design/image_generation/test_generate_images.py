@@ -150,18 +150,21 @@ class TestImagePrompts(unittest.TestCase):
                     if isinstance(value, list):
                         self.assertIn(value[0], workflow)
 
-    def test_character_from_its_description(self):
+    def test_style_from_several_portraits(self):
         image = kit.load_images_dict()["references/olympe"]
-        self.assertNotIn(image["kind"], kit.EDIT_KINDS)
-        self.assertNotIn("references", image)
-        workflow = kit.prepare_text_workflow(image, seed=1)
-        self.assertIn(
-            image["prompt"], [node["inputs"].get("text") for node in workflow.values()])
+        files = [alternative["original"]["file"] for alternative in image["alternatives"]]
+        self.assertEqual(files, ["daphne.png", "ariane.png"])
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            with mock.patch.object(kit, "OUTPUT_FOLDER", Path(temporary_folder)):
+                for alternative, name in zip(image["alternatives"], files):
+                    path, = kit.get_reference_paths({**image, **alternative})
+                    self.assertEqual(path.name, name)
 
     def test_references_have_the_same_framing(self):
-        characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
-        for character_id, character in characters.items():
-            base = kit.create_base(character["original"])
+        for character_id, image in kit.load_images_dict().items():
+            if image["kind"] != "reference":
+                continue
+            base = kit.create_base(image["original"])
             self.assertEqual(base.size, kit.GENERATION_SIZE["reference"], character_id)
             # The clothes go down to the bottom, and nothing touches the top
             self.assertNotEqual(
@@ -170,7 +173,7 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_alignment(self):
         characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
-        for character_id in ("olympe", "simon"):
+        for character_id in ("daphne", "simon"):
             reference = kit.create_base(characters[character_id]["original"])
             moved = kit.transform_image(reference, 0.85, 0.03, -0.02)
             zoom, _, _ = kit.find_alignment(reference, moved)

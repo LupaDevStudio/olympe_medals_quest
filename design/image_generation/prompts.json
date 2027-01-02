@@ -21,21 +21,32 @@
         "neutral_face": "a calm neutral expression, closed mouth",
         "edit": "This character has {eyes}{features}. {edit} Everything else stays identical: the same person, the same expression, the same head position, the same head size, the same hairstyle, the same clothes, the same gesture, the same framing, the same drawing style and the same plain light grey background.",
         "no_edit": "Do not change anything.",
-        "frame_scene": "Put the person of the first image in the room of the second image, which is slightly blurred behind her. Keep the same walls, curtains, desk and colours of the room. The person is in the foreground with exactly the same face, expression, hairstyle, accessories, clothes, pose, framing and drawing style as in the first image. Match the light of the room.",
-        "from_text": "Portrait of one single character for a modern visual novel: painted semi-realistic anime illustration, fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Strictly front view of the head and the shoulders, perfectly centred: the head is straight, its height is about two fifths of the image, with a small space above the hair, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Neutral expression, relaxed eyebrows, closed mouth. No hand is visible. The character is {description}."
+        "frame_scene": "Put the person of the first image in the room of the second image, which is slightly blurred behind her. Keep the same walls, curtains, desk and colours of the room. The person is in the foreground with exactly the same face, expression, hairstyle, accessories, clothes, pose, framing and drawing style as in the first image. Match the light of the room."
     },
     "characters": {
         "olympe": {
             "description": "an elegant woman of twenty-five, president of a small country, with a slender oval face, high cheekbones, a small straight nose, natural pink lips, a pale even skin without any redness, silver grey hair in a chin-length bob with side-swept bangs, bright blue eyes of a realistic size with long eyelashes, soft thin eyebrows, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
-            "original": {
-                "file": "olympe.png",
-                "head": {
-                    "top": 0.093,
-                    "chin": 0.673,
-                    "center": 0.56
+            "changes": "She is a completely different person from the one of the portrait, which only gives the drawing style, the quality of the shading and the framing: a different face, different eyes, a different hairstyle, different hair colour and different clothes.",
+            "original": [
+                {
+                    "file": "daphne.png",
+                    "head": {
+                        "top": 0.08,
+                        "chin": 0.743,
+                        "center": 0.533
+                    },
+                    "is_new_character": true
                 },
-                "is_from_text": true
-            },
+                {
+                    "file": "ariane.png",
+                    "head": {
+                        "top": 0.083,
+                        "chin": 0.747,
+                        "center": 0.523
+                    },
+                    "is_new_character": true
+                }
+            ],
             "eyes": "blue eyes",
             "features": "thin black rectangular glasses",
             "frame_color": "#00356B",
