@@ -426,7 +426,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "No buts, Hector! Here are 3,000 elys, which I've raised over the last few weeks to help you get started smoothly and pay our wonderful athlete decently! With that, I'll leave you, I have a country to run!",
+            "text": "No buts, Hector! Here are 3,000 ¤, which I've raised over the last few weeks to help you get started smoothly and pay our wonderful athlete decently! With that, I'll leave you, I have a country to run!",
             "background": "sports_complex",
             "shake": "weak"
         },
@@ -709,7 +709,7 @@
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Phil, I have wonderful news! I've secured 20,000 elys so that [NAME_ATHLETE] can train with peace of mind until the FIGHT, where we'll win a beautiful medal! And new funding, of course!",
+            "text": "Phil, I have wonderful news! I've secured 20,000 ¤ so that [NAME_ATHLETE] can train with peace of mind until the FIGHT, where we'll win a beautiful medal! And new funding, of course!",
             "background": "sports_complex",
             "enters": true
         },
@@ -772,7 +772,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Phil, Hector! The big departure is today! I've been dreaming of it for over a year and a half, and I haven't slept since Tuesday! Here are 10,000 elys to register [NAME_ATHLETE], in case you've emptied the coffers again. I'm counting on you!",
+            "text": "Phil, Hector! The big departure is today! I've been dreaming of it for over a year and a half, and I haven't slept since Tuesday! Here are 10,000 ¤ to register [NAME_ATHLETE], in case you've emptied the coffers again. I'm counting on you!",
             "background": "sports_complex",
             "shake": "weak_no_sound",
             "enters": true
@@ -1929,7 +1929,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "They take place every summer, except in the year of the FIGHT. Registration costs much less, and the winnings go up to 60,000 elys! You should enter [NAME_ATHLETE]! And if we lose, nobody will be watching. It's wonderful!",
+            "text": "They take place every summer, except in the year of the FIGHT. Registration costs much less, and the winnings go up to 60,000 ¤! You should enter [NAME_ATHLETE]! And if we lose, nobody will be watching. It's wonderful!",
             "background": "sports_complex"
         }
     ],
@@ -3117,7 +3117,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "A donation of 15,000 elys from Hesperia to small sporting nations. There's only one. It's us.",
+            "text": "A donation of 15,000 ¤ from Hesperia to small sporting nations. There's only one. It's us.",
             "background": "office"
         },
         {
@@ -3547,7 +3547,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "You have worked on every one of your birthdays since you arrived. With overtime and late payment interest, that makes 20,000 elys. I sent the bill to the FIGHT committee.",
+            "text": "You have worked on every one of your birthdays since you arrived. With overtime and late payment interest, that makes 20,000 ¤. I sent the bill to the FIGHT committee.",
             "background": "canteen_birthday"
         },
         {
@@ -4305,7 +4305,7 @@
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "Twenty thousand elys.",
+            "text": "20,000 ¤.",
             "background": "secret_affairs_room",
             "enters": true
         },
@@ -5305,7 +5305,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "And to start again, Narcisse is giving us 20,000 elys, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
+            "text": "And to start again, Narcisse is giving us 20,000 ¤, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
             "background": "sports_complex"
         },
         {
@@ -5365,7 +5365,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "I've just left the bank. We don't owe anyone anything anymore, and here are 20,000 elys to start again. As the false ceiling is empty, I had to lift the floor.",
+            "text": "I've just left the bank. We don't owe anyone anything anymore, and here are 20,000 ¤ to start again. As the false ceiling is empty, I had to lift the floor.",
             "background": "sports_complex"
         },
         {
@@ -5573,7 +5573,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "And to start again, Narcisse is giving us 20,000 elys, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
+            "text": "And to start again, Narcisse is giving us 20,000 ¤, which he was keeping \"just in case\" in a false ceiling! Such foresight! He'd rather we didn't ask where they come from. Anyway, recruit quickly, and we'll come back stronger!",
             "background": "sports_complex"
         },
         {
@@ -6115,13 +6115,13 @@
         {
             "character": "theresa",
             "expression": "happy",
-            "text": "I'm a little deaf, my dear, it's very handy. Are you short of money? You should have said so! Here, my savings. There are 15,000 elys in the biscuit tin. I was keeping them for hard-working youngsters.",
+            "text": "I'm a little deaf, my dear, it's very handy. Are you short of money? You should have said so! Here, my savings. There are 15,000 ¤ in the biscuit tin. I was keeping them for hard-working youngsters.",
             "background": "canteen"
         },
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "15,000 elys?! Theresa, that's... Thank you so much! Are you sure?",
+            "text": "15,000 ¤?! Theresa, that's... Thank you so much! Are you sure?",
             "background": "canteen"
         },
         {

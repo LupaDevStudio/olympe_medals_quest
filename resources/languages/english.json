@@ -176,6 +176,8 @@
         "warning_title": "Before you confirm",
         "warning_tired": "@: exhausted at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
+        "warning_too_hard": "[NAME]: [TRAINING] too hard (rank [RANK] required)",
+        "warning_too_easy": "[NAME]: [TRAINING] too easy (useless after rank [RANK])",
         "warning_debt": "You will end the quarter with @ ¤.",
         "warning_departure": "@: may leave the team because of the debts",
         "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: [PENALTY] ¤",
@@ -191,6 +193,10 @@
         "effects_month": "Effects over 1 month",
         "effects_trimester": "Effects over the 3 months",
         "no_effect": "No effect",
+        "too_hard": "Too hard",
+        "too_hard_details": "Too hard: no progress in [SKILL] before rank [RANK] (current rank: [CURRENT_RANK]).",
+        "too_easy": "Too easy",
+        "too_easy_details": "Too easy: no more progress in [SKILL] after rank [RANK] (current rank: [CURRENT_RANK]).",
         "reputation": "Reputation",
         "fatigue": "Fatigue",
         "injury_evolution": "Injury risk: @% -> €%",
@@ -214,7 +220,9 @@
             "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salary",
-            "reputation": "Followers"
+            "reputation": "Followers",
+            "old_age": "Age",
+            "seniority": "Seniority"
         },
         "available_in": "Unavailable"
     },
@@ -274,7 +282,7 @@
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licenses",
-        "licenses_text": "Kivy, the best graphics library in Python\n\nOxanium, our favourite font, created by Severin Meyer, to which we added the coin of Elysia\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
+        "licenses_text": "React Native, the graphics library displaying the game on all the phones\n\nOxanium, our favourite font, created by Severin Meyer, to which we added the coin of Elysia\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
         "images": "Images",
         "sports_complex_2": "Sports complex 2",
         "sports_complex_3": "Sports complex 3",
@@ -682,27 +690,27 @@
         },
         "strength_job": {
             "name": "Mover",
-            "description": "A job that requires showing off your muscles. Ideal for those who like lifting heavy things and earning a bit of money!\n\nAvailable from rank C in strength."
+            "description": "A job that requires showing off your muscles. Ideal for those who like lifting heavy things and earning a bit of money!\n\nAvailable from rank E in strength."
         },
         "speed_job": {
             "name": "Courier",
-            "description": "For lovers of speed and races against the clock. Run like the wind while filling your wallet.\n\nAvailable from rank C in speed."
+            "description": "For lovers of speed and races against the clock. Run like the wind while filling your wallet.\n\nAvailable from rank E in speed."
         },
         "technique_job": {
             "name": "Gardener",
-            "description": "If you excel in technique and have green fingers, this job is for you. Prune, plant, mow, and be rewarded for your budding talents as a landscape gardener!\n\nAvailable from rank C in technique."
+            "description": "If you excel in technique and have green fingers, this job is for you. Prune, plant, mow, and be rewarded for your budding talents as a landscape gardener!\n\nAvailable from rank E in technique."
         },
         "precision_job": {
             "name": "Ceramist",
-            "description": "Put your eagle eye and your precision to good use to create ceramic works of art. Each refined piece will bring you tangible rewards.\n\nAvailable from rank C in precision."
+            "description": "Put your eagle eye and your precision to good use to create ceramic works of art. Each refined piece will bring you tangible rewards.\n\nAvailable from rank E in precision."
         },
         "charm_job_1": {
             "name": "Host",
-            "description": "Put your charm to work by welcoming visitors with elegance and earn some money. An excellent starting point to shine in the world of glamour, with just the right amount of smiles and finesse.\n\nAvailable from rank C in charm."
+            "description": "Put your charm to work by welcoming visitors with elegance and earn some money. An excellent starting point to shine in the world of glamour, with just the right amount of smiles and finesse.\n\nAvailable from rank E in charm."
         },
         "charm_job_2": {
             "name": "Tour Guide",
-            "description": "Take your charm to the next level while increasing your wages. Use your powers of persuasion to captivate visitors and boost your earnings!\n\nAvailable from rank A in charm."
+            "description": "Take your charm to the next level while increasing your wages. Use your powers of persuasion to captivate visitors and boost your earnings!\n\nAvailable from rank C in charm."
         },
         "best_job": {
             "name": "Administrative Assistant",
@@ -926,9 +934,17 @@
         }
     },
     "activity_categories": {
-        "competition": {
-            "name": "Competitions",
-            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. They take place once a year, in the third quarter, except in the year of the FIGHT. Useful to earn a bit of money and reputation, provided you win."
+        "sports": {
+            "name": "Sports training",
+            "description": "All the activities that let the athlete improve in a sport and, to a lesser extent, in the skills related to it."
+        },
+        "stats": {
+            "name": "Skills training",
+            "description": "All the activities that let the athlete improve significantly in a particular skill, such as strength, speed, technique, precision and charm."
+        },
+        "job": {
+            "name": "Jobs",
+            "description": "All the paid activities that let the athlete put their time and skills to use by working to bring a bit of money to the team."
         },
         "break": {
             "name": "Rest",
@@ -938,25 +954,17 @@
             "name": "Press",
             "description": "All the activities related to the press, which use the athlete's charm and reputation to land great sponsors or carry out honourable lobbying."
         },
-        "sports": {
-            "name": "Sports training",
-            "description": "All the activities that let the athlete improve in a sport and, to a lesser extent, in the skills related to it."
-        },
-        "job": {
-            "name": "Jobs",
-            "description": "All the paid activities that let the athlete put their time and skills to use by working to bring a bit of money to the team."
-        },
-        "stats": {
-            "name": "Skills training",
-            "description": "All the activities that let the athlete improve significantly in a particular skill, such as strength, speed, technique, precision and charm."
+        "others": {
+            "name": "Others",
+            "description": "All the other activities, such as learning a new sport."
         },
         "secrets": {
             "name": "Secret affairs",
             "description": "All the secret activities organised by Narcisse to give the Elysian team an edge, whatever the price and the honour."
         },
-        "others": {
-            "name": "Others",
-            "description": "All the other activities, such as learning a new sport."
+        "competition": {
+            "name": "Competitions",
+            "description": "All the activities that let the athlete enter small competitions, whether national, continental or worldwide depending on their level. They take place once a year, in the third quarter, except in the year of the FIGHT. Useful to earn a bit of money and reputation, provided you win."
         }
     },
     "tutorial": {
@@ -1450,13 +1458,13 @@
             "name": "Daredevil",
             "description": {
                 "fight": "performance +5%",
-                "health_risk": "[HEALTH_RISK] +50%"
+                "injury": "injuries +50%"
             }
         },
         "cautious": {
             "name": "Cautious",
             "description": {
-                "health_risk": "[HEALTH_RISK] -50%",
+                "injury": "injuries -50%",
                 "fight": "performance -2%"
             }
         }
@@ -1874,5 +1882,26 @@
         "sports_complex_menu": "The new rooms can be bought in the Facilities menu. Come and see!",
         "sports_complex_room": "Here is Elysia News! Each room unlocks new activities or helps the whole team.",
         "sports_complex_extension": "And by expanding the complex, you will have more places for your athletes and new rooms to buy."
+    },
+    "accessibility": {
+        "back": "Back",
+        "previous": "Previous",
+        "next": "Next",
+        "delete": "Delete",
+        "list_view": "Show as a list",
+        "grid_view": "Show as a grid",
+        "skip": "Skip",
+        "increase": "Increase: @",
+        "decrease": "Decrease: @",
+        "information": "Information: @",
+        "settings": "Settings",
+        "achievements": "Achievements",
+        "best_sport": "Best sport: @",
+        "progress_double": "Very fast progress",
+        "progress_fast": "Fast progress",
+        "rank": "Rank @, level €",
+        "level_up": "New rank",
+        "continue": "Continue",
+        "all_sports": "All the sports"
     }
 }

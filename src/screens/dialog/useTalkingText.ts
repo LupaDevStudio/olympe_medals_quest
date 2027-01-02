@@ -1,0 +1,43 @@
+/** Text displayed letter by letter, while the character is talking. */
+import { useEffect, useState } from 'react';
+
+import { getLetterTimes } from '../../audio/speech';
+import { startTalking, stopTalking } from '../../audio/voices';
+import { DialogFrame, TEXT } from '../../i18n/text';
+import { getLetterDelay } from './frames';
+
+/** Returns the number of letters displayed, and a function to display all of them. */
+export function useTalkingText(frame: DialogFrame): [number, () => void] {
+  const text = frame.text ?? '';
+  const [number, setNumber] = useState(0);
+  useEffect(() => {
+    setNumber(0);
+    if (text === '') {
+      return undefined;
+    }
+    const delay = getLetterDelay(frame);
+    const times = getLetterTimes(text, delay);
+    const { voice } = TEXT.characters[frame.character ?? ''];
+    startTalking(text, voice, frame.expression ?? 'neutral', delay);
+    const start = Date.now();
+    let current = 0;
+    let request = requestAnimationFrame(function update() {
+      const time = (Date.now() - start) / 1000;
+      while (current < times.length && times[current] <= time) {
+        current += 1;
+      }
+      setNumber(previous => Math.max(previous, current));
+      if (current < times.length) {
+        request = requestAnimationFrame(update);
+      }
+    });
+    return () => {
+      cancelAnimationFrame(request);
+      stopTalking();
+    };
+  }, [frame, text]);
+  return [number, () => {
+    stopTalking();
+    setNumber(text.length);
+  }];
+}

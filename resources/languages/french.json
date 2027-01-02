@@ -176,6 +176,8 @@
         "warning_title": "Avant de valider",
         "warning_tired": "@ : épuisé(e) en fin de trimestre",
         "warning_injury": "@ : risque de blessure de € %",
+        "warning_too_hard": "[NAME] : [TRAINING] trop difficile (rang [RANK] requis)",
+        "warning_too_easy": "[NAME] : [TRAINING] trop facile (inutile après le rang [RANK])",
         "warning_debt": "Vous finirez le trimestre avec @ ¤.",
         "warning_departure": "@ : risque de quitter l'équipe à cause des dettes",
         "warning_contract": "Contrat [SPONSOR] : dernier trimestre, objectif à [GOAL]. Pénalité en cas d'échec : [PENALTY] ¤",
@@ -191,6 +193,10 @@
         "effects_month": "Effets sur 1 mois",
         "effects_trimester": "Effets sur les 3 mois",
         "no_effect": "Aucun effet",
+        "too_hard": "Trop difficile",
+        "too_hard_details": "Trop difficile : aucun progrès en [SKILL] avant le rang [RANK] (rang actuel : [CURRENT_RANK]).",
+        "too_easy": "Trop facile",
+        "too_easy_details": "Trop facile : plus aucun progrès en [SKILL] après le rang [RANK] (rang actuel : [CURRENT_RANK]).",
         "reputation": "Réputation",
         "fatigue": "Fatigue",
         "injury_evolution": "Risque de blessure : @ % -> € %",
@@ -214,7 +220,9 @@
             "sport": "Sport",
             "fatigue": "Fatigue",
             "salary": "Salaire",
-            "reputation": "Followers"
+            "reputation": "Followers",
+            "old_age": "Âge",
+            "seniority": "Ancienneté"
         },
         "available_in": "Indisponible"
     },
@@ -274,7 +282,7 @@
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licences",
-        "licenses_text": "Kivy, la meilleure bibliothèque graphique en Python\n\nOxanium, notre police préférée créée par Severin Meyer, à laquelle nous avons ajouté la pièce d'Elysia\n\nStable Diffusion et d'autres outils d'IA génératives pour créer les personnages et les décors\n\nTalking Head Anime, créé par Pramook Khungurn, pour changer les expressions faciales des personnages",
+        "licenses_text": "React Native, la bibliothèque graphique qui affiche le jeu sur tous les téléphones\n\nOxanium, notre police préférée créée par Severin Meyer, à laquelle nous avons ajouté la pièce d'Elysia\n\nStable Diffusion et d'autres outils d'IA génératives pour créer les personnages et les décors\n\nTalking Head Anime, créé par Pramook Khungurn, pour changer les expressions faciales des personnages",
         "images": "Images",
         "sports_complex_2": "Complexe sportif 2",
         "sports_complex_3": "Complexe sportif 3",
@@ -682,27 +690,27 @@
         },
         "strength_job": {
             "name": "Déménageur",
-            "description": "Un travail qui vous demande de montrer vos muscles. Idéal pour ceux qui aiment soulever des choses lourdes et se faire un peu d'argent !\n\nAccessible à partir du rang C en force."
+            "description": "Un travail qui vous demande de montrer vos muscles. Idéal pour ceux qui aiment soulever des choses lourdes et se faire un peu d'argent !\n\nAccessible à partir du rang E en force."
         },
         "speed_job": {
             "name": "Coursier",
-            "description": "Pour les amateurs de vitesse et de courses contre la montre. Courir comme le vent tout en remplissant votre porte-monnaie.\n\nAccessible à partir du rang C en vitesse."
+            "description": "Pour les amateurs de vitesse et de courses contre la montre. Courir comme le vent tout en remplissant votre porte-monnaie.\n\nAccessible à partir du rang E en vitesse."
         },
         "technique_job": {
             "name": "Jardinier",
-            "description": "Si vous excellez dans la technique et que vous avez la main verte, ce poste est fait pour vous. Taillez, plantez, tondez, et soyez récompensé pour vos talents naissants de paysagiste !\n\nAccessible à partir du rang C en technique."
+            "description": "Si vous excellez dans la technique et que vous avez la main verte, ce poste est fait pour vous. Taillez, plantez, tondez, et soyez récompensé pour vos talents naissants de paysagiste !\n\nAccessible à partir du rang E en technique."
         },
         "precision_job": {
             "name": "Céramiste",
-            "description": "Mettez à profit votre œil de lynx et vos compétences de précision pour créer des œuvres d'art en céramique. Chaque pièce raffinée vous rapportera des récompenses tangibles.\n\nAccessible à partir du rang C en précision."
+            "description": "Mettez à profit votre œil de lynx et vos compétences de précision pour créer des œuvres d'art en céramique. Chaque pièce raffinée vous rapportera des récompenses tangibles.\n\nAccessible à partir du rang E en précision."
         },
         "charm_job_1": {
             "name": "Hôte d'accueil",
-            "description": "Mettez votre charme à l'œuvre pour accueillir les visiteurs avec élégance et gagner de l'argent. Un excellent point de départ pour briller dans le monde du glamour, avec juste ce qu'il faut de sourire et de finesse.\n\nAccessible à partir du rang C en charme."
+            "description": "Mettez votre charme à l'œuvre pour accueillir les visiteurs avec élégance et gagner de l'argent. Un excellent point de départ pour briller dans le monde du glamour, avec juste ce qu'il faut de sourire et de finesse.\n\nAccessible à partir du rang E en charme."
         },
         "charm_job_2": {
             "name": "Guide touristique",
-            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang A en charme."
+            "description": "Élevez votre charme à un niveau supérieur tout en augmentant votre salaire. Utilisez vos talents de persuasion pour captiver les visiteurs et booster vos gains !\n\nAccessible à partir du rang C en charme."
         },
         "best_job": {
             "name": "Assistant administratif",
@@ -926,9 +934,17 @@
         }
     },
     "activity_categories": {
-        "competition": {
-            "name": "Compétitions",
-            "description": "Ensemble des activités qui permettent à l'athlète de s'inscrire pour de petites compétitions, nationales, continentales ou mondiales selon son niveau. Elles ont lieu une fois par an, au troisième trimestre, sauf l'année du FIGHT. Utile pour se faire un peu d'argent et de réputation, pourvu que la victoire soit vôtre."
+        "sports": {
+            "name": "Entraînement sportif",
+            "description": "Ensemble des activités qui permettent à l'athlète de progresser dans la maîtrise d'un sport, ainsi que dans les compétences qui lui sont liées dans une moindre mesure."
+        },
+        "stats": {
+            "name": "Entraînement des compétences",
+            "description": "Ensemble des activités qui permettent à l'athlète de progresser significativement dans la maîtrise d'une compétence particulière, telle que la force, la vitesse, la technique, la précision et le charme."
+        },
+        "job": {
+            "name": "Métiers",
+            "description": "Ensemble des activités rémunératrices qui permettent à l'athlète de mettre à profit son temps et ses compétences en travaillant pour rapporter un peu d'argent à l'équipe."
         },
         "break": {
             "name": "Repos",
@@ -938,25 +954,17 @@
             "name": "Journalisme",
             "description": "Ensemble des activités liées à la presse, qui permettent de mettre à profit le charme et la réputation de l'athlète pour décrocher de beaux sponsors ou exercer un lobbying honorable."
         },
-        "sports": {
-            "name": "Entraînement sportif",
-            "description": "Ensemble des activités qui permettent à l'athlète de progresser dans la maîtrise d'un sport, ainsi que dans les compétences qui lui sont liées dans une moindre mesure."
-        },
-        "job": {
-            "name": "Métiers",
-            "description": "Ensemble des activités rémunératrices qui permettent à l'athlète de mettre à profit son temps et ses compétences en travaillant pour rapporter un peu d'argent à l'équipe."
-        },
-        "stats": {
-            "name": "Entraînement des compétences",
-            "description": "Ensemble des activités qui permettent à l'athlète de progresser significativement dans la maîtrise d'une compétence particulière, telle que la force, la vitesse, la technique, la précision et le charme."
+        "others": {
+            "name": "Autres",
+            "description": "Ensemble des autres activités, telles que l'apprentissage d'un nouveau sport."
         },
         "secrets": {
             "name": "Affaires secrètes",
             "description": "Ensemble des activités secrètes organisées par Narcisse pour avantager l'équipe Elysienne, qu'importe le prix et l'honneur."
         },
-        "others": {
-            "name": "Autres",
-            "description": "Ensemble des autres activités, telles que l'apprentissage d'un nouveau sport."
+        "competition": {
+            "name": "Compétitions",
+            "description": "Ensemble des activités qui permettent à l'athlète de s'inscrire pour de petites compétitions, nationales, continentales ou mondiales selon son niveau. Elles ont lieu une fois par an, au troisième trimestre, sauf l'année du FIGHT. Utile pour se faire un peu d'argent et de réputation, pourvu que la victoire soit vôtre."
         }
     },
     "tutorial": {
@@ -1450,13 +1458,13 @@
             "name": "Casse-cou",
             "description": {
                 "fight": "performances +5 %",
-                "health_risk": "[HEALTH_RISK] +50 %"
+                "injury": "blessures +50 %"
             }
         },
         "cautious": {
             "name": "Prudent",
             "description": {
-                "health_risk": "[HEALTH_RISK] -50 %",
+                "injury": "blessures -50 %",
                 "fight": "performances -2 %"
             }
         }
@@ -1874,5 +1882,26 @@
         "sports_complex_menu": "Les nouvelles salles s'achètent dans le menu Locaux. Venez voir !",
         "sports_complex_room": "Voici Elysia News ! Chaque salle débloque de nouvelles activités ou aide toute l'équipe.",
         "sports_complex_extension": "Et en agrandissant le complexe, vous aurez plus de places pour vos athlètes et de nouvelles salles à acheter."
+    },
+    "accessibility": {
+        "back": "Retour",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "delete": "Supprimer",
+        "list_view": "Afficher en liste",
+        "grid_view": "Afficher en grille",
+        "skip": "Passer",
+        "increase": "Augmenter : @",
+        "decrease": "Diminuer : @",
+        "information": "Informations : @",
+        "settings": "Paramètres",
+        "achievements": "Succès",
+        "best_sport": "Meilleur sport : @",
+        "progress_double": "Progression très rapide",
+        "progress_fast": "Progression rapide",
+        "rank": "Rang @, niveau €",
+        "level_up": "Nouveau rang",
+        "continue": "Continuer",
+        "all_sports": "Tous les sports"
     }
 }

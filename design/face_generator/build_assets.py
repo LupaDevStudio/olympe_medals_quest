@@ -1,12 +1,11 @@
 """
-Draw the assets of the face generator.
+Draw the layers of the portraits of the athletes.
 
-All the parts of the faces are described here as vector shapes, and exported as PNG layers in the
-resources of the library. The layers in gray levels are colored by the generator: the gray 128
+All the parts of the faces are described here as vector shapes, and exported in
+`src/portraits/layers.json`. The layers in gray levels are colored by the generator: the gray 128
 becomes the color chosen, the darker levels its shadows and the lighter levels its highlights.
 
-Launch it from the root folder with `python design/face_generator/build_assets.py`, after
-`pip install resvg-py`.
+Launch it from the root folder with `python design/face_generator/build_assets.py`.
 """
 
 ###############
@@ -15,24 +14,17 @@ Launch it from the root folder with `python design/face_generator/build_assets.p
 
 ### Python imports ###
 
-import io
-import os
-import shutil
-
-### Dependencies ###
-
-import resvg_py
-from PIL import Image
+import json
+import re
+from xml.etree import ElementTree
 
 #################
 ### Constants ###
 #################
 
-# Size of the drawings, area kept around the head and the shoulders, and size of the layers in pixels
+# Width of the drawings
 SIZE = 400
-VIEW_BOX = "8 18 384 384"
-EXPORT_SIZE = 400
-PATH_EXPORT = "lupa_libraries/face_generator/resources/"
+PATH_EXPORT = "src/portraits/layers.json"
 
 # Gray levels
 LINE = "#303030"
@@ -339,41 +331,142 @@ SKIN_EXTRAS = {
                  'M174 156 Q200 151 226 156 M182 146 Q200 142 218 146 M138 212 L131 209 M139 217 L132 218 M262 212 L269 209 M261 217 L268 218"/></g>',
 }
 
+### Export ###
+
+# Names of the attributes in SVG and in the exported file
+STYLES = {
+    "fill": "fill", "fill-opacity": "fillOpacity", "fill-rule": "fillRule", "stroke": "stroke",
+    "stroke-width": "strokeWidth", "stroke-opacity": "strokeOpacity", "transform": "transform"}
+CLASSES = {
+    "mouth": {"fill": "none", "stroke": "#6b2430", "strokeWidth": 3.6},
+    "lip": {"fill": "none", "stroke": LIP, "strokeWidth": 3, "strokeOpacity": 0.55},
+    "line": {"fill": "none", "strokeWidth": 2}}
+# Layers already drawn
+LAYERS: dict[str, dict] = {}
+
 #################
 ### Functions ###
 #################
 
 
+def mirror_path(path: str) -> str:
+    """
+    Get the reflection of a path compared to the middle of the face.
+
+    Parameters
+    ----------
+    path : str
+        Path in SVG, with absolute coordinates.
+    """
+    result, command, index = [], "", 0
+    for token in re.findall(r"[A-Za-z]|-?[\d.]+", path):
+        if token.isalpha():
+            command, index = token, 0
+            result.append(token)
+            continue
+        value = float(token)
+        if command == "A":
+            # Radiuses, rotation, flags, then position
+            position = index % 7
+            value = 1 - value if position == 4 else SIZE - value if position == 5 else value
+        elif command in "MLCQ":
+            value = SIZE - value if index % 2 == 0 else value
+        else:
+            raise ValueError(f"The command {command} cannot be reflected.")
+        result.append(f"{value:g}")
+        index += 1
+    return " ".join(result)
+
+
+def get_path(shape: ElementTree.Element) -> str:
+    """
+    Convert a circle, an ellipse or a rectangle into a path.
+    """
+    get = lambda name, default=0: float(shape.get(name, default))
+    if shape.tag == "path":
+        return shape.get("d")
+    if shape.tag in ("circle", "ellipse"):
+        x, y = get("cx"), get("cy")
+        width, height = (get("r"), get("r")) if shape.tag == "circle" else (get("rx"), get("ry"))
+        return (f"M{x - width:g} {y:g} A{width:g} {height:g} 0 1 1 {x + width:g} {y:g} "
+                f"A{width:g} {height:g} 0 1 1 {x - width:g} {y:g} Z")
+    x, y, width, height, r = [get(name) for name in ("x", "y", "width", "height", "rx")]
+    return (f"M{x + r:g} {y:g} L{x + width - r:g} {y:g} Q{x + width:g} {y:g} {x + width:g} {y + r:g} "
+            f"L{x + width:g} {y + height - r:g} Q{x + width:g} {y + height:g} {x + width - r:g} {y + height:g} "
+            f"L{x + r:g} {y + height:g} Q{x:g} {y + height:g} {x:g} {y + height - r:g} "
+            f"L{x:g} {y + r:g} Q{x:g} {y:g} {x + r:g} {y:g} Z")
+
+
+def get_shapes(element: ElementTree.Element, inherited: dict, clips: dict[str, str]) -> list[dict]:
+    """
+    Convert a group into a list of paths with their style.
+
+    Parameters
+    ----------
+    element : ElementTree.Element
+        Group to convert.
+    inherited : dict
+        Style of the parents.
+    clips : dict[str, str]
+        Paths used to cut the shapes, for each id.
+    """
+    shapes = []
+    for child in element:
+        if child.tag == "clipPath":
+            clips[child.get("id")] = child[0].get("d")
+            continue
+        style = dict(inherited)
+        style.update(CLASSES.get(child.get("class"), {}))
+        for name, key in STYLES.items():
+            if child.get(name) is not None:
+                value = child.get(name)
+                style[key] = value if key in ("fill", "stroke", "fillRule", "transform") else float(value)
+        if child.get("clip-path") is not None:
+            style["clip"] = clips[child.get("clip-path")[5:-1]]
+        if child.tag == "g":
+            shapes += get_shapes(element=child, inherited=style, clips=clips)
+        else:
+            shapes.append({"d": get_path(child), **style})
+    return shapes
+
+
 def export(name: str, content: str, gray: bool = True) -> None:
     """
-    Export vector shapes as a PNG layer.
+    Add a layer to the exported file.
 
     Parameters
     ----------
     name : str
-        Path of the layer in the resources, without extension.
+        Id of the layer.
     content : str
         Shapes to draw, in SVG.
     gray : bool, optional (default is True)
         Whether the layer is in gray levels and will be colored by the generator.
     """
-    style = (
-        "<style>.mouth{fill:none;stroke:#6b2430;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}"
-        f".lip{{fill:none;stroke:{LIP};stroke-opacity:.55;stroke-width:3;stroke-linecap:round}}"
-        ".line{fill:none;stroke-width:2;stroke-linecap:round}</style>")
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VIEW_BOX}" width="{EXPORT_SIZE}" height="{EXPORT_SIZE}" '
-           f'stroke-linejoin="round" stroke-linecap="round">{style}{content}</svg>')
-    image = Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg))))
-    path = os.path.join(PATH_EXPORT, name + ".png")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    image.convert("LA" if gray else "RGBA").save(path, optimize=True)
+    shapes = get_shapes(
+        element=ElementTree.fromstring(f"<svg>{content}</svg>"), inherited={}, clips={})
+    LAYERS[name] = {"isGray": gray, "shapes": [
+        {key: value for key, value in shape.items() if value not in ("none", "")}
+        for shape in shapes if shape["d"] != ""]}
 
 
 def mirror(content: str) -> str:
     """
     Draw shapes on the two sides of the face.
+
+    Parameters
+    ----------
+    content : str
+        Shapes of one side, in SVG.
     """
-    return f'{content}<g transform="matrix(-1 0 0 1 {SIZE} 0)">{content}</g>'
+    group = ElementTree.fromstring(f"<g>{content}</g>")
+    for shape in group.iter():
+        if shape.tag in ("path", "circle", "ellipse"):
+            path = get_path(shape)
+            if path != "":
+                shape.set("d", f"{path} {mirror_path(path)}")
+            shape.tag = "path"
+    return ElementTree.tostring(group, encoding="unicode")
 
 
 def clip(clip_id: str, path: str, content: str) -> str:
@@ -469,10 +562,9 @@ def export_face_parts() -> None:
             f'<path d="{line}" fill="none" stroke="{DARK}" stroke-width="3"/>'))
     for name, content in MOUTHS.items():
         export(f"mouth/{name}", content, gray=False)
-    export("mouth/blush", (
-        '<defs><radialGradient id="b"><stop offset="0" stop-color="#ee5a62" stop-opacity=".42"/>'
-        '<stop offset="1" stop-color="#ee5a62" stop-opacity="0"/></radialGradient></defs>'
-        + mirror('<ellipse cx="250" cy="238" rx="25" ry="16" fill="url(#b)"/>')), gray=False)
+    # The generator replaces this color by a gradient
+    export("mouth/blush", "".join(
+        f'<ellipse cx="{x}" cy="238" rx="25" ry="16" fill="blush"/>' for x in (150, 250)), gray=False)
     for name, (shape, opacity) in BEARDS.items():
         content = f'<path d="{shape}" fill="{SHADOW if opacity == 1 else DARK}" fill-opacity="{opacity}" fill-rule="evenodd"/>'
         if name == "full":
@@ -524,12 +616,11 @@ def export_extras() -> None:
 
 
 if __name__ == "__main__":
-    # Remove the previous layers
-    if os.path.exists(PATH_EXPORT):
-        shutil.rmtree(PATH_EXPORT)
-
     export_heads()
     export_face_parts()
     export_hairs()
     export_clothes()
     export_extras()
+    with open(PATH_EXPORT, "w", encoding="utf-8") as file:
+        json.dump(LAYERS, file, separators=(",", ":"))
+        file.write("\n")

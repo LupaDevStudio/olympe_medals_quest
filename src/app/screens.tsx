@@ -1,0 +1,57 @@
+/** Component of each screen. */
+import React, { ComponentType } from 'react';
+
+import { AchievementsScreen } from '../screens/AchievementsScreen';
+import { ActivitiesMenuScreen } from '../screens/ActivitiesMenuScreen';
+import { AthleteScreen } from '../screens/AthleteScreen';
+import { CreditsScreen } from '../screens/CreditsScreen';
+import { DialogScreen } from '../screens/dialog/DialogScreen';
+import { EventScreen } from '../screens/fight/EventScreen';
+import { InscriptionsScreen } from '../screens/fight/InscriptionsScreen';
+import { ResultsScreen } from '../screens/fight/ResultsScreen';
+import { GameScreen } from '../screens/GameScreen';
+import { ObjectivesScreen } from '../screens/goals/ObjectivesScreen';
+import { SponsorsScreen } from '../screens/goals/SponsorsScreen';
+import { HomeScreen } from '../screens/HomeScreen';
+import { MedalsScreen } from '../screens/MedalsScreen';
+import { PlanificationScreen } from '../screens/planning/PlanificationScreen';
+import { ScheduleScreen } from '../screens/planning/ScheduleScreen';
+import { RecruitScreen } from '../screens/RecruitScreen';
+import { SaveScreen } from '../screens/SaveScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
+import { SportsMenuScreen } from '../screens/sports/SportsMenuScreen';
+import { SportsComplexScreen } from '../screens/SportsComplexScreen';
+import { TeamScreen } from '../screens/TeamScreen';
+import { TutorialScreen } from '../screens/TutorialScreen';
+import { ScreenId, ScreensParams, useCurrentVisit } from './router';
+
+const SCREENS: { [Id in ScreenId]: ComponentType<ScreensParams[Id]> } = {
+  home: HomeScreen,
+  settings: SettingsScreen,
+  credits: CreditsScreen,
+  tutorial: TutorialScreen,
+  achievements: AchievementsScreen,
+  save: SaveScreen,
+  game: GameScreen,
+  dialog: DialogScreen,
+  team: TeamScreen,
+  recruit: RecruitScreen,
+  activities_menu: ActivitiesMenuScreen,
+  athlete: AthleteScreen,
+  planification: PlanificationScreen,
+  schedule: ScheduleScreen,
+  sports_complex: SportsComplexScreen,
+  sports_menu: SportsMenuScreen,
+  medals: MedalsScreen,
+  objectives: ObjectivesScreen,
+  sponsors: SponsorsScreen,
+  competition_inscriptions: InscriptionsScreen,
+  competition_event: EventScreen,
+  competition_results: ResultsScreen,
+};
+
+export function CurrentScreen() {
+  const { id, key, params } = useCurrentVisit();
+  const ScreenComponent = SCREENS[id] as ComponentType<object>;
+  return <ScreenComponent key={key} {...params} />;
+}

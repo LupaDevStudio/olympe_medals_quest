@@ -1,0 +1,49 @@
+/** Planning given to the athletes who do not have any. */
+import { TRIMESTER_COMPETITIONS } from '../src/engine/constants';
+import { SPORTS, SPORTS_IDS } from '../src/engine/data';
+import { Game } from '../src/engine/game';
+import { addFirstAthlete } from '../src/engine/generation';
+import { getDefaultPlanning } from '../src/engine/plannings';
+import { getRankLimits } from '../src/engine/skills';
+
+const SPORT = SPORTS_IDS.find(id => SPORTS[id].category === 1)!;
+const COMPETITION = `competition_national_${SPORT}_1`;
+const getPlanning = (level: number) => Array(3).fill(`sports_1_${SPORT}_training_${level}`);
+
+/** Athlete at the beginning of a rank, whose competition is finished. */
+function createAthlete(rank: string, money = 1e6) {
+  const game = new Game({ first_sport: SPORT });
+  addFirstAthlete(game, SPORT);
+  game.money = money;
+  game.trimester = TRIMESTER_COMPETITIONS % 4 + 1;
+  game.unlockedActivities = [1, 2, 3].map(level => `sports_1_training_${level}`);
+  const athlete = game.team[0];
+  [athlete.sports[SPORT].points] = getRankLimits(rank, rank);
+  athlete.currentPlanning = Array(3).fill(COMPETITION);
+  return { game, athlete };
+}
+
+test.each([['H', 1], ['G', 1], ['F', 2], ['E', 2], ['D', 3], ['B', 3]])(
+  'after a competition, an athlete of rank %s follows the trainings of level %i', (rank, level) => {
+    const { game, athlete } = createAthlete(rank);
+    game.cleanPlannings();
+    expect(athlete.currentPlanning).toEqual(getPlanning(level));
+  });
+
+test('the trainings are not too expensive for the team', () => {
+  const { game, athlete } = createAthlete('F', 1000);
+  expect(getDefaultPlanning(game, athlete)).toEqual(getPlanning(1));
+});
+
+test('an injured athlete rests', () => {
+  const { game, athlete } = createAthlete('F');
+  athlete.makeUnavailable('injury_1', 2);
+  expect(getDefaultPlanning(game, athlete)).toEqual(Array(3).fill('vacation'));
+});
+
+test('the months next to an activity which replaces a competition are suitable too', () => {
+  const { game, athlete } = createAthlete('F');
+  athlete.changeActivity(1, 'vacation', getDefaultPlanning(game, athlete));
+  const [training] = getPlanning(2);
+  expect(athlete.currentPlanning).toEqual([training, 'vacation', training]);
+});

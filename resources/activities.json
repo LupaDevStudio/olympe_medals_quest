@@ -151,7 +151,7 @@
         ]
     },
     "strength_job": {
-        "condition": 50,
+        "condition": 30,
         "gain": 4000,
         "effects": [
             [
@@ -161,7 +161,7 @@
         ]
     },
     "speed_job": {
-        "condition": 50,
+        "condition": 30,
         "gain": 4000,
         "effects": [
             [
@@ -171,7 +171,7 @@
         ]
     },
     "technique_job": {
-        "condition": 50,
+        "condition": 30,
         "gain": 4000,
         "effects": [
             [
@@ -181,7 +181,7 @@
         ]
     },
     "precision_job": {
-        "condition": 50,
+        "condition": 30,
         "gain": 4000,
         "effects": [
             [
@@ -191,7 +191,7 @@
         ]
     },
     "charm_job_1": {
-        "condition": 50,
+        "condition": 30,
         "gain": 4000,
         "effects": [
             [
@@ -201,7 +201,7 @@
         ]
     },
     "charm_job_2": {
-        "condition": 70,
+        "condition": 50,
         "level_job": 2,
         "gain": 8000,
         "effects": [

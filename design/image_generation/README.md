@@ -84,7 +84,7 @@ Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être
 
 Les icônes de l'interface ne viennent pas de ComfyUI : elles sont dessinées par `python design/icons/generate_icons.py`.
 
-Les 30 icônes des sports n'en viennent pas non plus : ce sont des poses des pictogrammes animés de `tools/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
+Les 30 icônes des sports n'en viennent pas non plus : ce sont des poses des pictogrammes animés de `design/pictograms/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
 
 ### 4. L'installation dans le jeu
 
