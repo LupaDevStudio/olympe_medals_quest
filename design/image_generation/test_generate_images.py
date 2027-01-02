@@ -203,7 +203,10 @@ class TestImagePrompts(unittest.TestCase):
         for name, image in kit.load_images_dict().items():
             if image["kind"] in ("background", "arena"):
                 for description in image.get("alternatives", [image]):
-                    self.assertEqual(description["prompt"].count(look), 1, name)
+                    # Another style is only used to be compared
+                    self.assertEqual(
+                        description["prompt"].count(look), int("style" not in description), name)
+                    self.assertEqual("style" in description and "label" not in description, False)
 
     def test_several_compositions_of_a_place(self):
         name = "backgrounds/arena_pool.jpg"
@@ -225,7 +228,8 @@ class TestImagePrompts(unittest.TestCase):
                 self.assertEqual(
                     list_prompts, [element["prompt"] for element in image["alternatives"]])
                 self.assertEqual(
-                    {kit.get_model_name(path) for path in kit.get_variants(name)}, {"Z-Image"})
+                    [kit.get_model_name(path) for path in kit.get_variants(name)],
+                    [f"Z-Image, {element['label']}" for element in image["alternatives"]])
 
     def test_style_from_several_portraits(self):
         image = kit.load_images_dict()["references/olympe"]

@@ -4,12 +4,15 @@
         "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: all the important details are in the upper half of the image. No text."
+        "scene": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: all the important details are in the upper half of the image. No text.",
+        "arena_smooth": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo.",
+        "arena_render": "Background of a visual novel, made in 3D with a soft stylised rendering: smooth simple volumes, matte materials in plain colours, precise perspective, soft ambient shadows, soft cinematic lighting, rich but slightly desaturated colours. Wide horizontal composition with a strong depth, seen by somebody standing at the edge of the competition area: a detailed piece of equipment close in the foreground, the competition area in the middle, a soft and blurred background. Directional light with a strong contrast between the lit areas and the deep coloured shadows. The place is empty, without any people. No text, no logo."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
         "gym": "Interior view from the middle of the room, eye level, one-point perspective. No door and no entrance are visible. The room is well filled with equipment on both sides and at the back, only a path in the centre is free.",
-        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track."
+        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track.",
+        "stands": "On both sides and at the back, the high stands of a big modern arena rise in the shade, with several storeys of dark blue seats, softly blurred."
     },
     "character_prompts": {
         "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. The skin has one even colour, without any redness on the nose or on the cheeks. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
@@ -53,26 +56,40 @@
             "expressions": {
                 "happy": [
                     {
-                        "face": "a natural gentle smile which changes the shape of her lips: the corners of the mouth are lifted in a soft curve, the lips are thinner, the cheeks are slightly raised, the eyes are slightly narrowed",
+                        "face": "a slight and calm smile: the mouth stays closed and has the same width, only its corners are a little lifted, the cheeks are relaxed, the look is soft and friendly",
                         "pose": "The head is slightly tilted to the side.",
                         "strength": 1
                     },
                     {
-                        "face": "a natural warm smile, the lips open on the upper teeth in the shape of a crescent, the corners of the mouth lifted, the cheeks raised",
+                        "face": "a kind look with a faint closed-mouth smile, barely visible, like a polite and sincere person",
                         "strength": 1
                     }
                 ],
-                "delighted": {
-                    "face": "a natural joyful smile which changes the shape of her lips: the corners of the mouth are lifted in a clear curve, the lips are thinner, the cheeks are raised",
-                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                    "strength": 1
-                },
-                "proud": {
-                    "face": "a confident closed-mouth smile, one corner of the mouth lifted higher than the other, relaxed eyebrows",
-                    "pose": "The chin is slightly raised.",
-                    "gesture": "One hand adjusts her glasses: two fingers hold the temple of her glasses at the side of her face. The other arm stays down, out of the image.",
-                    "strength": 1
-                },
+                "delighted": [
+                    {
+                        "face": "a soft and peaceful happiness: a small closed-mouth smile of the same width as the neutral mouth, relaxed cheeks and eyebrows",
+                        "pose": "Her eyes are gently closed. Her head leans towards her shoulder, her glasses and her hair lean with it.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a sincere light laugh: the mouth is small and slightly open, the eyes are bright and a little narrowed, the eyebrows are relaxed",
+                        "strength": 1
+                    }
+                ],
+                "proud": [
+                    {
+                        "face": "a confident and calm look, the mouth stays closed, only one corner of the mouth is very slightly lifted",
+                        "pose": "The chin is slightly raised.",
+                        "gesture": "One hand adjusts her glasses: two fingers hold the temple of her glasses at the side of her face. The other arm stays down, out of the image.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a confident and calm look straight at the viewer, closed mouth, a hint of a smile at one corner of the lips",
+                        "pose": "The chin is slightly raised.",
+                        "gesture": "Her arms are crossed.",
+                        "strength": 1
+                    }
+                ],
                 "thinking": {
                     "face": "a calm look, eyes looking up to the side, a hint of a smile",
                     "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
@@ -114,14 +131,13 @@
                 ],
                 "embarrassed": [
                     {
-                        "face": "a nervous little smile showing the teeth, inner eyebrows raised",
-                        "pose": "Her head leans towards her shoulder, her glasses and her hair lean with it.",
-                        "strength": 0.7
+                        "face": "a discreet and realistic embarrassment: she looks away to the side, lips pressed together, inner eyebrows slightly raised",
+                        "strength": 1
                     },
                     {
-                        "face": "a timid look, lips pressed together, inner eyebrows raised, eyes looking down to the side",
-                        "gesture": "One hand is closed in front of her mouth as if she was coughing. Her other arm stays down, out of the image.",
-                        "strength": 0.8
+                        "face": "a discreet and realistic embarrassment: she looks down to the side, with a tiny apologetic closed-mouth smile, inner eyebrows slightly raised",
+                        "gesture": "One hand tucks a strand of hair behind her ear. Her other arm stays down, out of the image.",
+                        "strength": 1
                     }
                 ]
             },
@@ -1147,50 +1163,55 @@
         },
         "backgrounds/arena_pool.jpg": {
             "kind": "arena",
-            "prompt": "A swimming hall with a high wooden roof and large windows on the left, golden morning sunlight falling on the deep turquoise water, with moving reflections on the walls. Close in the foreground, a white and blue starting block, wet tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away towards the other end of the pool.",
+            "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
             "alternatives": [
                 {
-                    "prompt": "A swimming hall with a high wooden roof and large windows on the left, golden morning sunlight falling on the deep turquoise water, with moving reflections on the walls. Close in the foreground, a white and blue starting block, wet tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away towards the other end of the pool."
+                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
+                    "label": "lisse",
+                    "style": "arena_smooth"
                 },
                 {
-                    "prompt": "A swimming hall in the evening, before a final: the hall is dark and deep blue, the turquoise water of the pool is lit from below and glows, a few warm spotlights fall on the starting blocks. Close in the foreground, a starting block on wet reflecting tiles, and a swim ring in the shape of a small yellow duck. The lanes, separated by red and white ropes, go away into the darkness."
+                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
+                    "label": "volumes 3D",
+                    "style": "arena_render"
                 },
                 {
-                    "prompt": "An outdoor competition swimming pool by the sea on a Mediterranean island, on a sunny morning. Close in the foreground, a white starting block, pale stone tiles, and a swim ring in the shape of a small yellow duck. Deep turquoise water, lanes separated by red and white ropes, and behind the pool a low white wall, cypress trees, the blue sea and a few light clouds."
+                    "prompt": "The swimming pool of an immense modern arena, just before the final of a great championship. {stands} A very high roof with white metal beams and rows of spotlights, a large unlit screen hanging above the far end. Calm and smooth deep turquoise water, lit from above, with wide soft reflections. The eight lanes, separated by red and white ropes, go away towards the other end. In the foreground, a row of white and blue starting blocks on a plain smooth floor, and one swim ring in the shape of a small yellow duck.",
+                    "label": "style du bureau"
                 }
             ]
         },
         "backgrounds/arena_ring.jpg": {
             "kind": "arena",
-            "prompt": "A boxing ring with red, white and blue ropes, seen from just outside one of its corners: the padded corner post is close in the foreground. In the centre of the ring, a small wooden table with a chessboard and a clock. Powerful white spotlights and light smoke above the ring, the rest of the hall disappears in a deep blue darkness."
+            "prompt": "A boxing ring with red, white and blue ropes, seen from just outside one of its corners: the padded corner post is close in the foreground. In the centre of the ring, a small wooden table with a chessboard and a clock. Powerful white spotlights and light smoke above the ring, the rest of the hall is in a deep blue half-light. {stands}"
         },
         "backgrounds/arena_stage.jpg": {
             "kind": "arena",
-            "prompt": "A large show stage with a shiny dark floor reflecting purple and pink spotlights, heavy red velvet curtains on both sides, a big glittering disco ball, a row of treadmills at the back of the stage. In the foreground, the corner of a long empty jury table with a small lamp."
+            "prompt": "A large show stage with a shiny dark floor reflecting purple and pink spotlights, heavy red velvet curtains on both sides, a big glittering disco ball, a row of treadmills at the back of the stage. In the foreground, the corner of a long empty jury table with a small lamp. {stands}"
         },
         "backgrounds/arena_piste.jpg": {
             "kind": "arena",
-            "prompt": "A long narrow fencing piste on an elevated platform, in an elegant dark hall with wooden panels, blue light along its edges. In the foreground, a weapon rack with foils and colourful umbrellas. In the background, chairs, music stands and a few instruments of an orchestra under a warm light."
+            "prompt": "A long narrow fencing piste on an elevated platform, in a big elegant hall in a blue half-light, blue light along its edges. In the foreground, a weapon rack with foils and colourful umbrellas. In the background, chairs, music stands and a few instruments of an orchestra under a warm light. {stands}"
         },
         "backgrounds/arena_gymnasium.jpg": {
             "kind": "arena",
-            "prompt": "A gymnastics hall with a wooden roof and high windows, golden sunlight falling on thick blue mats. A wooden balance beam in the foreground, uneven bars and hanging rings in the middle, a stretched slackline between two posts, a colourful hopscotch drawn on the floor."
+            "prompt": "A big competition hall for gymnastics, warm light falling from above on thick blue mats. A wooden balance beam in the foreground, uneven bars and hanging rings in the middle, a stretched slackline between two posts, a colourful hopscotch drawn on the floor. {stands}"
         },
         "backgrounds/arena_climbing.jpg": {
             "kind": "arena",
-            "prompt": "A monumental indoor climbing wall in warm grey with colourful holds, lit from above, tall wooden ladders leaning against it, a few small round archery targets fixed on the wall. In front of it, wooden parkour blocks with gaps between them and thick orange mats, one of the blocks close in the foreground."
+            "prompt": "A monumental indoor climbing wall in warm grey with colourful holds, lit from above, tall wooden ladders leaning against it, a few small round archery targets fixed on the wall. In front of it, wooden parkour blocks with gaps between them and thick orange mats, one of the blocks close in the foreground. {stands}"
         },
         "backgrounds/arena_targets.jpg": {
             "kind": "arena",
-            "prompt": "An outdoor shooting range on a green lawn at the edge of a forest, on a sunny morning. Close in the foreground, a wooden stand with giant pink donuts hanging on hooks. In the middle, a row of big round straw archery targets with colourful rings. A zipline crosses the sky from a wooden tower."
+            "prompt": "An outdoor shooting range on a green lawn at the edge of a forest, on a sunny morning. Close in the foreground, a wooden stand with giant pink donuts hanging on hooks. In the middle, a row of big round straw archery targets with colourful rings. A zipline crosses the sky from a wooden tower. On the right, high wooden stands with blue seats, in the shade of the trees."
         },
         "backgrounds/arena_hill.jpg": {
             "kind": "arena",
-            "prompt": "A very steep green hill set up for a competition, seen from the bottom, in the countryside, late afternoon sun. A wooden finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre. Straw bales on both sides, one of them close in the foreground, enormous tree trunks lying on the grass, small coloured pennants."
+            "prompt": "A very steep green hill set up for a competition, seen from the bottom, in the countryside, late afternoon sun. A wooden finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre. Straw bales on both sides, one of them close in the foreground, enormous tree trunks lying on the grass, small coloured pennants. On the left side of the hill, a high temporary stand with blue seats, in the shade."
         },
         "backgrounds/arena_track.jpg": {
             "kind": "arena",
-            "prompt": "A red athletics track with white lanes, seen close to the ground from the start line: a metal starting block is in the foreground. On the grass in the middle, a high jump bar with a thick blue landing mat and a few javelins planted in the lawn. In the background, the empty stands of a stadium in the shade, low golden sun and long shadows."
+            "prompt": "A red athletics track with white lanes, seen close to the ground from the start line: a metal starting block is in the foreground. On the grass in the middle, a high jump bar with a thick blue landing mat and a few javelins planted in the lawn. In the background, the huge stands of an immense modern stadium, with several storeys of blue seats in the shade, low golden sun and long shadows."
         }
     },
     "kept_images": {

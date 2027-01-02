@@ -43,7 +43,7 @@ python design/image_generation/app.py
 
 - **Cliquer sur une image** la choisit, et cliquer de nouveau annule le choix. « Agrandir » permet de comparer les variantes avec les flèches du clavier.
 - **Ajouter** crée de nouvelles variantes. **Remplacer** fait de même, puis supprime les anciennes, sauf celle qui est choisie. Les nouvelles sont toujours différentes des précédentes.
-- **Compléter** et **Remplacer les non choisies** font la même chose pour tout un personnage.
+- **Compléter** et **Remplacer les non choisies** font la même chose pour tout un personnage, y compris pour les images choisies qui ont une remarque : leur choix est gardé en attendant.
 - **Remarque** : notez ce qui ne va pas, puis utilisez « Copier le bilan » pour tout récupérer.
 - **Installer dans le jeu** n'installe que les images choisies, et met à jour `src/assets/images.ts`.
 

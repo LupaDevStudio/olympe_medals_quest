@@ -64,7 +64,7 @@ TIMEOUT = 3600
 GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
-    "arena": (1344, 768),
+    "arena": (1536, 880),
     "icon": (1024, 1024),
     "reference": (1024, 1024),
     "retouch": (1024, 1024),
@@ -304,7 +304,8 @@ def load_images_dict() -> dict[str, dict]:
         if "alternatives" in image:
             images[name]["alternatives"] = [
                 {"references": image.get("references", []), **alternative, "prompt": complete_prompt(
-                    data, kind=image["kind"], prompt=alternative["prompt"])}
+                    data, kind=image["kind"], prompt=alternative["prompt"],
+                    style=alternative.get("style"))}
                 for alternative in image["alternatives"]]
             images[name].update(images[name]["alternatives"][0])
             # All the characters must be ready before the generation
@@ -959,8 +960,11 @@ def generate_images(
                     result = ImageOps.fit(
                         result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)
                 information = PngImagePlugin.PngInfo()
-                information.add_text("model", MODEL_NAMES.get(
-                    image["kind"], "FLUX" if image["kind"] in EDIT_KINDS else "Z-Image"))
+                model = MODEL_NAMES.get(
+                    image["kind"], "FLUX" if image["kind"] in EDIT_KINDS else "Z-Image")
+                # The label tells which description is compared
+                information.add_text(
+                    "model", f"{model}, {image['label']}" if "label" in image else model)
                 result.save(path, pnginfo=information)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "

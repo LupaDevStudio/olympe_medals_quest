@@ -320,7 +320,8 @@ $('filter').onchange = () => update(state);
 /** Ids of the images to choose, except those whose model has to be chosen first. */
 function getTodo() {
   const names = getGroupImages(group)
-    .filter(image => isTodo(image) && !description.images[image.name].is_optional).map(({ name }) => name);
+    // A chosen image with a remark also has to be made again. Its choice is kept meanwhile
+    .filter(image => (isTodo(image) || state.notes[image.name]) && !description.images[image.name].is_optional).map(({ name }) => name);
   const ready = names.filter(name => getMissing(name).length === 0);
   if (ready.length < names.length) {
     const waiting = names.filter(name => !ready.includes(name));
