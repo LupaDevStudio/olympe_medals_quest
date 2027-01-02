@@ -152,7 +152,7 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_places_follow_the_style_of_others(self):
         images = kit.load_images_dict()
-        models = ["backgrounds/office.jpg", "backgrounds/sport_complex_2.jpg"]
+        models = kit.load_json(kit.FOLDER / "prompts.json")["style_models"]["references"]
         for name in ("backgrounds/arena_pool.jpg", "backgrounds/ferry.jpg"):
             self.assertEqual(
                 [alternative["references"] for alternative in images[name]["alternatives"]],

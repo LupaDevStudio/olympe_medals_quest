@@ -1,18 +1,17 @@
 {
     "styles": {
-        "background": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "arena": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is only a dark and strongly blurred mass, far away, without any visible face. No athlete is visible. No text, no logo, no rings symbol.",
+        "background": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is very far away and strongly blurred, only soft coloured dots. No athlete is visible. No text, no logo, no rings symbol.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Vertical composition: all the important details are in the upper half of the image. No text.",
+        "scene": "Clean digital background art of a modern anime visual novel: smooth surfaces with soft gradients, simple and precise shapes, few small details, sharp edges, soft bright daylight or clear coloured light, light and fresh colours, soft shadows. Vertical composition: all the important details are in the upper half of the image. No text.",
         "model": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
     },
     "style_models": {
         "references": [
-            "backgrounds/office.jpg",
-            "backgrounds/sport_complex_2.jpg"
+            "backgrounds/office.jpg"
         ],
-        "prompt": "The image is only a model of style. Create a new and completely different place with exactly the same rendering style as the image: the same level of realism and of detail, the same treatment of the light, of the materials and of the colours. Nothing of the place of the image is kept, neither its furniture nor its walls. The new place: {prompt}"
+        "prompt": "Create a new place, drawn in exactly the same style as the image, as if the same artist had drawn it for the same game: the same smooth clean surfaces, the same simple shapes, the same soft light, the same freshness of the colours, the same amount of detail. The place, its furniture and its colours are different from the image. The new place: {prompt}"
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -880,7 +879,7 @@
             "references": [
                 "backgrounds/office.jpg"
             ],
-            "prompt": "Another view of the same office, from the armchair behind the desk. In the foreground, the leather top of the same desk, with an old black rotary telephone in the centre whose handset is lifted off its cradle and lies next to it, a fountain pen and a few sheets of paper. Behind the desk, everything is sharp: the rest of the room seen from the other side, with a closed double door, the same wall panels, the same mouldings, the same parquet and the same colours. Nobody.",
+            "prompt": "The same room in exactly the same drawing style, seen from closer: the camera has moved towards the desk, which now fills the width of the image. In the centre of the desk stands one single old black rotary telephone, big and clearly visible, with its handset on its cradle. The rest of the desk is empty. Keep the same blue desk with its leather top, the same armchair, the same blue walls with thin golden lines, the same windows, curtains, plant and painting, all sharp, and the same soft morning light.",
             "style": "scene"
         },
         "backgrounds/olympe_tv.jpg": {
@@ -889,7 +888,7 @@
                 "backgrounds/office.jpg",
                 "olympe"
             ],
-            "prompt": "First-person view in the same office as in the first image: in the foreground, the realistic hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. Her face is not visible. The same walls and curtains, and exactly the same rendering style as in the first image, in a dim light.",
+            "prompt": "First-person view in the same office as in the first image: in the foreground, the hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. Her face is not visible. The same walls and curtains, and exactly the same clean and smooth style as in the first image, in a dim light.",
             "style": "scene"
         },
         "backgrounds/hector_phone.jpg": {
@@ -903,7 +902,7 @@
                 "backgrounds/office.jpg",
                 "atlas"
             ],
-            "prompt": "A new place, painted in exactly the same rendering style as the first image: a huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the second image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, in the shadow. Spotlights. Nothing of the room of the first image is visible.",
+            "prompt": "A new place, drawn in exactly the same clean and smooth style as the first image: a huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the second image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, in the shadow. Spotlights. Nothing of the room of the first image is visible.",
             "style": "scene"
         },
         "backgrounds/president_speech_sheet.jpg": {
@@ -912,7 +911,7 @@
                 "backgrounds/office.jpg",
                 "atlas"
             ],
-            "prompt": "A new place, painted in exactly the same rendering style as the first image. First-person view from a stage: in the foreground, the realistic hand of the man of the second image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights. Nothing of the room of the first image is visible.",
+            "prompt": "A new place, drawn in exactly the same clean and smooth style as the first image. First-person view from a stage: in the foreground, the hand of the man of the second image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights. Nothing of the room of the first image is visible.",
             "style": "scene"
         },
         "backgrounds/stadium.jpg": {
