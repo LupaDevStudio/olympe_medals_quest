@@ -108,9 +108,9 @@ python design/image_generation/generate_images.py generate
 
 Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée.
 
-Les médailles, les drapeaux et le logo ne viennent pas de ComfyUI : un modèle de diffusion ne donne pas des formes assez nettes et régulières. Ils sont dessinés en vectoriel par `python design/vectors/generate_vectors.py`, et l'option `--preview` les dessine dans un autre dossier pour les comparer.
+Les médailles, les drapeaux et le logo gardent leurs images actuelles : un modèle de diffusion ne donne pas des formes assez nettes et régulières.
 
-Les icônes de l'interface ne viennent pas de ComfyUI non plus : elles sont dessinées par `python design/icons/generate_icons.py`.
+Les icônes de l'interface ne viennent pas de ComfyUI : elles sont dessinées par `python design/icons/generate_icons.py`.
 
 Les 30 icônes des sports sont encore à part : ce sont des poses des pictogrammes animés de `design/pictograms/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
 
