@@ -20,7 +20,6 @@ from unittest import mock
 
 from PIL import (
     Image,
-    ImageChops,
     ImageDraw
 )
 
@@ -102,24 +101,6 @@ class TestImagePrompts(unittest.TestCase):
             for model in image.get("references", []):
                 if "/" in model:
                     self.assertLess(names.index(model), names.index(name), name)
-
-    def test_wink(self):
-        def create_face(list_closed: list[bool]) -> Image.Image:
-            face = Image.new("RGB", (400, 400), "#F0C8A8")
-            draw = ImageDraw.Draw(face)
-            # The head leans, so the middle of the eyes is not the one of the image
-            for x, is_closed in zip((180, 260), list_closed):
-                if is_closed:
-                    draw.line((x - 18, 150, x + 18, 150), fill="black", width=4)
-                else:
-                    draw.ellipse((x - 18, 138, x + 18, 162), fill="green")
-            return face
-
-        opened = create_face([False, False])
-        wink = kit.close_one_eye(opened, create_face([True, True]))
-        difference = ImageChops.difference(wink, create_face([False, True])).convert("L")
-        self.assertLess(difference.getextrema()[1], 12)
-        self.assertRaises(SystemExit, kit.close_one_eye, opened, opened)
 
     def test_backgrounds_have_a_prompt(self):
         images = kit.load_images_dict()
@@ -318,13 +299,13 @@ class TestImagePrompts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_folder:
             output = Path(temporary_folder)
             with mock.patch.object(kit, "OUTPUT_FOLDER", output):
-                create_variant(folder=output, name="references/olympe", kind="reference")
-                happy = images["characters/olympe/happy.png"]
+                create_variant(folder=output, name="references/icarus", kind="reference")
+                happy = images["characters/icarus/happy.png"]
                 self.assertIn("references", kit.get_reference_paths(happy)[0].parts)
-                create_variant(folder=output, name="retouches/olympe", kind="retouch")
+                create_variant(folder=output, name="retouches/icarus", kind="retouch")
                 self.assertIn("retouches", kit.get_reference_paths(happy)[0].parts)
                 self.assertIn(
-                    "references", kit.get_reference_paths(images["retouches/olympe"])[0].parts)
+                    "references", kit.get_reference_paths(images["retouches/icarus"])[0].parts)
 
     def test_sheet(self):
         with tempfile.TemporaryDirectory() as temporary_folder:

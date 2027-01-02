@@ -121,9 +121,6 @@ HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
 # Size of the images compared to align an expression with its reference
 ALIGNMENT_SIZE = 96
-# Part of the image containing the eyes, and change of colour ignored around them
-EYES_BAND = (0.27, 0.47)
-EYES_THRESHOLD = 16
 # Part of the image containing the head, starting from the top
 ALIGNMENT_HEAD = 0.6
 ALIGNMENT_ZOOMS = (0.8, 1.35)
@@ -180,8 +177,7 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
             "prompt": prompt,
             "neutral_prompt": neutral_prompt,
             "has_pose": False,
-            "strength": details.get("strength", 1),
-            "closes_one_eye": details.get("closes_one_eye", False)
+            "strength": details.get("strength", 1)
         }
     # The two prompts only differ by the face, to not reduce the pose and the gesture
     prompt, neutral_prompt = (
@@ -277,9 +273,12 @@ def load_images_dict() -> dict[str, dict]:
         if "frame_color" in character:
             images[f"characters/frame_{character_id}.jpg"] = {
                 "kind": "frame",
-                "prompt": prompts["frame"].format(background=character["frame_background"]),
+                # The background is described, or is one of the places of the game
+                "prompt": prompts["frame_scene"] if "frame_scene" in character
+                else prompts["frame"].format(background=character["frame_background"]),
                 # Everybody is smiling in the credits
-                "references": [f"characters/{character_id}/happy.png"],
+                "references": [f"characters/{character_id}/happy.png"] + (
+                    [character["frame_scene"]] if "frame_scene" in character else []),
                 "color": character["frame_color"]
             }
 
@@ -296,8 +295,14 @@ def load_images_dict() -> dict[str, dict]:
             # All the characters must be ready before the generation
             images[name]["references"] = image["references"]
 
-    # The composed images need the others
-    return dict(sorted(images.items(), key=lambda item: item[1]["kind"] == "compose"))
+    # The composed images need the others, and some portraits need a place
+    def get_order(item: tuple[str, dict]) -> int:
+        _, image = item
+        if image["kind"] == "compose":
+            return 2
+        return int(image["kind"] == "frame" and len(image["references"]) > 1)
+
+    return dict(sorted(images.items(), key=get_order))
 
 
 def select_images(patterns: list[str], use_optional: bool = False) -> dict[str, dict]:
@@ -740,42 +745,6 @@ def align_image(
     bottom = int(center_y + y * image.height + (image.height - center_y) * zoom) - 2
     return extend_bottom(result, bottom)
 
-def close_one_eye(reference: Image.Image, image: Image.Image) -> Image.Image:
-    """
-    Make a wink, which the model does not understand, from the same face with open and closed eyes.
-
-    Parameters
-    ----------
-    reference : Image.Image
-        Face with its eyes open.
-    image : Image.Image
-        Same face with its eyes closed, at the same place.
-
-    Returns
-    -------
-    Image.Image
-        First image, with the eye on the right side of the second one.
-    """
-    reference = reference.convert("RGB").resize(image.size, Image.Resampling.LANCZOS)
-    width, height = image.size
-    size = ALIGNMENT_SIZE
-    top, bottom = (round(ratio * size) for ratio in EYES_BAND)
-    difference = ImageChops.difference(reference, image.convert("RGB")).convert("L").resize(
-        (size, size), Image.Resampling.BOX)
-    # The two eyes are what changes the most, so the middle of the changes is between them
-    weights = [
-        sum(max(0, difference.getpixel((x, y)) - EYES_THRESHOLD) for y in range(top, bottom))
-        for x in range(size)]
-    if sum(weights) == 0:
-        raise SystemExit("The eyes are not closed in the generated image.")
-    middle = sum((x + 0.5) * weight for x, weight in enumerate(weights)) / sum(weights) / size
-    mask = Image.new("L", image.size, 0)
-    ImageDraw.Draw(mask).rectangle(
-        (round(middle * width), round(EYES_BAND[0] * height), width, round(EYES_BAND[1] * height)),
-        fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(0.012 * width))
-    return Image.composite(image.convert("RGB"), reference, mask)
-
 ##################
 ### Generation ###
 ##################
@@ -870,8 +839,6 @@ def generate_images(
                     with Image.open(get_reference_paths(image)[0]) as reference:
                         result = align_image(
                             reference, result, has_pose=image.get("has_pose", False))
-                        if image.get("closes_one_eye", False):
-                            result = close_one_eye(reference, result)
                 result.save(path)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "

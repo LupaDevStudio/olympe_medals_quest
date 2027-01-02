@@ -68,12 +68,12 @@ La planche des variantes est enregistrée dans `output/sheet.png`, puis `sheet_2
 
 Si vous changez de référence après coup, relancez les expressions du personnage avec `--redo`.
 
-Certains personnages ont une correction (`retouch` dans `prompts.json`), par exemple Olympe pour ses joues et ses sourcils. Générez-la et choisissez une variante de la même façon : elle remplace ensuite la référence pour toutes les autres images.
+Certains personnages ont une correction (`retouch` dans `prompts.json`), par exemple Icare pour le rouge de son nez. Générez-la et choisissez une variante de la même façon : elle remplace ensuite la référence pour toutes les autres images.
 
 ```bash
 python design/image_generation/generate_images.py generate "retouches/*"
 python design/image_generation/generate_images.py sheet "retouches/*"
-python design/image_generation/generate_images.py choose retouches/olympe 2
+python design/image_generation/generate_images.py choose retouches/icarus 2
 ```
 
 ### 2. Les expressions, les cadres et les scènes à plusieurs
@@ -164,7 +164,7 @@ Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/ge
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.
 - **Refaire une image** : ajoutez `--redo` à la commande `generate`, qui supprime d'abord les anciennes variantes, ou demandez plus de variantes avec `--variants 8`. Sans `--redo`, les variantes existantes sont conservées. Avec `--keep-chosen` en plus, les images dont vous avez choisi une variante ne sont pas touchées.
 - **Expressions** : dans `characters`, chaque expression a un visage (`face`) et parfois une position de la tête (`pose`) ou un geste (`gesture`). Mettez les yeux fermés dans `pose` (« Her eyes are gently closed ») : l'intensité ne dose alors que le sourire. Pour un clin d'œil, gardez `strength` à 1. Décrivez le visage en quelques mots : plus il y a de détails, plus le modèle grimace. Pour comparer plusieurs descriptions, remplacez-la par une liste : la variante 1 utilise la première, la 2 la deuxième, etc. Le réglage `strength`, à ajouter à une expression ou en option de la commande (`--strength 0.5`), dose l'intensité entre 0 (visage neutre) et 1. Il ne change ni la pose ni le geste. Avec plusieurs valeurs (`--strength 0.4 0.6 0.8 1`), la planche les compare : une variante par valeur, dans l'ordre. Le jeu utilise l'expression la plus proche quand une image manque.
-- **Partir d'une autre expression** : `based_on` donne les expressions à modifier, et `edit` décrit seulement ce qui change. `embarrassed_clay` part ainsi d'`embarrassed`, avec l'argile de `happy_clay`. Avec `closes_one_eye`, le script ferme les deux yeux puis n'en garde qu'un : le modèle ne sait pas faire un clin d'œil seul.
+- **Partir d'une autre expression** : `based_on` donne les expressions à modifier, et `edit` décrit seulement ce qui change. `embarrassed_clay` part ainsi d'`embarrassed`, avec l'argile de `happy_clay`.
 - **Portraits du générique** : ils partent de l'expression `happy` choisie, pour que tout le monde sourie. Choisissez-la avant de les générer.
 - **Corriger une référence** : `changes` ajoute une consigne au prompt de la référence, par exemple pour l'âge.
 - **Cadrage des expressions** : le modèle recule souvent un peu quand les bras sont visibles. Le script compare chaque expression à sa référence, puis remet la tête à la même place et à la même taille.

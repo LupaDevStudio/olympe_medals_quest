@@ -10,8 +10,9 @@
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
-        "gym": "Interior view from the entrance, eye level, one-point perspective, the same building proportions, large free floor in the foreground.",
-        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track."
+        "gym": "Interior view from the middle of the room, eye level, one-point perspective. No door and no entrance are visible. The room is well filled with equipment on both sides and at the back, only a path in the centre is free.",
+        "stadium": "A gigantic modern stadium with blue seats, a green field and a running track.",
+        "anime": "Hand-painted 2D anime illustration for a visual novel, fine dark outlines, flat colours with soft painted shading, simplified shapes. Not a photograph, not a 3D render."
     },
     "character_prompts": {
         "reference": "Redraw this same character in high definition. Keep exactly the same face, the same eyes, the same facial proportions, {hairstyle}the same colours and the same painted anime illustration style: fine dark outlines, soft painted shading, glossy hair with highlights, warm rim light. Turn the head and the body to a strictly front view: the head is straight, the face looks directly at the viewer, both shoulders are level and entirely visible, the clothes continue down to the bottom of the image. Same head size and position. The skin has one even colour, without any redness on the nose or on the cheeks. Neutral expression, relaxed eyebrows, closed mouth. The character is {description}.",
@@ -22,7 +23,8 @@
         "frame": "Replace the plain background with a real place, whose elements are clearly recognizable although slightly blurred: {background}. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background.",
         "neutral_face": "a calm neutral expression, closed mouth",
         "edit": "This character has {eyes}{features}. {edit} Everything else stays identical: the same person, the same expression, the same head position, the same head size, the same hairstyle, the same clothes, the same gesture, the same framing, the same drawing style and the same plain light grey background.",
-        "no_edit": "Do not change anything."
+        "no_edit": "Do not change anything.",
+        "frame_scene": "Put the person of the first image in the room of the second image, which is slightly blurred behind her. Keep the same walls, curtains, desk and colours of the room. The person is in the foreground with exactly the same face, expression, hairstyle, accessories, clothes, pose, framing and drawing style as in the first image. Match the light of the room."
     },
     "characters": {
         "olympe": {
@@ -38,9 +40,7 @@
             },
             "eyes": "blue eyes",
             "features": "thin black rectangular glasses",
-            "retouch": "Remove the blush and the redness of the tip of her nose: her cheeks and her nose have the same even pale skin colour as her forehead. Relax her face: softly arched eyebrows, well apart from each other, without any frown. She looks about twenty-five.",
             "frame_color": "#00356B",
-            "frame_background": "a slate blue wood-panelled presidential office, with a big desk and bookshelves, without any flag",
             "expressions": {
                 "happy": {
                     "face": "a small kind smile, lips just parted",
@@ -53,9 +53,10 @@
                     "strength": 0.8
                 },
                 "proud": {
-                    "face": "a small confident smile, relaxed eyebrows",
+                    "face": "a confident closed-mouth smile, relaxed eyebrows",
                     "pose": "The chin is slightly raised.",
-                    "strength": 0.6
+                    "gesture": "One hand adjusts her glasses: two fingers hold the temple of her glasses at the side of her face. The other arm stays down, out of the image.",
+                    "strength": 0.7
                 },
                 "thinking": {
                     "face": "a calm look, eyes looking up to the side, a hint of a smile",
@@ -65,31 +66,34 @@
                 },
                 "surprised": [
                     {
-                        "face": "clear surprise, both eyebrows raised high above her glasses, wide open eyes, mouth slightly open in a small round shape",
-                        "strength": 0.9
+                        "face": "great surprise, both eyebrows raised very high, far above her glasses, eyes wide open with small pupils, mouth open in a round shape",
+                        "strength": 1
                     },
                     {
-                        "face": "astonishment, both eyebrows raised high, wide open eyes",
-                        "pose": "The head is slightly pulled back.",
-                        "gesture": "One open hand is in front of her mouth. Her other arm stays down, out of the image.",
+                        "face": "shock, both eyebrows raised very high, eyes wide open, mouth wide open",
                         "strength": 0.9
                     }
                 ],
-                "angry": {
-                    "face": "a serious stern look, closed mouth",
-                    "gesture": "Her arms are crossed.",
-                    "strength": 0.6
-                },
-                "sad": [
+                "angry": [
                     {
-                        "face": "a sad disappointed look, inner eyebrows raised, eyes looking down, the corners of the mouth turned down",
-                        "pose": "The head is lowered and leans to the side, her glasses and her hair lean with it.",
-                        "strength": 0.9
+                        "face": "strong anger, eyebrows lowered and drawn together, glaring eyes, tight lips, the corners of the mouth turned down",
+                        "gesture": "Her arms are crossed.",
+                        "strength": 0.95
                     },
                     {
-                        "face": "a hurt look, inner eyebrows raised, shiny eyes, lips pressed together",
-                        "pose": "The head is slightly lowered.",
-                        "gesture": "One hand is flat on her chest. Her other arm stays down, out of the image.",
+                        "face": "strong anger, eyebrows lowered and drawn together, glaring eyes, open mouth as if she was scolding somebody",
+                        "strength": 0.85
+                    }
+                ],
+                "sad": [
+                    {
+                        "face": "deep sadness, inner eyebrows raised, drooping upper eyelids, shiny sad eyes, the corners of the closed mouth clearly turned down",
+                        "gesture": "The head stays straight, no hand is visible.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "she is about to cry, inner eyebrows raised, eyes full of tears, trembling lips pressed together",
+                        "gesture": "The head stays straight, no hand is visible.",
                         "strength": 0.9
                     }
                 ],
@@ -105,7 +109,8 @@
                         "strength": 0.8
                     }
                 ]
-            }
+            },
+            "frame_scene": "backgrounds/office.jpg"
         },
         "phil": {
             "description": "a man in his mid-thirties with short messy brown hair, brown eyes, a light two-day stubble, a beige trench coat with a raised collar over a pale grey t-shirt",
@@ -136,15 +141,12 @@
                 },
                 "embarrassed": [
                     {
-                        "face": "an embarrassed look, a crooked awkward smile, inner eyebrows clearly raised, eyes turned away to the side, a light blush on the cheeks",
-                        "pose": "The head is slightly lowered and turned to the side.",
-                        "strength": 0.8
+                        "face": "great embarrassment, open eyes looking at the viewer, inner eyebrows raised high, a forced crooked smile showing clenched teeth, blushing cheeks",
+                        "strength": 0.95
                     },
                     {
-                        "face": "an embarrassed look, lips pressed together, inner eyebrows clearly raised, eyes looking down to the side, a light blush on the cheeks",
-                        "pose": "The head is slightly lowered.",
-                        "gesture": "One hand rubs the back of his neck. The other arm stays down, out of the image.",
-                        "strength": 0.8
+                        "face": "great embarrassment, open eyes looking to the side, inner eyebrows raised high, lips pressed together, blushing cheeks, one drop of sweat on the temple",
+                        "strength": 1
                     }
                 ],
                 "disinterested": {
@@ -153,14 +155,17 @@
                 },
                 "sad": [
                     {
-                        "face": "a deeply sad look, inner eyebrows clearly raised, drooping eyelids, eyes looking down, the corners of the mouth turned down",
-                        "pose": "The head is lowered.",
+                        "face": "he is about to cry, open eyes full of tears, inner eyebrows raised, closed mouth with the corners turned down",
+                        "strength": 0.9
+                    },
+                    {
+                        "face": "a melancholic look, open eyes lost in the distance, inner eyebrows raised, small closed mouth",
+                        "pose": "The head is slightly turned to the side.",
                         "strength": 1
                     },
                     {
-                        "face": "a heartbroken look, inner eyebrows clearly raised, shiny wet eyes looking at the viewer, the corners of the mouth turned down",
-                        "pose": "The head is slightly tilted to the side and lowered.",
-                        "strength": 0.9
+                        "face": "a discouraged look, open eyes looking at the ground, inner eyebrows raised, lips parted as if he was sighing",
+                        "strength": 1
                     }
                 ],
                 "angry": {
@@ -333,13 +338,13 @@
                 },
                 "angry": [
                     {
-                        "face": "cold restrained anger, slightly lowered eyebrows, tight closed lips",
-                        "strength": 0.5
+                        "face": "anger, lowered eyebrows drawn together, narrowed eyes, tight closed lips",
+                        "strength": 0.62
                     },
                     {
-                        "face": "a cold reproachful look, slightly narrowed eyes, closed mouth",
+                        "face": "cold anger, lowered eyebrows drawn together, glaring eyes, one corner of the mouth turned down",
                         "pose": "The chin is slightly raised.",
-                        "strength": 0.55
+                        "strength": 0.68
                     }
                 ],
                 "surprised": [
@@ -406,13 +411,19 @@
                         "strength": 0.6
                     }
                 ],
-                "happy_wink": {
-                    "based_on": [
-                        "happy"
-                    ],
-                    "closes_one_eye": true,
-                    "edit": "Close her two eyes gently: the eyelids are down and cover the eyes entirely, each eye is only a curved line of eyelashes. Her eyebrows do not move."
-                },
+                "happy_wink": [
+                    {
+                        "face": "a wink with a playful closed-mouth smile",
+                        "pose": "She winks: one of her eyes is completely closed, with only its eyelashes visible as a curved line, and her other green eye is open. The head is slightly tilted to the side.",
+                        "gesture": "One hand makes a V sign near her cheek. The other arm stays down, out of the image.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a wink with a playful open smile",
+                        "pose": "She winks: one of her eyes is completely closed, with only its eyelashes visible as a curved line, and her other green eye is open. The head is slightly tilted to the side.",
+                        "strength": 1
+                    }
+                ],
                 "surprised": {
                     "face": "surprise, both eyebrows raised high, eyes wider, small open mouth",
                     "strength": 0.9
@@ -722,9 +733,16 @@
             "frame_color": "#F28C28",
             "frame_background": "an untidy office, with piles of papers, falling sheets and cardboard boxes",
             "expressions": {
-                "happy": {
-                    "face": "a big enthusiastic smile"
-                },
+                "happy": [
+                    {
+                        "face": "a warm enthusiastic closed-mouth smile, raised cheeks, bright eyes",
+                        "strength": 0.8
+                    },
+                    {
+                        "face": "a cheerful smile with the lips just parted, without showing the teeth, bright eyes",
+                        "strength": 0.7
+                    }
+                ],
                 "proud": {
                     "face": "a confident smile",
                     "pose": "His eyes are gently closed. The chin is slightly raised."
@@ -735,8 +753,8 @@
                     "gesture": "One hand scratches the back of his head. The other arm stays down, out of the image."
                 },
                 "sad": {
-                    "face": "a dejected look, eyes open and closed mouth",
-                    "pose": "The head is slightly lowered."
+                    "face": "a dejected look, big eyes wide open, inner eyebrows raised, closed mouth with the corners turned down",
+                    "strength": 0.85
                 }
             }
         },
@@ -803,7 +821,7 @@
                 "ariane",
                 "phil"
             ],
-            "prompt": "The woman of image 1 and the man of image 2 hug each other tenderly, standing, eyes closed, smiling. She wears a white dress and he wears a brown suit. Both are adults and fully dressed. Keep their faces and their hair. Dark background with soft golden bokeh lights and a few falling petals, the couple in the centre."
+            "prompt": "The woman of image 1 and the man of image 2 are in love and hug each other tenderly, standing, seen from the waist up, both faces visible, eyes closed, smiling. Keep exactly their faces, their hair, their clothes and the drawing style of the two images: she wears her camel coat over a black shirt, he wears his beige trench coat over a pale grey t-shirt. A terrace at night, dark blue starry sky with soft golden bokeh lights, the couple in the centre."
         },
         "backgrounds/olympe_ending.png": {
             "kind": "ending",
@@ -839,27 +857,40 @@
         },
         "backgrounds/medals.jpg": {
             "kind": "background",
-            "prompt": "A quiet corner of a presidential office turned into a trophy room. {palace} A tall glass cabinet with empty velvet shelves on the left, a round blue rug, warm lamp light, large calm empty wall in the centre."
+            "prompt": "The immense pavilion of medals of a presidential palace, as monumental as the nave of a great museum. {palace} A very high vaulted ceiling with a glass dome, several storeys of balconies, two endless rows of tall glass cabinets with empty velvet shelves, which get smaller and smaller up to the far end of the hall, a long blue carpet in the centre, shafts of light falling from the dome. Wide-angle view, a feeling of grandeur."
         },
         "backgrounds/olympe_phone.jpg": {
-            "kind": "background",
-            "prompt": "Close-up of an old black rotary telephone ringing on a carved slate blue desk. {palace} The background is blurred. Dramatic low angle, cool light."
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/office.jpg"
+            ],
+            "prompt": "Close-up in the same office: an old black rotary telephone is ringing on the same desk as in the image, in the foreground. Behind it, the same walls, the same curtains, the same window and the same armchair, blurred. Keep the same colours and the same materials. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/olympe_tv.jpg": {
-            "kind": "background",
-            "prompt": "First-person view of a woman's hand in a navy suit sleeve pointing a black remote control at a large wall television. The screen shows a blurred stadium. {palace} The room is dim, lit by the screen."
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/office.jpg",
+                "olympe"
+            ],
+            "prompt": "First-person view in the same office as in the first image: in the foreground, the hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. The hand is drawn in the same style as the woman of the second image. Her face is not visible. The same walls and curtains as in the first image, in a dim light. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
             "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light."
         },
         "backgrounds/president_speech.jpg": {
-            "kind": "background",
-            "prompt": "A huge modern auditorium seen from the back rows. On the stage, a single small silhouette of a man in a dark suit stands behind a lectern in front of a bright white screen. The dark silhouettes of the audience fill the lower half. Solemn ceremony, spotlights."
+            "kind": "background_edit",
+            "references": [
+                "atlas"
+            ],
+            "prompt": "A huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, dark simplified silhouettes drawn in the same style as the man. Spotlights. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/president_speech_sheet.jpg": {
-            "kind": "background",
-            "prompt": "First-person view of a hand in a dark suit sleeve holding a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. In the background, a large blurred audience under spotlights."
+            "kind": "background_edit",
+            "references": [
+                "atlas"
+            ],
+            "prompt": "First-person view from a stage: in the foreground, the hand of the man of the image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. The hand is drawn in the same style as the man. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights, drawn in the same style. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/stadium.jpg": {
             "kind": "background",
@@ -883,35 +914,41 @@
         },
         "backgrounds/sport_complex_3.jpg": {
             "kind": "background",
-            "prompt": "A tidy medium-sized gymnasium. {gym} White walls, large windows, red rubber floor, climbing ropes, wall bars, weight racks, orderly equipment, bright daylight."
+            "prompt": "A tidy medium-sized gymnasium, full of equipment. {gym} White walls, large windows, red rubber floor, climbing ropes, wall bars, weight racks, treadmills, exercise bikes, a vaulting horse, piles of mats, balls in a big net, benches with sports bags, bright daylight."
         },
         "backgrounds/sport_complex_4.jpg": {
             "kind": "background",
-            "prompt": "A large new gymnasium. {gym} Purple and green accents, rows of modern machines, a boxing ring, a climbing wall, white linear lights on the ceiling."
+            "prompt": "A large new gymnasium, full of equipment. {gym} Purple and green accents, long rows of modern machines, a boxing ring, a high climbing wall, punching bags, racks of colourful dumbbells, large mirrors, white linear lights on the ceiling."
         },
         "backgrounds/sport_complex_5.jpg": {
             "kind": "background",
-            "prompt": "A spectacular state-of-the-art sports centre. {gym} Glass roof, polished light wood, an indoor running track, a balcony, blue and gold accents, trees behind the glass walls, golden sunlight."
+            "prompt": "A spectacular state-of-the-art sports centre, full of equipment. {gym} Glass roof, polished light wood, blue and gold accents, dozens of high-tech machines with glowing screens, a climbing tower, a boxing ring, gymnastics bars, a balcony full of treadmills, an indoor running track along the walls, green plants, trees behind the glass walls, golden sunlight."
         },
         "backgrounds/boat.jpg": {
             "kind": "background",
-            "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls."
+            "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls. {anime}"
         },
         "backgrounds/ferry.jpg": {
             "kind": "background",
-            "prompt": "The open upper deck of an old second-hand ferry moored in the small harbour of a green island, on a sunny morning. Long rows of faded blue plastic seats, freshly repainted white railings, a big funnel, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, a few colourful small houses and green hills. The centre of the image is open and uncluttered. Nobody on the deck, no animal, a cheerful mood."
+            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood. {anime}"
         },
         "backgrounds/fight_harbour.jpg": {
-            "kind": "background",
-            "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches and spotlights dominates the car park, the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/boat.jpg"
+            ],
+            "prompt": "The same wooden fishing boat, with the same bow and the same deck in the foreground, now arrives in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches dominates the car park, the city and the sea. Big luxurious white ships on both sides make the small boat look ridiculous. No flags. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/fight_reception.jpg": {
             "kind": "background",
-            "prompt": "The grand reception hall of the building where the teams of all the nations are welcomed, next to a gigantic modern stadium. A bright, spacious and elegant lobby with a very high ceiling, white arches, a polished light floor with soft reflections, and a long curved white reception desk with golden edges on one side. Behind a huge glass wall, the white arches of the stadium in the morning sun. Rows of colourful flags without any symbol hang from the ceiling, a few sports bags and suitcases next to blue benches, tall green plants. The centre of the image is open and uncluttered. Nobody in the hall, a welcoming and exciting mood just before a great competition."
+            "prompt": "The grand reception hall of the building where the teams of all the nations are welcomed, next to a gigantic modern stadium. A bright, spacious and elegant lobby with a very high ceiling, white arches, a polished light floor with soft reflections, and a long curved white reception desk with golden edges on one side. Behind a huge glass wall, the white arches of the stadium in the morning sun. Large golden lamps hang from the ceiling, a few sports bags and suitcases next to blue benches, tall green plants. The centre of the image is open and uncluttered. No flags, no banners. Nobody in the hall, a welcoming and exciting mood just before a great competition."
         },
         "backgrounds/fight_desk.jpg": {
-            "kind": "background",
-            "prompt": "A registration desk in the entrance hall of a stadium, seen from the front of the queue. An old-fashioned wooden counter with a glass window, a big rubber stamp, a tall pile of forms and a steaming coffee mug. On the wall behind it, a large old map of the world with a round brown coffee stain in the middle of the ocean. A tall green potted plant on the right, red queue ropes, rows of colourful pennants on the ceiling, dull neon light."
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/fight_reception.jpg"
+            ],
+            "prompt": "A registration counter in the same hall as in the image, seen from the front by a person waiting in the queue: a white counter with golden edges and a glass window, in the same style as the reception desk, with a big rubber stamp, a tall pile of forms and a steaming coffee mug. A very tall green potted plant on the right, red queue ropes. The same white arches, the same floor and the same light as in the image. No map, no flags, nobody. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/fight_podium.jpg": {
             "kind": "background",
@@ -1003,8 +1040,11 @@
             ]
         },
         "backgrounds/stygia_letter.jpg": {
-            "kind": "background",
-            "prompt": "First-person view of an official letter held in the upper half of the image, thick cream paper with illegible handwritten lines, a golden wax seal and a small crest at the top. Below, the blurred wooden desk of a presidential office with a tea cup and scattered schedules, soft daylight."
+            "kind": "background_edit",
+            "references": [
+                "backgrounds/office.jpg"
+            ],
+            "prompt": "Close-up in the same office: an official letter fills the upper half of the image, seen from the front, thick cream paper with illegible handwritten lines, a small crest at the top and a golden wax seal. Nobody holds it. Behind and below it, the same desk as in the image, blurred, with a tea cup and scattered sheets of paper. Keep the same colours. {anime} Vertical composition: all the important details are in the upper half of the image. No text."
         },
         "backgrounds/canteen_birthday.jpg": {
             "kind": "background_edit",
