@@ -130,12 +130,16 @@ class Musics(Collection):
     def describe(self, name: str) -> dict:
         music = self.musics[name]
         return {
-            "prompts": [music["prompt"]], "needs": [],
+            "prompts": [style["prompt"] for style in music.get("alternatives", [music])],
+            "needs": [],
             "use": f"{music['use']} ({music['duration']} s)"}
 
     def get_variants(self, name: str) -> dict[int, Path]:
         paths = (generate_musics.OUTPUT_FOLDER / name).glob("*.flac")
         return dict(sorted((int(path.stem), path) for path in paths if path.stem.isdigit()))
+
+    def get_label(self, path: Path) -> str:
+        return generate_musics.get_labels(path.parent.name).get(path.stem, "")
 
     def get_choices(self) -> dict[str, int]:
         return generate_musics.get_choices()

@@ -100,6 +100,8 @@ python scripts/generate_assets.py
 | `atlas_speech` | Discours d'Atlas, dans l'introduction | L'ancienne musique de la cérémonie |
 | `game_title`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
 
+Avec `alternatives` dans `musics.json`, chaque variante d'une musique utilise le style suivant de la liste : 8 pour `intrigue`, 4 pour `atlas_speech` et `catch_it`.
+
 Une musique installée remplace l'ancienne, qui est déplacée dans `output/backup`, et met à jour le générique (`licenses/credits.json`).
 
 Les scènes sont déjà reliées : il suffit que le fichier existe dans `resources/musics`.

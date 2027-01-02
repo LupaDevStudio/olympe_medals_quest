@@ -124,6 +124,23 @@ def get_choices() -> dict[str, int]:
     return load_json(path) if path.exists() else {}
 
 
+def get_labels(name: str) -> dict[str, str]:
+    """
+    Get the style of the variants of a music, when it has several ones.
+    """
+    path = OUTPUT_FOLDER / "labels.json"
+    return load_json(path).get(name, {}) if path.exists() else {}
+
+
+def save_label(name: str, number: int, label: str) -> None:
+    """
+    Save the style of a variant, which stays the right one if the prompts change.
+    """
+    path = OUTPUT_FOLDER / "labels.json"
+    labels = load_json(path) if path.exists() else {}
+    save_json(path, {**labels, name: {**labels.get(name, {}), str(number): label}})
+
+
 def choose_variant(name: str, number: int | None) -> None:
     """
     Save the variant of a music to put in the game, or cancel the choice without any number.
@@ -163,8 +180,13 @@ def generate_musics(
             if path.exists():
                 continue
             print(f"{name} {number}/{number_variants}...", flush=True)
-            content = comfy.run(prepare_workflow(music=music, seed=get_seed(name, number)))
+            # Each variant has the next style of the list
+            styles = music.get("alternatives", [{}])
+            style = styles[(number - 1) % len(styles)]
+            content = comfy.run(prepare_workflow(
+                music={**music, **style}, seed=get_seed(name, number)))
             save_bytes(path, content)
+            save_label(name=name, number=number, label=style.get("label", ""))
     print(f"Listen to the musics in {OUTPUT_FOLDER}")
 
 

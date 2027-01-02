@@ -244,7 +244,7 @@ function createCurrentMusic(name) {
 function createMusic(name, variant, choice) {
   const player = getPlayer('audio', getUrl(name, variant)), isChosen = variant.number === choice;
   player.ariaLabel = `${getLabel(name)}, variante ${variant.number}`;
-  return [create('span', { textContent: `Variante ${variant.number}` }),
+  return [create('span', { textContent: `Variante ${variant.number}${variant.model ? ` · ${variant.model}` : ''}` }),
     create('button', { textContent: 'Écouter la boucle', onclick: () => playLoop(player) }),
     create('button', { textContent: isChosen ? 'Annuler ce choix' : 'Choisir', onclick: () => choose(name, variant.number) }), player];
 }

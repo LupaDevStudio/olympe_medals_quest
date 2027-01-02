@@ -244,6 +244,26 @@ class TestApp(unittest.TestCase):
             self.assertAlmostEqual(
                 20 * np.log10(spectrum[3 * 5657] / spectrum[1500]), expected, delta=0.3)
 
+    def test_styles_of_the_musics(self):
+        sounds, prompts = media.generate_musics, []
+        collection = self.studio.collections["musics"]
+        styles = sounds.select_musics(["intrigue"])["intrigue"]["alternatives"]
+        self.assertEqual(len(collection.describe("intrigue")["prompts"]), 8)
+
+        def run(workflow: dict) -> bytes:
+            prompts.append(workflow["2"]["inputs"]["caption"])
+            return b"music"
+
+        # A variant made before the styles does not have any
+        kit.save_bytes(sounds.get_variant_path(name="intrigue", number=3), b"music")
+        with mock.patch.object(collection, "comfy", mock.Mock(run=run)):
+            collection.generate("intrigue", 8, "")
+        # Each style is used once, whatever the first number
+        self.assertEqual(sorted(prompts), sorted(style["prompt"] for style in styles))
+        labels = [collection.get_label(path) for path in collection.get_variants("intrigue").values()]
+        self.assertEqual(labels[0], "")
+        self.assertEqual(sorted(labels[1:]), sorted(style["label"] for style in styles))
+
     def test_hiss(self):
         sys.path.append(str(kit.FOLDER.parent / "sounds"))
         import audio_tools  # pylint: disable=import-outside-toplevel
