@@ -63,6 +63,16 @@ def get_group(name: str, characters: list[str]) -> str:
     return parts[0] if parts[0] in ("backgrounds", "flags", "title") else "others"
 
 
+def get_time(path: Path) -> float:
+    """
+    Get the date of a file, or 0 if it has just been removed.
+    """
+    try:
+        return path.stat().st_mtime
+    except FileNotFoundError:
+        return 0
+
+
 def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
     """
     Get the variants of an image, and whether they were made before the current reference.
@@ -73,15 +83,14 @@ def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
             path = kit.get_chosen_variant(
                 kit.get_character_name(reference, use_retouch=image["kind"] != "retouch"))
             if path is not None:
-                reference_time = max(reference_time, path.stat().st_mtime)
+                reference_time = max(reference_time, get_time(path))
     variants = []
     for path in kit.get_variants(name):
-        time = path.stat().st_mtime
-        cutout = kit.get_cutout_path(path)
+        time = get_time(path)
         variants.append({
             "number": int(path.stem),
             # The address changes with the file, so that the browser does not show an old one
-            "version": int(max(time, cutout.stat().st_mtime if cutout.exists() else 0) * 1000),
+            "version": int(max(time, get_time(kit.get_cutout_path(path))) * 1000),
             "is_old": time < reference_time})
     return {"name": name, "variants": variants, "choice": choices.get(name)}
 
@@ -131,10 +140,6 @@ class Studio():
     def get_notes(self) -> dict[str, str]:
         return kit.load_json(self.notes_path) if self.notes_path.exists() else {}
 
-    def save(self, path: Path, content: dict) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(content, indent=4, ensure_ascii=False), encoding="utf-8")
-
     def choose(self, name: str, number: int | None) -> None:
         """
         Choose a variant, or cancel the choice without any number.
@@ -146,13 +151,13 @@ class Studio():
                 return
             choices = kit.get_choices()
             if choices.pop(name, None) is not None:
-                self.save(kit.OUTPUT_FOLDER / "choices.json", choices)
+                kit.save_json(kit.OUTPUT_FOLDER / "choices.json", choices)
 
     def write_note(self, name: str, text: str) -> None:
         self.check_name(name)
         with self.lock:
             notes = {**self.get_notes(), name: str(text).strip()}
-            self.save(self.notes_path, {key: note for key, note in notes.items() if note})
+            kit.save_json(self.notes_path, {key: note for key, note in notes.items() if note})
 
     def check_name(self, name: str) -> None:
         if name not in self.images:

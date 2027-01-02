@@ -113,6 +113,23 @@ class TestApp(unittest.TestCase):
         self.assertEqual(self.get_numbers(), [1, 2, 3])
         self.assertEqual(self.studio.jobs, [])
 
+    def test_state_during_the_choices(self):
+        # The page asks for the state at any time, even while the choices are being saved
+        is_finished = threading.Event()
+
+        def choose() -> None:
+            for index in range(300):
+                self.studio.choose(NAME, index % 3 + 1)
+            is_finished.set()
+
+        thread = threading.Thread(target=choose)
+        thread.start()
+        while not is_finished.is_set():
+            self.assertLessEqual(len(kit.get_choices()), 1)
+            self.studio.get_state()
+        thread.join()
+        self.assertEqual(list(self.output.glob("*.tmp")), [])
+
     def test_groups(self):
         groups = {
             name: image["group"] for name, image in self.studio.get_description()["images"].items()}

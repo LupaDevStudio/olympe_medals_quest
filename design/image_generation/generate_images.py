@@ -138,6 +138,17 @@ def load_json(path: Path) -> dict | list:
         return json.load(file)
 
 
+def save_json(path: Path, content: dict) -> None:
+    """
+    Save a file in one go, so that another program never reads it while it is incomplete.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+    temporary_path.write_text(
+        json.dumps(content, indent=4, ensure_ascii=False), encoding="utf-8")
+    temporary_path.replace(path)
+
+
 def describe_expression(prompts: dict[str, str], character: dict, details: dict) -> dict:
     """
     Create the prompts of an expression.
@@ -340,8 +351,7 @@ def choose_variant(name: str, number: int) -> None:
         raise SystemExit(f"The variant {number} of {name} does not exist.")
     choices = get_choices()
     choices[name] = number
-    with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
-        json.dump(choices, file, indent=4)
+    save_json(OUTPUT_FOLDER / "choices.json", choices)
 
 
 def remove_variants(images: dict[str, dict]) -> None:
@@ -352,8 +362,7 @@ def remove_variants(images: dict[str, dict]) -> None:
     for name in images:
         shutil.rmtree(OUTPUT_FOLDER / "variants" / name, ignore_errors=True)
     if (OUTPUT_FOLDER / "choices.json").exists():
-        with open(OUTPUT_FOLDER / "choices.json", "w", encoding="utf-8") as file:
-            json.dump(choices, file, indent=4)
+        save_json(OUTPUT_FOLDER / "choices.json", choices)
 
 ###############
 ### ComfyUI ###
