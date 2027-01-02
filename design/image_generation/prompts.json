@@ -643,7 +643,8 @@
             }
         },
         "clio": {
-            "description": "an elegant woman of about thirty with auburn shoulder-length wavy hair, side-swept bangs, bright green eyes, a strict and impeccable look, a perfectly ironed white shirt buttoned up to the collar and dark teal braces",
+            "description": "an elegant woman of about thirty with long wavy auburn hair parted in the middle and falling below her shoulders, forehead uncovered, bright green eyes, a strict and impeccable look, a chic fitted dark teal tailored suit jacket with sharp lapels over a perfectly ironed white shirt",
+            "changed_hairstyle": "Change the hairstyle: the hair is much longer, with a perfectly straight parting in the middle and no bangs, and falls in neat symmetrical waves on both sides of the face, down to the chest. Change the clothes: remove the braces, she wears a buttoned tailored suit jacket.",
             "original": {
                 "file": "clio.png",
                 "head": {
@@ -653,7 +654,7 @@
                 }
             },
             "eyes": "bright green eyes",
-            "features": "wavy auburn hair",
+            "features": "long wavy auburn hair with a middle parting",
             "expressions": {
                 "happy": {
                     "face": "a small satisfied closed-mouth smile",
