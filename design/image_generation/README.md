@@ -8,7 +8,7 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Décors | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
+| Quelques décors servant de modèles de style | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
 | Références des personnages, expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
@@ -166,6 +166,7 @@ Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/ge
 - **Prompts** : tout est dans `prompts.json`. La partie `styles` change le style de toutes les images d'un coup, et `characters` décrit les personnages. La commande `list` affiche les prompts complets.
 - **Refaire une image** : ajoutez `--redo` à la commande `generate`, qui supprime d'abord les anciennes variantes, ou demandez plus de variantes avec `--variants 8`. Sans `--redo`, les variantes existantes sont conservées. Avec `--keep-chosen` en plus, les images dont vous avez choisi une variante ne sont pas touchées.
 - **Expressions** : dans `characters`, chaque expression a un visage (`face`) et parfois une position de la tête (`pose`) ou un geste (`gesture`). Mettez les yeux fermés dans `pose` (« Her eyes are gently closed ») : l'intensité ne dose alors que le sourire. Pour un clin d'œil, gardez `strength` à 1. Décrivez le visage en quelques mots : plus il y a de détails, plus le modèle grimace. Pour comparer plusieurs descriptions, remplacez-la par une liste : la variante 1 utilise la première, la 2 la deuxième, etc. Le réglage `strength`, à ajouter à une expression ou en option de la commande (`--strength 0.5`), dose l'intensité entre 0 (visage neutre) et 1. Il ne change ni la pose ni le geste. Avec plusieurs valeurs (`--strength 0.4 0.6 0.8 1`), la planche les compare : une variante par valeur, dans l'ordre. Le jeu utilise l'expression la plus proche quand une image manque.
+- **Style des décors** : Z-Image ne suit pas bien un style décrit par du texte. Les décors et les arènes sont donc créés par FLUX.2 klein à partir de décors déjà choisis, indiqués dans `style_models` : la variante 1 suit le premier, la 2 le deuxième, etc. Choisissez-les d'abord. Seuls les décors avec `"style": "model"` viennent de Z-Image.
 - **Partir d'une autre expression** : `based_on` donne les expressions à modifier, et `edit` décrit seulement ce qui change. `embarrassed_clay` part ainsi d'`embarrassed`, avec l'argile de `happy_clay`.
 - **Portraits du générique** : ils partent de l'expression `happy` choisie, pour que tout le monde sourie. Choisissez-la avant de les générer.
 - **Refaire un visage de zéro** : ne partez pas de la description seule, qui donne un dessin animé. Mettez `"is_new_character": true` avec le portrait d'un autre personnage, pour son style. `original` peut aussi être une liste de portraits : la variante 1 utilise le premier, la 2 le deuxième, etc. C'est le cas d'Olympe, à partir de Daphnée et d'Ariane.

@@ -115,11 +115,11 @@ class TestImagePrompts(unittest.TestCase):
         images = kit.load_images_dict()
         for sport_id, sport in SPORTS.items():
             self.assertEqual(
-                images[f"backgrounds/arena_{sport['arena']}.jpg"]["kind"], "arena", sport_id)
+                images[f"backgrounds/arena_{sport['arena']}.jpg"]["kind"], "arena_edit", sport_id)
         # All the arenas are used
         self.assertEqual(
             {f"backgrounds/arena_{sport['arena']}.jpg" for sport in SPORTS.values()},
-            {name for name, image in images.items() if image["kind"] == "arena"})
+            {name for name, image in images.items() if image["kind"] == "arena_edit"})
 
     def test_modified_background(self):
         images = kit.load_images_dict()
@@ -149,6 +149,19 @@ class TestImagePrompts(unittest.TestCase):
                 for value in node["inputs"].values():
                     if isinstance(value, list):
                         self.assertIn(value[0], workflow)
+
+    def test_places_follow_the_style_of_others(self):
+        images = kit.load_images_dict()
+        models = ["backgrounds/office.jpg", "backgrounds/sport_complex_2.jpg"]
+        for name in ("backgrounds/arena_pool.jpg", "backgrounds/ferry.jpg"):
+            self.assertEqual(
+                [alternative["references"] for alternative in images[name]["alternatives"]],
+                [[model] for model in models])
+            self.assertEqual(images[name]["references"], models)
+        # They do not depend on each other
+        for model in models:
+            self.assertEqual(images[model]["kind"], "background")
+            self.assertNotIn("references", images[model])
 
     def test_style_from_several_portraits(self):
         image = kit.load_images_dict()["references/olympe"]

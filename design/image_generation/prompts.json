@@ -1,10 +1,18 @@
 {
     "styles": {
-        "background": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, rich but slightly desaturated colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "arena": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, vivid colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
+        "background": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "arena": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The crowd in the stands is only a dark and strongly blurred mass, far away, without any visible face. No athlete is visible. No text, no logo, no rings symbol.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "scene": "Semi-realistic digital painting for the background of a modern visual novel: realistic perspective, proportions, materials and lighting, detailed textures, soft cinematic light, rich but slightly desaturated colours, crisp details. Neither a cartoon, nor a hand-drawn animated film, nor a watercolour: no outlines, no flat colours. Vertical composition: all the important details are in the upper half of the image. No text."
+        "scene": "The rendering is realistic and detailed, like a high-end video game: physically plausible light and shadows, real materials and textures, natural and slightly desaturated colours. It does not look like a drawing: no outlines, no flat colours, no visible brush strokes. Vertical composition: all the important details are in the upper half of the image. No text.",
+        "model": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
+    },
+    "style_models": {
+        "references": [
+            "backgrounds/office.jpg",
+            "backgrounds/sport_complex_2.jpg"
+        ],
+        "prompt": "The image is only a model of style. Create a new and completely different place with exactly the same rendering style as the image: the same level of realism and of detail, the same treatment of the light, of the materials and of the colours. Nothing of the place of the image is kept, neither its furniture nor its walls. The new place: {prompt}"
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -855,11 +863,13 @@
         },
         "backgrounds/office.jpg": {
             "kind": "background",
-            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk."
+            "prompt": "The office of the president of a small island republic. {palace} In the centre, a large carved slate blue wooden desk with a leather top, a navy leather armchair behind it, a small potted bay tree, one framed landscape on the wall. Soft morning light comes from the window behind the desk.",
+            "style": "model"
         },
         "backgrounds/corridor_office.jpg": {
             "kind": "background",
-            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor."
+            "prompt": "A long ceremonial corridor in a presidential palace, seen in one-point perspective. {palace} Herringbone parquet floor, two crystal chandeliers, a tall arched window at the far end, light shafts falling on the floor.",
+            "style": "model"
         },
         "backgrounds/medals.jpg": {
             "kind": "background",
@@ -884,7 +894,8 @@
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
-            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light."
+            "prompt": "A dark, slightly overdone office: a massive mahogany desk with an old black telephone off the hook, a green plant, an empty golden picture frame on the brown panelled wall, a messy pile of papers. Warm late evening light.",
+            "style": "model"
         },
         "backgrounds/president_speech.jpg": {
             "kind": "background_edit",
@@ -918,11 +929,13 @@
         },
         "backgrounds/sport_complex_1.jpg": {
             "kind": "background",
-            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak."
+            "prompt": "A very old abandoned wooden hangar used as a gym. {gym} Rotten beams, broken windows, dust in the light rays, cracked concrete floor, a rusty weight bench, one deflated ball, an old bicycle, a bucket under a leak.",
+            "style": "model"
         },
         "backgrounds/sport_complex_2.jpg": {
             "kind": "background",
-            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps."
+            "prompt": "A small old hangar, cleaned and repaired, used as a gym. {gym} Repainted dark metal walls, skylights, a few second-hand machines, benches, worn mats, neon lamps.",
+            "style": "model"
         },
         "backgrounds/sport_complex_3.jpg": {
             "kind": "background",
@@ -1138,7 +1151,7 @@
         },
         "backgrounds/arena_pool.jpg": {
             "kind": "arena",
-            "prompt": "An Olympic swimming pool in a huge glass hall, turquoise water with coloured lane ropes, starting blocks, a few giant yellow duck buoys floating at the side, light reflections on the ceiling."
+            "prompt": "A long competition swimming pool in a huge glass hall, turquoise water with coloured lane ropes, starting blocks, a few giant yellow duck buoys floating at the side, light reflections on the ceiling."
         },
         "backgrounds/arena_ring.jpg": {
             "kind": "arena",

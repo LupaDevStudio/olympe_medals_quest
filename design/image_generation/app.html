@@ -207,7 +207,7 @@ function createRow(image) {
     ariaLabel: `Remarque sur ${getLabel(name)}`,
     onchange: event => { send('/note', { name, text: event.target.value }); } });
   return create('section', {
-    className: kind === 'arena' ? 'row wide' : 'row' },
+    className: kind === 'arena_edit' ? 'row wide' : 'row' },
   head, list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
     ...prompts.map((prompt, index) => create('p', {
       textContent: prompts.length > 1 ? `Description ${index + 1} : ${prompt}` : prompt }))));
