@@ -49,8 +49,7 @@ from kivy.properties import (
 
 from tools.constants import (
     FPS,
-    TEXT,
-    UNKNOWN_VALUE
+    TEXT
 )
 from tools.data_structures import (
     Medal,
@@ -688,6 +687,55 @@ class CharacterWithMainInfoFireLayout(RelativeLayout):
 
     fire_athlete_function = ObjectProperty(lambda: 1 + 1)
 
+    ### Sizes ###
+
+    # Same height for all the rows, whatever their number
+    row_height = NumericProperty((BUTTON_HEIGHT + CHARACTER_HEIGHT - 3 * MARGIN) / 5)
+
+    def get_number_rows(self) -> int:
+        """
+        Count the rows of information, the salary and the age being always displayed.
+        """
+        return 2 + sum(text != "" for text in (self.reputation, self.fatigue_text, self.health))
+
+    def get_height(self) -> float:
+        """
+        Compute the height of the card, which only depends on what is displayed.
+
+        Returns
+        -------
+        float
+            Height adapted to the portrait, the button and the rows of information.
+        """
+        portrait_height = CHARACTER_HEIGHT + 2 * MARGIN
+        if self.fire_unlocked:
+            portrait_height += BUTTON_HEIGHT + MARGIN
+        rows_height = self.get_number_rows() * (self.row_height + MARGIN) + MARGIN
+        return max(portrait_height, rows_height) * self.font_ratio
+
+    def get_row_y(self, position: int, height: float, *_) -> float:
+        """
+        Compute the position of a row of information, all of them being centered.
+
+        Parameters
+        ----------
+        position : int
+            Position of the row, from the top.
+        height : float
+            Height of the card.
+        *_
+            Texts of the rows, only given to update the position when they change.
+
+        Returns
+        -------
+        float
+            Bottom of the row.
+        """
+        step = (self.row_height + MARGIN) * self.font_ratio
+        number_rows = self.get_number_rows()
+        bottom = (height - number_rows * step + MARGIN * self.font_ratio) / 2
+        return bottom + (number_rows - 1 - position) * step
+
 
 class CharacterStats(RelativeLayout):
 
@@ -1130,6 +1178,8 @@ class RecruitCard(RelativeLayout):
     recruit_release_function = ObjectProperty(lambda: 1 + 1)
     # Only displayed for the athletes who begin to decline
     potential_text = StringProperty()
+    # Effects of the trait known by the user
+    trait_description = StringProperty()
 
     is_folded = BooleanProperty(True)
     font_ratio = NumericProperty(1)
@@ -1207,12 +1257,13 @@ class RecruitCard(RelativeLayout):
                 title_card=self.athlete.full_name,
                 salary=self.athlete.salary,
                 age=TEXT.general["age"].replace("@", str(self.athlete.age)),
-                trait=TEXT.traits[self.athlete.trait]["name"] + TEXT.colon +
-                TEXT.traits[self.athlete.trait]["description"] + "\n" +
+                trait=TEXT.traits[self.athlete.trait]["name"] +
+                (TEXT.colon + self.trait_description if self.trait_description != "" else "") +
+                "\n" +
                 self.get_time_left_text(),
                 reputation=TEXT.general["reputation"].replace(
-                    "@", TEXT.format_followers(self.athlete.reputation)
-                    if self.reputation_unlocked else UNKNOWN_VALUE),
+                    "@", TEXT.format_followers(self.athlete.reputation))
+                if self.reputation_unlocked else "",
                 recruit_price=self.athlete.recruit_price,
                 disable_button=not(self.can_recruit_athlete),
                 recruit_release_function=self.recruit_release_function,
@@ -1240,6 +1291,7 @@ class CompleteRecruitCard(RelativeLayout):
     reputation = StringProperty()
     salary = NumericProperty()
     recruit_price = NumericProperty()
+    offset_labels = NumericProperty(0)
 
     font_size = NumericProperty(FONTS_SIZES.label)
     text_font_name = StringProperty(PATH_TEXT_FONT)

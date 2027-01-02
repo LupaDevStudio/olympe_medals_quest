@@ -137,6 +137,17 @@ def begin_dilemma(GAME: Game, dilemma_id: str) -> None:
     GAME.dilemma = {"id": dilemma_id, "athlete_id": athlete_id}
 
 
+def is_last_place_reserved(GAME: Game) -> bool:
+    """
+    Check whether the last place of the team may be taken by a decision still waiting.
+    """
+    if GAME.dilemma == {}:
+        return False
+    conditions = DILEMMAS_DICT[GAME.dilemma["id"]]["conditions"]
+    return conditions.get("place_in_team", False) and \
+        GAME.number_athletes + 1 >= GAME.max_athletes
+
+
 def get_dilemma_athlete(GAME: Game) -> Athlete | None:
     return GAME.get_athlete_from_id(athlete_id=GAME.dilemma["athlete_id"])
 
@@ -211,8 +222,7 @@ def get_effects_text(GAME: Game, effects: dict) -> str:
             sign = "-"
         number = TEXT.format_followers(abs(value)) if effect_id in REPUTATION_EFFECTS else \
             TEXT.format_number(abs(value))
-        # The sign is always before the currency
-        list_effects.append(text.replace("$@", sign + "$" + number).replace("@", sign + number))
+        list_effects.append(text.replace("@", sign + number))
     if list_effects == []:
         list_effects = [TEXT.dilemmas["effects"]["nothing"]]
     return ", ".join(list_effects)

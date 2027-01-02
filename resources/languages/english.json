@@ -77,7 +77,7 @@
         "heritages": {
             "money": {
                 "name": "War chest",
-                "description": "$30,000 from the start"
+                "description": "30,000 ¤ from the start"
             },
             "experience": {
                 "name": "Proven method",
@@ -162,7 +162,7 @@
         "official_sports": "Access to the official FIGHT sports",
         "sponsor_contracts": "Contracts of the sponsors",
         "buy_title": "Purchase",
-        "buy_text": "[ROOM]\n\nWould you like to spend $[PRICE]?",
+        "buy_text": "[ROOM]\n\nWould you like to spend [PRICE] ¤?",
         "expansion_description": "Each expansion lets you welcome more athletes, buy new rooms and increase the island's yearly subsidy.",
         "no_room": "No new room is available for now.",
         "new_room": "New room",
@@ -176,9 +176,10 @@
         "warning_title": "Before you confirm",
         "warning_tired": "@: exhausted at the end of the quarter",
         "warning_injury": "@: €% risk of injury",
-        "warning_debt": "You will end the quarter with $@.",
-        "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: $[PENALTY]",
-        "warning_penalty_debt": "With this penalty, you would have $@.",
+        "warning_debt": "You will end the quarter with @ ¤.",
+        "warning_departure": "@: may leave the team because of the debts",
+        "warning_contract": "[SPONSOR] contract: last quarter, goal at [GOAL]. Penalty if you fail: [PENALTY] ¤",
+        "warning_penalty_debt": "With this penalty, you would have @ ¤.",
         "warning_question": "Confirm this quarter anyway?",
         "locked": "Can be changed from the next quarter."
     },
@@ -218,7 +219,7 @@
         "available_in": "Unavailable"
     },
     "recruit": {
-        "salary": "Salary: $[SALARY] per quarter",
+        "salary": "Salary: [SALARY] ¤ per quarter",
         "time_left": "Leaves in @ quarter(s)",
         "sort": {
             "level": "Level",
@@ -254,6 +255,14 @@
         "voices": "Voices volume",
         "tutorial": "Tutorial",
         "no_tutorial": "The explanations will appear here as you progress in the game.",
+        "tutorial_categories": {
+            "planning": "Planning",
+            "athletes": "Athletes",
+            "sports": "Sports",
+            "fight": "FIGHT",
+            "money": "Money",
+            "facilities": "Facilities"
+        },
         "tutorial_on": "On",
         "tutorial_off": "Off",
         "see_tutorial": "Read the tutorial",
@@ -265,7 +274,7 @@
         "lupa": "LupaDevStudio",
         "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
         "licenses": "Licenses",
-        "licenses_text": "Kivy, the best graphics library in Python\n\nOxanium, our favourite font, created by Severin Meyer\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
+        "licenses_text": "Kivy, the best graphics library in Python\n\nOxanium, our favourite font, created by Severin Meyer, to which we added the coin of Elysia\n\nStable Diffusion and other generative AI tools, used to create the characters and the scenery\n\nTalking Head Anime, created by Pramook Khungurn, used to change the facial expressions of the characters",
         "images": "Images",
         "sports_complex_2": "Sports complex 2",
         "sports_complex_3": "Sports complex 3",
@@ -293,8 +302,8 @@
         "negotiate": "Negotiate",
         "official_locked": "This official FIGHT sport will be available once the Hall of Champions has been built.",
         "requirements": "Required sports: [SPORTS]",
-        "rewards": "Rewards: gold $[GOLD], silver $[SILVER], bronze $[BRONZE]",
-        "price_inscription": "FIGHT entry fee: $[PRICE] per athlete",
+        "rewards": "Rewards: gold [GOLD] ¤, silver [SILVER] ¤, bronze [BRONZE] ¤",
+        "price_inscription": "FIGHT entry fee: [PRICE] ¤ per athlete",
         "stats": "Skills: [STATS]"
     },
     "activities_menu": {
@@ -314,7 +323,7 @@
         "title": "Shop"
     },
     "competition_results": {
-        "reward": "+$@",
+        "reward": "+@ ¤",
         "no_result": "You did not enter any athlete in this edition of the FIGHT."
     },
     "competitions": {
@@ -328,8 +337,8 @@
         "favourite": "To beat: [NAME] ([COUNTRY])",
         "title": "Title to defend: rivals @% stronger",
         "skip": "Skip all",
-        "victory": "Victory! +€ $",
-        "podium": "@ place! +€ $",
+        "victory": "Victory! +€ ¤",
+        "podium": "@ place! +€ ¤",
         "place": "@ place, no reward"
     },
     "potential": {
@@ -344,7 +353,7 @@
         "no_athlete": "None of your athletes practises this sport.",
         "not_available": "Unavailable",
         "rivals": "Rivals",
-        "scout": "Study the rivals\n($@)",
+        "scout": "Study the rivals\n(@ ¤)",
         "champions": "Favourites",
         "no_champion": "No known champion in this sport.",
         "prestige": "Your latest medals attract better rivals: +@% in level.",
@@ -352,12 +361,12 @@
         "our_chances": "Your estimated chances",
         "chance": "[NAME]: medal [MEDAL]%, gold [GOLD]%",
         "scout_title": "Study the rivals",
-        "scout_text": "For $@, Narcisse studies the rivals and estimates the chances of your athletes in this sport.\n\nWould you like to continue?",
+        "scout_text": "For @ ¤, Narcisse studies the rivals and estimates the chances of your athletes in this sport.\n\nWould you like to continue?",
         "edition": "Edition @",
         "launch": "Start the FIGHT",
         "supporters": "The athletes who are not registered will be supporters: no training, work or treatment this quarter, but their salary is still due.",
         "launch_title": "Let the FIGHT begin!",
-        "launch_text": "Athletes registered: @\nTotal cost: $€\n\nThe registrations can no longer be changed.",
+        "launch_text": "Athletes registered: @\nTotal cost: € ¤\n\nThe registrations can no longer be changed.",
         "years": "years old",
         "auto": "Auto registration"
     },
@@ -661,11 +670,11 @@
         },
         "interview": {
             "name": "Interview",
-            "description": "The moment to impress the media and prove that you are the ideal athlete. With a bit of charm, you could even boost your reputation, even if you're a little tired or injured!"
+            "description": "The moment to impress the media and prove that you are the ideal athlete. With a bit of charm, you could even boost your reputation, even if you're a little tired!"
         },
         "sponsor": {
             "name": "Sponsor",
-            "description": "The moment to help attract sponsors to your team. The more famous you are, the more generous the investors, even if you're a little tired or injured.\n\nThe income only depends on the athlete's reputation."
+            "description": "The moment to help attract sponsors to your team. The more famous you are, the more generous the investors, even if you're a little tired.\n\nThe income only depends on the athlete's reputation."
         },
         "basic_job": {
             "name": "Waiter at McDuck",
@@ -889,7 +898,7 @@
         },
         "start_new_sport": {
             "name": "Learn [THE_SPORT]",
-            "description": "Embark on a new sporting adventure. Get ready to tire yourself out and risk a few injuries, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it, from rank D."
+            "description": "Embark on a new sporting adventure. Get ready to tire yourself out, but the reward is guaranteed!\n\nThe level in the new sport will be based on the athlete's level in the skills related to it, from rank D."
         },
         "transfer_sport": {
             "name": "Transfer - [SPORT]",
@@ -953,7 +962,7 @@
     "tutorial": {
         "planning": {
             "title": "Planning activities",
-            "text": "A quarter lasts three months: each athlete does one activity per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank H to rank S."
+            "text": "Each athlete does three activities per quarter, one per month. The salaries are paid at the end of the quarter.\n\nThe sports trainings improve the level in a sport, and the skills trainings improve strength, speed, technique, precision or charm. The levels go from rank H to rank S."
         },
         "skills": {
             "title": "Reading the skills",
@@ -969,7 +978,7 @@
         },
         "fatigue": {
             "title": "Fatigue",
-            "text": "Every activity tires your athletes. A tired athlete improves more slowly, performs worse at the FIGHT and falls ill more easily.\n\nHolidays reduce fatigue. Remember to rest your athletes just before the FIGHT!"
+            "text": "Every activity tires your athletes. A tired athlete improves more slowly and performs worse at the FIGHT.\n\nHolidays reduce fatigue. Remember to rest your athletes just before the FIGHT!"
         },
         "recruit": {
             "title": "Recruiting athletes",
@@ -1045,7 +1054,7 @@
         },
         "scouting": {
             "title": "Studying the rivals",
-            "text": "When you register your athletes for the FIGHT, the \"Study the rivals\" button reveals the chances of each of them in the chosen sport: to win a medal, and to win the gold.\n\nPrice for one sport:\nLevel 1: $3,000\nLevel 2: $10,000\nOfficial sport: $25,000\n\nThe study is only valid for this FIGHT. It costs much less than a useless registration!"
+            "text": "When you register your athletes for the FIGHT, the \"Study the rivals\" button reveals the chances of each of them in the chosen sport: to win a medal, and to win the gold.\n\nPrice for one sport:\nLevel 1: 3,000 ¤\nLevel 2: 10,000 ¤\nOfficial sport: 25,000 ¤\n\nThe study is only valid for this FIGHT. It costs much less than a useless registration!"
         },
         "event": {
             "title": "The events of the FIGHT",
@@ -1094,7 +1103,7 @@
         },
         "recruit_athlete": {
             "title": "Recruit an athlete",
-            "text": "Recruit [NAME] for $[PRICE]?\n\nTheir salary will then be $[SALARY] per quarter."
+            "text": "Recruit [NAME] for [PRICE] ¤?\n\nTheir salary will then be [SALARY] ¤ per quarter."
         },
         "validate_planning": {
             "title": "Validate the schedule",
@@ -1114,6 +1123,18 @@
         "no_athlete": {
             "title": "Empty team",
             "text": "There are no athletes left in your team. If you move on to the next quarter without recruiting anyone, you will have nothing to plan. Do you want to continue?"
+        },
+        "last_place": {
+            "title": "Last place",
+            "text": "@ would like to see you. Go and talk to them before giving away the last place in the team."
+        },
+        "no_athlete": {
+            "title": "Empty team",
+            "text": "You cannot go to the next quarter without any athlete! Recruit someone to build the team again."
+        },
+        "last_athlete": {
+            "title": "Last athlete",
+            "text": "This is the last athlete of your team! Recruit someone else before firing them."
         },
         "waiting_character": {
             "title": "Someone is waiting for you",
@@ -1136,9 +1157,9 @@
         "injury_fracture": "Fracture"
     },
     "report": {
-        "fight_rewards": "Medals won at the FIGHT: [NUMBER]. Rewards: $[MONEY]!",
+        "fight_rewards": "Medals won at the FIGHT: [NUMBER]. Rewards: [MONEY] ¤!",
         "scandal": "Scandal! The press has uncovered the secret activities of [NAME], who loses [REPUTATION] followers.",
-        "competitions_money": "Your athletes have won a total of $[MONEY] in competitions!",
+        "competitions_money": "Your athletes have won a total of [MONEY] ¤ in competitions!",
         "new_sport_learned": "[NAME] has now mastered the basics of a new sport: [SPORT].",
         "sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]! New athletes are available for recruitment.",
         "first_sport_unlocked": "The FIGHT committee has accepted a new sport: [SPORT]!",
@@ -1150,9 +1171,9 @@
         "unpaid_departure": "For lack of pay, [NAME] has left the team.",
         "retirement": "At the age of [AGE], [NAME] is taking a well-deserved retirement.",
         "experience_bonus": "Your athletes are motivated: they gained [BONUS]% extra experience this quarter.",
-        "subsidy": "Olympe grants you the island's yearly subsidy: $[MONEY].",
+        "subsidy": "Olympe grants you the island's yearly subsidy: [MONEY] ¤.",
         "objectives_end": "Olympe takes stock of the missions accomplished: [NUMBER] / [TOTAL]. New missions await you in the Goals menu.",
-        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of $[MONEY].",
+        "contract_failed": "You did not fulfil the contract with [SPONSOR] and pay a penalty of [MONEY] ¤.",
         "trait_revealed": "You now know [NAME] better. Their character trait: [TRAIT] ([DESCRIPTION]).",
         "salary_raises": "New salaries, per quarter:\n[RAISES]",
         "rivals_malus": "Your rivals have picked up bad habits: -[MALUS]% for them at the next FIGHT.",
@@ -1253,7 +1274,7 @@
         },
         "no_money": {
             "name": "Hector's cardboard box",
-            "description": "No longer have enough money to pay the salaries."
+            "description": "End up with a negative balance."
         },
         "bad_potion": {
             "name": "Bad cocktail",
@@ -1301,7 +1322,7 @@
         },
         "money": {
             "name": "Hector finally smiles",
-            "description": "Own $1,000,000."
+            "description": "Own 1,000,000 ¤."
         },
         "sports_10": {
             "name": "Jack of all trades",
@@ -1349,54 +1370,95 @@
         "Medium": "medium",
         "Difficult": "difficult"
     },
+    "traits_effects": {
+        "separator": ", but ",
+        "all_health_risks": "injuries and illnesses",
+        "illness_risk": "illnesses"
+    },
     "traits": {
         "party_animal": {
             "name": "Party animal",
-            "description": "Followers gained +30%, but fatigue +15%"
+            "description": {
+                "reputation": "followers gained +30%",
+                "fatigue": "fatigue +15%"
+            }
         },
         "perfectionist": {
             "name": "Perfectionist",
-            "description": "Experience +15%, but fatigue +15%"
+            "description": {
+                "experience": "experience +15%",
+                "fatigue": "fatigue +15%"
+            }
         },
         "crystal": {
             "name": "Fragile talent",
-            "description": "Experience +20%, but injuries and illnesses +50%"
+            "description": {
+                "experience": "experience +20%",
+                "health_risk": "[HEALTH_RISK] +50%"
+            }
         },
         "tireless": {
             "name": "Tireless",
-            "description": "Fatigue -20%, but experience -8%"
+            "description": {
+                "fatigue": "fatigue -20%",
+                "experience": "experience -8%"
+            }
         },
         "competitor": {
             "name": "Competitor",
-            "description": "Performance +4%, but salary +15%"
+            "description": {
+                "fight": "performance +4%",
+                "salary": "salary +15%"
+            }
         },
         "anxious": {
             "name": "Anxious",
-            "description": "Experience +10%, but performance -4%"
+            "description": {
+                "experience": "experience +10%",
+                "fight": "performance -4%"
+            }
         },
         "greedy": {
             "name": "Greedy",
-            "description": "Job and sponsor income +30%, but salary +20%"
+            "description": {
+                "money": "job and sponsor income +30%",
+                "salary": "salary +20%"
+            }
         },
         "modest": {
             "name": "Modest",
-            "description": "Salary -15%, but followers gained -25%"
+            "description": {
+                "salary": "salary -15%",
+                "reputation": "followers gained -25%"
+            }
         },
         "showman": {
             "name": "Flamboyant",
-            "description": "Followers gained +25%, but very irregular performance"
+            "description": {
+                "reputation": "followers gained +25%",
+                "deviation": "very irregular performance"
+            }
         },
         "metronome": {
             "name": "Metronome",
-            "description": "Very regular performance, but experience -5%"
+            "description": {
+                "deviation": "very regular performance",
+                "experience": "experience -5%"
+            }
         },
         "daredevil": {
             "name": "Daredevil",
-            "description": "Performance +5%, but injuries and illnesses +50%"
+            "description": {
+                "fight": "performance +5%",
+                "health_risk": "[HEALTH_RISK] +50%"
+            }
         },
         "cautious": {
             "name": "Cautious",
-            "description": "Injuries and illnesses -50%, but performance -2%"
+            "description": {
+                "health_risk": "[HEALTH_RISK] -50%",
+                "fight": "performance -2%"
+            }
         }
     },
     "goals": {
@@ -1431,7 +1493,7 @@
             "text": "Have @ athletes in the team"
         },
         "money": {
-            "text": "Have $@ in the coffers"
+            "text": "Have @ in the coffers"
         },
         "reputation": {
             "text": "Have an athlete with @ followers"
@@ -1446,28 +1508,28 @@
         "accomplished": "Goals accomplished",
         "complete": "Complete the goals",
         "received_title": "Rewards received",
-        "received_text": "You have earned $@!",
-        "money": "+$@",
+        "received_text": "You have earned @ ¤!",
+        "money": "+@ ¤",
         "missions": "Olympe's missions",
         "sponsors": "Sponsor contracts",
-        "reward": "Reward: $@ per mission",
-        "reward_all": "plus $@ for all three",
+        "reward": "Reward: @ ¤ per mission",
+        "reward_all": "plus @ ¤ for all three",
         "no_mission": "Olympe will give you her first missions after your first FIGHT.",
         "contracts": "Current contracts",
         "offers": "Sponsor offers",
         "no_contract": "No current contract.",
         "no_offer": "No offer at the moment. The sponsors make new ones at the beginning of each year.",
         "sign": "Sign",
-        "advance": "Advance: $@",
-        "bonus": "Bonus: $@",
-        "penalty": "Penalty: $@",
+        "advance": "Advance: @ ¤",
+        "bonus": "Bonus: @ ¤",
+        "penalty": "Penalty: @ ¤",
         "time_left": "@ quarters left",
         "time_left_one": "Last quarter!",
         "duration": "Duration: @ quarters",
         "number_contracts": "Contracts: @ / €",
         "before_fight": "Before FIGHT no. @",
         "sign_title": "Sign the contract",
-        "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive $[ADVANCE] now, then $[BONUS] if you succeed. If you fail, you will have to pay $[PENALTY]."
+        "sign_text": "Goal: [GOAL], within [TIME] quarters.\n\nYou receive [ADVANCE] ¤ now, then [BONUS] ¤ if you succeed. If you fail, you will have to pay [PENALTY] ¤."
     },
     "plannings": {
         "full_title": "The list is full",
@@ -1484,14 +1546,15 @@
         "custom": "My template @",
         "applied": "Planning given to @ athlete(s). The others (€) keep their own.",
         "applied_all": "New schedule given to @ athletes.",
-        "preview": "Athletes concerned: @\nCost: $€",
-        "preview_gain": "Athletes concerned: @\nIncome: $€",
+        "preview": "Athletes concerned: @\nCost: € ¤",
+        "preview_gain": "Athletes concerned: @\nIncome: € ¤",
         "save_text": "This schedule is saved: you can give it to other athletes from the planning screen. The trainings will adapt to the sport of each athlete.",
         "already_saved": "This schedule is already saved, or cannot suit other athletes.",
         "groups": {
             "fit": "Fit",
             "tired": "Exhausted",
-            "hurt": "Ill or injured"
+            "hurt": "Ill or injured",
+            "ill": "Ill"
         },
         "templates": {
             "sport": {
@@ -1559,7 +1622,7 @@
         "title": "Consequences",
         "effects": {
             "nothing": "no consequence",
-            "money": "$@",
+            "money": "@ ¤",
             "fatigue": "@% fatigue for each athlete",
             "reputation": "@ followers for each athlete",
             "experience_bonus": "@% experience this quarter",
@@ -1656,8 +1719,8 @@
                 "Decline the invitation"
             ]
         },
-        "price": "Price: $@",
-        "price_too_high": "Price: $@ (not enough money)",
+        "price": "Price: @ ¤",
+        "price_too_high": "Price: @ ¤ (not enough money)",
         "choose": "What do you decide?",
         "hector_sock": {
             "choices": [
@@ -1738,7 +1801,7 @@
         "objectives": "Goals"
     },
     "guides": {
-        "planning_months": "A quarter lasts three months: one activity per month. I have already filled in her schedule, with training.",
+        "planning_months": "One activity per month: that's the whole art of planning! I have already filled in her quarter, with training.",
         "planning_budget": "Here is today's money, then the money at the end of the quarter. In between, there are the salaries. Alas.",
         "skills_flames": "A flame shows a talent: the athlete improves 1.25 times faster. With two flames, 1.5 times. I looked for mine. In vain.",
         "skills_performance": "At the FIGHT, the level in the sport counts for 60%, and the skills it requires for 40%. You have to train both!",

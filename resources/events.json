@@ -728,6 +728,7 @@
             "order": 3,
             "conditions": {
                 "lack_of_money": true,
+                "min_trimesters_before_fight": 1,
                 "min_number_athletes": 1
             },
             "effects": {
@@ -735,6 +736,18 @@
                     "money"
                 ]
             }
+        },
+        "hector_first_departure": {
+            "year": 5,
+            "trimester": 1,
+            "order": 4,
+            "pass_athlete_name": "unpaid_athlete",
+            "conditions": {
+                "unpaid_departure": true,
+                "min_number_athletes": 1,
+                "min_trimesters_before_fight": 1
+            },
+            "effects": {}
         },
         "diana_no_hospital": {
             "year": 10,
@@ -955,7 +968,8 @@
                 "number_athletes": 0,
                 "unlocked_characters": [
                     "diana"
-                ]
+                ],
+                "without_bankruptcy": true
             },
             "effects": {
                 "money_restart": 20000,
@@ -966,12 +980,28 @@
                 "bankruptcy": true
             }
         },
+        "hector_no_athletes_again": {
+            "order": 1,
+            "conditions": {
+                "min_year": 5,
+                "number_athletes": 0,
+                "without_bankruptcy": false
+            },
+            "effects": {
+                "money_restart": 20000,
+                "recruits": {
+                    "number": 3,
+                    "max_price": 12000
+                }
+            }
+        },
         "hector_no_athletes_early": {
             "order": 1,
             "conditions": {
                 "min_year": 5,
                 "number_athletes": 0,
-                "not_seen_dialog": "diana_hospital"
+                "not_seen_dialog": "diana_hospital",
+                "without_bankruptcy": true
             },
             "effects": {
                 "money_restart": 20000,

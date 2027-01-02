@@ -193,6 +193,8 @@ class IconOption(ButtonBehavior, RelativeLayout):
 
     font_ratio = NumericProperty(1)
     icon_source = StringProperty()
+    # Optional name below the icon
+    text = StringProperty()
     is_selected = BooleanProperty(False)
     release_function = ObjectProperty(lambda: 1 + 1)
 
@@ -377,11 +379,13 @@ class OlympeContentPopup(OlympePopup):
             self.ids.content_layout.add_widget(widget)
 
     def confirm(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function()
 
     def cancel(self):
-        self.dismiss()
+        if not self.close():
+            return
         self.cancel_function()
 
     def press_back(self):

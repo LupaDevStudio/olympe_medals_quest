@@ -145,6 +145,9 @@ FACTOR_RIVALS_DIFFICULTY = {
 # The other countries discover the first sport during the first edition, then their level increases
 # with the one that the athletes of the user can reach in their sports complex
 FACTORS_RIVALS_FIRST_EDITIONS = {1: 0.56, 2: 0.65, 3: 0.8, 4: 0.9}
+# Same increase for the competitions before each edition. It is smaller because their rivals are
+# already weaker, so that the three types of competitions stay useful
+FACTORS_COMPETITIONS_FIRST_EDITIONS = {2: 0.8, 3: 0.9, 4: 0.95}
 # Reinforcement of the rivals for each edition after the end of the story
 FACTOR_RIVALS_ENDLESS = 0.04
 # Reinforcement of the rivals for the best medal of the user in the same sport during each of the
@@ -917,6 +920,7 @@ class CompetitionActivity(Activity):
         min_level, max_level = LEVELS_RIVALS_FIGHT[self.category_sport]
         factor = RATIO_COMPETITION_FIGHT[self.type_competition][self.category_sport] * \
             FACTOR_RIVALS_DIFFICULTY[game.difficulty] * \
+            FACTORS_COMPETITIONS_FIRST_EDITIONS.get(game.current_edition, 1) * \
             game.get_title_factor(activity_id=self.id)
         return min_level * factor, max_level * factor
 
@@ -2058,6 +2062,7 @@ class Game():
     dilemma: dict
     # Number of the trimester when each dilemma has been solved
     dilemmas_dates: dict[str, int]
+    unpaid_athlete_name: str
     # Plannings saved by the user, with the generic names of the activities
     planning_templates: list[list[str]]
     # Best rivals of the previous editions for each sport, with their "athlete" and "medals"
@@ -2213,6 +2218,8 @@ class Game():
         self.contracts = dict_to_load.get("contracts", [])
         self.dilemma = dict_to_load.get("dilemma", {})
         self.dilemmas_dates = dict_to_load.get("dilemmas_dates", {})
+        # Name of the last athlete who has left the team because of the debts
+        self.unpaid_athlete_name = dict_to_load.get("unpaid_athlete_name", "")
         self.planning_templates = dict_to_load.get("planning_templates", [])
         self.champions = dict_to_load.get("champions", {})
         self.fight_rivals = dict_to_load.get("fight_rivals", {})
@@ -2555,6 +2562,10 @@ class Game():
             # The portrait displayed with the medals is neither hurt nor tired
             athlete.heal()
             athlete.fatigue = 0
+
+        # The decision about this athlete is not useful anymore
+        if self.dilemma.get("athlete_id") == athlete.id:
+            self.dilemma = {}
 
         # Cancel the inscriptions of the athlete
         for selection in [self.selected_athletes_summer, self.selected_athletes_winter]:
@@ -2922,15 +2933,24 @@ class Game():
             TIME=time_absent,
             POINTS=POINTS_LOST_INJURY)
 
+    def get_unpaid_athlete(self, money: int) -> Athlete | None:
+        """
+        Get the athlete who would leave the team at the end of a trimester with this money.
+
+        The athletes tolerate a debt of one trimester of salaries.
+        """
+        if self.year < YEAR_BEGIN_UNPAID_DEPARTURES or self.team == [] or \
+                money >= -self.total_salaries:
+            return None
+        return max(self.team, key=lambda athlete: athlete.salary)
+
     def handle_unpaid_athletes(self) -> None:
         """
         The best paid athletes leave the team when there is no more money.
         """
-        if self.year < YEAR_BEGIN_UNPAID_DEPARTURES:
-            return
-        # The athletes tolerate a debt of one trimester of salaries
-        if self.money < -self.total_salaries and self.team != []:
-            athlete = max(self.team, key=lambda athlete: athlete.salary)
+        athlete = self.get_unpaid_athlete(money=self.money)
+        if athlete is not None:
+            self.unpaid_athlete_name = athlete.full_name
             self.remove_from_team(athlete=athlete, new_team=self.fired_team)
             self.add_to_report("unpaid_departure", NAME=athlete.full_name)
 
@@ -3198,6 +3218,7 @@ class Game():
             "contracts": self.contracts,
             "dilemma": self.dilemma,
             "dilemmas_dates": self.dilemmas_dates,
+            "unpaid_athlete_name": self.unpaid_athlete_name,
             "planning_templates": self.planning_templates,
             "champions": self.champions,
             "fight_rivals": self.fight_rivals,

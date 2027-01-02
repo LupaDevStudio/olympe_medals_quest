@@ -139,7 +139,8 @@ def get_progress_text(achievement_id: str, value: float, target: float) -> str:
     if achievement_id in PERCENTAGE_ACHIEVEMENTS:
         return TEXT.achievements_menu["percentage"].replace("@", str(int(100 * value / target)))
     if achievement_id == "money":
-        return TEXT.format_short_money(value) + " / " + TEXT.format_short_money(target)
+        return TEXT.format_short_money(value) + " / " + \
+            TEXT.add_currency(TEXT.format_short_money(target))
     if achievement_id == "reputation":
         return TEXT.format_followers(value) + " / " + TEXT.format_followers(target)
     return f"{int(value)} / {int(target)}"
@@ -172,6 +173,10 @@ class AchievementsScreen(OlympeScreen):
     def fill_scrollview(self):
         scrollview_layout = self.ids["scrollview_layout"]
         self.best_progress = get_best_progress()
+        self.is_reputation_known = any(
+            "reputation" in game.unlocked_modes
+            for game in (USER_DATA.game_1, USER_DATA.game_2, USER_DATA.game_3)
+            if game is not None)
 
         ### Global progress ###
 
@@ -204,7 +209,9 @@ class AchievementsScreen(OlympeScreen):
         """
         is_unlocked = achievement_id in USER_DATA.achievements
         value, target = self.best_progress.get(achievement_id, (0, 1))
-        is_secret = achievement_id in SECRET_ACHIEVEMENTS and not is_unlocked
+        is_secret = not is_unlocked and (
+            achievement_id in SECRET_ACHIEVEMENTS or
+            achievement_id == "reputation" and not self.is_reputation_known)
         return AchievementCard(
             font_ratio=self.font_ratio,
             icon_source=PATH_ICONS + icon + ".png",

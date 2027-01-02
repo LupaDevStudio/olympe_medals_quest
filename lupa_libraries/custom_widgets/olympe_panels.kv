@@ -345,8 +345,16 @@
 
     Image:
         source: root.icon_source
-        size_hint: (0.62, 0.62)
-        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        size_hint: (0.62, 0.62) if root.text == "" else (0.5, 0.44)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5 if root.text == "" else 0.66}
+        color: COLORS.white if root.is_selected else COLORS.gray_text
+
+    Label:
+        text: root.text
+        size_hint: (1, 0.38)
+        pos_hint: {"x": 0, "y": 0.04}
+        font_name: PATH_TEXT_FONT
+        font_size: fit_text(self.text, self.font_name, FONTS_SIZES.small_label*root.font_ratio, 0.94*self.width, self.height)[0]
         color: COLORS.white if root.is_selected else COLORS.gray_text
 
 <SortControl>:

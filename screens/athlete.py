@@ -28,7 +28,6 @@ from lupa_libraries import (
 from lupa_libraries.custom_widgets.fatigue_bar import UNKNOWN_FATIGUE
 from tools.constants import (
     TEXT,
-    UNKNOWN_VALUE,
     SCREEN_BACK_ARROW,
     SCREEN_MONEY_RIGHT,
     SCREEN_TITLE_ICON,
@@ -39,8 +38,6 @@ from tools.graphics import (
     SCROLLVIEW_WIDTH,
     HEADER_HEIGHT,
     MARGIN,
-    CHARACTER_HEIGHT,
-    BUTTON_HEIGHT,
     LABEL_HEIGHT,
     MEDAL_HEIGHT,
     SKILL_HEIGHT,
@@ -54,8 +51,9 @@ from tools.data_structures import (
     Athlete
 )
 from tools.olympe import (
+    get_health_string,
     get_potential_text,
-    get_health_string
+    get_trait_description
 )
 
 #############
@@ -169,21 +167,20 @@ class AthleteScreen(OlympeScreen):
             main_sport=self.athlete.get_main_sport(list_sports=self.GAME.unlocked_sports),
             salary=self.athlete.salary,
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
+            # Everything which has not been introduced yet is hidden
             reputation=TEXT.general["reputation"].replace(
-                "@", TEXT.format_followers(self.athlete.reputation) if reputation_unlocked else UNKNOWN_VALUE),
-            fatigue_text=TEXT.general["fatigue"] if fatigue_unlocked else
-            self.my_text["fatigue"].replace("@", UNKNOWN_VALUE),
+                "@", TEXT.format_followers(self.athlete.reputation)) if reputation_unlocked else "",
+            fatigue_text=TEXT.general["fatigue"] if fatigue_unlocked else "",
             fatigue=self.athlete.fatigue if fatigue_unlocked else UNKNOWN_FATIGUE,
-            health=get_health_string(athlete=self.athlete) if health_unlocked else
-            self.my_text["health"].replace("@", UNKNOWN_VALUE),
+            health=get_health_string(athlete=self.athlete) if health_unlocked else "",
             font_ratio=self.font_ratio,
             fire_text=self.my_text["fire"],
             is_hurt=self.athlete.is_hurt,
             fire_athlete_function=self.ask_fire_athlete,
             size_hint=(SCROLLVIEW_WIDTH, None),
-            height=(MARGIN*3+BUTTON_HEIGHT+CHARACTER_HEIGHT) * self.font_ratio,
             fire_unlocked=fire_unlocked
         )
+        self.main_info_card.height = self.main_info_card.get_height()
         scrollview_layout.add_widget(self.main_info_card)
 
         ### Schedule ###
@@ -209,7 +206,7 @@ class AthleteScreen(OlympeScreen):
                 label_font=PATH_TITLE_FONT,
                 label_size=FONTS_SIZES.button))
             trait_card.add_widget(AutoLabel(
-                text=TEXT.traits[self.athlete.trait]["description"],
+                text=get_trait_description(GAME=self.GAME, trait=self.athlete.trait),
                 font_ratio=self.font_ratio,
                 color=COLORS.gray_text))
             scrollview_layout.add_widget(trait_card)
@@ -280,6 +277,10 @@ class AthleteScreen(OlympeScreen):
             screen_name="schedule", current_dict_kwargs=kwargs, next_dict_kwargs=kwargs)
 
     def ask_fire_athlete(self):
+        # The team would be empty
+        if self.GAME.number_athletes <= 1:
+            self.create_message_popup(code="last_athlete")
+            return
         self.create_yes_no_popup(
             code="fire_athlete",
             confirm_function=self.fire_athlete

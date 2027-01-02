@@ -55,7 +55,8 @@ from tools.goals import (
     get_contracts_warnings
 )
 from tools.navigation import (
-    must_choose_sport
+    must_choose_sport,
+    must_recruit
 )
 from tools.olympe import (
     convert_ratio_to_percentage,
@@ -68,6 +69,7 @@ from tools.plannings import (
     delete_template,
     get_athletes_from_group,
     get_group_templates,
+    get_groups,
     get_gain_from_planning,
     get_planning_from_template,
     get_template_text,
@@ -210,7 +212,7 @@ class PlanificationScreen(OlympeScreen):
                 SegmentedControl(
                     font_ratio=self.font_ratio,
                     font_size_buttons=FONTS_SIZES.small_label,
-                    options=[(group, TEXT.plannings["groups"][group]) for group in GROUPS],
+                    options=list(get_groups(GAME=self.GAME).items()),
                     selected_id=self.selected_group,
                     select_function=self.select_group),
                 self.preview_label,
@@ -343,6 +345,10 @@ class PlanificationScreen(OlympeScreen):
         if final_money < 0:
             list_warnings.append(my_text["warning_debt"].replace(
                 "@", TEXT.format_number(final_money)))
+            unpaid_athlete = self.GAME.get_unpaid_athlete(money=final_money)
+            if unpaid_athlete is not None:
+                list_warnings.append(my_text["warning_departure"].replace(
+                    "@", unpaid_athlete.full_name))
         list_warnings += get_contracts_warnings(GAME=self.GAME, final_money=final_money)
 
         for athlete in self.GAME.team:
@@ -370,6 +376,12 @@ class PlanificationScreen(OlympeScreen):
             self.create_message_popup(
                 code="choose_sport",
                 confirm_function=partial(self.go_to_next_screen, screen_name="sports_menu"))
+            return
+
+        if must_recruit(GAME=self.GAME):
+            self.create_message_popup(
+                code="no_athlete",
+                confirm_function=partial(self.go_to_next_screen, screen_name="recruit"))
             return
 
         # The team cannot get into debt to pay the activities

@@ -21,6 +21,13 @@ from tools.path import (
 )
 
 #################
+### Constants ###
+#################
+
+# Symbol of the elys, drawn as a coin in the fonts of the game
+CURRENCY = "¤"
+
+#################
 ### Functions ###
 #################
 
@@ -41,14 +48,14 @@ def protect_punctuation(content: dict | list | str, language: str) -> dict | lis
     dict | list | str
         Same structure, with non-breaking spaces.
     """
-    if language != "french":
-        return content
     if isinstance(content, dict):
         return {key: protect_punctuation(value, language) for key, value in content.items()}
     if isinstance(content, list):
         return [protect_punctuation(value, language) for value in content]
     if isinstance(content, str):
-        return re.sub(r" (?=[!?:;»%$])|(?<=«) ", "\u00a0", content)
+        # The symbol of the money always stays with the amount
+        pattern = r" (?=[!?:;»%¤])|(?<=«) " if language == "french" else r" (?=¤)"
+        return re.sub(pattern, "\u00a0", content)
     return content
 
 #############
@@ -119,6 +126,7 @@ class Text():
         self.popup = data["popup"]
 
         self.traits = data["traits"]
+        self.traits_effects = data["traits_effects"]
         self.goals = data["goals"]
         self.dilemmas = data["dilemmas"]
         self.plannings = data["plannings"]
@@ -201,6 +209,12 @@ class Text():
                     else str(value)
                 return (text.replace(".", ",") if self.language == "french" else text) + unit
         return str(math.floor(money))
+
+    def add_currency(self, amount: str) -> str:
+        """
+        Add the symbol of the elys, the money of Elysia, after an amount.
+        """
+        return amount + "\u00a0" + CURRENCY
 
     def format_followers(self, reputation: float, number_decimals: int | None = None) -> str:
         """

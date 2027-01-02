@@ -34,8 +34,15 @@ from tools.constants import (
     USER_DATA,
     SHARED_DATA
 )
+from tools.dilemmas import (
+    is_last_place_reserved
+)
+from tools.navigation import (
+    get_waiting_character_name
+)
 from tools.olympe import (
-    get_potential_text
+    get_potential_text,
+    get_trait_description
 )
 from tools.path import (
     PATH_ICONS,
@@ -227,6 +234,7 @@ class RecruitScreen(OlympeScreen):
                 size_hint=(SCROLLVIEW_WIDTH, None),
                 height=height,
                 reputation_unlocked=reputation_unlocked,
+                trait_description=get_trait_description(GAME=self.GAME, trait=athlete.trait),
                 potential_text="" if athlete.get_physical_potential() == 1 else
                 get_potential_text(GAME=self.GAME, athlete=athlete, mode="short"),
                 is_folded=self.folded_dict[athlete.id][0],
@@ -261,6 +269,14 @@ class RecruitScreen(OlympeScreen):
             value[1] = None
 
     def ask_recruit_athlete(self, athlete: Athlete):
+        # Another athlete may join the team after this decision
+        if is_last_place_reserved(GAME=self.GAME):
+            self.create_message_popup(
+                title=TEXT.popup["last_place"]["title"],
+                text=TEXT.popup["last_place"]["text"].replace(
+                    "@", get_waiting_character_name(GAME=self.GAME)),
+                confirm_function=partial(self.go_to_next_screen, screen_name="game"))
+            return
         self.create_yes_no_popup(
             title=TEXT.popup["recruit_athlete"]["title"],
             text=TEXT.popup["recruit_athlete"]["text"].replace(

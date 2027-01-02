@@ -46,6 +46,9 @@ CUMULATIVE_GOALS = ["medals", "gold", "podiums", "interviews", "rooms", "sports"
 # Reputation from which another goal of reputation would be almost impossible or already reached
 MAX_REPUTATION_GOAL = 900
 
+# Number of athletes asked in the first sports complex
+SMALL_TEAM_SIZE = 3
+
 ### Missions of Olympe ###
 
 NUMBER_OBJECTIVES = 3
@@ -208,7 +211,9 @@ def generate_goal(
     elif type_goal == "sports":
         target = 1
     elif type_goal == "team_size":
-        target = min(value + 1 + math.ceil(difficulty), GAME.max_athletes)
+        # A few athletes are enough at the beginning of the game, when the money is rare
+        target = max(value + 1, SMALL_TEAM_SIZE) if GAME.sports_complex.current_level == 1 else \
+            min(value + 1 + math.ceil(difficulty), GAME.max_athletes)
     elif type_goal == "money":
         # Round to the upper 50 000 $
         target = 50000 * (1 + max(GAME.money, 50000) * 1.5 // 50000)
@@ -229,7 +234,7 @@ def generate_goal(
 
 def format_goal_value(type_goal: str, value: int) -> str:
     if type_goal == "money":
-        return TEXT.format_number(value)
+        return TEXT.add_currency(TEXT.format_number(value))
     if type_goal == "skill_rank":
         return convert_points_to_tier_rank(points=value)[0]
     if type_goal == "reputation":

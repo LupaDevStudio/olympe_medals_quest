@@ -202,6 +202,36 @@ def get_health_string(athlete: Athlete) -> str:
 
     return health
 
+def get_trait_description(GAME: Game, trait: str) -> str:
+    """
+    Describe the effects of a trait, without the ones on something not introduced yet.
+
+    Parameters
+    ----------
+    GAME : Game
+        Current game.
+    trait : str
+        Id of the trait.
+
+    Returns
+    -------
+    str
+        Effects of the trait, empty if none of them is known.
+    """
+    my_text = TEXT.traits_effects
+    are_injuries_known = "injury" in GAME.unlocked_modes
+    dict_known = {
+        "reputation": "reputation" in GAME.unlocked_modes,
+        "fatigue": "fatigue" in GAME.unlocked_modes,
+        "health_risk": are_injuries_known or "illness" in GAME.unlocked_modes
+    }
+    description = my_text["separator"].join(
+        text for effect_id, text in TEXT.traits[trait]["description"].items()
+        if dict_known.get(effect_id, True))
+    description = description.replace(
+        "[HEALTH_RISK]", my_text["all_health_risks" if are_injuries_known else "illness_risk"])
+    return description[:1].upper() + description[1:]
+
 def convert_ratio_to_percentage(ratio: float) -> str:
     return str(round(100 * ratio))
 
@@ -311,7 +341,7 @@ def get_report_text(GAME: Game) -> str:
                 value = get_goal_text(goal=value)
             elif key == "RAISES":
                 value = "\n".join(
-                    f"  {name} : {format_money(previous)} -> {format_money(new)} $"
+                    f"  {name} : {format_money(previous)} -> {TEXT.add_currency(format_money(new))}"
                     for name, previous, new in value)
             text = text.replace(f"[{key}]", str(value))
         list_lines.append(text)
@@ -1235,7 +1265,9 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
         elif key == "min_age":
             is_satisfied = any(athlete.age >= value for athlete in GAME.team)
         elif key == "lack_of_money":
-            is_satisfied = (GAME.money < GAME.total_salaries) == value
+            is_satisfied = (GAME.money < 0) == value
+        elif key == "unpaid_departure":
+            is_satisfied = (GAME.unpaid_athlete_name != "") == value
         elif key == "first_fight_medals":
             medals = GAME.get_medals_from_edition(edition=1)
             is_satisfied = (medals[0].type_medal if medals != [] else None) in value
@@ -1254,7 +1286,7 @@ def check_event_conditions(GAME: Game, conditions: dict) -> bool:
         elif key == "without_cheating":
             is_satisfied = not GAME.has_cheated
         elif key == "without_bankruptcy":
-            is_satisfied = not GAME.has_been_bankrupt
+            is_satisfied = (not GAME.has_been_bankrupt) == value
         elif key == "before_ending":
             is_satisfied = (GAME.ending == "") == value
         elif key == "performed_activities":
@@ -1383,6 +1415,13 @@ def choose_notification_data(GAME: Game, event_id: str) -> None:
     Save the athlete concerned by an event, if there is one.
     """
     mode_athlete = get_events_dict(dialog_code=event_id).get("pass_athlete_name")
+    # This athlete is not in the team anymore
+    if mode_athlete == "unpaid_athlete":
+        GAME.notifications_data[event_id] = {
+            "athlete_id": "",
+            "name_athlete": GAME.unpaid_athlete_name
+        }
+        return
     athlete = choose_athlete_event(GAME=GAME, mode=mode_athlete) if mode_athlete else None
     if athlete is not None:
         GAME.notifications_data[event_id] = {
@@ -1504,7 +1543,7 @@ def apply_dialog_effects(GAME: Game, effects: dict, notification_data: dict) -> 
                     "trait_revealed",
                     NAME=athlete.full_name,
                     TRAIT=TEXT.traits[athlete.trait]["name"],
-                    DESCRIPTION=TEXT.traits[athlete.trait]["description"])
+                    DESCRIPTION=get_trait_description(GAME=GAME, trait=athlete.trait))
 
         elif key_effect == "min_raise":
             raise_salaries(GAME=GAME, min_raise=value_effect)

@@ -364,16 +364,19 @@ class OlympePlanificationPopup(OlympePopup):
     ### Buttons ###
 
     def confirm(self) -> None:
-        self.dismiss()
+        if not self.close():
+            return
         self.confirm_function(self.number_activity, self.selected_activity)
 
     def confirm_all(self) -> None:
         """
         Choose the same activity for the whole trimester.
         """
-        self.dismiss()
+        if not self.close():
+            return
         for number_activity in range(len(self.athlete.current_planning)):
             self.confirm_function(number_activity, self.selected_activity)
 
     def cancel(self) -> None:
-        self.dismiss()
+        if not self.close():
+            return

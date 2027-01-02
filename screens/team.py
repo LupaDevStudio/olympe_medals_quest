@@ -96,11 +96,12 @@ class TeamScreen(OlympeScreen):
 
     def get_sorts(self) -> dict[str, str]:
         """
-        Get the text of each possible sort. The reputation is introduced during the story.
+        Get the text of each possible sort. The reputation and the fatigue are introduced
+        during the story.
         """
         return {
             sort_key: text for sort_key, text in TEXT.team["sort"].items()
-            if sort_key != "reputation" or "reputation" in self.GAME.unlocked_modes}
+            if sort_key not in ("reputation", "fatigue") or sort_key in self.GAME.unlocked_modes}
 
     def sort_athletes(self, sort_text: str) -> None:
         """
@@ -126,7 +127,8 @@ class TeamScreen(OlympeScreen):
                 TEXT.general["reputation"].replace("@", TEXT.format_followers(athlete.reputation)))
         else:
             list_information.append(
-                TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))
+                TEXT.general["salary"] +
+                TEXT.add_currency(TEXT.format_short_money(athlete.salary)))
         if athlete.is_hurt:
             list_information.insert(0, TEXT.team["available_in"])
         information = "  -  ".join(list_information)

@@ -9,6 +9,7 @@ Check the texts and the tools of the interface.
 ### Python imports ###
 
 import itertools
+import re
 import unittest
 from functools import partial
 from pathlib import Path
@@ -44,6 +45,7 @@ from lupa_libraries.custom_widgets.olympe_widgets import (
     SportBadge,
     SportLabelButton
 )
+from lupa_libraries.custom_widgets.olympe_popups import OlympeMessagePopup, OlympeYesNoPopup
 from lupa_libraries.custom_widgets.pressed_buttons import PressedSpinner
 from lupa_libraries.custom_widgets.sports_tree import get_sports_by_level
 from lupa_libraries.dialog_generator.dialog_layout import DialogLayout
@@ -52,16 +54,21 @@ from screens.achievements import (
     get_best_progress,
     get_progress_text
 )
+from screens.athlete import AthleteScreen
 from screens.game import DIALOG_FIRST_TRIP, GameScreen
+from screens.planification import PlanificationScreen
 from screens.recruit import RecruitScreen
 from screens.sports_complex import SportsComplexScreen
 from screens.team import TeamScreen
+from screens.tutorial import CATEGORIES_TUTORIALS, TutorialScreen
 from test.test_features import LEARNING_RATES, prepare_game
 from tools.constants import (
     DIALOGS_DICT,
     TEXT
 )
+from tools.dilemmas import check_dilemma_conditions
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
+from tools.goals import get_goal_text
 from tools.graphics import COLORS, DIALOG_SIZES
 from tools.olympe import (
     generate_athlete,
@@ -72,6 +79,7 @@ from tools.path import (
     BACKGROUND_FIGHT,
     PATH_ICONS,
     PATH_TEXT_FONT,
+    PATH_TITLE_FONT,
     get_background_path
 )
 
@@ -163,6 +171,19 @@ class TestTexts(unittest.TestCase):
 
         # The ranks do not use the colors of the skills
         self.assertTrue(set(COLORS.tier_ranks.values()).isdisjoint(COLORS.stats.values()))
+
+    def test_categories_of_the_tutorials(self):
+        list_ids = [
+            tutorial_id for _, tutorials in CATEGORIES_TUTORIALS.values() for tutorial_id in tutorials]
+        self.assertEqual(sorted(list_ids), sorted(TEXT.tutorial))
+        self.assertEqual(set(CATEGORIES_TUTORIALS), set(TEXT.settings["tutorial_categories"]))
+        for icon, _ in CATEGORIES_TUTORIALS.values():
+            self.assertTrue(Path(PATH_ICONS + icon + ".png").exists(), icon)
+        # The categories which are still unknown are hidden
+        with mock.patch("screens.tutorial.get_known_tutorials", return_value=["fatigue", "money"]):
+            self.assertEqual(
+                TutorialScreen.get_categories(mock.Mock()),
+                {"planning": ["fatigue"], "money": ["money"]})
 
     def test_achievements_screen(self):
         list_ids = [
@@ -266,6 +287,8 @@ class TestTexts(unittest.TestCase):
         for year, trimester, notifications, background in (
                 (3, 1, ["a", "b"], "office"), (4, 2, [], None), (4, 3, ["olympe_fight"], fight),
                 (4, 3, [DIALOG_FIRST_TRIP], None), (8, 3, [], fight), (8, 4, [], None),
+                (4, 4, ["olympe_post_fight_gold", "olympe_medals_pavilion"], fight),
+                (4, 4, ["olympe_medals_pavilion"], None),
                 (9, 3, [], None)):
             with self.subTest(year=year, trimester=trimester, notifications=notifications):
                 game = prepare_game(year=year)
@@ -306,6 +329,67 @@ class TestTexts(unittest.TestCase):
                 with mock.patch("screens.recruit.IconOption"):
                     RecruitScreen.update_filters(screen)
                 self.assertEqual(screen.can_sort, number_athletes >= 2)
+
+    def test_choices_are_applied_once(self):
+        # The popups are still displayed during the animation following the first touch
+        for popup_class, choice in (
+                (OlympeYesNoPopup, "confirm"), (OlympeYesNoPopup, "cancel"),
+                (OlympeMessagePopup, "confirm")):
+            with self.subTest(popup_class=popup_class.__name__, choice=choice):
+                popup = mock.Mock(is_closing=False)
+                popup.dismiss.side_effect = lambda: setattr(popup, "is_closing", True)
+                popup.close = partial(popup_class.close, popup)
+                for _ in range(2):
+                    getattr(popup_class, choice)(popup)
+                getattr(popup, f"{choice}_function").assert_called_once_with()
+
+    def test_trimester_without_any_athlete(self):
+        game = prepare_game(number_athletes=2, year=9)
+        game.trimester, game.money, game.notifications_list, game.dilemma = 1, 50000, [], {}
+        recruit, last_athlete = game.team
+        recruit.recruit_price = 10000
+        game.recrutable_athletes = [recruit]
+        for team, money, trimester, next_step in (
+                ([last_athlete], 50000, 1, "plan"), ([], 50000, 1, "recruit"),
+                ([], 50000, 4, "recruit"), ([], 500, 1, "plan")):
+            with self.subTest(team=len(team), money=money):
+                game.team, game.money, game.trimester = team, money, trimester
+                screen = mock.Mock(GAME=game, my_text=TEXT.game)
+                with mock.patch("screens.game.must_choose_sport", return_value=False):
+                    GameScreen.update_next_step(screen)
+                self.assertEqual(screen.next_step, next_step)
+                # The planning cannot be validated from its own screen either
+                screen = mock.Mock(GAME=game)
+                screen.check_waiting_character.return_value = False
+                screen.get_warnings.return_value = []
+                with mock.patch("screens.planification.must_choose_sport", return_value=False):
+                    PlanificationScreen.ask_validate_planning(screen)
+                self.assertEqual(screen.validate_planning.called, next_step == "plan")
+
+        # The last athlete cannot be fired
+        for team in ([last_athlete], [last_athlete, recruit]):
+            game.team = team
+            screen = mock.Mock(GAME=game, athlete=last_athlete)
+            AthleteScreen.ask_fire_athlete(screen)
+            self.assertEqual(screen.create_yes_no_popup.called, len(team) == 2)
+            self.assertEqual(screen.create_message_popup.called, len(team) == 1)
+
+    def test_place_of_the_prodigy(self):
+        game = prepare_game(number_athletes=4, year=9)
+        for number_athletes, dilemma_id, is_reserved in (
+                (4, "talent_scout", True), (3, "talent_scout", False), (4, "simon_leak", False),
+                (4, None, False)):
+            with self.subTest(number_athletes=number_athletes, dilemma_id=dilemma_id):
+                game.team = game.team[:1] * number_athletes
+                game.dilemma = {} if dilemma_id is None else {"id": dilemma_id, "athlete_id": ""}
+                self.assertEqual(game.max_athletes, 5)
+                screen = mock.Mock(GAME=game)
+                RecruitScreen.ask_recruit_athlete(screen, athlete=game.team[0])
+                self.assertEqual(screen.create_message_popup.called, is_reserved)
+                self.assertEqual(screen.create_yes_no_popup.called, not is_reserved)
+        # This decision never occurs when the team is already full
+        game.team = game.team[:1] * 5
+        self.assertFalse(check_dilemma_conditions(GAME=game, dilemma_id="talent_scout"))
 
     def test_rooms_already_bought_are_displayed(self):
         game = prepare_game(year=8)
@@ -396,6 +480,27 @@ class TestTexts(unittest.TestCase):
                             self.assertNotIn("...", text)
         self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
         self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
+
+    def test_symbol_of_the_money(self):
+        for language in ("french", "english"):
+            for name in (language, f"dialogs_{language}"):
+                content = (PATH_PROJECT / f"resources/languages/{name}.json").read_text(
+                    encoding="utf-8")
+                self.assertNotIn("$", content)
+                self.assertNotIn("dollar", content)
+                # The symbol is always after the amount
+                self.assertIsNone(re.search(r"¤[\d@€\[]", content))
+        self.assertEqual(TEXT.add_currency("9,4 k"), "9,4 k\u00a0¤")
+        self.assertIn("\u00a0¤", TEXT.objectives["advance"])
+        self.assertEqual(
+            get_goal_text({"type": "money", "target": 150000}),
+            "Avoir 150\u00a0000\u00a0¤ dans les caisses")
+        # The coin only exists in the fonts of the game
+        for path in (PATH_TEXT_FONT, PATH_TITLE_FONT):
+            coin = CoreLabel(font_name=path, font_size=50).get_extents("¤")
+            old_path = path.replace("ElysiaSans", "Oxanium")
+            self.assertNotEqual(
+                coin, CoreLabel(font_name=old_path, font_size=50).get_extents("¤"))
 
     def test_number_of_followers(self):
         self.addCleanup(TEXT.change_language, TEXT.language)

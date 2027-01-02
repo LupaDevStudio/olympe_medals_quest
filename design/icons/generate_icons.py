@@ -301,9 +301,12 @@ ICONS: dict[str, list[tuple]] = {
 
     ### Information ###
 
+    # Coin with a propeller, because of the French pronunciation of the elys. It is also drawn in the fonts by design/fonts/generate_fonts.py
     "money": [
-        (MAIN, line("M31 40 V25 Q31 12 44 12 H68 Q82 12 82 26 V74 Q82 88 68 88 H44 Q31 88 31 75 "
-                    "V40", 13) + line("M11 41 H54 M11 59 H54", 10))
+        (MAIN, ring(50, 50, 43, 8) + "".join(
+            rotate(fill("M50 50 C34.6 45.8 27.6 24.8 44.4 17.1 C61.2 15 66.8 33.2 50 50Z", 1.5), angle)
+            for angle in (0, 120, 240))),
+        (CUT, disc(50, 50, 5))
     ],
     "flame": [
         (MAIN, fill("M51 4 C54 24 84 36 84 63 C84 83 69 97 50 97 C31 97 16 83 16 63 "
