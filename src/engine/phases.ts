@@ -1,13 +1,17 @@
 /** Beginning of a new trimester. */
 import { updateAchievements } from './achievements';
 import type { Athlete } from './athlete';
+import { chooseCustomAthlete, customizeAthlete } from './customAthletes';
 import { chooseDilemma } from './dilemmas';
-import { applyDialog, raiseSalaries, updateNotifications } from './events';
+import {
+  addImmediateNotifications, applyDialog, getEvent, raiseSalaries, updateNotifications,
+} from './events';
 import type { Game, MainAction } from './game';
 import { generateAthlete } from './generation';
 import { updateContracts, updateObjectives, updatePodiumGoals } from './goals';
-import { range } from './math';
+import { addOnce, range } from './math';
 import { randomInteger } from './random';
+import { USER_DATA } from './userData';
 
 /** Number of athletes who want to join the team for each new sport. */
 const RECRUITS_PER_SPORT = 3;
@@ -40,9 +44,16 @@ export function launchNewPhase(game: Game, isFight = false): MainAction {
 
   if (game.unlockedMenus.includes('recruit')) {
     const newSports = game.unlockedSports.filter(id => !previousSports.includes(id));
-    game.updateRecrutableAthletes(newSports.length > 0
+    const recruits = newSports.length > 0
       ? generateRecruitsForSports(game, newSports)
-      : range(getNumberRecruits(game)).map(() => generateAthlete(game)));
+      : range(getNumberRecruits(game)).map(() => generateAthlete(game));
+    const custom = chooseCustomAthlete(game, USER_DATA.customAthletes);
+    if (custom !== undefined) {
+      const athlete = recruits[0] ?? generateAthlete(game);
+      customizeAthlete(athlete, custom);
+      addOnce(recruits, [athlete]);
+    }
+    game.updateRecrutableAthletes(recruits);
   }
 
   if (game.unlockedModes.includes('salary_augmentation') && game.trimester === 1) {
@@ -61,6 +72,10 @@ export function launchNewPhase(game: Game, isFight = false): MainAction {
 /** Finish a dialog: the story begins after the introduction. */
 export function finishDialog(game: Game, dialogId: string): void {
   applyDialog(game, dialogId);
+  if (getEvent(dialogId).effects?.ending !== undefined) {
+    // Narcisse may have something to say about his room
+    addImmediateNotifications(game);
+  }
   if (dialogId === 'introduction') {
     launchNewPhase(game);
     updateAchievements(game);

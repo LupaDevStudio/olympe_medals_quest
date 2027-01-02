@@ -1,7 +1,9 @@
 /** Events of the story: conditions, notifications and effects of the dialogs. */
 import type { Athlete } from './athlete';
 import { updateAchievements } from './achievements';
-import { MASSAGES, MAX_RIVALS_MALUS, MIN_AGE_ATHLETE, MIN_LEVEL_SPECIALIST } from './constants';
+import {
+  MASSAGES, MAX_RIVALS_MALUS, MIN_AGE_ATHLETE, MIN_LEVEL_SPECIALIST, ROOM_CENTER,
+} from './constants';
 import { EVENTS, GameEvent, SPORTS, SPORTS_IDS } from './data';
 import type { Game } from './game';
 import { computeSalary, generateAthlete } from './generation';
@@ -21,14 +23,16 @@ const FIRST_PERFORMERS: Record<string, string[]> = {
 /** Limit of the raise of an athlete each year, the rest being asked the next year. */
 const MAX_YEARLY_RAISE = 0.5;
 /** Effects of the dialogs making some athletes unavailable. */
-const HARMFUL_EFFECTS = ['epidemic', 'partial_epidemic', 'injured_athlete'];
-const PROBABILITY_PARTIAL_EPIDEMIC = 0.4;
+export const HARMFUL_EFFECTS = ['epidemic', 'partial_epidemic', 'injured_athlete'];
 
 export function getEvent(dialogId: string): GameEvent {
   return Object.values(EVENTS).find(events => dialogId in events)?.[dialogId] ?? {};
 }
 
 /* Conditions */
+
+/** Minimum number of trimesters between two events of the same group. */
+const TRIMESTERS_GROUP = 6;
 
 type Condition = (game: Game, value: any) => boolean;
 
@@ -72,9 +76,13 @@ const CONDITIONS: Record<string, Condition> = {
     medal => medal.sport_id === id && medal.type_medal === 'gold')) === value,
   min_number_sports_category: (game, [category, number]) =>
     count(game.unlockedSports, id => SPORTS[id].category === category) >= number,
+  official_sport_available: (game, value) =>
+    (game.getAvailableOfficialSport() !== undefined) === value,
   without_cheating: game => !game.hasCheated,
   without_bankruptcy: (game, value) => !game.hasBeenBankrupt === value,
   before_ending: (game, value) => (game.ending === '') === value,
+  ending: (game, value) => game.ending === value,
+  not_ending: (game, value) => game.ending !== value,
   performed_activities: (game, value) => value.some((id: string) => id in game.firstPerformers),
   // Only just after a FIGHT with at least one athlete of the team
   fight_without_medal: (game, value) => (
@@ -125,6 +133,14 @@ export function isStoryEventPossible(game: Game, eventId: string): boolean {
     (game.year > year || (game.year === year && game.trimester >= trimester));
 }
 
+/** Whether an event of the same group has just been seen, or is about to be seen. */
+function isGroupBusy(game: Game, eventId: string, events: string[]): boolean {
+  const { group } = EVENTS.story[eventId];
+  return group !== undefined && Object.keys(EVENTS.story).some(id =>
+    EVENTS.story[id].group === group && (events.includes(id) ||
+      (getTrimestersSince(game, id) ?? TRIMESTERS_GROUP) < TRIMESTERS_GROUP));
+}
+
 /** Choose the athlete concerned by a notification. */
 export function chooseNotificationData(game: Game, eventId: string): void {
   const mode = getEvent(eventId).pass_athlete_name;
@@ -139,11 +155,18 @@ export function chooseNotificationData(game: Game, eventId: string): void {
   }
 }
 
+/** Get the dialog played just after another one, which also happens alone if it is possible later. */
+export function getContinuation(game: Game, dialogId: string): string | undefined {
+  const id = EVENTS.story[dialogId]?.continued_by;
+  return id !== undefined && !game.seenDialogs.includes(id) &&
+    checkConditions(game, EVENTS.story[id].conditions ?? {}) ? id : undefined;
+}
+
 /** Get the dialogs of the story which can take place now, in the order of the file. */
 function getStoryEvents(game: Game): string[] {
   const events: string[] = [];
   for (const [id, { conditions = {} }] of Object.entries(EVENTS.story)) {
-    if (!isStoryEventPossible(game, id)) {
+    if (!isStoryEventPossible(game, id) || isGroupBusy(game, id, events)) {
       continue;
     }
     // Some events are the direct continuation of another one of the same trimester
@@ -153,7 +176,7 @@ function getStoryEvents(game: Game): string[] {
       events.push(id);
     }
   }
-  return events;
+  return events.filter(id => !events.some(other => getContinuation(game, other) === id));
 }
 
 function chooseRandomEvent(game: Game): string | undefined {
@@ -274,11 +297,13 @@ const EFFECTS: Record<string, Effect> = {
   unlocked_menus: (game, value) => addOnce(game.unlockedMenus, value),
   unlocked_activities: (game, value) => addOnce(game.unlockedActivities, value),
   tutorials: (game, value) => { game.pendingTutorials.push(...value); },
+  guides: (game, value) => addOnce(game.pendingGuides, value),
   objectives: game => generateObjectives(game),
   recruits: addBasicRecruits,
   epidemic: (game, value) => spreadEpidemic(game, value),
-  partial_epidemic: (game, value) =>
-    spreadEpidemic(game, value, PROBABILITY_PARTIAL_EPIDEMIC),
+  // Duration, and probability for each athlete who is not already ill or injured
+  partial_epidemic: (game, [timeAbsent, probability]) =>
+    spreadEpidemic(game, timeAbsent, probability),
   injured_athlete: (game, value, athleteId) => {
     const athlete = game.team.find(({ id }) => id === athleteId);
     if (athlete !== undefined && !athlete.isHurt) {
@@ -315,6 +340,7 @@ const EFFECTS: Record<string, Effect> = {
     // The last FIGHT has just been finished
     game.endingEdition = game.currentEdition;
     game.pendingTutorials.push('endless');
+    game.replaceShadyActivities();
   },
 };
 
@@ -327,6 +353,7 @@ export const KNOWN_EFFECTS = Object.keys(EFFECTS);
  * The introduction is also followed by the first trimester.
  */
 export function applyDialog(game: Game, dialogId: string): void {
+  const continuation = getContinuation(game, dialogId);
   USER_DATA.markDialogsAsSeen([dialogId]);
   addOnce(game.seenDialogs, [dialogId]);
   game.dialogsDates[dialogId] = game.date;
@@ -338,16 +365,22 @@ export function applyDialog(game: Game, dialogId: string): void {
   beginSponsors(game);
   removeFrom(game.notificationsList, dialogId);
   updateAchievements(game);
+  if (continuation !== undefined) {
+    applyDialog(game, continuation);
+  }
 }
 
 /** Get the tutorials that the user has already discovered, to not reveal the rest of the story. */
 export function getKnownTutorials(games: Game[]): string[] {
   const known = new Set(games.flatMap(game => [
     ...game.seenDialogs.flatMap(id => getEvent(id).effects?.tutorials ?? []),
+    // Dialog of the previous versions, which has been removed
+    ...(game.seenDialogs.includes('simon_planning_board') ? ['templates'] : []),
     // These ones do not depend on a dialog
     ...(game.objectives.length > 0 ? ['objectives'] : []),
     ...('sponsors' in game.counters ? ['contracts'] : []),
     ...('event' in game.counters ? ['event'] : []),
+    ...(game.getRoomLevel(ROOM_CENTER) > 0 ? ['center'] : []),
     ...(game.ending !== '' ? ['endless'] : []),
   ]));
   return Object.keys(TEXT.data.tutorial).filter(id => known.has(id));

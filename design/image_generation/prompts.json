@@ -178,6 +178,11 @@
                 "disinterested": {
                     "face": "an indifferent look, half-closed eyelids, eyes turned to the side",
                     "pose": "The head is slightly turned to the side."
+                },
+                "worry": {
+                    "face": "a worried look, inner eyebrows raised, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.8
                 }
             }
         },
@@ -224,10 +229,12 @@
                 },
                 "disinterested": {
                     "face": "an unimpressed look, closed mouth",
-                    "pose": "The head is slightly turned to the side."
+                    "pose": "The head is slightly turned to the side.",
+                    "gesture": "One hand holds a slim black pen with a golden clip upright next to her shoulder, between two fingers. The other arm stays down, out of the image."
                 },
                 "worry": {
-                    "face": "a worried look, closed mouth"
+                    "face": "a worried look, closed mouth",
+                    "gesture": "One hand holds a slim black pen with a golden clip, with the end of the pen against her lower lip. The other arm stays down, out of the image."
                 },
                 "happy_clay": {
                     "face": "a soft amused smile, with one small smudge of wet greyish brown clay on the tip of her nose",
@@ -237,6 +244,12 @@
                     "face": "a shy smile, with one small smudge of wet greyish brown clay on the tip of her nose",
                     "pose": "The head is slightly lowered.",
                     "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
+                },
+                "thinking": {
+                    "face": "a thoughtful look, eyes looking up to the side, closed mouth",
+                    "pose": "The head is slightly tilted to the side.",
+                    "gesture": "One hand holds a slim black pen with a golden clip, its tip up, with the end of the pen resting against her chin. The other arm stays down, out of the image.",
+                    "strength": 0.8
                 }
             }
         },
@@ -299,6 +312,16 @@
                     "face": "a melancholic look, inner eyebrows raised, eyes looking down, closed mouth",
                     "pose": "The head is slightly lowered.",
                     "strength": 0.8
+                },
+                "embarrassed": {
+                    "face": "an uncomfortable look, inner eyebrows slightly raised, eyes turned away to the side, tight closed mouth",
+                    "pose": "The head is slightly turned to the side.",
+                    "strength": 0.7
+                },
+                "blushing": {
+                    "face": "an offended embarrassed look, eyes turned away to the side, tight closed mouth, a clear pink blush on both cheeks",
+                    "pose": "The head is slightly turned to the side.",
+                    "strength": 0.9
                 }
             }
         },
@@ -455,6 +478,16 @@
                     "face": "a stiff nervous smile showing the teeth, inner eyebrows raised, eyes looking away",
                     "pose": "The head is slightly tilted to the side.",
                     "strength": 0.9
+                },
+                "proud": {
+                    "face": "a smug closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
+                    "gesture": "One hand holds the lapel of his blazer, next to the golden pin. The other arm stays down, out of the image.",
+                    "strength": 0.8
+                },
+                "disinterested": {
+                    "face": "a condescending bored look, eyes turned to the side, closed mouth",
+                    "pose": "The head is slightly turned to the side."
                 }
             }
         },
@@ -595,8 +628,8 @@
                     "face": "a big enthusiastic smile"
                 },
                 "proud": {
-                    "face": "a confident smile, eyes closed",
-                    "pose": "The chin is slightly raised."
+                    "face": "a confident smile",
+                    "pose": "His eyes are gently closed. The chin is slightly raised."
                 },
                 "embarrassed": {
                     "face": "an awkward smile",
@@ -606,6 +639,49 @@
                 "sad": {
                     "face": "a dejected look, eyes open and closed mouth",
                     "pose": "The head is slightly lowered."
+                }
+            }
+        },
+        "clio": {
+            "description": "an elegant woman of about thirty with auburn shoulder-length wavy hair, side-swept bangs, bright green eyes, a strict and impeccable look, a perfectly ironed white shirt buttoned up to the collar and dark teal braces",
+            "original": {
+                "file": "clio.png",
+                "head": {
+                    "top": 0.078,
+                    "chin": 0.752,
+                    "center": 0.49
+                }
+            },
+            "eyes": "bright green eyes",
+            "features": "wavy auburn hair",
+            "expressions": {
+                "happy": {
+                    "face": "a small satisfied closed-mouth smile",
+                    "pose": "Her eyes are gently closed and her eyebrows are relaxed.",
+                    "strength": 0.8
+                },
+                "proud": {
+                    "face": "a confident closed-mouth smile",
+                    "pose": "The chin is slightly raised.",
+                    "strength": 0.7
+                },
+                "surprised": {
+                    "face": "horrified surprise, raised eyebrows, lips parted",
+                    "strength": 0.8
+                },
+                "sad": {
+                    "face": "a worried look, inner eyebrows raised, closed mouth",
+                    "pose": "The head is slightly lowered."
+                },
+                "disinterested": {
+                    "face": "an unimpressed look, one eyebrow slightly raised, eyes looking to the side, closed mouth",
+                    "pose": "The head is slightly turned to the side."
+                },
+                "angry": {
+                    "face": "a furious look, frowning eyebrows, closed mouth"
+                },
+                "malicious": {
+                    "face": "a sly closed-mouth smile, half-closed eyelids"
                 }
             }
         }
@@ -632,7 +708,7 @@
                 "olympe",
                 "phil"
             ],
-            "prompt": "The woman of image 1 and the man of image 2 stand side by side on a terrace at night, close to each other, smiling tenderly, his arm around her shoulders. Together they hold a large unrolled architect's plan of a house, without any readable text. She keeps her glasses and her navy blue suit, he wears his beige trench coat. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the couple in the centre."
+            "prompt": "The woman of image 1 and the man of image 2 are old friends sharing a big cheerful friendly hug on a terrace at night, standing, both laughing with their eyes closed, arms around each other's shoulders. A warm platonic friendship, not a couple. She keeps her glasses and her navy blue suit, he wears his beige trench coat with a little cake cream on the sleeve. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the two friends in the centre."
         },
         "adaptative_logo_back.png": {
             "kind": "square",
@@ -718,9 +794,13 @@
             "kind": "background",
             "prompt": "View from the deck of a tiny old wooden fishing boat in the middle of the sea, on a sunny morning. In the foreground, the worn wooden bow with peeling white and blue paint, a coiled rope, an old fishing rod, and a handmade clay vase stuck upside down in the planks to plug a hole. Pile of suitcases on the left. In front, the calm blue sea up to the horizon, a small green island in the distance, light clouds and a few seagulls."
         },
+        "backgrounds/ferry.jpg": {
+            "kind": "background",
+            "prompt": "The open upper deck of an old second-hand ferry moored in the small harbour of a green island, on a sunny morning. Long rows of faded blue plastic seats, freshly repainted white railings, a big funnel, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, a few colourful small houses and green hills. The centre of the image is open and uncluttered. Nobody on the deck, no animal, a cheerful mood."
+        },
         "backgrounds/fight_harbour.jpg": {
             "kind": "background",
-            "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. A gigantic futuristic stadium with white arches and spotlights dominates the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."
+            "prompt": "View from the deck of a tiny wooden fishing boat arriving in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches and spotlights dominates the car park, the whole city and the sea. Many colourful flags without any symbol along the quays, big luxurious white ships on both sides, which make the small wooden bow in the foreground look ridiculous."
         },
         "backgrounds/fight_reception.jpg": {
             "kind": "background",
@@ -878,6 +958,10 @@
             "kind": "room",
             "prompt": "A small open-plan office with a black table, a laptop, a pizza delivery bag, a mover's trolley with cardboard boxes, a pin board covered with small blank notes, daylight."
         },
+        "backgrounds/training_center.jpg": {
+            "kind": "room",
+            "prompt": "The spotless hall of a modern sports academy, dumbbells perfectly sorted by size and colour on long racks, folded white towels in aligned piles, parallel white lines on a shining floor, small stands at the back, large windows, cool morning light."
+        },
         "backgrounds/massage_room.jpg": {
             "kind": "room",
             "prompt": "A quiet massage room with a white table, rolled towels, candles, flowers, an ornate mirror, soft pink and cream colours, dim warm light."
@@ -1034,6 +1118,7 @@
         "icons/achievements/contracts.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/cooking_contest.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/fake_athletes.png": "Drawn by design/icons/generate_icons.py",
+        "icons/achievements/seagulls.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/honour_bet.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/sandcastle.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/speech.png": "Drawn by design/icons/generate_icons.py",
@@ -1045,7 +1130,7 @@
         "icons/achievements/gold_3.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/gold_all.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/hurt_team.png": "Drawn by design/icons/generate_icons.py",
-        "icons/achievements/medals_50.png": "Drawn by design/icons/generate_icons.py",
+        "icons/achievements/medals_100.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/medals_athlete.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/medals_sports.png": "Drawn by design/icons/generate_icons.py",
         "icons/achievements/no_athletes.png": "Drawn by design/icons/generate_icons.py",
@@ -1088,7 +1173,6 @@
         "icons/sports/acrobatic-bow.png": "Drawn by design/pictograms/generate_icons.py",
         "icons/sports/arc-escalation.png": "Drawn by design/pictograms/generate_icons.py",
         "icons/achievements.png": "Drawn by design/icons/generate_icons.py",
-        "icons/activities_menu.png": "Drawn by design/icons/generate_icons.py",
         "icons/calendar.png": "Drawn by design/icons/generate_icons.py",
         "icons/delete.png": "Drawn by design/icons/generate_icons.py",
         "icons/detailed_view.png": "Drawn by design/icons/generate_icons.py",
@@ -1123,6 +1207,7 @@
         "icons/categories/press.png": "Drawn by design/icons/generate_icons.py",
         "icons/categories/secrets.png": "Drawn by design/icons/generate_icons.py",
         "icons/categories/sports.png": "Drawn by design/icons/generate_icons.py",
-        "icons/categories/stats.png": "Drawn by design/icons/generate_icons.py"
+        "icons/categories/stats.png": "Drawn by design/icons/generate_icons.py",
+        "icons/pin.png": "Drawn by design/icons/generate_icons.py"
     }
 }

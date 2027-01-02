@@ -1,0 +1,87 @@
+{
+    "olympe": {
+        "name": "Olympe",
+        "title": "Presidente de Elysia",
+        "voice": "olympe"
+    },
+    "hector": {
+        "name": "Heitor",
+        "title": "Ministro do Esporte de Elysia",
+        "voice": "hector"
+    },
+    "phil": {
+        "name": "Phil",
+        "title": "Oleiro",
+        "voice": "phil"
+    },
+    "phil_coach": {
+        "name": "Phil",
+        "title": "Treinador esportivo de Elysia",
+        "voice": "phil"
+    },
+    "atlas": {
+        "name": "Atlas",
+        "title": "Presidente do FIGHT",
+        "voice": "atlas"
+    },
+    "journalist": {
+        "name": "Ariadne",
+        "title": "Jornalista oficial da Voz dos Campeões",
+        "voice": "ariane"
+    },
+    "ariane": {
+        "name": "Ariadne",
+        "title": "Jornalista da Elysia News",
+        "voice": "ariane"
+    },
+    "theresa": {
+        "name": "Teresa",
+        "title": "Cozinheira - A boa comida do Gatho",
+        "voice": "theresa"
+    },
+    "diana": {
+        "name": "Diana",
+        "title": "Irmã caçula de Phil, médica",
+        "voice": "diana"
+    },
+    "simon": {
+        "name": "Simão",
+        "title": "Pedreiro oficial de Elysia",
+        "voice": "simon"
+    },
+    "narcisse": {
+        "name": "Narciso",
+        "title": "Advogado e lobista de Elysia",
+        "voice": "narcisse"
+    },
+    "daphne": {
+        "name": "Dafne",
+        "title": "Conselheira de Hesperia",
+        "voice": "daphne"
+    },
+    "midas": {
+        "name": "Midas",
+        "title": "Treinador esportivo de Hesperia",
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argos",
+        "title": "Atendente do guichê 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspetor da Federação Mundial dos Halteres",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Ícaro",
+        "title": "Estagiário",
+        "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clio",
+        "title": "Diretora da Agência Aotrampo",
+        "voice": "clio"
+    }
+}

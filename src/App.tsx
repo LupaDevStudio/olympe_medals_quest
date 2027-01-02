@@ -15,11 +15,13 @@ import { USER_DATA } from './engine/userData';
 import { GuideLayer } from './guides/GuideLayer';
 import { setRootView } from './guides/targets';
 import { TEXT } from './i18n/text';
+import { PortraitsFactory } from './portraits/PortraitsFactory';
 import { readSaves, writeSaves } from './storage/saves';
 import { COLORS, LayoutProvider } from './theme';
 
 const SCREENS_WITHOUT_GAME: ScreenId[] = [
-  'home', 'settings', 'save', 'credits', 'achievements', 'tutorial'];
+  'home', 'settings', 'save', 'credits', 'achievements', 'tutorial', 'custom_athletes',
+  'custom_editor', 'dialogs_viewer'];
 
 async function loadUserData(): Promise<void> {
   const data = await readSaves();
@@ -37,7 +39,8 @@ function useSaveInBackground(): void {
       if (state !== 'background') {
         return;
       }
-      if (!SCREENS_WITHOUT_GAME.includes(ROUTER.current.id)) {
+      const { id, params } = ROUTER.current;
+      if (!SCREENS_WITHOUT_GAME.includes(id) && !('previewGame' in params)) {
         USER_DATA.games[SESSION.gameId]?.setLastTimePlayed();
       }
       USER_DATA.save();
@@ -52,6 +55,7 @@ function MainApp() {
   return (
     <LayoutProvider>
       <MusicPlayer />
+      <PortraitsFactory />
       <OverlayHost><CurrentScreen /></OverlayHost>
       <GuideLayer />
       <AchievementNotifier />

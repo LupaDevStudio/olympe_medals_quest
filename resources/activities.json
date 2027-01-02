@@ -220,13 +220,7 @@
             ]
         ]
     },
-    "tribune_1": {
-        "can_be_done_when_ill": true,
-        "can_be_done_when_hurt": true,
-        "all_trimester": true,
-        "price": 0
-    },
-    "tribune_2": {
+    "tribune": {
         "can_be_done_when_ill": true,
         "can_be_done_when_hurt": true,
         "all_trimester": true,
@@ -291,6 +285,20 @@
         "all_trimester": true
     },
     "competition_world_1": {
+        "price": 10000,
+        "effects": [
+            [
+                "fatigue",
+                0.2
+            ],
+            [
+                "injury_risk",
+                0.08
+            ]
+        ],
+        "all_trimester": true
+    },
+    "competition_national_2": {
         "price": 10000,
         "effects": [
             [
@@ -992,5 +1000,29 @@
         "can_be_done_when_hurt": true,
         "price": 120000,
         "rivals_malus": 0.1
+    },
+    "secret_letter": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "is_honest": true,
+        "price": 10000,
+        "research_progress": 0.08
+    },
+    "secret_praise": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "is_honest": true,
+        "price": 40000,
+        "rivals_malus": 0.03
+    },
+    "secret_feast": {
+        "category": "secrets",
+        "can_be_done_when_ill": true,
+        "can_be_done_when_hurt": true,
+        "is_honest": true,
+        "price": 90000,
+        "rivals_malus": 0.08
     }
 }

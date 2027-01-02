@@ -20,6 +20,7 @@ import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SkillsList } from '../components/Skills';
 import { Touchable } from '../components/Touchable';
 import type { Athlete } from '../engine/athlete';
+import { MAX_PINNED_SPORTS } from '../engine/constants';
 import { Game, getMedalYear } from '../engine/game';
 import { getHealthText, getPotentialText, getTraitDescription } from '../engine/labels';
 import { TEXT } from '../i18n/text';
@@ -47,6 +48,16 @@ function askFireAthlete(game: Game, athlete: Athlete): void {
   });
 }
 
+/** Change the sports displayed on the portrait. */
+function togglePinnedSport(game: Game, athlete: Athlete, sportId: string): void {
+  if (athlete.togglePinnedSport(sportId, game.unlockedSports)) {
+    SESSION.save();
+    return;
+  }
+  const { pin_full_title: title, pin_full: text } = TEXT.data.athlete;
+  openMessage({ title, text: text.replace('@', String(MAX_PINNED_SPORTS)) });
+}
+
 function MainInformation({ athlete, width }: { athlete: Athlete; width: number }) {
   const unit = useUnit();
   const game = useGame();
@@ -60,7 +71,9 @@ function MainInformation({ athlete, width }: { athlete: Athlete; width: number }
     <Card width={width}>
       <Row gap={SIZES.margin} style={{ padding: margin }}>
         <View style={{ gap: margin }}>
-          <AthletePortrait athlete={athlete} size={portraitSize} hasBadge hasHurtIcon />
+          <Touchable guideId="portrait" style={{}}>
+            <AthletePortrait athlete={athlete} size={portraitSize} hasBadge hasHurtIcon />
+          </Touchable>
           {canFire && (
             <Button
               label={TEXT.data.athlete.fire} color="red" width={portraitSize}
@@ -171,6 +184,10 @@ export function AthleteScreen({ athlete }: ScreensParams['athlete']) {
                     <SkillsList
                       skills={athlete.getSkills(mainSport)} mainSport={mainSport}
                       width={0.9 * cardWidth - 3 * unit}
+                      {...game.team.includes(athlete) ? {
+                        pinnedSports: athlete.getDisplayedSports(game.unlockedSports),
+                        onPin: (sportId: string) => togglePinnedSport(game, athlete, sportId),
+                      } : {}}
                     />
                   </View>
                 )}

@@ -1,5 +1,10 @@
-/** Bars of the competitors going up until their final position, then medals and result. */
-import React, { useEffect, useRef, useState } from 'react';
+/**
+ * Bars of the competitors going up until their final position, then medals and result.
+ *
+ * The bars are moved by the phone itself, without any update of React, which would be too slow for
+ * each image. React only updates the points several times per second, and the main steps.
+ */
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, View } from 'react-native';
 
 import type { Overlay } from '../app/overlays';
@@ -10,8 +15,10 @@ import { FittedLabel, Label } from '../components/Label';
 import { Medal, MEDALS_TYPES } from '../components/Medal';
 import { playEffect } from '../audio/effects';
 import type { Competitor } from '../engine/competitions';
+import { count } from '../engine/math';
 import { TEXT } from '../i18n/text';
 import { Pictogram } from '../pictograms/Pictogram';
+import { PORTRAITS } from '../portraits/images';
 import { COLORS, FONT_SIZES, RADIUS, SIZES, useLayout } from '../theme';
 
 /* Durations in seconds */
@@ -21,7 +28,17 @@ const CLIMB_DURATION = 5;
 /** Moments of the bronze, silver and gold medals, then of the result, after the climb. */
 const MEDALS_TIMES = [0.7, 1.4, 2.4];
 const RESULT_TIME = 3.2;
-const CLIMB_END = INTRODUCTION_DURATION + START_DURATION + CLIMB_DURATION;
+const MOVE_DURATION = START_DURATION + CLIMB_DURATION;
+const CLIMB_END = INTRODUCTION_DURATION + MOVE_DURATION;
+const ANIMATION_DURATION = CLIMB_END + RESULT_TIME;
+/** Fall of a medal, in milliseconds. */
+const MEDAL_DURATION = 650;
+/** The rebounds are already at the end: `Easing.out` would put them at the beginning. */
+export const MEDAL_EASING = Easing.bounce;
+/** Number of parts of the move of a bar, each one having a constant speed. */
+const NUMBER_PARTS = 90;
+/** Time between two updates of the points, in milliseconds. */
+const UPDATE_DURATION = 60;
 
 /* Heights compared to the highest bar */
 const MIN_HEIGHT = 0.35;
@@ -37,7 +54,7 @@ const POINTS_HEIGHT = 22;
 const MEDAL_HEIGHT = 40;
 
 /** Height of the bars after the introduction, `time` being in seconds. */
-export function getClimbHeight(time: number): number {
+function getClimbHeight(time: number): number {
   if (time <= START_DURATION) {
     return START_HEIGHT * time / START_DURATION;
   }
@@ -52,6 +69,25 @@ function getFinalHeight(points: number, { minimum, maximum }: Limits): number {
     : MIN_HEIGHT + (1 - MIN_HEIGHT) * (points - minimum) / (maximum - minimum);
 }
 
+/** Successive heights of a bar at regular intervals, until its final one. */
+export function getTrajectory(finalHeight: number, index: number): number[] {
+  const heights = [0];
+  for (let part = 1; part < NUMBER_PARTS; part++) {
+    const time = MOVE_DURATION * part / NUMBER_PARTS;
+    const base = getClimbHeight(time);
+    const wave = AMPLITUDE_WAVES * base * Math.sin(2.3 * time + 2.4 * index);
+    heights.push(Math.min(Math.max(base + wave, heights[part - 1]), finalHeight));
+  }
+  return [...heights, finalHeight];
+}
+
+/** Height of a bar when a part of the move, between 0 and 1, has been done. */
+export function getHeight(trajectory: number[], progress: number): number {
+  const position = Math.min(Math.max(progress, 0), 1) * NUMBER_PARTS;
+  const part = Math.min(Math.floor(position), NUMBER_PARTS - 1);
+  return trajectory[part] + (position - part) * (trajectory[part + 1] - trajectory[part]);
+}
+
 /** Points displayed above a bar during its climb. */
 function getPoints(height: number, { minimum, maximum }: Limits): number {
   return Math.floor(height <= MIN_HEIGHT
@@ -59,15 +95,57 @@ function getPoints(height: number, { minimum, maximum }: Limits): number {
     : minimum + (maximum - minimum) * (height - MIN_HEIGHT) / (1 - MIN_HEIGHT));
 }
 
+/** Part of the move already done, given regularly to the points of all the columns. */
+class Clock {
+  progress = 0;
+  private listeners = new Set<() => void>();
+
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => { this.listeners.delete(listener); };
+  }
+
+  update(progress: number): void {
+    this.progress = progress;
+    this.listeners.forEach(listener => listener());
+  }
+}
+
 /* Column of a competitor */
 
-type ColumnProps = {
+type Bar = {
   competitor: Competitor;
   isOurs: boolean;
+  finalHeight: number;
+  trajectory: number[];
+  /** Part of the move after which the bar does not go up anymore. */
+  end: number;
+};
+
+type PointsProps = { bar: Bar; limits: Limits; clock: Clock; isStopped: boolean; color: string };
+
+function Points({ bar, limits, clock, isStopped, color }: PointsProps) {
+  const { unit } = useLayout();
+  const [points, setPoints] = useState(0);
+  useEffect(() => isStopped ? undefined : clock.subscribe(
+    () => setPoints(getPoints(getHeight(bar.trajectory, clock.progress), limits))),
+  [bar, limits, clock, isStopped]);
+  return (
+    <Label
+      font="title" size={15} color={color} lines={1} align="center"
+      style={{ height: POINTS_HEIGHT * unit, width: '100%' }}>
+      {isStopped ? bar.competitor.points : points}
+    </Label>
+  );
+}
+
+type ColumnProps = {
+  bar: Bar;
+  limits: Limits;
+  clock: Clock;
+  /** Same progress as the one of the clock, but known by the phone at each image. */
+  progress: Animated.Value;
   hasFlag: boolean;
-  /** Height of the bar compared to the highest one, and points above it. */
-  ratio: number;
-  points: number;
   isStopped: boolean;
   hasMedal: boolean;
   isFinished: boolean;
@@ -77,12 +155,12 @@ type ColumnProps = {
   height: number;
 };
 
-function Column({
-  competitor, isOurs, hasFlag, ratio, points, isStopped, hasMedal, isFinished, isImmediate, width,
+const Column = memo(({
+  bar, limits, clock, progress, hasFlag, isStopped, hasMedal, isFinished, isImmediate, width,
   height,
-}: ColumnProps) {
+}: ColumnProps) => {
   const { unit } = useLayout();
-  const { athlete, position } = competitor;
+  const { competitor: { athlete, position }, isOurs, finalHeight, trajectory } = bar;
   const [flash] = useState(() => new Animated.Value(0));
   const [medal] = useState(() => new Animated.Value(0));
   useEffect(() => {
@@ -94,7 +172,7 @@ function Column({
   useEffect(() => {
     if (hasMedal) {
       Animated.timing(medal, {
-        toValue: 1, duration: isImmediate ? 0 : 450, easing: Easing.out(Easing.bounce),
+        toValue: 1, duration: isImmediate ? 0 : MEDAL_DURATION, easing: MEDAL_EASING,
         useNativeDriver: true,
       }).start();
     }
@@ -105,22 +183,45 @@ function Column({
   const portraitSize = Math.min(0.86 * width, 90 * unit);
   const bottomHeight = portraitSize + (NAME_HEIGHT + FLAG_HEIGHT + 14) * unit;
   const maxBarHeight = height - bottomHeight - (POINTS_HEIGHT + MEDAL_HEIGHT + 6) * unit;
-  const barHeight = ratio * maxBarHeight;
-  const radius = Math.min(RADIUS.small * unit, barHeight / 2);
-  const barWidth = 0.6 * width;
+  const barHeight = finalHeight * maxBarHeight;
+  const radius = RADIUS.small * unit;
   const hasPodium = position <= MEDALS_TYPES.length;
+  // The bar has its final size from the beginning, and it goes out of the bottom of the column
+  const translateY = useMemo(() => progress.interpolate({
+    inputRange: trajectory.map((_, part) => part / NUMBER_PARTS),
+    outputRange: trajectory.map(value => (finalHeight - value) * maxBarHeight),
+    extrapolate: 'clamp',
+  }), [progress, trajectory, finalHeight, maxBarHeight]);
   return (
     <View
+      collapsable={false}
       style={{ width, alignItems: 'center', opacity: isFinished && !hasPodium && !isOurs ? 0.45 : 1 }}>
-      <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}>
-        {/* Empty part of the bar */}
+      <View style={{ flex: 1, width, alignItems: 'center', justifyContent: 'flex-end' }}>
         <View
           style={{
-            position: 'absolute', bottom: 0, height: maxBarHeight, width: barWidth,
-            borderRadius: RADIUS.small * unit, backgroundColor: COLORS.cardInCard,
-          }}
-        />
-        <View style={{ height: MEDAL_HEIGHT * unit, justifyContent: 'flex-end' }}>
+            height: maxBarHeight, width: 0.6 * width, borderRadius: radius, overflow: 'hidden',
+            backgroundColor: COLORS.cardInCard,
+          }}>
+          <Animated.View
+            style={{
+              position: 'absolute', bottom: 0, width: '100%', height: barHeight,
+              borderTopLeftRadius: radius, borderTopRightRadius: radius, backgroundColor: color,
+              overflow: 'hidden', transform: [{ translateY }],
+            }}>
+            <View style={{ width: '34%', height: '100%', backgroundColor: COLORS.track }} />
+            <Animated.View
+              style={{
+                position: 'absolute', width: '100%', height: '100%', opacity: flash,
+                backgroundColor: COLORS.white,
+              }}
+            />
+          </Animated.View>
+        </View>
+        <Animated.View
+          style={{
+            position: 'absolute', bottom: barHeight, width, alignItems: 'center',
+            transform: [{ translateY }],
+          }}>
           {hasPodium ? (
             <Animated.View
               style={{
@@ -136,25 +237,10 @@ function Column({
           ) : isFinished && isOurs && (
             <Label font="title" size={22} color={COLORS.gold}>{TEXT.getPosition(position)}</Label>
           )}
-        </View>
-        <Label
-          font="title" size={15} color={textColor} lines={1}
-          style={{ height: POINTS_HEIGHT * unit }}>
-          {points}
-        </Label>
-        <View
-          style={{
-            width: barWidth, height: barHeight, borderRadius: radius, backgroundColor: color,
-            overflow: 'hidden',
-          }}>
-          <View style={{ width: '34%', height: '100%', backgroundColor: COLORS.track }} />
-          <Animated.View
-            style={{
-              position: 'absolute', width: '100%', height: '100%', opacity: flash,
-              backgroundColor: COLORS.white,
-            }}
+          <Points
+            bar={bar} limits={limits} clock={clock} isStopped={isStopped} color={textColor}
           />
-        </View>
+        </Animated.View>
       </View>
       <View style={{ height: bottomHeight, alignItems: 'center', paddingTop: 8 * unit }}>
         <View style={{ borderRadius: RADIUS.portrait * unit, borderWidth: 1.5 * unit, borderColor: color }}>
@@ -171,9 +257,32 @@ function Column({
       </View>
     </View>
   );
-}
+});
 
 /* Animation */
+
+/** Main steps of the animation: React only updates the columns when one of them changes. */
+type Steps = { numberStopped: number; numberMedals: number; isFinished: boolean };
+
+function getSteps(bars: Bar[], time: number): Steps {
+  const progress = (time - INTRODUCTION_DURATION) / MOVE_DURATION;
+  return {
+    numberStopped: count(bars, ({ end }) => progress >= end),
+    numberMedals: count(MEDALS_TIMES, moment => time >= CLIMB_END + moment),
+    isFinished: time >= ANIMATION_DURATION,
+  };
+}
+
+function createBars(competitors: Competitor[], athleteId: string, limits: Limits): Bar[] {
+  return competitors.map((competitor, index) => {
+    const finalHeight = getFinalHeight(competitor.points, limits);
+    const trajectory = getTrajectory(finalHeight, index);
+    return {
+      competitor, finalHeight, trajectory, isOurs: competitor.athlete.id === athleteId,
+      end: trajectory.indexOf(finalHeight) / NUMBER_PARTS,
+    };
+  });
+}
 
 type Props = {
   overlay: Overlay;
@@ -196,71 +305,65 @@ export function CompetitionAnimation({
   onFinish,
 }: Props) {
   const { width, height, unit, insets } = useLayout();
-  const [time, setTime] = useState(0);
+  // The competitors do not change during the animation
+  const [{ limits, bars, clock, progress }] = useState(() => {
+    const points = competitors.map(competitor => competitor.points);
+    const newLimits = { minimum: Math.min(...points), maximum: Math.max(...points) };
+    return {
+      limits: newLimits, bars: createBars(competitors, athleteId, newLimits), clock: new Clock(),
+      progress: new Animated.Value(0),
+    };
+  });
+  const [steps, setSteps] = useState(() => getSteps(bars, 0));
   const [isImmediate, setImmediate] = useState(false);
-  const heights = useRef(competitors.map(() => 0));
-  const stoppedIds = useRef(new Set<string>());
-  const numberMedals = useRef(0);
+  const previousSteps = useRef(steps);
 
-  const limits = {
-    minimum: Math.min(...competitors.map(({ points }) => points)),
-    maximum: Math.max(...competitors.map(({ points }) => points)),
-  };
-  const isFinished = isImmediate || time >= CLIMB_END + RESULT_TIME;
+  const isFinished = isImmediate || steps.isFinished;
   useEffect(() => {
     if (isFinished) {
+      progress.stopAnimation();
+      progress.setValue(1);
+      PORTRAITS.pause(0);
       playEffect(isPodium ? 'victory' : 'defeat');
       return undefined;
     }
-    let lastTime = Date.now();
-    let frame = requestAnimationFrame(function update() {
-      const now = Date.now();
-      // A slow frame must not hide a part of the animation
-      const delay = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
-      setTime(current => current + delay);
-      frame = requestAnimationFrame(update);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [isFinished, isPodium]);
-
-  const climbTime = time - INTRODUCTION_DURATION;
-  const columns = competitors.map((competitor, index) => {
-    const finalHeight = getFinalHeight(competitor.points, limits);
-    if (isImmediate || time >= CLIMB_END) {
-      heights.current[index] = finalHeight;
-    } else if (climbTime > 0) {
-      const base = getClimbHeight(climbTime);
-      const wave = AMPLITUDE_WAVES * base * Math.sin(2.3 * climbTime + 2.4 * index);
-      heights.current[index] = Math.min(Math.max(base + wave, heights.current[index]), finalHeight);
-    }
-    const ratio = heights.current[index];
-    const isStopped = ratio >= finalHeight;
-    // The bronze medal comes first
-    const medalTime = CLIMB_END + MEDALS_TIMES[MEDALS_TYPES.length - competitor.position];
-    return {
-      competitor, ratio, isStopped, isOurs: competitor.athlete.id === athleteId,
-      points: isStopped ? competitor.points : getPoints(ratio, limits),
-      hasMedal: isImmediate || time >= medalTime,
+    PORTRAITS.pause(1000 * ANIMATION_DURATION);
+    Animated.timing(progress, {
+      toValue: 1, delay: 1000 * INTRODUCTION_DURATION, duration: 1000 * MOVE_DURATION,
+      easing: Easing.linear, useNativeDriver: true,
+    }).start();
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const time = (Date.now() - start) / 1000;
+      clock.update((time - INTRODUCTION_DURATION) / MOVE_DURATION);
+      const newSteps = getSteps(bars, time);
+      setSteps(current => current.numberStopped === newSteps.numberStopped &&
+        current.numberMedals === newSteps.numberMedals &&
+        current.isFinished === newSteps.isFinished ? current : newSteps);
+    }, UPDATE_DURATION);
+    return () => {
+      clearInterval(timer);
+      PORTRAITS.pause(0);
     };
-  });
+  }, [isFinished, isPodium, bars, clock, progress]);
 
   // Sounds of the bars which stop and of the medals
-  const medals = isImmediate ? 0 : MEDALS_TIMES.filter(moment => time >= CLIMB_END + moment).length;
+  const ends = bars.map(({ end }) => end).sort((first, second) => first - second);
+  const lastEnd = steps.numberStopped === 0 ? -1 : ends[steps.numberStopped - 1];
   useEffect(() => {
-    const stopped = columns.filter(({ isStopped }) => isStopped);
-    const newStopped = stopped.filter(({ competitor }) => !stoppedIds.current.has(competitor.athlete.id));
-    if (newStopped.length > 0 && !isImmediate) {
-      playEffect(newStopped.some(({ isOurs }) => isOurs) ? 'score' : 'click');
+    const { numberStopped, numberMedals } = previousSteps.current;
+    previousSteps.current = steps;
+    if (steps.numberStopped > numberStopped) {
+      const isOurs = bars.some(bar => bar.isOurs && bar.end <= lastEnd &&
+        (numberStopped === 0 || bar.end > ends[numberStopped - 1]));
+      playEffect(isOurs ? 'score' : 'click');
     }
-    newStopped.forEach(({ competitor }) => stoppedIds.current.add(competitor.athlete.id));
-  });
-  useEffect(() => {
-    if (medals > numberMedals.current) {
-      playEffect(`medal_${MEDALS_TYPES[MEDALS_TYPES.length - medals]}`);
+    if (steps.numberMedals > numberMedals) {
+      playEffect(`medal_${MEDALS_TYPES[MEDALS_TYPES.length - steps.numberMedals]}`);
     }
-    numberMedals.current = medals;
-  }, [medals]);
+    // Only when a step begins
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [steps]);
 
   const press = () => isFinished ? onFinish(false) : setImmediate(true);
   useEffect(() => { overlay.onBack = press; });
@@ -287,9 +390,13 @@ export function CompetitionAnimation({
           position: 'absolute', top: insets.top + top, height: columnsHeight,
           left: insets.left + 0.03 * width, flexDirection: 'row',
         }}>
-        {columns.map(column => (
+        {bars.map(bar => (
           <Column
-            key={column.competitor.athlete.id} {...column} hasFlag={hasFlags}
+            key={bar.competitor.athlete.id} bar={bar} limits={limits} clock={clock}
+            progress={progress} hasFlag={hasFlags} isStopped={isImmediate || bar.end <= lastEnd}
+            // The bronze medal comes first
+            hasMedal={isImmediate ||
+              bar.competitor.position > MEDALS_TYPES.length - steps.numberMedals}
             isFinished={isFinished} isImmediate={isImmediate} width={columnWidth}
             height={columnsHeight}
           />

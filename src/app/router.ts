@@ -2,7 +2,18 @@
 import { useSyncExternalStore } from 'react';
 
 import type { Athlete } from '../engine/athlete';
+import type { Game } from '../engine/game';
+import type { GroupId } from '../engine/plannings';
 import type { MenuId } from '../engine/tasks';
+import type { AutomationId } from '../engine/types';
+
+export type TeamFilters = {
+  /** Empty for all the sports. */
+  sportId: string;
+  group: GroupId | 'all';
+  /** Way to choose the plannings. */
+  mode?: AutomationId | 'manual' | 'all';
+};
 
 type NoParams = Record<string, never>;
 
@@ -13,7 +24,12 @@ export type ScreensParams = {
   credits: { mode: 'normal' | 'olympe' | 'ariane' };
   tutorial: NoParams;
   achievements: NoParams;
+  custom_athletes: NoParams;
+  /** Create a new athlete if the id is missing. */
+  custom_editor: { customId?: string };
   save: NoParams;
+  /** Temporary menu used to read all the dialogs. */
+  dialogs_viewer: NoParams;
   /** Consequences of the last decision, displayed after its dialog. */
   game: { dilemmaEffects?: string };
   dialog: {
@@ -22,13 +38,18 @@ export type ScreensParams = {
     /** Whether the user has to take a decision at the end of the dialog. */
     isDilemma?: boolean;
     nextScreen: ScreenId;
+    /** Imaginary game used to read the dialog again, without any consequence. */
+    previewGame?: Game;
   };
-  team: NoParams;
-  recruit: NoParams;
-  activities_menu: NoParams;
+  /** Filters chosen by a shortcut, which are not kept for the next visits. */
+  team: { filters?: TeamFilters };
+  /** Sport chosen by a shortcut. */
+  recruit: { sportId?: string };
+  distribution: NoParams;
   athlete: { athlete: Athlete };
   planification: NoParams;
   schedule: { athlete: Athlete };
+  season_inscriptions: { sportId?: string };
   sports_complex: NoParams;
   sports_menu: NoParams;
   medals: NoParams;
@@ -40,7 +61,7 @@ export type ScreensParams = {
 };
 export type ScreenId = keyof ScreensParams;
 /** Screens displayed in tabs. */
-export type TabId = Exclude<MenuId, 'game'> | 'recruit' | 'activities_menu' | 'medals' | 'sponsors';
+export type TabId = Exclude<MenuId, 'game'> | 'recruit' | 'distribution' | 'medals' | 'sponsors';
 
 /** Each visit of a screen has its own key, so that the screen begins with a new state. */
 export type Visit<Id extends ScreenId = ScreenId> = {

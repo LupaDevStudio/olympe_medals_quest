@@ -76,7 +76,7 @@
         "price": 150000
     },
     "3": {
-        "max_number_athletes": 16,
+        "max_number_athletes": 14,
         "rooms_unlocked": [
             [
                 "conference_room",
@@ -138,7 +138,7 @@
         "price": 450000
     },
     "4": {
-        "max_number_athletes": 24,
+        "max_number_athletes": 17,
         "rooms_unlocked": [
             [
                 "hospital",
@@ -191,12 +191,16 @@
             [
                 "sports_3_room",
                 2
+            ],
+            [
+                "training_center",
+                1
             ]
         ],
         "price": 800000
     },
     "5": {
-        "max_number_athletes": 32,
+        "max_number_athletes": 20,
         "rooms_unlocked": [
             [
                 "cryotherapy_room",
@@ -233,6 +237,14 @@
             [
                 "sports_3_room",
                 3
+            ],
+            [
+                "sports_3_room",
+                4
+            ],
+            [
+                "training_center",
+                2
             ]
         ],
         "price": 1500000

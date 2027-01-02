@@ -20,7 +20,7 @@ export function createGame(data: Data = {}): Game {
     difficulty: 'medium', money: 99999, year: 8, trimester: 2,
     unlocked_menus: ['recruit', 'sports_complex', 'medals', 'team', 'sports_menu'],
     unlocked_modes: [
-      'planification', 'planning_templates', 'fatigue', 'injury', 'illness', 'unlock_sports',
+      'planification', 'fatigue', 'injury', 'illness', 'unlock_sports',
       'reputation', 'fire'],
     ...data,
   });
@@ -85,5 +85,15 @@ export async function press(label: string | RegExp): Promise<void> {
   await wait(50);
 }
 
+/** Native views, which are the ones without any component. */
+export const findHosts = (predicate: (element: ReactTestInstance) => boolean) =>
+  renderer.root.findAll(element => typeof element.type === 'string' && predicate(element));
+
 /** All the texts displayed. */
 export const getTexts = (): string => JSON.stringify(renderer.toJSON());
+
+/** Touch the scene of a dialog, which is not a button. */
+export async function pressDialog(): Promise<void> {
+  const [scene] = renderer.root.findAll(({ props }) => props.testID === 'dialog' && props.onPress);
+  await act(async () => scene.props.onPress());
+}

@@ -1,0 +1,2058 @@
+{
+    "general": {
+        "year": "Ano",
+        "trimester": "Trimestre",
+        "trimesters": "trimestres",
+        "settings": "Configurações",
+        "edition": "Edição @",
+        "salary": "Salário: ",
+        "recruit": "Contratar: ",
+        "age": "Idade: @ anos",
+        "reputation": "Seguidores: @",
+        "skills": "Habilidades",
+        "medals": "Medalhas",
+        "validate": "Confirmar",
+        "cancel": "Cancelar",
+        "next": "Próximo",
+        "previous": "Anterior",
+        "level": "Nível",
+        "short_level": "Nív.",
+        "fatigue": "Cansaço",
+        "reputation_evolution": "Seguidores: @ -> €",
+        "injury_evolution": "Risco de lesão: @% -> €%",
+        "unlock": "Desbloquear",
+        "unlocked": "Desbloqueado",
+        "unlocking": "Em negociação",
+        "new_sport": "Novo esporte",
+        "a_new_sport": "um novo esporte",
+        "retired": "Ex-atleta",
+        "later": "Mais tarde",
+        "all": "Tudo",
+        "continue": "Continuar",
+        "apply": "Aplicar",
+        "months": [
+            "Janeiro",
+            "Fevereiro",
+            "Março",
+            "Abril",
+            "Maio",
+            "Junho",
+            "Julho",
+            "Agosto",
+            "Setembro",
+            "Outubro",
+            "Novembro",
+            "Dezembro"
+        ],
+        "short_months": [
+            "Jan.",
+            "Fev.",
+            "Março",
+            "Abril",
+            "Maio",
+            "Junho",
+            "Julho",
+            "Ago.",
+            "Set.",
+            "Out.",
+            "Nov.",
+            "Dez."
+        ],
+        "trimester_progress": "Progressos do trimestre",
+        "touch_to_continue": "Toque na tela para continuar",
+        "short_age": "@ anos"
+    },
+    "home": {
+        "play": "Jogar"
+    },
+    "save": {
+        "new_game": "Novo jogo",
+        "save": "Jogo salvo @ - €",
+        "easy": "Fácil",
+        "medium": "Médio",
+        "difficult": "Difícil",
+        "load": "Carregar",
+        "information": "Ano [YEAR] - Trimestre [TRIMESTER]\nÚltima vez: [DATE]",
+        "heritage_title": "Sua herança",
+        "heritage_text": "Você já levou Elysia à glória. Que herança vai trazer para este novo jogo?",
+        "heritages": {
+            "subsidies": {
+                "name": "Favor de Olympe",
+                "description": "Subsídio anual de Olympe em dobro"
+            },
+            "experience": {
+                "name": "Método comprovado",
+                "description": "+10% de experiência para toda a equipe"
+            },
+            "network": {
+                "name": "Bons contatos",
+                "description": "Negociações de esportes 25% mais rápidas"
+            },
+            "none": {
+                "name": "Nenhuma",
+                "description": "Começar do zero"
+            }
+        },
+        "difficulty_title": "Novo jogo",
+        "difficulties": {
+            "easy": "Para acompanhar a história com calma",
+            "medium": "A experiência recomendada",
+            "difficult": "Rivais temíveis e orçamento apertado"
+        },
+        "start": "Começar"
+    },
+    "game": {
+        "objectives": "Missões",
+        "sponsors": "Patrocínios",
+        "team": "Equipe",
+        "recruit": "Contratar",
+        "sports_complex": "Instalações",
+        "sports_menu": "Esportes",
+        "medals": "Medalhas",
+        "shop": "Loja",
+        "plan": "Planejar",
+        "begin_competition_summer": "Começar o FIGHT",
+        "see_results_summer": "Resultados do FIGHT",
+        "fight_now": "É hora do FIGHT!",
+        "fight_next_trimester": "FIGHT no próximo trimestre",
+        "fight_in": "FIGHT em @ trimestres",
+        "talk_to": "Falar com @",
+        "talk_subtitle": "Alguém quer ver você",
+        "talk_number": "@ conversas esperam por você",
+        "solve_dilemma": "Tomar uma decisão",
+        "season_now": "É a temporada de competições!",
+        "season_next_trimester": "Competições no próximo trimestre",
+        "season_in": "Competições em @ trimestres",
+        "todo_rewards": "Completar @ objetivo(s)",
+        "todo_rewards_help": "Suas recompensas esperam por você",
+        "todo": "A fazer",
+        "resume_fight": "Retomar o FIGHT",
+        "todo_dilemma": "@ espera sua resposta",
+        "todo_hurt": "@ (indisponível|indisponíveis)",
+        "todo_hurt_help": "Ver o estado da equipe",
+        "todo_tired": "@ exausto(s)",
+        "todo_tired_help": "Inclua descanso na agenda deles",
+        "todo_recruit": "Contratar um atleta",
+        "todo_recruit_help": "@ vaga(s) livre(s) na equipe",
+        "todo_rooms": "Melhorar as instalações",
+        "todo_rooms_help": "@ compra(s) ao seu alcance",
+        "todo_research": "Negociar um novo esporte",
+        "todo_research_help": "Nenhuma negociação em andamento",
+        "todo_offers": "Ofertas de patrocínio",
+        "todo_offers_help": "@ contrato(s) para assinar",
+        "todo_money": "Orçamento no vermelho",
+        "todo_money_help": "Os gastos previstos superam seus recursos",
+        "choose_sport": "Escolher um esporte",
+        "season_inscriptions": "Inscrever nas competições",
+        "distribution": "Distribuição"
+    },
+    "sports_complex": {
+        "honest_secret_room": "A sala secreta de Narciso, revista por Phil: cartas bonitas, elogios e pizzas fresquinhas. Nenhum escândalo possível.",
+        "sports_category": "Esportes de categoria [CATEGORY]",
+        "title": "Instalações",
+        "sports_complex": "Complexo esportivo",
+        "expand": "Ampliar",
+        "buy": "Comprar",
+        "max_number_athletes": "Número de atletas: [NB_ATHLETES]",
+        "room": "[ROOM] - [LEVEL]",
+        "unlocked_activities": "Atividades desbloqueadas:",
+        "unlocked_rooms": "Salas desbloqueadas:",
+        "effects": "Efeitos:",
+        "less_fatigue": "Cansaço acumulado: -[VALUE]%",
+        "more_experience": "Experiência ganha: +[VALUE]%",
+        "official_sports": "Acesso aos esportes oficiais do FIGHT",
+        "sponsor_contracts": "Contratos de patrocínio",
+        "buy_title": "Compra",
+        "buy_text": "[ROOM]\n\nQuer gastar [PRICE] ¤?",
+        "expansion_description": "Cada ampliação permite receber mais atletas, comprar novas salas e aumentar o subsídio anual da ilha.",
+        "no_room": "Nenhuma sala nova está disponível no momento.",
+        "new_room": "Nova sala",
+        "max_level": "máximo",
+        "places": "Vagas para atletas: [NUMBER]"
+    },
+    "planification": {
+        "planification": "Planejamento",
+        "planning": "Agenda",
+        "validate": "Ir para o próximo trimestre",
+        "injury": "Lesão: @%",
+        "warning_title": "Antes de confirmar",
+        "warning_tired": "@: exaustão no fim do trimestre",
+        "warning_injury": "@: risco de lesão de €%",
+        "warning_too_hard": "[NAME]: [ACTIVITY] difícil demais (exige classe [RANK])",
+        "warning_too_easy": "[NAME]: [ACTIVITY] fácil demais (inútil após a classe [RANK])",
+        "warning_at_maximum": "[NAME]: [ACTIVITY] pouco útil (nível máximo atingido)",
+        "warning_low_fatigue": "[NAME]: descanso pouco útil (cansaço já baixo)",
+        "warning_debt": "Você vai terminar o trimestre com @ ¤.",
+        "warning_departure": "@: pode sair da equipe por causa das dívidas",
+        "warning_contract": "Contrato [SPONSOR]: último trimestre, objetivo em [GOAL]. Multa em caso de fracasso: [PENALTY] ¤",
+        "warning_penalty_debt": "Com essa multa, você ficaria com @ ¤.",
+        "warning_question": "Confirmar o trimestre mesmo assim?",
+        "locked": "Pode ser alterada a partir do próximo trimestre.",
+        "group_competitions": "Competições",
+        "warning_center_budget": "[ROOM]: orçamento baixo demais para treinar @ atleta(s)",
+        "empty": {
+            "manual": "Nenhum cronograma para escolher neste trimestre: toda a equipe já está ocupada.",
+            "agency": "Nenhum atleta na agência neste trimestre. Para confiar um a ela, abra o cronograma dele.",
+            "center": "Nenhum atleta na academia neste trimestre. Para mandar alguém, abra o cronograma da pessoa."
+        }
+    },
+    "schedule": {
+        "progression": "Progresso",
+        "back": "Voltar ao planejamento",
+        "change": "Alterar",
+        "take_all_trimester": "Esta atividade vai durar o trimestre inteiro.",
+        "effects_month": "Efeitos em 1 mês",
+        "effects_trimester": "Efeitos nos 3 meses",
+        "no_effect": "Nenhum efeito",
+        "too_hard": "Difícil demais",
+        "too_hard_details": "Difícil demais: nenhum progresso em [SKILL] antes da classe [RANK] (classe atual: [CURRENT_RANK]).",
+        "too_easy": "Fácil demais",
+        "too_easy_details": "Fácil demais: não há mais progresso em [SKILL] após a classe [RANK] (classe atual: [CURRENT_RANK]).",
+        "reputation": "Reputação",
+        "fatigue": "Cansaço",
+        "injury_evolution": "Risco de lesão: @% -> €%",
+        "healing": "Encurta a ausência em um trimestre",
+        "cured_illness": "Cura a doença por completo",
+        "cured_injury": "Cura a lesão por completo",
+        "illness": "Doença",
+        "injury": "Lesão",
+        "planning_back_next": "Com esta agenda: volta no próximo trimestre",
+        "planning_back": "Com esta agenda: volta em @",
+        "back_next_trimester": "De volta no próximo trimestre",
+        "absence_left": "Depois, mais @ de ausência",
+        "better_training": "Nív. @ disponível",
+        "better_training_details": "Há um treino melhor disponível: o nível @ faz progredir mais rápido.",
+        "at_maximum": "Nível máximo atingido",
+        "at_maximum_details": "Nível máximo atingido: não há mais progresso possível em [SKILL].",
+        "low_fatigue": "Cansaço já baixo",
+        "rest_lost": "Cansaço já baixo: vai cair para 0%, e o resto do descanso será perdido.",
+        "research": "Avanço da negociação",
+        "rivals": "Nível dos rivais",
+        "start_new_sport": "Aprender",
+        "transfer_sport": "Transferência",
+        "three_times": "Os 3 meses"
+    },
+    "team": {
+        "athlete": " atleta",
+        "athletes": " atletas",
+        "recruit": "Contratar",
+        "sort_by": "Ordenar por:",
+        "sort": {
+            "level": "Nível",
+            "sport": "Esporte",
+            "first_name": "Nome",
+            "fatigue": "Cansaço",
+            "salary": "Salário",
+            "reputation": "Seguidores",
+            "old_age": "Idade",
+            "seniority": "Antiguidade"
+        },
+        "all": "Todos",
+        "no_result": "Nenhum atleta corresponde a estes filtros."
+    },
+    "recruit": {
+        "salary": "Salário: [SALARY] ¤ por trimestre",
+        "time_left": "Vai embora em @ trimestre(s)",
+        "sort": {
+            "level": "Nível",
+            "sport": "Esporte",
+            "price": "Preço",
+            "cheap_salary": "Salário",
+            "age": "Idade",
+            "departure": "Tempo restante"
+        },
+        "athlete": " atleta",
+        "athletes": " atletas",
+        "team": "Equipe",
+        "no_athlete": "Não há mais atletas para contratar. Volte no próximo trimestre.",
+        "refuse": "Recusar"
+    },
+    "athlete": {
+        "fire": "Demitir",
+        "fatigue": "Cansaço: @",
+        "health": "Saúde: @",
+        "trait": "Traço de personalidade",
+        "plan": "Agenda",
+        "pin_full_title": "Retrato completo",
+        "pin_full": "O retrato já mostra @ esportes. Tire um antes de fixar outro."
+    },
+    "settings": {
+        "dialogs": "Texto dos diálogos",
+        "dialog_preview": "Bom dia!",
+        "dialog_small": "Pequeno",
+        "dialog_normal": "Normal",
+        "dialog_large": "Grande",
+        "dialog_very_large": "Muito grande",
+        "language": "Idioma",
+        "configuration": "Configuração",
+        "music": "Volume da música",
+        "sound_effects": "Volume dos efeitos",
+        "voices": "Volume das vozes",
+        "tutorial": "Tutorial",
+        "tutorial_categories": {
+            "planning": "Planejamento",
+            "athletes": "Atletas",
+            "sports": "Esportes",
+            "fight": "FIGHT",
+            "money": "Dinheiro",
+            "facilities": "Instalações"
+        },
+        "tutorial_on": "Ativado",
+        "tutorial_off": "Desativado",
+        "see_tutorial": "Ler o tutorial",
+        "no_tutorial": "As explicações vão aparecer aqui ao longo do jogo.",
+        "credits": "Créditos",
+        "see_credits": "Ver os créditos"
+    },
+    "credits": {
+        "title": "Olympe's Medal Quest",
+        "lupa": "LupaDevStudio",
+        "lupa_text": "Agathe\nPaul\nNathaël\nLaure",
+        "licenses": "Licenças",
+        "licenses_text": "React Native, a biblioteca gráfica que exibe o jogo em todos os celulares\n\nOxanium, nossa fonte preferida, criada por Severin Meyer, à qual adicionamos a moeda de Elysia\n\nStable Diffusion e outras ferramentas de IA generativa para criar os personagens e os cenários\n\nTalking Head Anime, criado por Pramook Khungurn, para mudar as expressões faciais dos personagens",
+        "images": "Imagens",
+        "sports_complex_2": "Complexo esportivo 2",
+        "sports_complex_3": "Complexo esportivo 3",
+        "sports_complex_4": "Complexo esportivo 4",
+        "sports_complex_5": "Complexo esportivo 5",
+        "stadium": "Estádio da cerimônia do FIGHT",
+        "sound_effects": "Efeitos sonoros",
+        "sound_effects_text": "La Sonothèque, criada por Joseph Sardin\n\nDenisChardonnet\nLe tiroir du fond\n\nPixabay\nfreesound_community",
+        "musics": "Músicas",
+        "voices": "Dublagem",
+        "voices_text": "Obrigado às linhas de código cantantes que deram vida aos nossos queridos personagens!\n\nOlympe\nPhil\nHeitor\nAriadne\nNarciso\nDiana\nSimão\nTeresa\nAtlas\nMidas\nDafne",
+        "testing": "Testadores",
+        "testing_text": "Muito obrigado pela ajuda e pelo apoio!\n\nAgathe\nAlexis\nAlicia\nDiane\nDmitry\nElies\nGuillaume\nGwladys\nHélène\nJeanne\nJoseph\nLorraine\nMarie\nMarion\nViviane",
+        "conclusion": "Obrigado por jogar!"
+    },
+    "sports_menu": {
+        "title": "Esportes",
+        "cancel_research_title": "Mudar de negociação",
+        "cancel_research_text": "Narciso já está negociando este esporte: [SPORT] (avanço: [PROGRESS]%).\n\nSe você escolher @, todo esse avanço será perdido. Quer mesmo mudar?",
+        "progress": "Avanço da negociação: [PROGRESS]%",
+        "time_left": "Faltam [TIME] trimestres",
+        "time_left_one": "Último trimestre",
+        "time_left_help": "Trimestres restantes, no máximo: [TIME]",
+        "time_needed": "Duração da negociação, em trimestres: [TIME]",
+        "negotiate": "Negociar",
+        "official_locked": "Este esporte oficial do FIGHT ficará disponível assim que o Salão dos Campeões for construído.",
+        "requirements": "Esportes necessários: [SPORTS]",
+        "rewards": "Prêmios: ouro [GOLD] ¤, prata [SILVER] ¤, bronze [BRONZE] ¤",
+        "price_inscription": "Inscrição no FIGHT: [PRICE] ¤ por atleta",
+        "stats": "Habilidades: [STATS]"
+    },
+    "medals": {
+        "title": "Esportes com medalha: @ / €",
+        "levels": [
+            "Nível 1",
+            "Nível 2",
+            "Esportes oficiais"
+        ],
+        "date": "Edição @ - Ano €"
+    },
+    "shop": {
+        "title": "Loja"
+    },
+    "competition_results": {
+        "reward": "+@ ¤",
+        "no_result": "Você não inscreveu nenhum atleta nesta edição do FIGHT."
+    },
+    "competitions": {
+        "types": {
+            "national": "Nacional",
+            "continental": "Continental",
+            "world": "Mundial"
+        },
+        "reputation": "Seguidores: +@ com vitória, -€ fora do pódio",
+        "favourite": "A vencer: [NAME] ([COUNTRY])",
+        "title": "Título a defender: rivais @% mais fortes",
+        "skip": "Pular tudo",
+        "victory": "Vitória! +€ ¤",
+        "podium": "@ lugar! +€ ¤",
+        "place": "@ lugar, sem prêmio",
+        "forecasts": {
+            "gold": "Ouro provável",
+            "podium": "Pódio provável",
+            "possible": "Pódio possível",
+            "hard": "Pódio difícil"
+        }
+    },
+    "potential": {
+        "name": "Potencial físico: [POTENTIAL]%",
+        "short": "Potencial: [POTENTIAL]%",
+        "description": "É o nível máximo que se pode alcançar em força, em velocidade e em cada esporte. Ele cai a cada ano depois dos 30, e essas habilidades caem junto.\n\nNo próximo ano: [NEXT]%"
+    },
+    "competition_inscriptions": {
+        "select": "Inscrever",
+        "unselect": "Retirar",
+        "number_athletes": "@ / € atletas",
+        "no_athlete": "Nenhum dos seus atletas pratica este esporte.",
+        "not_available": "Indisponível",
+        "rivals": "Rivais",
+        "scout": "Estudar os rivais\n(@ ¤)",
+        "champions": "Grandes favoritos",
+        "no_champion": "Nenhum campeão conhecido neste esporte.",
+        "prestige": "Suas últimas medalhas atraem rivais melhores: +@% de nível.",
+        "rivals_level": "Nível dos rivais",
+        "our_chances": "Suas chances estimadas",
+        "scout_title": "Estudar os rivais",
+        "scout_text": "Por @ ¤, Narciso estuda os rivais e estima as chances dos seus atletas neste esporte.\n\nQuer continuar?",
+        "edition": "@ª edição",
+        "launch": "Começar o FIGHT",
+        "supporters": "Os atletas não inscritos vão torcer na arquibancada: sem treino, trabalho nem cuidados neste trimestre, mas o salário deles continua sendo devido.",
+        "launch_title": "Que comece o FIGHT!",
+        "salaries": "Salários de toda a equipe a pagar após o FIGHT: @ ¤.",
+        "warning_debt": "Sem contar seus prêmios, você vai terminar o trimestre com @ ¤.",
+        "launch_text": "Atletas inscritos: @\nCusto das inscrições: € ¤\n\nAs inscrições não poderão mais ser alteradas.",
+        "years": "anos",
+        "auto": "Inscrição auto"
+    },
+    "stats": {
+        "strength": "Força",
+        "speed": "Velocidade",
+        "technique": "Técnica",
+        "precision": "Precisão",
+        "charm": "Charme"
+    },
+    "sports": {
+        "cheese-rolling": {
+            "name": "Corrida do Queijo",
+            "the_name": "a corrida do queijo",
+            "a_name": "da corrida do queijo",
+            "description": "Almas corajosas perseguem um queijo que rola ladeira abaixo, arriscando galos, hematomas e uma vontade louca de cheddar."
+        },
+        "buoy-racing": {
+            "name": "Corrida de Boias de Pato",
+            "the_name": "a corrida de boias de pato",
+            "a_name": "da corrida de boias de pato",
+            "description": "Porque correr sobre a água é comum demais. Os competidores disparam entre adoráveis patos flutuantes numa corrida aquática frenética rumo à vitória."
+        },
+        "treadmill-choregraphy": {
+            "name": "Coreografia na Esteira",
+            "the_name": "a coreografia na esteira",
+            "a_name": "da coreografia na esteira",
+            "description": "A arte de dançar numa esteira em movimento. É quase como nado sincronizado, mas com menos respingos e mais gingado."
+        },
+        "iron-toe": {
+            "name": "Queda de Dedão",
+            "the_name": "a queda de dedão",
+            "a_name": "da queda de dedão",
+            "description": "Como a queda de braço, mas com os dedos dos pés. Duelos intensos, dedão contra dedão, provando que o jeito vence a força bruta."
+        },
+        "donuts-throwing": {
+            "name": "Arremesso de Donuts",
+            "the_name": "o arremesso de donuts",
+            "a_name": "do arremesso de donuts",
+            "description": "O esporte em que a pontaria encontra a gula. Lance seus torpedos açucarados pelos aros e veja o granulado voar!"
+        },
+        "chess-boxing": {
+            "name": "Xadrez-Boxe",
+            "the_name": "o xadrez-boxe",
+            "a_name": "do xadrez-boxe",
+            "description": "O teste supremo de cérebro e músculos. Pense como Kasparov, bata como Tyson e não se esqueça de respirar entre os rounds."
+        },
+        "hopscotch": {
+            "name": "Pulo de Amarelinha",
+            "the_name": "o pulo de amarelinha",
+            "a_name": "do pulo de amarelinha",
+            "description": "Onde os adultos reencontram a alegria da infância. Pule pelas casas numeradas sem perder o equilíbrio... nem a dignidade."
+        },
+        "acrobatic-cup-and-ball": {
+            "name": "Bilboquê Acrobático",
+            "the_name": "o bilboquê acrobático",
+            "a_name": "do bilboquê acrobático",
+            "description": "Malabarismo, cambalhotas e equilíbrio, sempre com a bola no copo. É o circo dentro do parque de diversões, mas sem palhaços."
+        },
+        "zipline-bow": {
+            "name": "Arco na Tirolesa",
+            "the_name": "o arco na tirolesa",
+            "a_name": "do arco na tirolesa",
+            "description": "Onde o tiro com arco encontra a adrenalina. Acerte os alvos descendo uma tirolesa. É Robin Hood encontrando Tarzan, com um toque de técnica."
+        },
+        "ladder-race": {
+            "name": "Corrida de Escadas",
+            "the_name": "a corrida de escadas",
+            "a_name": "da corrida de escadas",
+            "description": "Teste seu talento de escalador nesta corrida maluca por escadas instáveis de degraus bambos. Seja ágil e chegue ao topo antes dos adversários!"
+        },
+        "aqua-jogging": {
+            "name": "Aqua Jogging",
+            "the_name": "o aqua jogging",
+            "a_name": "do aqua jogging",
+            "description": "Quando você quer correr, mas seu negócio é nadar. Deslize pela água como um ninja, deixando só respingos para trás."
+        },
+        "mermaid-swimming": {
+            "name": "Nado de Sereia",
+            "the_name": "o nado de sereia",
+            "a_name": "do nado de sereia",
+            "description": "Onde pernas viram nadadeiras e sonhos viram realidade. Solte a Ariel que existe em você, com mergulhos graciosos e giros debaixo d'água."
+        },
+        "musical-fencing": {
+            "name": "Esgrima Musical",
+            "the_name": "a esgrima musical",
+            "a_name": "da esgrima musical",
+            "description": "Um duelo no ritmo da música. Em guarda no compasso e defesas com estilo. Pontos extras para lutas coreografadas e passos de jazz."
+        },
+        "umbrella-fight": {
+            "name": "Luta de Guarda-Chuvas",
+            "the_name": "a luta de guarda-chuvas",
+            "a_name": "da luta de guarda-chuvas",
+            "description": "Faça chuva ou faça sol, é hora da luta! Pegue seu guarda-chuva, solte a Mary Poppins que existe em você e dance até a vitória."
+        },
+        "tree-throwing": {
+            "name": "Arremesso de Tronco",
+            "the_name": "o arremesso de tronco",
+            "a_name": "do arremesso de tronco",
+            "description": "É assim que os gigantes se mantêm em forma. Lance árvores longe e com precisão, e prove que braços fortes e dedo verde combinam."
+        },
+        "jump-boxing": {
+            "name": "Boxe Saltado",
+            "the_name": "o boxe saltado",
+            "a_name": "do boxe saltado",
+            "description": "Onde o boxe encontra os saltos. Entre em forma com pulos explosivos e combos rápidos. Flutue como uma borboleta, ferroe como um canguru."
+        },
+        "slackline-gym": {
+            "name": "Ginástica na Slackline",
+            "the_name": "a ginástica na slackline",
+            "a_name": "da ginástica na slackline",
+            "description": "Equilíbrio, saltos e queixos caídos. Ande, gire e pose numa fita bamba: a vida é mais divertida quando se está a um passo em falso de voar."
+        },
+        "acrobatic-bow": {
+            "name": "Arco Acrobático",
+            "the_name": "o arco acrobático",
+            "a_name": "do arco acrobático",
+            "description": "O tiro com arco no limite. Cambalhotas, giros e tiros no ar, sempre de olho no alvo. Cupido foi ao circo, com uma aljava cheia de estilo."
+        },
+        "arc-escalation": {
+            "name": "Arco-Escalada",
+            "the_name": "o arco-escalada",
+            "a_name": "do arco-escalada",
+            "description": "Uma mistura ousada de tiro com arco e escalada. Suba paredes e obstáculos enquanto acerta os alvos. Como um Homem-Aranha arqueiro em missão."
+        },
+        "parkour": {
+            "name": "Parkour",
+            "the_name": "o parkour",
+            "a_name": "do parkour",
+            "description": "A arte de transformar o caminho do trabalho em esporte radical. Salte, role e supere os obstáculos da cidade como um ninja cheio de cafeína."
+        },
+        "100m": {
+            "name": "100 Metros Rasos",
+            "the_name": "os 100 metros rasos",
+            "a_name": "dos 100 metros rasos",
+            "description": "Uma corrida que você perde se piscar. Os atletas cruzam a pista antes de você dizer \"Onde é o incêndio?\"."
+        },
+        "swim-100m": {
+            "name": "100 Metros Nado",
+            "the_name": "os 100 metros nado",
+            "a_name": "dos 100 metros nado",
+            "description": "Uma corrida frenética pela piscina, em que todos nadam até a chegada como se fugissem de um cardume de tubarões famintos."
+        },
+        "dance": {
+            "name": "Dança",
+            "the_name": "a dança",
+            "a_name": "da dança",
+            "description": "Mexa os quadris e dance no ritmo: mesmo com dois pés esquerdos, dá para arrasar."
+        },
+        "fencing": {
+            "name": "Esgrima",
+            "the_name": "a esgrima",
+            "a_name": "da esgrima",
+            "description": "Um duelo de capa e espada em que você tenta tocar o adversário com a lâmina, parecendo um Zorro elegante de máscara reluzente."
+        },
+        "javelin-throwing": {
+            "name": "Lançamento de Dardo",
+            "the_name": "o lançamento de dardo",
+            "a_name": "do lançamento de dardo",
+            "description": "Onde os atletas soltam o guerreiro que existe neles e veem até onde conseguem lançar um pau pontudo sem espetar a equipe adversária."
+        },
+        "boxing": {
+            "name": "Boxe",
+            "the_name": "o boxe",
+            "a_name": "do boxe",
+            "description": "Duas pessoas se socam enquanto dançam pelo ringue, em busca do nocaute e torcendo para não sair de lá com cara de quadro do Picasso."
+        },
+        "high-jump": {
+            "name": "Salto em Altura",
+            "the_name": "o salto em altura",
+            "a_name": "do salto em altura",
+            "description": "Saltar por cima de uma barra cada vez mais alta. Como dança da cordinha, só que ao contrário: mais estabanamento e menos música."
+        },
+        "gymnastics": {
+            "name": "Ginástica",
+            "the_name": "a ginástica",
+            "a_name": "da ginástica",
+            "description": "Onde os atletas giram, rodopiam e se contorcem desafiando a gravidade, arrancando de nós, mortais, suspiros de admiração (e de dor, por empatia)."
+        },
+        "archery": {
+            "name": "Tiro com Arco",
+            "the_name": "o tiro com arco",
+            "a_name": "do tiro com arco",
+            "description": "A arte de lançar flechas em alvos e se sentir um Robin Hood moderno ou a Katniss Everdeen, sem calça justa e sem fim do mundo."
+        },
+        "escalation": {
+            "name": "Escalada",
+            "the_name": "a escalada",
+            "a_name": "da escalada",
+            "description": "A emoção de subir por vias difíceis, desafiar a gravidade e despertar o Homem-Aranha que existe em você."
+        }
+    },
+    "countries": {
+        "our_country": "Elysia",
+        "acheron": "Acheron",
+        "asphodelia": "Asphodelia",
+        "cocytusia": "Cocytusia",
+        "erebonia": "Erebonia",
+        "hesperia": "Hesperia",
+        "letheia": "Letheia",
+        "leucius": "Leucius",
+        "lugentia": "Lugentia",
+        "melinoria": "Melinoria",
+        "mournia": "Mournia",
+        "nereida": "Nereida",
+        "noxia": "Noxia",
+        "phlegethos": "Phlegethos",
+        "stygia": "Stygia",
+        "thanatara": "Thanatara"
+    },
+    "rooms": {
+        "hospital": {
+            "name": "Hospital Dahiskina",
+            "description": "Um hospital novinho em folha onde Diana cuida dos seus atletas doentes para que se recuperem mais rápido."
+        },
+        "massage_room": {
+            "name": "Clínica Estralatudo",
+            "description": "Massagens, massagens terapêuticas e fisioterapia: tudo para reduzir o cansaço, evitar lesões e se recuperar melhor."
+        },
+        "conference_room": {
+            "name": "Elysia News",
+            "description": "A torre de imprensa de Ariadne: entrevistas para ganhar reputação, patrocínios para viver dela e colunas para promover novos esportes."
+        },
+        "canteen": {
+            "name": "A boa comida do Gatho",
+            "description": "Os quitutes de Teresa reduzem o cansaço acumulado por todos os seus atletas."
+        },
+        "polyvalente_room": {
+            "name": "Sala multiuso",
+            "description": "Um lugar acolhedor para se ajudar e trocar conselhos: todos os seus atletas progridem mais rápido."
+        },
+        "job_room": {
+            "name": "Agência Aotrampo",
+            "description": "Uma agência de empregos que oferece aos seus atletas trabalhos mais bem pagos, de acordo com suas habilidades."
+        },
+        "secret_affairs_room": {
+            "name": "Serviço Secreto Elysiano",
+            "description": "A sala secreta de Narciso. Suborno, dossiês comprometedores e pizzas duvidosas: eficaz, mas cuidado com o escândalo."
+        },
+        "cryotherapy_room": {
+            "name": "Terapia Mr Freeze",
+            "description": "Sessões de frio intenso para apagar o cansaço num piscar de olhos. Agasalhe-se bem!"
+        },
+        "multisports_room": {
+            "name": "Sala multiesporte",
+            "description": "Equipamentos de ponta para treinos mais eficazes em todos os esportes malucos."
+        },
+        "strength_room": {
+            "name": "Sala de musculação",
+            "description": "Halteres, prensas e espelhos: tudo para desenvolver a força dos seus atletas."
+        },
+        "speed_room": {
+            "name": "Sala de cardio",
+            "description": "Esteiras e bicicletas ergométricas para ganhar velocidade sem avançar um metro."
+        },
+        "technique_room": {
+            "name": "Sala de fitness",
+            "description": "Cordas de pular, remadores e malabares para aperfeiçoar a técnica dos seus atletas."
+        },
+        "precision_room": {
+            "name": "Sala de meditação",
+            "description": "A calma absoluta, ideal para trabalhar a precisão. Psiu!"
+        },
+        "charm_room": {
+            "name": "Estúdio",
+            "description": "Teatro, dicção e sorrisos radiantes: o lugar onde se aprende o charme."
+        },
+        "sports_3_room": {
+            "name": "Salão dos Campeões",
+            "description": "Piscina, estádio, dojo e salão de baile sob o mesmo teto: a chave dos esportes oficiais do FIGHT."
+        },
+        "training_center": {
+            "name": "Academia Nosuor",
+            "description": "Um centro de formação onde seus atletas treinam sozinhos um esporte e suas habilidades, com descanso e cuidados. Eles ficam lá, mesmo durante as competições de verão, enquanto progredirem."
+        }
+    },
+    "activities": {
+        "vacation": {
+            "name": "Férias",
+            "description": "O momento ideal para descansar e colecionar lembranças longe de qualquer treino!"
+        },
+        "convalescence_1": {
+            "name": "Convalescença - Nív. 1",
+            "description": "Quando você precisa de uma pausa para sarar mais rápido. Um pouquinho de repouso por um preço razoável!"
+        },
+        "convalescence_2": {
+            "name": "Convalescença - Nív. 2",
+            "description": "O repouso completo que cura qualquer doença. Perfeito para se recuperar rapidamente."
+        },
+        "massage": {
+            "name": "Massagem",
+            "description": "Para quem quer relaxar sem ir à falência. Uma ajudinha para soltar a tensão e, quem sabe, até os nós das costas."
+        },
+        "therapeutic_massage": {
+            "name": "Massagem terapêutica",
+            "description": "Uma massagem que faz mais do que relaxar: ajuda você a se recuperar. Como um pequeno milagre de brinde."
+        },
+        "reeducation_1": {
+            "name": "Fisioterapia - Nív. 1",
+            "description": "Alguns exercícios para pôr o corpo em movimento de novo. A ausência dura um trimestre a menos, então se perdem menos habilidades."
+        },
+        "reeducation_2": {
+            "name": "Fisioterapia - Nív. 2",
+            "description": "Quando a lesão não quer ir embora, é preciso um programa completo. O atleta sara em um trimestre e para de perder habilidades. Um preço absurdo, mas saúde não tem preço, não é?"
+        },
+        "interview": {
+            "name": "Entrevista",
+            "description": "O momento de impressionar a mídia e provar que você é o atleta ideal. Com um pouco de charme, dá até para melhorar sua reputação, mesmo com certo cansaço!"
+        },
+        "sponsor": {
+            "name": "Patrocínio",
+            "description": "O momento de atrair patrocinadores para sua equipe. Quanto maior a fama, mais generosos os investidores, mesmo com certo cansaço.\n\nO ganho depende apenas da reputação do atleta."
+        },
+        "basic_job": {
+            "name": "Garçom no McDuck",
+            "description": "Para quem só quer fazer seu trabalho sem quebrar a cabeça. O sonho americano, para viagem!"
+        },
+        "strength_job": {
+            "name": "Carregador",
+            "description": "Um trabalho para mostrar os músculos. Ideal para quem gosta de levantar peso e ganhar um dinheirinho!\n\nDisponível a partir da classe E em força. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "speed_job": {
+            "name": "Entregador",
+            "description": "Para quem ama velocidade e corridas contra o relógio. Corra como o vento enquanto enche a carteira.\n\nDisponível a partir da classe E em velocidade. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "technique_job": {
+            "name": "Jardineiro",
+            "description": "Se você manda bem na técnica e tem dedo verde, esta vaga é sua. Pode, plante, apare e colha os frutos do seu talento!\n\nDisponível a partir da classe E em técnica. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "precision_job": {
+            "name": "Ceramista",
+            "description": "Use seu olhar de lince e sua precisão para criar obras de arte em cerâmica. Cada peça refinada vai render recompensas bem palpáveis.\n\nDisponível a partir da classe E em precisão. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "charm_job_1": {
+            "name": "Recepcionista",
+            "description": "Ponha seu charme para trabalhar: receba os visitantes com elegância e ganhe dinheiro. Um ótimo ponto de partida para brilhar no mundo do glamour, com o sorriso na medida.\n\nDisponível a partir da classe E em charme. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "charm_job_2": {
+            "name": "Guia turístico",
+            "description": "Leve seu charme a outro nível, e o salário também. Use seu poder de persuasão para cativar os visitantes e ganhar mais!\n\nDisponível a partir da classe C em charme. A habilidade melhora um pouco, no máximo até a classe A."
+        },
+        "best_job": {
+            "name": "Assistente administrativo",
+            "description": "O emprego dos sonhos, onde a organização encontra o brilho profissional. Receba como uma superestrela enquanto arruma papéis com elegância. O auge da carreira está ao seu alcance! Mas espere, você não era atleta?"
+        },
+        "tribune": {
+            "name": "Coluna",
+            "description": "Pegue a caneta para defender o esporte que Narciso negocia com o comitê do FIGHT. Mesmo com uma doença ou lesão, sua opinião conta!"
+        },
+        "cryotherapy_1": {
+            "name": "Crioterapia - Nív. 1",
+            "description": "Um friozinho para reduzir o cansaço. Você não vai virar boneco de neve, mas vai se sentir melhor!"
+        },
+        "cryotherapy_2": {
+            "name": "Crioterapia - Nív. 2",
+            "description": "Mais frio, mais eficácia. Prepare-se para gelar um pouco e perder bastante cansaço."
+        },
+        "cryotherapy_3": {
+            "name": "Crioterapia - Nív. 3",
+            "description": "O grande frio! Prepare-se para uma imersão glacial que elimina qualquer sinal de cansaço. O frio nunca foi tão refrescante."
+        },
+        "competition_world_1": {
+            "name": "Competição Mundial - [SPORT]",
+            "description": "A competição em que você enfrenta os melhores do mundo. Por esse preço, é quase uma volta ao globo!"
+        },
+        "competition_national_2": {
+            "name": "Competição Nacional - [SPORT]",
+            "description": "Pouca gente pratica este esporte na ilha, e você já conhece todo mundo. Uma boa ocasião para ganhar experiência antes de viajar!"
+        },
+        "competition_continental_2": {
+            "name": "Competição Continental - [SPORT]",
+            "description": "Desafie os talentos do seu continente sem gastar muito. Perfeito para fazer seu nome no cenário internacional!"
+        },
+        "competition_world_2": {
+            "name": "Competição Mundial - [SPORT]",
+            "description": "Mais um passo rumo à glória mundial. O nível é alto, e o prêmio também!"
+        },
+        "competition_national_3": {
+            "name": "Competição Nacional - [SPORT]",
+            "description": "Mostre seu talento em casa, por um preço que não vai arruinar você. O reconhecimento nacional o espera!"
+        },
+        "competition_continental_3": {
+            "name": "Competição Continental - [SPORT]",
+            "description": "Enfrente os melhores do seu continente e prepare-se para uma grande aventura. Tudo por um preço bastante razoável!"
+        },
+        "competition_world_3": {
+            "name": "Competição Mundial - [SPORT]",
+            "description": "O auge da competição mundial. Prepare-se para brilhar entre os maiores!"
+        },
+        "sports_training_1": {
+            "name": "[SPORT] - Nív. 1",
+            "description": "Comece sua jornada esportiva com um treino básico: [SPORT_LOWER]. Não vai suar muito, mas é um bom começo para descobrir a modalidade!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "sports_training_2": {
+            "name": "[SPORT] - Nív. 2",
+            "description": "Um nível superior para atletas em formação. Aqueça os músculos e prepare-se para progredir, com o risco de algumas dores!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "sports_training_3": {
+            "name": "[SPORT] - Nív. 3",
+            "description": "Aumente a intensidade e sinta a diferença. É aqui que os resultados começam a aparecer, apesar dos músculos doloridos!\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "sports_training_4": {
+            "name": "[SPORT] - Nív. 4",
+            "description": "O auge do treino: [SPORT_LOWER]! Prepare-se para superar seus limites e encarar o verdadeiro desafio, em troca de um grande investimento.\n\nEste treino não tem efeito antes da classe B."
+        },
+        "stats_strength_1": {
+            "name": "Força - Nív. 1",
+            "description": "Desenvolva sua potência muscular básica. O primeiro passo rumo a braços mais fortes!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "stats_strength_2": {
+            "name": "Força - Nív. 2",
+            "description": "Para a sala de musculação! Aumente sua força com treinos mais intensos. Você vai começar a levantar coisas pesadas sem esforço!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "stats_strength_3": {
+            "name": "Força - Nív. 3",
+            "description": "Força máxima a caminho! Prepare-se para ser o Hércules do seu grupo.\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "stats_strength_4": {
+            "name": "Força - Nív. 4",
+            "description": "Alcance o auge da força física. Você poderia levantar um carro, se quisesse!\n\nEste treino não tem efeito antes da classe B."
+        },
+        "stats_strength_speed": {
+            "name": "Força e velocidade",
+            "description": "Combine potência e rapidez e vire uma máquina de guerra. Músculos e velocidade se dão muito bem!"
+        },
+        "stats_strength_technique": {
+            "name": "Força e técnica",
+            "description": "Una a força bruta e o refinamento técnico. Para atletas que querem impressionar tanto pela potência quanto pela habilidade."
+        },
+        "stats_strength_precision": {
+            "name": "Força e precisão",
+            "description": "Combine uma força incrível com uma precisão cirúrgica. Perfeito para quem quer fazer tudo com potência e exatidão."
+        },
+        "stats_speed_1": {
+            "name": "Velocidade - Nív. 1",
+            "description": "Desenvolva seus reflexos e sua rapidez básica. O começo da sua carreira de velocista!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "stats_speed_2": {
+            "name": "Velocidade - Nív. 2",
+            "description": "Para a sala de cardio! Acelere seu desempenho com um treino de velocidade melhorado. Você vai cruzar a linha de chegada em primeiro!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "stats_speed_3": {
+            "name": "Velocidade - Nív. 3",
+            "description": "A velocidade ganha uma nova dimensão. Prepare-se para bater todos os recordes!\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "stats_speed_4": {
+            "name": "Velocidade - Nív. 4",
+            "description": "Velocidade máxima! Você vai correr mais rápido que um raio. Esteja pronto para as competições de alto nível!\n\nEste treino não tem efeito antes da classe B."
+        },
+        "stats_speed_strength": {
+            "name": "Velocidade e força",
+            "description": "Combine rapidez e potência para um desempenho explosivo. Rápido como um guepardo e forte como um leão!"
+        },
+        "stats_speed_technique": {
+            "name": "Velocidade e técnica",
+            "description": "Misture velocidade e técnica para um desempenho excepcional. Você vai brilhar em todas as áreas!"
+        },
+        "stats_speed_precision": {
+            "name": "Velocidade e precisão",
+            "description": "Velocidade e precisão juntas para uma eficácia temível. Você vai acertar rápido e em cheio!"
+        },
+        "stats_technique_1": {
+            "name": "Técnica - Nív. 1",
+            "description": "Aperfeiçoe sua técnica básica. O primeiro passo para virar especialista na sua área!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "stats_technique_2": {
+            "name": "Técnica - Nív. 2",
+            "description": "Para a sala de fitness! Melhore com técnicas mais avançadas. O progresso está ao alcance da mão!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "stats_technique_3": {
+            "name": "Técnica - Nív. 3",
+            "description": "Alcance um alto domínio técnico. Você será o Picasso do seu esporte!\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "stats_technique_4": {
+            "name": "Técnica - Nív. 4",
+            "description": "A perfeição técnica é sua. Você terá um domínio completo e impressionante!\n\nEste treino não tem efeito antes da classe B."
+        },
+        "stats_technique_strength": {
+            "name": "Técnica e força",
+            "description": "Combine uma técnica refinada com a força bruta. Uma dupla perfeita para se destacar em qualquer situação!"
+        },
+        "stats_technique_speed": {
+            "name": "Técnica e velocidade",
+            "description": "Una rapidez e domínio técnico para um desempenho fulminante. A velocidade com um toque de elegância!"
+        },
+        "stats_technique_precision": {
+            "name": "Técnica e precisão",
+            "description": "Técnica perfeita e precisão de alto nível. Preciso como um laser!"
+        },
+        "stats_precision_1": {
+            "name": "Precisão - Nív. 1",
+            "description": "Afine sua precisão básica para tiros e movimentos mais exatos. O começo de uma mira perfeita!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "stats_precision_2": {
+            "name": "Precisão - Nív. 2",
+            "description": "Para a sala de meditação! Melhore sua precisão com técnicas avançadas. Você vai acertar o alvo com cada vez mais facilidade!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "stats_precision_3": {
+            "name": "Precisão - Nív. 3",
+            "description": "Afine sua precisão até quase a perfeição. Prepare-se para ser o mestre dos detalhes!\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "stats_precision_4": {
+            "name": "Precisão - Nív. 4",
+            "description": "Alcance o auge da precisão. Seus gestos e tiros serão impecáveis!\n\nEste treino não tem efeito antes da classe B."
+        },
+        "stats_precision_strength": {
+            "name": "Precisão e força",
+            "description": "Combine uma precisão afiada com uma força notável. O combo perfeito para resultados excepcionais!"
+        },
+        "stats_precision_speed": {
+            "name": "Precisão e velocidade",
+            "description": "A precisão de um mestre com a rapidez de um velocista. Você vai acertar rápido e em cheio!"
+        },
+        "stats_precision_technique": {
+            "name": "Precisão e técnica",
+            "description": "Combine precisão e técnica para um resultado impecável. A arte da exatidão com o domínio técnico!"
+        },
+        "stats_charm_1": {
+            "name": "Charme - Nív. 1",
+            "description": "Mostre seu charme natural. É assim que se começa a seduzir e a impressionar!\n\nEste treino não tem mais efeito a partir da classe C."
+        },
+        "stats_charm_2": {
+            "name": "Charme - Nív. 2",
+            "description": "Para o estúdio! Aumente seu charme com mais confiança. Você vai virar o centro das atenções!\n\nEste treino não tem efeito antes da classe F, nem a partir da classe A."
+        },
+        "stats_charm_3": {
+            "name": "Charme - Nív. 3",
+            "description": "Sua voz, seus gestos e seus sorrisos: é isso que falta polir para realçar seu charme nato!\n\nEste treino não tem efeito antes da classe D, nem a partir da classe S."
+        },
+        "stats_charm_4": {
+            "name": "Charme - Nív. 4",
+            "description": "É hora de aprender os últimos truques para virar o atleta mais charmoso do pedaço!\n\nEste treino não tem efeito antes da classe B."
+        },
+        "start_new_sport": {
+            "name": "Aprender [THE_SPORT]",
+            "description": "Embarque numa nova aventura esportiva. Prepare-se para se cansar, mas a recompensa é garantida!\n\nO nível no novo esporte será baseado no nível do atleta nas habilidades ligadas a ele, a partir da classe D."
+        },
+        "transfer_sport": {
+            "name": "Transferência - [SPORT]",
+            "description": "É hora de subir a escada do prestígio esportivo e descobrir um esporte de nível superior!\n\nPara aprender um esporte de nível 2, o atleta precisa praticar um dos dois esportes de nível 1 que o compõem, e parte desse conhecimento será transferida: ideal para não recomeçar do zero. O mesmo vale para um esporte de nível 3 com um dos dois esportes de nível 2 que o compõem."
+        },
+        "competition_national_1": {
+            "name": "Competição Nacional - [SPORT]",
+            "description": "O torneiozinho do bairro, entre vizinhos e amigos. Ideal para começar e levar uns trocados para casa!"
+        },
+        "competition_continental_1": {
+            "name": "Competição Continental - [SPORT]",
+            "description": "O nível sobe um degrau, e os prêmios também. Faça as malas, vamos sair da ilha!"
+        },
+        "secret_bribe": {
+            "name": "Notinha",
+            "description": "Colocar uma notinha no bolso do comitê de direção do FIGHT acelera bastante a aceitação do esporte em negociação.\n\nMas se a imprensa descobrir, a reputação do atleta vai sofrer um golpe..."
+        },
+        "secret_files": {
+            "name": "Dossiês comprometedores",
+            "description": "Alguns dossiês bem escolhidos bastam para desestabilizar as equipes rivais no próximo FIGHT.\n\nMas se a imprensa descobrir, a reputação do atleta vai sofrer um golpe..."
+        },
+        "secret_pizzas": {
+            "name": "Entrega de pizzas",
+            "description": "Pizzas de frutos do mar levemente vencidas, oferecidas aos atletas dos outros países. Eles estarão bem menos em forma no próximo FIGHT.\n\nMas se a imprensa descobrir, a reputação do atleta vai sofrer um golpe..."
+        },
+        "secret_letter": {
+            "name": "Bilhetinho",
+            "description": "Em vez de notinha, um bilhetinho escrito à mão: uma linda carta que explica ao comitê de direção do FIGHT por que o esporte em negociação merece seu lugar.\n\nNenhum risco de escândalo. Ariadne até corrigiu os erros."
+        },
+        "secret_praise": {
+            "name": "Dossiês elogiosos",
+            "description": "Um dossiê completo sobre cada equipe rival, cheio de elogios sinceros e enviado aos interessados. Ocupados relendo tudo, eles vão treinar menos antes do próximo FIGHT.\n\nNenhum risco de escândalo."
+        },
+        "secret_feast": {
+            "name": "Pizzas fresquinhas",
+            "description": "Deliciosas pizzas de frutos do mar, oferecidas aos atletas dos outros países. Eles vão repetir tantas vezes que chegarão meio pesados ao próximo FIGHT.\n\nNenhum risco de escândalo. E todo mundo pede a receita."
+        }
+    },
+    "activity_categories": {
+        "sports": {
+            "name": "Treino esportivo",
+            "description": "Todas as atividades que permitem ao atleta progredir em um esporte e, em menor medida, nas habilidades ligadas a ele."
+        },
+        "stats": {
+            "name": "Treino de habilidades",
+            "description": "Todas as atividades que permitem ao atleta progredir bastante em uma habilidade específica, como força, velocidade, técnica, precisão ou charme."
+        },
+        "job": {
+            "name": "Empregos",
+            "description": "Todas as atividades remuneradas em que o atleta usa seu tempo e suas habilidades para trazer um pouco de dinheiro à equipe."
+        },
+        "break": {
+            "name": "Descanso",
+            "description": "Todas as atividades relaxantes dos atletas, das férias na praia às massagens, passando pelo hospital ou pelos banhos de gelo."
+        },
+        "press": {
+            "name": "Imprensa",
+            "description": "Todas as atividades ligadas à imprensa, que usam o charme e a reputação do atleta para conseguir bons patrocínios ou fazer um lobby honrado."
+        },
+        "others": {
+            "name": "Outros",
+            "description": "Todas as outras atividades, como aprender um novo esporte."
+        },
+        "secrets": {
+            "name": "Assuntos secretos",
+            "description": "Todas as atividades secretas organizadas por Narciso para dar vantagem à equipe elysiana, não importa o preço nem a honra."
+        },
+        "competition": {
+            "name": "Competições",
+            "description": "Todas as atividades que permitem ao atleta se inscrever em pequenas competições, nacionais, continentais ou mundiais, conforme seu nível. Elas acontecem uma vez por ano, no terceiro trimestre, exceto no ano do FIGHT. Úteis para ganhar um pouco de dinheiro e reputação, desde que a vitória seja sua."
+        }
+    },
+    "tutorial": {
+        "planning": {
+            "title": "Planejar as atividades",
+            "text": "Cada atleta faz três atividades por trimestre, uma por mês. Os salários são pagos no fim do trimestre.\n\nOs treinos esportivos fazem progredir em um esporte, e os de habilidades melhoram força, velocidade, técnica, precisão ou charme. Os níveis vão da classe H à classe S."
+        },
+        "skills": {
+            "title": "Ler as habilidades",
+            "text": "Cada esporte e cada habilidade tem uma classe, de H a S. Uma barra cheia vale um ponto: são necessários dez para passar à classe seguinte.\n\nUma chama indica um talento: o atleta progride 1,25 vez mais rápido. Com duas chamas, 1,5 vez mais rápido.\n\nNo FIGHT, o desempenho depende 60% do nível no esporte e 40% das habilidades que ele exige. Treine os dois!"
+        },
+        "templates": {
+            "title": "Agenda habitual",
+            "text": "Depois de uma competição, uma doença, uma lesão ou o aprendizado de um esporte, cada atleta retoma sozinho sua agenda habitual, a de antes. Você não precisa refazer nada!\n\nSe essa agenda não for mais possível, o atleta recebe um treino adequado ao seu nível."
+        },
+        "money": {
+            "title": "Ganhar dinheiro",
+            "text": "Mande seus atletas trabalharem quando os cofres esvaziarem! Mais tarde, competições, patrocínios e medalhas vão render muito mais.\n\nSe sua dívida passar de um trimestre de salários, seus atletas vão acabar saindo da equipe. Todo ano, Olympe também paga um subsídio, que cresce com o tamanho do complexo esportivo."
+        },
+        "fatigue": {
+            "title": "Cansaço",
+            "text": "Cada atividade cansa seus atletas. Um atleta cansado progride mais devagar e tem desempenho pior no FIGHT.\n\nAs férias reduzem o cansaço. Lembre-se de dar descanso aos seus atletas logo antes do FIGHT!"
+        },
+        "recruit": {
+            "title": "Contratar atletas",
+            "text": "Novos atletas aparecem regularmente no menu Equipe. Cada um tem um preço de contratação e, depois, um salário a pagar a cada trimestre.\n\nOs atletas disponíveis não vão esperar para sempre, e o número de vagas depende do tamanho do complexo esportivo.\n\nO selo em cada retrato mostra o melhor esporte do atleta. As cores são as das habilidades a treinar para esse esporte: você as encontra antes dos nomes delas e na árvore dos esportes."
+        },
+        "research": {
+            "title": "Negociar novos esportes",
+            "text": "No menu Esportes, escolha o esporte que Narciso deve fazer o FIGHT aceitar. Essas negociações duram cerca de três anos para um esporte de nível 1, e cinco para um de nível 2.\n\nSó é possível negociar um esporte por vez, e mudar de esporte faz perder o avanço atual."
+        },
+        "learn_sport": {
+            "title": "Aprender um esporte",
+            "text": "Um atleta da equipe pode aprender outro esporte de nível 1 já aceito no FIGHT, com a atividade \"Aprender\" da categoria \"Outros\". Ela dura o trimestre inteiro e cansa muito.\n\nO nível inicial depende das habilidades dele nesse esporte: se todas estiverem abaixo da classe D, ele começa do zero."
+        },
+        "transfer": {
+            "title": "Esportes de nível 2",
+            "text": "Os esportes de nível 2 combinam dois esportes de nível 1 que você já desbloqueou.\n\nUm atleta que domina um deles pode aprender o novo esporte com a atividade Transferência, na categoria Outros: ele mantém parte da experiência."
+        },
+        "transfer_steps": {
+            "title": "Transferir um esporte",
+            "text": "Para aprender um esporte de nível 2, um atleta já precisa praticar um dos dois esportes de nível 1 que o compõem.\n\n1. Abra a agenda desse atleta e altere um dos meses.\n2. Escolha a categoria \"Outros\" e depois a atividade \"Transferência\".\n\nEle mantém 60% do seu nível no melhor dos dois esportes, e 20% do outro, se também o praticar. A transferência dura o trimestre inteiro e cansa muito.\n\nNa árvore dos esportes, as linhas ligam cada esporte aos que o compõem."
+        },
+        "official_sports": {
+            "title": "Esportes oficiais do FIGHT",
+            "text": "Os esportes oficiais, de nível 3, já fazem parte do FIGHT: nenhuma negociação é necessária.\n\nAmplie o complexo esportivo até o nível 3 e compre o Salão dos Campeões para ter acesso a eles. Também é preciso ter desbloqueado os dois esportes de nível 2 que compõem o esporte oficial escolhido: a árvore dos esportes os liga com linhas.\n\nUma medalha de ouro em um desses esportes faria Elysia virar lenda!"
+        },
+        "sports_complex": {
+            "title": "Complexo esportivo",
+            "text": "O menu Instalações permite comprar salas, que desbloqueiam novas atividades ou ajudam toda a equipe.\n\nAmpliar o complexo esportivo oferece mais vagas para seus atletas e dá acesso a novas salas."
+        },
+        "reputation": {
+            "title": "Reputação",
+            "text": "A reputação de um atleta é medida pelo número de seguidores. Entrevistas, vitórias em competições e medalhas aumentam esse número. Ele diminui aos poucos com o tempo e depois de uma derrota.\n\nUma boa reputação atrai patrocinadores generosos, mas também aumenta o salário pedido!"
+        },
+        "salary": {
+            "title": "Salários e envelhecimento",
+            "text": "Os salários são renegociados todo ano, conforme o nível e a reputação de cada atleta.\n\nDepois dos 30 anos, o potencial físico de um atleta cai a cada ano, cada vez mais rápido. A força, a velocidade e o nível em cada esporte caem junto e não podem mais ultrapassá-lo. Vá preparando a nova geração!"
+        },
+        "competitions": {
+            "title": "Competições",
+            "text": "Todo ano, no terceiro trimestre, você inscreve seus atletas em competições para ganhar dinheiro e reputação, antes de planejar o trimestre dos outros. No ano do FIGHT não há nenhuma.\n\nCada competição aceita apenas um dos seus atletas, que se dedica a ela o trimestre inteiro. Só o pódio é premiado."
+        },
+        "illness": {
+            "title": "Doenças",
+            "text": "Quanto mais cansado um atleta está, maior o risco de ele ficar doente. Então ele não pode treinar por um ou mais trimestres. As férias dão descanso. A convalescença no hospital descansa tanto quanto elas e acelera a cura."
+        },
+        "injury": {
+            "title": "Lesões",
+            "text": "O risco de lesão aumenta com treinos intensos e com o cansaço. As férias o reduzem um pouco, e as massagens muito mais.\n\nA fisioterapia encurta a ausência de um atleta lesionado."
+        },
+        "expansion": {
+            "title": "Ampliação",
+            "text": "Simão agora pode ampliar o complexo esportivo pelo menu Instalações.\n\nCada ampliação custa caro, mas permite receber mais atletas, comprar novas salas e aumentar o subsídio anual da ilha."
+        },
+        "fire": {
+            "title": "Demitir um atleta",
+            "text": "Na ficha de um atleta, você pode encerrar o contrato dele. Você não terá mais que pagar o salário, mas a saída é definitiva. As medalhas dele ficam no histórico."
+        },
+        "secrets": {
+            "title": "Assuntos secretos",
+            "text": "No Serviço Secreto Elysiano, Narciso oferece atividades pouco honrosas para acelerar suas negociações ou enfraquecer seus rivais.\n\nElas podem provocar um escândalo... e certas pessoas não vão perdoar você."
+        },
+        "retirement": {
+            "title": "Aposentadoria",
+            "text": "Um atleta se aposenta no começo do ano em que completa 46 anos. Vá preparando a nova geração!"
+        },
+        "objectives": {
+            "title": "Missões de Olympe",
+            "text": "Olympe confia a você três missões para cumprir antes do próximo FIGHT. Cada uma rende dinheiro, com um bônus se você completar todas.\n\nAcompanhe o avanço na aba Missões do menu Objetivos.\n\nAssim que um objetivo for atingido, toque em \"Completar os objetivos\" nesse menu para receber sua recompensa."
+        },
+        "contracts": {
+            "title": "Contratos de patrocínio",
+            "text": "Na aba Patrocínios do menu Objetivos, patrocinadores oferecem contratos a você. Você recebe um adiantamento na hora e depois um bônus, se o objetivo for atingido a tempo. Toque em \"Completar os objetivos\" para recebê-lo.\n\nEm caso de fracasso, você terá que devolver mais do que o adiantamento! Você pode ter dois contratos ao mesmo tempo."
+        },
+        "scouting": {
+            "title": "Estudar os rivais",
+            "text": "Quando você inscreve seus atletas no FIGHT, o botão \"Estudar os rivais\" revela as chances de cada um no esporte escolhido: de ganhar uma medalha e de ganhar o ouro.\n\nPreço por esporte:\nNível 1: 3.000 ¤\nNível 2: 10.000 ¤\nEsporte oficial: 25.000 ¤\n\nO estudo só vale para este FIGHT. Custa bem menos do que uma inscrição inútil!"
+        },
+        "event": {
+            "title": "As provas do FIGHT",
+            "text": "Cada prova é disputada em três rodadas, e os pontos se somam. Escolha uma tática para seus atletas antes de cada rodada.\n\nPrudente: resultado regular, e o atleta se recupera.\nCom tudo: mais pontos em média, mas irregular, cansativo e arriscado.\n\nArrisque quando estiver atrás e proteja sua vantagem quando estiver na frente!\n\nSe um atleta participa de várias provas, ele mantém o cansaço e as lesões de uma para outra."
+        },
+        "traits": {
+            "title": "Traços de personalidade",
+            "text": "Cada atleta tem um traço de personalidade, com uma vantagem e um defeito. Ele é visível antes da contratação e na ficha do atleta.\n\nEscolha seus atletas conforme o papel que terão: um Incansável aguenta treinos longos, um Competidor brilha no FIGHT."
+        },
+        "endless": {
+            "title": "Modo sem fim",
+            "text": "A história acabou, mas o FIGHT continua! Você pode jogar por quanto tempo quiser. Seus rivais serão mais fortes a cada nova edição.\n\nVocê também pode começar um novo jogo com uma herança à sua escolha."
+        },
+        "agency": {
+            "title": "Agência Aotrampo",
+            "text": "Pela agenda dele, confie um atleta à agência: ele fará sozinho o trabalho mais bem pago, incluindo patrocínios, e vai descansar ou se tratar quando valer a pena.\n\nVocê ainda pode inscrevê-lo nas competições e no FIGHT. O botão Configurações da agência, nas instalações, define o cansaço que não deve ser ultrapassado."
+        },
+        "center": {
+            "title": "Academia Nosuor",
+            "text": "Pela agenda dele, mande um atleta para a academia e escolha um esporte: ele treina sozinho esse esporte e suas habilidades, descansa e se trata.\n\nEle não participa das competições de verão, mas você pode inscrevê-lo no FIGHT. Ele volta quando nenhum treino o faz mais progredir. O botão Configurações da academia, nas instalações, define o modo e o orçamento."
+        },
+        "distribution": {
+            "title": "Distribuição dos esportes",
+            "text": "No menu Equipe, a aba Distribuição mostra todos os seus esportes, com a classe do seu melhor atleta e o número de atletas que os praticam. Os esportes em vermelho não têm ninguém.\n\nToque em um esporte para ver os atletas dele, ou os candidatos se ninguém o pratica."
+        }
+    },
+    "popup": {
+        "close": "Fechar",
+        "yes": "Sim",
+        "no": "Não",
+        "validate": "Confirmar",
+        "cancel": "Cancelar",
+        "fire_athlete": {
+            "title": "Demissão",
+            "text": "Você está prestes a demitir um atleta. Ele vai deixar sua equipe e você não poderá mais treiná-lo, mas as medalhas que ele ganhou ficarão no histórico.\n\nQuer mesmo continuar? Esta ação não pode ser desfeita."
+        },
+        "choose_language": {
+            "title": "Escolha do idioma",
+            "text": "Escolha o idioma em que você quer jogar. Você poderá mudá-lo depois, durante o jogo."
+        },
+        "choose_difficulty": {
+            "title": "Escolha da dificuldade",
+            "text": "Escolha a dificuldade deste jogo. Você não poderá mais mudá-la, mas poderá começar outros jogos com dificuldades diferentes.",
+            "default_value": "Médio",
+            "values": [
+                "Fácil",
+                "Médio",
+                "Difícil"
+            ]
+        },
+        "delete_game_confirmation_1": {
+            "title": "Apagar os dados do jogo",
+            "text": "Você está prestes a apagar os dados deste jogo. Quer continuar?"
+        },
+        "delete_game_confirmation_2": {
+            "title": "Apagar os dados do jogo",
+            "text": "Os dados deste jogo serão apagados para sempre, e esta ação não poderá ser desfeita. Tem certeza de que quer fazer isso?"
+        },
+        "recruit_athlete": {
+            "title": "Contratação de um atleta",
+            "text": "Contratar [NAME] por [PRICE] ¤?\n\nDepois, o salário será de [SALARY] ¤ por trimestre."
+        },
+        "validate_planning": {
+            "title": "Confirmar a agenda",
+            "text": "Você está satisfeito com a agenda criada para este trimestre? Ela não poderá mais ser alterada depois da confirmação."
+        },
+        "not_enough_money": {
+            "title": "Dinheiro insuficiente",
+            "text": "As atividades pagas desta agenda superam seus recursos. Escolha atividades mais baratas ou mande seus atletas trabalharem."
+        },
+        "no_inscription": {
+            "title": "Nenhum atleta inscrito",
+            "text": "Você não inscreveu nenhum atleta nesta edição do FIGHT. Quer mesmo passar a vez?"
+        },
+        "report": {
+            "title": "Balanço do trimestre"
+        },
+        "no_athlete": {
+            "title": "Equipe vazia",
+            "text": "Impossível ir para o próximo trimestre sem atletas! Contrate alguém para refazer a equipe."
+        },
+        "last_place": {
+            "title": "Última vaga",
+            "text": "@ quer ver você. Tenham essa conversa antes de dar a última vaga da equipe."
+        },
+        "last_athlete": {
+            "title": "Último atleta",
+            "text": "É o último atleta da sua equipe! Contrate outra pessoa antes de demiti-lo."
+        },
+        "waiting_character": {
+            "title": "Alguém espera por você",
+            "text": "@ quer ver você. Tenham essa conversa antes de cuidar das agendas."
+        },
+        "choose_sport": {
+            "title": "Escolha um esporte",
+            "text": "Narciso espera sua decisão! Antes de ir para o próximo trimestre, escolha no menu Esportes o que ele deve fazer o FIGHT aceitar."
+        }
+    },
+    "injuries": {
+        "": "Em forma",
+        "illness_flu": "Gripe",
+        "illness_gastroenteritis": "Gastroenterite",
+        "illness_bronchitis": "Bronquite",
+        "illness_mononucleosis": "Mononucleose",
+        "injury_sprain": "Entorse",
+        "injury_tendinitis": "Tendinite",
+        "injury_muscle_tear": "Ruptura muscular",
+        "injury_fracture": "Fratura"
+    },
+    "report": {
+        "fight_rewards": "Medalhas ganhas no FIGHT: [NUMBER]. Prêmios: [MONEY] ¤!",
+        "scandal": "Escândalo! A imprensa descobriu as atividades secretas de [NAME], que perde [REPUTATION] seguidores.",
+        "competitions_money": "Seus atletas ganharam [MONEY] ¤ no total em competições!",
+        "new_sport_learned": "[NAME] agora domina as bases de um novo esporte: [SPORT].",
+        "sport_unlocked": "O comitê do FIGHT aceitou um novo esporte: [SPORT]! Há novos atletas para contratar.",
+        "first_sport_unlocked": "O comitê do FIGHT aceitou um novo esporte: [SPORT]!",
+        "illness": "[NAME] está com uma doença ([HEALTH]). Duração prevista, em trimestres: [TIME].",
+        "injury": "[NAME] sofreu uma lesão ([HEALTH]) e perde [POINTS] pontos em seus esportes e habilidades, exceto charme. Duração prevista, em trimestres: [TIME].",
+        "illness_healed": "[NAME] está de novo em forma: doença curada ([HEALTH]).",
+        "injury_healed": "[NAME] está de novo em forma: lesão curada ([HEALTH]).",
+        "injury_goes_on": "Por causa da lesão, [NAME] perde mais [POINTS] pontos em seus esportes e habilidades.",
+        "unpaid_departure": "Por falta de salário, [NAME] deixou a equipe.",
+        "retirement": "Aos [AGE] anos, [NAME] vai curtir uma merecida aposentadoria.",
+        "experience_bonus": "Seus atletas estão motivados: ganharam [BONUS]% de experiência extra neste trimestre.",
+        "subsidy": "Olympe paga a você o subsídio anual da ilha: [MONEY] ¤.",
+        "objectives_end": "Olympe faz o balanço das missões cumpridas: [NUMBER] / [TOTAL]. Novas missões esperam por você no menu Objetivos.",
+        "contract_failed": "Você não cumpriu o contrato com [SPONSOR] e paga uma multa de [MONEY] ¤.",
+        "trait_revealed": "Você conhece melhor [NAME]. Traço de personalidade: [TRAIT] ([DESCRIPTION]).",
+        "salary_raises": "Novos salários, por trimestre:\n[RAISES]",
+        "rivals_malus": "Seus rivais pegaram maus hábitos: -[MALUS]% para eles no próximo FIGHT.",
+        "decline": "[NAME] tem [AGE] anos: seu potencial físico começa a cair. Vá preparando a nova geração.",
+        "training_finished": "[NAME] não tem mais nada a aprender na academia ([SPORT]) e volta para a equipe: a agenda dele é sua de novo."
+    },
+    "achievements_menu": {
+        "notification": "Conquista desbloqueada",
+        "notification_several": "@ conquistas desbloqueadas",
+        "notification_help": "Descubra-as na tela de título",
+        "title": "Conquistas",
+        "unlocked": "Desbloqueadas",
+        "percentage": "@ %",
+        "secret": "Secreto: para descobrir ao longo da história.",
+        "categories": {
+            "fight": "O FIGHT",
+            "competitions": "As competições",
+            "team": "A equipe",
+            "island": "A ilha",
+            "story": "A história"
+        }
+    },
+    "achievements": {
+        "first_medal": {
+            "name": "A primeira!",
+            "description": "Ganhar uma primeira medalha no FIGHT."
+        },
+        "gold_1": {
+            "name": "Ouro maciço",
+            "description": "Ganhar uma medalha de ouro em um esporte de nível 1."
+        },
+        "gold_2": {
+            "name": "Mistura fina",
+            "description": "Ganhar uma medalha de ouro em um esporte de nível 2."
+        },
+        "gold_3": {
+            "name": "O melhor dos melhores",
+            "description": "Ganhar uma medalha de ouro em um esporte oficial do FIGHT."
+        },
+        "gold_all": {
+            "name": "Nada mais a ganhar",
+            "description": "Ganhar uma medalha de ouro em todos os esportes."
+        },
+        "full_podium": {
+            "name": "Pódio elysiano",
+            "description": "Ganhar ouro, prata e bronze na mesma prova do FIGHT."
+        },
+        "medals_sports": {
+            "name": "Ovos em todas as cestas",
+            "description": "Ganhar uma medalha em 5 esportes no mesmo FIGHT."
+        },
+        "medals_athlete": {
+            "name": "Lenda viva",
+            "description": "Ganhar 5 medalhas com o mesmo atleta."
+        },
+        "enemy_beaten": {
+            "name": "Toma essa, primo!",
+            "description": "Ficar à frente de um atleta de Hesperia no pódio de um esporte oficial do FIGHT."
+        },
+        "fourth_place": {
+            "name": "Bateu na trave",
+            "description": "Terminar em 4º lugar em uma prova do FIGHT."
+        },
+        "world_tour": {
+            "name": "Volta ao mundo",
+            "description": "Ganhar uma competição nacional, uma continental e uma mundial."
+        },
+        "title_holder": {
+            "name": "O título é meu",
+            "description": "Ganhar 3 vezes a mesma competição."
+        },
+        "season_podiums": {
+            "name": "Grand slam",
+            "description": "Subir em 5 pódios de competições no mesmo ano."
+        },
+        "from_zero": {
+            "name": "De zero a herói",
+            "description": "Levar um atleta da classe H à classe A em um esporte."
+        },
+        "athlete_sports": {
+            "name": "Canivete suíço",
+            "description": "Ter um atleta que pratica 4 esportes."
+        },
+        "retired_champion": {
+            "name": "Abram alas para os jovens",
+            "description": "Ver um atleta com medalha se aposentar."
+        },
+        "hurt_team": {
+            "name": "Hospital de campanha",
+            "description": "Ter 3 atletas doentes ou lesionados ao mesmo tempo."
+        },
+        "all_rooms": {
+            "name": "Chave na mão",
+            "description": "Comprar todas as salas."
+        },
+        "contracts": {
+            "name": "Homem-sanduíche",
+            "description": "Cumprir 5 contratos de patrocínio."
+        },
+        "no_money": {
+            "name": "A caixa de papelão de Heitor",
+            "description": "Ficar com os cofres no negativo."
+        },
+        "bad_potion": {
+            "name": "Coquetel ruim",
+            "description": "Provar a poção fracassada de Diana."
+        },
+        "cooking_contest": {
+            "name": "Sem uva-passa",
+            "description": "Deixar Teresa ganhar o concurso de gratinados."
+        },
+        "sandcastle": {
+            "name": "Água corrente",
+            "description": "Ver Simão ganhar o concurso de castelos de areia."
+        },
+        "honour_bet": {
+            "name": "Faltou uma manchinha",
+            "description": "Fazer Midas limpar sapatos."
+        },
+        "fake_athletes": {
+            "name": "O clube da bocha",
+            "description": "Enganar Dafne com falsos atletas."
+        },
+        "speech": {
+            "name": "Não é piada",
+            "description": "Fazer todo o jantar de Atlas rir com um discurso improvisado."
+        },
+        "seagulls": {
+            "name": "Duzentas e doze gaivotas",
+            "description": "Dar férias de verdade à Clio, fechando a agência."
+        },
+        "icarus": {
+            "name": "Estagiário vitalício",
+            "description": "Encontrar Ícaro em seus seis empregos."
+        },
+        "medals_10": {
+            "name": "Vitrine cheia",
+            "description": "Ganhar 10 medalhas no mesmo jogo."
+        },
+        "medals_100": {
+            "name": "O pavilhão ficou pequeno",
+            "description": "Ganhar 100 medalhas no mesmo jogo."
+        },
+        "team_5": {
+            "name": "Um timaço",
+            "description": "Ter 5 atletas na equipe."
+        },
+        "team_20": {
+            "name": "A ilha inteira está aqui",
+            "description": "Ter 20 atletas na equipe."
+        },
+        "money": {
+            "name": "Heitor finalmente sorri",
+            "description": "Ter 1.000.000 ¤."
+        },
+        "sports_10": {
+            "name": "Pau para toda obra",
+            "description": "Desbloquear 10 esportes."
+        },
+        "sports_all": {
+            "name": "Disruptivo",
+            "description": "Desbloquear todos os esportes."
+        },
+        "sports_complex": {
+            "name": "Adeus, velho galpão",
+            "description": "Ampliar o complexo esportivo ao nível máximo."
+        },
+        "reputation": {
+            "name": "Superestrela",
+            "description": "Ter um atleta com 900 k seguidores."
+        },
+        "rank_s": {
+            "name": "Classe S",
+            "description": "Atingir a classe S em um esporte ou uma habilidade."
+        },
+        "no_athletes": {
+            "name": "Treinador de ninguém",
+            "description": "Ficar sem nenhum atleta na equipe."
+        },
+        "secrets": {
+            "name": "Pacto com um vampiro",
+            "description": "Recorrer aos serviços secretos de Narciso."
+        },
+        "olympe_ending": {
+            "name": "Três minutos sem discurso",
+            "description": "Terminar a história com Olympe."
+        },
+        "ariane_ending": {
+            "name": "O homem que via os vasos secarem",
+            "description": "Terminar a história com Ariadne."
+        },
+        "difficult": {
+            "name": "Nem doeu",
+            "description": "Terminar a história na dificuldade Difícil."
+        }
+    },
+    "difficulty": {
+        "Fácil": "easy",
+        "Médio": "medium",
+        "Difícil": "difficult"
+    },
+    "traits_effects": {
+        "separator": ", mas ",
+        "all_health_risks": "lesões e doenças",
+        "illness_risk": "doenças"
+    },
+    "traits": {
+        "party_animal": {
+            "name": "Festeiro",
+            "description": {
+                "reputation": "seguidores ganhos +30%",
+                "fatigue": "cansaço +15%"
+            }
+        },
+        "perfectionist": {
+            "name": "Perfeccionista",
+            "description": {
+                "experience": "experiência +15%",
+                "fatigue": "cansaço +15%"
+            }
+        },
+        "crystal": {
+            "name": "Talento de cristal",
+            "description": {
+                "experience": "experiência +20%",
+                "health_risk": "[HEALTH_RISK] +50%"
+            }
+        },
+        "tireless": {
+            "name": "Incansável",
+            "description": {
+                "fatigue": "cansaço -20%",
+                "experience": "experiência -8%"
+            }
+        },
+        "competitor": {
+            "name": "Competidor",
+            "description": {
+                "fight": "desempenho +4%",
+                "salary": "salário +15%"
+            }
+        },
+        "anxious": {
+            "name": "Ansioso",
+            "description": {
+                "experience": "experiência +10%",
+                "fight": "desempenho -4%"
+            }
+        },
+        "greedy": {
+            "name": "Ganancioso",
+            "description": {
+                "money": "ganhos de empregos e patrocínios +30%",
+                "salary": "salário +20%"
+            }
+        },
+        "modest": {
+            "name": "Modesto",
+            "description": {
+                "salary": "salário -15%",
+                "reputation": "seguidores ganhos -25%"
+            }
+        },
+        "showman": {
+            "name": "Extravagante",
+            "description": {
+                "reputation": "seguidores ganhos +25%",
+                "deviation": "desempenho muito irregular"
+            }
+        },
+        "metronome": {
+            "name": "Metrônomo",
+            "description": {
+                "deviation": "desempenho muito regular",
+                "experience": "experiência -5%"
+            }
+        },
+        "daredevil": {
+            "name": "Destemido",
+            "description": {
+                "fight": "desempenho +5%",
+                "injury": "lesões +50%"
+            }
+        },
+        "cautious": {
+            "name": "Prudente",
+            "description": {
+                "injury": "lesões -50%",
+                "fight": "desempenho -2%"
+            }
+        }
+    },
+    "goals": {
+        "medals": {
+            "text": "Ganhar @ medalhas no FIGHT",
+            "one": "Ganhar uma medalha no FIGHT"
+        },
+        "gold": {
+            "text": "Ganhar @ medalhas de ouro no FIGHT",
+            "one": "Ganhar uma medalha de ouro no FIGHT"
+        },
+        "podiums": {
+            "text": "Subir @ vezes ao pódio de uma competição",
+            "one": "Subir ao pódio de uma competição"
+        },
+        "interviews": {
+            "text": "Fazer @ entrevistas ou colunas",
+            "one": "Fazer uma entrevista ou uma coluna"
+        },
+        "complex_level": {
+            "text": "Ampliar o complexo esportivo ao nível @"
+        },
+        "rooms": {
+            "text": "Melhorar @ vezes as instalações",
+            "one": "Comprar ou melhorar uma sala"
+        },
+        "sports": {
+            "text": "Fazer aceitar @ novos esportes",
+            "one": "Fazer aceitar um novo esporte"
+        },
+        "team_size": {
+            "text": "Ter @ atletas na equipe"
+        },
+        "money": {
+            "text": "Ter @ nos cofres"
+        },
+        "reputation": {
+            "text": "Ter um atleta com @ seguidores"
+        },
+        "skill_rank": {
+            "text": "Atingir a classe @ em uma habilidade"
+        },
+        "done": "Feito!"
+    },
+    "objectives": {
+        "all_missions": "Bônus por todas as missões",
+        "accomplished": "Objetivos cumpridos",
+        "complete": "Completar os objetivos",
+        "received_title": "Recompensas recebidas",
+        "received_text": "Você ganhou @ ¤!",
+        "money": "+@ ¤",
+        "missions": "Missões de Olympe",
+        "sponsors": "Contratos de patrocínio",
+        "reward": "Recompensa: @ ¤ por missão",
+        "reward_all": "e mais @ ¤ pelas três",
+        "no_mission": "Olympe vai confiar suas primeiras missões a você depois do seu primeiro FIGHT.",
+        "contracts": "Contratos em andamento",
+        "offers": "Ofertas de patrocínio",
+        "no_contract": "Nenhum contrato em andamento.",
+        "no_offer": "Nenhuma oferta no momento. Os patrocinadores fazem novas no início de cada ano.",
+        "sign": "Assinar",
+        "advance": "Adiantamento: @ ¤",
+        "bonus": "Bônus: @ ¤",
+        "penalty": "Multa: @ ¤",
+        "time_left": "Faltam @ trimestres",
+        "time_left_one": "Último trimestre!",
+        "duration": "Duração: @ trimestres",
+        "number_contracts": "Contratos: @ / €",
+        "before_fight": "Antes do @º FIGHT",
+        "sign_title": "Assinar o contrato",
+        "sign_text": "Objetivo: [GOAL], em [TIME] trimestres.\n\nVocê recebe [ADVANCE] ¤ agora e [BONUS] ¤ em caso de sucesso. Se fracassar, terá que pagar [PENALTY] ¤."
+    },
+    "plannings": {
+        "groups": {
+            "fit": "Em forma",
+            "tired": "Exaustos",
+            "hurt": "Doentes ou lesionados",
+            "ill": "Doentes"
+        }
+    },
+    "competition_event": {
+        "round": "Rodada @ / €",
+        "before": "Escolha suas táticas",
+        "ranking": "Classificação",
+        "final": "Classificação final",
+        "play": "Começar a rodada",
+        "next_event": "Próxima prova",
+        "results": "Cerimônia",
+        "skip": "Terminar automaticamente",
+        "points": "pts",
+        "injured": "Lesão",
+        "exhausted": "Sem fôlego",
+        "effort": "Ofegante",
+        "fresh": "Em forma",
+        "skip_title": "Terminar automaticamente",
+        "skip_text": "Todas as rodadas restantes serão disputadas automaticamente, com a tática \"Normal\", e você verá direto os resultados.\n\nQuer continuar?",
+        "previous_event": "Prova anterior: @. O cansaço continua.",
+        "previous_event_fresh": "Prova anterior: @. Nenhum cansaço a recuperar.",
+        "next_events": "Próxima prova: @. O cansaço vai continuar lá.",
+        "tactics": {
+            "careful": "Prudente",
+            "balanced": "Normal",
+            "risky": "Com tudo"
+        },
+        "tactics_help": "Prudente: um pouco menos de pontos, mas regular, e o atleta se recupera.\nNormal: nenhum efeito especial.\nCom tudo: mais pontos em média, mas muito irregular, deixa o atleta sem fôlego e pode machucá-lo.",
+        "tired": "Exaustão",
+        "positions": [
+            "@º",
+            "@º",
+            "@º",
+            "@º"
+        ]
+    },
+    "dilemmas": {
+        "title": "Consequências",
+        "effects": {
+            "nothing": "nenhuma consequência",
+            "money": "@ ¤",
+            "fatigue": "@% de cansaço para cada atleta",
+            "reputation": "@ seguidores para cada atleta",
+            "experience_bonus": "@% de experiência neste trimestre",
+            "rivals_malus": "@% para os rivais no FIGHT",
+            "cheating": "ação desonesta",
+            "research": "@% para o esporte em negociação",
+            "talent": "um prodígio de chama dupla entra na equipe",
+            "ill_athlete": "um atleta fica doente",
+            "athlete_fatigue": "@% de cansaço para o atleta",
+            "athlete_reputation": "@ seguidores para o atleta",
+            "athlete_salary": "@% de salário para o atleta",
+            "athlete_leaves": "o atleta deixa a equipe"
+        },
+        "talent_scout": {
+            "choices": [
+                "Pagar o bônus",
+                "Negociar",
+                "Deixar para lá"
+            ]
+        },
+        "midas_poaching": {
+            "choices": [
+                "Dar um aumento ao atleta",
+                "Confiar no atleta",
+                "Deixar com Narciso"
+            ]
+        },
+        "daphne_training": {
+            "choices": [
+                "Aceitar o desafio",
+                "Enviar falsos atletas",
+                "Recusar"
+            ]
+        },
+        "narcisse_photo": {
+            "choices": [
+                "Vender as fotos",
+                "Propor uma sessão oficial",
+                "Recusar"
+            ]
+        },
+        "ariane_documentary": {
+            "choices": [
+                "Aceitar a filmagem",
+                "Pagar uma equipe de filmagem",
+                "Fica para outra vez"
+            ]
+        },
+        "diana_remedy": {
+            "choices": [
+                "Testar a poção",
+                "Pagar vitaminas de verdade",
+                "Não, obrigado"
+            ]
+        },
+        "theresa_competition": {
+            "choices": [
+                "Um banquete para a equipe",
+                "Ganhar o concurso"
+            ]
+        },
+        "simon_leak": {
+            "choices": [
+                "Mandar consertar o telhado",
+                "Colocar baldes",
+                "Esperar o tempo melhorar"
+            ]
+        },
+        "olympe_ceremony": {
+            "choices": [
+                "Levar a equipe inteira",
+                "Enviar dois voluntários",
+                "Dar prioridade ao treino"
+            ]
+        },
+        "athletes_quarrel": {
+            "choices": [
+                "Dar razão a [NAME]",
+                "Organizar uma grande conversa",
+                "Comprar mais chocolate"
+            ]
+        },
+        "narcisse_spy": {
+            "choices": [
+                "Comprar os cadernos",
+                "Revendê-los em segredo",
+                "Devolver os cadernos"
+            ]
+        },
+        "atlas_invitation": {
+            "choices": [
+                "Levar um belo presente",
+                "Improvisar um discurso",
+                "Recusar o convite"
+            ]
+        },
+        "price": "Preço: @ ¤",
+        "price_too_high": "Preço: @ ¤ (falta dinheiro)",
+        "choose": "O que você decide?",
+        "hector_sock": {
+            "choices": [
+                "Lavar a meia",
+                "Guardar a meia",
+                "Expor a meia numa vitrine"
+            ]
+        },
+        "theresa_vegetables": {
+            "choices": [
+                "Apoiar Diana",
+                "Apoiar Teresa",
+                "Pagar dois cardápios"
+            ]
+        },
+        "simon_sand": {
+            "choices": [
+                "Criar uma praia de treino",
+                "Vender a areia",
+                "Fazer um concurso de castelos"
+            ]
+        },
+        "olympe_statue": {
+            "choices": [
+                "Encomendar a estátua de mármore",
+                "Esculpir pessoalmente",
+                "Guardar o dinheiro da equipe"
+            ]
+        },
+        "ariane_rumor": {
+            "choices": [
+                "Publicar um desmentido",
+                "Não dizer nada",
+                "Vender camisetas"
+            ]
+        },
+        "midas_bet": {
+            "choices": [
+                "Apostar dinheiro",
+                "Apostar a honra",
+                "Recusar a aposta"
+            ]
+        },
+        "diana_students": {
+            "choices": [
+                "Confiar os atletas a eles",
+                "Confiar Heitor a eles",
+                "Modelar um paciente de argila"
+            ]
+        },
+        "hector_fans": {
+            "choices": [
+                "Fazer uma sessão de autógrafos",
+                "Abrir os treinos ao público",
+                "Pedir uma cerca a Simão"
+            ]
+        },
+        "ariane_school": {
+            "choices": [
+                "Enviar [NAME] à escola",
+                "Convidar a turma toda",
+                "Responder com uma carta"
+            ]
+        },
+        "narcisse_auction": {
+            "choices": [
+                "Começar o leilão",
+                "Dar tudo aos clubes juvenis",
+                "Vender só o apito"
+            ]
+        },
+        "clio_artwork": {
+            "choices": [
+                "Corrigir a declaração",
+                "Deixar o Heitor no inventário",
+                "Expor o Heitor ao público"
+            ]
+        },
+        "clio_holidays": {
+            "choices": [
+                "Confiar a agência ao Heitor",
+                "Confiar a agência ao Narciso",
+                "Fechar a agência por uma semana"
+            ]
+        }
+    },
+    "navigation": {
+        "game": "Início",
+        "team": "Equipe",
+        "sports_complex": "Instalações",
+        "sports_menu": "Esportes",
+        "objectives": "Objetivos"
+    },
+    "guides": {
+        "planning_months": "Uma atividade por mês: eis toda a arte do planejamento! Já preenchi o trimestre dela, com treino.",
+        "planning_budget": "Aqui, o dinheiro de hoje, e depois o do fim do trimestre. Entre os dois, há os salários. Infelizmente.",
+        "skills_flames": "Uma chama indica um talento: progride-se 1,25 vez mais rápido. Com duas chamas, 1,5 vez. Eu procurei a minha. Em vão.",
+        "skills_performance": "No FIGHT, o nível no esporte conta 60%, e as habilidades que ele exige, 40%. É preciso treinar os dois!",
+        "fatigue_effects": "Este é o cansaço. Um atleta cansado progride mais devagar, e seu desempenho no FIGHT desaba.",
+        "fatigue_rest": "As férias fazem ele baixar. Lembre-se de dar descanso a todos logo antes do FIGHT!",
+        "event_rounds": "Uma prova é disputada em três rodadas, e os pontos se somam. Escolha uma tática antes de cada uma.",
+        "event_tactics": "\"Com tudo\" rende mais pontos, mas é irregular, exaustivo e arriscado. \"Prudente\" é regular e permite se recuperar.",
+        "event_advice": "Se estivermos atrás, arrisque. Se estivermos na frente, proteja nossa vantagem. Eu fecho os olhos.",
+        "research_duration": "Convencer o comitê leva uns três anos por esporte. Charme não se apressa.",
+        "research_single": "Só defendo um por vez. Mude de ideia no caminho, e todo o meu trabalho se perde.",
+        "learn_sport_category": "É aqui que um atleta pode aprender outro esporte do FIGHT. Ocupa o trimestre inteiro e é exaustivo.",
+        "learn_sport_level": "O nível inicial depende das habilidades dele nesse esporte. Se todas estiverem abaixo da classe D, ele começa do zero.",
+        "recruit_price": "O preço, você paga uma vez só. O salário, escrito embaixo, a cada trimestre. Infelizmente.",
+        "recruit_sport": "O melhor esporte dele. As cores em volta são as das habilidades a treinar para esse esporte.",
+        "recruit_trait": "O traço de personalidade: uma qualidade e um defeito. Como todo mundo. Menos meu primo, que só tem o defeito.",
+        "recruit_places": "Os candidatos não vão nos esperar para sempre, e nossas vagas são contadas. Escolha bem!",
+        "transfer_links": "Um esporte de nível 2 combina dois esportes de nível 1. Siga as linhas: é preciso desbloquear os dois primeiro.",
+        "transfer_category": "A transferência é aqui! O atleta mantém 60% do nível no melhor dos dois esportes, e 20% do outro. Eu conferi.",
+        "official_sports_links": "Lá no topo, os esportes oficiais! Precisamos do Salão dos Campeões e dos dois esportes ligados logo abaixo. Já pensou, Phil?",
+        "reputation_gain": "Estes são os seguidores, a reputação do atleta! Eles vêm com as entrevistas, as vitórias e as medalhas. E vão embora com o tempo e as derrotas.",
+        "reputation_effects": "Eles atraem patrocinadores generosos! Mas também fazem subir o salário pedido...",
+        "salary_raise": "O salário é renegociado todo ano, conforme o nível e a reputação. Ninguém nunca renegociou o meu.",
+        "salary_age": "Depois dos 30, esse potencial cai a cada ano, e o nível em cada esporte cai junto. Vá preparando a nova geração!",
+        "competitions_category": "Minhas competições! Elas estão aqui, todo verão, menos no ano do FIGHT. Isto é o que podemos ganhar.",
+        "competitions_details": "Aqui você vê as chances de cada atleta. Só o pódio é premiado. Os outros ganham um aperto de mão.",
+        "competitions_unique": "Só um dos nossos atletas por competição, e ele se dedica a ela o trimestre inteiro. Escolha o melhor. Ou o menos pior.",
+        "illness_risk": "Fique de olho no cansaço, Phil! Quanto mais ele sobe, maior o risco de um atleta ficar doente.",
+        "illness_cure": "Assim que tivermos um hospital, a convalescença vai curar os doentes mais rápido. E ela descansa tanto quanto as férias!",
+        "injury_risk": "É este número que me dá medo... Ele sobe com os treinos intensos e o cansaço.",
+        "injury_care": "As massagens vão fazer ele cair bastante! E a fisioterapia vai encurtar a ausência dos lesionados.",
+        "scouting_button": "Aqui estão minhas fichas. Você vai saber se cada atleta pode ganhar uma medalha, ou o ouro. Bem mais barato que uma inscrição inútil.",
+        "talk_begin": "Phil! Toque neste botão quando estiver pronto para me ouvir. E você está pronto.",
+        "training_begin": "Um novo trimestre começa. Vamos ver o que nossa atleta vai fazer dos seus dias.",
+        "training_end": "Agora é só ir para o próximo trimestre.",
+        "skills_begin": "É hora de variar o treino! Vá ao planejamento.",
+        "schedule": "Abra a agenda dela para alterá-la.",
+        "skills_month": "Comece alterando o primeiro mês dela.",
+        "skills_category": "Escolha a categoria \"Treino de habilidades\".",
+        "skills_activity": "Escolha \"@\": é a habilidade necessária para o esporte dela.",
+        "skills_confirm": "\"Os 3 meses\" dá a mesma atividade ao trimestre inteiro. Prático!",
+        "schedule_validate": "Perfeito. Está tudo anotado, volte ao planejamento.",
+        "skills_end": "Tudo pronto. Vá para o próximo trimestre!",
+        "job_begin": "Os cofres estão vazios: é preciso mandá-la trabalhar. Vá ao planejamento.",
+        "job_month": "Troque um mês de treino por um bico.",
+        "job_category": "Escolha a categoria \"Empregos\".",
+        "job_confirm": "Nenhum diploma exigido, e rende dinheiro! Confirme esse bico.",
+        "job_budget": "Olhe o orçamento agora: com esse bico, dá para pagar o salário dela!",
+        "job_end": "Os cofres estão salvos. Vá para o próximo trimestre.",
+        "vacation_begin": "Ela está exausta. Dê férias a ela no planejamento.",
+        "vacation_month": "Comece alterando o primeiro mês dela.",
+        "vacation_category": "Escolha a categoria \"Descanso\".",
+        "vacation_confirm": "Ela precisa de três meses inteiros. Toque em \"Os 3 meses\".",
+        "vacation_end": "Três meses de férias. Quase fico com inveja. Vá para o próximo trimestre.",
+        "inscription_begin": "O FIGHT vai começar! Vá inscrever nossa atleta.",
+        "inscription_athlete": "Inscreva nossa atleta na prova dela.",
+        "inscription_validate": "Ela está inscrita. Inicie as provas, e que o FIGHT comece... ou termine logo.",
+        "sport_begin": "Espero sua decisão, Phil. Escolha o esporte que devo defender.",
+        "sport_choice": "Arraste a árvore em todas as direções e toque em \"Negociar\" abaixo do esporte que preferir.",
+        "recruit_menu": "Os candidatos esperam no menu Equipe.",
+        "recruit_tab": "É aqui que você poderá contratá-los.",
+        "objectives_menu": "Minhas missões esperam por você neste novo menu!",
+        "objectives_missions": "Aqui estão elas! Você pode acompanhar o avanço e ver o que elas vão render.",
+        "objectives_rewards": "Um ponto vermelho vai aparecer aqui assim que uma missão for cumprida. Volte então e toque em \"Completar os objetivos\" para receber sua recompensa!",
+        "sponsors_menu": "Os patrocinadores só esperavam por esta sala, Phil. As ofertas deles estão no menu Objetivos.",
+        "sponsors_tab": "Olympe de um lado, os milhões do outro. Abra a aba Patrocínios.",
+        "sponsors_offer": "Um adiantamento na hora, depois um bônus se o objetivo for atingido a tempo. Senão, será preciso devolver mais do que o adiantamento. Leia as letras miúdas!",
+        "sponsors_number": "Você pode assinar dois contratos por vez, não mais. Escolha com bom gosto.",
+        "sports_complex_menu": "As novas salas são compradas no menu Instalações. Venha ver!",
+        "sports_complex_room": "Esta é a Elysia News! Cada sala desbloqueia novas atividades ou ajuda toda a equipe.",
+        "sports_complex_extension": "E, ampliando o complexo, o senhor terá mais vagas para seus atletas e novas salas para comprar.",
+        "center_hector": "Este botão manda seu atleta para a academia: lá ele treina sozinho! Mas perde minhas competições de verão. Não estou chorando, é a poeira.",
+        "agency_begin": "Seu primeiro dossiê me espera. Abra o planejamento.",
+        "agency_card": "Escolha o atleta que vai me confiar e abra a agenda dele. Um só basta para começar.",
+        "agency_button": "Este botão me confia o seu atleta. Aperte uma vez. Não duas.",
+        "agency_planning": "Pronto. O trabalho mais bem pago, com patrocínios, e descanso e tratamento quando vale a pena. Revejo tudo a cada trimestre.",
+        "agency_stop": "Para pegá-lo de volta, é aqui. Para uma competição ou o FIGHT, basta inscrevê-lo: depois ele volta para mim sozinho.",
+        "agency_tab": "Meus atletas têm a aba deles, com o que ganham e o que custam. Somei tudo. Três vezes.",
+        "agency_settings": "As configurações da agência estão aqui: elas definem o cansaço que nunca deve ser ultrapassado. Um atleta esgotado adoece, e um doente é uma bagunça.",
+        "center_begin": "A academia está pronta. O piso também, mas não pise nele. Abra o planejamento.",
+        "center_card": "Escolha o atleta a aperfeiçoar e abra a agenda dele.",
+        "center_button": "Este botão o manda para a academia. Depois o senhor escolhe um esporte. Um só, bem feito.",
+        "center_planning": "Ele treina esse esporte e as habilidades que ele exige, descansa e se trata. Voltará quando nenhum treino o fizer mais progredir.",
+        "center_stop": "Para pegá-lo de volta antes, é aqui. Ele perde as competições de verão, mas o senhor pode inscrevê-lo no FIGHT.",
+        "center_tab": "Esta é a aba dos meus alunos, com o balanço deles. A excelência tem um custo. Está logo ali, alinhado à direita.",
+        "center_settings": "As configurações da academia estão aqui: o modo Econômico ou Desempenho, e o orçamento dividido entre os meus alunos.",
+        "distribution_menu": "Meu quadro está pendurado no menu Equipe. Primeiro você.",
+        "distribution_tab": "Uma aba inteira, só para ele: Distribuição. É o mínimo.",
+        "distribution_covered": "Cada quadrado é um esporte. Embaixo: a classe do nosso melhor atleta e quantos o praticam. Toque nele para vê-los.",
+        "distribution_tile": "Em vermelho, os esportes que ninguém pratica. Toque neles para ver os candidatos, e rápido: eles me doem nos olhos.",
+        "pin_portrait": "O emblema no retrato mostra seu melhor esporte. Mas este atleta pratica vários, e há lugar para quatro emblemas!",
+        "pin_sport": "Toque em “@” para fixá-lo no retrato, ao lado do primeiro.",
+        "pin_end": "Pronto! Os esportes com um alfinete dourado estão no retrato. Toque neles de novo para tirá-los. A mim, ninguém nunca fixou."
+    },
+    "accessibility": {
+        "back": "Voltar",
+        "previous": "Anterior",
+        "next": "Próximo",
+        "delete": "Apagar",
+        "list_view": "Mostrar em lista",
+        "grid_view": "Mostrar em grade",
+        "skip": "Pular",
+        "increase": "Aumentar: @",
+        "decrease": "Diminuir: @",
+        "information": "Informações: @",
+        "settings": "Configurações",
+        "achievements": "Conquistas",
+        "best_sport": "Melhor esporte: @",
+        "progress_double": "Progresso muito rápido",
+        "progress_fast": "Progresso rápido",
+        "rank": "Classe @, nível €",
+        "level_up": "Nova classe",
+        "continue": "Continuar",
+        "all_sports": "Todos os esportes",
+        "displayed_sports": "Esportes fixados: @",
+        "pinned": "Fixado no retrato",
+        "not_pinned": "Não fixado"
+    },
+    "season_inscriptions": {
+        "title": "Competições",
+        "plan": "Planejar os outros",
+        "registered": "@ inscrito(s)",
+        "taken": "Já: @",
+        "other": "Inscrição atual: @",
+        "no_sport": "Nenhum dos seus atletas pratica um esporte com competições.",
+        "empty_title": "Nenhuma inscrição",
+        "empty_text": "Nenhum atleta está inscrito nas competições, e elas só acontecem uma vez por ano.\n\nContinuar mesmo assim?"
+    },
+    "automation": {
+        "start": {
+            "agency": "Confiar à agência",
+            "center": "Mandar para a academia"
+        },
+        "stop": "Retomar o controle",
+        "filters": {
+            "all": "Todos",
+            "manual": "A planejar",
+            "agency": "Agência",
+            "center": "Academia"
+        },
+        "settings": "Configurações",
+        "max_fatigue": "Cansaço máximo",
+        "settings_text": {
+            "agency": "A agência escolhe sozinha os trabalhos, descansos e tratamentos mais lucrativos, sem nunca ultrapassar esse cansaço. Um atleta cansado adoece com mais frequência.",
+            "center": "A academia escolhe sozinha os treinos, descansos e cuidados, sem nunca ultrapassar este orçamento, dividido entre seus atletas."
+        },
+        "income": "Ganhos",
+        "expenses": "Atividades e cuidados",
+        "salaries": "Salários",
+        "total": "Balanço do trimestre",
+        "past": "(Trimestre anterior|@ trimestres anteriores)",
+        "full": {
+            "center": "Academia lotada"
+        },
+        "modes": {
+            "economy": "Econômico",
+            "performance": "Desempenho"
+        },
+        "modes_text": {
+            "economy": "Os treinos úteis mais baratos, e os cuidados mais baratos.",
+            "performance": "Os melhores treinos e cuidados que o orçamento permite."
+        },
+        "budget": "Orçamento por mês",
+        "unlimited": "Ilimitado",
+        "choose_sport": "Em qual esporte [NAME] vai treinar?\n\nVagas ocupadas: [TAKEN] / [PLACES]",
+        "no_progress": "Com suas salas atuais, nenhum treino faz [NAME] progredir, nem nos esportes nem nas habilidades deles."
+    },
+    "custom_athletes": {
+        "title": "Atletas personalizados",
+        "help": "Crie seus próprios atletas: a cada trimestre, um deles terá a chance de se apresentar para contratação, em todos os seus jogos. A idade, o nível e os esportes serão uma surpresa.",
+        "create": "Criar um atleta",
+        "edit": "Editar",
+        "save": "Salvar",
+        "random": "Aleatório",
+        "delete_title": "Excluir",
+        "delete_text": "Quer excluir [NAME]? Nos seus jogos em andamento, o atleta fica se já tiver aparecido.",
+        "leave_title": "Sair sem salvar?",
+        "leave_text": "Suas alterações serão perdidas.",
+        "first_name": "Nome",
+        "name": "Sobrenome",
+        "genders": {
+            "female": "Mulher",
+            "male": "Homem"
+        },
+        "tabs": {
+            "face": "Rosto",
+            "hair": "Cabelo",
+            "clothes": "Roupa",
+            "extras": "Detalhes"
+        },
+        "none": "Sem",
+        "features": {
+            "skin": "Pele",
+            "head": "Formato",
+            "eyes": "Olhos",
+            "eyes_color": "Cor dos olhos",
+            "eyebrows": "Sobrancelhas",
+            "nose": "Nariz",
+            "mouth": "Boca",
+            "haircut": "Penteado",
+            "hair_color": "Cor do cabelo",
+            "beard": "Barba",
+            "clothes": "Peça",
+            "clothes_color": "Cores",
+            "headband": "Faixa",
+            "headband_hidden": "Faixa: impossível com este penteado",
+            "glasses": "Óculos",
+            "earrings": "Brincos",
+            "freckles": "Sardas",
+            "mole": "Pinta",
+            "scar": "Cicatriz"
+        }
+    },
+    "distribution": {
+        "title": "@ / € esportes praticados",
+        "nobody": "Ninguém",
+        "candidates": "@ candidato(s)",
+        "athletes": "@ atleta(s)",
+        "nobody_text": "Ninguém pratica este esporte na equipe, nem entre os candidatos.\n\nUm dos seus atletas pode aprendê-lo pela agenda dele, na categoria \"Outros\"."
+    }
+}

@@ -11,6 +11,8 @@ export const COUNTRY_ENEMY = 'hesperia';
 
 /** Fatigue from which the athletes look tired on their portrait. */
 export const MIN_FATIGUE_TIRED = 0.7;
+/** Default fatigue above which the athletes of the buildings have to rest. */
+export const DEFAULT_MAX_FATIGUE = 0.5;
 /** Probability to be injured, as displayed, from which the user is warned. */
 export const MIN_PROBABILITY_INJURY_WARNING = 0.15;
 
@@ -38,6 +40,7 @@ export const REWARD_COMPETITION: Record<
 > = {
   national: {
     1: { 1: 21000, 2: 15000, 3: 10000 },
+    2: { 1: 80000, 2: 54000, 3: 37000 },
     3: { 1: 180000, 2: 120000, 3: 80000 },
   },
   continental: {
@@ -68,7 +71,7 @@ export const LEVELS_RIVALS_FIGHT: Record<SportCategory, [number, number]> = {
 export const RATIO_COMPETITION_FIGHT: Record<
   CompetitionType, Partial<Record<SportCategory, number>>
 > = {
-  national: { 1: 0.55, 3: 0.68 },
+  national: { 1: 0.55, 2: 0.61, 3: 0.68 },
   continental: { 1: 0.65, 2: 0.7, 3: 0.76 },
   world: { 1: 0.75, 2: 0.8, 3: 0.84 },
 };
@@ -134,7 +137,8 @@ export const COUNTRIES_STRENGTH: Record<string, number> = {
 
 /* New game after an ending */
 
-export const HERITAGE_MONEY = 30000;
+/** Factor of the yearly subsidy, which begins after the first years without any money. */
+export const HERITAGE_SUBSIDIES = 2;
 export const HERITAGE_EXPERIENCE = 0.1;
 export const HERITAGE_NETWORK = 1.25;
 
@@ -170,6 +174,10 @@ export const FACTOR_PROBABILITY_INJURY = 0.35;
 export const POINTS_LOST_INJURY = 3;
 export const DEFAULT_HEALTH: Health = { is_hurt: false, type_injury: '', time_absent: 0 };
 
+/** New names of the activities of the old saves. */
+export const OLD_ACTIVITIES: Record<string, string> = {
+  reeducation: 'reeducation_2', tribune_1: 'tribune', tribune_2: 'tribune',
+};
 /** Events of the report which only exist in the old saves. */
 export const OLD_REPORT_CODES = [
   'achievement', 'competition_first', 'competition_won', 'competition_lost',
@@ -224,10 +232,13 @@ export const FACTOR_XP_FIRST_STAT_STAT = 1.35;
 export const FACTOR_XP_SECOND_STAT_STAT = 0.9;
 export const FACTOR_XP_STAT_JOB_1 = 0.3;
 export const FACTOR_XP_STAT_JOB_2 = 0.5;
+/** The jobs are not enough to reach the next rank. */
+export const LAST_RANK_JOBS = 'A';
 
 /* Reputation */
 
-export const FACTOR_SPONSOR_REPUTATION = 45;
+/** Money won with the sponsors during a trimester, for each thousand of followers. */
+export const FACTOR_SPONSOR_REPUTATION = 90;
 export const MAX_REPUTATION = 1000;
 export const MIN_GAIN_REPUTATION_INTERVIEW = 2;
 export const MAX_GAIN_REPUTATION_INTERVIEW = 30;
@@ -235,7 +246,12 @@ export const MAX_GAIN_REPUTATION_INTERVIEW = 30;
 export const RATIO_REPUTATION_FORGOTTEN = 0.01;
 /** Reputation obtained for a victory depending on the category of the sport. */
 export const REPUTATION_FIGHT: Record<SportCategory, number> = { 1: 50, 2: 100, 3: 200 };
-export const REPUTATION_COMPETITION: Record<SportCategory, number> = { 1: 15, 2: 30, 3: 60 };
+/** The most followed competitions are always less famous than the FIGHT. */
+export const REPUTATION_COMPETITION: Record<CompetitionType, Record<SportCategory, number>> = {
+  national: { 1: 10, 2: 20, 3: 40 },
+  continental: { 1: 15, 2: 30, 3: 60 },
+  world: { 1: 25, 2: 50, 3: 100 },
+};
 export const RATIO_REPUTATION_POSITION: Record<number, number> = { 1: 1, 2: 0.7, 3: 0.5 };
 export const REPUTATION_LOST_DEFEAT = 5;
 
@@ -270,9 +286,8 @@ export const POTENTIAL_LOST_GROW_OLD = 0.003;
 export const MIN_PHYSICAL_POTENTIAL = 0.3;
 /** The other stats never decline, contrary to these ones and to the sports. */
 export const PHYSICAL_STATS: string[] = ['strength', 'speed'];
-export const AGE_RETIREMENT = 45;
-/** Probability to retire at the beginning of the year for each year over the limit. */
-export const PROBABILITY_RETIREMENT = 0.25;
+/** The athletes retire at the beginning of the year when they reach this age. */
+export const AGE_RETIREMENT = 46;
 
 /* Money */
 
@@ -295,11 +310,17 @@ export const DIALOGS_UNLOCKING_ROOMS: Record<string, string> = {
   massage_room: 'diana_massages',
   cryotherapy_room: 'diana_massages',
   secret_affairs_room: 'narcisse_lobbying',
-  sports_3_room: 'olympe_medal_2_gold',
+  sports_3_room: 'olympe_official_sports',
 };
 /** Room, and level of this room, where the sponsors can be received. */
 export const ROOM_SPONSORS = 'conference_room';
 export const LEVEL_SPONSORS = 2;
+/** Room of Narcisse, whose activities depend on the ending. */
+export const ROOM_SECRETS = 'secret_affairs_room';
+/** Sports displayed on the portrait of an athlete, one in each corner. */
+export const MAX_PINNED_SPORTS = 4;
+/** Building where the athletes are automatically trained. */
+export const ROOM_CENTER = 'training_center';
 /** Dialogs introducing the next levels of a room, with the first level concerned. */
 export const DIALOGS_UNLOCKING_ROOM_LEVELS: Record<string, [number, string]> = {
   conference_room: [2, 'narcisse_sponsors'],

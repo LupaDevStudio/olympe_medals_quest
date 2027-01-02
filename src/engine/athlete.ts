@@ -1,17 +1,20 @@
 /** Athlete of the user, or rival. */
-import { ACTIVITIES, Activity, computeState } from './activities';
+import type { Appearance } from '../portraits/features';
+import { ACTIVITIES, Activity, computeState, LearnSportActivity } from './activities';
 import {
   ACTIVITIES_PER_TRIMESTER, AGE_BEGIN_GROW_OLD, BASE_PROBABILITY_ILLNESS, COUNTRY_NAME,
   DEFAULT_HEALTH, FACTOR_PROBABILITY_INJURY, FATIGUE_PERFORMANCE_FACTOR,
-  FATIGUE_PROBABILITY_ILLNESS, MAX_REPUTATION, MAX_XP, MIN_FATIGUE_TIRED, MIN_PHYSICAL_POTENTIAL,
-  MIN_PROBABILITY_INJURY_WARNING, PHYSICAL_STATS, POINTS_LOST_INJURY, POTENTIAL_LOST_GROW_OLD,
+  FATIGUE_PROBABILITY_ILLNESS, MAX_PINNED_SPORTS, MAX_REPUTATION, MAX_XP, MIN_FATIGUE_TIRED, MIN_PHYSICAL_POTENTIAL,
+  MIN_PROBABILITY_INJURY_WARNING, OLD_ACTIVITIES, PHYSICAL_STATS, POINTS_LOST_INJURY, POTENTIAL_LOST_GROW_OLD,
   RANDOM_PERFORMANCE_DEVIATION, RATIO_REPUTATION_FORGOTTEN, STATS, WEIGHT_SPORT_PERFORMANCE,
   WEIGHT_STATS_PERFORMANCE,
 } from './constants';
 import { SPORTS, TRAITS } from './data';
 import { clamp, crc32, maxBy, round, sum } from './math';
 import { gauss, generateId } from './random';
-import type { AthleteState, Data, Gender, Health, HealthType, Mood, Skill, Skills, StatId } from './types';
+import type {
+  AthleteState, AutomationId, Data, Gender, Health, HealthType, Mood, Skill, Skills, StatId,
+} from './types';
 
 const REST: string[] = Array(ACTIVITIES_PER_TRIMESTER).fill('vacation');
 
@@ -34,8 +37,17 @@ export class Athlete {
   stats: Record<StatId, Skill>;
   sports: Skills;
   currentPlanning: string[];
-  /** Planning to restore once the athlete is healed. */
+  /** Usual planning, to restore after an absence or a competition. */
   previousPlanning: string[];
+  /** Athlete created by the user, empty for the other ones, and face chosen by the user. */
+  customId: string;
+  appearance: Appearance | null;
+  /** Sports displayed on the portrait, `null` for the best one only. */
+  pinnedSports: string[] | null;
+  /** Building choosing the plannings, `null` if it is the user. */
+  automation: AutomationId | null;
+  /** Sport practised in the training center. */
+  centerSport: string;
   /** Id of the character trait, empty if the athlete does not have any. */
   trait: string;
   /** Bonus given by the rooms and the events, updated by the game. */
@@ -63,9 +75,16 @@ export class Athlete {
     // The athletes of the old saves do not have any trait
     this.trait = data.trait ?? this.chooseTrait(Object.keys(TRAITS));
 
-    this.previousPlanning = data.previous_planning ?? [];
-    this.currentPlanning = (data.current_planning ?? []).map(
-      (id: string) => (id === 'reeducation' ? 'reeducation_2' : id));
+    this.currentPlanning = data.current_planning ?? [];
+    // The user could save a planning in the version 1.1.2
+    this.previousPlanning = data.previous_planning?.length > 0
+      ? data.previous_planning : data.saved_planning ?? [];
+    this.customId = data.custom_id ?? '';
+    this.appearance = data.appearance ?? null;
+    this.pinnedSports = data.pinned_sports ?? null;
+    this.automation = data.automation ?? null;
+    this.centerSport = data.center_sport ?? '';
+    this.replaceActivities(ids => ids.map(id => OLD_ACTIVITIES[id] ?? id));
     if (this.currentPlanning.length !== ACTIVITIES_PER_TRIMESTER ||
         this.currentPlanning.some(id => !(id in ACTIVITIES))) {
       this.currentPlanning = this.generateDefaultPlanning();
@@ -91,6 +110,11 @@ export class Athlete {
       sports: this.sports,
       current_planning: this.currentPlanning,
       previous_planning: this.previousPlanning,
+      custom_id: this.customId,
+      appearance: this.appearance,
+      pinned_sports: this.pinnedSports,
+      automation: this.automation,
+      center_sport: this.centerSport,
       trait: this.trait,
     };
   }
@@ -121,6 +145,12 @@ export class Athlete {
 
   /* Planning */
 
+  /** Change the ids of the activities in all the plannings. */
+  replaceActivities(replace: (ids: string[]) => string[]): void {
+    this.currentPlanning = replace(this.currentPlanning);
+    this.previousPlanning = replace(this.previousPlanning);
+  }
+
   generateDefaultPlanning(): string[] {
     const [mainSport] = Object.keys(this.sports);
     if (this.isHurt || mainSport === undefined) {
@@ -139,11 +169,28 @@ export class Athlete {
     return activities[0].allTrimester ? [activities[0]] : activities;
   }
 
+  /** Remember the current planning if it can be repeated, unlike a competition or a treatment. */
+  private rememberPlanning(): void {
+    const isUsual = this.currentPlanning.map(id => ACTIVITIES[id]).every(activity =>
+      activity.category !== 'competition' && !(activity instanceof LearnSportActivity) &&
+      activity.healedHealthType === null);
+    // The usual planning of the user is given back when the building stops choosing it
+    if (!this.isHurt && isUsual && this.automation === null) {
+      this.previousPlanning = [...this.currentPlanning];
+    }
+  }
+
+  startAutomation(id: AutomationId): void {
+    this.rememberPlanning();
+    this.automation = id;
+  }
+
   /** The default planning replaces an activity that lasted all the trimester. */
   changeActivity(
     position: number, activityId: string, defaultPlanning = this.generateDefaultPlanning(),
   ): void {
     if (ACTIVITIES[activityId].allTrimester) {
+      this.rememberPlanning();
       this.currentPlanning = Array(ACTIVITIES_PER_TRIMESTER).fill(activityId);
       return;
     }
@@ -208,6 +255,29 @@ export class Athlete {
     const all = Object.keys(this.sports);
     const possible = all.filter(id => sports.includes(id));
     return maxBy(possible.length > 0 ? possible : all, id => this.sports[id].points) ?? '';
+  }
+
+  /** Sports displayed on the portrait, only the best one by default. */
+  getDisplayedSports(unlockedSports: string[]): string[] {
+    if (this.pinnedSports !== null) {
+      return this.pinnedSports.filter(id => id in this.sports);
+    }
+    const mainSport = this.getMainSport(unlockedSports);
+    return mainSport === '' ? [] : [mainSport];
+  }
+
+  /** Pin a sport on the portrait or remove it. Returns false if there is no place left. */
+  togglePinnedSport(sportId: string, unlockedSports: string[]): boolean {
+    const displayed = this.getDisplayedSports(unlockedSports);
+    const sports = displayed.includes(sportId)
+      ? displayed.filter(id => id !== sportId) : [...displayed, sportId];
+    if (sports.length > MAX_PINNED_SPORTS) {
+      return false;
+    }
+    // The best sport alone is the default choice, which is updated with the progress
+    const isDefault = sports.length === 1 && sports[0] === this.getMainSport(unlockedSports);
+    this.pinnedSports = isDefault ? null : sports;
+    return true;
   }
 
   /** Best sports, from the worst one to the best one. */
@@ -286,9 +356,10 @@ export class Athlete {
   }
 
   makeUnavailable(typeInjury: string, timeAbsent: number): void {
+    this.rememberPlanning();
     this.health = { is_hurt: true, type_injury: typeInjury, time_absent: timeAbsent };
     // The planning is given back to the athlete once healed
-    if (this.previousPlanning.length === 0) {
+    if (this.previousPlanning.length === 0 && this.automation === null) {
       this.previousPlanning = [...this.currentPlanning];
     }
     this.currentPlanning = this.generateDefaultPlanning();
@@ -296,8 +367,12 @@ export class Athlete {
 
   heal(): void {
     this.health = { ...DEFAULT_HEALTH };
-    if (this.previousPlanning.length > 0 && this.previousPlanning.every(id => id in ACTIVITIES)) {
-      this.currentPlanning = this.previousPlanning;
+    if (this.automation !== null) {
+      return;
+    }
+    const planning = this.previousPlanning;
+    if (planning.length > 0 && planning.every(id => id in ACTIVITIES)) {
+      this.currentPlanning = [...planning];
     }
     this.previousPlanning = [];
   }
@@ -338,8 +413,8 @@ export class Athlete {
       MIN_PROBABILITY_INJURY_WARNING;
   }
 
-  getProbabilityIllness(): number {
-    return (BASE_PROBABILITY_ILLNESS + this.fatigue * FATIGUE_PROBABILITY_ILLNESS) *
+  getProbabilityIllness(fatigue = this.fatigue): number {
+    return (BASE_PROBABILITY_ILLNESS + fatigue * FATIGUE_PROBABILITY_ILLNESS) *
       this.getTraitFactor('health_risk');
   }
 

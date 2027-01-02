@@ -49,8 +49,7 @@
         },
         "3": {
             "unlocked_activities": [
-                "tribune_1",
-                "tribune_2"
+                "tribune"
             ],
             "price": 120000
         }
@@ -173,17 +172,26 @@
             "unlocked_activities": [
                 "secret_bribe"
             ],
+            "honest_activities": [
+                "secret_letter"
+            ],
             "price": 15000
         },
         "2": {
             "unlocked_activities": [
                 "secret_files"
             ],
+            "honest_activities": [
+                "secret_praise"
+            ],
             "price": 60000
         },
         "3": {
             "unlocked_activities": [
                 "secret_pizzas"
+            ],
+            "honest_activities": [
+                "secret_feast"
             ],
             "price": 120000
         }
@@ -372,22 +380,37 @@
     "sports_3_room": {
         "1": {
             "unlocked_activities": [
-                "sports_3_training_1",
-                "sports_3_training_2"
+                "sports_3_training_1"
             ],
             "price": 250000
         },
         "2": {
             "unlocked_activities": [
-                "sports_3_training_3"
+                "sports_3_training_2"
             ],
             "price": 500000
         },
         "3": {
             "unlocked_activities": [
-                "sports_3_training_4"
+                "sports_3_training_3"
             ],
             "price": 900000
+        },
+        "4": {
+            "unlocked_activities": [
+                "sports_3_training_4"
+            ],
+            "price": 1500000
+        }
+    },
+    "training_center": {
+        "1": {
+            "places": 5,
+            "price": 300000
+        },
+        "2": {
+            "places": 10,
+            "price": 600000
         }
     }
 }

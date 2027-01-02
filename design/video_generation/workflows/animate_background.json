@@ -1,0 +1,286 @@
+{
+    "1": {
+        "class_type": "LoadImage",
+        "_meta": {
+            "title": "Background"
+        },
+        "inputs": {
+            "image": "office.png"
+        }
+    },
+    "2": {
+        "class_type": "UNETLoader",
+        "_meta": {
+            "title": "Diffusion model (high noise)"
+        },
+        "inputs": {
+            "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+            "weight_dtype": "default"
+        }
+    },
+    "3": {
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+            "title": "Four steps (high noise)"
+        },
+        "inputs": {
+            "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+            "strength_model": 1.0,
+            "model": [
+                "2",
+                0
+            ]
+        }
+    },
+    "4": {
+        "class_type": "ModelSamplingSD3",
+        "_meta": {
+            "title": "Shift (high noise)"
+        },
+        "inputs": {
+            "shift": 5.0,
+            "model": [
+                "3",
+                0
+            ]
+        }
+    },
+    "5": {
+        "class_type": "UNETLoader",
+        "_meta": {
+            "title": "Diffusion model (low noise)"
+        },
+        "inputs": {
+            "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+            "weight_dtype": "default"
+        }
+    },
+    "6": {
+        "class_type": "LoraLoaderModelOnly",
+        "_meta": {
+            "title": "Four steps (low noise)"
+        },
+        "inputs": {
+            "lora_name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+            "strength_model": 1.0,
+            "model": [
+                "5",
+                0
+            ]
+        }
+    },
+    "7": {
+        "class_type": "ModelSamplingSD3",
+        "_meta": {
+            "title": "Shift (low noise)"
+        },
+        "inputs": {
+            "shift": 5.0,
+            "model": [
+                "6",
+                0
+            ]
+        }
+    },
+    "8": {
+        "class_type": "CLIPLoader",
+        "_meta": {
+            "title": "Text encoder"
+        },
+        "inputs": {
+            "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "type": "wan",
+            "device": "default"
+        }
+    },
+    "9": {
+        "class_type": "VAELoader",
+        "_meta": {
+            "title": "VAE"
+        },
+        "inputs": {
+            "vae_name": "wan_2.1_vae.safetensors"
+        }
+    },
+    "10": {
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+            "title": "Movements"
+        },
+        "inputs": {
+            "text": "The blue curtains and the white voile of the window sway gently in a light breeze, dust particles float in the sunlight. Fixed camera on a tripod, no zoom, no camera movement. Everything else stays perfectly still. Nobody enters the scene. Slow, gentle and continuous movement, seamless loop.",
+            "clip": [
+                "8",
+                0
+            ]
+        }
+    },
+    "11": {
+        "class_type": "ConditioningZeroOut",
+        "_meta": {
+            "title": "Empty negative prompt"
+        },
+        "inputs": {
+            "conditioning": [
+                "10",
+                0
+            ]
+        }
+    },
+    "12": {
+        "class_type": "WanFirstLastFrameToVideo",
+        "_meta": {
+            "title": "First and last images"
+        },
+        "inputs": {
+            "width": 480,
+            "height": 832,
+            "length": 81,
+            "batch_size": 1,
+            "positive": [
+                "10",
+                0
+            ],
+            "negative": [
+                "11",
+                0
+            ],
+            "vae": [
+                "9",
+                0
+            ],
+            "start_image": [
+                "1",
+                0
+            ],
+            "end_image": [
+                "1",
+                0
+            ]
+        }
+    },
+    "13": {
+        "class_type": "KSamplerAdvanced",
+        "_meta": {
+            "title": "Sampler (movements)"
+        },
+        "inputs": {
+            "add_noise": "enable",
+            "noise_seed": 1,
+            "steps": 4,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "start_at_step": 0,
+            "end_at_step": 2,
+            "return_with_leftover_noise": "enable",
+            "model": [
+                "4",
+                0
+            ],
+            "positive": [
+                "12",
+                0
+            ],
+            "negative": [
+                "12",
+                1
+            ],
+            "latent_image": [
+                "12",
+                2
+            ]
+        }
+    },
+    "14": {
+        "class_type": "KSamplerAdvanced",
+        "_meta": {
+            "title": "Sampler (details)"
+        },
+        "inputs": {
+            "add_noise": "disable",
+            "noise_seed": 0,
+            "steps": 4,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "start_at_step": 2,
+            "end_at_step": 10000,
+            "return_with_leftover_noise": "disable",
+            "model": [
+                "7",
+                0
+            ],
+            "positive": [
+                "12",
+                0
+            ],
+            "negative": [
+                "12",
+                1
+            ],
+            "latent_image": [
+                "13",
+                0
+            ]
+        }
+    },
+    "15": {
+        "class_type": "VAEDecode",
+        "_meta": {
+            "title": "Decode"
+        },
+        "inputs": {
+            "samples": [
+                "14",
+                0
+            ],
+            "vae": [
+                "9",
+                0
+            ]
+        }
+    },
+    "16": {
+        "class_type": "ImageFromBatch",
+        "_meta": {
+            "title": "Remove the last image"
+        },
+        "inputs": {
+            "batch_index": 0,
+            "length": 80,
+            "image": [
+                "15",
+                0
+            ]
+        }
+    },
+    "17": {
+        "class_type": "CreateVideo",
+        "_meta": {
+            "title": "Video"
+        },
+        "inputs": {
+            "fps": 16.0,
+            "images": [
+                "16",
+                0
+            ]
+        }
+    },
+    "18": {
+        "class_type": "SaveVideo",
+        "_meta": {
+            "title": "Save"
+        },
+        "inputs": {
+            "filename_prefix": "olympe/background",
+            "format": "mp4",
+            "codec": "h264",
+            "video": [
+                "17",
+                0
+            ]
+        }
+    }
+}

@@ -16,7 +16,7 @@ import {
 } from '../../engine/labels';
 import { range } from '../../engine/math';
 import { suggestActivity } from '../../engine/suggestions';
-import { getUselessSkills } from '../../engine/trainings';
+import { getBetterTraining, getUselessSkills, isRestLost } from '../../engine/activityProblems';
 import type { ActivityCategory } from '../../engine/types';
 import { ACTIVITY_POPUP_STATE } from '../../guides/popupState';
 import { TEXT } from '../../i18n/text';
@@ -39,8 +39,8 @@ const MAX_SPORTS_ROW = 12;
 function getActivitiesByCategory(game: Game, athlete: Athlete, currentId: string) {
   const ids = getFullActivitiesIds(
     game.unlockedActivities, Object.keys(athlete.sports), athlete, game.unlockedSports)
-    // Only one athlete represents Elysia in each competition, during the season
-    .filter(id => game.isActivityOpen(id, athlete));
+    // The competitions have their own screen
+    .filter(id => ACTIVITIES[id].category !== 'competition');
   const allIds = ids.includes(currentId) ? ids : [...ids, currentId];
   const categories = Object.keys(TEXT.data.activity_categories) as ActivityCategory[];
   return new Map(categories.map(
@@ -143,6 +143,8 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
   const chooseCategory = (newCategory: ActivityCategory) => setActivityId(
     suggestActivity(game, athlete, activitiesByCategory.get(newCategory)!, position));
 
+  const betterTraining = getBetterTraining(game, athlete, activityId, position);
+
   const money = activity.getGain(athlete, position) - activity.price;
   const effects = [
     ...activity.allTrimester ? [schedule.take_all_trimester] : [],
@@ -211,6 +213,14 @@ export function ActivityPopup({ overlay, game, athlete, position, onConfirm }: P
                   .replace('[RANK]', limitRank).replace('[CURRENT_RANK]', rank)}
               </Label>
             ))}
+            {isRestLost(game, athlete, activityId, position) && (
+              <Label font="title" color={COLORS.expense}>{schedule.rest_lost}</Label>
+            )}
+            {betterTraining !== null && (
+              <Label font="title" color={COLORS.advice}>
+                {schedule.better_training_details.replace('@', String(betterTraining.level))}
+              </Label>
+            )}
             <Label>{effects}</Label>
             <Label size={FONT_SIZES.small} color={COLORS.grayText}>
               {getActivityText(activityId, 'description')}

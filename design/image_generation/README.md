@@ -38,7 +38,7 @@ L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans c
 
 Tout le reste des personnages en dépend. Le script part des premiers portraits du jeu, rangés dans `originals/` : il place chaque tête au même endroit et à la même taille, puis FLUX.2 klein redessine l'image en haute définition, de face et avec une expression neutre. C'est ce qui garde le style d'origine, alors qu'un prompt seul donne un dessin animé.
 
-La `description` du personnage dans `prompts.json` corrige l'original : âge, vêtements, regard. Pour changer sa coiffure, ajoutez `changed_hairstyle`. Argus, l'agent du guichet, n'a pas de portrait d'origine, il est donc créé à partir de celui de Simon, pour le style.
+La `description` du personnage dans `prompts.json` corrige l'original : âge, vêtements, regard. Pour changer sa coiffure, ajoutez `changed_hairstyle`. Trois personnages n'ont pas de portrait d'origine et reprennent le style d'un autre : Argus, l'agent du guichet (à partir de Simon), Icare (à partir de Phil) et l'inspecteur des haltères (à partir de Midas, puisque c'est lui sous le déguisement).
 
 ```bash
 python design/image_generation/generate_images.py generate "references/*"
@@ -64,6 +64,14 @@ python design/image_generation/generate_images.py choose retouches/olympe 2
 python design/image_generation/generate_images.py generate "characters/*" "backgrounds/ariane_ending.png"
 ```
 
+Ariane tient un stylo dans trois expressions : `thinking`, `disinterested` et `worry`. Vérifiez que c'est le même sur les trois, et que la main est correcte.
+
+Sans `--redo`, le script ne refait pas une image qui a déjà des variantes. Si vous avez généré les personnages avant la dernière mise à jour des prompts, relancez celles qui sont nouvelles ou dont la description a changé :
+
+```bash
+python design/image_generation/generate_images.py generate "characters/ariane/thinking.png" "characters/ariane/disinterested.png" "characters/ariane/worry.png" "characters/hector/worry.png" "characters/narcisse/embarrassed.png" "characters/narcisse/blushing.png" "characters/midas/proud.png" "characters/midas/disinterested.png" "characters/clio/happy.png" "characters/clio/malicious.png" "characters/icarus/proud.png" "backgrounds/fight_harbour.jpg" --redo
+```
+
 ### 3. Les décors et les médailles
 
 Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image dans le jeu :
@@ -72,7 +80,7 @@ Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image
 python design/image_generation/generate_images.py generate "backgrounds/*"
 ```
 
-L'histoire se lit dans des bulles qui couvrent la moitié basse de l'écran : les prompts placent donc l'essentiel en haut de l'image. `canteen_dark` et `canteen_birthday` modifient la cantine choisie. Si vous changez de cantine, refaites-les avec `--redo`. Tant qu'un décor manque, le jeu utilise le plus proche (`CLOSEST_BACKGROUNDS` dans `tools/path.py`).
+L'histoire se lit dans des bulles qui couvrent la moitié basse de l'écran : les prompts placent donc l'essentiel en haut de l'image. `canteen_dark` et `canteen_birthday` modifient la cantine choisie. Si vous changez de cantine, refaites-les avec `--redo`. Tant qu'un décor manque, le jeu utilise le plus proche (`CLOSEST_BACKGROUNDS` dans `src/components/Background.tsx`).
 
 Puis, pour tout le reste :
 
@@ -93,6 +101,12 @@ python design/image_generation/generate_images.py install
 ```
 
 Le script détoure, recadre et redimensionne les images, ajoute les cadres de couleur, puis compose le logo et l'écran de chargement. Les anciennes images sont copiées dans `output/backup`.
+
+React Native ne trouve que les images de la liste `src/assets/images.ts`. Mettez-la à jour après chaque installation, sinon les nouvelles expressions ne s'affichent pas :
+
+```bash
+python scripts/generate_assets.py
+```
 
 ### 5. L'écran titre
 

@@ -1,8 +1,8 @@
 /** Athletes who would like to join the team. */
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
-import { ROUTER } from '../app/router';
+import { ROUTER, ScreensParams } from '../app/router';
 import { useRememberedState, useToggledIds } from '../app/screenMemory';
 import { SESSION, useGame } from '../app/session';
 import { AthletePortrait } from '../components/AthletePortrait';
@@ -11,13 +11,13 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Label } from '../components/Label';
 import { Money } from '../components/Money';
-import { IconOption } from '../components/Options';
 import { Pill } from '../components/Pill';
 import { ProgressiveList } from '../components/ProgressiveList';
 import { Screen } from '../components/Screen';
 import { LIST_MARGINS, ScrollArea } from '../components/ScrollArea';
 import { SortControl } from '../components/Select';
 import { SkillsList } from '../components/Skills';
+import { SportsFilter } from '../components/SportsFilter';
 import type { Athlete } from '../engine/athlete';
 import { STATS } from '../engine/constants';
 import { isLastPlaceReserved } from '../engine/dilemmas';
@@ -34,10 +34,11 @@ import { FONT_SIZES, SIZES, useUnit } from '../theme';
 import { launchImmediateDialog } from './immediateDialogs';
 import { TEAM_TABS } from './TeamScreen';
 
-/** Size of the icons of the sports. */
-const FILTER_SIZE = 42;
 /** The filters must not disappear as soon as the user recruits a few athletes. */
 const MIN_RECRUITS_TO_SORT = 2;
+/** Widths of the buttons compared to the card. */
+const REFUSE_WIDTH = 0.28;
+const RECRUIT_WIDTH = 0.58;
 
 function recruitAthlete(game: Game, athlete: Athlete): void {
   game.recruitAthlete(athlete);
@@ -125,12 +126,25 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
           {(traits[athlete.trait]?.name ?? '') + (trait === '' ? '' : TEXT.colon + trait) + '\n' +
             TEXT.replaceNumber(recruit.time_left, athlete.timeForRecruit)}
         </Label>
-        <Button
-          label={`${general.recruit}${TEXT.addCurrency(TEXT.formatNumber(athlete.recruitPrice))}`}
-          width={0.6 * width} height={SIZES.button * unit} style={{ alignSelf: 'center' }}
-          isDisabled={!game.canRecruitAthlete(athlete)}
-          onPress={() => askRecruitAthlete(game, athlete)}
-        />
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: SIZES.margin * unit }}>
+          {/* An empty team needs one of these athletes */}
+          {game.team.length > 0 && (
+            <Button
+              label={recruit.refuse} color="red" width={REFUSE_WIDTH * width}
+              height={SIZES.button * unit}
+              onPress={() => {
+                game.refuseAthlete(athlete);
+                SESSION.save();
+              }}
+            />
+          )}
+          <Button
+            label={`${general.recruit}${TEXT.addCurrency(TEXT.formatNumber(athlete.recruitPrice))}`}
+            width={RECRUIT_WIDTH * width} height={SIZES.button * unit}
+            isDisabled={!game.canRecruitAthlete(athlete)}
+            onPress={() => askRecruitAthlete(game, athlete)}
+          />
+        </View>
       </View>
     </Card>
   );
@@ -138,28 +152,7 @@ function CompleteCard({ athlete, width, onFold, guidePrefix }: CardProps) {
 
 /* Screen */
 
-function SportsFilter({ sports, selectedId, onSelect }: {
-  sports: string[]; selectedId: string; onSelect: (id: string) => void;
-}) {
-  const unit = useUnit();
-  const size = FILTER_SIZE * unit;
-  return (
-    <ScrollView
-      horizontal showsHorizontalScrollIndicator={false}
-      style={{ flexGrow: 0, marginHorizontal: 10 * unit, marginTop: 8 * unit }}
-      contentContainerStyle={{ gap: 6 * unit }}>
-      {['', ...sports].map(id => (
-        <IconOption
-          key={id} icon={id === '' ? 'team' : `sports/${id}`}
-          label={id === '' ? TEXT.data.accessibility.all_sports : TEXT.data.sports[id].name}
-          isSelected={id === selectedId} onPress={() => onSelect(id)} width={size} height={size}
-        />
-      ))}
-    </ScrollView>
-  );
-}
-
-export function RecruitScreen() {
+export function RecruitScreen({ sportId: shortcutSport }: ScreensParams['recruit']) {
   const unit = useUnit();
   const game = useGame();
   const texts = TEXT.data.recruit;
@@ -169,7 +162,10 @@ export function RecruitScreen() {
     .map(([id, name]) => ({ id: id as AthletesOrder, name }));
   // The skill used to sort the athletes is displayed on their cards
   const statId = STATS.find(id => id === order);
-  const [chosenSport, setSport] = useRememberedState('recruit_sport', '');
+  const [rememberedSport, setRememberedSport] = useRememberedState('recruit_sport', '');
+  const chosenSport = shortcutSport ?? rememberedSport;
+  const setSport = (id: string) => shortcutSport === undefined
+    ? setRememberedSport(id) : ROUTER.updateParams({ sportId: id });
   const [isUnfolded, toggle] = useToggledIds('recruit_unfolded');
   const sports = getSportsOfAthletes(candidates);
   const canSort = candidates.length >= MIN_RECRUITS_TO_SORT;
@@ -198,10 +194,10 @@ export function RecruitScreen() {
               </>
             )}
             <ScrollArea
-              isMain resetKey={`${order}${sportId}`}
+              isMain isLong resetKey={`${order}${sportId}`}
               style={{ marginTop: 13 * unit }}>
               {candidates.length === 0 && <Label>{texts.no_athlete}</Label>}
-              <ProgressiveList items={athletes} getKey={athlete => athlete.id}>
+              <ProgressiveList isCached items={athletes} getKey={athlete => athlete.id}>
                 {(athlete, index) => {
                   const AthleteCard = isUnfolded(athlete.id) ? CompleteCard : ReducedCard;
                   return (

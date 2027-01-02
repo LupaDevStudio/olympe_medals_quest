@@ -2,9 +2,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 
+import { useScreenBack } from '../../app/back';
 import { ROUTER, ScreensParams } from '../../app/router';
 import { SESSION } from '../../app/session';
-import { playDialogSound, playShake, stopDialogSound } from '../../audio/effects';
+import {
+  playDialogSound, playShake, stopDialogAmbience, stopDialogSounds, stopLineSound,
+} from '../../audio/effects';
 import { MUSIC } from '../../audio/music';
 import { Background, getComplexBackground } from '../../components/Background';
 import { IconButton } from '../../components/Button';
@@ -17,6 +20,7 @@ import { USER_DATA } from '../../engine/userData';
 import { TEXT } from '../../i18n/text';
 import { openAthlete, openPopup } from '../../popups';
 import { COLORS, RATIOS, useLayout } from '../../theme';
+import { CAMERA_SOUND, CameraFlashes } from './CameraFlashes';
 import { DialogPanel } from './DialogPanel';
 import { DilemmaPopup } from './DilemmaPopup';
 import { getDialogFrames } from './frames';
@@ -26,13 +30,18 @@ import { useTalkingText } from './useTalkingText';
 /** The instructions are only displayed during this dialog. */
 const FIRST_DIALOG = 'introduction';
 
+const closePreview = () => ROUTER.goBack();
+
 type CurrentDialog = { id: string; onEnd: () => void };
 
 export function DialogScreen({
-  dialogId, athleteName = '', isDilemma = false, nextScreen,
+  dialogId, athleteName = '', isDilemma = false, nextScreen, previewGame,
 }: ScreensParams['dialog']) {
   const { height, width, insets } = useLayout();
-  const { game } = SESSION;
+  const game = previewGame ?? SESSION.game;
+  // Nothing is saved while the dialogs are only being read
+  const isPreview = previewGame !== undefined;
+  useScreenBack(isPreview ? closePreview : undefined);
 
   const openProfile = useCallback((athlete: Athlete, onClose: () => void) => openAthlete({
     athlete, skills: athlete.getSkills(athlete.getMainSport(game.unlockedSports)), onClose,
@@ -46,8 +55,8 @@ export function DialogScreen({
     const finish = () => ROUTER.navigate('game', { dilemmaEffects: effectsText });
     // Show the profile of the athlete who has just joined the team
     const newAthlete = game.team.find(athlete => !previousTeam.includes(athlete));
-    setDialog({
-      id, onEnd: newAthlete === undefined ? finish : () => openProfile(newAthlete, finish) });
+    const onEnd = newAthlete === undefined ? finish : () => openProfile(newAthlete, finish);
+    setDialog({ id, onEnd });
     setIndex(0);
   };
   const openDilemma = () => {
@@ -57,6 +66,10 @@ export function DialogScreen({
     ), goBack);
   };
   const finish = () => {
+    if (isPreview) {
+      closePreview();
+      return;
+    }
     // The credits are displayed after the last dialog of the story
     const { ending } = getEvent(dialogId).effects ?? {};
     finishDialog(game, dialogId);
@@ -73,13 +86,14 @@ export function DialogScreen({
   const [index, setIndex] = useState(0);
   // The team can change at the end of the dialog
   const frames = useMemo(
-    () => getDialogFrames(game, dialog.id, athleteName), [game, dialog.id, athleteName]);
+    () => getDialogFrames(game, dialog.id, athleteName, isPreview),
+    [game, dialog.id, athleteName, isPreview]);
   const frame = frames[Math.min(index, frames.length - 1)];
   const text = frame.text ?? '';
-  const [number, displayAll] = useTalkingText(frame);
+  const { letters, isFinished, displayAll } = useTalkingText(frame);
   const { shake, isShaking, style: shakeStyle } = useShake();
   // The dialogs already seen during another game can be skipped
-  const [canSkip] = useState(() => USER_DATA.seenDialogs.includes(dialogId));
+  const [canSkip] = useState(() => isPreview || USER_DATA.seenDialogs.includes(dialogId));
 
   const goToNextFrame = () => {
     if (index + 1 < frames.length) {
@@ -92,8 +106,8 @@ export function DialogScreen({
     if (isShaking.current) {
       return;
     }
-    stopDialogSound();
-    if (frame.mode === undefined && number < text.length) {
+    stopLineSound();
+    if (frame.mode === undefined && !isFinished) {
       displayAll();
     } else if (frame.mode !== 'card') {
       goToNextFrame();
@@ -115,10 +129,13 @@ export function DialogScreen({
   useEffect(() => {
     MUSIC.fadeForDialog();
     return () => {
-      stopDialogSound();
+      stopDialogSounds();
       MUSIC.restoreVolume();
     };
   }, []);
+  // The lights of the canteen can change without leaving it
+  const place = frame.background.startsWith('canteen') ? 'canteen' : frame.background;
+  useEffect(() => stopDialogAmbience, [place]);
   useEffect(() => {
     if (frame.mode === 'card') {
       if (frame.card_type === 'progress') {
@@ -156,9 +173,11 @@ export function DialogScreen({
             name={frame.background === 'sports_complex'
               ? getComplexBackground(game) : frame.background}
           />
+          {/* They stop with their sound, when the next line begins */}
+          {frame.sound === CAMERA_SOUND && <CameraFlashes key={index} />}
           {frame.mode === undefined && (
             <DialogPanel
-              frame={frame} number={number} isFinished={number >= text.length}
+              frame={frame} letters={letters} isFinished={isFinished}
               hint={dialogId === FIRST_DIALOG ? TEXT.data.general.touch_to_continue : ''}
             />
           )}
@@ -172,7 +191,7 @@ export function DialogScreen({
             top: insets.top + RATIOS.margin * height,
           }}
           onPress={() => {
-            stopDialogSound();
+            stopDialogSounds();
             displayAll();
             dialog.onEnd();
           }}

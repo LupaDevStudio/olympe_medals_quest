@@ -12,10 +12,12 @@ export const DIALOGS_DILEMMAS: Record<string, string> = {
   honour_bet: 'dilemma_midas_bet_2',
   fake_athletes: 'dilemma_daphne_training_2',
   speech: 'dilemma_atlas_invitation_2',
+  seagulls: 'dilemma_clio_holidays_3',
 };
 /** Each one with a different job. */
 const DIALOGS_ICARUS = [
-  'icarus_lawyer', 'icarus_cook', 'icarus_journalist', 'icarus_carpenter', 'icarus_coach'];
+  'icarus_lawyer', 'icarus_cook', 'icarus_journalist', 'icarus_agency', 'icarus_carpenter',
+  'icarus_coach'];
 /** Panic of Hector when the team is empty. */
 export const DIALOGS_NO_ATHLETES = ['hector_no_athletes', 'hector_no_athletes_early'];
 
@@ -74,7 +76,7 @@ export function getAchievementsProgress(game: Game): Record<string, Progress> {
     title_holder: [getHighest(victories.map(({ number }) => number)), 3],
     season_podiums: [counters.season_podiums ?? 0, 5],
     medals_10: [medals.length, 10],
-    medals_50: [medals.length, 50],
+    medals_100: [medals.length, 100],
     team_5: [team.length, 5],
     team_20: [team.length, 20],
     from_zero: [getHighest(pointsBeginners), RANKS.indexOf('A') * POINTS_PER_RANK],

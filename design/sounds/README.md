@@ -10,6 +10,20 @@ python design/sounds/generate_sounds.py
 
 Pour remplacer un bruitage par un enregistrement, posez un fichier WAV du même nom dans `resources/sounds/effects`, puis retirez-le de `SOUNDS` pour qu'il ne soit pas écrasé.
 
+## Les bruitages des dialogues
+
+Ils viennent de [La Sonothèque](https://lasonotheque.org), sous licence CC0, sauf les fans, qui viennent de Pixabay. `prepare_dialog_sounds.py` découpe les enregistrements et leur donne le même volume : environ -17 LUFS pour les événements, -21 LUFS pour les ambiances, -28 LUFS pour la mer, qui est continue. Les passages gardés sont dans `SOUNDS`, et les liens dans `licenses/credits.json`. Pour changer une découpe, téléchargez les enregistrements dans un dossier, puis :
+
+```bash
+python design/sounds/prepare_dialog_sounds.py "CHEMIN/VERS/LES/ENREGISTREMENTS"
+```
+
+```bash
+python scripts/generate_assets.py
+```
+
+Un son se place dans un dialogue avec le champ `sound` d'une réplique, dans les six langues.
+
 ## Les musiques avec ComfyUI
 
 Le script `generate_musics.py` envoie les descriptions de `musics.json` à ComfyUI, sur le même principe que le kit d'images.

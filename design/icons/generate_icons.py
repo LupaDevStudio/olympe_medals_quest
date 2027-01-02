@@ -36,6 +36,8 @@ EXPORT_SIZE = 256
 
 RED = (226, 48, 56, 255)
 
+SEAGULL = "M4 38 C18 12 40 14 50 40 C60 14 82 12 96 38 C80 28 64 36 50 64 C36 36 20 28 4 38Z"
+
 # Opacities of the layers
 MAIN = 1
 SECOND = 0.45
@@ -225,12 +227,6 @@ ICONS: dict[str, list[tuple]] = {
         (MAIN, line("M45 55 L78 22", 7.5) + fill("M75 25 V14 L86 4 L88 12 L96 14 L86 25Z", 4), 4),
         (MAIN, disc(45, 55, 8))
     ],
-    "activities_menu": [
-        (MAIN, box(13, 13, 74, 82, 12)),
-        (MAIN, box(32, 4, 36, 18, 7), 4.5),
-        (CUT, line("M26 43 L32 49 L42 37 M26 71 L32 77 L42 65", 8) +
-         line("M56 43 H73 M56 71 H73", 8.5))
-    ],
     "recruit": [
         (MAIN, disc(37, 27, 19) +
          fill("M6 83 V77 C6 61 21 52 37 52 C53 52 68 61 68 77 V83 Q68 91 60 91 H14 Q6 91 6 83Z")),
@@ -411,7 +407,7 @@ ICONS: dict[str, list[tuple]] = {
         (SECOND, ring(50, 50, 41, 9)),
         (MAIN, line("M55 75 V26 L31 60 H68", 9.5))
     ],
-    "achievements/medals_50": [
+    "achievements/medals_100": [
         (MAIN, fill("M50 8 L92 33 H8Z", 7)),
         (SECOND, box(16, 44, 12, 34, 3) + box(44, 44, 12, 34, 3) + box(72, 44, 12, 34, 3)),
         (MAIN, box(6, 82, 88, 12, 5)),
@@ -518,10 +514,16 @@ ICONS: dict[str, list[tuple]] = {
         (CUT, line("M44 24 H56 M44 38 H56", 5)),
         (SECOND, line("M21 44 C21 80 79 80 79 44 M50 72 V90 M32 92 H68", 8)),
     ],
+    # One of them does not fly straight
+    "achievements/seagulls": [
+        (MAIN, '<g transform="translate(1 0) scale(0.62)">' + fill(SEAGULL, 4) + "</g>"),
+        (MAIN, '<g transform="translate(58 30) rotate(28) scale(0.46)">' + fill(SEAGULL, 5) + "</g>"),
+        (SECOND, line("M8 84 C15 76 22 76 29 84 C36 92 43 92 50 84 C57 76 64 76 71 84 "
+                      "C78 92 85 92 92 84", 9))
+    ],
     "achievements/olympe_ending": [
-        (MAIN, fill("M50 88 C20 66 8 50 8 33 C8 19 18 10 30 10 C39 10 46 15 50 23 C54 15 61 10 70 10 "
-                    "C82 10 92 19 92 33 C92 50 80 66 50 88Z", 4)),
-        (CUT, line("M24 34 C24 28 28 25 33 25", 6))
+        (MAIN, box(6, 12, 88, 60, 18) + fill("M24 66 H50 L26 92Z", 3)),
+        (CUT, disc(29, 42, 7) + disc(50, 42, 7) + disc(71, 42, 7))
     ],
     "achievements/ariane_ending": [
         (SECOND, fill("M80 34 H90 Q95 34 95 39 V80 Q95 91 85 91 H76Z")),

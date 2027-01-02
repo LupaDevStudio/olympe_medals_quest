@@ -1,7 +1,8 @@
 /** Unlocked menus, and tasks that the user should not forget. */
-import { ACTIVITIES } from './activities';
+import { isPlanningAutomatic } from './automation';
 import { MIN_FATIGUE_TIRED } from './constants';
 import { DILEMMAS, MAX_COMPLEX_LEVEL, SPORTS_COMPLEX_LEVELS } from './data';
+import { getEvent } from './events';
 import type { Game } from './game';
 import { areSponsorsUnlocked, canSignContract, getPendingRewards } from './goals';
 import { count, sum } from './math';
@@ -74,25 +75,38 @@ export function mustRecruit(game: Game): boolean {
     game.recrutableAthletes.some(athlete => game.canRecruitAthlete(athlete));
 }
 
-/** Whether someone waits for the user at the place of the FIGHT. */
-export function isDialogWaitingAtFight(game: Game): boolean {
-  return game.notificationsList.some(
-    id => TEXT.dialogs[id]?.[0].background.startsWith('fight_'));
+/** Whether a dialog takes place in the country of the FIGHT. */
+const isDialogAtFight = (dialogId: string): boolean =>
+  /^(fight_|stadium)/.test(TEXT.dialogs[dialogId]?.[0].background ?? '');
+
+/** Whether the team has travelled to the FIGHT, or has not come back yet. */
+export function isTeamAtFight(game: Game): boolean {
+  if (game.getMainAction() === 'plan') {
+    return game.notificationsList.some(isDialogAtFight);
+  }
+  // The dialogs taking place in Elysia come before the departure
+  const [nextDialog] = game.notificationsList;
+  return nextDialog === undefined || isDialogAtFight(nextDialog);
 }
 
 /* Characters */
 
+/** Character who begins a dialog, the first one who talks to Phil. */
+export const getDialogCharacter = (dialogId: string): string =>
+  getEvent(dialogId).character ?? dialogId.split('_')[0];
+
 /** Character who wants to talk to the user. */
 export function getWaitingCharacter(game: Game): string | null {
   if (game.notificationsList.length > 0) {
-    return game.notificationsList[0].split('_')[0];
+    return getDialogCharacter(game.notificationsList[0]);
   }
   return game.dilemma === null ? null : DILEMMAS[game.dilemma.id].character;
 }
 
 export function isCharacterKnown(game: Game, characterId: string): boolean {
   return game.unlockedCharacters.includes(characterId) ||
-    game.seenDialogs.some(id => id.split('_')[0] === characterId);
+    game.seenDialogs.some(id => TEXT.dialogs[id]?.some(
+      ({ character, mystery }) => character === characterId && !mystery?.[0]));
 }
 
 /** Name of the character waiting for the user, hidden before the first meeting. */
@@ -118,7 +132,7 @@ export function getNavigationMenus(game: Game): { id: MenuId; badge: number }[] 
 }
 
 export type TaskId =
-  | 'dilemma' | 'rewards' | 'money' | 'tired' | 'season' | 'hurt' | 'recruit' | 'offers'
+  | 'dilemma' | 'rewards' | 'money' | 'tired' | 'hurt' | 'recruit' | 'offers'
   | 'research' | 'rooms';
 export type Task = {
   id: TaskId;
@@ -162,19 +176,16 @@ export function getTasks(game: Game): Task[] {
       addTask('money', 'planification', 0, true);
     }
     const numberTired = count(
-      game.team, athlete => athlete.fatigue >= MIN_FATIGUE_TIRED && !athlete.isHurt);
+      game.team, athlete => athlete.fatigue >= MIN_FATIGUE_TIRED && !athlete.isHurt &&
+        !isPlanningAutomatic(athlete));
     if (numberTired > 0 && game.unlockedModes.includes('fatigue')) {
       addTask('tired', 'planification', numberTired, true);
     }
-    // The competitions only take place once a year
-    if (game.team.length > 0 && game.isCompetitionSeason() && game.areCompetitionsUnlocked() &&
-        !game.team.some(
-          athlete => ACTIVITIES[athlete.currentPlanning[0]].category === 'competition')) {
-      addTask('season', 'planification', 0, true);
-    }
   }
 
-  const numberHurt = count(game.team, athlete => athlete.isHurt);
+  // The buildings take care of their own athletes
+  const numberHurt = count(
+    game.team, athlete => athlete.isHurt && !isPlanningAutomatic(athlete));
   if (numberHurt > 0) {
     addTask('hurt', 'team', numberHurt, true);
   }

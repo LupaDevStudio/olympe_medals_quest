@@ -1,5 +1,6 @@
 /** Data of the user: settings, achievements and saves. */
-import { HERITAGE_MONEY } from './constants';
+import type { Language } from '../i18n/text';
+import { CustomAthlete, MAX_CUSTOM_ATHLETES } from './customAthletes';
 import { Game } from './game';
 import { addOnce, sum } from './math';
 import type { Data, Difficulty, Heritage } from './types';
@@ -10,7 +11,7 @@ export type Settings = {
   sound_volume: number;
   music_volume: number;
   voice_volume: number;
-  language: 'french' | 'english';
+  language: Language;
   /** Whether the guides are displayed. */
   tutorial: boolean;
   dialog_size: DialogSize;
@@ -38,6 +39,8 @@ class UserData {
   achievements: string[] = [];
   /** Achievements whose notification has not been displayed yet. */
   newAchievements: string[] = [];
+  /** Athletes created by the user, who may appear in all the games. */
+  customAthletes: CustomAthlete[] = [];
   /** In seconds. */
   totalTimePlayed = 0;
   /** Whether the user has already been asked to rate the game. */
@@ -62,6 +65,7 @@ class UserData {
     this.seenDialogs = data.seen_dialogs ?? [];
     this.achievements = data.achievements ?? [];
     this.newAchievements = data.new_achievements ?? [];
+    this.customAthletes = data.custom_athletes ?? [];
     this.totalTimePlayed = data.total_time_played ?? 0;
     this.hasAskedReview = data.has_asked_review ?? false;
   }
@@ -74,6 +78,7 @@ class UserData {
       seen_dialogs: this.seenDialogs,
       achievements: this.achievements,
       new_achievements: this.newAchievements,
+      custom_athletes: this.customAthletes,
       total_time_played: this.totalTimePlayed,
       has_asked_review: this.hasAskedReview,
     };
@@ -99,14 +104,26 @@ class UserData {
   /** Create a game in the first free place. */
   startGame(difficulty: Difficulty, heritage: Heritage = ''): GameId {
     const id = GAMES_IDS.find(place => this.games[place] === null) ?? 3;
-    this.games[id] = new Game({
-      difficulty, heritage, money: heritage === 'money' ? HERITAGE_MONEY : 0,
-    });
+    this.games[id] = new Game({ difficulty, heritage });
     return id;
   }
 
   deleteGame(id: GameId): void {
     this.games[id] = null;
+  }
+
+  /** Add an athlete created by the user, or replace the previous version. */
+  saveCustomAthlete(custom: CustomAthlete): void {
+    const index = this.customAthletes.findIndex(({ id }) => id === custom.id);
+    if (index >= 0) {
+      this.customAthletes[index] = custom;
+    } else if (this.customAthletes.length < MAX_CUSTOM_ATHLETES) {
+      this.customAthletes.push(custom);
+    }
+  }
+
+  deleteCustomAthlete(id: string): void {
+    this.customAthletes = this.customAthletes.filter(custom => custom.id !== id);
   }
 
   markDialogsAsSeen(dialogs: string[]): void {

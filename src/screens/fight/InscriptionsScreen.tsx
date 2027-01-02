@@ -16,10 +16,11 @@ import { LIST_MARGINS, ScrollArea } from '../../components/ScrollArea';
 import { MAX_ATHLETES_TO_SELECT } from '../../engine/constants';
 import { prepareRivals, simulateFight, startFight } from '../../engine/fight';
 import type { Game } from '../../engine/game';
-import { getContractsWarnings } from '../../engine/goals';
+import { getAthletesForFight } from '../../engine/sorting';
+import { getFightWarnings } from '../../engine/warnings';
 import { TEXT } from '../../i18n/text';
 import { openQuestion } from '../../popups';
-import { COLORS, LINES, RATIOS, SIZES, useLayout } from '../../theme';
+import { COLORS, LINES, SIZES, useLayout } from '../../theme';
 import { InscriptionCard } from './InscriptionCard';
 import { RivalsCard } from './RivalsCard';
 import { SportsBar, SportsFooter } from './SportsBar';
@@ -52,8 +53,7 @@ function launchFight(game: Game): void {
 function askLaunchFight(game: Game): void {
   const { competition_inscriptions: texts, popup } = TEXT.data;
   const ids = Object.values(game.selectedAthletesSummer).flat();
-  // A contract may end just after the FIGHT
-  const warnings = getContractsWarnings(game);
+  const warnings = getFightWarnings(game);
   const onConfirm = () => launchFight(game);
   if (ids.length === 0) {
     const { title, text } = popup.no_inscription;
@@ -75,7 +75,7 @@ function askLaunchFight(game: Game): void {
 }
 
 export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['competition_inscriptions']) {
-  const { height: screenHeight, unit } = useLayout();
+  const { unit } = useLayout();
   const game = useGame();
   useState(() => prepareRivals(game));
   const sports = game.unlockedSports;
@@ -91,19 +91,19 @@ export function InscriptionsScreen({ sportId: firstSport }: ScreensParams['compe
       setFoldedIds([]);
     },
   };
-  const athletes = game.team.filter(athlete => sportId in athlete.sports);
+  const athletes = getAthletesForFight(game.team, sportId);
   return (
     <Screen
       title={TEXT.data.general.edition.replace('@', String(game.currentEdition))}
-      money={game.money} remainingMoney={game.money - game.computeSelectionPrice()}
+      money={game.money} remainingMoney={game.getMoneyAfterFight()}
       background={FIGHT_BACKGROUND} subBar={<SportsBar {...tabs} />}
       onBack={() => ROUTER.navigate('game')}
       footer={(
         <SportsFooter {...tabs}>
-          {width => (
+          {(width, height) => (
             <Button
               label={texts.launch} color="gold" width={width} guideId="validate_button"
-              height={RATIOS.buttonBottomBar * screenHeight} isDisabled={!canLaunchFight(game)}
+              height={height} isDisabled={!canLaunchFight(game)}
               onPress={() => askLaunchFight(game)}
             />
           )}

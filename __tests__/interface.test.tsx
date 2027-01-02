@@ -1,6 +1,6 @@
 /** Display of the screens, and answers to the touches. */
 import React from 'react';
-import { BackHandler, View } from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { act, create, ReactTestRenderer } from 'react-test-renderer';
 
 import { OVERLAYS } from '../src/app/overlays';
@@ -10,13 +10,17 @@ import * as effects from '../src/audio/effects';
 import { Button } from '../src/components/Button';
 import { Icon } from '../src/components/Icon';
 import { Money } from '../src/components/Money';
+import type { Athlete } from '../src/engine/athlete';
 import { SPONSORS } from '../src/engine/data';
 import { startFight } from '../src/engine/fight';
+import { generateAthlete } from '../src/engine/generation';
 import { USER_DATA } from '../src/engine/userData';
 import { getDarkBoxes, getMessageTop } from '../src/guides/geometry';
-import { TEXT } from '../src/i18n/text';
+import { Language, LANGUAGES, TEXT } from '../src/i18n/text';
+import { openMessage } from '../src/popups';
+import { getPortraitKey, PORTRAITS } from '../src/portraits/images';
 import {
-  closeApp, createGame, find, findAll, getTexts, goTo, openApp, press, wait,
+  closeApp, createGame, find, findAll, findHosts, getTexts, goTo, openApp, press, wait,
 } from './helpers/interface';
 
 const playEffect = jest.spyOn(effects, 'playEffect').mockImplementation(() => {});
@@ -83,11 +87,11 @@ describe('screens', () => {
   afterEach(closeApp);
 
   const SCREENS: ScreenId[] = [
-    'home', 'settings', 'tutorial', 'achievements', 'save', 'game', 'team', 'recruit',
-    'activities_menu', 'planification', 'sports_complex', 'sports_menu', 'medals', 'objectives',
-    'sponsors', 'competition_inscriptions'];
+    'home', 'settings', 'tutorial', 'achievements', 'custom_athletes', 'custom_editor', 'save',
+    'game', 'team', 'recruit', 'distribution', 'planification', 'sports_complex', 'sports_menu',
+    'medals', 'objectives', 'sponsors', 'competition_inscriptions', 'season_inscriptions'];
 
-  test.each(['french', 'english'] as const)('all of them are displayed in %s', async language => {
+  test.each(Object.keys(LANGUAGES) as Language[])('all of them are displayed in %s', async language => {
     await openApp();
     await act(async () => TEXT.changeLanguage(language));
     for (const id of SCREENS) {
@@ -119,6 +123,51 @@ describe('screens', () => {
     expect(OVERLAYS.list).toHaveLength(0);
     expect(ROUTER.current.id).toBe('recruit');
     expect(SESSION.game.money).toBe(money);
+  });
+
+  test('the athletes of the team are filtered by state', async () => {
+    const game = createGame();
+    game.team.push(generateAthlete(game));
+    const [hurt, tired, ...fit] = game.team;
+    hurt.makeUnavailable('illness_flu', 2);
+    tired.fatigue = 1;
+    await openApp(game);
+    await goTo('team');
+    const isDisplayed = ({ fullName }: Athlete) =>
+      findAll(new RegExp(`^${fullName}\\.`)).length > 0;
+    expect(game.team.every(isDisplayed)).toBe(true);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.hurt}`));
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    // The illness is displayed without opening the page of the athlete
+    expect(getTexts()).toContain(TEXT.data.injuries.illness_flu);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.tired}`));
+    expect(game.team.filter(isDisplayed)).toEqual([tired]);
+    await press(new RegExp(`^${TEXT.data.plannings.groups.fit}`));
+    expect(game.team.filter(isDisplayed)).toEqual(fit);
+
+    // The shortcut to the absent athletes does not change the filters chosen by the user
+    await goTo('game');
+    await press(new RegExp(TEXT.data.game.todo_hurt_help));
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    await press(new RegExp(`^${hurt.fullName}\\.`));
+    expect(ROUTER.current.id).toBe('athlete');
+    await act(async () => ROUTER.goBack());
+    expect(game.team.filter(isDisplayed)).toEqual([hurt]);
+    await goTo('team');
+    expect(game.team.filter(isDisplayed)).toEqual(fit);
+  });
+
+  test('the portraits are converted before the menus are opened', async () => {
+    const game = createGame();
+    await openApp(game);
+    // The portraits of the previous tests may be waiting too
+    for (let index = 0; index < 60 && PORTRAITS.getNext() !== null; index++) {
+      await wait(200);
+    }
+    expect(PORTRAITS.getNext()).toBeNull();
+    for (const { id, age, mood } of [...game.team, ...game.recrutableAthletes]) {
+      expect(PORTRAITS.get(getPortraitKey(id, age, mood))).toBe('data:image/png;base64,image');
+    }
   });
 
   test('an activity is chosen for the three months', async () => {
@@ -205,6 +254,51 @@ describe('screens', () => {
     expect(data.game_1.money).toBe(1234);
     USER_DATA.load(data);
     expect(USER_DATA.games[1]!.team).toHaveLength(3);
+  });
+
+  test('the menu is hidden between two competitions', async () => {
+    const game = createGame();
+    const [athlete] = game.team;
+    game.competitionResults = [1, 3].map(position => ({
+      activity_id: `competition_national_${game.firstSport}_1`, athlete_id: athlete.id,
+      performance: 0.5, rivals: Array(9).fill(0.4), position, money: 1000,
+    }));
+    await openApp(game);
+    // The animations are above the menu, and opaque without any transition
+    const getOpacities = () => findHosts(({ props }) => {
+      const style = StyleSheet.flatten(props.style) as { opacity?: number; bottom?: number };
+      return style?.opacity !== undefined && style.bottom === 0 && props.collapsable === false;
+    }).map(({ props }) => (StyleSheet.flatten(props.style) as { opacity: number }).opacity);
+    expect(OVERLAYS.list).toHaveLength(1);
+    expect(getOpacities()).toEqual([1]);
+    const first = OVERLAYS.top;
+    await act(async () => { first!.onBack!(first!); });
+    await act(async () => { first!.onBack!(first!); });
+    expect(OVERLAYS.list).toHaveLength(1);
+    expect(OVERLAYS.top).not.toBe(first);
+    expect(getOpacities()).toEqual([1]);
+  });
+
+  test('the popups do not capture the touches of their lists', async () => {
+    await openApp();
+    await act(async () => { openMessage({ title: 'Report', text: 'Long text' }); });
+    // Android would prevent the list from scrolling if one of its parents was the responder
+    let { parent } = find(TEXT.data.popup.close);
+    expect(parent).not.toBeNull();
+    while (parent !== null) {
+      expect(parent.props.onStartShouldSetResponder?.()).not.toBe(true);
+      parent = parent.parent;
+    }
+  });
+
+  test('opening a popup does not move the native views of the screen', async () => {
+    await openApp();
+    // Android stops displaying anything if the view of the layer only exists for some values
+    const getLayers = () => findHosts(({ props }) =>
+      'accessibilityElementsHidden' in props && props.pointerEvents === undefined);
+    expect(getLayers().map(({ props }) => props.collapsable)).toEqual([false]);
+    await act(async () => { OVERLAYS.open({ render: () => <View /> }); });
+    expect(getLayers().map(({ props }) => props.collapsable)).toEqual([false, false]);
   });
 });
 

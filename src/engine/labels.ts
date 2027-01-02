@@ -1,7 +1,7 @@
 /** Texts describing the athletes, the activities and the report of the trimester. */
 import {
   ACTIVITIES, Activity, LearnSportActivity, SecretActivity, StatsActivity,
-  TribuneActivity, computeState,
+  TribuneActivity, computeState, getTimeAbsentLeft,
 } from './activities';
 import type { Athlete } from './athlete';
 import { REWARD_FIGHT } from './constants';
@@ -11,9 +11,6 @@ import { getGoalText } from './goals';
 import { clamp, round } from './math';
 import type { Reward, SportCategory } from './types';
 import { TEXT } from '../i18n/text';
-
-/** Part of the reduction of the fatigue which is useless, from which the user is warned. */
-const MIN_REST_LOST = 0.005;
 
 type TextMode = 'name' | 'description';
 
@@ -29,8 +26,7 @@ export function getHealthText(athlete: Athlete): string {
   if (!athlete.isHurt) {
     return health;
   }
-  const { trimester, trimesters } = TEXT.data.general;
-  return `${health} - ${time} ${(time > 1 ? trimesters : trimester).toLowerCase()}`;
+  return `${health} - ${formatTrimesters(time)}`;
 }
 
 /** Describe the effects of a trait, without the ones on something not introduced yet. */
@@ -89,12 +85,12 @@ export function getRewardsText(category: SportCategory): string {
 
 const REPORT_FORMATS: Record<string, (value: any) => string> = {
   SPORT: value => TEXT.data.sports[value].name,
-  HEALTH: value => TEXT.data.injuries[value].toLowerCase(),
+  HEALTH: value => TEXT.lower(TEXT.data.injuries[value]),
   REPUTATION: value => TEXT.formatFollowers(value),
   MONEY: value => TEXT.formatNumber(value),
   GOAL: (value: NonNullable<Reward['goal']>) => getGoalText(value),
   RAISES: (value: [string, number, number][]) => value.map(([name, previous, salary]) =>
-    `  ${name} : ${TEXT.formatNumber(previous)} -> ` +
+    `  ${name}${TEXT.colon}${TEXT.formatNumber(previous)} -> ` +
     TEXT.addCurrency(TEXT.formatNumber(salary))).join('\n'),
 };
 
@@ -132,7 +128,7 @@ export function getFullActivitiesIds(
 }
 
 const replaceSport = (text: string, name: string) =>
-  text.replaceAll('[SPORT]', name).replaceAll('[SPORT_LOWER]', name.toLowerCase());
+  text.replaceAll('[SPORT]', name).replaceAll('[SPORT_LOWER]', TEXT.lower(name));
 
 /** Get the name or the description of an activity from its id, with or without a sport. */
 export function getActivityText(activityId: string, mode: TextMode = 'name'): string {
@@ -234,6 +230,37 @@ function getInjuryEffectText(
     .replace('@', texts[0]).replace('€', texts[1]);
 }
 
+function formatTrimesters(number: number): string {
+  const { trimester, trimesters } = TEXT.data.general;
+  return `${number} ${TEXT.lower(number > 1 ? trimesters : trimester)}`;
+}
+
+/** Name of the health issue of an absent athlete, and return allowed by their planning. */
+export function getAbsenceTexts(athlete: Athlete): { name: string; returnText: string } {
+  const { schedule, injuries } = TEXT.data;
+  const trimestersHealed = Math.max(
+    ...athlete.currentPlanning.map(id => ACTIVITIES[id].trimestersHealed));
+  const time = getTimeAbsentLeft(athlete, trimestersHealed) + 1;
+  return {
+    name: schedule[athlete.isInjured ? 'injury' : 'illness'] + TEXT.colon +
+      injuries[athlete.health.type_injury],
+    returnText: time === 1
+      ? schedule.planning_back_next : schedule.planning_back.replace('@', formatTrimesters(time)),
+  };
+}
+
+/** Describe a treatment, and the absence which is left after it. */
+function getHealingTexts(athlete: Athlete, activity: Activity): string[] {
+  const { schedule } = TEXT.data;
+  const timeLeft = getTimeAbsentLeft(athlete, activity.trimestersHealed);
+  const isCured = activity.trimestersHealed === Infinity;
+  return [
+    isCured ? schedule[`cured_${activity.healedHealthType!}`] : schedule.healing,
+    timeLeft === 0 ? schedule.back_next_trimester : schedule.absence_left.replace(
+      '@', formatTrimesters(timeLeft)),
+  ];
+}
+
 /** Describe the effects of an activity at a given position of the planning. */
 export function getActivityEffectsText(
   game: Game, athlete: Athlete, activity: Activity, positionInPlanning: number,
@@ -291,13 +318,7 @@ export function getActivityEffectsText(
   addEffect(schedule.research, round(100 * researchProgress), TEXT.percentUnit);
 
   if (activity.healedHealthType !== null) {
-    effects.push(
-      activity.healedHealthType === 'injury' ? schedule.healing_injury : schedule.healing);
-  } else if (isKnown('fatigue') &&
-      state.fatigue + activity.getGainFatigue(athlete) < -MIN_REST_LOST) {
-    // The fatigue can not be negative, so a better rest is sometimes useless. The rest is not the
-    // purpose of the treatments
-    effects.push(schedule.rest_lost);
+    effects.push(...getHealingTexts(athlete, activity));
   }
   if (effects.length === 0) {
     return '';

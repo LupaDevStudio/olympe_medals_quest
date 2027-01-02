@@ -78,5 +78,10 @@
         "name": "Icare",
         "title": "Stagiaire",
         "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clio",
+        "title": "Directrice de l'agence Oboulo",
+        "voice": "clio"
     }
 }

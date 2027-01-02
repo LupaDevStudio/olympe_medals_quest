@@ -1,0 +1,17 @@
+{
+    "style": "Fixed camera on a tripod, no zoom, no camera movement. Everything else stays perfectly still. Nobody enters the scene. Slow, gentle and continuous movement, seamless loop.",
+    "backgrounds": {
+        "office": "The blue curtains and the white voile of the window sway gently in a light breeze, dust particles float in the sunlight.",
+        "president_speech": "The crowd of spectators in the seats moves slightly, heads turn and sway, the light of the big screen flickers softly.",
+        "stadium": "The crowd in the stands moves and waves, soft shadows of clouds slide over the green field.",
+        "canteen": "The hanging lamps swing very slightly, the curtains move in the breeze, a little steam rises from the cups on the table, the leaves move outside the window.",
+        "precision_room": "The trees behind the large windows sway in the wind, the spots of sunlight move on the wooden floor.",
+        "boat": "The sea moves with small calm waves, the sunlight glitters on the water, the clouds drift slowly, the boat rocks very slightly.",
+        "ferry": "The sea moves with small calm waves, the sunlight glitters on the water, a few seagulls glide far away, the clouds drift slowly.",
+        "canteen_candles": "The flames of all the candles flicker and dance, their warm light and the shadows tremble on the walls, the fire glows in the wood stove.",
+        "canteen_birthday": "The paper garlands and the balloons sway gently, the flames of the candles on the cake flicker, a few pieces of confetti fall.",
+        "fight_podium": "Golden confetti falls slowly, the flags wave, the beams of the spotlights sweep the sky, the crowd moves and cheers far away.",
+        "fight_night": "Golden fireworks open and fade in the night sky, the stars twinkle, the strings of light bulbs sway gently.",
+        "elysia_island": "The turquoise sea glitters with small waves, the clouds and their shadows drift slowly, tiny seagulls glide over the harbour."
+    }
+}

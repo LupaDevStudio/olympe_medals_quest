@@ -85,6 +85,16 @@ class TestImagePrompts(unittest.TestCase):
                     expression = frame.get("expression", "neutral")
                     self.assertIn(f"characters/{character_id}/{expression}.png", images)
 
+    def test_closed_eyes_are_in_the_pose(self):
+        # The strength only applies to the face, and would leave the eyes half open
+        for character_id, character in kit.load_json(
+                kit.FOLDER / "prompts.json")["characters"].items():
+            for name, details in character["expressions"].items():
+                for alternative in details if isinstance(details, list) else [details]:
+                    self.assertNotIn("closed eyes", alternative["face"], (character_id, name))
+                    self.assertNotIn("eyes closed", alternative["face"], (character_id, name))
+                    self.assertNotIn("gently closed", alternative["face"], (character_id, name))
+
     def test_backgrounds_have_a_prompt(self):
         images = kit.load_images_dict()
         backgrounds = {

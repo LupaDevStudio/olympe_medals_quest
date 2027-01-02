@@ -6,6 +6,7 @@ import {
   RANDOM_PERFORMANCE_DEVIATION, RATIO_FAVOURITE, REPUTATION_COMPETITION, REPUTATION_LOST_DEFEAT,
 } from './constants';
 import { FIRST_NAMES, NAMES } from './data';
+import { getForecast } from './forecasts';
 import type { Game } from './game';
 import { getNormalQuantile, maxBy, range, round } from './math';
 import { choose, random, randomInteger, sample, shuffle } from './random';
@@ -88,8 +89,7 @@ export function getCompetitionText(game: Game, activityId: string, athlete: Athl
   const { podium, victory } = estimateCompetition(game, activity, athlete);
   const texts = TEXT.data.competitions;
   const lines = [
-    texts.chances.replace('[PODIUM]', String(round(100 * podium)))
-      .replace('[VICTORY]', String(round(100 * victory))),
+    texts.forecasts[getForecast(podium, victory)],
     texts.favourite.replace('[NAME]', favourite.name)
       .replace('[COUNTRY]', TEXT.data.countries[favourite.country]),
   ];
@@ -99,7 +99,8 @@ export function getCompetitionText(game: Game, activityId: string, athlete: Athl
   }
   if (game.unlockedModes.includes('reputation')) {
     lines.push(texts.reputation
-      .replace('@', TEXT.formatFollowers(REPUTATION_COMPETITION[activity.sportCategory]))
+      .replace('@', TEXT.formatFollowers(
+        REPUTATION_COMPETITION[activity.type][activity.sportCategory]))
       .replace('€', TEXT.formatFollowers(REPUTATION_LOST_DEFEAT)));
   }
   return lines.join('\n');

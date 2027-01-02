@@ -3,7 +3,7 @@ import { decodeAudioData } from 'react-native-audio-api';
 
 import { VOICES } from '../assets/sounds';
 import { USER_DATA } from '../engine/userData';
-import { getAudioContext, playBuffer, PlayingSound, stopSound } from './context';
+import { getDialogsContext, playBuffer, PlayingSound, stopSound } from './context';
 import { createSpeech, SAMPLE_RATE } from './speech';
 
 /** Suffix of the voice used for the text between parentheses, if the character has one. */
@@ -52,7 +52,7 @@ export async function startTalking(
     return;
   }
   const samples = createSpeech({ text, voice, thoughtsVoice, expression, delay });
-  const buffer = getAudioContext().createBuffer(1, samples.length, SAMPLE_RATE);
+  const buffer = getDialogsContext().createBuffer(1, samples.length, SAMPLE_RATE);
   buffer.copyToChannel(samples, 0);
-  speech.sound = playBuffer(buffer, volume);
+  speech.sound = playBuffer(buffer, volume, 'dialogs');
 }

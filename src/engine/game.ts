@@ -1,27 +1,30 @@
 /** State of a game, and rules of the trimesters. */
-import { ACTIVITIES, getActivityCategory } from './activities';
+import { ACTIVITIES } from './activities';
 import { Athlete } from './athlete';
+import { releaseTrainedAthletes, rememberBalances, updateAutomaticPlannings } from './automation';
 import {
-  AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DIALOGS_UNLOCKING_ROOMS,
+  AGE_BEGIN_GROW_OLD, AGE_RETIREMENT, CHARACTERS_HESPERIA, DEFAULT_MAX_FATIGUE, DIALOGS_UNLOCKING_ROOMS,
   DIALOGS_UNLOCKING_ROOM_LEVELS, DIALOG_OBJECTIVES, DIALOG_SPORTS_CATEGORY_2,
-  HERITAGE_EXPERIENCE, HERITAGE_NETWORK, ILLNESSES, INJURIES, LEVEL_SPONSORS,
+  HERITAGE_EXPERIENCE, HERITAGE_NETWORK, HERITAGE_SUBSIDIES, ILLNESSES, INJURIES, LEVEL_SPONSORS,
   MAX_ATHLETES_TO_SELECT, MAX_PRESTIGE, MAX_TITLES, MAX_XP, MIN_AGE_ATHLETE, MIN_LEVEL_ATHLETE,
-  NUMBER_EDITIONS_PRESTIGE, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS, POINTS_LOST_INJURY,
-  POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION, PROBABILITY_RETIREMENT,
-  ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
+  NUMBER_EDITIONS_PRESTIGE, OLD_ACTIVITIES, OLD_MAX_XP, OLD_REPORT_CODES, ORDER_MEDALS,
+  POINTS_LOST_INJURY, POINTS_PER_RANK, PRESTIGE_MEDALS, PRICE_FIGHT_SELECTION,
+  ROOM_CENTER, ROOM_SPONSORS, ROOM_SPORTS_CATEGORY_3, START_LOBBYING, SUBSIDY_PER_LEVEL, TIME_LOBBYING,
   TIME_TITLE_FORGOTTEN, TITLE_PER_VICTORY, TRIMESTER_COMPETITIONS, YEARS_BETWEEN_EDITIONS,
   YEAR_BEGIN_SUBSIDY, YEAR_BEGIN_UNPAID_DEPARTURES,
 } from './constants';
-import { ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS } from './data';
+import {
+  EVENTS, HONEST_ACTIVITIES, ROOMS, SPORTS, SPORTS_COMPLEX_LEVELS, SPORTS_IDS, TRAITS,
+} from './data';
 import {
   addOnce, includesAll, maxBy, minBy, modulo, range, removeFrom, round, sum,
 } from './math';
-import { getDefaultPlanning } from './plannings';
+import { getDefaultPlanning, getNextPlanning, updateTreatment } from './plannings';
 import { choose, chooseWeighted, random, randomInteger } from './random';
 import { convertOldSkills } from './skills';
 import { Room, SportsComplex } from './sportsComplex';
 import type {
-  ActivityCategory, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
+  AutomationBalance, AutomationId, CenterMode, Champion, Competition, CompetitionResult, Contract, CurrentDilemma, Data,
   Difficulty, Ending, FightEvent, Goal, HealthType, Heritage, MedalType, NotificationData,
   ReportEvent, Reward,
 } from './types';
@@ -112,14 +115,21 @@ const createSimpleFields = () => ({
   dilemmasDates: {} as Record<string, number>,
   /** Name of the last athlete who has left the team because of the debts. */
   unpaidAthleteName: '',
-  /** Plannings saved by the user, with the generic names of the activities. */
-  planningTemplates: [] as string[][],
   /** Best rivals of the previous editions for each sport. */
   champions: {} as Record<string, Champion[]>,
   /** Ids of the rivals taking part in the next FIGHT for each sport. */
   fightRivals: {} as Record<string, string[]>,
   /** Sports whose rivals have been studied before the FIGHT. */
   scoutedSports: [] as string[],
+  /** Athletes created by the user who have already joined the team, or been refused. */
+  metCustomAthletes: [] as string[],
+  /** Fatigue above which the athletes of the job agency have to rest. */
+  agencyMaxFatigue: DEFAULT_MAX_FATIGUE,
+  /** Trainings of the training center, whose money spent each month can be limited. */
+  centerMode: 'economy' as CenterMode,
+  centerBudget: null as number | null,
+  /** Balance of the last trimesters of each building choosing the plannings. */
+  automationBalances: {} as Partial<Record<AutomationId, AutomationBalance[]>>,
   /** Progress of the events of the current FIGHT. */
   fightState: {} as Record<string, FightEvent>,
 });
@@ -128,6 +138,9 @@ type SimpleFields = ReturnType<typeof createSimpleFields>;
 
 const getSaveName = (field: string) =>
   field.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`);
+
+/** Dialog of the previous versions, which has been separated into two dialogs. */
+const OLD_DIALOG_MEDAL_2 = 'olympe_medal_2_gold';
 
 const loadAthletes = (list: Data[] | undefined) => (list ?? []).map(data => new Athlete(data));
 const exportAthletes = (list: Athlete[]) => list.map(athlete => athlete.export());
@@ -217,6 +230,24 @@ export class Game {
       event => !OLD_REPORT_CODES.includes(event.code));
     if (this.ending !== '' && this.endingEdition === 0) {
       this.endingEdition = this.currentEdition;
+    }
+    // The official sports were introduced by the first medal in a sport of the second level
+    if (this.seenDialogs.includes(OLD_DIALOG_MEDAL_2)) {
+      addOnce(this.seenDialogs, ['olympe_medal_2', 'olympe_official_sports']);
+    }
+    this.notificationsList = this.notificationsList.map(
+      id => id === OLD_DIALOG_MEDAL_2 ? 'olympe_medal_2' : id)
+      // Some dialogs have been removed
+      .filter(id => Object.values(EVENTS).some(events => id in events));
+    // The team could be bigger: nobody leaves, but these goals would be impossible
+    for (const goal of [...this.objectives, ...this.contracts, ...this.sponsorOffers]) {
+      if (goal.type === 'team_size') {
+        goal.target = Math.min(goal.target, this.maxAthletes);
+      }
+    }
+    // The agency was presented by Simon, before the arrival of its director
+    if (this.seenDialogs.includes('simon_agency')) {
+      addOnce(this.unlockedCharacters, ['clio']);
     }
     // The missions have been given without any dialog
     if (this.objectives.length > 0) {
@@ -329,14 +360,6 @@ export class Game {
       id => this.sportsUnlockingProgress[id] >= 1);
   }
 
-  get unlockedActivityCategories(): ActivityCategory[] {
-    return [...new Set(this.unlockedActivities.map(getActivityCategory))];
-  }
-
-  getUnlockedActivitiesFromCategory(category: ActivityCategory): string[] {
-    return this.unlockedActivities.filter(id => getActivityCategory(id) === category);
-  }
-
   /** Friends of the user, contrary to the rivals met during the story. */
   get allies(): string[] {
     return this.unlockedCharacters.filter(id => !CHARACTERS_HESPERIA.includes(id));
@@ -443,9 +466,23 @@ export class Game {
   recruitAthlete(athlete: Athlete): void {
     this.money -= athlete.recruitPrice;
     this.team.push(athlete);
+    this.meetCustomAthlete(athlete);
     removeFrom(this.recrutableAthletes, athlete);
     this.updateAthletesBonus();
     athlete.currentPlanning = getDefaultPlanning(this, athlete);
+  }
+
+  /** Remove an athlete from the ones who want to join the team. */
+  refuseAthlete(athlete: Athlete): void {
+    removeFrom(this.recrutableAthletes, athlete);
+    this.meetCustomAthlete(athlete);
+  }
+
+  /** The athletes created by the user do not come back after an answer. */
+  private meetCustomAthlete({ customId }: Athlete): void {
+    if (customId !== '') {
+      addOnce(this.metCustomAthletes, [customId]);
+    }
   }
 
   fireAthlete(id: string): void {
@@ -533,6 +570,11 @@ export class Game {
     return includesAll(this.unlockedSports, requirements);
   }
 
+  /** First official sport whose two origins have been unlocked. */
+  getAvailableOfficialSport(): string | undefined {
+    return SPORTS_IDS.find(id => SPORTS[id].category === 3 && this.isSportAvailable(id));
+  }
+
   canUnlockOfficialSports(): boolean {
     return this.getRoomLevel(ROOM_SPORTS_CATEGORY_3) > 0;
   }
@@ -605,6 +647,10 @@ export class Game {
 
   /** Some activities have been added to the rooms after the old saves. */
   private updateActivitiesRooms(): void {
+    // The levels of this treatment depend on the rooms
+    removeFrom(this.unlockedActivities, 'reeducation');
+    const rename = (ids: string[]) => ids.map(id => OLD_ACTIVITIES[id] ?? id);
+    this.unlockedActivities = [...new Set(rename(this.unlockedActivities))];
     for (const room of Object.values(this.sportsComplex.roomsBought)) {
       addOnce(this.unlockedActivities, room.unlockedActivities);
     }
@@ -613,7 +659,50 @@ export class Game {
         addOnce(this.unlockedActivities, ROOMS[room.id][level].unlocked_activities ?? []);
       }
     }
-    removeFrom(this.unlockedActivities, 'reeducation');
+    if (this.areCompetitionsUnlocked()) {
+      addOnce(this.unlockedActivities, ['competition_national_2']);
+    }
+    this.updateOfficialTrainings();
+    this.replaceShadyActivities();
+  }
+
+  /** The levels of the Hall of Champions did not give access to the same trainings before. */
+  private updateOfficialTrainings(): void {
+    const roomLevel = this.getRoomLevel(ROOM_SPORTS_CATEGORY_3);
+    const isLocked = (id: string) => /^sports_3_.*training_/.test(id) &&
+      !this.unlockedActivities.includes(id.replace(/_.*_training/, '_3_training'));
+    Object.entries(ROOMS[ROOM_SPORTS_CATEGORY_3])
+      .filter(([level]) => Number(level) > roomLevel)
+      .flatMap(([, { unlocked_activities: ids = [] }]) => ids)
+      .forEach(id => removeFrom(this.unlockedActivities, id));
+    // Give the best training which is still possible
+    const replace = (ids: string[]) => ids.map(
+      id => isLocked(id) ? id.replace(/\d+$/, String(roomLevel)) : id);
+    for (const athlete of this.team) {
+      athlete.replaceActivities(replace);
+    }
+  }
+
+  /** Phil has found honest activities for the room of Narcisse, after the ending of Ariane. */
+  hasHonestActivities(): boolean {
+    return this.ending === 'ariane';
+  }
+
+  /** Activities unlocked by a level of a room, depending on the ending. */
+  getRoomActivities(roomId: string, level: number): string[] {
+    const { unlocked_activities: ids = [], honest_activities: honestIds } = ROOMS[roomId][level];
+    return this.hasHonestActivities() && honestIds !== undefined ? honestIds : ids;
+  }
+
+  replaceShadyActivities(): void {
+    if (!this.hasHonestActivities()) {
+      return;
+    }
+    const replace = (ids: string[]) => ids.map(id => HONEST_ACTIVITIES[id] ?? id);
+    this.unlockedActivities = [...new Set(replace(this.unlockedActivities))];
+    for (const athlete of this.team) {
+      athlete.replaceActivities(replace);
+    }
   }
 
   /** Buy the next level of a room or of the sports complex. */
@@ -624,9 +713,16 @@ export class Game {
     } else {
       const room = this.sportsComplex.buyRoom(roomId);
       this.money -= room.price;
-      addOnce(this.unlockedActivities, room.unlockedActivities);
+      addOnce(this.unlockedActivities, this.getRoomActivities(roomId, room.level));
+      // Otherwise its director shows how it works
+      if (roomId === ROOM_CENTER && room.level === 1 &&
+          !this.seenDialogs.includes('clio_agency')) {
+        this.pendingTutorials.push('center');
+      }
     }
     this.updateAthletesBonus();
+    // The new room may offer better activities
+    updateAutomaticPlannings(this);
   }
 
   /* Medals */
@@ -734,6 +830,9 @@ export class Game {
     this.trimesterReport = [];
     this.competitionResults = [];
     this.updateAthletesBonus();
+    if (!isFight) {
+      rememberBalances(this);
+    }
     const activeAthletes = isFight ? [] : [...this.team];
 
     // Update the money due to salaries and activities, before the athletes progress
@@ -842,6 +941,7 @@ export class Game {
     const name = chooseWeighted(names, names.map(id => 1 / issues[id][1]));
     const time = timeAbsent ?? randomInteger(...issues[name]);
     athlete.makeUnavailable(name, time);
+    updateTreatment(this, athlete);
     // The injuries reduce the skills, contrary to the illnesses. The points of the next trimesters
     // are lost later, only if the athlete is not healed
     if (type === 'injury') {
@@ -864,14 +964,15 @@ export class Game {
     }
     // Olympe supports the sports complex every year
     if (this.year >= YEAR_BEGIN_SUBSIDY) {
-      const subsidy = SUBSIDY_PER_LEVEL[this.difficulty] * this.sportsComplex.level;
+      const factor = this.heritage === 'subsidies' ? HERITAGE_SUBSIDIES : 1;
+      const subsidy = factor * SUBSIDY_PER_LEVEL[this.difficulty] * this.sportsComplex.level;
       this.money += subsidy;
       this.addToReport('subsidy', { MONEY: subsidy });
     }
-    // Some of the oldest athletes decide to retire
+    // The oldest athletes retire
     if (this.unlockedModes.includes('retirement')) {
       for (const athlete of [...this.team]) {
-        if (random() < PROBABILITY_RETIREMENT * (athlete.age - AGE_RETIREMENT)) {
+        if (athlete.age >= AGE_RETIREMENT) {
           this.removeFromTeam(athlete, this.retiredTeam);
           this.addToReport('retirement', { NAME: athlete.fullName, AGE: athlete.age });
         }
@@ -887,18 +988,22 @@ export class Game {
     const competitions = new Set<string>();
     for (const athlete of this.team) {
       if (!athlete.canFollowPlanning()) {
-        athlete.currentPlanning = getDefaultPlanning(this, athlete);
+        athlete.currentPlanning = getNextPlanning(this, athlete);
       }
       const [activityId] = athlete.currentPlanning;
       if (ACTIVITIES[activityId].category !== 'competition') {
         continue;
       }
       if (competitions.has(activityId) || !this.isCompetitionSeason()) {
-        athlete.currentPlanning = getDefaultPlanning(this, athlete);
+        athlete.currentPlanning = getNextPlanning(this, athlete);
       } else {
         competitions.add(activityId);
       }
     }
+    // The money left depends on the plannings of the other athletes
+    this.team.forEach(athlete => updateTreatment(this, athlete));
+    releaseTrainedAthletes(this);
+    updateAutomaticPlannings(this);
   }
 
   /** Points won by the first athlete in each skill during the last trimester. */
@@ -928,6 +1033,11 @@ export class Game {
     const sports = sportId === undefined ? Object.keys(this.selectedAthletesSummer) : [sportId];
     return sum(sports.map(id =>
       PRICE_FIGHT_SELECTION[SPORTS[id].category] * this.selectedAthletesSummer[id].length));
+  }
+
+  /** Money left after the FIGHT without any reward, once the salaries are paid. */
+  getMoneyAfterFight(): number {
+    return this.money - this.computeSelectionPrice() - this.totalSalaries;
   }
 
   isAthleteSelected(athlete: Athlete, sportId: string): boolean {

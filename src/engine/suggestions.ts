@@ -1,12 +1,10 @@
 /** Choice of the most suitable activity for an athlete, selected first in the popup. */
 import {
-  ACTIVITIES, Activity, CompetitionActivity, computeState, InterviewActivity, JobActivity,
-  LearnSportActivity, SecretActivity, SponsorActivity, SportsActivity, StatsActivity,
+  ACTIVITIES, Activity, computeState, InterviewActivity, JobActivity,
+  getTimeAbsentLeft, LearnSportActivity, SecretActivity, SponsorActivity, SportsActivity, StatsActivity,
   TribuneActivity,
 } from './activities';
 import type { Athlete } from './athlete';
-import { estimateCompetition } from './competitions';
-import { REWARD_COMPETITION } from './constants';
 import { SPORTS } from './data';
 import type { Game } from './game';
 import { maxBy, minBy } from './math';
@@ -19,7 +17,7 @@ const WEIGHT_PRICE = 3;
 const MIN_GAIN_REPUTATION = 1;
 
 /** Money left at the end of the trimester without the activity which is about to be replaced. */
-function getBudget(game: Game, athlete: Athlete, position: number): number {
+export function getBudget(game: Game, athlete: Athlete, position: number): number {
   const activity = ACTIVITIES[athlete.currentPlanning[position]];
   const money = activity.getGain(athlete, activity.allTrimester ? 0 : position) - activity.price;
   return game.money + game.getTrimesterTotalMoney() - money;
@@ -59,26 +57,32 @@ function suggestTraining(
   return [...levels].reverse().find(isUseful) ?? levels.at(-1) ?? best;
 }
 
-/** Choose the treatment of an ill or injured athlete, the cheapest one being often enough. */
+/**
+ * Choose the treatment with the shortest absence for an ill or injured athlete, the cheapest one
+ * being often enough. It is `undefined` if none of them is useful.
+ */
 function suggestTreatment(athlete: Athlete, treatments: Activity[]): Activity | undefined {
-  const timeAbsent = athlete.health.time_absent;
-  if (timeAbsent <= 1) {
-    return undefined;
-  }
-  return (timeAbsent === 2 ? minBy : maxBy)(treatments, ({ price }) => price);
+  const getTimeLeft = ({ trimestersHealed }: Activity) =>
+    getTimeAbsentLeft(athlete, trimestersHealed);
+  const useful = treatments.filter(
+    treatment => getTimeLeft(treatment) < getTimeAbsentLeft(athlete, 0));
+  const shortest = Math.min(...useful.map(getTimeLeft));
+  return minBy(
+    useful.filter(treatment => getTimeLeft(treatment) === shortest), ({ price }) => price);
+}
+
+/** Best treatment that an absent athlete can follow without any debt for the team. */
+export function getBestTreatment(game: Game, athlete: Athlete): Activity | undefined {
+  const budget = getBudget(game, athlete, 0);
+  return suggestTreatment(athlete, game.unlockedActivities.filter(id => id in ACTIVITIES)
+    .map(id => ACTIVITIES[id]).filter(activity => activity.healedHealthType !== null &&
+      activity.canBePerformed(athlete) && activity.price <= budget));
 }
 
 /** Interest of an activity, compared to the other ones of its category. */
 function getInterest(game: Game, athlete: Athlete, activity: Activity, position: number): number {
   if (activity instanceof JobActivity) {
     return activity.getGain(athlete, position);
-  }
-  if (activity instanceof CompetitionActivity) {
-    // Money won on average
-    const { podium, victory } = estimateCompetition(game, activity, athlete);
-    const rewards = REWARD_COMPETITION[activity.type][activity.sportCategory]!;
-    return victory * rewards[1] + (podium - victory) * (rewards[2] + rewards[3]) / 2 -
-      activity.price;
   }
   if (activity instanceof LearnSportActivity) {
     return activity.getNewPoints(athlete);

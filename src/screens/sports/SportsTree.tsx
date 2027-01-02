@@ -1,8 +1,10 @@
 /** Tree of the sports, which can be scrolled endlessly on both sides. */
-import React, { ComponentRef, forwardRef, useImperativeHandle, useRef, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { PanArea, PanAreaHandle } from '../../components/PanArea';
+import { clamp } from '../../engine/math';
 import { SPORTS_BY_LEVEL } from '../../engine/sportsMenu';
 import { COLORS, useUnit } from '../../theme';
 import { CARD_HEIGHT, CARD_WIDTH, SportCard } from './SportCard';
@@ -45,64 +47,60 @@ function Links() {
   );
 }
 
+type ItemProps = { id: string; level: number; left: number; top: number };
+
+/** Sport and its links. */
+const TreeItem = memo(({ id, level, left, top }: ItemProps) => (
+  <View style={{ position: 'absolute', left, top }}>
+    {level < NUMBER_LEVELS - 1 && <Links />}
+    <SportCard sportId={id} />
+  </View>
+));
+
+/** Sports, each one being displayed in the loop which is the closest to the screen. */
+const TreeContent = memo(({ column }: { column: number }) => {
+  const unit = useUnit();
+  const middle = column * COLUMN_WIDTH / 2;
+  return POSITIONS.map(({ id, level, x, y }) => {
+    const loop = Math.round((middle - x - CARD_WIDTH / 2) / LOOP_WIDTH);
+    return (
+      <TreeItem
+        key={id} id={id} level={level} left={(x + loop * LOOP_WIDTH) * unit} top={y * unit} />
+    );
+  });
+});
+
 export type SportsTreeHandle = { showSport: (sportId: string) => void };
 
-export const SportsTree = forwardRef<SportsTreeHandle, { width: number; height: number; firstSport: string }>(
+type Props = { width: number; height: number; firstSport: string };
+
+export const SportsTree = forwardRef<SportsTreeHandle, Props>(
   ({ width, height, firstSport }, ref) => {
     const unit = useUnit();
-    const horizontal = useRef<ComponentRef<typeof ScrollView>>(null);
-    const vertical = useRef<ComponentRef<typeof ScrollView>>(null);
+    const area = useRef<PanAreaHandle>(null);
+    const contentHeight = Math.max(TREE_HEIGHT * unit, height);
 
-    const getOffset = (sportId: string) => {
+    const getPosition = (sportId: string) => {
       const { x, y } = POSITIONS.find(({ id }) => id === sportId) ?? POSITIONS[0];
       const center = x + CARD_WIDTH / 2 + Math.floor(NUMBER_LOOPS / 2) * LOOP_WIDTH;
       return {
         x: center * unit - width / 2,
-        y: Math.max(0, (y + CARD_HEIGHT / 2) * unit - height / 2),
+        y: clamp((y + CARD_HEIGHT / 2) * unit - height / 2, 0, contentHeight - height),
       };
     };
-    const [firstOffset] = useState(() => getOffset(firstSport));
     /** Number of half columns before the middle of the screen. */
-    const [column, setColumn] = useState(
-      () => Math.round((firstOffset.x + width / 2) / unit / (COLUMN_WIDTH / 2)));
-    const showSport = (sportId: string) => {
-      const { x, y } = getOffset(sportId);
-      horizontal.current?.scrollTo({ x, animated: false });
-      vertical.current?.scrollTo({ y, animated: false });
-    };
-    useImperativeHandle(ref, () => ({ showSport }));
+    const getColumn = (x: number) => Math.round((x + width / 2) / unit / (COLUMN_WIDTH / 2));
+    const [firstPosition] = useState(() => getPosition(firstSport));
+    const [column, setColumn] = useState(() => getColumn(firstPosition.x));
+    useImperativeHandle(ref, () => ({
+      showSport: sportId => area.current?.moveTo(getPosition(sportId)) }));
 
-    const middle = column * COLUMN_WIDTH / 2;
     return (
-      <ScrollView
-        ref={vertical} showsVerticalScrollIndicator={false} contentOffset={{ x: 0, y: firstOffset.y }}>
-        <ScrollView
-          ref={horizontal} horizontal showsHorizontalScrollIndicator={false}
-          contentOffset={{ x: firstOffset.x, y: 0 }} scrollEventThrottle={16}
-          onContentSizeChange={() => showSport(firstSport)}
-          onScroll={({ nativeEvent: { contentOffset: { x } } }) =>
-            setColumn(Math.round((x + width / 2) / unit / (COLUMN_WIDTH / 2)))}>
-          <View
-            style={{
-              width: NUMBER_LOOPS * LOOP_WIDTH * unit,
-              height: Math.max(TREE_HEIGHT * unit, height),
-            }}>
-            {POSITIONS.map(({ id, level, x, y }) => {
-              // Each sport is displayed in the loop which is the closest to the screen
-              const loop = Math.round((middle - x - CARD_WIDTH / 2) / LOOP_WIDTH);
-              return (
-                <View
-                  key={id}
-                  style={{
-                    position: 'absolute', left: (x + loop * LOOP_WIDTH) * unit, top: y * unit,
-                  }}>
-                  {level < NUMBER_LEVELS - 1 && <Links />}
-                  <SportCard sportId={id} />
-                </View>
-              );
-            })}
-          </View>
-        </ScrollView>
-      </ScrollView>
+      <PanArea
+        ref={area} width={width} height={height} firstPosition={firstPosition}
+        contentWidth={NUMBER_LOOPS * LOOP_WIDTH * unit} contentHeight={contentHeight}
+        onMove={({ x }) => setColumn(getColumn(x))}>
+        <TreeContent column={column} />
+      </PanArea>
     );
   });

@@ -31,9 +31,6 @@
             "order": 2,
             "pass_athlete_name": "first_athlete",
             "effects": {
-                "unlocked_menus": [
-                    "activities_menu"
-                ],
                 "unlocked_activities": [
                     "sports_1_training_1"
                 ],
@@ -164,6 +161,7 @@
             }
         },
         "olympe_no_medal": {
+            "character": "diana",
             "year": 8,
             "trimester": 4,
             "order": 0,
@@ -252,23 +250,152 @@
                 "objectives": true
             }
         },
-        "simon_planning_board": {
+        "clio_agency": {
             "immediate": true,
             "year": 5,
             "trimester": 2,
             "order": 1,
             "conditions": {
-                "min_number_athletes": 2,
+                "min_number_athletes": 8,
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
                 "unlocked_characters": [
                     "simon"
                 ]
             },
             "effects": {
+                "unlocked_characters": [
+                    "clio"
+                ],
                 "unlocked_modes": [
-                    "planning_templates"
+                    "agency"
                 ],
                 "tutorials": [
-                    "templates"
+                    "agency"
+                ],
+                "guides": [
+                    "agency"
+                ]
+            }
+        },
+        "clio_academy": {
+            "character": "olympe",
+            "immediate": true,
+            "year": 5,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "clio_agency",
+                "min_room_level": [
+                    "training_center",
+                    1
+                ]
+            },
+            "effects": {
+                "guides": [
+                    "center"
+                ]
+            }
+        },
+        "clio_wall": {
+            "year": 10,
+            "trimester": 3,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    1
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ]
+            },
+            "effects": {}
+        },
+        "clio_midas": {
+            "year": 12,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    2
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "midas"
+                ]
+            },
+            "effects": {}
+        },
+        "clio_accounts": {
+            "year": 14,
+            "trimester": 2,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "clio_agency",
+                    2
+                ],
+                "unlocked_characters": [
+                    "narcisse",
+                    "simon"
+                ]
+            },
+            "effects": {
+                "money": 12000
+            }
+        },
+        "clio_secret_room": {
+            "character": "narcisse",
+            "year": 15,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "years_since_dialog": [
+                    "ariane_secret_room_built",
+                    1
+                ],
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "unlocked_characters": [
+                    "narcisse",
+                    "clio"
+                ],
+                "before_ending": true
+            },
+            "effects": {}
+        },
+        "narcisse_distribution": {
+            "year": 5,
+            "trimester": 3,
+            "order": 3,
+            "conditions": {
+                "min_number_sports": 5,
+                "unlocked_menus": [
+                    "recruit"
+                ],
+                "unlocked_characters": [
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "unlocked_menus": [
+                    "distribution"
+                ],
+                "tutorials": [
+                    "distribution"
+                ],
+                "guides": [
+                    "distribution"
                 ]
             }
         },
@@ -317,6 +444,9 @@
                 "tutorials": [
                     "reputation"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "simon_first_rooms": {
@@ -342,6 +472,9 @@
                 "tutorials": [
                     "salary"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "hector_competitions": {
@@ -354,6 +487,7 @@
                     "competition_national_1",
                     "competition_continental_1",
                     "competition_world_1",
+                    "competition_national_2",
                     "competition_continental_2",
                     "competition_world_2",
                     "competition_national_3",
@@ -361,8 +495,12 @@
                     "competition_world_3"
                 ],
                 "tutorials": [
-                    "competitions"
+                    "competitions",
+                    "templates"
                 ]
+            },
+            "conditions": {
+                "min_number_athletes": 1
             }
         },
         "hector_illness": {
@@ -413,6 +551,22 @@
             },
             "effects": {}
         },
+        "olympe_ferry": {
+            "year": 8,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "max_year": 8,
+                "min_trimesters_before_fight": 1,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse",
+                    "ariane",
+                    "diana"
+                ]
+            },
+            "effects": {}
+        },
         "hector_hesperia": {
             "year": 8,
             "trimester": 3,
@@ -460,7 +614,12 @@
             "year": 9,
             "trimester": 1,
             "order": 1,
-            "effects": {}
+            "effects": {},
+            "conditions": {
+                "unlocked_characters": [
+                    "diana"
+                ]
+            }
         },
         "diana_massages": {
             "year": 9,
@@ -468,7 +627,10 @@
             "order": 1,
             "pass_athlete_name": "most_tired_athlete",
             "conditions": {
-                "min_number_athletes": 1
+                "min_number_athletes": 1,
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {
                 "injured_athlete": 2,
@@ -493,7 +655,11 @@
                     "reeducation_1",
                     "reeducation_2"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "massage_room",
+                    1
+                ]
             },
             "effects": {
                 "fatigue": -0.1
@@ -527,6 +693,7 @@
             }
         },
         "hector_inspector": {
+            "character": "inspector",
             "year": 14,
             "trimester": 4,
             "order": 2,
@@ -544,6 +711,7 @@
             }
         },
         "diana_birthday": {
+            "character": "hector",
             "year": 13,
             "trimester": 2,
             "order": 2,
@@ -554,6 +722,10 @@
                     "ariane",
                     "simon",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "effects": {
@@ -591,6 +763,7 @@
             "effects": {}
         },
         "narcisse_offer": {
+            "character": "ariane",
             "year": 17,
             "trimester": 2,
             "order": 2,
@@ -615,6 +788,7 @@
             }
         },
         "ariane_secret_room_built": {
+            "character": "narcisse",
             "immediate": true,
             "year": 14,
             "trimester": 1,
@@ -632,6 +806,37 @@
             },
             "effects": {}
         },
+        "ariane_secret_room_after_ending": {
+            "character": "narcisse",
+            "immediate": true,
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "ending": "ariane",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "not_seen_dialog": "ariane_secret_room_built"
+            },
+            "effects": {}
+        },
+        "narcisse_honest_secret_room": {
+            "immediate": true,
+            "year": 14,
+            "trimester": 1,
+            "order": 1,
+            "conditions": {
+                "ending": "ariane",
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ],
+                "seen_dialog": "ariane_secret_room_built"
+            },
+            "effects": {}
+        },
         "narcisse_first_bribe": {
             "year": 14,
             "trimester": 1,
@@ -642,7 +847,11 @@
                 "performed_activities": [
                     "secret_bribe"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "secret_affairs_room",
+                    1
+                ]
             },
             "effects": {}
         },
@@ -656,6 +865,7 @@
             "effects": {}
         },
         "theresa_blackout": {
+            "character": "hector",
             "year": 20,
             "trimester": 3,
             "order": 1,
@@ -669,7 +879,11 @@
                     "simon",
                     "theresa"
                 ],
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
             },
             "effects": {
                 "fatigue": -0.2
@@ -786,6 +1000,7 @@
             "trimester": 1,
             "order": 2,
             "conditions": {
+                "not_ending": "ariane",
                 "max_room_level": [
                     "secret_affairs_room",
                     0
@@ -798,6 +1013,7 @@
             "effects": {}
         },
         "narcisse_sports_2": {
+            "character": "olympe",
             "year": 5,
             "trimester": 2,
             "order": 2,
@@ -814,7 +1030,25 @@
                 ]
             }
         },
-        "olympe_medal_2_gold": {
+        "olympe_official_sports": {
+            "year": 5,
+            "trimester": 1,
+            "order": 4,
+            "conditions": {
+                "official_sport_available": true,
+                "min_trimesters_before_fight": 1,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse"
+                ]
+            },
+            "effects": {
+                "tutorials": [
+                    "official_sports"
+                ]
+            }
+        },
+        "olympe_medal_2": {
             "year": 8,
             "trimester": 4,
             "order": 1,
@@ -828,18 +1062,15 @@
                     ]
                 ]
             },
-            "effects": {
-                "tutorials": [
-                    "official_sports"
-                ]
-            }
+            "effects": {}
         },
         "phil_pottery": {
+            "character": "olympe",
             "year": 8,
             "trimester": 4,
             "order": 2,
             "conditions": {
-                "seen_dialog": "olympe_medal_2_gold",
+                "seen_dialog": "olympe_medal_2",
                 "unlocked_characters": [
                     "diana"
                 ]
@@ -858,11 +1089,15 @@
                         "bronze"
                     ]
                 ],
-                "not_seen_dialog": "olympe_medal_3_gold"
+                "not_seen_dialog": "olympe_medal_3_gold",
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {}
         },
         "olympe_medal_3_gold": {
+            "character": "atlas",
             "year": 8,
             "trimester": 4,
             "order": 1,
@@ -872,6 +1107,25 @@
                     [
                         "gold"
                     ]
+                ],
+                "unlocked_characters": [
+                    "diana"
+                ]
+            },
+            "effects": {},
+            "continued_by": "midas_defeat"
+        },
+        "simon_bigger_pavilion": {
+            "year": 8,
+            "trimester": 4,
+            "order": 3,
+            "conditions": {
+                "seen_dialog": "olympe_medals_pavilion",
+                "min_medals": 100,
+                "unlocked_characters": [
+                    "simon",
+                    "narcisse",
+                    "ariane"
                 ]
             },
             "effects": {}
@@ -882,7 +1136,10 @@
             "order": 1,
             "conditions": {
                 "gold_all_sports": true,
-                "before_ending": false
+                "before_ending": false,
+                "unlocked_characters": [
+                    "diana"
+                ]
             },
             "effects": {}
         },
@@ -897,6 +1154,14 @@
                     [
                         "gold"
                     ]
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
+                ],
+                "unlocked_characters": [
+                    "diana",
+                    "theresa"
                 ]
             },
             "effects": {}
@@ -911,9 +1176,11 @@
                 ],
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_cook": {
+            "character": "theresa",
             "year": 12,
             "trimester": 4,
             "order": 2,
@@ -922,12 +1189,18 @@
                     "theresa"
                 ],
                 "seen_dialog": "icarus_lawyer",
-                "before_ending": true
+                "before_ending": true,
+                "min_room_level": [
+                    "canteen",
+                    1
+                ]
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_journalist": {
-            "year": 15,
+            "character": "ariane",
+            "year": 14,
             "trimester": 3,
             "order": 2,
             "conditions": {
@@ -935,19 +1208,45 @@
                     "ariane"
                 ],
                 "seen_dialog": "icarus_lawyer",
+                "before_ending": true,
+                "min_room_level": [
+                    "conference_room",
+                    1
+                ]
+            },
+            "effects": {},
+            "group": "icarus"
+        },
+        "icarus_agency": {
+            "character": "clio",
+            "year": 17,
+            "trimester": 1,
+            "order": 2,
+            "conditions": {
+                "seen_dialog": "icarus_lawyer",
+                "unlocked_characters": [
+                    "clio"
+                ],
+                "min_room_level": [
+                    "job_room",
+                    1
+                ],
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_carpenter": {
-            "year": 18,
-            "trimester": 2,
+            "character": "simon",
+            "year": 19,
+            "trimester": 1,
             "order": 2,
             "conditions": {
                 "seen_dialog": "icarus_lawyer",
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         },
         "icarus_coach": {
             "year": 21,
@@ -957,7 +1256,8 @@
                 "seen_dialog": "icarus_carpenter",
                 "before_ending": true
             },
-            "effects": {}
+            "effects": {},
+            "group": "icarus"
         }
     },
     "repeatable_events": {
@@ -1019,6 +1319,10 @@
                 "unlocked_characters": [
                     "diana",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.03,
@@ -1031,6 +1335,10 @@
                 "unlocked_characters": [
                     "diana",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.03,
@@ -1044,11 +1352,18 @@
                 ],
                 "unlocked_modes": [
                     "illness"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.02,
             "effects": {
-                "epidemic": 1
+                "partial_epidemic": [
+                    1,
+                    0.5
+                ]
             }
         },
         "diana_epidemic": {
@@ -1067,10 +1382,14 @@
             },
             "probability": 0.015,
             "effects": {
-                "partial_epidemic": 2
+                "partial_epidemic": [
+                    2,
+                    0.4
+                ]
             }
         },
         "theresa_banquet": {
+            "character": "diana",
             "conditions": {
                 "min_trimesters_before_fight": 1,
                 "unlocked_characters": [
@@ -1092,10 +1411,15 @@
             }
         },
         "theresa_restaurant": {
+            "character": "narcisse",
             "conditions": {
                 "unlocked_characters": [
                     "narcisse",
                     "theresa"
+                ],
+                "min_room_level": [
+                    "canteen",
+                    1
                 ]
             },
             "probability": 0.05,

@@ -5,7 +5,7 @@ import {
   FACTOR_XP_FIRST_STAT_STAT, FACTOR_XP_SECOND_STAT_STAT, FACTOR_XP_SPORT_COMPETITION,
   FACTOR_XP_SPORT_SPORT, FACTOR_XP_STAT_JOB_1, FACTOR_XP_STAT_JOB_2, FACTOR_XP_STAT_SPORT,
   FACTOR_XP_STAT_STAT, LEVELS_RIVALS_FIGHT, MAX_GAIN_REPUTATION_INTERVIEW,
-  MAX_LEVEL_RIVALS_COMPETITION, MAX_REPUTATION, MAX_RIVALS_MALUS, MAX_XP,
+  LAST_RANK_JOBS, MAX_LEVEL_RIVALS_COMPETITION, MAX_REPUTATION, MAX_RIVALS_MALUS, MAX_XP,
   MIN_GAIN_REPUTATION_INTERVIEW, MIN_RANK_NEW_SPORT, NUMBER_RIVALS, POINTS_NEW_SPORT_PER_RANK,
   PROBABILITY_SCANDAL, RANKS, RATIOS_TRANSFER, RATIO_COMPETITION_FIGHT, RATIO_FAVOURITE,
   RATIO_REPUTATION_LOST_SCANDAL, RATIO_REPUTATION_POSITION, REPUTATION_COMPETITION,
@@ -51,6 +51,12 @@ export class Activity {
   get healedHealthType(): HealthType | null {
     const effect = this.effects.find(([name]) => name === 'illness' || name === 'injury');
     return effect === undefined ? null : (effect[0] as HealthType);
+  }
+
+  /** Number of trimesters of absence avoided by the activity, infinite if it heals completely. */
+  get trimestersHealed(): number {
+    const values = this.effects.map(([, value]) => value);
+    return values.includes('heal_all') ? Infinity : Number(values.includes('heal_one_trimester'));
   }
 
   /** Check that the health and the skills of the athlete allow the activity. */
@@ -136,6 +142,10 @@ export class Activity {
   }
 }
 
+/** Time of absence left at the end of the trimester, some trimesters being healed. */
+export const getTimeAbsentLeft = (athlete: Athlete, trimestersHealed: number): number =>
+  Math.max(0, athlete.health.time_absent - trimestersHealed - 1);
+
 /** Compute the state of an athlete after the first activities of the planning. */
 export function computeState(athlete: Athlete, numberActivities: number): AthleteState {
   const getPoints = (skills: Record<string, Skill>) =>
@@ -211,9 +221,10 @@ export class JobActivity extends Activity {
   }
 
   canBePerformed(athlete: Athlete): boolean {
-    if (!super.canBePerformed(athlete)) {
-      return false;
-    }
+    return super.canBePerformed(athlete) && this.hasRequiredSkill(athlete);
+  }
+
+  hasRequiredSkill(athlete: Athlete): boolean {
     return this.stat === null || this.condition === null ||
       athlete.stats[this.stat].points >= this.condition;
   }
@@ -239,6 +250,7 @@ export class JobActivity extends Activity {
         factor: this.level === 1 ? FACTOR_XP_STAT_JOB_1 : FACTOR_XP_STAT_JOB_2,
         fatigue: state.fatigue,
         learningRate: athlete.stats[this.stat].learning_rate * athlete.experienceFactor,
+        lastRank: LAST_RANK_JOBS,
       }),
     };
   }
@@ -246,20 +258,13 @@ export class JobActivity extends Activity {
 
 /** Speech in favour of the sport which is being negotiated. */
 export class TribuneActivity extends Activity {
-  readonly sportCategory: number;
-
   constructor(id: string, data: ActivityData) {
     super(id, data, 'press');
-    this.sportCategory = Number(id.replace('tribune_', ''));
   }
 
   getResearchProgress(game: Game): number {
     const sportId = game.getResearchedSport();
-    // The tribunes are only useful for the sports of the corresponding category
-    if (sportId === null || SPORTS[sportId].category !== this.sportCategory) {
-      return 0;
-    }
-    return 1 / TIME_LOBBYING[this.sportCategory];
+    return sportId === null ? 0 : 1 / TIME_LOBBYING[SPORTS[sportId].category];
   }
 
   apply(athlete: Athlete, game: Game): void {
@@ -269,22 +274,27 @@ export class TribuneActivity extends Activity {
   }
 }
 
-/** Shady activity organised by Narcisse. */
+/** Activity organised by Narcisse, shady until Phil finds honest ones. */
 export class SecretActivity extends Activity {
   readonly researchProgress: number;
   readonly rivalsMalus: number;
+  readonly isHonest: boolean;
 
   constructor(id: string, data: ActivityData) {
     super(id, data, 'secrets');
     this.researchProgress = data.research_progress ?? 0;
     this.rivalsMalus = data.rivals_malus ?? 0;
+    this.isHonest = data.is_honest ?? false;
   }
 
   apply(athlete: Athlete, game: Game): void {
     super.apply(athlete, game);
-    game.hasCheated = true;
     game.progressInResearch(this.researchProgress);
     game.rivalsMalus = Math.min(game.rivalsMalus + this.rivalsMalus, MAX_RIVALS_MALUS);
+    if (this.isHonest) {
+      return;
+    }
+    game.hasCheated = true;
 
     // The press may discover what happened
     if (random() < PROBABILITY_SCANDAL) {
@@ -360,7 +370,8 @@ export class CompetitionActivity extends Activity {
     game.money += money;
     if (position in RATIO_REPUTATION_POSITION) {
       athlete.addReputation(
-        REPUTATION_COMPETITION[this.sportCategory] * RATIO_REPUTATION_POSITION[position]);
+        REPUTATION_COMPETITION[this.type][this.sportCategory] *
+          RATIO_REPUTATION_POSITION[position]);
       game.increaseCounter('podiums');
     } else {
       athlete.addReputation(-REPUTATION_LOST_DEFEAT);
@@ -521,7 +532,7 @@ function createActivities(id: string, data: ActivityData): Activity[] {
   if (id === 'sponsor') {
     return [new SponsorActivity(id, data)];
   }
-  if (id.startsWith('tribune')) {
+  if (id === 'tribune') {
     return [new TribuneActivity(id, data)];
   }
   if (id.startsWith('secret_')) {
@@ -558,14 +569,3 @@ export const ACTIVITIES: Record<string, Activity> = Object.fromEntries(
   Object.entries(ACTIVITIES_DATA)
     .flatMap(([id, data]) => createActivities(id, data))
     .map(activity => [activity.id, activity]));
-
-/** Get the category of an activity, whose id can be generic. */
-export function getActivityCategory(activityId: string): ActivityCategory {
-  if (activityId in ACTIVITIES) {
-    return ACTIVITIES[activityId].category;
-  }
-  if (activityId.includes('sports_')) {
-    return 'sports';
-  }
-  return activityId.includes('competition_') ? 'competition' : 'others';
-}

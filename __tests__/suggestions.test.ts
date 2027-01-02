@@ -1,4 +1,5 @@
 /** Activities selected first in the popup. */
+import { ACTIVITIES } from '../src/engine/activities';
 import { SPORTS, SPORTS_IDS } from '../src/engine/data';
 import { Game } from '../src/engine/game';
 import { addFirstAthlete, generateAthlete } from '../src/engine/generation';
@@ -69,22 +70,11 @@ test('the weakest skill of the main sport is trained first', () => {
 
 test('the press is used for the reputation, then for the money', () => {
   const { game, athlete } = createAthlete();
-  const ids = ['interview', 'sponsor', 'tribune_1'];
+  const ids = ['interview', 'sponsor', 'tribune'];
   athlete.reputation = 0;
   expect(suggestActivity(game, athlete, ids, 0)).toBe('interview');
   athlete.reputation = 1e9;
   expect(suggestActivity(game, athlete, ids, 0)).toBe('sponsor');
-});
-
-test('the most profitable competition is chosen', () => {
-  const { game, athlete } = createAthlete();
-  const ids = ['national', 'continental', 'world'].map(type => `competition_${type}_${SPORT}_1`);
-  athlete.sports[SPORT].points = 0;
-  Object.values(athlete.stats).forEach(skill => { skill.points = 0; });
-  expect(suggestActivity(game, athlete, ids, 0)).toBe(ids[0]);
-  athlete.sports[SPORT].points = 90;
-  Object.values(athlete.stats).forEach(skill => { skill.points = 90; });
-  expect(suggestActivity(game, athlete, ids, 0)).toBe(ids[2]);
 });
 
 test('a new recruit follows suitable trainings', () => {
@@ -94,4 +84,17 @@ test('a new recruit follows suitable trainings', () => {
   [athlete.sports[SPORT].points] = getRankLimits('E', 'E');
   game.recruitAthlete(athlete);
   expect(athlete.currentPlanning).toEqual(Array(3).fill(`sports_1_${SPORT}_training_2`));
+});
+
+test('the sponsors pay more than the best jobs to the famous athletes only', () => {
+  const { athlete } = createAthlete();
+  athlete.trait = '';
+  const getSponsorGain = (reputation: number) => {
+    athlete.reputation = reputation;
+    return ACTIVITIES.sponsor.getGain(athlete, 0);
+  };
+  const jobGain = 3 * ACTIVITIES.best_job.getGain(athlete, 0);
+  expect(getSponsorGain(440)).toBe(39600);
+  expect(getSponsorGain(200)).toBeLessThan(jobGain);
+  expect(getSponsorGain(300)).toBeGreaterThan(jobGain);
 });

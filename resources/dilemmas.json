@@ -28,7 +28,7 @@
     },
     "narcisse_photo": {
         "character": "narcisse", "athlete": "best",
-        "conditions": {"seen_dialog": "ariane_reputation", "unlocked_characters": ["narcisse", "ariane"], "min_number_athletes": 2},
+        "conditions": {"not_ending": "ariane", "seen_dialog": "ariane_reputation", "unlocked_characters": ["narcisse", "ariane"], "min_number_athletes": 2},
         "choices": [
             {"probability": 0.6, "effects": {"money": 20000}, "failure": {"money": 20000, "athlete_reputation": -60}},
             {"effects": {"athlete_reputation": 25, "athlete_fatigue": 0.1}},
@@ -90,7 +90,7 @@
     },
     "narcisse_spy": {
         "character": "narcisse",
-        "conditions": {"seen_dialog": "narcisse_lobbying", "unlocked_characters": ["narcisse", "ariane"], "max_trimesters_before_fight": 6},
+        "conditions": {"not_ending": "ariane", "seen_dialog": "narcisse_lobbying", "unlocked_characters": ["narcisse", "ariane"], "max_trimesters_before_fight": 6},
         "choices": [
             {"effects": {"money": -15000, "rivals_malus": 0.03, "cheating": true}},
             {"probability": 0.5, "effects": {"money": 10000, "rivals_malus": 0.02, "cheating": true}, "failure": {"reputation": -50, "cheating": true}},
@@ -99,7 +99,7 @@
     },
     "atlas_invitation": {
         "character": "atlas",
-        "conditions": {"unlocked_characters": ["narcisse"], "min_medals": 2, "researching_sport": true},
+        "conditions": {"unlocked_characters": ["narcisse"], "min_medals": 2, "researching_sport": true, "min_room_level": ["conference_room", 1]},
         "choices": [
             {"effects": {"money": -10000, "research": 0.15}},
             {"probability": 0.4, "effects": {"research": 0.25}, "failure": {"reputation": -20}},
@@ -116,7 +116,7 @@
         ]
     },
     "theresa_vegetables": {
-        "character": "theresa",
+        "character": "diana",
         "conditions": {"min_year": 7, "min_room_level": ["canteen", 1], "unlocked_characters": ["theresa", "diana"], "min_number_athletes": 2},
         "choices": [
             {"effects": {"fatigue": -0.12}},
@@ -144,7 +144,7 @@
     },
     "ariane_rumor": {
         "character": "ariane", "athlete": "random", "athlete_gender": "male",
-        "conditions": {"min_year": 8, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "narcisse"], "min_number_athletes": 3},
+        "conditions": {"min_year": 8, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "narcisse"], "min_number_athletes": 3, "min_room_level": ["conference_room", 1]},
         "choices": [
             {"effects": {"athlete_reputation": 20, "reputation": 5}},
             {"probability": 0.5, "effects": {"athlete_reputation": 90}, "failure": {"athlete_reputation": -40, "athlete_fatigue": 0.1}},
@@ -180,7 +180,7 @@
     },
     "ariane_school": {
         "character": "ariane", "athlete": "random",
-        "conditions": {"min_year": 9, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "diana"], "min_number_athletes": 2},
+        "conditions": {"min_year": 9, "seen_dialog": "ariane_reputation", "unlocked_characters": ["ariane", "diana"], "min_number_athletes": 2, "min_room_level": ["conference_room", 1]},
         "choices": [
             {"effects": {"athlete_reputation": 45, "athlete_fatigue": 0.1}},
             {"probability": 0.6, "effects": {"reputation": 30, "experience_bonus": 0.05}, "failure": {"reputation": 20, "fatigue": 0.1}},
@@ -194,6 +194,24 @@
             {"probability": 0.6, "effects": {"money": 28000}, "failure": {"money": 4000, "reputation": -20}},
             {"effects": {"reputation": 35}},
             {"effects": {"money": 9000}}
+        ]
+    },
+    "clio_artwork": {
+        "character": "clio",
+        "conditions": {"min_year": 11, "seen_dialog": "clio_agency", "unlocked_characters": ["clio", "narcisse"], "min_number_athletes": 2},
+        "choices": [
+            {"effects": {"money": -8000, "reputation": 25}},
+            {"probability": 0.5, "effects": {"money": 18000}, "failure": {"money": -14000, "reputation": -15}},
+            {"probability": 0.5, "effects": {"money": 5000, "reputation": 25}, "failure": {"reputation": -10}}
+        ]
+    },
+    "clio_holidays": {
+        "character": "clio",
+        "conditions": {"min_year": 12, "seen_dialog": "clio_agency", "unlocked_characters": ["clio", "narcisse", "simon"], "min_number_athletes": 3, "min_room_level": ["job_room", 1]},
+        "choices": [
+            {"effects": {"fatigue": -0.2, "money": -5000}},
+            {"probability": 0.55, "effects": {"money": 16000}, "failure": {"money": -4000, "reputation": -15}},
+            {"effects": {"experience_bonus": 0.1, "money": -3000}}
         ]
     }
 }

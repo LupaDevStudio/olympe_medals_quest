@@ -6,7 +6,7 @@
  */
 
 export type Difficulty = 'easy' | 'medium' | 'difficult';
-export type Heritage = '' | 'money' | 'experience' | 'network';
+export type Heritage = '' | 'subsidies' | 'experience' | 'network';
 export type Ending = '' | 'olympe' | 'ariane';
 export type Gender = 'male' | 'female';
 export type MedalType = 'gold' | 'silver' | 'bronze';
@@ -98,3 +98,10 @@ export type FightEvent = {
 };
 
 export type NotificationData = { athlete_id: string; name_athlete: string };
+
+/** Buildings which can choose the plannings of some athletes. */
+export type AutomationId = 'agency' | 'center';
+/** Trainings chosen by the training center: the cheapest useful ones, or the best ones. */
+export type CenterMode = 'economy' | 'performance';
+/** Money won and spent in a building during a trimester. */
+export type AutomationBalance = { income: number; expenses: number; salaries: number };

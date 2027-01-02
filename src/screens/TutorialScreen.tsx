@@ -23,7 +23,7 @@ type Category = keyof typeof TEXT.data.settings.tutorial_categories;
 const CATEGORIES: { id: Category; icon: string; tutorials: string[] }[] = [
   {
     id: 'planning', icon: 'calendar',
-    tutorials: ['planning', 'templates', 'fatigue', 'illness', 'injury'],
+    tutorials: ['planning', 'templates', 'fatigue', 'illness', 'injury', 'agency', 'center'],
   },
   {
     id: 'athletes', icon: 'team',
@@ -31,7 +31,8 @@ const CATEGORIES: { id: Category; icon: string; tutorials: string[] }[] = [
   },
   {
     id: 'sports', icon: 'sports_menu',
-    tutorials: ['learn_sport', 'research', 'transfer', 'transfer_steps', 'official_sports'],
+    tutorials: ['learn_sport', 'research', 'transfer', 'transfer_steps', 'official_sports',
+      'distribution'],
   },
   { id: 'fight', icon: 'medals', tutorials: ['event', 'competitions', 'scouting', 'endless'] },
   {

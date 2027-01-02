@@ -1,4 +1,4 @@
-# Olympe's Medals Quest
+# Olympe's Medal Quest
 
 Mobile management game for Android and iPhone, made with React Native by LupaDevStudio.
 
@@ -10,7 +10,7 @@ You are Phil, a coach recruited by Olympe, the president of the island of Elysia
 - Recruit athletes, lobby for new sports and expand your sports complex.
 - Follow the story until one of the two endings, then continue as long as you want.
 
-The game is available in French and in English, with three levels of difficulty. It works without Internet.
+The game is available in French, English, German, Spanish, Italian and Brazilian Portuguese, with three levels of difficulty. It works without Internet.
 
 The first version, made with Python and Kivy, is still in the branch `feature/version-1.0.9`.
 
@@ -134,8 +134,9 @@ UPDATE_REFERENCE=1 npm test -- reference
 
 | File of `resources` | Content |
 | --- | --- |
-| `languages/french.json`, `english.json` | Texts of the interface |
+| `languages/<language>.json` | Texts of the interface: `(s)` or `(goal\|goals)` gives the plural of a word |
 | `languages/dialogs_*.json` | Texts of the dialogs |
+| `languages/characters_*.json` | Names and titles of the characters |
 | `events.json` | Conditions and effects of the dialogs |
 | `activities.json`, `rooms.json`, `sports_complex.json`, `sports.json` | Balancing |
 | `dilemmas.json`, `sponsors.json`, `traits.json` | Decisions (their dialogs are named `dilemma_...`), sponsors and traits of the athletes |

@@ -1,0 +1,87 @@
+{
+    "olympe": {
+        "name": "Olympe",
+        "title": "Presidenta de Elysia",
+        "voice": "olympe"
+    },
+    "hector": {
+        "name": "Héctor",
+        "title": "Ministro de Deportes de Elysia",
+        "voice": "hector"
+    },
+    "phil": {
+        "name": "Phil",
+        "title": "Alfarero",
+        "voice": "phil"
+    },
+    "phil_coach": {
+        "name": "Phil",
+        "title": "Entrenador deportivo de Elysia",
+        "voice": "phil"
+    },
+    "atlas": {
+        "name": "Atlas",
+        "title": "Presidente del FIGHT",
+        "voice": "atlas"
+    },
+    "journalist": {
+        "name": "Ariadna",
+        "title": "Periodista oficial de La Voz de los Campeones",
+        "voice": "ariane"
+    },
+    "ariane": {
+        "name": "Ariadna",
+        "title": "Periodista de Elysia News",
+        "voice": "ariane"
+    },
+    "theresa": {
+        "name": "Teresa",
+        "title": "Cocinera - Los ricos platos de Gatho",
+        "voice": "theresa"
+    },
+    "diana": {
+        "name": "Diana",
+        "title": "Hermana pequeña de Phil, médica",
+        "voice": "diana"
+    },
+    "simon": {
+        "name": "Simón",
+        "title": "Albañil oficial de Elysia",
+        "voice": "simon"
+    },
+    "narcisse": {
+        "name": "Narciso",
+        "title": "Abogado y lobista de Elysia",
+        "voice": "narcisse"
+    },
+    "daphne": {
+        "name": "Dafne",
+        "title": "Consejera de Hesperia",
+        "voice": "daphne"
+    },
+    "midas": {
+        "name": "Midas",
+        "title": "Entrenador deportivo de Hesperia",
+        "voice": "midas"
+    },
+    "clerk": {
+        "name": "Argos",
+        "title": "Agente de la ventanilla 12",
+        "voice": "clerk"
+    },
+    "inspector": {
+        "name": "Dimas",
+        "title": "Inspector de la Federación Mundial de Mancuernas",
+        "voice": "midas"
+    },
+    "icarus": {
+        "name": "Ícaro",
+        "title": "En prácticas",
+        "voice": "icarus"
+    },
+    "clio": {
+        "name": "Clío",
+        "title": "Directora de la Agencia Alkurro",
+        "voice": "clio"
+    }
+}

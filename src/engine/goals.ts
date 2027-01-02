@@ -320,12 +320,17 @@ export function generateSponsorOffers(game: Game): void {
   const currentSponsors = game.contracts.map(contract => contract.sponsor);
   const sponsors = shuffle(Object.keys(SPONSORS).filter(id => !currentSponsors.includes(id)));
   game.sponsorOffers = [];
+  // Two contracts with the same goal would be accomplished together
+  const usedTypes = new Set(game.contracts.map(contract => contract.type));
   for (const sponsorId of sponsors) {
-    const types = SPONSORS[sponsorId].goals.filter(type => isGoalAvailable(game, type));
+    const types = SPONSORS[sponsorId].goals.filter(
+      type => !usedTypes.has(type) && isGoalAvailable(game, type));
     if (types.length === 0) {
       continue;
     }
-    game.sponsorOffers.push(generateOffer(game, sponsorId, choose(types)));
+    const type = choose(types);
+    usedTypes.add(type);
+    game.sponsorOffers.push(generateOffer(game, sponsorId, type));
     if (game.sponsorOffers.length === NUMBER_SPONSOR_OFFERS) {
       break;
     }

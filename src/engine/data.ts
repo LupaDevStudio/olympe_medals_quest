@@ -24,6 +24,7 @@ export type ActivityData = {
   level_job?: number;
   research_progress?: number;
   rivals_malus?: number;
+  is_honest?: boolean;
 };
 export const ACTIVITIES_DATA = activities as unknown as Record<string, ActivityData>;
 
@@ -73,9 +74,18 @@ export const NAMES: Record<string, string[]> = {
 type RoomLevel = {
   price: number;
   unlocked_activities?: string[];
+  /** Activities replacing the previous ones, in the same order, after the ending of Ariane. */
+  honest_activities?: string[];
   effects?: [string, number][];
+  /** Number of athletes of the training center. */
+  places?: number;
 };
 export const ROOMS = rooms as unknown as Record<string, Record<string, RoomLevel>>;
+/** Honest version of each shady activity. */
+export const HONEST_ACTIVITIES: Record<string, string> = Object.fromEntries(
+  Object.values(ROOMS).flatMap(levels => Object.values(levels)).flatMap(
+    ({ unlocked_activities: activitiesIds = [], honest_activities: honestIds = [] }) =>
+      honestIds.map((id, index) => [activitiesIds[index], id])));
 
 type ComplexLevel = {
   price: number;
@@ -88,13 +98,19 @@ export const MAX_COMPLEX_LEVEL = Object.keys(SPORTS_COMPLEX_LEVELS).length;
 /* Story */
 
 export type GameEvent = {
+  /** Character waiting for the user, the one at the beginning of the id by default. */
+  character?: string;
   year?: number;
   trimester?: number;
   order?: number;
   immediate?: boolean;
+  /** Dialog played just after this one, without any interruption, if its conditions are met. */
+  continued_by?: string;
   /** Whether the report of the trimester waits for this dialog. */
   before_report?: boolean;
   only_once?: boolean;
+  /** The events with the same group never follow each other closely. */
+  group?: string;
   probability?: number;
   probability_per_level?: [string, number];
   pass_athlete_name?: string;

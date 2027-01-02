@@ -17,6 +17,9 @@ import { Money } from './Money';
 /** Height of the relief, compared to the one of the button. */
 const RELIEF = 0.09;
 const LIGHT = 'rgba(255, 255, 255, 0.07)';
+/** Line with the price, and space above it. */
+const PRICE_HEIGHT = 18;
+const PRICE_MARGIN = 5;
 /** Part of the width used by the text. */
 const TEXT_RATIO = 0.92;
 
@@ -78,12 +81,13 @@ function ReliefButton({
           <View
             style={[layer(pressed && !isDisabled ? offset : -offset), {
               backgroundColor: face, alignItems: 'center', justifyContent: 'center',
-              overflow: 'hidden',
             }]}>
             {!isDisabled && (
               <View
                 style={{
                   position: 'absolute', left: 0, right: 0, top: 0, height: height / 2,
+                  // Hiding what goes beyond the button would be slower to draw
+                  borderTopLeftRadius: borderRadius, borderTopRightRadius: borderRadius,
                   backgroundColor: LIGHT,
                 }}
               />
@@ -123,7 +127,10 @@ export function Button({ size = FONT_SIZES.button, icon, price, ...props }: Butt
             </FittedLabel>
           </View>
           {price !== undefined && (
-            <Money amount={price} height={40 * unit} style={{ marginTop: -2 * unit }} hasBackground={false} />
+            <Money
+              amount={price} height={PRICE_HEIGHT * unit} style={{ marginTop: PRICE_MARGIN * unit }}
+              hasBackground={false}
+            />
           )}
         </>
       )}

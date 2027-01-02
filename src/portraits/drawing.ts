@@ -1,6 +1,6 @@
 /** Shapes of the portrait of an athlete, from the back to the front. */
 import type { Gender, Mood } from '../engine/types';
-import { chooseFeatures } from './features';
+import { Appearance, chooseFeatures } from './features';
 import layersData from './layers.json';
 
 export type Shape = {
@@ -59,8 +59,10 @@ const movePath = (path: string, offset: number) => path.replace(
 const isGrayLevel = (color?: string): color is string =>
   color !== undefined && /^#(..)\1\1$/.test(color);
 
-export function drawPortrait(id: string, gender: Gender, age: number, mood: Mood): Shape[] {
-  const features = chooseFeatures(id, gender, age);
+export function drawPortrait(
+  id: string, gender: Gender, age: number, mood: Mood, appearance: Appearance | null = null,
+): Shape[] {
+  const features = chooseFeatures(id, gender, age, appearance);
   const { skinColor, hairColor, eyesOffset } = features;
   const result: Shape[] = [];
   const add = (name: string, color = '', offset = 0, clip?: string) => {
@@ -91,6 +93,8 @@ export function drawPortrait(id: string, gender: Gender, age: number, mood: Mood
   add(`body/${features.clothes}_secondary`, features.detailsColor);
 
   /* Head */
+  // Hair behind the ears, but before the shoulders
+  add(`hair/${features.haircut}_middle`, hairColor);
   add(`head/${features.head}`, skinColor);
   const frontHair = LAYERS[`hair/${features.haircut}_front`];
   if (frontHair !== undefined) {
@@ -148,7 +152,6 @@ export function drawPortrait(id: string, gender: Gender, age: number, mood: Mood
     add(`extra/${features.glasses}`, '', eyesOffset);
   }
   add(`hair/${features.haircut}_front`, hairColor);
-  add(`hair/${features.haircut}_over`, hairColor);
   if (features.earrings !== null) {
     add(`extra/${features.earrings}`);
   }

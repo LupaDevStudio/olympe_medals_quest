@@ -19,7 +19,7 @@ export const ACHIEVEMENTS_ICONS: Record<AchievementCategory, Record<string, stri
     enemy_beaten: 'achievements/enemy_beaten',
     fourth_place: 'achievements/fourth_place',
     medals_10: 'achievements',
-    medals_50: 'achievements/medals_50',
+    medals_100: 'achievements/medals_100',
   },
   competitions: {
     world_tour: 'achievements/world_tour',
@@ -53,6 +53,7 @@ export const ACHIEVEMENTS_ICONS: Record<AchievementCategory, Record<string, stri
     honour_bet: 'achievements/honour_bet',
     fake_athletes: 'achievements/fake_athletes',
     speech: 'achievements/speech',
+    seagulls: 'achievements/seagulls',
     icarus: 'categories/job',
     secrets: 'categories/secrets',
     olympe_ending: 'achievements/olympe_ending',

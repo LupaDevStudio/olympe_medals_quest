@@ -1,14 +1,19 @@
 /** Next thing to show to the user: what to do now, or explanation of something new. */
-import { ROUTER, ScreenId } from '../app/router';
+import { ROUTER, ScreenId, ScreensParams } from '../app/router';
 import { OVERLAYS } from '../app/overlays';
 import { SESSION } from '../app/session';
 import { SPORTS, SPORTS_IDS } from '../engine/data';
+import { getAutomaticAthletes } from '../engine/automation';
 import type { Game } from '../engine/game';
+import type { AutomationId } from '../engine/types';
 import {
-  EXPLANATIONS, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
-  getPendingExplanations, isPlanningReady, MENU_GUIDES, PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
+  canBeEntrusted, EXPLANATIONS, finishAutomationGuide, finishExplanation, getCurrentGuide, getGuidedActivity, getGuidedAthlete,
+  getPendingExplanations, getSportToPin, GUIDE_PIN, isAutomationGuide, isPlanningReady, MENU_GUIDES,
+  PLACE_ACTIVITY_POPUP, PLANNING_GUIDES,
   STATE_GUIDES,
 } from '../engine/guides';
+import { TEXT } from '../i18n/text';
+import { getAthletesForFight } from '../engine/sorting';
 import { USER_DATA } from '../engine/userData';
 import { ACTIVITY_POPUP_STATE } from './popupState';
 import { showSportInTree } from './sportsTree';
@@ -16,12 +21,13 @@ import { GuideTargetId, hasTarget, scrollToTarget } from './targets';
 
 const DEFAULT_CHARACTER = 'hector';
 const GUIDE_CHARACTERS: Record<string, string> = {
-  talk: 'olympe', sport: 'narcisse', templates: 'simon', sports_complex: 'ariane',
-  objectives: 'olympe', sponsors: 'narcisse',
+  talk: 'olympe', sport: 'narcisse', sports_complex: 'ariane',
+  objectives: 'olympe', sponsors: 'narcisse', agency: 'clio', center: 'clio',
+  distribution: 'narcisse',
 };
 const SCREENS_WITH_GUIDES: ScreenId[] = [
-  'game', 'planification', 'schedule', 'team', 'recruit', 'sports_menu', 'sports_complex',
-  'competition_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
+  'game', 'planification', 'schedule', 'team', 'recruit', 'distribution', 'sports_menu', 'sports_complex',
+  'competition_inscriptions', 'season_inscriptions', 'competition_event', 'objectives', 'sponsors', 'athlete'];
 
 export type GuideStep = {
   /** Elements that the user can touch, or which are being explained. */
@@ -68,7 +74,7 @@ class GuideManager {
       step = this.getExplanation(
         game, isActivityPopup ? PLACE_ACTIVITY_POPUP : screenId, visitKey);
     }
-    step ??= this.getGuideStep(game, screenId, isActivityPopup);
+    step ??= this.getGuideStep(game, screenId, isActivityPopup) ?? this.getPinStep(game, visitKey);
     return step && {
       characterId: GUIDE_CHARACTERS[this.guideId ?? ''] ?? DEFAULT_CHARACTER, activityName: '',
       isExplanation: false, ...step,
@@ -98,10 +104,6 @@ class GuideManager {
   private finishGuide(game: Game, guideId: string): null {
     if (!game.finishedGuides.includes(guideId)) {
       game.finishedGuides.push(guideId);
-      // The user has just used this button
-      if (guideId === 'templates') {
-        finishExplanation(game, guideId);
-      }
       SESSION.save();
     }
     this.guideId = null;
@@ -128,10 +130,6 @@ class GuideManager {
       return null;
     }
     for (const id of getPendingExplanations(game, place)) {
-      // The guide with the same name asks the user to touch the button
-      if (id === 'templates' && this.guideId === 'templates') {
-        continue;
-      }
       const { steps, character } = EXPLANATIONS[id];
       const next = steps.find(([messageId]) => !this.explainedMessages.has(messageId));
       if (next === undefined) {
@@ -153,6 +151,12 @@ class GuideManager {
     if (id.startsWith('room_')) {
       this.scrollTo(id);
       return [id];
+    }
+    if (id.startsWith('distribution_')) {
+      // The same sport is shown twice if all of them have somebody, or none of them
+      const target = hasTarget(id) ? id : 'distribution_tile';
+      this.scrollTo(target);
+      return [target];
     }
     if (id.startsWith('sport_level_')) {
       const sports = SPORTS_IDS.filter(
@@ -183,10 +187,6 @@ class GuideManager {
     const hasActivity = (prefix: string) =>
       popup?.activities.some(activityId => activityId.startsWith(prefix)) ?? false;
     switch (id) {
-      case 'competition_details':
-        return popup?.category === 'competition' ? ['description'] : [];
-      case 'competition_category':
-        return ['category_competition'];
       case 'learn_sport':
         return hasActivity('start_new_sport_') ? ['category_others'] : [];
       case 'transfer_sport':
@@ -207,12 +207,14 @@ class GuideManager {
       return this.getPopupStep(guideId);
     }
     if (OVERLAYS.top !== undefined) {
-      // The popup of the templates has just been opened. The other popups have to be read
-      return guideId === 'templates' && screenId === 'planification'
-        ? this.finishGuide(game, guideId) : null;
+      // The popups have to be read
+      return null;
     }
     if (guideId === 'sponsors') {
       return this.getSponsorsStep(game, screenId);
+    }
+    if (isAutomationGuide(guideId)) {
+      return this.getAutomationStep(game, guideId, screenId);
     }
     if (screenId === 'game') {
       const { menu } = MENU_GUIDES[guideId] ?? {};
@@ -250,11 +252,46 @@ class GuideManager {
     return this.finishGuide(game, 'sponsors');
   }
 
+  /** From the choice of the first athlete entrusted to a building, to the balance of the building. */
+  private getAutomationStep(game: Game, id: AutomationId, screenId: ScreenId): Step | null {
+    const hasAthletes = getAutomaticAthletes(game, id).length > 0;
+    if (!hasAthletes && this.explainedMessages.has(`${id}_planning`)) {
+      // The athlete has already been taken back
+      finishAutomationGuide(game, id);
+      return this.finishGuide(game, id);
+    }
+    if (screenId === 'game') {
+      return hasAthletes ? null : show(`${id}_begin`, 'main_button');
+    }
+    if (screenId === 'planification') {
+      if (!hasAthletes) {
+        // The user can then scroll to choose any athlete
+        const athlete = game.team.find(
+          member => canBeEntrusted(game, member, id) && hasTarget(`planning_${member.id}`));
+        return this.explain(
+          `${id}_card`, athlete === undefined ? 'planning_card' : `planning_${athlete.id}`);
+      }
+      const step = this.explain(`${id}_tab`, `tab_planning_${id}`);
+      if (step === null && this.explainedMessages.has(`${id}_tab`)) {
+        finishAutomationGuide(game, id);
+        return this.finishGuide(game, id);
+      }
+      return step;
+    }
+    if (ROUTER.current.id !== 'schedule') {
+      return null;
+    }
+    const { athlete } = ROUTER.current.params as ScreensParams['schedule'];
+    if (athlete.automation === id) {
+      return this.explain(`${id}_planning`, 'planning') ??
+        this.explain(`${id}_stop`, 'automation_stop');
+    }
+    return !hasAthletes && canBeEntrusted(game, athlete, id)
+      ? show(`${id}_button`, `automation_${id}`) : null;
+  }
+
   private getMenuStep(game: Game, guideId: string, screenId: ScreenId): Step | null {
     const { menu, tab } = MENU_GUIDES[guideId];
-    if (guideId === 'templates' && screenId === 'planification') {
-      return show('templates_button', 'templates_button');
-    }
     if (screenId === (tab ?? menu)) {
       const step = guideId !== 'objectives' ? null
         : this.explain('objectives_missions', 'missions') ??
@@ -306,12 +343,43 @@ class GuideManager {
     return step && { ...step, activityName };
   }
 
+  /** Pin a sport from the profile of the first athlete who practises several ones. */
+  private getPinStep(game: Game, visitKey: number): Step | null {
+    const { current } = ROUTER;
+    if (current.id !== 'athlete' || OVERLAYS.top !== undefined || this.guideId !== null ||
+        game.finishedGuides.includes(GUIDE_PIN) || this.explainedVisit === visitKey) {
+      return null;
+    }
+    const { athlete } = current.params as ScreensParams['athlete'];
+    if (!game.team.includes(athlete) || Object.keys(athlete.sports).length < 2) {
+      return null;
+    }
+    const hasPinned = game.team.some(({ pinnedSports }) => pinnedSports !== null);
+    if (!this.explainedMessages.has('pin_portrait')) {
+      // The user may have found how to do it alone
+      return hasPinned ? this.finishGuide(game, GUIDE_PIN)
+        : this.explain('pin_portrait', 'portrait');
+    }
+    if (hasPinned) {
+      this.scrollTo('portrait');
+      return this.explain('pin_end', 'portrait') ?? this.finishGuide(game, GUIDE_PIN);
+    }
+    const sportId = getSportToPin(game, athlete);
+    if (sportId === null) {
+      return null;
+    }
+    const target = `pin_${sportId}`;
+    this.scrollTo(target);
+    const step = show('pin_sport', target);
+    return step && { ...step, activityName: TEXT.data.sports[sportId].name };
+  }
+
   private getInscriptionStep(game: Game): Step | null {
     const sportId = game.firstSport;
     if (game.selectedAthletesSummer[sportId].length > 0) {
       return show('inscription_validate', 'validate_button');
     }
-    const athlete = game.team.find(other => sportId in other.sports &&
+    const athlete = getAthletesForFight(game.team, sportId).find(other =>
       game.canSelectAthlete(other, sportId) && hasTarget(`inscription_${other.id}`));
     if (athlete === undefined) {
       return null;

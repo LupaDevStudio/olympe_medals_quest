@@ -42,7 +42,7 @@ function getComplexDetails(game: Game, level: number): RoomDetail[] {
       }))];
 }
 
-function getLevelDetails(roomId: string, level: number): RoomDetail[] {
+function getLevelDetails(game: Game, roomId: string, level: number): RoomDetail[] {
   const texts = TEXT.data.sports_complex;
   const room = new Room({ id: roomId, current_level: level });
   const effectsTexts = texts as Record<string, string>;
@@ -50,7 +50,10 @@ function getLevelDetails(roomId: string, level: number): RoomDetail[] {
     ...roomId === ROOM_SPORTS_CATEGORY_3 && level === 1 ? [{ text: texts.official_sports }] : [],
     ...roomId === ROOM_SPONSORS && level === LEVEL_SPONSORS
       ? [{ text: texts.sponsor_contracts }] : [],
-    ...room.unlockedActivities.map(id => ({ text: getGenericActivityText(id), activityId: id })),
+    ...game.getRoomActivities(roomId, level).map(id => ({ text: getGenericActivityText(id), activityId: id })),
+    ...ROOMS[roomId][level].places === undefined ? [] : [{
+      text: texts.places.replace('[NUMBER]', String(ROOMS[roomId][level].places)), isEffect: true,
+    }],
     ...room.effects.map(([id, value]) => ({
       text: effectsTexts[id].replace('[VALUE]', String(round(100 * value))), isEffect: true,
     }))];
@@ -69,7 +72,7 @@ export function getRoomLevels(game: Game, { id, level, isOwned }: RoomCard): Roo
   return range(1, level + 1).reverse().map(value => ({
     level: value,
     // The effects of the previous levels are replaced by the ones of the current level
-    details: getLevelDetails(id, value).filter(({ isEffect }) => value >= currentLevel || !isEffect),
+    details: getLevelDetails(game, id, value).filter(({ isEffect }) => value >= currentLevel || !isEffect),
   })).filter(({ details }) => details.length > 0);
 }
 

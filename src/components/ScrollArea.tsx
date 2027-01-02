@@ -1,8 +1,9 @@
 /** Lists which can be scrolled, with the bar of the game. */
-import React, { ComponentRef, ReactNode, useEffect, useRef, useState } from 'react';
+import React, { ComponentRef, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 
 import { GuideTargetId, HostView, setMainScroll, useGuideTarget } from '../guides/targets';
+import { PAUSE_MOVING, PAUSE_STOPPED, PORTRAITS } from '../portraits/images';
 import { COLORS, SIZES, useUnit } from '../theme';
 
 /** Usual margins of the lists inside the cards, the bar being on the right. */
@@ -25,6 +26,8 @@ type Props = {
   barMargin?: number;
   /** Whether it is the main list of the screen, scrolled by the guides. */
   isMain?: boolean;
+  /** Whether the elements outside the visible part are not drawn at all. */
+  isLong?: boolean;
   /** The list goes back to its beginning when this value changes. */
   resetKey?: string | number;
   style?: StyleProp<ViewStyle>;
@@ -33,8 +36,8 @@ type Props = {
 };
 
 export function ScrollArea({
-  children, padding = LIST_PADDING, gap = SIZES.margin, barMargin = 8, isMain = false, resetKey, style,
-  contentStyle, guideId,
+  children, padding = LIST_PADDING, gap = SIZES.margin, barMargin = 8, isMain = false, isLong = false,
+  resetKey, style, contentStyle, guideId,
 }: Props) {
   const unit = useUnit();
   const guideTarget = useGuideTarget(guideId);
@@ -44,25 +47,35 @@ export function ScrollArea({
   const [viewHeight, setViewHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
   const heights = useRef({ view: 0, content: 0 });
+  /** Element to show as soon as the size of the list is known. */
+  const waitingView = useRef<HostView | null>(null);
   const [isScrolling, setScrolling] = useState(false);
 
   useEffect(() => {
     scrollView.current?.scrollTo({ y: 0, animated: false });
   }, [resetKey]);
-  useEffect(() => isMain ? setMainScroll(view => {
-    if (content.current !== null) {
-      view.measureLayout(content.current, (_x, y) =>
-        {
-        const maxOffset = Math.max(0, heights.current.content - heights.current.view);
-        const target = Math.min(Math.max(0, y - GUIDE_MARGIN * unit), maxOffset);
-        scrollView.current?.scrollTo({ y: target, animated: false });
-      });
+  const scrollToView = useCallback((view: HostView) => {
+    const { view: visible, content: total } = heights.current;
+    if (visible === 0 || total === 0 || content.current === null) {
+      // The list has just been created: wait for its size
+      waitingView.current = view;
+      return;
     }
-  }) : undefined, [isMain, unit]);
+    view.measureLayout(content.current, (_x, y) => {
+      const target = Math.min(Math.max(0, y - GUIDE_MARGIN * unit), Math.max(0, total - visible));
+      scrollView.current?.scrollTo({ y: target, animated: false });
+    });
+  }, [unit]);
+  useEffect(() => isMain ? setMainScroll(scrollToView) : undefined, [isMain, scrollToView]);
 
   useEffect(() => {
     heights.current = { view: viewHeight, content: contentHeight };
-  }, [viewHeight, contentHeight]);
+    const view = waitingView.current;
+    if (view !== null && viewHeight > 0 && contentHeight > 0) {
+      waitingView.current = null;
+      scrollToView(view);
+    }
+  }, [viewHeight, contentHeight, scrollToView]);
 
   const hiddenHeight = contentHeight - viewHeight;
   const barHeight = Math.max(viewHeight ** 2 / contentHeight, MIN_BAR_HEIGHT * unit);
@@ -73,18 +86,30 @@ export function ScrollArea({
       onLayout={event => setViewHeight(event.nativeEvent.layout.height)}>
       <Animated.ScrollView
         ref={scrollView}
+        removeClippedSubviews={isLong}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: offset } } }], { useNativeDriver: true })}
-        onScrollBeginDrag={() => setScrolling(true)}
-        onScrollEndDrag={() => setScrolling(false)}
+        onScrollBeginDrag={() => {
+          PORTRAITS.pause(PAUSE_MOVING);
+          setScrolling(true);
+        }}
+        onScrollEndDrag={() => {
+          PORTRAITS.pause(PAUSE_MOVING);
+          setScrolling(false);
+        }}
+        onMomentumScrollEnd={() => PORTRAITS.pause(PAUSE_STOPPED)}
         onContentSizeChange={(_, height) => setContentHeight(height)}
         contentContainerStyle={[{
           paddingTop: top * unit, paddingBottom: bottom * unit, paddingLeft: left * unit,
           paddingRight: right * unit,
         }, contentStyle]}>
-        <View ref={content} collapsable={false} style={{ gap: gap * unit }}>{children}</View>
+        <View
+          ref={content} collapsable={false} removeClippedSubviews={isLong}
+          style={{ gap: gap * unit }}>
+          {children}
+        </View>
       </Animated.ScrollView>
       {hiddenHeight > 1 && (
         <Animated.View

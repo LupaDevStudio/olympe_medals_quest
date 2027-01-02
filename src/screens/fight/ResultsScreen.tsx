@@ -20,7 +20,7 @@ import type { Athlete } from '../../engine/athlete';
 import { finishFight } from '../../engine/fight';
 import type { Game } from '../../engine/game';
 import { TEXT } from '../../i18n/text';
-import { COLORS, FONT_SIZES, LINES, RADIUS, RATIOS, SIZES, useLayout, useUnit } from '../../theme';
+import { COLORS, FONT_SIZES, LINES, RADIUS, SIZES, useLayout, useUnit } from '../../theme';
 import { SportsBar, SportsFooter } from './SportsBar';
 
 const isOurAthlete = ({ nationality }: Athlete) => nationality === COUNTRY_NAME;
@@ -64,7 +64,7 @@ function ResultRow({ athlete, index, sportId, width }: RowProps) {
 }
 
 export function ResultsScreen() {
-  const { height: screenHeight, unit } = useLayout();
+  const { unit } = useLayout();
   const game = useGame();
   // Display first the sports in which the user has registered athletes
   const [sports] = useState(() => {
@@ -90,10 +90,10 @@ export function ResultsScreen() {
       background="fight_podium" subBar={<SportsBar {...tabs} />}
       footer={(
         <SportsFooter {...tabs}>
-          {width => (
+          {(width, height) => (
             <Button
               label={TEXT.data.general.continue} color="gold" width={width}
-              height={RATIOS.buttonBottomBar * screenHeight}
+              height={height}
               onPress={() => {
                 finishFight(game);
                 SESSION.save();

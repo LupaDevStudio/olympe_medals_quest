@@ -1,5 +1,5 @@
 /** Main screen of a game: situation of the team, and things to do. */
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { ROUTER, ScreenId, ScreensParams } from '../app/router';
@@ -26,24 +26,23 @@ import { addFirstAthlete } from '../engine/generation';
 import {
   checkGoals, getGoalProgress, getGoalProgressText, getGoalText, getTimeLeftText,
 } from '../engine/goals';
+import { isSeasonOpen } from '../engine/season';
 import {
   getTasks, getWaitingCharacter, getWaitingCharacterName, isCharacterKnown,
-  isDialogWaitingAtFight, mustChooseSport, mustRecruit, Task, TaskId,
+  isTeamAtFight, mustChooseSport, mustRecruit, Task, TaskId,
 } from '../engine/tasks';
 import type { Contract, Goal } from '../engine/types';
 import { TEXT } from '../i18n/text';
-import { COLORS, FONT_SIZES, useLayout, useUnit } from '../theme';
+import { COLORS, FONT_SIZES, SIZES, useLayout, useUnit } from '../theme';
 import { displayPendingPopups } from './pendingPopups';
 
-/** Departure of the team for its first FIGHT. */
-const DIALOG_FIRST_TRIP = 'olympe_first_trip';
 /** Heights compared to the one of the screen. */
 const SITUATION_HEIGHT = 0.12;
 const BUTTON_HEIGHT = 0.07;
 
 const TASKS_ICONS: Record<Exclude<TaskId, 'dilemma'>, string> = {
   money: 'money', tired: 'calendar', hurt: 'hurt', recruit: 'recruit', offers: 'objectives',
-  research: 'sports_menu', rooms: 'sports_complex', season: 'categories/competition',
+  research: 'sports_menu', rooms: 'sports_complex',
   rewards: 'objectives',
 };
 
@@ -85,6 +84,9 @@ function getNextStep(game: Game): { label: string; launch: () => void } {
   }
   if (mustRecruit(game)) {
     return { label: texts.recruit, launch: goTo('recruit') };
+  }
+  if (isSeasonOpen(game)) {
+    return { label: texts.season_inscriptions, launch: goTo('season_inscriptions') };
   }
   if (game.getMainAction() === 'plan') {
     return { label: texts.plan, launch: goTo('planification') };
@@ -167,7 +169,9 @@ function GameTask({ task }: { task: Task }) {
       title={write(texts[`todo_${task.id}`])} subtitle={write(texts[`todo_${task.id}_help`])}
       accentColor={task.id === 'rewards' ? COLORS.gold
         : task.isUrgent ? COLORS.red : COLORS.lightBlue}
-      onPress={() => ROUTER.navigate(task.screen as ScreenId)}
+      onPress={() => task.id === 'hurt'
+        ? ROUTER.navigate('team', { filters: { sportId: '', group: 'hurt' } })
+        : ROUTER.navigate(task.screen as ScreenId)}
     />
   );
 }
@@ -208,11 +212,7 @@ function getBackground(game: Game): string | undefined {
   if (game.year === 3 && game.trimester === 1 && game.notificationsList.length === 2) {
     return 'office';
   }
-  // The team is at the FIGHT once the first trip has been told, and until the dialogs following
-  // the last event
-  const isAtFight = !game.notificationsList.includes(DIALOG_FIRST_TRIP) &&
-    (game.getMainAction() !== 'plan' || isDialogWaitingAtFight(game));
-  return isAtFight ? FIGHT_BACKGROUND : undefined;
+  return isTeamAtFight(game) ? FIGHT_BACKGROUND : undefined;
 }
 
 const getYearTitle = (game: Game) => {
@@ -225,7 +225,8 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
   const game = useGame();
   // Some goals can be reached during the trimester
   useState(() => checkGoals(game));
-  useEffect(() => {
+  // Before the screen is displayed, so that it is not visible just before the first competition
+  useLayoutEffect(() => {
     MUSIC.play('game');
     // The consequences must not be displayed again when the user comes back
     ROUTER.updateParams({});
@@ -252,8 +253,12 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
           <Situation width={width} height={SITUATION_HEIGHT * windowHeight} />
           {/* As wide as the screen, so that the bar is in the margin and not on the cards */}
           <ScrollArea
-            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 8, left: sideMargin / unit, right: sideMargin / unit }}
-            style={{ marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight }}>
+            isMain gap={8} barMargin={3} padding={{ top: 5, bottom: 2, left: sideMargin / unit, right: sideMargin / unit }}
+            style={{
+              marginHorizontal: -sideMargin, marginTop: 0.008 * windowHeight,
+              // The cards must not be cut just above the button
+              marginBottom: SIZES.margin * unit,
+            }}>
             {numberDialogs > 0 && character !== null && (
               <TaskCard
                 image={(

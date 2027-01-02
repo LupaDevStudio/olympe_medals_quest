@@ -4,7 +4,7 @@ import type { AudioBuffer } from 'react-native-audio-api';
 import { DIALOG_SOUNDS, EFFECTS, SHAKE_SOUNDS } from '../assets/sounds';
 import { USER_DATA } from '../engine/userData';
 import type { ReportEvent } from '../engine/types';
-import { getAudioContext, playBuffer, PlayingSound, stopSound } from './context';
+import { getEffectsContext, playBuffer, PlayingSound, SoundEngineId, stopSound } from './context';
 
 export type EffectId =
   | 'achievement' | 'back' | 'click' | 'crowd' | 'defeat' | 'fight_start' | 'injury'
@@ -25,20 +25,22 @@ function loadBuffer(file: number): Promise<AudioBuffer | null> {
   let buffer = buffers.get(file);
   if (buffer === undefined) {
     // The game can continue without its sounds
-    buffer = getAudioContext().decodeAudioData(file).catch(() => null);
+    buffer = getEffectsContext().decodeAudioData(file).catch(() => null);
     buffers.set(file, buffer);
   }
   return buffer;
 }
 
-async function playFile(file: number | undefined): Promise<PlayingSound | null> {
+async function playFile(
+  file: number | undefined, engine: SoundEngineId = 'effects',
+): Promise<PlayingSound | null> {
   const volume = USER_DATA.settings.sound_volume;
   if (file === undefined || volume === 0) {
     return null;
   }
   const buffer = await loadBuffer(file);
   try {
-    return buffer === null ? null : playBuffer(buffer, volume);
+    return buffer === null ? null : playBuffer(buffer, volume, engine);
   } catch {
     return null;
   }
@@ -54,7 +56,7 @@ export function playEffect(id: EffectId): void {
 }
 
 export function playShake(type: string): void {
-  playFile(SHAKE_SOUNDS[SHAKES[type]]);
+  playFile(SHAKE_SOUNDS[SHAKES[type]], 'dialogs');
 }
 
 /** Play the sound of the most important event of the trimester. */
@@ -65,15 +67,40 @@ export function playReportEffect(report: ReportEvent[]): void {
   }
 }
 
-let dialogSound: Promise<PlayingSound | null> | null = null;
+/** Sounds of the dialogs which continue behind the next lines. */
+const AMBIENCES = [
+  'applause', 'bubbles', 'cutlery', 'drops', 'fans', 'pans', 'party', 'sea', 'ship_horn',
+  'snores', 'wheel'];
+const AMBIENCE_FADE = 0.5;
 
-/** Only one sound of the dialogs is played at the same time. */
+type DialogSound = Promise<PlayingSound | null> | null;
+let lineSound: DialogSound = null;
+let ambience: DialogSound = null;
+
+/** Only one sound and one ambience of the dialogs are played at the same time. */
 export function playDialogSound(id: string): void {
-  stopDialogSound();
-  dialogSound = playFile(DIALOG_SOUNDS[id]);
+  if (AMBIENCES.includes(id)) {
+    stopDialogAmbience();
+    ambience = playFile(DIALOG_SOUNDS[id], 'dialogs');
+  } else {
+    stopLineSound();
+    lineSound = playFile(DIALOG_SOUNDS[id], 'dialogs');
+  }
 }
 
-export function stopDialogSound(): void {
-  dialogSound?.then(sound => sound !== null && stopSound(sound));
-  dialogSound = null;
+/** Stop the sound of the current line, but not the ambience. */
+export function stopLineSound(): void {
+  lineSound?.then(sound => sound !== null && stopSound(sound));
+  lineSound = null;
+}
+
+/** Stop the ambience when the characters leave the place. */
+export function stopDialogAmbience(): void {
+  ambience?.then(sound => sound !== null && stopSound(sound, AMBIENCE_FADE));
+  ambience = null;
+}
+
+export function stopDialogSounds(): void {
+  stopLineSound();
+  stopDialogAmbience();
 }

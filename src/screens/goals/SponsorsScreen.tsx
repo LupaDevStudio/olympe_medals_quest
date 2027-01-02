@@ -44,7 +44,7 @@ function OfferCard({ offer, index }: { offer: Contract; index: number }) {
     title: texts.sign_title,
     text: (['advance', 'bonus', 'penalty'] as MoneyKey[]).reduce(
       (text, key) => text.replace(`[${key.toUpperCase()}]`, TEXT.formatNumber(offer[key])),
-      texts.sign_text.replace('[GOAL]', getGoalText(offer).toLowerCase())
+      texts.sign_text.replace('[GOAL]', TEXT.lower(getGoalText(offer)))
         .replace('[TIME]', String(offer.duration))),
     onConfirm: () => {
       signContract(game, offer);
