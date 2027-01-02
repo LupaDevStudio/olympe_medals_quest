@@ -227,10 +227,32 @@ class TestApp(unittest.TestCase):
         self.studio.choose(name, None)
         self.assertEqual(collection.get_choices(), {})
 
+    def test_musics_of_the_levels(self):
+        sounds = media.generate_musics
+        folder, credits_path = self.output.parent / "game", self.output.parent / "credits.json"
+        folder.mkdir()
+        (folder / "game.mp3").write_bytes(b"previous")
+        kit.save_json(credits_path, {"musics": {"game": {"author": "Somebody"}}})
+        noise = np.random.default_rng(0).uniform(-0.3, 0.3, (44100, 2))
+        musics = {name: music for name, music in sounds.select_musics(["game_[1-5]"]).items()}
+        self.assertEqual(len(musics), 5)
+        with mock.patch.object(sounds, "CREDITS_PATH", credits_path):
+            for index, name in enumerate(musics):
+                # The previous music is kept as long as one level needs it
+                self.assertTrue((folder / "game.mp3").exists())
+                path = sounds.get_variant_path(name=name, number=1)
+                path.parent.mkdir(parents=True)
+                soundfile.write(path, noise, 44100)
+                sounds.install_musics({name: musics[name]}, folder)
+                self.assertEqual(len(kit.load_json(credits_path)["musics"]), min(index + 2, 5))
+        self.assertFalse((folder / "game.mp3").exists())
+        self.assertTrue((sounds.OUTPUT_FOLDER / "backup" / "game.mp3").exists())
+
     def test_current_musics(self):
         states = {image["name"]: image for image in self.studio.get_state()["images"]}
         for path in media.generate_musics.MUSICS_FOLDER.iterdir():
-            name = f"musics/{path.stem}"
+            # The main music is replaced by one music for each level of the sports complex
+            name = "musics/game_3" if path.stem == "game" else f"musics/{path.stem}"
             self.assertTrue(states[name]["has_current"], name)
             self.assertEqual(self.studio.get_media(name, "current", "")[0], path.read_bytes())
 

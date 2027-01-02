@@ -56,6 +56,8 @@ OUTPUT_FOLDER = FOLDER / "output"
 MODELS_PATH = FOLDER / "models.json"
 WORKFLOWS_FOLDER = FOLDER / "workflows"
 CREDITS_PATH = FOLDER.parents[1] / "licenses" / "credits.json"
+# Previous music of the game replaced by several ones, when all of them are installed
+SPLIT_MUSICS = {"game": [f"game_{level}" for level in range(1, 6)]}
 # Text displayed in the credits for the generated musics
 MODEL_CREDIT = "Created with ACE Music v1 Flash"
 AUTHOR = "Lupa Dev Studio"
@@ -230,11 +232,25 @@ def find_installed_music(name: str, folder: Path = MUSICS_FOLDER) -> Path | None
     return next(iter(sorted(folder.glob(f"{name}.*"))), None)
 
 
-def update_credits(names: list[str], musics: dict[str, dict]) -> None:
+def remove_music(name: str, folder: Path) -> None:
+    """
+    Remove a music from the game, and keep the original ones in the folder output/backup.
+    """
+    path = find_installed_music(name=name, folder=folder)
+    # The previous generated musics are not kept
+    if path is not None and path.suffix != ".ogg":
+        backup_folder = OUTPUT_FOLDER / "backup"
+        backup_folder.mkdir(parents=True, exist_ok=True)
+        shutil.move(path, backup_folder / path.name)
+
+
+def update_credits(names: list[str], musics: dict[str, dict], removed: list[str]) -> None:
     """
     Replace the authors of the previous musics in the credits of the game.
     """
     credits_dict = load_json(CREDITS_PATH)
+    for name in removed:
+        credits_dict["musics"].pop(name, None)
     for name in names:
         credits_dict["musics"][name] = {
             "title_in_game": musics[name]["title"], "title": MODEL_CREDIT, "author": AUTHOR,
@@ -260,15 +276,15 @@ def install_musics(musics: dict[str, dict], folder: Path = MUSICS_FOLDER) -> lis
         if not path.exists():
             continue
         content = prepare_music(path, is_looping=musics[name].get("is_looping", True))
-        previous = find_installed_music(name=name, folder=folder)
-        # Only the original music is kept, not the previous generated ones
-        if previous is not None and previous.suffix != ".ogg":
-            backup_folder = OUTPUT_FOLDER / "backup"
-            backup_folder.mkdir(parents=True, exist_ok=True)
-            shutil.move(previous, backup_folder / previous.name)
+        remove_music(name=name, folder=folder)
         save_bytes(folder / f"{name}.ogg", content)
         list_installed.append(name)
-    update_credits(names=list_installed, musics=musics)
+    removed = [
+        name for name, parts in SPLIT_MUSICS.items()
+        if all((folder / f"{part}.ogg").exists() for part in parts)]
+    for name in removed:
+        remove_music(name=name, folder=folder)
+    update_credits(names=list_installed, musics=musics, removed=removed)
     return list_installed
 
 #################

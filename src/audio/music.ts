@@ -5,7 +5,18 @@ import { USER_DATA } from '../engine/userData';
 export type MusicId = string;
 
 /** Music used while the one of some scenes does not exist. */
-const CLOSEST_MUSICS: Record<string, string> = { olympe_ending: 'olympe', ariane_ending: 'ariane' };
+const CLOSEST_MUSICS: Record<string, string> = {
+  olympe_ending: 'olympe',
+  ariane_ending: 'ariane',
+  game_1: 'game',
+  game_2: 'game',
+  game_3: 'game',
+  game_4: 'game',
+  game_5: 'game',
+};
+/** Music of the usual screens, which depends on the level of the sports complex. */
+export const getGameMusic = (level: number): MusicId => `game_${level}`;
+
 /** Duration of the transitions, in seconds. */
 const DURATION = 1.2;
 const STEP = 1 / 30;

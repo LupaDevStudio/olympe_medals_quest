@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { ROUTER, ScreenId, ScreensParams } from '../app/router';
 import { SESSION, useGame } from '../app/session';
-import { MUSIC } from '../audio/music';
+import { getGameMusic, MUSIC } from '../audio/music';
 import { CharacterPortrait, Flag } from '../components/AthletePortrait';
 import { FIGHT_BACKGROUND } from '../components/Background';
 import { Button } from '../components/Button';
@@ -227,7 +227,7 @@ export function GameScreen({ dilemmaEffects }: ScreensParams['game']) {
   useState(() => checkGoals(game));
   // Before the screen is displayed, so that it is not visible just before the first competition
   useLayoutEffect(() => {
-    MUSIC.play('game');
+    MUSIC.play(getGameMusic(game.sportsComplex.level));
     // The consequences must not be displayed again when the user comes back
     ROUTER.updateParams({});
     displayPendingPopups(game, dilemmaEffects);

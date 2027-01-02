@@ -55,9 +55,6 @@ function goToResults(): void {
 function playRoundEffects(game: Game, sportId: string, isInjured: boolean): void {
   playEffect(isInjured ? 'injury' : 'score');
   if (!isEventFinished(game, sportId)) {
-    if (game.fightState[sportId].rounds.length === NUMBER_ROUNDS - 1) {
-      MUSIC.play('tension', true);
-    }
     return;
   }
   MUSIC.play('fight', true);

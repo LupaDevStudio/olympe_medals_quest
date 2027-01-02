@@ -150,7 +150,11 @@ class Musics(Collection):
             number_variants=last_number + count, first_number=last_number + 1)
 
     def get_current(self, name: str) -> Path | None:
-        return generate_musics.find_installed_music(name)
+        # The musics replacing another one are compared with it
+        names = [name] + [
+            previous for previous, parts in generate_musics.SPLIT_MUSICS.items() if name in parts]
+        paths = [generate_musics.find_installed_music(element) for element in names]
+        return next((path for path in paths if path is not None), None)
 
     def read(self, name: str, path: Path, version: str) -> bytes:
         # The browser asks for the same file several times

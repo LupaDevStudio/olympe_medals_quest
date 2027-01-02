@@ -92,13 +92,12 @@ python scripts/generate_assets.py
 | Nom | Où elle est jouée | En attendant |
 | --- | --- | --- |
 | `emotion` | Lettre de Stygia, retour sans médaille, déception d'Ariane | La musique en cours continue |
-| `panic` | Paniques d'Hector, potions | La musique en cours continue |
 | `intrigue` | Narcisse, salle secrète, carnets volés | La musique en cours continue |
 | `diana` | Scènes de Diane | La musique en cours continue |
-| `tension` | Dernière manche de chaque épreuve | La musique du FIGHT |
 | `olympe_ending` | Fin d'Olympe | Le thème d'Olympe |
 | `ariane_ending` | Fin d'Ariane | Le thème d'Ariane |
-| `game_title`, `game`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
+| `game_1` à `game_5` | Menus de la partie, selon le niveau du complexe sportif | L'ancienne musique des menus, `game`, retirée quand les cinq sont installées |
+| `game_title`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
 
 Une musique installée remplace l'ancienne, qui est déplacée dans `output/backup`, et met à jour le générique (`licenses/credits.json`).
 

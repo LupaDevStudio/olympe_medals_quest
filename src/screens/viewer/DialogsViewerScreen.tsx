@@ -9,7 +9,7 @@ import { View } from 'react-native';
 
 import { ROUTER } from '../../app/router';
 import { useRememberedState, useToggledIds } from '../../app/screenMemory';
-import { MUSIC } from '../../audio/music';
+import { getGameMusic, MUSIC } from '../../audio/music';
 import { Button } from '../../components/Button';
 import { Card, StackCard } from '../../components/Card';
 import { Label } from '../../components/Label';
@@ -170,7 +170,7 @@ export function DialogsViewerScreen() {
   const [isOpen, toggle] = useToggledIds('viewer_sections');
   useEffect(() => {
     // Music of the usual screens, as before a dialog during a game
-    MUSIC.play('game');
+    MUSIC.play(getGameMusic(1));
     if (lastDialog !== '') {
       scrollToTarget(`viewer_${lastDialog}`);
     }

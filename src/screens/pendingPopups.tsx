@@ -5,7 +5,7 @@ import { OVERLAYS } from '../app/overlays';
 import { SESSION } from '../app/session';
 import { CompetitionAnimation } from '../animations/CompetitionAnimation';
 import { playReportEffect } from '../audio/effects';
-import { MUSIC } from '../audio/music';
+import { getGameMusic, MUSIC } from '../audio/music';
 import { ACTIVITIES, CompetitionActivity } from '../engine/activities';
 import { getCompetitionRanking, getDisplayedRanking } from '../engine/competitions';
 import { getEvent } from '../engine/events';
@@ -70,7 +70,7 @@ function displayCompetition(game: Game, displayNext: () => void): void {
       game.competitionResults = [];
     }
     if (game.competitionResults.length === 0) {
-      MUSIC.play('game');
+      MUSIC.play(getGameMusic(game.sportsComplex.level));
     }
     SESSION.save();
     displayNext();

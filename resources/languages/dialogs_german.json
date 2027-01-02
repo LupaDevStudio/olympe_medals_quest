@@ -513,7 +513,6 @@
             "text": "Eine Katastrophe! Eine Tragödie! Eine ... eine Katastrophe!",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic",
             "enters": true
         },
         {
@@ -2715,8 +2714,7 @@
             "character": "hector",
             "expression": "sad",
             "text": "Ah, da bist du ja, Phil ...",
-            "background": "sports_complex",
-            "music": "panic"
+            "background": "sports_complex"
         },
         {
             "character": "phil_coach",
@@ -6051,7 +6049,6 @@
             "expression": "sad",
             "text": "Phil, da bist du ja ...",
             "background": "sports_complex",
-            "music": "panic",
             "enters": true
         },
         {
@@ -6111,7 +6108,6 @@
             "text": "PHIL!",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic",
             "enters": true
         },
         {
@@ -6236,7 +6232,6 @@
             "text": "PHIL!",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic",
             "enters": true
         },
         {
@@ -6438,7 +6433,6 @@
             "text": "PHIL! SCHON WIEDER?!",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic",
             "enters": true
         },
         {
@@ -6504,7 +6498,6 @@
             "text": "PHIL!",
             "background": "sports_complex",
             "shake": "strong",
-            "music": "panic",
             "enters": true
         },
         {
@@ -6902,7 +6895,6 @@
             "expression": "happy",
             "text": "Hallo zusammen! Ich habe einen neuen Trank gebraut, der dem ganzen Team wieder Energie geben müsste! Hier!",
             "background": "canteen",
-            "music": "panic",
             "enters": true,
             "sound": "bubbles"
         },
@@ -6944,7 +6936,6 @@
             "expression": "happy",
             "text": "Hallo zusammen! Ich habe einen neuen Trank gebraut, der dem ganzen Team wieder Energie geben müsste! Hier!",
             "background": "canteen",
-            "music": "panic",
             "enters": true,
             "sound": "bubbles"
         },
@@ -6992,7 +6983,6 @@
             "expression": "happy",
             "text": "Hallo zusammen! Ich habe einen neuen Trank gebraut, der dem ganzen Team wieder Energie geben müsste! Hier!",
             "background": "canteen",
-            "music": "panic",
             "enters": true,
             "sound": "bubbles"
         },
@@ -10665,7 +10655,6 @@
             "expression": "sad",
             "text": "Phil, es ist furchtbar. Es ist Krieg.",
             "background": "sports_complex",
-            "music": "panic",
             "enters": true
         },
         {
