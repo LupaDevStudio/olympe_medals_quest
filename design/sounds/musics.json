@@ -9,7 +9,7 @@
         "title": "Narcisse's theme",
         "use": "Narcisse, la salle secrète, les carnets volés",
         "duration": 90,
-        "prompt": "A cool and cheeky 1970s heist funk cue, 98 BPM, 4/4, E minor. A supple, syncopated electric bass riff leads the piece, with dry tight drums, bongos, a muted wah-wah guitar, short Rhodes chords and a breathy flute playing sly little phrases, answered by rare stabs of brass. It describes a vain and charming lawyer who always has a dubious plan and a perfectly ironed suit, more amusing than dangerous. Stylish, confident and discreet, warm vintage recording, steady groove which leaves room for a dialogue, no big climax. Instrumental only, no vocals, no choir."
+        "prompt": "A calm, composed and mysterious cue for a discreet negotiation in a closed room, 72 BPM, 4/4, E minor. A soft electric piano plays slow, spaced chords, a deep upright bass moves in a few patient notes, with a very light brushed groove, a low clarinet and a muted electric guitar which answer each other in short phrases. It describes an elegant lawyer who never raises his voice and always has a plan. Quiet, slow, ironic and confident, a lot of silence between the notes, the same mood from the beginning to the end. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "diana": {
         "title": "Diana's theme",
@@ -33,37 +33,37 @@
         "title": "Title screen",
         "use": "Écran titre",
         "duration": 120,
-        "prompt": "The main theme of a light-hearted sport management game about a tiny island which dreams of gold medals, 124 BPM, 4/4, B flat major. It opens immediately with a bright brass fanfare and timpani, then a catchy, singable melody is played by French horns and doubled by a flute, over energetic strings, claps, a snare and a ukulele which reminds of the island. Heroic but smiling, full of hope and self-mockery. Polished orchestral pop production, constant energy, no slow introduction. Instrumental only, no vocals, no choir."
+        "prompt": "Calm inspiring corporate background music for the title screen of a story game, 124 BPM with a relaxed half-time feeling, 4/4, F minor with A flat major colours. A palm-muted electric guitar with a soft delay repeats a simple hypnotic pattern over a loop of four chords, with warm sustained synthesizer pads, a gentle piano melody of a few notes, a deep round bass and a soft steady kick with light claps. Modern, hopeful and peaceful, a feeling of a new beginning. The layers enter one after the other, then the energy stays moderate and constant. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "game_1": {
         "title": "Sports complex, level 1",
         "use": "Menus de la partie, complexe de niveau 1 : L'équipe s'entraîne dans un vieux hangar abandonné",
         "duration": 150,
-        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. The very modest beginning of a tiny team in an old abandoned hangar. A single ukulele with slightly rusty strings, a tapped wooden box instead of drums, an upright bass and a shy whistled-like flute, with a lot of space between the notes. Poor, clumsy, touching and hopeful, dusty morning light. Steady soft dynamics, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+        "prompt": "Inspiring cinematic background music for the menus of a management game, to be listened to for a long time without getting tired, 86 BPM, 4/4, G major. A piano alone repeats a simple pattern of a few notes in the middle register, over long soft low strings and a few deep bass notes. Almost no percussion, only a muffled heartbeat of a kick. Modest, fragile and hopeful: a very small team in an abandoned hangar. Simple loop of four chords, steady dynamics, patient and motivating, no sudden change. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "game_2": {
         "title": "Sports complex, level 2",
         "use": "Menus de la partie, complexe de niveau 2 : Le hangar est réparé, l'équipe s'organise",
         "duration": 150,
-        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. A small team which gets organised in a repaired hangar. Ukulele and acoustic guitar, an upright bass, brushed drums and light shakers, with short phrases passing from a marimba to a flute. Simple, warm and hard-working, the first successes are coming. Steady soft dynamics, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+        "prompt": "Inspiring cinematic background music for the menus of a management game, to be listened to for a long time without getting tired, 86 BPM, 4/4, G major. A piano repeats a simple pattern of a few notes in the middle register, over warm sustained strings and a round bass, with a palm-muted electric guitar and a soft kick and shaker. Patient and hard-working: a small team which gets organised. Simple loop of four chords, steady dynamics, patient and motivating, no sudden change. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "game_3": {
         "title": "Sports complex, level 3",
         "use": "Menus de la partie, complexe de niveau 3 : Un vrai gymnase, l'équipe gagne en assurance",
         "duration": 150,
-        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. A real gymnasium, full of energy and daylight. Warm electric piano chords, a round electric bass, a soft steady drum groove, muted guitar, and short phrases of marimba, clarinet and flute, with a few hand claps. Confident, friendly and dynamic while remaining light. Steady soft dynamics, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+        "prompt": "Inspiring cinematic background music for the menus of a management game, to be listened to for a long time without getting tired, 86 BPM, 4/4, G major. A piano and a palm-muted electric guitar share a simple repeated pattern in the middle register, over warm strings, a round electric bass and a relaxed, steady acoustic drum groove. Confident and determined: the first successes of a real team. Simple loop of four chords, steady dynamics, patient and motivating, no sudden change. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "game_4": {
         "title": "Sports complex, level 4",
         "use": "Menus de la partie, complexe de niveau 4 : Un complexe moderne, des ambitions internationales",
         "duration": 150,
-        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. A modern training centre with international ambitions. Soft analog synthesizer pads, a precise electronic and acoustic drum groove, a supple synth bass, plucked strings and electric piano, with short phrases of marimba and muted trumpet. Sleek, focused and self-assured, always relaxed. Steady soft dynamics, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+        "prompt": "Inspiring cinematic background music for the menus of a management game, to be listened to for a long time without getting tired, 86 BPM, 4/4, G major. A piano pattern in the middle register is supported by soft pulsing synthesizers, a deep synth bass, muted electric guitars, warm strings and a precise, restrained electronic and acoustic drum groove. Modern, focused and ambitious. Simple loop of four chords, steady dynamics, patient and motivating, no sudden change. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "game_5": {
         "title": "Sports complex, level 5",
         "use": "Menus de la partie, complexe de niveau 5 : Le centre de champions, au sommet",
         "duration": 150,
-        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. A spectacular centre of champions, bathed in golden light. A small string orchestra in soft pizzicato and long warm chords, discreet French horns, harp, glockenspiel, an elegant piano, a round bass and a light polished drum groove, with the ukulele of the beginnings coming back now and then. Luminous, proud and generous, without any pomposity. Steady soft dynamics, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+        "prompt": "Inspiring cinematic background music for the menus of a management game, to be listened to for a long time without getting tired, 86 BPM, 4/4, G major. A piano pattern in the middle register is carried by a full warm string section, soft French horns, a deep bass, discreet cinematic toms and a steady drum groove. Noble, generous and victorious, like the accomplishment of a long work, while staying calm enough for a menu. Simple loop of four chords, steady dynamics, patient and motivating, no sudden change. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "fight": {
         "title": "FIGHT's theme",
@@ -81,7 +81,7 @@
         "title": "Olympe's theme",
         "use": "Thème d'Olympe, présidente enthousiaste",
         "duration": 110,
-        "prompt": "The theme of an elegant and wildly enthusiastic young president of a tiny island, 132 BPM, 4/4, G major. Bouncing pizzicato strings and a confident clarinet carry a playful, upward melody, answered by sparkling glockenspiel and short brass exclamations, over a light marching snare and a walking bass. It sounds like somebody who walks fast, has a new idea every minute and never doubts. Witty, bright and classy, clean orchestral production, constant momentum. Instrumental only, no vocals, no choir."
+        "prompt": "Optimistic and elegant corporate music, the theme of an enthusiastic young president, 138 BPM with a light bouncing feeling, 4/4, D major. A palm-muted electric guitar repeats a fast, regular rhythmic pattern on a loop of four long chords, with a warm piano in the middle register, sustained pads, a deep steady bass, a soft regular kick and discreet finger snaps. A simple electric guitar melody of a few notes appears later. Determined, positive and regular, like somebody walking quickly with a smile. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "ariane": {
         "title": "Ariane's theme",
@@ -93,7 +93,7 @@
         "title": "Midas's theme",
         "use": "Midas et Daphnée, les rivaux d'Hesperia",
         "duration": 95,
-        "prompt": "The theme of two rich, charming and hypocritical rivals who smile while they set traps, 92 BPM, 4/4, D minor. A mischievous comic tango: plucked double bass, a sly accordion, a mannered harpsichord and pizzicato strings, with a muted trumpet and a solo violin which slides between the notes in a slightly mocking way. Luxurious, elegant and untrustworthy, more funny than threatening. Dry close recording, steady groove, no big climax. Instrumental only, no vocals, no choir."
+        "prompt": "A confident and ironic groove for two rich, charming and hypocritical rivals, 90 BPM, 4/4, F major. A heavy, round electric bass leads the piece with a catchy swaggering riff, with a dry hip-hop drum beat, short chords of electric piano, a low muted trombone and a palm-muted guitar which make sarcastic comments. Luxurious, self-satisfied and funny, more amusing than threatening. Steady groove, constant energy. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     },
     "canteen": {
         "title": "Theresa's theme",
@@ -106,6 +106,6 @@
         "use": "Générique de fin",
         "duration": 90,
         "is_looping": false,
-        "prompt": "The end credits of a light-hearted story game about an unlikely team which reached its dream, 100 BPM, 4/4, B flat major. Acoustic guitar and ukulele strums, a warm piano, hand claps and a whistled-like flute melody, then strings and French horns come in for a generous, grateful chorus. Joyful with a touch of nostalgia, like a last look at the island from the ferry. The piece has a clear final chord which fades away naturally. Bright acoustic pop production. Instrumental only, no vocals, no choir."
+        "prompt": "Motivating and emotional end credits for the story of an unlikely team which reached its dream, 96 BPM, 4/4, B flat major. It starts with a clean electric guitar arpeggio and a soft piano, joined by a round bass and warm strings, then opens into a generous pop rock part with full rhythm guitars, a big steady drum kit and a simple singing electric guitar melody in the middle register. A short quiet passage with the arpeggio, a last full part, then a clear final chord which fades away naturally. Grateful, proud and nostalgic. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
     }
 }
