@@ -298,7 +298,7 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_alignment_with_a_pose(self):
         characters = kit.load_json(kit.FOLDER / "prompts.json")["characters"]
-        reference = kit.create_base(characters["olympe"]["original"])
+        reference = kit.create_base(characters["daphne"]["original"])
         # The shoulders do not move to compensate the pose of the head
         moved = kit.transform_image(reference, 1, 0.03, 0)
         self.assertEqual(
