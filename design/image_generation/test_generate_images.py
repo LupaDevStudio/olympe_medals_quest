@@ -201,11 +201,42 @@ class TestImagePrompts(unittest.TestCase):
         styles = kit.load_json(kit.FOLDER / "prompts.json")["styles"]
         looks = [
             styles[style].split(" Vertical composition")[0]
-            for style in ("background", "background_office")]
+            for style in styles if style.startswith("background")]
         self.assertTrue(styles["arena"].startswith(looks[0]))
         for name, image in kit.load_images_dict().items():
             if image["kind"] in ("background", "arena"):
-                self.assertEqual(sum(image["prompt"].count(look) for look in looks), 1, name)
+                descriptions = image.get("alternatives", [image])
+                for description in descriptions:
+                    self.assertEqual(
+                        sum(description["prompt"].count(look) for look in looks), 1, name)
+                # Each description which is compared is different, and has a name
+                self.assertEqual(
+                    len({description["prompt"] for description in descriptions}),
+                    len(descriptions), name)
+                if len(descriptions) > 1:
+                    self.assertTrue(all("label" in description for description in descriptions))
+
+    def test_comparison_with_and_without_model(self):
+        name = "backgrounds/fight_harbour.jpg"
+
+        class FakeComfy():
+            def upload(self, path: Path) -> str:
+                return path.name
+
+            def run(self, workflow: dict) -> list[Image.Image]:
+                size = workflow[kit.get_node_id(workflow, "Size")]["inputs"]
+                return [Image.new("RGB", (size["width"], size["height"]))]
+
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output):
+                create_variant(folder=output, name="backgrounds/boat.jpg", kind="background")
+                kit.generate_images(
+                    FakeComfy(), {name: kit.load_images_dict()[name]}, number_variants=4,
+                    batch_size=4)
+                self.assertEqual(
+                    [kit.get_model_name(path) for path in kit.get_variants(name)],
+                    ["FLUX, même bateau", "Z-Image, sans modèle"] * 2)
 
     def test_several_descriptions_of_an_image(self):
         name = "backgrounds/arena_pool.jpg"

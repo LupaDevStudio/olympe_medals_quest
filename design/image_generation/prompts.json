@@ -5,7 +5,9 @@
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
         "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
         "scene": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: all the important details are in the upper half of the image. No text.",
-        "background_office": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
+        "background_office": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "background_real": "Semi-realistic background of a visual novel, with the quality of a recent video game: life-size buildings and objects with realistic proportions, real materials, natural vegetation, smooth and clean surfaces with soft gradients, precise perspective, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "background_life": "Clean and polished digital background of a visual novel, seen at a human scale: life-size places with realistic proportions and a real depth, large smooth surfaces with soft airbrushed gradients, precise perspective and straight edges, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -925,13 +927,12 @@
             "prompt": "The telephone of the office, enlarged without drawing it again. Each variant shows a different width."
         },
         "backgrounds/olympe_tv.jpg": {
-            "kind": "background_edit",
-            "references": [
-                "backgrounds/office.jpg",
-                "olympe"
-            ],
-            "prompt": "Another wall of the same office as in the first image, seen from the desk by the woman of the second image. This wall faces the desk: it has no window. It has exactly the same slate blue panels with thin golden mouldings, the same white cornice and the same brown floor as in the first image, so that everybody recognizes the room, and the edge of one of the same navy blue curtains on the left side. In the centre of this wall, in the upper half of the image, a large television shows a stadium. In the foreground, at the bottom, the hand of the woman, with her navy blue sleeve and her white cuff, points a small black remote control at the television. Her face is not visible. Exactly the same clean and smooth style as in the first image, in a slightly dim light.",
-            "style": "scene"
+            "kind": "background",
+            "prompt": "A large flat television hangs on the wall of the office of a president, seen from the front. The screen shows a green sports field in a stadium. The wall has slate blue panels with thin gold mouldings, a white cornice at the top and a white skirting board; on the left, the edge of a long navy blue curtain. Under the television, a low slate blue cabinet with a small potted plant, on a polished brown floor. In the foreground, at the bottom right, the right hand of a woman, seen from behind, with a navy blue sleeve and a white cuff, points a small black remote control at the television. Dim evening light, soft glow of the screen on the wall.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/hector_phone.jpg": {
             "kind": "background",
@@ -939,26 +940,29 @@
             "style": "background_office"
         },
         "backgrounds/president_speech.jpg": {
-            "kind": "background_edit",
-            "references": [
-                "backgrounds/office.jpg",
-                "atlas"
-            ],
-            "prompt": "A new place, drawn in exactly the same clean and smooth style as the first image: a huge modern auditorium seen from the back rows during a solemn ceremony. Far away on the stage, the man of the second image, small and entirely visible, stands behind a lectern in front of a bright white screen, with the same hair, beard and dark suit. The lower half is filled with the audience seen from behind, in the shadow. Spotlights. Nothing of the room of the first image is visible.",
-            "style": "scene"
+            "kind": "background",
+            "prompt": "A huge modern auditorium during a solemn ceremony, seen from the back rows. Far away, in the centre of the upper half of the image, a small man with short dark hair, a beard and a dark suit stands behind a lectern on a wide stage, in front of a large plain white screen. Dark blue curtains on both sides of the stage, white spotlights. The lower half is filled with rows of seats and the dark silhouettes of the audience, seen from behind, in the shadow.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/president_speech_sheet.jpg": {
-            "kind": "background_edit",
-            "references": [
-                "backgrounds/office.jpg",
-                "atlas"
-            ],
-            "prompt": "A new place, drawn in exactly the same clean and smooth style as the first image. First-person view from a stage: in the foreground, the hand of the man of the second image, with his dark sleeve and his white cuff, holds a sheet of paper with illegible scribbled lines and one red signature, above a white lectern. His face is not visible. In the background, the blurred audience of a large auditorium under spotlights. Nothing of the room of the first image is visible.",
-            "style": "scene"
+            "kind": "background",
+            "prompt": "First-person view of a speaker on the stage of a large dark auditorium. In the centre of the upper half of the image, his left hand, with a dark suit sleeve and a white shirt cuff, holds one sheet of white paper covered with thin grey illegible lines, with a red signature at the bottom. Below it, the top of a plain white lectern. In the background, the rows of the audience are only dark and very blurred silhouettes, under soft blue and white spotlights.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/stadium.jpg": {
             "kind": "background",
-            "prompt": "A gigantic international sports stadium seen from the upper stands on a sunny day. Blue seats full of a colourful blurred crowd, a perfect green field surrounded by a running track in the centre, a large blue sky with light clouds, confetti in the air."
+            "prompt": "An immense modern stadium on a sunny day, seen from the upper stands. In the foreground, a few rows of blue seats seen from behind. Below, a perfect smooth green field surrounded by a red running track. All around, the high stands with several storeys of blue seats under a large white roof, softly blurred. Large blue sky with light clouds.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life",
+                "style du bureau": "background_office"
+            }
         },
         "backgrounds/canteen.jpg": {
             "kind": "background",
@@ -984,7 +988,7 @@
         },
         "backgrounds/sport_complex_4.jpg": {
             "kind": "background",
-            "prompt": "A large new gymnasium, full of equipment. {gym} Purple and green accents, long rows of modern machines, a boxing ring, a high climbing wall, punching bags, racks of colourful dumbbells, large mirrors, white linear lights on the ceiling."
+            "prompt": "A large new gymnasium, full of equipment. {gym} Purple and green accents, long rows of modern machines, a boxing ring, a high climbing wall, punching bags, racks of colourful dumbbells, large windows, white linear lights on the ceiling."
         },
         "backgrounds/sport_complex_5.jpg": {
             "kind": "background",
@@ -996,16 +1000,36 @@
         },
         "backgrounds/ferry.jpg": {
             "kind": "background",
-            "prompt": "The open deck of an old second-hand ferry, seen at the eye level of a person standing on the deck. The camera looks straight ahead, the horizon is at the middle of the image, no low angle. Rows of faded blue plastic seats on both sides of a central aisle, freshly repainted white railings, orange lifebuoys without any text, a little straw left on the wooden deck, and a handmade clay vase standing next to a coiled rope. Behind the railing, the calm blue sea, the small harbour and the green hills of an island with a few colourful houses. Nobody on the deck, no animal, sunny morning, a cheerful mood.",
-            "style": "background_office"
+            "prompt": "The open upper deck of an old passenger ferry at sea, on a sunny morning. The camera is at the height of the eyes of a standing person and looks straight ahead. Rows of faded blue plastic seats on both sides of a central aisle, a deck of painted metal with a little straw on it, white metal railings with a few rust stains, two orange lifebuoys without any text. At the end of the aisle, a handmade clay vase next to a coiled rope. Behind the railing, the calm deep blue sea, and far away the low hills of an island in the morning mist.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/fight_harbour.jpg": {
             "kind": "background_edit",
             "references": [
                 "backgrounds/boat.jpg"
             ],
-            "prompt": "The same wooden fishing boat, with the same bow and the same deck in the foreground, now arrives in the harbour of a huge modern city, at the golden hour. On the quay, a big and elegant round multi-storey car park with white arches, which looks like a small stadium, with a few cars visible on its open floors. Just behind it, a gigantic futuristic stadium with much taller white arches dominates the car park, the city and the sea. Big luxurious white ships on both sides make the small boat look ridiculous. No flags.",
-            "style": "scene"
+            "prompt": "Arrival in a harbour.",
+            "alternatives": [
+                {
+                    "label": "même bateau",
+                    "style": "background_real",
+                    "prompt": "The wooden boat of the image does not change: the same bow, the same deck, the same objects, at the same place and with the same size in the lower half. Only the background changes: the sea and the island are replaced with the harbour of a huge modern city, at the golden hour, seen from the water. The horizon stays at the same height as in the image, and all the buildings follow the same perspective. In the distance, behind a long straight stone quay, a round white car park with four open floors. Far behind it and much higher, the white arches of an immense stadium, and the skyline of the city. On the right, a big white cruise ship is moored along the quay, seen from the side.",
+                    "kind": "background_edit",
+                    "references": [
+                        "backgrounds/boat.jpg"
+                    ]
+                },
+                {
+                    "label": "sans modèle",
+                    "kind": "background",
+                    "references": [],
+                    "style": "background_real",
+                    "prompt": "Arrival by sea in the harbour of a huge modern city, at the golden hour, seen from the deck of a tiny old wooden fishing boat. In the foreground, at the bottom, the worn wooden bow with peeling white and blue paint, a coiled rope, and a clay vase stuck upside down in the planks. Calm water up to a long straight stone quay. In the distance, on the quay, a round white car park with four open floors. Far behind it and much higher, the white arches of an immense stadium, and the skyline of the city. On the right, a big white cruise ship is moored along the quay, seen from the side. Straight horizon, exact perspective."
+                }
+            ]
         },
         "backgrounds/fight_reception.jpg": {
             "kind": "background",
@@ -1021,11 +1045,19 @@
         },
         "backgrounds/fight_podium.jpg": {
             "kind": "background",
-            "prompt": "{stadium} In the centre of the field, an empty white winners' podium with three steps, in the foreground. Far behind the podium, clearly separated from it, three tall flagpoles stand in a row on the grass. Around it, golden confetti falling, spotlights crossing in a deep blue evening sky, a huge blurred cheering crowd in the stands."
+            "prompt": "On the field of an immense modern stadium in the evening, after a final. In the centre of the image, an empty winners' podium with three white steps, on a smooth dark blue floor. Far behind it, at the edge of the field, three tall thin separate flagpoles in a row. All around, high stands with several storeys of blue seats in the shade, softly blurred. Warm spotlights fall on the podium, fine golden confetti in the air, deep blue evening sky.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/fight_banquet.jpg": {
             "kind": "background",
-            "prompt": "An outdoor banquet at night in the gardens of a stadium. Long tables with white tablecloths, dishes, glasses and a huge tiered cake decorated with a golden medal, strings of warm light bulbs hanging between the trees, paper lanterns, the illuminated stadium in the background, festive atmosphere."
+            "prompt": "An elegant outdoor banquet at night, in the gardens next to an immense modern stadium. The camera is at the height of the eyes of a standing person and looks straight ahead. A very long table with a white tablecloth starts in the foreground and goes away towards the back, with porcelain plates, crystal glasses, dishes, candles and a tall tiered cake decorated with a golden medal. Strings of warm light bulbs hang above the table between tall old trees, and light the grass. In the background, the illuminated white arches of the stadium, softly blurred. Festive atmosphere.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/fight_night.jpg": {
             "kind": "background",
@@ -1047,7 +1079,11 @@
         },
         "backgrounds/pottery_studio.jpg": {
             "kind": "background",
-            "prompt": "The inside of a tiny wooden shed turned into a pottery workshop. A potter's wheel in the middle with a small stool, wooden shelves full of handmade vases, some of them slightly leaning, a bucket, clay splashes on the floor, a small window with golden Sunday afternoon light, calm and cosy mood."
+            "prompt": "Inside an old storeroom turned into a pottery workshop. The camera is inside the room, whose stone and wood walls fill the whole image. The camera is at the height of the eyes of a standing person and looks straight ahead. In the middle, a used potter's wheel with a lump of wet clay and a low wooden stool. Against the back wall, high wooden shelves full of handmade vases, a few of them leaning. Sacks of clay, a zinc bucket and tools on a workbench, clay stains on the stone floor. Golden late afternoon light comes from a small window on the left, fine dust in the air, calm mood.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "title/illustration.jpg": {
             "kind": "ending",
@@ -1145,15 +1181,23 @@
         },
         "backgrounds/roundabout.jpg": {
             "kind": "background",
-            "prompt": "The tiny brand new roundabout of a small island village on its inauguration day. One small round lawn with a disproportionately large golden statue of a medal in the middle, a cut red ribbon, dozens of small blue and gold flags, one single old bakery van driving around it, white houses with blue shutters, the sea in the background, bright sunshine, funny atmosphere."
+            "prompt": "The central square of an island village, on a sunny morning. The camera is at the height of the eyes of a standing person and looks straight ahead. In the middle of the street, a small new roundabout with a round lawn, and on it a statue of a giant golden medal standing on a stone base, much too big for the place. A cut red ribbon lies on the kerb, blue and gold pennants hang between the houses. An old white bakery van is parked on the side. Two-storey white houses with blue shutters and weathered walls on both sides of the street, which goes down to the sea.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/elysia_island.jpg": {
             "kind": "background",
-            "prompt": "A panoramic aerial view of a tiny charming island republic in the middle of a turquoise sea. White houses with blue shutters around a small harbour with one old ferry, a small slate blue presidential palace on the hill, an old wooden hangar, green meadows with a few goats, golden morning light, a feeling of adventure."
+            "prompt": "The view from a hillside of a Mediterranean island, on a golden morning. The viewer stands on the island, on a stone path: in the foreground, a low dry stone wall, lavender and an olive tree. Below, the white houses of a village with blue shutters and tiled roofs go down the slope to a small harbour, with a stone pier and one old white ferry. On the right, on the same slope, a slate blue palace with tall windows. Beyond the harbour, the open blue sea up to the horizon. A feeling of adventure.",
+            "styles": {
+                "semi-réaliste": "background_real",
+                "grandeur nature": "background_life"
+            }
         },
         "backgrounds/hospital.jpg": {
             "kind": "background",
-            "prompt": "A clean infirmary room in a sports centre with one adjustable bed, mint green blanket, a drip stand, a pair of crutches, a skeleton model wearing a sports headband, soft daylight."
+            "prompt": "The infirmary of a modern sports centre, fully equipped. The camera is at the height of the eyes of a standing person and looks straight ahead. An adjustable bed with a mint green blanket, a drip stand, a pair of crutches against the wall, a white cabinet full of medicine bottles and bandages, a small desk with a lamp, a pale green curtain on a rail, anatomical posters without any text, a plant. Large window with soft daylight."
         },
         "backgrounds/strength_room.jpg": {
             "kind": "background",
@@ -1165,19 +1209,19 @@
         },
         "backgrounds/technique_room.jpg": {
             "kind": "background",
-            "prompt": "A coordination training room with an agility ladder on the floor, cones, balance boards, hanging rings, a large mirror, green accents."
+            "prompt": "A coordination training room in a modern sports centre, full of equipment. {gym} A yellow agility ladder lying on the floor, rows of coloured cones, low hurdles, wooden balance boards, big exercise balls on a rack, gymnastic rings, a small climbing wall with coloured holds at the back, plain light walls with green accents."
         },
         "backgrounds/precision_room.jpg": {
             "kind": "background",
-            "prompt": "A calm wooden dojo with a bamboo garden behind large windows, archery targets at the end of the room, a dart board, yellow mats, warm light."
+            "prompt": "A calm and large wooden dojo used to practise archery and darts. The camera is at the height of the eyes of a standing person and looks straight ahead. At the far end, in front of a thick solid wall of dark wood and straw, three round archery targets with coloured rings. On the right wall, a dart board and a rack with bows and arrows. On the left side only, large sliding doors open on a bamboo garden. Yellow mats along the walls, polished wooden floor, warm light."
         },
         "backgrounds/charm_room.jpg": {
             "kind": "background",
-            "prompt": "A glamorous dressing room with mirrors surrounded by light bulbs, a rack of sparkling costumes, a make-up table, a small photo studio backdrop, purple accents."
+            "prompt": "A real professional photo studio, during the preparation of a shooting. The camera is at the height of the eyes of a standing person and looks straight ahead. At the back, a wide roll of lilac paper hangs from the ceiling and curves down onto the floor, with a high stool on it. Two big white softboxes on stands on both sides, a silver umbrella light, a camera on a tripod in the foreground, cables on the floor. On the left, a rack of sparkling stage costumes; on the right, a make-up table with brushes and a lamp. Concrete walls, purple accents, high ceiling with metal rails and spotlights."
         },
         "backgrounds/multisports_room.jpg": {
             "kind": "background",
-            "prompt": "An indoor multi-sport hall with a green synthetic lane, court lines of many colours, a basketball hoop, a vaulting horse, a huge toy duck buoy in a corner, dynamic lighting."
+            "prompt": "A large multi-sport hall in a modern sports centre, full of equipment. {gym} A smooth blue floor with court lines of several colours, a basketball hoop on the back wall, a handball goal, wall bars, a wooden vaulting horse, a fencing rack, a table tennis table, a cart full of balls, a swim ring in the shape of a yellow duck on a bench. Wooden walls, high windows with warm daylight."
         },
         "backgrounds/polyvalente_room.jpg": {
             "kind": "background",
@@ -1185,7 +1229,7 @@
         },
         "backgrounds/job_room.jpg": {
             "kind": "background",
-            "prompt": "A small open-plan office with a black table, a laptop, a pizza delivery bag, a mover's trolley with cardboard boxes, a pin board covered with small blank notes, daylight."
+            "prompt": "A friendly and lively open-plan office in an old brick building, in the morning. The camera is at the height of the eyes of a standing person and looks straight ahead. Large light wood desks with laptops, colourful chairs, warm hanging lamps, many green plants, a comfortable yellow sofa with cushions and a coffee corner. On one desk, a red pizza delivery bag; next to it, a mover's trolley with cardboard boxes. On the brick wall, a big cork board covered with small blank coloured notes. Large windows, sunlight on the wooden floor."
         },
         "backgrounds/training_center.jpg": {
             "kind": "background",
@@ -1197,7 +1241,7 @@
         },
         "backgrounds/cryotherapy_room.jpg": {
             "kind": "background",
-            "prompt": "A futuristic cryotherapy room with a glowing ice bath and an icy vapour, blue tiled walls, frost on the windows, cold cyan light."
+            "prompt": "The cryotherapy room of a modern sports clinic. The camera is at the height of the eyes of a standing person and looks straight ahead. In the centre, a tall upright white cryotherapy cabin for one person, with its curved door open, a padded dark blue interior and a thick cold white vapour flowing out of it onto the floor. Next to it, a control panel with a blue screen without any text. At the back, a large walk-in cold chamber with a frosted glass door and a blue light inside. On the right, a wooden bench with a white bathrobe, thick gloves, a woollen headband and slippers, and a few towels. Clean white and blue walls, soft cyan light."
         },
         "backgrounds/secret_affairs_room.jpg": {
             "kind": "background",

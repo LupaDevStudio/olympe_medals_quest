@@ -319,11 +319,16 @@ def load_images_dict() -> dict[str, dict]:
         images[name] = {
             **image, "name": name, "prompt": complete_prompt(
                 data, kind=image["kind"], prompt=image["prompt"], style=image.get("style"))}
+        # The same description can be compared with several styles
+        if "styles" in image:
+            image = {**image, "alternatives": [
+                {"label": label, "style": style, "prompt": image["prompt"]}
+                for label, style in image["styles"].items()]}
         # An image can have several compositions, to compare them
         if "alternatives" in image:
             images[name]["alternatives"] = [
                 {"references": image.get("references", []), **alternative, "prompt": complete_prompt(
-                    data, kind=image["kind"], prompt=alternative["prompt"],
+                    data, kind=alternative.get("kind", image["kind"]), prompt=alternative["prompt"],
                     style=alternative.get("style"))}
                 for alternative in image["alternatives"]]
             images[name].update(images[name]["alternatives"][0])
