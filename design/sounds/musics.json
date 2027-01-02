@@ -1,37 +1,99 @@
 {
     "emotion": {
+        "title": "Emotional scenes",
         "use": "Lettre de Stygia, retour sans médaille, déception d'Ariane",
         "duration": 110,
         "prompt": "A tender and melancholic orchestral piece for an emotional scene of a light-hearted story game, 68 BPM, 4/4, D major. A felt piano plays a simple, fragile melody alone, then a solo cello answers it, joined by a warm string quartet and a distant harp. The mood is wistful but hopeful, never tragic. Intimate, close recording, soft dynamics, the arrangement stays sparse so that a dialogue can be read over it. Instrumental only, no vocals, no choir."
     },
     "panic": {
+        "title": "Hector's panic",
         "use": "Paniques d'Hector, potions ratées",
         "duration": 80,
         "prompt": "A mischievous comedy cue for a cartoonish story game, 132 BPM, 4/4, G minor. Tiptoeing pizzicato strings, a clumsy bassoon and a muted trumpet that argues with it, xylophone runs, brushed snare and a tuba on the beat. It sounds like a very anxious man trying to hide a small disaster. Playful stops and starts, light orchestration, dry close recording, constant energy without any big climax. Instrumental only, no vocals, no choir."
     },
     "intrigue": {
+        "title": "Narcisse's theme",
         "use": "Narcisse, la salle secrète, les carnets volés",
         "duration": 90,
         "prompt": "A sly and elegant spy jazz cue, 104 BPM, 4/4 with swing, C minor. Walking upright bass, finger snaps, brushed drums, vibraphone, a smoky clarinet playing a sneaky chromatic melody, and short stabs of muted brass. It describes a vain and charming lawyer with dubious plans, more amusing than dangerous. Film noir atmosphere, small club sound, steady groove without any big climax. Instrumental only, no vocals, no choir."
     },
     "diana": {
+        "title": "Diana's theme",
         "use": "Thème de Diane",
         "duration": 100,
         "prompt": "A bright, affectionate theme for a cheerful little sister who is a young doctor, 112 BPM, 4/4, F major. A bouncy ukulele and a glockenspiel carry a catchy whistled-like melody played by a flute, with light hand claps, a soft kick, a warm electric bass and a few pizzicato strings. The middle section becomes more tender with an acoustic guitar and a piano. Sunny, sincere and a little clumsy, clean acoustic production. Instrumental only, no vocals, no choir."
     },
     "tension": {
+        "title": "Last round of the FIGHT",
         "use": "Dernière manche des épreuves du FIGHT",
         "duration": 75,
         "prompt": "A suspenseful sport final cue, 140 BPM, 4/4, E minor. Driving staccato strings, ticking percussion like a stopwatch, deep taiko drums, a pulsing synth bass and rising brass swells that never fully resolve. It keeps the listener on the edge of the seat from the first second until the last one. Epic but clear and modern hybrid orchestral production, constant intensity, no slow introduction. Instrumental only, no vocals, no choir."
     },
     "olympe_ending": {
+        "title": "Olympe's ending",
         "use": "Fin d'Olympe",
         "duration": 130,
         "prompt": "The grand heartwarming finale of a light-hearted story game, about a long friendship, 96 BPM, 4/4, B flat major. It starts with a shy piano and a solo clarinet, then a full orchestra opens with soaring strings, noble French horns, timpani and sparkling glockenspiel, like fireworks over a stadium at night. The theme is proud, enthusiastic and generous, for a president who has finally reached her childhood dream. It finishes softly with the piano and a harp. Lush cinematic recording. Instrumental only, no vocals, no choir."
     },
     "ariane_ending": {
+        "title": "Ariane's ending",
         "use": "Fin d'Ariane",
         "duration": 130,
         "prompt": "An intimate romantic finale for a love confession under the stars, 72 BPM, 3/4 waltz, A major. A nylon-string guitar and a soft piano share a delicate melody, joined by a warm viola, a gentle upright bass, brushes and a small string section that blooms in the middle before becoming quiet again. The mood is sincere, a little shy and luminous. Warm analog recording, plenty of space, no big climax. Instrumental only, no vocals, no choir."
+    },
+    "game_title": {
+        "title": "Title screen",
+        "use": "Écran titre",
+        "duration": 120,
+        "prompt": "The main theme of a light-hearted sport management game about a tiny island which dreams of gold medals, 124 BPM, 4/4, B flat major. It opens immediately with a bright brass fanfare and timpani, then a catchy, singable melody is played by French horns and doubled by a flute, over energetic strings, claps, a snare and a ukulele which reminds of the island. Heroic but smiling, full of hope and self-mockery. Polished orchestral pop production, constant energy, no slow introduction. Instrumental only, no vocals, no choir."
+    },
+    "game": {
+        "title": "Main music",
+        "use": "Menus de la partie, entre les trimestres",
+        "duration": 180,
+        "prompt": "Relaxed background music for the menus of a management game, to be listened to for a long time without getting tired, 96 BPM, 4/4, B flat major. Warm electric piano chords, a soft plucked ukulele, a round bass, brushed drums and light shakers, with short, discreet phrases passing from a marimba to a flute and a clarinet. Sunny Mediterranean morning, calm concentration, quiet optimism. Steady soft dynamics, sparse arrangement, no catchy lead, no climax, no break. Instrumental only, no vocals, no choir."
+    },
+    "fight": {
+        "title": "FIGHT's theme",
+        "use": "Épreuves et résultats du FIGHT",
+        "duration": 140,
+        "prompt": "Energetic music for a great international sport competition in a gigantic stadium, 146 BPM, 4/4, D minor then F major. Pounding toms and stadium claps, driving staccato strings, distorted bass, powerful brass stabs and a determined French horn theme, with short rhythmic breaks. Bold, athletic and a little over the top, like an epic broadcast of very absurd sports. Modern hybrid orchestral production, steady intensity from the first second, clear enough to stay pleasant in a loop. Instrumental only, no vocals, no choir."
+    },
+    "fight_ceremony": {
+        "title": "FIGHT's ceremony",
+        "use": "Discours d'Atlas, remises de médailles",
+        "duration": 120,
+        "prompt": "Solemn and triumphant music for the opening ceremony and the medals of an international sport festival, 76 BPM, 4/4, E flat major. Noble brass chorale, rolling timpani, soft cymbal swells, sweeping strings and a proud trumpet theme, with a quieter middle section for French horns and harp during which somebody can speak. Majestic, slightly pompous, as if the organiser took himself very seriously. Large concert hall recording, broad phrases, no sudden silence. Instrumental only, no vocals, no choir."
+    },
+    "olympe": {
+        "title": "Olympe's theme",
+        "use": "Thème d'Olympe, présidente enthousiaste",
+        "duration": 110,
+        "prompt": "The theme of an elegant and wildly enthusiastic young president of a tiny island, 132 BPM, 4/4, G major. Bouncing pizzicato strings and a confident clarinet carry a playful, upward melody, answered by sparkling glockenspiel and short brass exclamations, over a light marching snare and a walking bass. It sounds like somebody who walks fast, has a new idea every minute and never doubts. Witty, bright and classy, clean orchestral production, constant momentum. Instrumental only, no vocals, no choir."
+    },
+    "ariane": {
+        "title": "Ariane's theme",
+        "use": "Thème d'Ariane, journaliste, scènes tendres",
+        "duration": 120,
+        "prompt": "The gentle theme of a curious and sincere journalist, with a hint of a budding love story, 74 BPM, 4/4, A major. A nylon-string guitar plays delicate arpeggios under a simple, thoughtful piano melody, joined by a warm cello, soft electric piano pads and very light brushes. Curious, tender and a little shy, like a long conversation at the end of the afternoon. Intimate warm recording, soft dynamics, sparse enough to read a dialogue over it, no climax. Instrumental only, no vocals, no choir."
+    },
+    "catch_it": {
+        "title": "Midas's theme",
+        "use": "Midas et Daphnée, les rivaux d'Hesperia",
+        "duration": 95,
+        "prompt": "The theme of two rich, charming and hypocritical rivals who smile while they set traps, 92 BPM, 4/4, D minor. A mischievous comic tango: plucked double bass, a sly accordion, a mannered harpsichord and pizzicato strings, with a muted trumpet and a solo violin which slides between the notes in a slightly mocking way. Luxurious, elegant and untrustworthy, more funny than threatening. Dry close recording, steady groove, no big climax. Instrumental only, no vocals, no choir."
+    },
+    "canteen": {
+        "title": "Theresa's theme",
+        "use": "La cantine de Thérèse",
+        "duration": 130,
+        "prompt": "Cheerful old-fashioned ragtime for the canteen of a generous eighty-year-old cook, 104 BPM, 2/4, C major. A slightly out-of-tune upright piano plays a syncopated, good-humoured melody with a stride left hand, with a discreet tuba, a washboard and a few clarinet answers. It feels like an old radio on the kitchen counter, steaming soup and too much food on the plate. Warm vintage sound, lively but never frantic, constant mood. Instrumental only, no vocals, no choir."
+    },
+    "generic": {
+        "title": "Credits",
+        "use": "Générique de fin",
+        "duration": 90,
+        "is_looping": false,
+        "prompt": "The end credits of a light-hearted story game about an unlikely team which reached its dream, 100 BPM, 4/4, B flat major. Acoustic guitar and ukulele strums, a warm piano, hand claps and a whistled-like flute melody, then strings and French horns come in for a generous, grateful chorus. Joyful with a touch of nostalgia, like a last look at the island from the ferry. The piece has a clear final chord which fades away naturally. Bright acoustic pop production. Instrumental only, no vocals, no choir."
     }
 }

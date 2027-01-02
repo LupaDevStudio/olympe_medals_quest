@@ -209,14 +209,30 @@ class TestApp(unittest.TestCase):
         music, content_type = self.studio.get_media(name, "2", "1")
         self.assertEqual((music[:4], content_type), (b"OggS", "audio/ogg"))
         folder = self.output.parent / "game"
+        folder.mkdir()
+        (folder / "emotion.mp3").write_bytes(b"previous")
+        credits_path = self.output.parent / "credits.json"
+        kit.save_json(credits_path, {"musics": {"emotion": {"author": "Somebody"}, "game": {}}})
         with mock.patch.object(
-                media.generate_musics.install_musics, "__defaults__", (folder,)):
+                media.generate_musics.install_musics, "__defaults__", (folder,)), \
+                mock.patch.object(media.generate_musics, "CREDITS_PATH", credits_path):
             self.assertEqual(collection.install(), 1)
+        # The previous music is replaced, with its author in the credits
         self.assertEqual([path.name for path in folder.iterdir()], ["emotion.ogg"])
+        backup = media.generate_musics.OUTPUT_FOLDER / "backup" / "emotion.mp3"
+        self.assertEqual(backup.read_bytes(), b"previous")
+        self.assertNotEqual(kit.load_json(credits_path)["musics"]["emotion"]["author"], "Somebody")
         self.assertRaises(SystemExit, self.studio.choose, name, 1)
         self.assertRaises(SystemExit, self.studio.choose, "musics/../secret", 1)
         self.studio.choose(name, None)
         self.assertEqual(collection.get_choices(), {})
+
+    def test_current_musics(self):
+        states = {image["name"]: image for image in self.studio.get_state()["images"]}
+        for path in media.generate_musics.MUSICS_FOLDER.iterdir():
+            name = f"musics/{path.stem}"
+            self.assertTrue(states[name]["has_current"], name)
+            self.assertEqual(self.studio.get_media(name, "current", "")[0], path.read_bytes())
 
     def test_videos(self):
         name = "videos/office"

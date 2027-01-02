@@ -98,6 +98,9 @@ python scripts/generate_assets.py
 | `tension` | Dernière manche de chaque épreuve | La musique du FIGHT |
 | `olympe_ending` | Fin d'Olympe | Le thème d'Olympe |
 | `ariane_ending` | Fin d'Ariane | Le thème d'Ariane |
+| `game_title`, `game`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
+
+Une musique installée remplace l'ancienne, qui est déplacée dans `output/backup`, et met à jour le générique (`licenses/credits.json`).
 
 Les scènes sont déjà reliées : il suffit que le fichier existe dans `resources/musics`.
 

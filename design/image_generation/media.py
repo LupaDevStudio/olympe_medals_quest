@@ -79,6 +79,12 @@ class Collection():
         """
         return ""
 
+    def get_current(self, name: str) -> Path | None:  # pylint: disable=unused-argument
+        """
+        Get the file which is now in the game, to compare it with the variants.
+        """
+        return None
+
     def get_source(self, name: str) -> Path | None:  # pylint: disable=unused-argument
         """
         Get the image from which a file is made, if there is one.
@@ -97,7 +103,7 @@ class Collection():
         """
         raise NotImplementedError
 
-    def read(self, path: Path, version: str) -> bytes:  # pylint: disable=unused-argument
+    def read(self, name: str, path: Path, version: str) -> bytes:  # pylint: disable=unused-argument
         """
         Get the content of a variant for the browser.
         """
@@ -143,18 +149,21 @@ class Musics(Collection):
             comfy=self.comfy, musics={name: self.musics[name]},
             number_variants=last_number + count, first_number=last_number + 1)
 
-    def read(self, path: Path, version: str) -> bytes:
+    def get_current(self, name: str) -> Path | None:
+        return generate_musics.find_installed_music(name)
+
+    def read(self, name: str, path: Path, version: str) -> bytes:
         # The browser asks for the same file several times
         with self.lock:
-            return self.prepare(path, version)
+            return self.prepare(path, version, self.musics[name].get("is_looping", True))
 
     @staticmethod
     @lru_cache(maxsize=8)
-    def prepare(path: Path, _version: str) -> bytes:
+    def prepare(path: Path, _version: str, is_looping: bool) -> bytes:
         """
         Get a music as it will be in the game. The version is only there to update the cache.
         """
-        return generate_musics.prepare_music(path)
+        return generate_musics.prepare_music(path, is_looping)
 
     def install(self) -> int:
         """

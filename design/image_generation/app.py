@@ -121,7 +121,8 @@ def get_states_of_collection(group: str, collection: Collection) -> list[dict]:
         source = collection.get_source(name)
         source_time = 0. if source is None else get_time(source)
         states.append({
-            "name": f"{group}/{name}", "choice": choices.get(name), "variants": [
+            "name": f"{group}/{name}", "choice": choices.get(name),
+            "has_current": collection.get_current(name) is not None, "variants": [
                 {"number": number, "model": collection.get_label(path),
                  "version": int(get_time(path) * 1000), "is_old": get_time(path) < source_time}
                 for number, path in collection.get_variants(name).items()]})
@@ -437,11 +438,16 @@ class Studio():
         """
         collection, short_name = self.find_collection(name)
         path = None
-        if collection is not None and number.isdigit():
+        if collection is not None and number == "current":
+            current_path = collection.get_current(short_name)
+            if current_path is not None:
+                return current_path.read_bytes(), {
+                    ".mp3": "audio/mpeg"}.get(current_path.suffix, collection.content_type)
+        elif collection is not None and number.isdigit():
             path = collection.get_variants(short_name).get(int(number))
         if path is None:
             raise SystemExit(f"Unknown variant: {name} {number}")
-        return collection.read(path, version), collection.content_type
+        return collection.read(short_name, path, version), collection.content_type
 
 
 class Handler(BaseHTTPRequestHandler):

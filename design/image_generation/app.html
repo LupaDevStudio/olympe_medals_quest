@@ -55,6 +55,7 @@
   .video .variant > button:first-child { height: auto; }
   .music .variant { width: min(100%, 420px); background: var(--card); border: 2px solid var(--line);
     border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .music .variant.current { border-style: dashed; }
   .music .variant.chosen { border-color: var(--gold); }
   .music .variant span { position: static; margin-right: auto; text-shadow: none; }
   .music audio { width: 100%; height: 38px; }
@@ -123,6 +124,9 @@ const FEMININE = {
   Ravi: 'Ravie', Fier: 'Fière', Songeur: 'Songeuse', Surpris: 'Surprise', Fâché: 'Fâchée', Embarrassé: 'Embarrassée',
   Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
 const NAMES = {
+  game_title: 'Écran titre', game: 'Menus du jeu', fight: 'FIGHT', fight_ceremony: 'Cérémonie du FIGHT',
+  olympe: 'Thème d\'Olympe', ariane: 'Thème d\'Ariane', catch_it: 'Thème de Midas et Daphnée',
+  canteen: 'Cantine de Thérèse', generic: 'Générique',
   emotion: 'Émotion', panic: 'Panique', intrigue: 'Intrigue', diana: 'Thème de Diane', tension: 'Tension',
   olympe_ending: 'Fin d\'Olympe', ariane_ending: 'Fin d\'Ariane', title: 'Écran titre' };
 const KINDS = {
@@ -228,6 +232,12 @@ async function playLoop(player) {
   player.currentTime = Math.max(0, player.duration - 6);
   player.play();
 }
+/** Music which is now in the game, to compare it with the new ones. */
+function createCurrentMusic(name) {
+  const player = getPlayer('audio', getUrl(name, { number: 'current', version: getImage(name).choice ?? 0 }));
+  player.ariaLabel = `${getLabel(name)}, version actuelle du jeu`;
+  return create('div', { className: 'variant current' }, create('span', { textContent: 'Actuelle, dans le jeu' }), player);
+}
 function createMusic(name, variant, choice) {
   const player = getPlayer('audio', getUrl(name, variant)), isChosen = variant.number === choice;
   player.ariaLabel = `${getLabel(name)}, variante ${variant.number}`;
@@ -263,7 +273,8 @@ function createRow(image) {
       onclick: () => openViewer(needs[0], getImage(needs[0]).choice, name) }));
   }
   const isMusic = kind === 'music';
-  const list = create('div', { className: 'variants' }, ...variants.map(variant => create('div',
+  const current = isMusic && image.has_current ? [createCurrentMusic(name)] : [];
+  const list = create('div', { className: 'variants' }, ...current, ...variants.map(variant => create('div',
     { className: variant.number === choice ? 'variant chosen' : 'variant' },
     ...isMusic ? createMusic(name, variant, choice) : [create('button', {
       onclick: () => choose(name, variant.number), ariaLabel: `Choisir la variante ${variant.number}`,

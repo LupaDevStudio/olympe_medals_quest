@@ -1,12 +1,12 @@
 {
     "musics": {
+        "game_title": {
+            "title_in_game": "Title screen",
+            "title": "Background inspiring",
+            "author": "Dmytro Kuvalin",
+            "link": "https://pixabay.com/music/corporate-background-inspiring-207551/"
+        },
         "game": {
-            "game_title": {
-                "title_in_game": "Title screen",
-                "title": "Background inspiring",
-                "author": "Dmytro Kuvalin",
-                "link": "https://pixabay.com/music/corporate-background-inspiring-207551/"
-            },
             "title_in_game": "Main music",
             "title": "Challenging Victory",
             "author": "Musictown",

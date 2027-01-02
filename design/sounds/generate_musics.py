@@ -17,6 +17,7 @@ Usage, from the root folder of the project (numpy, Pillow and soundfile are requ
 
 import argparse
 import io
+import shutil
 import sys
 import urllib.parse
 from fnmatch import fnmatch
@@ -54,6 +55,10 @@ MUSICS_FOLDER = FOLDER.parents[1] / "resources" / "musics"
 OUTPUT_FOLDER = FOLDER / "output"
 MODELS_PATH = FOLDER / "models.json"
 WORKFLOWS_FOLDER = FOLDER / "workflows"
+CREDITS_PATH = FOLDER.parents[1] / "licenses" / "credits.json"
+# Text displayed in the credits for the generated musics
+MODEL_CREDIT = "Created with ACE Music v1 Flash"
+AUTHOR = "Lupa Dev Studio"
 
 # Loudness of the musics of the game, in LUFS
 LOUDNESS = -17.5
@@ -187,7 +192,7 @@ def create_loop(signal: np.ndarray, size: int) -> np.ndarray:
     return result
 
 
-def prepare_music(path: Path) -> bytes:
+def prepare_music(path: Path, is_looping: bool = True) -> bytes:
     """
     Get a music as it is in the game: without silence, looped and with the right volume.
 
@@ -195,6 +200,8 @@ def prepare_music(path: Path) -> bytes:
     ----------
     path : Path
         Variant created by the model.
+    is_looping : bool, optional (default is True)
+        Whether the end is mixed with the beginning.
 
     Returns
     -------
@@ -203,7 +210,9 @@ def prepare_music(path: Path) -> bytes:
         to mp3.
     """
     signal, sample_rate = soundfile.read(path, always_2d=True)
-    signal = create_loop(trim_silence(signal), size=int(LOOP_OVERLAP * sample_rate))
+    signal = trim_silence(signal)
+    if is_looping:
+        signal = create_loop(signal, size=int(LOOP_OVERLAP * sample_rate))
     signal = normalize(signal, sample_rate=sample_rate, loudness=LOUDNESS)
     content = io.BytesIO()
     with soundfile.SoundFile(
@@ -214,9 +223,30 @@ def prepare_music(path: Path) -> bytes:
     return content.getvalue()
 
 
+def find_installed_music(name: str, folder: Path = MUSICS_FOLDER) -> Path | None:
+    """
+    Get the file of a music in the game, whatever its format.
+    """
+    return next(iter(sorted(folder.glob(f"{name}.*"))), None)
+
+
+def update_credits(names: list[str], musics: dict[str, dict]) -> None:
+    """
+    Replace the authors of the previous musics in the credits of the game.
+    """
+    credits_dict = load_json(CREDITS_PATH)
+    for name in names:
+        credits_dict["musics"][name] = {
+            "title_in_game": musics[name]["title"], "title": MODEL_CREDIT, "author": AUTHOR,
+            "link": ""}
+    save_json(CREDITS_PATH, credits_dict)
+
+
 def install_musics(musics: dict[str, dict], folder: Path = MUSICS_FOLDER) -> list[str]:
     """
-    Put the chosen variants in the game, the first one by default.
+    Put the chosen variants in the game, the first one by default, and update the credits.
+
+    The musics which are replaced are moved to the folder output/backup.
 
     Returns
     -------
@@ -229,8 +259,16 @@ def install_musics(musics: dict[str, dict], folder: Path = MUSICS_FOLDER) -> lis
         path = get_variant_path(name=name, number=choices.get(name, 1))
         if not path.exists():
             continue
-        save_bytes(folder / f"{name}.ogg", prepare_music(path))
+        content = prepare_music(path, is_looping=musics[name].get("is_looping", True))
+        previous = find_installed_music(name=name, folder=folder)
+        # Only the original music is kept, not the previous generated ones
+        if previous is not None and previous.suffix != ".ogg":
+            backup_folder = OUTPUT_FOLDER / "backup"
+            backup_folder.mkdir(parents=True, exist_ok=True)
+            shutil.move(previous, backup_folder / previous.name)
+        save_bytes(folder / f"{name}.ogg", content)
         list_installed.append(name)
+    update_credits(names=list_installed, musics=musics)
     return list_installed
 
 #################
