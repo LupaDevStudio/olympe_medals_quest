@@ -137,6 +137,8 @@ const getGroupName = id => description.groups[id] ?? GROUPS[id];
 const isTodo = image => image.choice === null;
 /** Images which must be chosen before the generation of this one. */
 const getMissing = name => description.images[name].needs.filter(need => getImage(need).choice === null);
+// The model is only useful when the variants are made by several ones, or to remember it
+const getNumber = ({ number, model }) => (model ? `${number} · ${model}` : String(number));
 const isOld = image => image.variants.some(variant =>
   variant.is_old && (image.choice === null || image.choice === variant.number));
 const getGroupImages = id => state.images.filter(({ name }) => description.images[name].group === id);
@@ -206,7 +208,7 @@ function createRow(image) {
       onclick: () => choose(name, variant.number), ariaLabel: `Choisir la variante ${variant.number}`,
       ariaPressed: String(variant.number === choice) },
     create('img', { src: getUrl(name, variant), loading: 'lazy', alt: '' })),
-    create('span', { textContent: variant.number }),
+    create('span', { textContent: getNumber(variant) }),
     create('button', {
       className: 'zoom', textContent: 'Agrandir', onclick: () => openViewer(name, variant.number) }))));
   const note = create('input', {
@@ -280,7 +282,7 @@ function showViewed() {
   if (variant === undefined) { $('viewer').close(); return; }
   const url = getUrl(viewed.name, variant, true), image = $('viewer').querySelector('img');
   if (image.getAttribute('src') !== url) { image.src = url; }
-  $('viewer').querySelector('strong').textContent = `${getLabel(viewed.name)}, variante ${viewed.number}`;
+  $('viewer').querySelector('strong').textContent = `${getLabel(viewed.name)}, variante ${getNumber(variant)}`;
   const { zoomed } = viewed;
   if (zoomed) { $('viewer').querySelector('strong').textContent = 'Cliquez sur ce que le zoom doit montrer'; }
   image.style.cursor = zoomed ? 'crosshair' : '';
@@ -335,10 +337,12 @@ $('install').onclick = () => {
   }
 };
 $('copy').onclick = async () => {
-  const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0))
-    .map(({ name, choice }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${choice}`}${state.notes[name] ? ` (${state.notes[name]})` : ''}`);
+  const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0)
+    // To know which model is the best for the places
+    || (['backgrounds', 'arenas'].includes(description.images[name].group) && choice !== null))
+    .map(({ name, choice, variants }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${getNumber(variants.find(({ number }) => number === choice) ?? { number: choice })}`}${state.notes[name] ? ` (${state.notes[name]})` : ''}`);
   await navigator.clipboard.writeText(lines.join('\n') || 'Toutes les images générées sont choisies.');
-  showMessage('Bilan copié : images sans choix et remarques.');
+  showMessage('Bilan copié : images sans choix, remarques et décors choisis.');
 };
 
 async function refresh() {

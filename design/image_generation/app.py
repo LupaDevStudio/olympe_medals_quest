@@ -73,6 +73,14 @@ def get_time(path: Path) -> float:
         return 0
 
 
+@lru_cache(maxsize=None)
+def get_model_name(path: Path, time: float) -> str:
+    """
+    Get the model of a variant. The time of the file is given to read it again if it changes.
+    """
+    return kit.get_model_name(path)
+
+
 def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
     """
     Get the variants of an image, and whether they were made before the current reference.
@@ -88,7 +96,7 @@ def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
     for path in kit.get_variants(name):
         time = get_time(path)
         variants.append({
-            "number": int(path.stem),
+            "number": int(path.stem), "model": get_model_name(path, time),
             # The address changes with the file, so that the browser does not show an old one
             "version": int(max(time, get_time(kit.get_cutout_path(path))) * 1000),
             "is_old": time < reference_time})

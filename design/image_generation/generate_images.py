@@ -39,7 +39,8 @@ from PIL import (
     ImageFilter,
     ImageFont,
     ImageOps,
-    ImageStat
+    ImageStat,
+    PngImagePlugin
 )
 
 #################
@@ -98,6 +99,8 @@ TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 EDIT_KINDS = [
     "background_edit", "arena_edit", "reference", "retouch", "expression", "frame", "full_body",
     "ending"]
+# Models of the other kinds, which are neither made from a text nor by modifying an image
+MODEL_NAMES = {"zoom": "Real-ESRGAN"}
 # Kinds made from images already generated, without any model
 DERIVED_KINDS = ["compose", "neutral"]
 
@@ -209,20 +212,33 @@ def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None
 
 def follow_style_models(data: dict, image: dict) -> dict:
     """
-    Give to a place the style of others already chosen, which a text is not enough to describe.
+    Give to a place the style of others already chosen.
 
-    Each variant uses one of the models in turn, to compare them.
+    The variants compare two ways to do it, in turn: the model which has created these places, with
+    the same description of the style, and the one which modifies an image, with the place as model.
     """
+    kind, prompt = image["kind"], image["prompt"]
     models = data["style_models"]
-    prompt = complete_prompt(
-        data, kind=image["kind"], prompt=models["prompt"].replace("{prompt}", image["prompt"]))
+    alternatives = [{
+        "kind": kind, "references": [],
+        "prompt": complete_prompt(
+            data, kind=kind, prompt=prompt, style="model_arena" if kind == "arena" else "model")}]
+    alternatives += [{
+        "kind": f"{kind}_edit", "references": [reference],
+        "prompt": complete_prompt(
+            data, kind=kind, prompt=models["prompt"].replace("{prompt}", prompt))}
+        for reference in models["references"]]
     return {
-        "kind": f"{image['kind']}_edit",
-        "prompt": prompt,
-        "references": models["references"],
-        "alternatives": [
-            {"references": [reference], "prompt": prompt} for reference in models["references"]]
-    }
+        **alternatives[0], "kind": f"{kind}_edit", "references": models["references"],
+        "alternatives": alternatives}
+
+
+def get_model_name(path: Path) -> str:
+    """
+    Get the name of the model which has generated a variant, empty for the oldest ones.
+    """
+    with Image.open(path) as image:
+        return image.info.get("model", "")
 
 
 def load_images_dict() -> dict[str, dict]:
@@ -937,6 +953,9 @@ def generate_images(
                 first_number, (len(strengths) if is_comparison else number_variants) + 1)]
         missing = [path for path in list_paths if not path.exists()]
         alternatives = image.get("alternatives", [])
+        # The variants made by the same model are generated together, to load it only once
+        if not is_comparison and alternatives != []:
+            missing.sort(key=lambda path: (int(path.stem) - 1) % len(alternatives))
         step = 1 if is_comparison or len(alternatives) > 1 or image["kind"] == "zoom" \
             else batch_size
         for position in range(0, len(missing), step):
@@ -971,7 +990,10 @@ def generate_images(
                 if image["kind"] == "zoom":
                     result = ImageOps.fit(
                         result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)
-                result.save(path)
+                information = PngImagePlugin.PngInfo()
+                information.add_text("model", MODEL_NAMES.get(
+                    image["kind"], "FLUX" if image["kind"] in EDIT_KINDS else "Z-Image"))
+                result.save(path, pnginfo=information)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "
                 f"{(time.time() - start) / len(batch):.0f} s per image", flush=True)
