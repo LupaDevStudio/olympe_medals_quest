@@ -193,7 +193,7 @@ class Videos(Collection):
         return SIZE_NAMES.get(size_name, size_name)
 
     def get_source(self, name: str) -> Path | None:
-        return kit.get_chosen_variant(self.images[name])
+        return kit.get_final_variant(self.images[name])
 
     def get_choices(self) -> dict[str, int]:
         return generate_videos.get_choices()

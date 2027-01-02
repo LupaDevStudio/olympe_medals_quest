@@ -115,9 +115,11 @@ def create_archive(images: dict[str, dict]) -> bytes:
     descriptions = {}
     for name, image in images.items():
         section = get_section(name)
-        path = next((
-            path for path in kit.get_variants(name) if int(path.stem) == choices.get(name)), None)
-        if section is None or path is None:
+        if section is None or name not in choices:
+            continue
+        # The harmonized place replaces the original one
+        path = kit.get_final_variant(name)
+        if path is None:
             continue
         label = Path(name).stem
         reduced = open_image(path)
@@ -125,7 +127,7 @@ def create_archive(images: dict[str, dict]) -> bytes:
         reduced.thumbnail((MAX_SIZE, MAX_SIZE), Image.Resampling.LANCZOS)
         sections.setdefault(section, {})[label] = reduced
         descriptions[name] = {
-            "variant": choices[name], "model": kit.get_model_name(path), "size": size,
+            "variant": int(path.stem), "model": kit.get_model_name(path), "size": size,
             "kind": image["kind"], "prompt": image["prompt"]}
     if descriptions == {}:
         raise SystemExit("Choisissez d'abord au moins un décor, une arène ou un personnage.")

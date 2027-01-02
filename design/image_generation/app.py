@@ -61,6 +61,8 @@ def get_group(name: str, characters: list[str]) -> str:
     character_id = parts[-1].split("_")[-1] if len(parts) == 2 else parts[1] if len(parts) > 2 else ""
     if parts[0] in ("references", "retouches", "characters") and character_id in characters:
         return character_id
+    if parts[0] == "passes":
+        return "passes"
     if parts[-1].startswith("arena_"):
         return "arenas"
     return parts[0] if parts[0] in ("backgrounds", "title") else "others"
@@ -287,6 +289,11 @@ class Studio():
             return
         old_variants = kit.get_variants(name)
         last_number = max((int(path.stem) for path in old_variants), default=0)
+        image = self.images[name]
+        if image["kind"] in kit.PASS_KINDS:
+            # All the intensities are compared, from the original place to the most modified one
+            count = len(image["alternatives"])
+            last_number += -last_number % count
         kit.generate_images(
             comfy=self.comfy, images={name: self.images[name]},
             number_variants=last_number + count, batch_size=self.batch_size,

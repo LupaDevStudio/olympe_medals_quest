@@ -7,7 +7,8 @@
         "scene": "Clean and polished digital background of a visual novel: large smooth surfaces with soft airbrushed gradients, simple volumes, precise straight edges, few small details, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: all the important details are in the upper half of the image. No text.",
         "background_office": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
         "background_real": "Semi-realistic background of a visual novel, with the quality of a recent video game: life-size buildings and objects with realistic proportions, real materials, natural vegetation, smooth and clean surfaces with soft gradients, precise perspective, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
-        "background_life": "Clean and polished digital background of a visual novel, seen at a human scale: life-size places with realistic proportions and a real depth, large smooth surfaces with soft airbrushed gradients, precise perspective and straight edges, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text."
+        "background_life": "Clean and polished digital background of a visual novel, seen at a human scale: life-size places with realistic proportions and a real depth, large smooth surfaces with soft airbrushed gradients, precise perspective and straight edges, soft cinematic lighting, rich but slightly desaturated colours. Vertical composition: the main subject and all the important details are in the upper half of the image, the lower half is a simple floor or foreground. The place is empty, without any people, unless described. No text.",
+        "pass": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, rich but slightly desaturated colours, crisp details. Smooth painted surfaces, soft gradients, clean edges, small details simplified. The place is empty, without any people. No text."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -1253,6 +1254,83 @@
         "backgrounds/arena_track.jpg": {
             "kind": "arena",
             "prompt": "The athletics track of an immense modern stadium, just before a final. The red track with plain white lanes starts at the bottom of the image and goes away in a wide curve. In the foreground, on the edge of the smooth green lawn, a metal rack with a few javelins. In the middle, a high jump bar with a thick blue landing mat. {stands} Rows of white spotlights above the stands, deep blue evening sky."
+        }
+    },
+    "harmonization": {
+        "light": {
+            "smoothing": 0.04,
+            "saturation": 1,
+            "strengths": {
+                "légère": 0.15,
+                "moyenne": 0.22,
+                "forte": 0.3
+            },
+            "places": {
+                "canteen": "A warm canteen with wooden tables, metal chairs, copper hanging lamps, a brick wall, a cork board and dishes on the counter.",
+                "canteen_birthday": "A warm canteen decorated for a birthday, with colourful garlands, balloons, confetti, presents, a cake with candles, wooden tables, metal chairs, copper lamps and a brick wall.",
+                "conference_room": "A bright press conference room with a white table, microphones, a plain blue backdrop, rows of blue chairs and cameras on tripods.",
+                "sport_complex_3": "A gymnasium with a red floor, white walls, large windows, treadmills, exercise bikes, weight machines and benches.",
+                "sport_complex_4": "A modern gymnasium with a dark purple floor and ceiling, linear white lights, weight machines, a purple boxing ring and punching bags.",
+                "fight_reception": "A bright reception hall with high white arches, a glass wall, golden hanging lamps, a white desk, blue benches, luggage and tall plants.",
+                "fight_podium": "A white winners' podium in front of a green field in a big stadium in the evening, blue seats, spotlights and a deep blue sky.",
+                "fight_night": "A stone terrace at night with a balustrade and light bulbs, a dark blue sky with a full moon and golden fireworks.",
+                "hospital": "An infirmary with an adjustable bed, a mint green blanket and curtain, a drip stand, crutches and a white cabinet with medicine bottles.",
+                "strength_room": "A weights room with a black floor, a red light, dumbbells on racks, a squat rack and a huge tyre.",
+                "speed_room": "A row of treadmills in front of large windows with a view on the sea, a light floor and a blue running lane.",
+                "technique_room": "A training room with light green walls, a yellow agility ladder on the floor, cones, balance boards, exercise balls and a small climbing wall.",
+                "polyvalente_room": "A lounge with a lilac floor, red and black armchairs around a game table, large windows and a projector.",
+                "training_center": "A training hall with a light wooden floor with white lines, racks of dumbbells, white towels and large windows.",
+                "massage_room": "A pink massage room with a white massage table, rolled towels, candles and a mirror with a carved frame.",
+                "cryotherapy_room": "A light blue cryotherapy room with a white cabin with a dark blue seat, cold vapour, a screen, a bathrobe and a wooden bench.",
+                "arena_pool": "A competition swimming pool with turquoise water, red and white lane ropes, white starting blocks, a yellow duck swim ring and stands with blue seats.",
+                "arena_ring": "A boxing ring with red, white and blue ropes, a small table with a chessboard, white spotlights and dark blue stands.",
+                "arena_stage": "A show stage with red curtains, a disco ball, a row of treadmills, a blue and pink screen, a shiny floor and a jury table.",
+                "arena_piste": "A long illuminated fencing piste in a dark blue hall, colourful umbrellas in a rack, chairs and instruments of an orchestra in the background, stands with blue seats.",
+                "arena_gymnasium": "A gymnastics hall with blue mats, a wooden balance beam in the foreground, a slackline, rings, a coloured hopscotch and stands with blue seats."
+            }
+        },
+        "strong": {
+            "smoothing": 0.07,
+            "saturation": 1.1,
+            "strengths": {
+                "légère": 0.22,
+                "moyenne": 0.32,
+                "forte": 0.42
+            },
+            "places": {
+                "olympe_tv": "A large television showing a stadium on a slate blue wall with thin gold mouldings, a low blue cabinet, plants, and a hand in a navy blue sleeve holding a black remote control.",
+                "president_speech": "An auditorium with a wooden stage, a large white screen, a small man behind a lectern, dark blue curtains and rows of spectators seen from behind in the shadow.",
+                "stadium": "A big stadium on a sunny day, with blue seats in the foreground, a green field, a red running track and a blue sky.",
+                "sport_complex_1": "A very old wooden hangar with beams, broken windows, rays of sunlight, a cracked concrete floor, a bench, a bicycle and a bucket.",
+                "sport_complex_2": "An old hangar with dark metal walls, skylights, a concrete floor, a few weight machines, benches and mats.",
+                "sport_complex_5": "A modern sports centre with a glass roof, a light wooden floor, treadmills, weight machines, a boxing ring, a climbing tower and balconies.",
+                "boat": "The bow of an old wooden fishing boat with peeling white paint, suitcases, a clay vase and a coiled rope, a calm blue sea, a small green island and light clouds.",
+                "ferry": "The deck of an old ferry with rows of blue plastic seats, a green floor with a little straw, white railings, orange lifebuoys, a clay vase, a rope and the blue sea.",
+                "fight_harbour": "A harbour at the golden hour, with calm water, a stone quay, a round white car park, a white cruise ship, and a gigantic stadium with white arches.",
+                "fight_banquet": "A long banquet table with a white tablecloth in a garden at night, chairs, plates, a tiered cake, strings of light bulbs, trees and an illuminated white stadium.",
+                "pottery_studio": "A pottery workshop with stone walls, shelves full of clay vases, a potter's wheel, a wooden stool, sacks and buckets, warm sunlight coming from a window.",
+                "roundabout": "A street of white houses with blue shutters going down to the sea, a roundabout with a lawn and a golden medal statue, and a white van.",
+                "elysia_island": "A stone path with lavender, an olive tree and a low stone wall, white houses with tiled roofs on a hillside, a small harbour with a ferry and the blue sea.",
+                "precision_room": "A large wooden dojo with three archery targets, a dart board, bows, yellow mats, a polished wooden floor and sliding doors open on bamboos.",
+                "charm_room": "A photo studio with a wide lilac paper backdrop, a stool, two white softboxes, a camera on a tripod, a rack of costumes and a make-up table.",
+                "multisports_room": "A sports hall with a blue floor with white lines, a basketball hoop, a handball goal, wall bars, balls and a big yellow duck.",
+                "job_room": "An open-plan office with a brick wall, wooden desks, a laptop, a red delivery bag, plants, hanging lamps, a yellow sofa and a cork board with small notes.",
+                "secret_affairs_room": "A dark meeting room with wooden walls, a black table with a leather briefcase, black armchairs, a hanging lamp and a large black screen.",
+                "sports_3_room": "A luxurious sports centre with a marble floor, golden columns, a blue boxing ring, a climbing wall, a swimming pool and balconies.",
+                "arena_climbing": "A grey and wooden indoor climbing wall with colourful holds, two ladders, two archery targets, orange mats and wooden blocks.",
+                "arena_targets": "An indoor archery field with green artificial grass and white lines, a row of targets, a pink donut on a stand, a metal tower and stands with blue seats.",
+                "arena_hill": "A steep slope covered with green artificial grass in a big arena, a blue and white arch, a yellow cheese at the top, two big tree trunks and stands with blue seats.",
+                "arena_track": "A red athletics track with white lanes in a big stadium in the evening, a blue high jump mat, javelins on a rack, a green field and stands with blue seats."
+            }
+        },
+        "colors": {
+            "smoothing": 0.04,
+            "saturation": 1,
+            "strengths": {},
+            "places": {
+                "canteen_dark": "",
+                "canteen_candles": ""
+            }
         }
     },
     "kept_images": {

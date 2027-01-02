@@ -216,6 +216,73 @@ class TestImagePrompts(unittest.TestCase):
                 if len(descriptions) > 1:
                     self.assertTrue(all("label" in description for description in descriptions))
 
+    def test_harmonization(self):
+        images = kit.load_images_dict()
+        place_name, name = "backgrounds/ferry.jpg", "passes/ferry.jpg"
+        size = kit.GENERATION_SIZE["background"]
+        list_denoise: list[float] = []
+
+        class FakeComfy():
+            """Draw a plain image, which is much lighter than the place."""
+
+            def upload(self, path: Path) -> str:
+                return path.name
+
+            def run(self, workflow: dict) -> list[Image.Image]:
+                list_denoise.append(
+                    workflow[kit.get_node_id(workflow, "Sampler")]["inputs"]["denoise"])
+                return [Image.new("RGB", size, "#DDDDDD")]
+
+        with tempfile.TemporaryDirectory() as temporary_folder:
+            output = Path(temporary_folder)
+            with mock.patch.object(kit, "OUTPUT_FOLDER", output / "output"):
+                place = Image.new("RGB", size, "#406080")
+                ImageDraw.Draw(place).rectangle((0, 0, size[0], size[1] // 2), fill="#000000")
+                kit.save_png(kit.OUTPUT_FOLDER / "variants" / place_name / "1.png", place)
+                kit.generate_images(FakeComfy(), {name: images[name]}, 5, batch_size=4)
+                variants = kit.get_variants(name)
+                self.assertEqual([kit.get_model_name(path) for path in variants], [
+                    "originale", "couleurs", "Z-Image, légère", "Z-Image, moyenne",
+                    "Z-Image, forte"])
+                self.assertEqual(list_denoise, sorted(list_denoise))
+                self.assertEqual(len(list_denoise), 3)
+                with Image.open(variants[0]) as result:
+                    self.assertEqual(result.tobytes(), place.tobytes())
+                with Image.open(variants[1]) as colors, Image.open(variants[4]) as result:
+                    # The shadows are never black
+                    self.assertGreater(colors.getpixel((400, 200))[2], 15)
+                    # The model does not change the light of the place
+                    for position in ((400, 300), (400, 1300)):
+                        for value, expected in zip(
+                                result.getpixel(position), colors.getpixel(position)):
+                            self.assertAlmostEqual(value, expected, delta=2)
+
+                # The chosen version replaces the place in the game
+                kit.choose_variant(place_name, 1)
+                self.assertEqual(kit.get_final_variant(place_name).stem, "1")
+                kit.choose_variant(name, 2)
+                self.assertEqual(kit.get_final_variant(place_name), variants[1])
+                self.assertEqual(kit.install_images(
+                    {key: images[key] for key in (place_name, name)}, output / "game"),
+                    [place_name])
+                with Image.open(output / "game" / place_name) as result:
+                    self.assertGreater(result.getpixel((500, 200))[2], 15)
+
+    def test_all_the_places_are_harmonized_once(self):
+        images = kit.load_images_dict()
+        places = [
+            reference for name, image in images.items() if image["kind"] in kit.PASS_KINDS
+            for reference in image["references"]]
+        self.assertEqual(len(places), len(set(places)))
+        # These places are the models of style, or are made from them
+        models = {
+            f"backgrounds/{name}.jpg" for name in (
+                "office", "corridor_office", "medals", "hector_phone", "olympe_phone",
+                "stygia_letter", "gala_dinner")}
+        self.assertEqual(
+            {name for name in images if name.startswith("backgrounds/") and name.endswith(".jpg")},
+            set(places) | models)
+
     def test_nobody_is_mentioned_in_the_empty_places(self):
         # The model draws the persons used to describe the point of view
         for name, image in kit.load_images_dict().items():

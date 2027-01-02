@@ -121,7 +121,7 @@ def get_source(name: str) -> Path:
         Path of the image.
     """
     image_name = get_image_name(name)
-    variant = kit.get_chosen_variant(image_name)
+    variant = kit.get_final_variant(image_name)
     if variant is not None:
         return variant
     path = kit.IMAGES_FOLDER / image_name

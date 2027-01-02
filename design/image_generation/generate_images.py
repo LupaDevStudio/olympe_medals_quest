@@ -65,6 +65,8 @@ GENERATION_SIZE = {
     "background": (864, 1536),
     "background_edit": (864, 1536),
     "arena": (1536, 880),
+    "background_pass": (864, 1536),
+    "arena_pass": (1536, 880),
     "icon": (1024, 1024),
     "reference": (1024, 1024),
     "retouch": (1024, 1024),
@@ -79,6 +81,8 @@ GAME_SIZE = {
     "background": (1080, 1920),
     "background_edit": (1080, 1920),
     "arena": (1080, 617),
+    "background_pass": (1080, 1920),
+    "arena_pass": (1080, 617),
     "icon": (512, 512),
     "expression": (640, 640),
     "neutral": (640, 640),
@@ -96,6 +100,8 @@ TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = [
     "background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
+# Places made more similar to each other
+PASS_KINDS = ["background_pass", "arena_pass"]
 # Models of the other kinds, which are neither made from a text nor by modifying an image
 MODEL_NAMES = {"zoom": "Real-ESRGAN"}
 # Kinds made from images already generated, without any model
@@ -225,6 +231,38 @@ def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None
     return f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
 
 
+def describe_passes(data: dict) -> dict[str, dict]:
+    """
+    Get the images giving the same rendering to all the places, from the chosen ones.
+
+    Their variants are the original place, the same one with other colours and without its small
+    textures, then this one more and more drawn again by the model.
+    """
+    passes = {}
+    for group in data["harmonization"].values():
+        for name, text in group["places"].items():
+            prompt = f"{text} {data['styles']['pass']}".strip()
+            labels = {"originale": None, "couleurs": 0, **group["strengths"]}
+            passes[f"passes/{name}.jpg"] = {
+                "kind": "arena_pass" if name.startswith("arena_") else "background_pass",
+                "references": [f"backgrounds/{name}.jpg"], "prompt": prompt,
+                "smoothing": group["smoothing"], "saturation": group["saturation"],
+                "alternatives": [
+                    {"label": label, "denoise": denoise, "prompt": prompt}
+                    for label, denoise in labels.items()]}
+    return passes
+
+
+def get_final_variant(name: str) -> Path | None:
+    """
+    Get the chosen variant of an image, or the one of its harmonization if it is chosen too.
+    """
+    pass_name = f"passes/{Path(name).stem}.jpg"
+    if name.startswith("backgrounds/") and pass_name in get_choices():
+        return get_chosen_variant(pass_name)
+    return get_chosen_variant(name)
+
+
 def get_model_name(path: Path) -> str:
     """
     Get the name of the model which has generated a variant, empty for the oldest ones.
@@ -338,10 +376,12 @@ def load_images_dict() -> dict[str, dict]:
             # All the characters must be ready before the generation
             images[name]["references"] = image.get("references", [])
 
+    images.update(describe_passes(data))
+
     # The composed images need the others, and some portraits need a place
     def get_order(item: tuple[str, dict]) -> int:
         _, image = item
-        if image["kind"] == "compose":
+        if image["kind"] in ("compose", *PASS_KINDS):
             return 2
         return int(image["kind"] == "frame" and len(image["references"]) > 1)
 
@@ -567,6 +607,45 @@ def prepare_text_workflow(image: dict, seed: int, batch_size: int = 1) -> dict:
     set_input(workflow, "Size", width=width, height=height, batch_size=batch_size)
     set_input(workflow, "Sampler", seed=seed)
     return workflow
+
+
+def draw_again(comfy: ComfyUI, image: dict, seed: int) -> Image.Image:
+    """
+    Create a variant of the harmonization of a place.
+
+    Parameters
+    ----------
+    comfy : ComfyUI
+        Client of ComfyUI.
+    image : dict
+        Description of the variant. Without any denoising, the model is not used.
+    seed : int
+        Seed of the generation.
+
+    Returns
+    -------
+    Image.Image
+        Place with the same composition as the chosen one.
+    """
+    # Numpy is only necessary for this part of the kit
+    from harmonize import keep_colors, prepare_place  # pylint: disable=import-outside-toplevel
+
+    source_path, = get_reference_paths(image)
+    with Image.open(source_path) as source:
+        source = source.convert("RGB")
+    if image["denoise"] is None:
+        return source
+    place = prepare_place(source, image["smoothing"], image["saturation"])
+    if image["denoise"] == 0:
+        return place
+    size = GENERATION_SIZE[image["kind"]]
+    path = OUTPUT_FOLDER / "bases" / f"{Path(image['references'][0]).stem}_pass.png"
+    save_png(path, ImageOps.fit(place, size, Image.Resampling.LANCZOS))
+    workflow = load_json(WORKFLOWS_FOLDER / "image_to_image.json")
+    set_input(workflow, "Image", image=comfy.upload(path))
+    set_input(workflow, "Prompt", text=image["prompt"])
+    set_input(workflow, "Sampler", seed=seed, denoise=image["denoise"])
+    return keep_colors(place, comfy.run(workflow)[0])
 
 
 def add_reference(workflow: dict, number: int, file_name: str) -> None:
@@ -966,7 +1045,10 @@ def generate_images(
                 image = {**image, **alternatives[(number - 1) % len(alternatives)]}
             if strengths != []:
                 image = {**image, "strength": strengths[number - 1 if is_comparison else 0]}
-            if image["kind"] == "zoom":
+            workflow = {}
+            if image["kind"] in PASS_KINDS:
+                results = [draw_again(comfy, image, seed)]
+            elif image["kind"] == "zoom":
                 # A place is enlarged without drawing it again, to keep exactly its style
                 width = image["widths"][(number - 1) % len(image["widths"])]
                 workflow = load_json(WORKFLOWS_FOLDER / "upscale_image.json")
@@ -977,7 +1059,9 @@ def generate_images(
                 workflow = prepare_edit_workflow(image, seed, list_files, len(batch))
             else:
                 workflow = prepare_text_workflow(image, seed, len(batch))
-            for path, result in zip(batch, comfy.run(workflow)):
+            if workflow != {}:
+                results = comfy.run(workflow)
+            for path, result in zip(batch, results):
                 result = result.convert("RGB")
                 if image["kind"] in ("retouch", "expression"):
                     with Image.open(get_reference_paths(image)[0]) as reference:
@@ -988,10 +1072,12 @@ def generate_images(
                         result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)
                 model = MODEL_NAMES.get(
                     image["kind"], "FLUX" if image["kind"] in EDIT_KINDS else "Z-Image")
+                if image["kind"] in PASS_KINDS and not image["denoise"]:
+                    model = ""
                 # The label tells which description is compared
                 save_png(
                     path, result,
-                    model=f"{model}, {image['label']}" if "label" in image else model)
+                    model=", ".join(text for text in (model, image.get("label", "")) if text != ""))
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "
                 f"{(time.time() - start) / len(batch):.0f} s per image", flush=True)
@@ -1150,14 +1236,14 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():
-        if description["kind"] in ("reference", "retouch"):
+        if description["kind"] in ("reference", "retouch", *PASS_KINDS):
             continue
         if description["kind"] == "compose":
             if not any(need in list_installed for need in needs[name]):
                 continue
             image = compose_image(name, folder)
         else:
-            variant = get_chosen_variant(
+            variant = get_final_variant(
                 get_character_name(description["references"][0])
                 if description["kind"] == "neutral" else name)
             if variant is None:
