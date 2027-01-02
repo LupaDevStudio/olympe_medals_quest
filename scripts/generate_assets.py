@@ -53,7 +53,7 @@ SOUNDS = {
     "EFFECTS": ("sounds/effects", "*.wav"),
     "DIALOG_SOUNDS": ("sounds", "*.*"),
     "SHAKE_SOUNDS": ("sounds/shakes", "*.wav"),
-    "MUSICS": ("musics", "*.mp3"),
+    "MUSICS": ("musics", "*.*"),
     "VOICES": ("voices", "*.wav")
 }
 FONTS = {"text": "ElysiaSans-Bold", "title": "ElysiaSans-ExtraBold"}

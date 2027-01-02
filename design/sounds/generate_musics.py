@@ -16,7 +16,7 @@ Usage, from the root folder of the project (numpy, Pillow and soundfile are requ
 ### Python imports ###
 
 import argparse
-import json
+import io
 import sys
 import urllib.parse
 from fnmatch import fnmatch
@@ -41,6 +41,8 @@ from generate_images import (
     get_seed,
     load_json,
     print_models,
+    save_bytes,
+    save_json,
     set_input
 )
 
@@ -50,7 +52,6 @@ from generate_images import (
 
 MUSICS_FOLDER = FOLDER.parents[1] / "resources" / "musics"
 OUTPUT_FOLDER = FOLDER / "output"
-CHOICES_PATH = OUTPUT_FOLDER / "choices.json"
 MODELS_PATH = FOLDER / "models.json"
 WORKFLOWS_FOLDER = FOLDER / "workflows"
 
@@ -110,16 +111,21 @@ def get_variant_path(name: str, number: int) -> Path:
 
 
 def get_choices() -> dict[str, int]:
-    return load_json(CHOICES_PATH) if CHOICES_PATH.exists() else {}
+    path = OUTPUT_FOLDER / "choices.json"
+    return load_json(path) if path.exists() else {}
 
 
-def choose_variant(name: str, number: int) -> None:
+def choose_variant(name: str, number: int | None) -> None:
     """
-    Save the variant of a music to put in the game.
+    Save the variant of a music to put in the game, or cancel the choice without any number.
     """
+    if number is None:
+        save_json(OUTPUT_FOLDER / "choices.json", {
+            key: value for key, value in get_choices().items() if key != name})
+        return
     if not get_variant_path(name=name, number=number).exists():
         raise SystemExit(f"The variant {number} of {name} does not exist.")
-    CHOICES_PATH.write_text(json.dumps({**get_choices(), name: number}, indent=4))
+    save_json(OUTPUT_FOLDER / "choices.json", {**get_choices(), name: number})
 
 
 def prepare_workflow(music: dict, seed: int) -> dict:
@@ -136,19 +142,20 @@ def prepare_workflow(music: dict, seed: int) -> dict:
     return workflow
 
 
-def generate_musics(comfy: MusicComfyUI, musics: dict[str, dict], number_variants: int) -> None:
+def generate_musics(
+        comfy: MusicComfyUI, musics: dict[str, dict], number_variants: int,
+        first_number: int = 1) -> None:
     """
-    Generate the variants of the musics which do not exist yet.
+    Generate the variants of the musics which do not exist yet, from a given number.
     """
     for name, music in musics.items():
-        for number in range(1, number_variants + 1):
+        for number in range(first_number, number_variants + 1):
             path = get_variant_path(name=name, number=number)
             if path.exists():
                 continue
             print(f"{name} {number}/{number_variants}...", flush=True)
             content = comfy.run(prepare_workflow(music=music, seed=get_seed(name, number)))
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
+            save_bytes(path, content)
     print(f"Listen to the musics in {OUTPUT_FOLDER}")
 
 
@@ -180,6 +187,33 @@ def create_loop(signal: np.ndarray, size: int) -> np.ndarray:
     return result
 
 
+def prepare_music(path: Path) -> bytes:
+    """
+    Get a music as it is in the game: without silence, looped and with the right volume.
+
+    Parameters
+    ----------
+    path : Path
+        Variant created by the model.
+
+    Returns
+    -------
+    bytes
+        Content of a file with the format ogg, which does not add any silence at the end, contrary
+        to mp3.
+    """
+    signal, sample_rate = soundfile.read(path, always_2d=True)
+    signal = create_loop(trim_silence(signal), size=int(LOOP_OVERLAP * sample_rate))
+    signal = normalize(signal, sample_rate=sample_rate, loudness=LOUDNESS)
+    content = io.BytesIO()
+    with soundfile.SoundFile(
+            content, "w", samplerate=sample_rate, channels=signal.shape[1],
+            format="OGG", subtype="VORBIS") as file:
+        for start in range(0, len(signal), BLOCK_SIZE):
+            file.write(signal[start:start + BLOCK_SIZE])
+    return content.getvalue()
+
+
 def install_musics(musics: dict[str, dict], folder: Path = MUSICS_FOLDER) -> list[str]:
     """
     Put the chosen variants in the game, the first one by default.
@@ -195,15 +229,7 @@ def install_musics(musics: dict[str, dict], folder: Path = MUSICS_FOLDER) -> lis
         path = get_variant_path(name=name, number=choices.get(name, 1))
         if not path.exists():
             continue
-        signal, sample_rate = soundfile.read(path, always_2d=True)
-        signal = create_loop(trim_silence(signal), size=int(LOOP_OVERLAP * sample_rate))
-        signal = normalize(signal, sample_rate=sample_rate, loudness=LOUDNESS)
-        # The format ogg does not add any silence at the end, contrary to mp3
-        with soundfile.SoundFile(
-                folder / f"{name}.ogg", "w", samplerate=sample_rate,
-                channels=signal.shape[1], format="OGG", subtype="VORBIS") as file:
-            for start in range(0, len(signal), BLOCK_SIZE):
-                file.write(signal[start:start + BLOCK_SIZE])
+        save_bytes(folder / f"{name}.ogg", prepare_music(path))
         list_installed.append(name)
     return list_installed
 

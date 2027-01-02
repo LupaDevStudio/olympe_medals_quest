@@ -5,6 +5,7 @@ Usage, from the root folder of the project, with ComfyUI opened:
     python design/video_generation/generate_videos.py models --download "PATH/TO/ComfyUI"
     python design/video_generation/generate_videos.py check
     python design/video_generation/generate_videos.py generate office president_speech
+    python design/video_generation/generate_videos.py choose office 2
 """
 
 ###############
@@ -63,6 +64,48 @@ PREVIEW_VIDEO = (
 #################
 
 
+def get_image_name(name: str) -> str:
+    """
+    Get the name in the image kit of the image to animate, a background by default.
+    """
+    return kit.load_json(PROMPTS_PATH)["images"].get(name, f"backgrounds/{name}.jpg")
+
+
+def get_variants(name: str) -> dict[int, Path]:
+    """
+    Get the videos of an image, with their number. The name of the files also gives the width.
+    """
+    videos = {
+        int(path.stem.split("_")[0]): path for path in (OUTPUT_FOLDER / name).glob("*_*.mp4")
+        if path.stem.replace("_", "").isdigit()}
+    return dict(sorted(videos.items()))
+
+
+def get_size_name(path: Path) -> str:
+    """
+    Get the name of the size of a video: fast or sharp.
+    """
+    width = int(path.stem.split("_")[1])
+    return next((name for name, size in SIZES.items() if size[0] == width), str(width))
+
+
+def get_choices() -> dict[str, int]:
+    path = OUTPUT_FOLDER / "choices.json"
+    return kit.load_json(path) if path.exists() else {}
+
+
+def choose_variant(name: str, number: int | None) -> None:
+    """
+    Save the best video of an image, or cancel the choice without any number.
+    """
+    choices = {key: value for key, value in get_choices().items() if key != name}
+    if number is not None:
+        if number not in get_variants(name):
+            raise SystemExit(f"The variant {number} of {name} does not exist.")
+        choices[name] = number
+    kit.save_json(OUTPUT_FOLDER / "choices.json", choices)
+
+
 def get_source(name: str) -> Path:
     """
     Get the image to animate: the variant chosen with the image kit, or the image of the game.
@@ -70,21 +113,22 @@ def get_source(name: str) -> Path:
     Parameters
     ----------
     name : str
-        Name of the background, without its extension.
+        Name of the video.
 
     Returns
     -------
     Path
         Path of the image.
     """
-    variant = kit.get_chosen_variant(f"backgrounds/{name}.jpg")
+    image_name = get_image_name(name)
+    variant = kit.get_chosen_variant(image_name)
     if variant is not None:
         return variant
-    path = kit.IMAGES_FOLDER / "backgrounds" / f"{name}.jpg"
+    path = kit.IMAGES_FOLDER / image_name
     if not path.exists():
         raise SystemExit(
             f"There is no image for {name} yet. Create it first with:\n"
-            f'    python design/image_generation/generate_images.py generate "backgrounds/{name}.jpg"')
+            f'    python design/image_generation/generate_images.py generate "{image_name}"')
     return path
 
 
@@ -131,12 +175,14 @@ def prepare_workflow(
     return workflow
 
 
-def write_preview(folder: Path) -> Path:
+def write_preview() -> Path:
     """
     Write a page playing all the videos in a loop, behind a false dialog panel.
     """
-    path = folder / "preview.html"
-    videos = [PREVIEW_VIDEO.format(name=video.name) for video in sorted(folder.glob("*.mp4"))]
+    path = OUTPUT_FOLDER / "preview.html"
+    videos = [
+        PREVIEW_VIDEO.format(name=video.relative_to(OUTPUT_FOLDER).as_posix())
+        for name in kit.load_json(PROMPTS_PATH)["movements"] for video in get_variants(name).values()]
     path.write_text(PREVIEW_PAGE.format(videos="\n".join(videos)), encoding="utf-8")
     return path
 
@@ -145,29 +191,35 @@ def generate_videos(
         comfy: "VideoComfyUI",
         names: list[str],
         size: tuple[int, int],
-        number_variants: int,
-        folder: Path = OUTPUT_FOLDER) -> None:
+        number_variants: int) -> None:
     """
-    Create the missing variants of the videos.
+    Create the missing variants of the videos with this size.
+
+    Two videos of an image never have the same number, whatever their size.
     """
     prompts = kit.load_json(PROMPTS_PATH)
-    unknown = [name for name in names if name not in prompts["backgrounds"]]
+    unknown = [name for name in names if name not in prompts["movements"]]
     if unknown:
         raise SystemExit(
             f"No description for {', '.join(unknown)} in prompts.json. "
-            f"Available: {', '.join(prompts['backgrounds'])}")
+            f"Available: {', '.join(prompts['movements'])}")
     for name in names:
-        image_name = comfy.upload(prepare_image(get_source(name), size, folder / "sources"))
-        prompt = f"{prompts['backgrounds'][name]} {prompts['style']}"
-        for number in range(1, number_variants + 1):
-            path = folder / f"{name}_{size[0]}_{number}.mp4"
-            if path.exists():
-                continue
-            print(f"{path.name}...", flush=True)
+        variants = get_variants(name)
+        number_existing = sum(path.stem.endswith(f"_{size[0]}") for path in variants.values())
+        last_number = max(variants, default=0)
+        if number_existing >= number_variants:
+            continue
+        source = prepare_image(get_source(name), size, OUTPUT_FOLDER / "sources" / name)
+        image_name = comfy.upload(source)
+        prompt = f"{prompts['movements'][name]} {prompts['style']}"
+        for index in range(1, number_variants - number_existing + 1):
+            number = last_number + index
+            path = OUTPUT_FOLDER / name / f"{number}_{size[0]}.mp4"
+            print(f"{name} {path.stem}...", flush=True)
             workflow = prepare_workflow(image_name, prompt, size, kit.get_seed(name, number))
-            path.write_bytes(comfy.run(workflow))
-            write_preview(folder)
-    print(f"Open {write_preview(folder)} to see them in a loop.")
+            kit.save_bytes(path, comfy.run(workflow))
+            write_preview()
+    print(f"Open {write_preview()} to see them in a loop.")
 
 ###############
 ### Classes ###
@@ -204,9 +256,12 @@ def get_arguments() -> argparse.Namespace:
     models.add_argument("--download", type=Path, metavar="COMFYUI_FOLDER")
     commands.add_parser("check", help="check the models and the nodes installed in ComfyUI")
     generate = commands.add_parser("generate", help="animate some backgrounds")
-    generate.add_argument("names", nargs="+", help="backgrounds described in prompts.json")
+    generate.add_argument("names", nargs="+", help="images described in prompts.json")
     generate.add_argument("--variants", type=int, default=2)
     generate.add_argument("--size", choices=list(SIZES), default="fast")
+    choose = commands.add_parser("choose", help="choose the best video of an image")
+    choose.add_argument("name")
+    choose.add_argument("number", type=int)
     return parser.parse_args()
 
 
@@ -217,6 +272,9 @@ def main() -> None:
             kit.print_models(MODELS_PATH)
         else:
             kit.download_models(arguments.download, MODELS_PATH)
+        return
+    if arguments.command == "choose":
+        choose_variant(arguments.name, arguments.number)
         return
     comfy = VideoComfyUI(arguments.server)
     if arguments.command == "check":

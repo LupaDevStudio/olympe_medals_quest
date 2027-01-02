@@ -47,6 +47,13 @@ python design/image_generation/app.py
 - **Remarque** : notez ce qui ne va pas, puis utilisez « Copier le bilan » pour tout récupérer.
 - **Installer dans le jeu** n'installe que les images choisies, et met à jour `src/assets/images.ts`.
 
+La page contient aussi deux autres sections, qui utilisent la même file d'attente :
+
+- **Images animées** : elles partent de l'image choisie dans les autres sections. Comparez en qualité « rapide », puis ajoutez une variante « nette » pour celles que vous gardez. Le jeu ne les affiche pas encore.
+- **Musiques** : elles s'écoutent telles qu'elles seront dans le jeu, avec le même volume. « Écouter la boucle » joue la fin suivie du début. Il faut `pip install numpy soundfile`.
+
+Leurs modèles se téléchargent à part : voir `design/video_generation/README.md` et `design/sounds/README.md`.
+
 Les choix sont les mêmes que ceux de la commande `choose`. Si les prompts changent, relancez la page. L'option `--server` indique une autre adresse de ComfyUI, comme ci-dessus, et `--batch 2` réduit la mémoire utilisée.
 
 ## Ordre conseillé

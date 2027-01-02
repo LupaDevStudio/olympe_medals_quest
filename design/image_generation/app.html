@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Images d'Olympe's Medal Quest</title>
+<title>Images et musiques d'Olympe's Medal Quest</title>
 <style>
   :root {
     --back: #141d2e; --card: #1d293f; --line: #33435f; --text: #f2f5fa; --soft: #a9b7cd;
@@ -49,6 +49,14 @@
   .variant span { position: absolute; left: 10px; top: 8px; font-weight: 700;
     text-shadow: 0 0 4px #000, 0 0 4px #000; pointer-events: none; }
   .variant.chosen span { color: var(--gold); }
+  .variant video { width: 190px; height: 338px; object-fit: cover; display: block; }
+  .video .variant > button:first-child { height: auto; }
+  .music .variant { width: min(100%, 420px); background: var(--card); border: 2px solid var(--line);
+    border-radius: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .music .variant.chosen { border-color: var(--gold); }
+  .music .variant span { position: static; margin-right: auto; text-shadow: none; }
+  .music audio { width: 100%; height: 38px; }
+  .use { margin: 4px 0 0; color: var(--soft); }
   .variant .zoom { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; }
   .note { width: min(100%, 640px); background: var(--card); border: 1px solid var(--line);
     border-radius: 8px; padding: 7px 10px; }
@@ -61,7 +69,7 @@
   dialog { border: 0; padding: 0; background: #2b3245; color: var(--text); border-radius: 12px;
     max-width: 96vw; max-height: 96vh; }
   dialog::backdrop { background: #080c14dd; }
-  dialog img { display: block; max-width: 92vw; max-height: calc(96vh - 62px); margin: auto;
+  dialog img, dialog video { display: block; max-width: 92vw; max-height: calc(96vh - 62px); margin: auto;
     min-height: 300px; object-fit: contain; }
   dialog div { display: flex; gap: 8px; padding: 12px; align-items: center; background: var(--card); }
   dialog strong { margin-right: auto; }
@@ -73,7 +81,7 @@
 </style>
 </head>
 <body>
-<nav aria-label="Personnages et types d'images"><h1>Images du jeu</h1><div id="groups" style="display:contents"></div></nav>
+<nav aria-label="Personnages, décors, vidéos et musiques"><h1>Images et musiques</h1><div id="groups" style="display:contents"></div></nav>
 <main>
   <header>
     <h2 id="title"></h2>
@@ -81,6 +89,8 @@
       <select id="filter"><option value="all">tout</option><option value="todo">à choisir</option><option value="old">anciennes</option></select></label>
     <label>Variantes à créer
       <select id="count"><option>2</option><option selected>4</option><option>8</option></select></label>
+    <label id="size-label">Qualité
+      <select id="size"><option value="fast">rapide</option><option value="sharp">nette</option></select></label>
     <button id="complete">Compléter les non choisies</button>
     <button id="renew">Remplacer les non choisies</button>
     <button id="copy">Copier le bilan</button>
@@ -91,13 +101,14 @@
 </main>
 <dialog id="viewer">
   <img alt="">
+  <video autoplay loop muted playsinline></video>
   <div><strong></strong><button data-move="-1">← Précédente</button><button data-move="1">Suivante →</button>
     <button id="pick"></button><button id="close">Fermer</button></div>
 </dialog>
 <div id="messages" role="alert"></div>
 <script>
 const $ = id => document.getElementById(id);
-const GROUPS = { backgrounds: 'Décors', arenas: 'Arènes', title: 'Écran titre', others: 'Autres' };
+const GROUPS = { backgrounds: 'Décors', arenas: 'Arènes', title: 'Écran titre', others: 'Autres', videos: 'Images animées', musics: 'Musiques' };
 const LABELS = {
   happy: 'Content', delighted: 'Ravi', proud: 'Fier', thinking: 'Songeur', surprised: 'Surpris', angry: 'Fâché',
   sad: 'Triste', embarrassed: 'Embarrassé', disinterested: 'Blasé', worry: 'Inquiet', malicious: 'Malicieux',
@@ -108,6 +119,9 @@ const WOMEN = ['olympe', 'ariane', 'diana', 'daphne', 'theresa', 'clio'];
 const FEMININE = {
   Ravi: 'Ravie', Fier: 'Fière', Songeur: 'Songeuse', Surpris: 'Surprise', Fâché: 'Fâchée', Embarrassé: 'Embarrassée',
   Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
+const NAMES = {
+  emotion: 'Émotion', panic: 'Panique', intrigue: 'Intrigue', diana: 'Thème de Diane', tension: 'Tension',
+  olympe_ending: 'Fin d\'Olympe', ariane_ending: 'Fin d\'Ariane', title: 'Écran titre' };
 const KINDS = {
   reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
 let description, state = { images: [], notes: {}, zooms: {}, jobs: [], messages: [], current: null };
@@ -121,6 +135,7 @@ function create(tag, properties = {}, ...children) {
   return element;
 }
 
+const isMedia = name => ['music', 'video'].includes(description.images[name].kind);
 function getLabel(name) {
   const { kind } = description.images[name];
   const id = name.split('/').pop().replace(/\.\w+$/, '');
@@ -128,10 +143,12 @@ function getLabel(name) {
     return WOMEN.includes(description.images[name].group)
       ? LABELS[id].replace(/^[^\s,]+/, word => FEMININE[word] ?? word) : LABELS[id];
   }
+  if (isMedia(name) && NAMES[id]) { return NAMES[id]; }
+  if (id === 'illustration') { return 'Affiche'; }
   return KINDS[kind] ?? id.replaceAll('_', ' ');
 }
 const getUrl = (name, { number, version }, isFull) =>
-  `/image?${new URLSearchParams({ name, number, version, ...(isFull ? { full: 1 } : {}) })}`;
+  `/${isMedia(name) ? 'media' : 'image'}?${new URLSearchParams({ name, number, version, ...(isFull ? { full: 1 } : {}) })}`;
 const getImage = name => state.images.find(image => image.name === name);
 const getGroupName = id => description.groups[id] ?? GROUPS[id];
 const isTodo = image => image.choice === null;
@@ -173,12 +190,52 @@ function generate(names, action) {
     `${removed} variante(s) seront supprimées une fois les nouvelles créées. La variante choisie est gardée. Continuer ?`)) {
     return;
   }
-  send('/jobs', { names, action, count });
+  send('/jobs', { names, action, count, size: $('size').value });
+}
+
+/** Players already created, so that the changes of the page do not stop them. */
+const players = new Map();
+// A video is only played while it is visible
+const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  target.isVisible = isIntersecting;
+  if (isIntersecting) { target.play().catch(() => {}); } else { target.pause(); }
+}));
+function getPlayer(tag, url) {
+  if (!players.has(url)) {
+    const player = create(tag, { src: url, loop: true, preload: tag === 'audio' ? 'none' : 'metadata' });
+    if (tag === 'video') { player.muted = true; player.playsInline = true; observer.observe(player); }
+    else { player.controls = true; }
+    players.set(url, player);
+  }
+  return players.get(url);
+}
+// Only one music at the same time
+document.addEventListener('play', event => {
+  if (event.target.tagName === 'AUDIO') {
+    players.forEach(player => { if (player.tagName === 'AUDIO' && player !== event.target) { player.pause(); } });
+  }
+}, true);
+
+/** Play the last seconds, to hear the end followed by the beginning. */
+async function playLoop(player) {
+  if (player.readyState < 1) {
+    player.preload = 'auto';
+    await new Promise(resolve => { player.addEventListener('loadedmetadata', resolve, { once: true }); player.load(); });
+  }
+  player.currentTime = Math.max(0, player.duration - 6);
+  player.play();
+}
+function createMusic(name, variant, choice) {
+  const player = getPlayer('audio', getUrl(name, variant)), isChosen = variant.number === choice;
+  player.ariaLabel = `${getLabel(name)}, variante ${variant.number}`;
+  return [create('span', { textContent: `Variante ${variant.number}` }),
+    create('button', { textContent: 'Écouter la boucle', onclick: () => playLoop(player) }),
+    create('button', { textContent: isChosen ? 'Annuler ce choix' : 'Choisir', onclick: () => choose(name, variant.number) }), player];
 }
 
 function createRow(image) {
   const { name, variants, choice } = image;
-  const { prompts, kind, is_optional: isOptional } = description.images[name];
+  const { prompts, kind, use, is_optional: isOptional } = description.images[name];
   const isWaiting = state.jobs.some(job => job.name === name);
   const isRunning = state.current?.name === name;
   const status = isRunning ? 'Génération en cours…' : isWaiting ? 'En attente' : choice !== null ? `Variante ${choice} choisie`
@@ -202,22 +259,24 @@ function createRow(image) {
       textContent: state.zooms[name]?.variant === getImage(needs[0]).choice ? 'Zoom centré à la main' : 'Centrer à la main',
       onclick: () => openViewer(needs[0], getImage(needs[0]).choice, name) }));
   }
+  const isMusic = kind === 'music';
   const list = create('div', { className: 'variants' }, ...variants.map(variant => create('div',
     { className: variant.number === choice ? 'variant chosen' : 'variant' },
-    create('button', {
+    ...isMusic ? createMusic(name, variant, choice) : [create('button', {
       onclick: () => choose(name, variant.number), ariaLabel: `Choisir la variante ${variant.number}`,
       ariaPressed: String(variant.number === choice) },
-    create('img', { src: getUrl(name, variant), loading: 'lazy', alt: '' })),
+    kind === 'video' ? getPlayer('video', getUrl(name, variant))
+      : create('img', { src: getUrl(name, variant), loading: 'lazy', alt: '' })),
     create('span', { textContent: getNumber(variant) }),
     create('button', {
-      className: 'zoom', textContent: 'Agrandir', onclick: () => openViewer(name, variant.number) }))));
+      className: 'zoom', textContent: 'Agrandir', onclick: () => openViewer(name, variant.number) })])));
   const note = create('input', {
-    className: 'note', value: state.notes[name] ?? '', placeholder: 'Remarque, par exemple « pas assez de barbe »',
+    className: 'note', value: state.notes[name] ?? '', placeholder: `Remarque, par exemple « ${isMusic ? 'trop rapide' : kind === 'video' ? 'les rideaux bougent trop' : 'pas assez de barbe'} »`,
     ariaLabel: `Remarque sur ${getLabel(name)}`,
     onchange: event => { send('/note', { name, text: event.target.value }); } });
   return create('section', {
-    className: kind === 'arena' ? 'row wide' : 'row' },
-  head, list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
+    className: { arena: 'row wide', music: 'row music', video: 'row video' }[kind] ?? 'row' },
+  head, ...use ? [create('p', { className: 'use', textContent: use })] : [], list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
     ...prompts.map((prompt, index) => create('p', {
       textContent: prompts.length > 1 ? `Description ${index + 1} : ${prompt}` : prompt }))));
 }
@@ -235,6 +294,8 @@ function update(newState) {
     create('span', { textContent: getGroupName(id) }), create('small', { textContent: `${number}/${images.length}` }));
   }));
   $('title').textContent = getGroupName(group);
+  $('size-label').hidden = group !== 'videos';
+  const playing = [...players.values()].filter(player => player.isVisible || (player.tagName === 'AUDIO' && !player.paused));
 
   const filter = $('filter').value;
   const images = getGroupImages(group).filter(image =>
@@ -259,6 +320,8 @@ function update(newState) {
   if (current.length !== wanted.length || wanted.some((row, index) => row !== current[index])) {
     $('list').replaceChildren(...wanted);
   }
+  // The browser pauses what is moved in the page
+  playing.filter(player => player.isConnected && player.paused).forEach(player => player.play().catch(() => {}));
   if (wanted.length === 0) { $('list').replaceChildren(create('p', { textContent: 'Rien à afficher avec ce filtre.' })); }
 
   const { jobs, current: job } = state;
@@ -280,8 +343,12 @@ function showViewed() {
   const { variants, choice } = getImage(viewed.name);
   const variant = variants.find(({ number }) => number === viewed.number);
   if (variant === undefined) { $('viewer').close(); return; }
-  const url = getUrl(viewed.name, variant, true), image = $('viewer').querySelector('img');
-  if (image.getAttribute('src') !== url) { image.src = url; }
+  const url = getUrl(viewed.name, variant, true), isVideo = isMedia(viewed.name);
+  const image = $('viewer').querySelector('img'), video = $('viewer').querySelector('video');
+  image.hidden = isVideo;
+  video.hidden = !isVideo;
+  const shown = isVideo ? video : image;
+  if (shown.getAttribute('src') !== url) { shown.src = url; }
   $('viewer').querySelector('strong').textContent = `${getLabel(viewed.name)}, variante ${getNumber(variant)}`;
   const { zoomed } = viewed;
   if (zoomed) { $('viewer').querySelector('strong').textContent = 'Cliquez sur ce que le zoom doit montrer'; }
@@ -307,7 +374,7 @@ $('viewer').querySelector('img').onclick = event => {
   $('viewer').close();
   showMessage('Zoom centré. Cliquez sur « Remplacer » pour le refaire.');
 };
-$('viewer').onclose = () => { viewed = null; };
+$('viewer').onclose = () => { viewed = null; $('viewer').querySelector('video').removeAttribute('src'); $('viewer').querySelector('video').load(); };
 $('viewer').onclick = event => { if (event.target === $('viewer')) { $('viewer').close(); } };
 $('viewer').onkeydown = event => {
   const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
@@ -333,16 +400,16 @@ function getTodo() {
 $('complete').onclick = () => generate(getTodo(), 'add');
 $('renew').onclick = () => generate(getTodo(), 'replace');
 $('install').onclick = () => {
-  if (confirm('Les images choisies remplaceront celles du jeu. Les anciennes sont copiées dans output/backup. Continuer ?')) {
+  if (confirm('Les images et les musiques choisies seront mises dans le jeu. Les anciennes images sont copiées dans output/backup. Les images animées ne sont pas encore utilisées par le jeu. Continuer ?')) {
     send('/jobs', { names: [], action: 'install' });
   }
 };
 $('copy').onclick = async () => {
   const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0)
     // To know which model is the best for the places
-    || (['backgrounds', 'arenas', 'title'].includes(description.images[name].group) && choice !== null))
+    || (['backgrounds', 'arenas', 'title', 'videos', 'musics'].includes(description.images[name].group) && choice !== null))
     .map(({ name, choice, variants }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${getNumber(variants.find(({ number }) => number === choice) ?? { number: choice })}`}${state.notes[name] ? ` (${state.notes[name]})` : ''}`);
-  await navigator.clipboard.writeText(lines.join('\n') || 'Toutes les images générées sont choisies.');
+  await navigator.clipboard.writeText(lines.join('\n') || 'Tout ce qui est généré est choisi.');
   showMessage('Bilan copié : images sans choix, remarques et décors choisis.');
 };
 
@@ -350,7 +417,7 @@ async function refresh() {
   try {
     const response = await fetch('/state');
     update(await response.json());
-    document.title = state.jobs.length > 0 || state.current ? `(${state.jobs.length + 1}) Images du jeu` : 'Images du jeu';
+    document.title = state.jobs.length > 0 || state.current ? `(${state.jobs.length + 1}) Images et musiques` : 'Images et musiques';
   } catch { $('progress').hidden = false; $('progress').textContent = 'Le programme est fermé. Relancez-le dans le terminal.'; }
   setTimeout(refresh, 1500);
 }

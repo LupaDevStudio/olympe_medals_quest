@@ -136,15 +136,21 @@ def load_json(path: Path) -> dict | list:
         return json.load(file)
 
 
-def save_json(path: Path, content: dict) -> None:
+def save_bytes(path: Path, content: bytes) -> None:
     """
     Save a file in one go, so that another program never reads it while it is incomplete.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
-    temporary_path.write_text(
-        json.dumps(content, indent=4, ensure_ascii=False), encoding="utf-8")
-    temporary_path.replace(path)
+    try:
+        temporary_path.write_bytes(content)
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
+
+
+def save_json(path: Path, content: dict) -> None:
+    save_bytes(path, json.dumps(content, indent=4, ensure_ascii=False).encode("utf-8"))
 
 
 def save_png(path: Path, image: Image.Image, model: str = "") -> None:
@@ -154,12 +160,9 @@ def save_png(path: Path, image: Image.Image, model: str = "") -> None:
     information = PngImagePlugin.PngInfo()
     if model != "":
         information.add_text("model", model)
-    temporary_path = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
-    try:
-        image.save(temporary_path, format="PNG", pnginfo=information)
-        temporary_path.replace(path)
-    finally:
-        temporary_path.unlink(missing_ok=True)
+    content = io.BytesIO()
+    image.save(content, format="PNG", pnginfo=information)
+    save_bytes(path, content.getvalue())
 
 
 def describe_expression(prompts: dict[str, str], character: dict, details: dict) -> dict:

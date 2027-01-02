@@ -22,6 +22,8 @@ python design/video_generation/generate_videos.py check
 
 ## Essai
 
+Le plus simple est d'utiliser la section « Images animées » de la page `python design/image_generation/app.py`. Les commandes ci-dessous font la même chose.
+
 Gardez ComfyUI ouvert, puis commencez par deux décors dont l'image existe déjà :
 
 ```bash
@@ -30,12 +32,14 @@ python design/video_generation/generate_videos.py generate office president_spee
 
 Ouvrez ensuite `design/video_generation/output/preview.html` : les vidéos y tournent en boucle, avec un faux panneau de dialogue par-dessus.
 
-Le script anime la variante choisie avec `design/image_generation`, ou à défaut l'image actuelle du jeu. Les décors `canteen_candles`, `canteen_birthday`, `ferry`, `fight_podium`, `fight_night` et `elysia_island` demandent donc de générer leur image d'abord. Pour `boat`, l'image du jeu est un simple dessin provisoire : générez-la aussi avant de l'animer.
+Le script anime la variante choisie avec `design/image_generation`, ou à défaut l'image actuelle du jeu. Choisissez donc d'abord la nouvelle image. `images`, dans `prompts.json`, indique celles qui ne sont pas des décors.
+
+Pour garder une vidéo : `generate_videos.py choose office 2`.
 
 ## Réglages
 
 - **Mouvements** : ils sont décrits dans `prompts.json`. Citez seulement ce qui doit bouger, en peu de mots.
-- **Autres essais** : `--variants 4` crée quatre versions, les vidéos existantes sont conservées.
+- **Autres essais** : `--variants 4` crée quatre versions dans `output/NOM`, les vidéos existantes sont conservées.
 - **Netteté** : `--size sharp` passe de 480 x 832 à 720 x 1280. C'est bien plus long, donc à garder pour les vidéos retenues.
 - **Rien ne bouge** : essayez d'autres variantes, puis décrivez un mouvement plus ample. L'accélérateur réduit un peu les mouvements.
 - **Mémoire insuffisante** : baissez `length` à 49 et la longueur du nœud « Remove the last image » à 48 dans le workflow.

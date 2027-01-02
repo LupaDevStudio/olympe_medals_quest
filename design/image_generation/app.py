@@ -1,7 +1,7 @@
 """
-Page to choose the generated images and to generate others, in the browser.
+Page to choose the generated images, musics and videos, and to generate others, in the browser.
 
-Usage, from the root folder of the project, with ComfyUI opened to generate images:
+Usage, from the root folder of the project, with ComfyUI opened to generate something:
     python design/image_generation/app.py
 """
 
@@ -14,6 +14,7 @@ Usage, from the root folder of the project, with ComfyUI opened to generate imag
 import argparse
 import io
 import json
+import re
 import subprocess
 import sys
 import threading
@@ -31,6 +32,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_images as kit
+from media import MUSICS_ERROR, Collection, create_collections
 
 #################
 ### Constants ###
@@ -103,6 +105,23 @@ def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
     return {"name": name, "variants": variants, "choice": choices.get(name)}
 
 
+def get_states_of_collection(group: str, collection: Collection) -> list[dict]:
+    """
+    Get the variants of all the musics or of all the videos.
+    """
+    choices = collection.get_choices()
+    states = []
+    for name in collection.get_names():
+        source = collection.get_source(name)
+        source_time = 0. if source is None else get_time(source)
+        states.append({
+            "name": f"{group}/{name}", "choice": choices.get(name), "variants": [
+                {"number": number, "model": collection.get_label(path),
+                 "version": int(get_time(path) * 1000), "is_old": get_time(path) < source_time}
+                for number, path in collection.get_variants(name).items()]})
+    return states
+
+
 @lru_cache(maxsize=2000)
 def create_thumbnail(path: Path, _version: str, size: int) -> bytes:
     """
@@ -129,6 +148,8 @@ class Studio():
     def __init__(self, server: str, batch_size: int = 4) -> None:
         self.comfy = kit.ComfyUI(server=server)
         self.batch_size = batch_size
+        # The names of the musics and of the videos start with their section, like the images
+        self.collections = create_collections(server)
         self.images = {
             name: image for name, image in kit.load_images_dict().items()
             if image["kind"] not in kit.DERIVED_KINDS}
@@ -138,6 +159,18 @@ class Studio():
         self.current: dict | None = None
         self.messages: list[dict] = []
         self.number_messages = 0
+        if MUSICS_ERROR != "":
+            self.add_message(MUSICS_ERROR, is_error=True)
+
+    def find_collection(self, name: str) -> tuple[Collection | None, str]:
+        """
+        Get the collection of a file and its name in it, or None for the images.
+        """
+        group, _, short_name = name.partition("/")
+        collection = self.collections.get(group)
+        if collection is not None and short_name not in collection.get_names():
+            raise SystemExit(f"Unknown name: {name}")
+        return collection, short_name
 
     ### Choices ###
 
@@ -153,7 +186,13 @@ class Studio():
         Choose a variant, or cancel the choice without any number.
         """
         self.check_name(name)
+        collection, short_name = self.find_collection(name)
         with self.lock:
+            if collection is not None:
+                collection.choose(short_name, None if number is None else int(number))
+                if number is not None:
+                    self.write_note(name, "")
+                return
             if number is not None:
                 kit.choose_variant(name=name, number=int(number))
                 # The remark was about the variants which did not suit
@@ -183,12 +222,12 @@ class Studio():
             kit.save_json(kit.OUTPUT_FOLDER / "zooms.json", {**kit.get_zooms(), name: zoom})
 
     def check_name(self, name: str) -> None:
-        if name not in self.images:
+        if name not in self.images and self.find_collection(name)[0] is None:
             raise SystemExit(f"Unknown image: {name}")
 
     ### Generations ###
 
-    def add_jobs(self, names: list[str], action: str, count: int = 4) -> None:
+    def add_jobs(self, names: list[str], action: str, count: int = 4, size: str = "fast") -> None:
         """
         Add some work to do.
 
@@ -200,6 +239,8 @@ class Studio():
             "add" for more variants, "replace" to also remove the previous ones, or "install".
         count : int, optional (default is 4)
             Number of variants to generate for each image.
+        size : str, optional (default is "fast")
+            Size of the videos: fast or sharp.
         """
         if action not in ("add", "replace", "install"):
             raise SystemExit(f"Unknown action: {action}")
@@ -209,13 +250,14 @@ class Studio():
         with self.lock:
             waiting = [job["name"] for job in self.jobs]
             self.jobs += [
-                {"name": name, "action": action, "count": count}
+                {"name": name, "action": action, "count": count, "size": size}
                 for name in ([""] if action == "install" else self.sort(names)) if name not in waiting]
             self.lock.notify_all()
 
     def sort(self, names: list[str]) -> list[str]:
         # The references are needed by the other images
-        return sorted(names, key=list(self.images).index)
+        order = list(self.images)
+        return sorted(names, key=lambda name: order.index(name) if name in order else len(order))
 
     def cancel(self) -> None:
         with self.lock:
@@ -226,10 +268,22 @@ class Studio():
         self.messages = [
             *self.messages[-4:], {"id": self.number_messages, "text": text, "is_error": is_error}]
 
-    def generate(self, name: str, action: str, count: int) -> None:
+    def generate(self, name: str, action: str, count: int, size: str = "fast") -> None:
         """
         Generate new variants, whose numbers and thus whose seeds have never been used.
         """
+        collection, short_name = self.find_collection(name)
+        if collection is not None:
+            old_files = collection.get_variants(short_name)
+            collection.generate(short_name, count, size)
+            self.write_note(name, "")
+            if action == "replace":
+                with self.lock:
+                    chosen = collection.get_choices().get(short_name)
+                    for number, path in old_files.items():
+                        if number != chosen:
+                            path.unlink(missing_ok=True)
+            return
         old_variants = kit.get_variants(name)
         last_number = max((int(path.stem) for path in old_variants), default=0)
         kit.generate_images(
@@ -248,7 +302,7 @@ class Studio():
 
     def install(self) -> None:
         """
-        Put the chosen images in the game, and update the list of its images.
+        Put the chosen images and musics in the game, and update the list of its files.
         """
         choices = kit.get_choices()
         images = {
@@ -256,14 +310,15 @@ class Studio():
             if name in choices or image["kind"] == "compose" or (
                 image["kind"] == "neutral" and
                 kit.get_character_name(image["references"][0]) in choices)}
-        installed = kit.install_images(images=images)
+        text = f"{len(kit.install_images(images=images))} images"
+        if "musics" in self.collections:
+            text += f" et {self.collections['musics'].install()} musiques"
         result = subprocess.run(
             [sys.executable, str(ASSETS_SCRIPT)], capture_output=True, text=True, check=False)
         if result.returncode != 0:
             raise SystemExit(
-                f"{len(installed)} images installées, mais la liste des images du jeu n'a pas été "
-                f"mise à jour : {result.stderr.strip()[-300:]}")
-        self.add_message(f"{len(installed)} images installées dans le jeu.")
+                f"{text} installées, mais la liste des fichiers du jeu n'a pas été mise à jour : {result.stderr.strip()[-300:]}")
+        self.add_message(f"{text} installées dans le jeu.")
 
     def work(self) -> None:
         """
@@ -309,7 +364,12 @@ class Studio():
                         alternative["prompt"] for alternative in image.get("alternatives", [image])],
                     "needs": self.get_needs(image), "is_zoom": image["kind"] == "zoom",
                     "is_optional": image.get("is_optional", False)}
-                for name, image in self.images.items()}}
+                for name, image in self.images.items()} | {
+                    f"{group}/{name}": {
+                        "group": group, "kind": collection.kind, "is_zoom": False,
+                        "is_optional": False, **collection.describe(name)}
+                    for group, collection in self.collections.items()
+                    for name in collection.get_names()}}
 
     def get_needs(self, image: dict) -> list[str]:
         """
@@ -330,7 +390,9 @@ class Studio():
         choices = kit.get_choices()
         return {
             "images": [
-                get_state_of_image(name, image, choices) for name, image in self.images.items()],
+                get_state_of_image(name, image, choices) for name, image in self.images.items()] + [
+                    state for group, collection in self.collections.items()
+                    for state in get_states_of_collection(group, collection)],
             "notes": self.get_notes(), "zooms": kit.get_zooms(), "jobs": self.jobs, "current": self.current,
             "messages": self.messages}
 
@@ -341,6 +403,18 @@ class Studio():
                 cutout = kit.get_cutout_path(path)
                 return create_thumbnail(cutout if cutout.exists() else path, version, size)
         raise SystemExit(f"Unknown variant: {number}")
+
+    def get_media(self, name: str, number: str, version: str) -> tuple[bytes, str]:
+        """
+        Get the content of a music or of a video, and its type.
+        """
+        collection, short_name = self.find_collection(name)
+        path = None
+        if collection is not None and number.isdigit():
+            path = collection.get_variants(short_name).get(int(number))
+        if path is None:
+            raise SystemExit(f"Unknown variant: {name} {number}")
+        return collection.read(path, version), collection.content_type
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -369,6 +443,38 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
+    def answer_part(self, content: bytes, content_type: str) -> None:
+        """
+        Answer with the part of a file asked by the browser, to move in a music or in a video.
+        """
+        size = len(content)
+        found = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        start, end = 0, size - 1
+        if found is not None and found.group(1) != "":
+            start = int(found.group(1))
+            end = min(int(found.group(2) or end), end)
+        elif found is not None and found.group(2) != "":
+            start = max(size - int(found.group(2)), 0)
+        if start > end:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200 if found is None else 206)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Accept-Ranges", "bytes")
+        if found is not None:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Cache-Control", "max-age=86400")
+        self.end_headers()
+        try:
+            self.wfile.write(content[start:end + 1])
+        # The browser stops the download when the music is not displayed anymore
+        except ConnectionError:
+            self.close_connection = True
+
     def answer_json(self, content: dict, status: int = 200) -> None:
         self.answer(json.dumps(content).encode(), "application/json", status)
 
@@ -390,6 +496,14 @@ class Handler(BaseHTTPRequestHandler):
                     0 if "full" in query else THUMBNAIL_SIZE), "image/webp")
             except (SystemExit, OSError) as error:
                 self.answer_json({"error": str(error)}, 404)
+        elif url.path == "/media":
+            try:
+                content, content_type = self.studio.get_media(
+                    query.get("name", ""), query.get("number", ""), query.get("version", ""))
+            except (SystemExit, OSError) as error:
+                self.answer_json({"error": str(error)}, 404)
+                return
+            self.answer_part(content, content_type)
         else:
             self.answer_json({"error": "Unknown address"}, 404)
 

@@ -263,17 +263,15 @@ class TestImagePrompts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_folder:
             path = Path(temporary_folder) / "1.png"
             kit.save_png(path, Image.new("RGB", (64, 64)), model="first")
-            image = mock.Mock()
 
-            def write_half(temporary_path: Path, **_) -> None:
-                temporary_path.write_bytes(b"half")
-                # The previous image is still complete
+            def stop(temporary_path: Path, _) -> None:
+                # The new image is complete in another file, and the previous one does not change
+                self.assertEqual(kit.get_model_name(temporary_path), "second")
                 self.assertEqual(kit.get_model_name(path), "first")
                 raise OSError("No space left")
 
-            image.save = write_half
-            with self.assertRaises(OSError):
-                kit.save_png(path, image)
+            with mock.patch.object(Path, "replace", stop), self.assertRaises(OSError):
+                kit.save_png(path, Image.new("RGB", (64, 64)), model="second")
             self.assertEqual(kit.get_model_name(path), "first")
             self.assertEqual(list(path.parent.iterdir()), [path])
             # An incomplete image does not prevent from using the page

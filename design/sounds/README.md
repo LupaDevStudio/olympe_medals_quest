@@ -57,6 +57,8 @@ Pour l'application de bureau, ajoutez `--server http://127.0.0.1:8000` juste apr
 
 ### Générer, choisir, installer
 
+Le plus simple est d'utiliser la section « Musiques » de la page `python design/image_generation/app.py`. Les commandes ci-dessous font la même chose.
+
 Commencez par un seul morceau, pour juger du style :
 
 ```bash
@@ -79,6 +81,10 @@ Et mettez-les dans le jeu :
 
 ```bash
 python design/sounds/generate_musics.py install
+```
+
+```bash
+python scripts/generate_assets.py
 ```
 
 `install` retire les silences, mélange la fin avec le début pour que la musique boucle sans coupure, et règle le même volume que les autres. Sans choix de votre part, la variante 1 est utilisée. Après avoir modifié une description, relancez `generate NOM --redo`.

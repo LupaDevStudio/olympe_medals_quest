@@ -10,6 +10,7 @@ Launch it from the root folder with `python -m unittest design/image_generation/
 
 ### Python imports ###
 
+import io
 import json
 import sys
 import tempfile
@@ -23,6 +24,8 @@ from unittest import mock
 
 ### Dependencies ###
 
+import numpy as np
+import soundfile
 from PIL import Image
 
 ### Local imports ###
@@ -30,6 +33,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import app
 import generate_images as kit
+import media
 
 #################
 ### Constants ###
@@ -68,10 +72,12 @@ class TestApp(unittest.TestCase):
     def setUp(self) -> None:
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.output = Path(folder.name)
-        patch = mock.patch.object(kit, "OUTPUT_FOLDER", self.output)
-        patch.start()
-        self.addCleanup(patch.stop)
+        for module, name in (
+                (kit, "images"), (media.generate_musics, "musics"), (media.generate_videos, "videos")):
+            patch = mock.patch.object(module, "OUTPUT_FOLDER", Path(folder.name) / name)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.output = kit.OUTPUT_FOLDER
         self.studio = app.Studio(server="http://127.0.0.1:1")
         self.create_variants("references/phil", 1)
         self.create_variants(NAME, 3)
@@ -174,6 +180,64 @@ class TestApp(unittest.TestCase):
             images["characters/ariane/embarrassed_clay.png"]["needs"],
             ["characters/ariane/embarrassed.png", "characters/ariane/happy_clay.png"])
 
+    def test_musics(self):
+        name = "musics/emotion"
+        content = io.BytesIO()
+        noise = np.random.default_rng(0).uniform(-0.3, 0.3, (3 * 44100, 2))
+        soundfile.write(content, noise, 44100, format="FLAC")
+        collection = self.studio.collections["musics"]
+        seeds: list[int] = []
+
+        def run(workflow: dict) -> bytes:
+            seeds.append(workflow[kit.get_node_id(workflow, "Sampler")]["inputs"]["seed"])
+            return content.getvalue()
+
+        collection.comfy = mock.Mock(run=run)
+        self.studio.execute({"name": name, "action": "add", "count": 2, "size": "fast"})
+        self.studio.choose(name, 2)
+        self.studio.write_note(name, "Too fast")
+        self.studio.execute({"name": name, "action": "replace", "count": 2, "size": "fast"})
+        self.assertEqual(self.studio.messages, [])
+        self.assertEqual(self.studio.get_notes(), {})
+        state = next(image for image in self.studio.get_state()["images"] if image["name"] == name)
+        self.assertEqual([variant["number"] for variant in state["variants"]], [2, 3, 4])
+        self.assertEqual(state["choice"], 2)
+        self.assertEqual(len(set(seeds)), 4)
+
+        # The music played in the page is the one of the game
+        music, content_type = self.studio.get_media(name, "2", "1")
+        self.assertEqual((music[:4], content_type), (b"OggS", "audio/ogg"))
+        folder = self.output.parent / "game"
+        with mock.patch.object(
+                media.generate_musics.install_musics, "__defaults__", (folder,)):
+            self.assertEqual(collection.install(), 1)
+        self.assertEqual([path.name for path in folder.iterdir()], ["emotion.ogg"])
+        self.assertRaises(SystemExit, self.studio.choose, name, 1)
+        self.assertRaises(SystemExit, self.studio.choose, "musics/../secret", 1)
+        self.studio.choose(name, None)
+        self.assertEqual(collection.get_choices(), {})
+
+    def test_videos(self):
+        name = "videos/office"
+        self.assertEqual(
+            self.studio.get_description()["images"][name]["needs"], ["backgrounds/office.jpg"])
+        self.create_variants("backgrounds/office.jpg", 1)
+        collection = self.studio.collections["videos"]
+        collection.comfy = mock.Mock(upload=lambda path: path.name, run=lambda workflow: b"video")
+        self.studio.add_jobs([name], "add", 2)
+        self.studio.execute(self.studio.jobs.pop())
+        self.studio.add_jobs([name], "add", 1, "sharp")
+        self.studio.execute(self.studio.jobs.pop())
+        self.assertEqual(self.studio.messages, [])
+        state = next(image for image in self.studio.get_state()["images"] if image["name"] == name)
+        self.assertEqual(
+            [(variant["number"], variant["model"]) for variant in state["variants"]],
+            [(1, "rapide"), (2, "rapide"), (3, "nette")])
+        self.studio.choose(name, 3)
+        self.studio.execute({"name": name, "action": "replace", "count": 1, "size": "fast"})
+        self.assertEqual(list(collection.get_variants("office")), [3, 4])
+        self.assertEqual(self.studio.get_media(name, "4", "1"), (b"video", "video/mp4"))
+
     def test_server(self):
         server = ThreadingHTTPServer((app.HOST, 0), app.Handler)
         app.Handler.studio = self.studio
@@ -195,6 +259,19 @@ class TestApp(unittest.TestCase):
         state = json.loads(send("/choose", {"name": NAME, "number": 3}))
         choice = next(image for image in state["images"] if image["name"] == NAME)["choice"]
         self.assertEqual(choice, 3)
+        # The browser asks for a part of a video to move in it
+        video = media.generate_videos.OUTPUT_FOLDER / "office" / "1_480.mp4"
+        kit.save_bytes(video, b"0123456789")
+        url = "/media?name=videos/office&number=1&version=1"
+        self.assertEqual(send(url), b"0123456789")
+        for part, expected in (
+                ("bytes=2-4", b"234"), ("bytes=7-", b"789"), ("bytes=-3", b"789"),
+                ("bytes=8-99", b"89")):
+            self.assertEqual(send(url, Range=part), expected)
+        for wrong_url, part in ((url, "bytes=20-"), (url.replace("office", "secret"), "")):
+            with self.assertRaises(urllib.error.HTTPError) as context:
+                send(wrong_url, Range=part)
+            self.assertEqual(context.exception.code, 416 if part != "" else 404)
         # Another website cannot use it
         for headers in ({"Origin": "https://example.com"}, {"Host": "example.com"}):
             with self.assertRaises(urllib.error.HTTPError) as context:
