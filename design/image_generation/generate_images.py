@@ -17,6 +17,7 @@ Usage, from the root folder of the project, with ComfyUI opened:
 
 import argparse
 import fnmatch
+import functools
 import io
 import itertools
 import json
@@ -335,6 +336,15 @@ def get_chosen_variant(name: str) -> Path | None:
     return variants[0] if variants != [] else None
 
 
+@functools.lru_cache
+def get_retouched_characters() -> set[str]:
+    """
+    Get the characters whose reference has a correction. The files of a removed one are ignored.
+    """
+    characters = load_json(FOLDER / "prompts.json")["characters"]
+    return {character_id for character_id, character in characters.items() if "retouch" in character}
+
+
 def get_character_name(character_id: str, use_retouch: bool = True) -> str:
     """
     Get the name of the image used as a model of a character, retouched if it exists.
@@ -343,7 +353,7 @@ def get_character_name(character_id: str, use_retouch: bool = True) -> str:
     if "/" in character_id:
         return character_id
     name = f"retouches/{character_id}"
-    if use_retouch and get_variants(name) != []:
+    if use_retouch and character_id in get_retouched_characters() and get_variants(name) != []:
         return name
     return f"references/{character_id}"
 

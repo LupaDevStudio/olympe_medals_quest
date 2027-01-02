@@ -134,17 +134,24 @@ class TestApp(unittest.TestCase):
         groups = {
             name: image["group"] for name, image in self.studio.get_description()["images"].items()}
         self.assertEqual(groups["characters/frame_phil.jpg"], "phil")
-        self.assertEqual(groups["retouches/phil"], "phil")
+        self.assertEqual(groups["retouches/olympe"], "olympe")
         self.assertEqual(groups[NAME], "phil")
         self.assertEqual(groups["backgrounds/arena_pool.jpg"], "arenas")
         self.assertEqual(groups["backgrounds/office.jpg"], "backgrounds")
 
+    def test_removed_correction(self):
+        # The old files of a correction which does not exist anymore are not used
+        self.create_variants("retouches/phil", 1)
+        self.create_variants("retouches/olympe", 1)
+        self.assertEqual(kit.get_character_name("phil"), "references/phil")
+        self.assertEqual(kit.get_character_name("olympe"), "retouches/olympe")
+
     def test_needs(self):
         images = self.studio.get_description()["images"]
         self.assertEqual(images["references/phil"]["needs"], [])
-        self.assertEqual(images["retouches/phil"]["needs"], ["references/phil"])
-        self.assertEqual(images[NAME]["needs"], ["retouches/phil"])
-        self.assertEqual(images["characters/hector/sad.png"]["needs"], ["references/hector"])
+        self.assertEqual(images["retouches/olympe"]["needs"], ["references/olympe"])
+        self.assertEqual(images["characters/olympe/sad.png"]["needs"], ["retouches/olympe"])
+        self.assertEqual(images[NAME]["needs"], ["references/phil"])
         self.assertEqual(images["characters/frame_phil.jpg"]["needs"], [NAME])
         self.assertEqual(
             images["characters/ariane/embarrassed_clay.png"]["needs"],
