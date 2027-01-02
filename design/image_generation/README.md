@@ -131,21 +131,12 @@ python scripts/generate_assets.py
 
 ### 5. L'écran titre
 
-L'affiche `title/illustration.jpg` a six compositions, une par variante. Les variantes suivantes les reprennent dans le même ordre : 7 pour la première, 8 pour la deuxième, etc.
+L'affiche `title/illustration.jpg` montre Olympe devant, avec Phil et Diane. Ses variantes alternent entre quatre nouvelles compositions, faites à partir des références des trois personnages, et quatre retouches de l'affiche **choisie**. La page indique le nom de chacune : générez-en huit à la fois pour les avoir toutes.
 
-| Variante | Composition |
-| --- | --- |
-| 1 | Olympe seule sur le podium, une médaille à la main |
-| 2 | Olympe, Phil et Diane en plan rapproché |
-| 3 | Les trois sur le podium, avec un vase plein de médailles |
-| 4 | Couverture de comics : les trois gravissent un escalier de podiums vers une médaille géante |
-| 5 | Couverture de comics : les trois grimpent au ruban d'une médaille suspendue dans le ciel |
-| 6 | Couverture de comics : les trois et Hector sautent d'une médaille à l'autre, du bronze à l'or |
-
-Il faut d'abord les références d'Olympe, de Phil, de Diane et d'Hector.
+Il faut d'abord les références d'Olympe, de Phil et de Diane, et une affiche choisie pour les retouches.
 
 ```bash
-python design/image_generation/generate_images.py generate "title/*" --variants 12
+python design/image_generation/generate_images.py generate "title/*" --variants 8
 ```
 
 ```bash

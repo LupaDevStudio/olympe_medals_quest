@@ -9,7 +9,7 @@
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
-        "gym": "Interior view from the middle of the room, eye level, one-point perspective. No door and no entrance are visible. The room is well filled with equipment on both sides and at the back, only a path in the centre is free.",
+        "gym": "Interior view from the middle of the room, one-point perspective. The camera is at the height of the eyes of a standing person and looks straight ahead: the horizon is at the middle of the image, the floor and the ceiling take the same space. No door and no entrance are visible. The room is well filled with equipment on both sides and at the back, only a path in the centre is free.",
         "stadium": "A gigantic modern stadium with blue seats, a green field and a running track.",
         "stands": "On both sides and at the back, the high stands of a big modern arena rise in the shade, with several storeys of dark blue seats, softly blurred."
     },
@@ -868,7 +868,17 @@
                 "ariane",
                 "phil"
             ],
-            "prompt": "The woman of image 1 and the man of image 2 are in love and hug each other tenderly, standing, seen from the waist up, both faces visible, eyes closed, smiling. Keep exactly their faces, their hair, their clothes and the drawing style of the two images: she wears her camel coat over a black shirt, he wears his beige trench coat over a pale grey t-shirt. A terrace at night, dark blue starry sky with soft golden bokeh lights, the couple in the centre."
+            "prompt": "The woman of image 1 and the man of image 2 are in love and hug each other tenderly, standing close, seen from the waist up, both faces visible in three-quarter view, eyes closed, smiling. In the centre of the image, her hand is open and rests flat on his chest, on his coat: the five slim fingers are clearly visible. His arm is around her back. Keep exactly their faces, their hair, their clothes and the drawing style of the two images: she wears her camel coat over a black shirt, he wears his beige trench coat over a pale grey t-shirt. A terrace at night, dark blue starry sky with soft golden bokeh lights, the couple in the centre.",
+            "alternatives": [
+                {
+                    "prompt": "The woman of image 1 and the man of image 2 are in love and hug each other tenderly, standing close, seen from the waist up, both faces visible in three-quarter view, eyes closed, smiling. In the centre of the image, her hand is open and rests flat on his chest, on his coat: the five slim fingers are clearly visible. His arm is around her back. Keep exactly their faces, their hair, their clothes and the drawing style of the two images: she wears her camel coat over a black shirt, he wears his beige trench coat over a pale grey t-shirt. A terrace at night, dark blue starry sky with soft golden bokeh lights, the couple in the centre.",
+                    "label": "main sur le torse"
+                },
+                {
+                    "prompt": "The woman of image 1 and the man of image 2 are in love and hug each other tenderly, standing close, seen from the waist up, both faces visible in three-quarter view, eyes closed, smiling. Her two arms are around his neck, and one of her hands is clearly visible on his shoulder, with its five slim fingers on his coat. His hands hold her waist. Keep exactly their faces, their hair, their clothes and the drawing style of the two images: she wears her camel coat over a black shirt, he wears his beige trench coat over a pale grey t-shirt. A terrace at night, dark blue starry sky with soft golden bokeh lights, the couple in the centre.",
+                    "label": "bras autour du cou"
+                }
+            ]
         },
         "backgrounds/olympe_ending.png": {
             "kind": "ending",
@@ -876,7 +886,7 @@
                 "olympe",
                 "phil"
             ],
-            "prompt": "The woman of image 1 and the man of image 2 are old friends sitting side by side on the stone steps of a terrace at night, both seen entirely from behind, looking up at the sky. Their faces are not visible. A small space between them: a warm friendship, not a couple. She has her silver grey bob and her navy blue suit, he has his short messy brown hair and his beige trench coat. Two small plates with cake crumbs next to them. In front of them, a huge deep blue starry sky with a few golden fireworks, and far below the warm lights of a party. Keep their hair, their clothes and the drawing style of the two images."
+            "prompt": "The woman of image 1 and the man of image 2 are old friends sitting side by side on the stone steps of a terrace at night, both seen entirely from behind, looking up at the sky. Their faces are not visible. A small space between them: a warm friendship, not a couple. She has her silver grey bob and her navy blue suit, he has his short messy brown hair and his beige trench coat. The steps are empty and clean. In front of them, a huge deep blue starry sky with a few golden fireworks, and far below the warm lights of a party. Keep their hair, their clothes and the drawing style of the two images."
         },
         "opening.jpg": {
             "kind": "compose",
@@ -920,7 +930,7 @@
                 "backgrounds/office.jpg",
                 "olympe"
             ],
-            "prompt": "First-person view in the same office as in the first image: in the foreground, the hand of the woman of the second image, with her navy blue sleeve and her white cuff, points a small black remote control at a large television on the wall. The screen shows a stadium. Her face is not visible. The same walls and curtains, and exactly the same clean and smooth style as in the first image, in a dim light.",
+            "prompt": "Another wall of the same office as in the first image, seen from the desk by the woman of the second image. This wall faces the desk: it has no window. It has exactly the same slate blue panels with thin golden mouldings, the same white cornice and the same brown floor as in the first image, so that everybody recognizes the room, and the edge of one of the same navy blue curtains on the left side. In the centre of this wall, in the upper half of the image, a large television shows a stadium. In the foreground, at the bottom, the hand of the woman, with her navy blue sleeve and her white cuff, points a small black remote control at the television. Her face is not visible. Exactly the same clean and smooth style as in the first image, in a slightly dim light.",
             "style": "scene"
         },
         "backgrounds/hector_phone.jpg": {
@@ -952,8 +962,7 @@
         },
         "backgrounds/canteen.jpg": {
             "kind": "background",
-            "prompt": "A warm and welcoming canteen in a sports centre. Long wooden tables with metal chairs, copper hanging lamps, a brick wall, steaming dishes and fresh bread on the counter, checked curtains, a cork board with an empty menu sheet.",
-            "style": "background_office"
+            "prompt": "A warm and welcoming canteen in a sports centre. Long wooden tables with metal chairs, copper hanging lamps, a brick wall, steaming dishes and fresh bread on the counter, checked curtains, a cork board with an empty menu sheet."
         },
         "backgrounds/conference_room.jpg": {
             "kind": "background",
@@ -971,7 +980,7 @@
         },
         "backgrounds/sport_complex_3.jpg": {
             "kind": "background",
-            "prompt": "A tidy medium-sized gymnasium, full of equipment. {gym} White walls, large windows, red rubber floor, climbing ropes, wall bars, weight racks, treadmills, exercise bikes, a vaulting horse, piles of mats, balls in a big net, benches with sports bags, bright daylight."
+            "prompt": "A tidy medium-sized gymnasium, full of equipment. {gym} White walls, large windows, red rubber floor, wall bars, weight racks, treadmills, exercise bikes, a vaulting horse, piles of mats, balls in a big net, benches with sports bags, bright daylight."
         },
         "backgrounds/sport_complex_4.jpg": {
             "kind": "background",
@@ -1045,57 +1054,73 @@
             "references": [
                 "olympe",
                 "phil",
-                "diana",
-                "hector"
+                "diana"
             ],
             "prompt": "Poster of the title screen.",
             "alternatives": [
                 {
-                    "references": [
-                        "olympe"
-                    ],
-                    "prompt": "Low angle view of the woman of image 1, standing alone at the top of a white winners' podium, seen from the knees up. She proudly raises a large shining gold medal on a red ribbon with one arm towards the viewer, with a confident smile, her hair and her jacket blown by the wind. Behind her, a gigantic stadium at night with crossing spotlights, thousands of camera flashes in the crowd and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
-                },
-                {
+                    "label": "médaille levée",
                     "references": [
                         "olympe",
                         "phil",
                         "diana"
                     ],
-                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, chin raised, arms crossed, with a confident smile. Just behind her on the left, the man of image 2, with a whistle around his neck, gives a slightly embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up. She holds up her shining gold medal next to her face with one hand, its red and white ribbon hanging down, the other hand on her hip, with a confident smile. Just behind her on the left, the man of image 2, a silver medal around his neck, hands in his pockets, gives a small crooked smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
                 },
                 {
+                    "label": "retouche, sourires",
+                    "references": [
+                        "title/illustration.jpg"
+                    ],
+                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the woman in the centre has a more confident smile, and the man on the left has a small crooked smile. No text."
+                },
+                {
+                    "label": "dos à dos",
                     "references": [
                         "olympe",
                         "phil",
                         "diana"
                     ],
-                    "prompt": "The woman of image 1 stands on the highest step of a white winners' podium, seen full length, one foot forward, pointing at the sky with a triumphant smile. On the lower left step, the man of image 2 carefully holds a big leaning handmade clay vase overflowing with gold medals, with a worried look. On the lower right step, the young woman of image 3 jumps with joy, arms in the air. Exactly three people. Behind them, a gigantic stadium at night, fireworks and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical game poster, dynamic heroic composition, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
+                    "prompt": "The woman of image 1 and the man of image 2 stand back to back in the centre, seen from the waist up, both looking at the viewer: she has her arms crossed, a gold medal around her neck and a confident smile, he has a silver medal around his neck and a small crooked smile. Between them, behind, the young woman of image 3 leans over their shoulders, laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
                 },
                 {
+                    "label": "retouche, stade",
+                    "references": [
+                        "title/illustration.jpg"
+                    ],
+                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: behind them, the stadium is much bigger and more detailed, with crossing spotlights, a few golden fireworks low above the stands and more golden light on the hair and on the shoulders. No text."
+                },
+                {
+                    "label": "contre-plongée",
                     "references": [
                         "olympe",
                         "phil",
                         "diana"
                     ],
-                    "prompt": "Three people climb a gigantic steep staircase made of white winners' podiums, high above a tiny stadium at night. At the top, the woman of image 1 stretches her arm towards an enormous shining gold medal floating in the sky, her fingers almost touching it, with a determined smile. In the middle, she pulls by the hand the man of image 2, out of breath, who holds a small clay vase under his arm. At the bottom, the young woman of image 3 pushes him in the back, laughing. Exactly three people, one above the other along a diagonal. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                    "prompt": "Seen from slightly below, like heroes. The woman of image 1 stands in the centre in front, seen from the knees up, a gold medal around her neck, arms crossed, chin raised, with a confident smile, her hair and her jacket blown by the wind. Just behind her on the left, the man of image 2, a silver medal around his neck, holds his coat against the wind with a small crooked smile. Just behind her on the right, the young woman of image 3 laughs with joy, both fists raised. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
                 },
                 {
+                    "label": "retouche, médaille mordue",
+                    "references": [
+                        "title/illustration.jpg"
+                    ],
+                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the man on the left bites the edge of his silver medal with a suspicious look, to check that it is real. No text."
+                },
+                {
+                    "label": "vase",
                     "references": [
                         "olympe",
                         "phil",
                         "diana"
                     ],
-                    "prompt": "An enormous shining gold medal hangs in the night sky like a sun, and its long red ribbon falls down to the ground like a rope. Three people climb this giant ribbon, one above the other. The highest one, the woman of image 1, climbs with energy and looks up at the medal with a confident smile. Below her, the man of image 2 clings to the ribbon with both arms and looks down, worried. The lowest one, the young woman of image 3, hangs by one hand and waves joyfully at the viewer. Far below them, a tiny lit stadium. Exactly three people. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                    "prompt": "The woman of image 1 stands in the centre in front, seen from the waist up, a gold medal around her neck, arms crossed, with a confident smile. Just behind her on the left, the man of image 2 holds in his arms a leaning handmade clay vase full of medals, with a small embarrassed smile. Just behind her on the right, the young woman of image 3 laughs with joy and raises her fist. Exactly three people. Behind them, a gigantic stadium at night, spotlights and falling golden confetti. Keep the faces, the hair, the glasses and the clothes of the reference images, with thin fine outlines and soft shading. All are adults and fully dressed. Vertical game poster, strong contrast between a deep blue night and a warm golden light coming from behind. The top third of the image is only a dark starry sky, without any head or object in it. The bottom sixth is dark and simple. No text, no letters, no logo."
                 },
                 {
+                    "label": "retouche, médaille montrée",
                     "references": [
-                        "olympe",
-                        "phil",
-                        "diana",
-                        "hector"
+                        "title/illustration.jpg"
                     ],
-                    "prompt": "Giant medals float in the night sky like steps rising towards the light: a bronze one at the bottom, a silver one in the middle, a gold one at the top. The woman of image 1 leaps towards the gold medal, one arm stretched upwards, with a triumphant smile. On the silver medal, the man of image 2 runs to follow her, and the young woman of image 3 jumps beside him with joy. On the bronze medal, at the bottom, the man of image 4 kneels and clings to the edge, terrified. Exactly four people. Far below, a tiny lit stadium. Keep the faces, the hair, the glasses and the clothes of the reference images. All are adults and fully dressed. Vertical comic book cover, bold dynamic composition rising from the bottom to the top, dramatic low angle, strong perspective, speed lines and rays of golden light coming from the top, deep blue night in the shadows. The top quarter of the image is only a dark starry sky with a golden glow, without any head in it. The bottom sixth is dark and simple. No text, no letters, no logo, no panels."
+                    "prompt": "Keep the poster of image 1 exactly as it is: the same three people with the same faces, hair and clothes, the same places, the same framing, the same dark sky at the top and the same drawing style with fine outlines. Change only this: the woman in the centre holds her gold medal in one hand in front of her chest and shows it to the viewer, her other arm is down. No text."
                 }
             ]
         },
@@ -1208,15 +1233,15 @@
         },
         "backgrounds/arena_targets.jpg": {
             "kind": "arena",
-            "prompt": "An outdoor shooting range on a green lawn at the edge of a forest, on a sunny morning. Close in the foreground, a wooden stand with giant pink donuts hanging on hooks. In the middle, a row of big round straw archery targets with colourful rings. A zipline crosses the sky from a wooden tower. On the right, high wooden stands with blue seats, in the shade of the trees."
+            "prompt": "A shooting range inside an immense modern arena, just before a final. A smooth and plain green artificial lawn, with straight white lines. Close in the foreground, a modern white metal stand with giant pink donuts hanging on hooks. In the middle, a row of big round archery targets with colourful rings on white metal supports. Above, a zipline cable goes from a high white metal tower to the other end. {stands} Rows of white spotlights under a high roof."
         },
         "backgrounds/arena_hill.jpg": {
             "kind": "arena",
-            "prompt": "A very steep green hill set up for a competition, seen from the bottom, in the countryside, late afternoon sun. A wooden finish arch at the top with a small round yellow cheese wheel next to it, no bigger than a car tyre. Straw bales on both sides, one of them close in the foreground, enormous tree trunks lying on the grass, small coloured pennants. On the left side of the hill, a high temporary stand with blue seats, in the shade."
+            "prompt": "A very steep giant slope covered with smooth plain green artificial lawn, built inside an immense modern arena, seen from the bottom, just before a final. At the top, a modern blue and white finish arch, and one tiny round yellow cheese wheel on a white stand. Blue padded barriers on both sides of the slope. Close in the foreground, on the flat ground, two big cut tree trunks with clean bark, lying side by side. {stands} Rows of white spotlights under a high roof."
         },
         "backgrounds/arena_track.jpg": {
             "kind": "arena",
-            "prompt": "A red athletics track with white lanes, seen close to the ground from the start line: a metal starting block is in the foreground. On the grass in the middle, a high jump bar with a thick blue landing mat and a few javelins planted in the lawn. In the background, the huge stands of an immense modern stadium, with several storeys of blue seats in the shade, low golden sun and long shadows."
+            "prompt": "The athletics track of an immense modern stadium, just before a final. The red track with plain white lanes starts at the bottom of the image and goes away in a wide curve. In the foreground, on the edge of the smooth green lawn, a metal rack with a few javelins. In the middle, a high jump bar with a thick blue landing mat. {stands} Rows of white spotlights above the stands, deep blue evening sky."
         }
     },
     "kept_images": {

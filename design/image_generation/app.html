@@ -340,7 +340,7 @@ $('install').onclick = () => {
 $('copy').onclick = async () => {
   const lines = state.images.filter(({ name, choice, variants }) => state.notes[name] || (choice === null && variants.length > 0)
     // To know which model is the best for the places
-    || (['backgrounds', 'arenas'].includes(description.images[name].group) && choice !== null))
+    || (['backgrounds', 'arenas', 'title'].includes(description.images[name].group) && choice !== null))
     .map(({ name, choice, variants }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${getNumber(variants.find(({ number }) => number === choice) ?? { number: choice })}`}${state.notes[name] ? ` (${state.notes[name]})` : ''}`);
   await navigator.clipboard.writeText(lines.join('\n') || 'Toutes les images générées sont choisies.');
   showMessage('Bilan copié : images sans choix, remarques et décors choisis.');

@@ -337,8 +337,11 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_title_with_several_references(self):
         image = kit.load_images_dict()["title/illustration.jpg"]
-        self.assertEqual(len(image["alternatives"]), 6)
-        self.assertEqual(image["references"], ["olympe", "phil", "diana", "hector"])
+        # New compositions, and small changes of the chosen poster, which is not needed for the others
+        self.assertEqual(
+            [alternative["references"] for alternative in image["alternatives"]],
+            [["olympe", "phil", "diana"], ["title/illustration.jpg"]] * 4)
+        self.assertEqual(image["references"], ["olympe", "phil", "diana"])
         description = image
         for alternative in image["alternatives"]:
             # Same succession as during the generation
@@ -347,7 +350,7 @@ class TestImagePrompts(unittest.TestCase):
             # The prompt mentions all the references, and only them
             for index in range(1, 5):
                 self.assertEqual(f"image {index}" in description["prompt"], index <= number)
-            files = [f"{character_id}.png" for character_id in description["references"]]
+            files = [f"{Path(character_id).stem}.png" for character_id in description["references"]]
             workflow = kit.prepare_edit_workflow(description, seed=1, list_files=files)
 
             # All the nodes are linked, and the guider uses all the references in order
