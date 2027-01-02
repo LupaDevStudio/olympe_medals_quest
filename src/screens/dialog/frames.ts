@@ -15,7 +15,7 @@ const CHARACTERS_IMAGES: Record<string, string> = { journalist: 'ariane', phil_c
 /** Expression used when a character does not have the image of the first one. */
 const CLOSEST_EXPRESSIONS: Record<string, string> = {
   embarrassed: 'thinking', proud: 'happy', malicious: 'happy', delighted: 'happy', worry: 'sad',
-  happy_clay: 'happy', embarrassed_clay: 'embarrassed',
+  happy_clay: 'happy', embarrassed_clay: 'embarrassed', blushing: 'disinterested',
 };
 
 /** Replace the codes of a dialog, which depend on the game. */

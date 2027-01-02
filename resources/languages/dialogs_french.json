@@ -1810,7 +1810,7 @@
         {
             "character": "phil_coach",
             "expression": "neutral",
-            "text": "Il est... droit ?",
+            "text": "Il est... droit ? (Si je me trompe, je suis parti pour un sermon de 45 minutes sur le parallélisme...)",
             "background": "job_room"
         },
         {
@@ -1835,13 +1835,13 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "J'ai vérifié au niveau, au fil à plomb, et à la bille.",
+            "text": "J'ai vérifié au niveau et au fil à plomb. Il ne reste plus que la bille.",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
             "expression": "surprised",
-            "text": "À la bille ?",
+            "text": "La bille ?",
             "background": "job_room"
         },
         {
@@ -1883,13 +1883,13 @@
         {
             "character": "simon",
             "expression": "thinking",
-            "text": "Faut qu'j'mesure.",
+            "text": "Faut qu'j'mesure. En attendant, j'peux vous coller la bille.",
             "background": "job_room"
         },
         {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Clio vient de coller la bille au sol. Voilà. Plus rien ne bouge.)",
+            "character": "clio",
+            "expression": "disinterested",
+            "text": "Je suppose que ça fera l'affaire... Pour l'instant...",
             "background": "job_room"
         }
     ],
@@ -1903,32 +1903,32 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Je sais. J'ai écouté. Le dernier était bâclé.",
+            "text": "Je sais. J'ai écouté. Le dernier était un peu rapide.",
             "background": "job_room"
         },
         {
             "character": "midas",
             "expression": "happy",
-            "text": "Quel ordre ! Quelle rigueur ! Phil, vous permettez ? Je viens vous prendre votre directrice.",
+            "text": "Quel ordre ! Quelle rigueur ! Phil, vous permettez ? Vous pouvez faire vos adieux à votre directrice.",
             "background": "job_room",
             "enters": true
         },
         {
             "character": "phil_coach",
-            "expression": "angry",
-            "text": "Midas ! Elle n'est pas à vendre !",
+            "expression": "surprised",
+            "text": "Elle nous quitte ?",
             "background": "job_room"
         },
         {
             "character": "midas",
             "expression": "malicious",
-            "text": "Tout se vend, cher collègue. Madame, je vous offre le double de votre salaire. Et un bureau plaqué or.",
+            "text": "Tout s'achète, cher collègue. Madame, je vous offre le double de votre salaire. Et un bureau plaqué or.",
             "background": "job_room"
         },
         {
             "character": "phil_coach",
             "expression": "embarrassed",
-            "text": "(Le double. Moi, je ne lui ai offert qu'une gomme. Et elle l'avait confisquée.)",
+            "text": "(Un bureau plaqué or. Ça doit faire beaucoup de gommes...)",
             "background": "job_room"
         },
         {
@@ -1947,7 +1947,7 @@
         {
             "character": "clio",
             "expression": "disinterested",
-            "text": "Cela brille. On ne peut pas le lire.",
+            "text": "Il brille. On ne peut pas le lire.",
             "background": "job_room"
         },
         {
@@ -1959,7 +1959,7 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Deux centimètres de marge à gauche. Deux et demi à droite.",
+            "text": "Deux centimètres de marge à gauche. Deux virgule un à droite.",
             "background": "job_room"
         },
         {
@@ -1995,7 +1995,7 @@
         {
             "character": "clio",
             "expression": "happy",
-            "text": "Voilà. Votre cravate penchait depuis votre arrivée. Au revoir, Monsieur.",
+            "text": "Voilà. Votre cravate penchait de deux degrés depuis votre arrivée. Au revoir, Monsieur.",
             "background": "job_room"
         },
         {
@@ -2022,19 +2022,19 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Asseyez-vous. Par ordre de gravité.",
+            "text": "Asseyez-vous. Vos noms sont indiqués sur les dossiers.",
             "background": "office"
         },
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Une réunion ! Quelle bonne idée, Clio ! De quoi parlons-nous ?",
+            "text": "Une réunion ! Quelle bonne idée, Clio ! Quel est le sujet ?",
             "background": "office"
         },
         {
             "character": "clio",
             "expression": "sad",
-            "text": "De vos comptes. Je les ai tous refaits. J'ai dû m'allonger deux fois.",
+            "text": "Vos comptes. Je les ai tous refaits. J'ai dû m'allonger deux fois.",
             "background": "office"
         },
         {
@@ -2082,14 +2082,14 @@
         },
         {
             "character": "clio",
-            "expression": "neutral",
-            "text": "Une dépense a un nom, une date et un montant. Vous, vous avez de l'imagination.",
+            "expression": "disinterested",
+            "text": "Je ne supporte pas les artistes...",
             "background": "office"
         },
         {
             "character": "olympe",
             "expression": "proud",
-            "text": "Heureusement, les miens sont parfaits ! J'ai même arrondi, pour faire joli !",
+            "text": "Heureusement, le mien est parfait ! J'ai même arrondi, pour faire joli !",
             "background": "office"
         },
         {
@@ -2125,7 +2125,13 @@
         {
             "character": "clio",
             "expression": "neutral",
-            "text": "Vos comptes sont justes. Mais il y a de l'argile sur toutes les pages.",
+            "text": "Vos comptes sont... justes. Il ne reste plus qu'à corriger les marges, les interlignes, l'alignement, la pagination, la police, la ponctuation...",
+            "background": "office"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "embarrassed",
+            "text": "(Je vais m'évanouir.)",
             "background": "office"
         },
         {
@@ -2150,13 +2156,13 @@
         {
             "character": "hector",
             "expression": "embarrassed",
-            "text": "Madame Clio ? J'ai fait un total. Le premier de ma vie. C'est bien ?",
+            "text": "Madame Clio ? J'ai fait un total. C'est bien ?",
             "background": "office"
         },
         {
             "character": "clio",
             "expression": "happy",
-            "text": "... Il est faux, Hector. Mais il est très bien souligné.",
+            "text": "... Il est faux, Hector. Mais très bien souligné.",
             "background": "office"
         }
     ],
@@ -2196,7 +2202,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Nos balais ont beaucoup travaillé.",
+            "text": "Nos balais méritent du confort.",
             "background": "secret_affairs_room"
         },
         {
@@ -2239,7 +2245,7 @@
         {
             "character": "clio",
             "expression": "surprised",
-            "text": "Comment retrouvez-vous un secret, là-dedans ?!",
+            "text": "Comment retrouvez-vous vos dossiers, là-dedans ?!",
             "background": "secret_affairs_room"
         },
         {
@@ -3198,6 +3204,12 @@
             "background": "ferry"
         },
         {
+            "character": "narcisse",
+            "expression": "neutral",
+            "text": "Pas celui à l'ombre du parasol. Il m'est réservé.",
+            "background": "ferry"
+        },
+        {
             "character": "hector",
             "expression": "embarrassed",
             "text": "... Madame la Présidente ? Il y a une chèvre qui me suit.",
@@ -3391,7 +3403,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Phil. Un mot, à l'écart. Et ne te retourne pas.",
+            "text": "Phil. Je suis derrière toi. Va dans cette pièce, et ne te retourne pas.",
             "background": "fight_desk",
             "music": "intrigue"
         },
@@ -3435,7 +3447,7 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Un champion qui ne finit pas ses œufs est un champion inquiet.",
+            "text": "Un champion qui ne finit pas ses tartines est un champion inquiet.",
             "background": "fight_desk"
         },
         {
@@ -3478,7 +3490,7 @@
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Pour chaque sport, au pourcentage près : une médaille, ou l'or. Contre une modeste participation à mes frais, cela va de soi.",
+            "text": "Pour chaque sport, une estimation : une médaille, ou l'or. Contre une modeste participation à mes frais, cela va de soi.",
             "background": "fight_desk"
         },
         {
@@ -3496,7 +3508,7 @@
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(C'est toujours moins cher que d'inscrire quelqu'un pour rien. Et désormais, je finirai mes œufs.)",
+            "text": "(C'est toujours moins cher que d'inscrire quelqu'un pour rien. Et désormais, je finirai mes tartines.)",
             "background": "fight_desk"
         }
     ],
@@ -3916,13 +3928,13 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Un simple malentendu ! Daphnée m'a envoyé des fleurs, et une carte qui joue de la musique !",
+            "text": "Un simple malentendu ! Daphnée m'a envoyé des fleurs et une carte qui joue de la musique !",
             "background": "office"
         },
         {
             "character": "daphne",
             "expression": "happy",
-            "text": "Madame la Présidente, quel honneur ! Une petite signature ici, une autre là, et nos deux peuples seront amis pour toujours.",
+            "text": "Madame la Présidente, quel honneur ! Une petite signature ici, une autre là, et nos deux peuples seront amis pour toujours. Notre président l'a déjà signé !",
             "background": "office",
             "music": "catch_it",
             "enters": true
@@ -3930,7 +3942,7 @@
         {
             "character": "olympe",
             "expression": "happy",
-            "text": "Un stylo ! Vite, un stylo !",
+            "text": "C'est le meilleur des contrats ! Vite, un stylo !",
             "background": "office"
         },
         {
@@ -3969,7 +3981,7 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Page 203 : « Elysia s'engage à ne jamais dépasser la septième place, et à applaudir. »",
+            "text": "Page 203 : « Elysia s'engage à ne jamais dépasser la septième place, et à applaudir les vainqueurs avec enthousiasme. »",
             "background": "office"
         },
         {
@@ -4006,20 +4018,26 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Sans aucun doute. Voilà pourquoi j'ai préparé une version corrigée. Une seule page. Signe donc, en gage d'amitié.",
+            "text": "Sans aucun doute. Et d'ailleurs, ce n'est pas la seule. Regarde mieux la dernière page, chère collègue.",
             "background": "office",
             "sound": "paper"
         },
         {
             "character": "daphne",
             "expression": "disinterested",
-            "text": "Très bien, très bien, donne... Voilà. Et maintenant, excusez-moi, mais j'ai un bateau à... Attends. Qu'est-ce que je viens de signer ?",
+            "text": "Très bien, très bien...",
+            "background": "office"
+        },
+        {
+            "character": "daphne",
+            "expression": "surprised",
+            "text": "Comment ?! Un don de 15 000 ¤ aux petites nations sportives ? Mais... ce n'est pas mon contrat ! Et il est déjà signé !",
             "background": "office"
         },
         {
             "character": "narcisse",
             "expression": "proud",
-            "text": "Un don de 15 000 ¤ d'Hesperia aux petites nations sportives. Il n'y en a qu'une. C'est nous.",
+            "text": "Un grand merci. Il n'y en a qu'une. C'est nous.",
             "background": "office"
         },
         {
@@ -4027,13 +4045,19 @@
             "expression": "angry",
             "text": "NARCISSE !",
             "background": "office",
-            "shake": "medium",
+            "shake": "medium"
+        },
+        {
+            "character": "phil_coach",
+            "expression": "surprised",
+            "text": "(J'ai rarement vu autant de violence contre une porte.)",
+            "background": "office",
             "sound": "door_slam"
         },
         {
             "character": "olympe",
             "expression": "delighted",
-            "text": "Quelle générosité ! Tu vois, Phil, ils sont charmants, finalement !",
+            "text": "Quelle générosité ! Tu vois, Phil, ils sont vraiment charmants !",
             "background": "office"
         },
         {
@@ -4045,7 +4069,7 @@
         {
             "character": "narcisse",
             "expression": "disinterested",
-            "text": "Je te l'ai dit. À peine.",
+            "text": "Je te l'ai dit, je la connais à peine.",
             "background": "office"
         },
         {
@@ -4099,7 +4123,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Ne le sois pas. Elle a fini première, et moi, méfiant. Mais aujourd'hui, c'est elle qui a signé sans lire.",
+            "text": "Ne le sois pas. La vengeance est un banquet, et j'ai un appétit sans limites...",
             "background": "office"
         },
         {
@@ -4126,7 +4150,7 @@
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Alors parle moins fort. Nos athlètes nous coûtent une fortune chaque trimestre, qu'ils gagnent ou non. Si l'un d'eux ne nous sert plus, tu peux mettre fin à son contrat depuis sa fiche.",
+            "text": "Alors parle moins fort. Nos athlètes nous coûtent une fortune chaque trimestre, qu'ils gagnent ou non. Si l'un d'eux ne nous sert plus, tu peux mettre fin à son contrat.",
             "background": "sports_complex"
         },
         {
@@ -4138,7 +4162,7 @@
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Je n'ai pas prononcé ce mot. Ce mot me donne de l'urticaire. Nous garderions ses médailles, bien sûr, mais l'athlète ne reviendrait plus jamais.",
+            "text": "Ne prononce pas ce mot ! Il me donne des frissons... Nous garderions ses médailles, bien sûr, mais l'athlète ne reviendrait plus jamais.",
             "background": "sports_complex"
         },
         {
@@ -4183,7 +4207,7 @@
         {
             "character": "hector",
             "expression": "happy",
-            "text": "Phil ! Tiens-toi droit ! C'est une visite surprise !",
+            "text": "Phil ! Tiens-toi droit ! C'est une inspection surprise !",
             "background": "sports_complex",
             "enters": true
         },
@@ -4336,7 +4360,7 @@
         },
         {
             "character": "hector",
-            "expression": "embarrassed",
+            "expression": "happy",
             "text": "Phil ! Quelle surprise ! Enfin, non, pas une surprise ! Il n'y a aucune surprise ! Nulle part !",
             "background": "corridor_office"
         },
@@ -4355,7 +4379,7 @@
         {
             "character": "phil_coach",
             "expression": "sad",
-            "text": "(Ça y est. On me licencie. Et devant un gratin, en plus.)",
+            "text": "(Ça y est. On me licencie. J'espère que j'ai droit à un gratin d'adieu.)",
             "background": "corridor_office"
         },
         {
@@ -4400,7 +4424,7 @@
         {
             "character": "hector",
             "expression": "neutral",
-            "text": "Bienvenue dans mes journées, Phil.",
+            "text": "Bienvenue dans ma vie, Phil.",
             "background": "canteen_birthday"
         },
         {
@@ -4418,8 +4442,15 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Tiens, c'est pour toi. J't'ai fait une étagère, pour tes vases. Elle est droite, j'ai vérifié deux fois.",
+            "text": "Tiens, c'est pour toi. J't'ai fait une étagère, pour tes vases.",
             "background": "canteen_birthday"
+        },
+        {
+            "character": "clio",
+            "expression": "proud",
+            "text": "Elle est droite, j'ai vérifié deux fois.",
+            "background": "canteen_birthday",
+            "requires_character": "clio"
         },
         {
             "character": "phil_coach",
@@ -4483,7 +4514,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "angry",
+            "expression": "embarrassed",
             "text": "C'est juridique. Ne confonds pas.",
             "background": "canteen_birthday"
         },
@@ -4527,7 +4558,7 @@
         {
             "character": "diana",
             "expression": "neutral",
-            "text": "En onze morceaux ! Je les ai retrouvés le mois dernier, au fond d'un carton de la boutique. Alors, je l'ai recousu, à la colle et à la peinture dorée. C'est le patient le plus patient que j'aie jamais eu !",
+            "text": "En onze morceaux ! Je les ai retrouvés le mois dernier, au fond d'un carton de la boutique. Alors, je l'ai réparé, à la colle et à la peinture dorée. C'est le patient le plus patient que j'aie jamais eu !",
             "background": "canteen_birthday"
         },
         {
@@ -4539,19 +4570,7 @@
         {
             "character": "phil_coach",
             "expression": "happy",
-            "text": "Il est bien plus beau qu'avant, Diane.",
-            "background": "canteen_birthday"
-        },
-        {
-            "character": "diana",
-            "expression": "happy",
-            "text": "Avant, on fêtait ton anniversaire à deux, avec une bougie plantée dedans. J'ai remis la bougie. Mais cette année, il a fallu rajouter des chaises !",
-            "background": "canteen_birthday"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Onze morceaux recollés, et des chaises en plus. Je crois que c'est le plus bel anniversaire de ma vie.)",
+            "text": "Il est bien plus beau qu'avant, Diane. Merci !",
             "background": "canteen_birthday"
         },
         {
@@ -4804,7 +4823,7 @@
         {
             "character": "daphne",
             "expression": "angry",
-            "text": "Midas. Qui t'a appris cela ?",
+            "text": "Midas. D'où sort cette technique ?",
             "background": "stadium"
         },
         {
@@ -4837,12 +4856,6 @@
             "text": "... Vous m'avez ROULÉ ?!",
             "background": "stadium",
             "shake": "medium"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Je devrais avoir honte. J'essaierai demain.)",
-            "background": "stadium"
         },
         {
             "character": "hector",
@@ -4881,19 +4894,19 @@
         {
             "character": "daphne",
             "expression": "happy",
-            "text": "Réfléchis, Narcisse. Un bureau au trente-deuxième étage. Un fauteuil en cuir. Une secrétaire qui rit à toutes tes plaisanteries.",
+            "text": "Réfléchis, Narcisse. Un bureau au trente-deuxième étage. Un fauteuil en cuir. Un assistant qui rit à toutes tes plaisanteries.",
             "background": "corridor_office"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Et qui me garantit qu'elle les comprendra ?",
+            "text": "Et qui me garantit qu'il les comprendra ?",
             "background": "corridor_office"
         },
         {
             "character": "daphne",
             "expression": "malicious",
-            "text": "Le double de ton salaire. Le triple ! Que fais-tu encore ici ? Leur ministre pleure dans les placards, leur présidente compose des hymnes, et leur entraîneur fait des vases !",
+            "text": "Peu importe ! Le double de ton salaire. Le triple ! Que fais-tu encore ici ? Leur ministre pleure dans les placards, leur présidente compose des hymnes, leur journaliste te sermonne en permanence, et leur entraîneur fait des vases !",
             "background": "corridor_office"
         },
         {
@@ -4923,7 +4936,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Et quand nous gagnons, ils me gardent une part de gâteau. Même si j'ai été odieux le matin. Depuis toutes ces années que tu travailles à Hesperia, qui t'a gardé une part de gâteau, à toi ?",
+            "text": "Et ils me gardent une part de gâteau. Même si j'ai été odieux le matin. Depuis toutes ces années que tu travailles à Hesperia, qui t'a gardé une part de gâteau, à toi ?",
             "background": "corridor_office"
         },
         {
@@ -4966,7 +4979,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "disinterested",
+            "expression": "blushing",
             "text": "J'ai parlé du gâteau, Phil. Uniquement du gâteau.",
             "background": "corridor_office"
         },
@@ -5002,7 +5015,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Mon travail auprès du comité du FIGHT prend bien trop de temps. Avec quelques moyens... discrets, nous irions plus vite : un petit billet dans une poche, des dossiers compromettants sur nos rivaux, voire des pizzas aux fruits de mer légèrement périmées, livrées aux autres équipes...",
+            "text": "Mon travail auprès du comité du FIGHT prend bien trop de temps. Avec quelques moyens... discrets, nous irions plus vite : un petit billet dans une poche, des dossiers compromettants sur nos rivaux, voire des pizzas aux fruits de mer légèrement périmées...",
             "background": "office"
         },
         {
@@ -5021,7 +5034,7 @@
         {
             "character": "ariane",
             "expression": "angry",
-            "text": "C'est exactement pour cela que nous valons mieux qu'eux ! Nos athlètes peuvent écrire d'honnêtes tribunes dans la presse, et c'est amplement suffisant. Imaginez le scandale, si quelqu'un l'apprenait !",
+            "text": "C'est exactement pour cela que nous valons mieux qu'eux ! Nos athlètes peuvent écrire des tribunes dans la presse, et c'est amplement suffisant. Imaginez le scandale, si quelqu'un apprenait vos manigances !",
             "background": "office"
         },
         {
@@ -5039,7 +5052,7 @@
         {
             "character": "olympe",
             "expression": "thinking",
-            "text": "Je... Oh, je déteste quand vous avez tous les deux l'air convaincus. L'idée est efficace, et elle est affreuse. Je ne peux pas trancher... Ce sera à Phil de décider !",
+            "text": "Je... Oh, je déteste quand vous avez tous les deux l'air convaincus. L'idée est efficace, mais affreuse. Ce sera à Phil de décider !",
             "background": "office"
         },
         {
@@ -5057,7 +5070,7 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Une petite pièce sans fenêtre, Madame la Présidente. Au sous-sol. Assez secrète pour que de chastes oreilles ne s'y aventurent pas par mégarde. N'est-ce pas, ma chère Ariane ?",
+            "text": "Une petite pièce sans fenêtre, Madame la Présidente. Au sous-sol. À l'abri des oreilles indiscrètes. N'est-ce pas, ma chère Ariane ?",
             "background": "office"
         },
         {
@@ -5069,7 +5082,7 @@
         {
             "character": "narcisse",
             "expression": "malicious",
-            "text": "Venant de vous, tout compliment est bon à prendre. Phil, je compte sur toi pour investir intelligemment. Je dois vous laisser, j'ai une pizzeria à visiter.",
+            "text": "J'apprécie le compliment. Phil, je compte sur toi pour investir intelligemment. Je dois vous laisser, j'ai une pizzeria à visiter.",
             "background": "office"
         }
     ],
@@ -5123,18 +5136,6 @@
             "character": "ariane",
             "expression": "neutral",
             "text": "J'étais furieuse, en descendant l'escalier. J'avais préparé tout un discours. Et maintenant que je vous vois ici, je ne trouve même plus la force de me mettre en colère.",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "sad",
-            "text": "Ariane...",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "sad",
-            "text": "Quand on me demande pourquoi j'ai quitté la Voix des Champions, je parle toujours de vous. Je dis : « Là-bas, il y a un homme honnête. »",
             "background": "secret_affairs_room"
         },
         {
@@ -5455,13 +5456,13 @@
         {
             "character": "narcisse",
             "expression": "happy",
-            "text": "Une poignée de main, un petit billet, un sourire. En deux secondes, nos arguments sont devenus « lumineux ». Voilà des années que je répète les mêmes !",
+            "text": "Une poignée de main, un petit billet et un sourire. En deux secondes, nos arguments sont devenus « concrets ». Voilà des années que je répète les mêmes !",
             "background": "secret_affairs_room"
         },
         {
             "character": "phil_coach",
             "expression": "thinking",
-            "text": "(J'ai signé l'autorisation entre deux plannings. Assez vite pour ne pas avoir à la lire.)",
+            "text": "(J'espère que c'était le bon choix.)",
             "background": "secret_affairs_room"
         },
         {
@@ -5492,56 +5493,31 @@
         {
             "character": "ariane",
             "expression": "sad",
-            "text": "Je n'en ai pas cherché. [NAME_ATHLETE] m'a tout raconté, avec une seule question à la fin : « Est-ce que j'ai bien fait ? »",
+            "text": "Je n'en ai pas cherché. [NAME_ATHLETE] m'a tout raconté.",
             "background": "secret_affairs_room"
         },
         {
-            "character": "phil_coach",
-            "expression": "sad",
-            "text": "Et... qu'avez-vous répondu ?",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "neutral",
-            "text": "Que c'était à vous qu'il fallait le demander.",
+            "character": "narcisse",
+            "expression": "disinterested",
+            "text": "Il me reste à leur apprendre la discrétion...",
             "background": "secret_affairs_room"
         },
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Hesperia paie le double, et dort très bien la nuit.",
+            "text": "Vous savez, ma chère, Hesperia paie le double et dort très bien la nuit.",
             "background": "secret_affairs_room"
         },
         {
             "character": "ariane",
             "expression": "neutral",
-            "text": "Je sais, Narcisse. C'est pour cela que je ne travaille pas pour Hesperia.",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "sad",
-            "text": "Tenez, Phil. C'est le portrait que j'écrivais sur vous. Il commence par « C'est l'histoire d'un homme honnête ». Il va me falloir une autre première phrase.",
-            "background": "secret_affairs_room",
-            "music": "emotion"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "sad",
-            "text": "Ariane, je...",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "ariane",
-            "expression": "neutral",
-            "text": "Ne dites rien. Je n'ai pas encore trouvé laquelle. Bonne soirée.",
+            "text": "Je sais, Narcisse. C'est pour cela que je ne travaille pas pour eux.",
             "background": "secret_affairs_room"
         },
         {
             "character": "phil_coach",
             "expression": "sad",
-            "text": "(Elle a laissé la feuille sur le bureau. Il y a mon nom, et une seule ligne, rayée.)",
+            "text": "(Elle est partie en laissant une feuille sur le bureau. Il y a mon nom, et une seule ligne, rayée.)",
             "background": "secret_affairs_room"
         },
         {
@@ -5559,13 +5535,7 @@
         {
             "character": "narcisse",
             "expression": "neutral",
-            "text": "Je suis avocat. On ne me demande jamais ce que je pense.",
-            "background": "secret_affairs_room"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "sad",
-            "text": "(Quand je suis sorti, il a lissé la feuille du plat de la main, et il l'a rangée dans un dossier. Le seul de la pièce qui ne compromette personne.)",
+            "text": "Je suis avocat, pas philosophe.",
             "background": "secret_affairs_room"
         }
     ],
@@ -5669,7 +5639,7 @@
         {
             "character": "olympe",
             "expression": "sad",
-            "text": "Trois semaines. Je l'ai relue quarante fois. J'en connais toutes les virgules.",
+            "text": "Trois semaines. Je l'ai relue quarante fois.",
             "background": "office"
         },
         {
@@ -5720,13 +5690,7 @@
         {
             "character": "olympe",
             "expression": "neutral",
-            "text": "À l'instant. À seize ans, j'aurais traversé la mer à la nage pour cette lettre. Mais le jour où je l'ai reçue, je n'ai pas pensé à Stygia. J'ai pensé : « Il faut que je leur montre ça. » À vous.",
-            "background": "office"
-        },
-        {
-            "character": "olympe",
-            "expression": "happy",
-            "text": "On ne quitte pas les gens à qui l'on veut montrer ses lettres.",
+            "text": "À l'instant. À seize ans, j'aurais traversé la mer à la nage pour cette lettre. Mais le jour où je l'ai reçue, je n'ai pas pensé à Stygia, mais à vous.",
             "background": "office"
         },
         {
@@ -5751,18 +5715,6 @@
             "character": "olympe",
             "expression": "delighted",
             "text": "C'est acté ! Et maintenant, montre-moi ces plannings, Phil ! Je suis sûre que ce sont les meilleurs des meilleurs !",
-            "background": "office"
-        },
-        {
-            "character": "olympe",
-            "expression": "embarrassed",
-            "text": "Et... merci de ne pas m'avoir dit de rester. J'avais besoin de le décider toute seule.",
-            "background": "office"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(J'en avais pourtant très envie.)",
             "background": "office"
         }
     ],
@@ -5791,7 +5743,7 @@
         {
             "character": "diana",
             "expression": "happy",
-            "text": "J'ai trouvé des bougies ! Soixante-douze ! Je les gardais pour les massages !",
+            "text": "J'ai trouvé des bougies ! Soixante-douze ! Fraise des bois, groseille, framboise et myrtille, je les gardais pour les massages !",
             "background": "canteen_candles"
         },
         {
@@ -5803,7 +5755,7 @@
         {
             "character": "simon",
             "expression": "neutral",
-            "text": "Nan. C'est l'pavillon des médailles. M'dame la Présidente a branché un deuxième projecteur. Ça a fait « pouf ».",
+            "text": "Nan. C'est l'pavillon des médailles. M'dame la Présidente a branché un nouveau projecteur. Ça a fait « pouf ».",
             "background": "canteen_candles"
         },
         {
@@ -5819,12 +5771,6 @@
             "background": "canteen_candles"
         },
         {
-            "character": "narcisse",
-            "expression": "disinterested",
-            "text": "Nous voilà donc condamnés à la conversation. Quelle horreur.",
-            "background": "canteen_candles"
-        },
-        {
             "character": "diana",
             "expression": "happy_wink",
             "text": "Alors, on joue ! Chacun dit pourquoi il est resté à Elysia ! Et interdiction de mentir, c'est la règle des bougies !",
@@ -5832,7 +5778,7 @@
         },
         {
             "character": "narcisse",
-            "expression": "neutral",
+            "expression": "disinterested",
             "text": "Cette règle n'a aucune valeur juridique.",
             "background": "canteen_candles"
         },
@@ -5863,7 +5809,7 @@
         {
             "character": "simon",
             "expression": "thinking",
-            "text": "Ben... y'avait toujours un toit à finir.",
+            "text": "Ben... y'a toujours un toit à finir.",
             "background": "canteen_candles"
         },
         {
@@ -5876,25 +5822,13 @@
         {
             "character": "hector",
             "expression": "sad",
-            "text": "Moi, personne d'autre n'a voulu de moi.",
+            "text": "Moi, je voulais devenir ministre comme mon cousin. J'ai cherché longtemps...",
             "background": "canteen_candles"
         },
         {
             "character": "diana",
             "expression": "sad",
             "text": "Oh, Hector...",
-            "background": "canteen_candles"
-        },
-        {
-            "character": "hector",
-            "expression": "neutral",
-            "text": "Laisse-moi finir. Personne d'autre n'a voulu de moi. Et ici, on me garde une chaise. Toujours la même. Il y a même mon nom gravé dessous.",
-            "background": "canteen_candles"
-        },
-        {
-            "character": "simon",
-            "expression": "happy",
-            "text": "C'était pour qu'tu la r'trouves.",
             "background": "canteen_candles"
         },
         {
@@ -5924,13 +5858,13 @@
         {
             "character": "ariane",
             "expression": "surprised",
-            "text": "Mais... vous avez une larme sur la joue !",
+            "text": "Mais... vous avez les yeux humides !",
             "background": "canteen_candles"
         },
         {
             "character": "narcisse",
             "expression": "angry",
-            "text": "C'est de la cire ! Fichues bougies !",
+            "text": "C'est la fumée ! Fichues bougies !",
             "background": "canteen_candles"
         },
         {
@@ -5967,12 +5901,6 @@
             "sound": "power_on"
         },
         {
-            "character": "hector",
-            "expression": "sad",
-            "text": "On voit tout, maintenant. C'est affreux.",
-            "background": "canteen"
-        },
-        {
             "character": "theresa",
             "expression": "proud",
             "text": "Éteignez-moi ça, mes petits. On n'a pas fini la soupe.",
@@ -5983,14 +5911,6 @@
             "expression": "disinterested",
             "text": "Et la radio avec, tant que vous y êtes. Par souci d'économie. Uniquement.",
             "background": "canteen"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "happy",
-            "text": "(Demain, nous affronterons le monde entier. Ce soir, nous avons éteint la lumière exprès.)",
-            "background": "canteen_candles",
-            "volume": 0,
-            "sound": "power_off"
         }
     ],
     "ariane_pottery": [
@@ -9026,7 +8946,7 @@
         {
             "character": "ariane",
             "expression": "sad",
-            "text": "« Décidé ». Il voulait écrire « décidé ». Nous avons déjà reçu onze couronnes de fleurs.",
+            "text": "« Décidé ». Il voulait écrire « décidé ». Nous avons déjà reçu onze couronnes de fleurs. Et les félicitations de Midas...",
             "background": "conference_room"
         },
         {
@@ -9065,19 +8985,13 @@
             "expression": "sad",
             "text": "... Je vais relire, Icare. Je vais tout relire.",
             "background": "conference_room"
-        },
-        {
-            "character": "phil_coach",
-            "expression": "thinking",
-            "text": "(Olympe a tenu à garder les couronnes de fleurs. Elle dit que cela peut toujours servir.)",
-            "background": "conference_room"
         }
     ],
     "icarus_agency": [
         {
             "character": "clio",
             "expression": "sad",
-            "text": "Ne touchez à rien, Phil. Il n'y a plus rien à toucher.",
+            "text": "Phil... Je vois la lumière... Ma vie est finie.",
             "background": "job_room"
         },
         {

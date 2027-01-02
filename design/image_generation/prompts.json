@@ -317,6 +317,11 @@
                     "face": "an uncomfortable look, inner eyebrows slightly raised, eyes turned away to the side, tight closed mouth",
                     "pose": "The head is slightly turned to the side.",
                     "strength": 0.7
+                },
+                "blushing": {
+                    "face": "an offended embarrassed look, eyes turned away to the side, tight closed mouth, a clear pink blush on both cheeks",
+                    "pose": "The head is slightly turned to the side.",
+                    "strength": 0.9
                 }
             }
         },

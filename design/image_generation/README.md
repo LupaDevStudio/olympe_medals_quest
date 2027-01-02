@@ -69,7 +69,7 @@ Ariane tient un stylo dans trois expressions : `thinking`, `disinterested` et `w
 Sans `--redo`, le script ne refait pas une image qui a déjà des variantes. Si vous avez généré les personnages avant la dernière mise à jour des prompts, relancez celles qui sont nouvelles ou dont la description a changé :
 
 ```bash
-python design/image_generation/generate_images.py generate "characters/ariane/thinking.png" "characters/ariane/disinterested.png" "characters/ariane/worry.png" "characters/hector/worry.png" "characters/narcisse/embarrassed.png" "characters/midas/proud.png" "characters/midas/disinterested.png" "characters/clio/happy.png" "characters/clio/malicious.png" "characters/icarus/proud.png" "backgrounds/fight_harbour.jpg" --redo
+python design/image_generation/generate_images.py generate "characters/ariane/thinking.png" "characters/ariane/disinterested.png" "characters/ariane/worry.png" "characters/hector/worry.png" "characters/narcisse/embarrassed.png" "characters/narcisse/blushing.png" "characters/midas/proud.png" "characters/midas/disinterested.png" "characters/clio/happy.png" "characters/clio/malicious.png" "characters/icarus/proud.png" "backgrounds/fight_harbour.jpg" --redo
 ```
 
 ### 3. Les décors et les médailles
