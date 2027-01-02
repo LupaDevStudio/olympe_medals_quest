@@ -66,10 +66,6 @@ GENERATION_SIZE = {
     "room": (1216, 832),
     "arena": (1344, 768),
     "icon": (1024, 1024),
-    "flag": (1344, 768),
-    "cutout": (1024, 1024),
-    "square": (1024, 1024),
-    "logo_front": (1024, 1024),
     "reference": (1024, 1024),
     "retouch": (1024, 1024),
     "expression": (768, 768),
@@ -84,10 +80,6 @@ GAME_SIZE = {
     "room": (1080, 720),
     "arena": (1080, 617),
     "icon": (512, 512),
-    "flag": (512, 296),
-    "cutout": (512, 512),
-    "square": (512, 512),
-    "logo_front": (512, 512),
     "expression": (640, 640),
     "neutral": (640, 640),
     "frame": (512, 512),
@@ -98,13 +90,9 @@ STYLE_OF_KIND = {
     "background": "background",
     "room": "room",
     "arena": "arena",
-    "icon": "icon",
-    "flag": "flag",
-    "cutout": "object",
-    "square": "",
-    "logo_front": "object"
+    "icon": "icon"
 }
-TRANSPARENT_KINDS = ["cutout", "logo_front", "reference", "retouch", "expression", "full_body"]
+TRANSPARENT_KINDS = ["reference", "retouch", "expression", "full_body"]
 # Kinds made by modifying an existing image
 EDIT_KINDS = ["background_edit", "reference", "retouch", "expression", "frame", "full_body", "ending"]
 # Kinds made from images already generated, without any model
@@ -126,8 +114,6 @@ ALIGNMENT_HEAD = 0.6
 ALIGNMENT_ZOOMS = (0.8, 1.35)
 # Difference of zoom ignored when the head is tilted
 POSE_TOLERANCE = 0.03
-# Part of the image filled by the medal of the adaptive logo
-LOGO_FRONT_RATIO = 0.55
 
 ####################
 ### Descriptions ###
@@ -926,9 +912,6 @@ def process_image(variant: Path, description: dict) -> Image.Image:
 
     if kind == "icon":
         return process_icon(image, description)
-    if kind in ("cutout", "logo_front"):
-        ratio = LOGO_FRONT_RATIO if kind == "logo_front" else 1
-        return center_image(crop_empty_borders(clean_cutout(image)), size, ratio)
     if kind in ("expression", "neutral"):
         # All the expressions keep the same framing, so that the character does not move
         return clean_cutout(image).resize(size, Image.Resampling.LANCZOS)
@@ -960,12 +943,6 @@ def compose_image(name: str, folder: Path) -> Image.Image:
     Image.Image
         Image ready to be saved.
     """
-    if name == "logo.png":
-        back = Image.open(folder / "adaptative_logo_back.png").convert("RGBA")
-        front = crop_empty_borders(
-            Image.open(folder / "adaptative_logo_front.png").convert("RGBA"))
-        return Image.alpha_composite(back, center_image(front, back.size, ratio=0.8))
-
     if name == "opening.jpg":
         image = Image.open(folder / "backgrounds" / "stadium.jpg").convert("RGB")
         image = ImageOps.fit(image, GAME_SIZE["background"])
@@ -1004,7 +981,6 @@ def install_images(images: dict[str, dict], folder: Path = IMAGES_FOLDER) -> lis
     backup_folder = OUTPUT_FOLDER / "backup"
     list_installed: list[str] = []
     needs = {
-        "logo.png": ["adaptative_logo_back.png", "adaptative_logo_front.png"],
         "opening.jpg": ["backgrounds/stadium.jpg", "characters/full_olympe.png"]
     }
     for name, description in images.items():

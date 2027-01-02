@@ -4,9 +4,7 @@
         "room": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Horizontal composition with the main subject in the centre. The place is empty, without any people. No text.",
         "arena": "Anime background art for a visual novel, painted environment, clean shapes, soft cinematic lighting, vivid colours, crisp details. Very wide horizontal composition seen from eye level, the competition area fills the central band of the image, the top and the bottom are secondary. The stands are full of a blurred cheering crowd, no athlete is visible. No text.",
         "character": "Painted anime illustration for a visual novel, fine dark outlines, soft painted shading, glossy hair, warm rim light.",
-        "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame.",
-        "flag": "Flat vector graphic filling the whole image edge to edge, uniform solid colours, sharp edges, no fabric texture, no folds, no shadow, no text.",
-        "object": "Centred, on a plain light grey background, no shadow on the ground, no text."
+        "icon": "White lines on a solid pure black background, thick strokes of uniform width with rounded ends, flat vector icon, simple and readable at a small size, centred, filling most of the image. Only black and white, no shading, no gradient, no frame."
     },
     "variables": {
         "palace": "Slate blue wood-panelled walls with thin gold mouldings, tall windows, long navy blue curtains.",
@@ -831,18 +829,6 @@
             ],
             "prompt": "The woman of image 1 and the man of image 2 are old friends sharing a big cheerful friendly hug on a terrace at night, standing, both laughing with their eyes closed, arms around each other's shoulders. A warm platonic friendship, not a couple. She keeps her glasses and her navy blue suit, he wears his beige trench coat with a little cake cream on the sleeve. Both are adults and fully dressed. Keep their faces and their hair. Dark blue starry sky with soft golden bokeh lights and a few golden confetti, the two friends in the centre."
         },
-        "adaptative_logo_back.png": {
-            "kind": "square",
-            "prompt": "Flat vector illustration for a mobile app icon: a small green volcanic island with a brown rocky peak in the middle of a calm blue sea, light blue sky with a few white clouds, simple shapes, clean vivid colours."
-        },
-        "adaptative_logo_front.png": {
-            "kind": "logo_front",
-            "prompt": "Flat vector illustration for a mobile app icon: one round gold medal with an orange star, hanging from a red V-shaped ribbon, front view, symmetrical, simple shapes, clean vivid colours."
-        },
-        "logo.png": {
-            "kind": "compose",
-            "prompt": "Made of adaptative_logo_back.png and adaptative_logo_front.png."
-        },
         "opening.jpg": {
             "kind": "compose",
             "prompt": "Made of backgrounds/stadium.jpg and characters/full_olympe.png."
@@ -1156,98 +1142,6 @@
         "backgrounds/arena_track.jpg": {
             "kind": "arena",
             "prompt": "A red athletics track with white lanes seen at ground level, starting blocks in the foreground, a high jump bar with a blue landing mat and a javelin field on the grass behind it, a large stadium, late afternoon sun."
-        },
-        "medals/gold.png": {
-            "kind": "cutout",
-            "prompt": "One gold medal for a video game reward. A round gold disc with a five-pointed faceted star in relief, a pair of small stylised gold wings on its sides, hanging from a short red ribbon with a white stripe and a gold bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
-        },
-        "medals/silver.png": {
-            "kind": "cutout",
-            "prompt": "One silver medal for a video game reward. A round silver disc with a five-pointed faceted star in relief, a pair of small stylised silver wings on its sides, hanging from a short blue ribbon with a white stripe and a silver bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
-        },
-        "medals/bronze.png": {
-            "kind": "cutout",
-            "prompt": "One bronze medal for a video game reward. A round bronze disc with a five-pointed faceted star in relief, a pair of small stylised bronze wings on its sides, hanging from a short green ribbon with a white stripe and a bronze bar at the top. Front view, perfectly symmetrical, glossy polished metal, clean stylised 3D game asset."
-        },
-        "flags/acheron.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: navy blue with one thin white vertical stripe near each side and a white sailing junk on small waves in the centre.",
-            "is_optional": true
-        },
-        "flags/asphodelia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: three horizontal bands, green, white and green, with a thin white line in each green band and a yellow daisy outline in the centre.",
-            "is_optional": true
-        },
-        "flags/cocytusia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: yellow with one broad red diagonal band from the upper left to the lower right and a red maple leaf outline in the two other corners.",
-            "is_optional": true
-        },
-        "flags/erebonia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: very dark purple with one broad violet diagonal band from the lower left to the upper right, a large white star in the centre and a small white star in two corners.",
-            "is_optional": true
-        },
-        "flags/hesperia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: three horizontal bands, orange red, orange and orange red, with a red rising sun above hills in the centre.",
-            "is_optional": true
-        },
-        "flags/letheia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: dark blue with one broad light cyan vertical band near each side and three light cyan waves in the centre.",
-            "is_optional": true
-        },
-        "flags/leucius.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: white with green diagonal lines in the upper left and lower right corners and a yellow sun outline in the centre.",
-            "is_optional": true
-        },
-        "flags/lugentia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: navy blue and light grey diagonal stripes from the upper left to the lower right with one thin red diagonal line in the middle.",
-            "is_optional": true
-        },
-        "flags/melinoria.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: dark green with two thin white vertical lines near each side and a white crescent ring in the centre.",
-            "is_optional": true
-        },
-        "flags/mournia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: grey with thin white and dark red horizontal lines at the top and the bottom and a white and red rose in the centre.",
-            "is_optional": true
-        },
-        "flags/nereida.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: three horizontal bands, turquoise, white and turquoise, with a turquoise seashell in the centre.",
-            "is_optional": true
-        },
-        "flags/noxia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: three horizontal bands, midnight blue, royal blue and midnight blue, with five white stars in a row on the central band, the middle one larger.",
-            "is_optional": true
-        },
-        "flags/our_country.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: white with thin teal lines forming a large diamond around the centre and a golden shooting star outline in the centre.",
-            "is_optional": true
-        },
-        "flags/phlegethos.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: bright red with one dark red horizontal band near the top and one near the bottom and a dark red erupting volcano in the centre.",
-            "is_optional": true
-        },
-        "flags/stygia.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: three horizontal bands, crimson pink, white and crimson pink, separated by thin dark green lines, with a crimson five-petal flower outline in the centre.",
-            "is_optional": true
-        },
-        "flags/thanatara.jpg": {
-            "kind": "flag",
-            "prompt": "The flag of a fictional country: pink with a thin white rectangular border near the edges and a white feather in the centre.",
-            "is_optional": true
         }
     },
     "kept_images": {
@@ -1351,6 +1245,28 @@
         "icons/categories/secrets.png": "Drawn by design/icons/generate_icons.py",
         "icons/categories/sports.png": "Drawn by design/icons/generate_icons.py",
         "icons/categories/stats.png": "Drawn by design/icons/generate_icons.py",
-        "icons/pin.png": "Drawn by design/icons/generate_icons.py"
+        "icons/pin.png": "Drawn by design/icons/generate_icons.py",
+        "adaptative_logo_back.png": "Drawn by design/vectors/generate_vectors.py",
+        "adaptative_logo_front.png": "Drawn by design/vectors/generate_vectors.py",
+        "logo.png": "Drawn by design/vectors/generate_vectors.py",
+        "medals/gold.png": "Drawn by design/vectors/generate_vectors.py",
+        "medals/silver.png": "Drawn by design/vectors/generate_vectors.py",
+        "medals/bronze.png": "Drawn by design/vectors/generate_vectors.py",
+        "flags/acheron.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/asphodelia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/cocytusia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/erebonia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/hesperia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/letheia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/leucius.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/lugentia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/melinoria.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/mournia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/nereida.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/noxia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/our_country.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/phlegethos.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/stygia.jpg": "Drawn by design/vectors/generate_vectors.py",
+        "flags/thanatara.jpg": "Drawn by design/vectors/generate_vectors.py"
     }
 }

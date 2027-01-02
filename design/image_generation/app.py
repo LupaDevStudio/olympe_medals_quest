@@ -60,7 +60,7 @@ def get_group(name: str, characters: list[str]) -> str:
         return character_id
     if parts[-1].startswith("arena_"):
         return "arenas"
-    return parts[0] if parts[0] in ("backgrounds", "flags", "title") else "others"
+    return parts[0] if parts[0] in ("backgrounds", "title") else "others"
 
 
 def get_time(path: Path) -> float:

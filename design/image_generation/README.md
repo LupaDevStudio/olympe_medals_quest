@@ -8,7 +8,7 @@ ComfyUI est gratuit, tourne en local, gère bien les modèles plus gros que la V
 
 | Usage | Modèle | Pourquoi |
 | --- | --- | --- |
-| Décors, médailles, drapeaux | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
+| Décors | Z-Image Turbo, version int8 | 8 étapes suffisent, et il suit bien la description |
 | Références des personnages, expressions, cadres et scènes à plusieurs | FLUX.2 klein 4B, version fp8 | Il modifie une image de référence en 4 étapes, en gardant le même visage |
 | Détourage | BiRefNet | Il gère bien les cheveux |
 
@@ -90,7 +90,7 @@ Sans `--redo`, le script ne refait pas une image qui a déjà des variantes. Si 
 python design/image_generation/generate_images.py generate "characters/ariane/thinking.png" "characters/ariane/disinterested.png" "characters/ariane/worry.png" "characters/hector/worry.png" "characters/narcisse/embarrassed.png" "characters/narcisse/blushing.png" "characters/midas/proud.png" "characters/midas/disinterested.png" "characters/clio/happy.png" "characters/clio/malicious.png" "characters/icarus/proud.png" "backgrounds/fight_harbour.jpg" --redo
 ```
 
-### 3. Les décors et les médailles
+### 3. Les décors
 
 Pour les décors seuls, vérifiez d'abord les lieux qui n'ont pas encore d'image dans le jeu :
 
@@ -106,11 +106,13 @@ Puis, pour tout le reste :
 python design/image_generation/generate_images.py generate
 ```
 
-Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée. Les 16 drapeaux sont facultatifs, car les versions actuelles ne vieillissent pas. Ajoutez `--all` pour les refaire aussi.
+Sans nom d'image, la commande génère tout ce qui manque : elle peut donc être interrompue et relancée.
 
-Les icônes de l'interface ne viennent pas de ComfyUI : elles sont dessinées par `python design/icons/generate_icons.py`.
+Les médailles, les drapeaux et le logo ne viennent pas de ComfyUI : un modèle de diffusion ne donne pas des formes assez nettes et régulières. Ils sont dessinés en vectoriel par `python design/vectors/generate_vectors.py`, et l'option `--preview` les dessine dans un autre dossier pour les comparer.
 
-Les 30 icônes des sports n'en viennent pas non plus : ce sont des poses des pictogrammes animés de `design/pictograms/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
+Les icônes de l'interface ne viennent pas de ComfyUI non plus : elles sont dessinées par `python design/icons/generate_icons.py`.
+
+Les 30 icônes des sports sont encore à part : ce sont des poses des pictogrammes animés de `design/pictograms/pictograms.py`. Après une modification, relancez `python design/pictograms/generate_icons.py`.
 
 ### 4. L'installation dans le jeu
 
@@ -118,7 +120,7 @@ Les 30 icônes des sports n'en viennent pas non plus : ce sont des poses des pic
 python design/image_generation/generate_images.py install
 ```
 
-Le script détoure, recadre et redimensionne les images, ajoute les cadres de couleur, puis compose le logo et l'écran de chargement. Les anciennes images sont copiées dans `output/backup`.
+Le script détoure, recadre et redimensionne les images, ajoute les cadres de couleur, puis compose l'écran de chargement. Les anciennes images sont copiées dans `output/backup`.
 
 React Native ne trouve que les images de la liste `src/assets/images.ts`. Mettez-la à jour après chaque installation, sinon les nouvelles expressions ne s'affichent pas :
 
@@ -180,7 +182,6 @@ Le haut de l'image reste vide pour le logo, dessiné par `design/title_screen/ge
 | Salles du complexe | 1216 x 832 | 1080 x 720 |
 | Références et expression neutre | 1024 x 1024 | 640 x 640, transparent |
 | Autres expressions | 768 x 768 | 640 x 640, transparent |
-| Médailles | 1024 x 1024 | 512 x 512, transparent |
 
 ## À vérifier ensuite
 
