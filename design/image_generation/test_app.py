@@ -254,6 +254,21 @@ class TestApp(unittest.TestCase):
         self.assertEqual(kit.get_choices(), {name: 6})
         self.assertEqual([path.stem for path in kit.get_variants(name)], ["5", "6"])
 
+    def test_same_seed_for_the_canteens(self):
+        self.studio.comfy = FakeComfyUI()
+        for name in ("canteen", "canteen_dark"):
+            self.create_variants(f"backgrounds/{name}.jpg", 1)
+            self.studio.execute({"name": f"passes/{name}.jpg", "action": "add", "count": 4})
+        self.assertEqual(self.studio.messages, [])
+        seeds = self.studio.comfy.seeds
+        self.assertEqual((len(seeds), len(set(seeds))), (2, 1))
+        self.studio.execute({"name": "passes/canteen.jpg", "action": "add", "count": 4})
+        self.assertEqual(len(set(self.studio.comfy.seeds)), 2)
+        self.assertEqual(
+            [kit.get_model_name(path) for path in kit.get_variants("passes/canteen_dark.jpg")],
+            ["originale", "couleurs", "Z-Image, homogénéisée"])
+        self.assertEqual(kit.get_choices()["passes/canteen_dark.jpg"], 3)
+
     def test_export(self):
         images = self.studio.images
         self.assertRaises(SystemExit, app.create_archive, images)

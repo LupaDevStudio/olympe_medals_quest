@@ -1319,13 +1319,16 @@
                 "arena_track": "A red athletics track with white lanes in a big stadium in the evening, a blue high jump mat, javelins on a rack, a green field and stands with blue seats."
             }
         },
-        "colors": {
+        "dark": {
             "smoothing": 0.04,
             "saturation": 1,
-            "strengths": {},
+            "strengths": {
+                "couleurs": 0,
+                "homogénéisée": 0.22
+            },
             "places": {
-                "canteen_dark": "",
-                "canteen_candles": ""
+                "canteen_dark": "The same warm canteen at night during a power cut, in a deep blue darkness with a faint moonlight: wooden tables, metal chairs, hanging lamps which are switched off, a brick wall, a cork board and dishes on the counter.",
+                "canteen_candles": "The same warm canteen at night, only lit by the warm golden light of small candles on the tables and on the counter: wooden tables, metal chairs, hanging lamps which are switched off, a brick wall and a cork board."
             }
         }
     },

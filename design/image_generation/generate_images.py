@@ -236,13 +236,14 @@ def describe_passes(data: dict) -> dict[str, dict]:
     Get the images giving the same rendering to all the places, from the chosen ones.
 
     Their variants are the original place, then the same one with other colours, without its small
-    textures and slightly drawn again by the model. The darkest places are not drawn again.
+    textures and slightly drawn again by the model. The darkest places also have a version which is
+    not drawn again.
     """
     passes = {}
     for group in data["harmonization"].values():
         for name, text in group["places"].items():
             prompt = f"{text} {data['styles']['pass']}".strip()
-            labels = {"originale": None, **(group["strengths"] or {"couleurs": 0})}
+            labels = {"originale": None, **group["strengths"]}
             passes[f"passes/{name}.jpg"] = {
                 "kind": "arena_pass" if name.startswith("arena_") else "background_pass",
                 "references": [f"backgrounds/{name}.jpg"], "prompt": prompt,
@@ -1045,6 +1046,11 @@ def generate_images(
             # The same variant of all the expressions of a character shares its seed, to look alike
             seed_name = str(Path(name).parent) if image["kind"] == "expression" else name
             seed = get_seed(Path(seed_name).as_posix(), 1 if is_comparison else number)
+            if image["kind"] in PASS_KINDS:
+                # The different versions of the canteen must be drawn again in the same way
+                seed = get_seed(
+                    f"passes/{Path(name).stem.split('_')[0]}",
+                    (number - 1) // len(alternatives) + 1)
             if len(alternatives) > 1 and not is_comparison:
                 # The variants use the descriptions in turn
                 image = {**image, **alternatives[(number - 1) % len(alternatives)]}
