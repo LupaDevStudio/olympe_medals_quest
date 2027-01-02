@@ -97,6 +97,7 @@ python scripts/generate_assets.py
 | `olympe_ending` | Fin d'Olympe | Le thème d'Olympe |
 | `ariane_ending` | Fin d'Ariane | Le thème d'Ariane |
 | `game_1` à `game_5` | Menus de la partie, selon le niveau du complexe sportif | L'ancienne musique des menus, `game`, retirée quand les cinq sont installées |
+| `atlas_speech` | Discours d'Atlas, dans l'introduction | L'ancienne musique de la cérémonie |
 | `game_title`, `fight`, `fight_ceremony`, `olympe`, `ariane`, `catch_it`, `canteen`, `generic` | Musiques déjà présentes | La version actuelle, à écouter dans la page |
 
 Une musique installée remplace l'ancienne, qui est déplacée dans `output/backup`, et met à jour le générique (`licenses/credits.json`).

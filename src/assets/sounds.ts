@@ -67,6 +67,7 @@ export const SHAKE_SOUNDS: Record<string, number> = {
 
 export const MUSICS: Record<string, number> = {
   'ariane': require('../../resources/musics/ariane.mp3'),
+  'atlas_speech': require('../../resources/musics/atlas_speech.mp3'),
   'canteen': require('../../resources/musics/canteen.mp3'),
   'catch_it': require('../../resources/musics/catch_it.mp3'),
   'fight': require('../../resources/musics/fight.mp3'),

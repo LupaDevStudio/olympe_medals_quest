@@ -71,9 +71,15 @@
         "duration": 140,
         "prompt": "Energetic music for a great international sport competition in a gigantic stadium, 146 BPM, 4/4, D minor then F major. Pounding toms and stadium claps, driving staccato strings, distorted bass, powerful brass stabs and a determined French horn theme, with short rhythmic breaks. Bold, athletic and a little over the top, like an epic broadcast of very absurd sports. Modern hybrid orchestral production, steady intensity from the first second, clear enough to stay pleasant in a loop. Instrumental only, no vocals, no choir."
     },
+    "atlas_speech": {
+        "title": "Atlas's speech",
+        "use": "Discours d'Atlas, dans l'introduction",
+        "duration": 120,
+        "prompt": "Solemn background music for the official speech of a self-important president in front of a huge audience, 60 BPM, 4/4, A minor moving to C major. Long, noble chords of low strings and soft French horns in the middle register, a slow deep timpani, a discreet piano and a warm double bass, with a few restrained trombone phrases. Dignified, expectant and slightly too serious, as if something important was about to be announced, without ever becoming a celebration. Quiet and even dynamics which leave all the room for somebody who speaks, slow harmonic changes, no climax. Warm, round and dark mix: the melody stays in the middle register, the high frequencies are soft. Instrumental only, no vocals, no choir."
+    },
     "fight_ceremony": {
         "title": "FIGHT's ceremony",
-        "use": "Discours d'Atlas, remises de médailles",
+        "use": "Médailles et cérémonies du FIGHT",
         "duration": 120,
         "prompt": "Solemn and triumphant music for the opening ceremony and the medals of an international sport festival, 76 BPM, 4/4, E flat major. Noble brass chorale, rolling timpani, soft cymbal swells, sweeping strings and a proud trumpet theme, with a quieter middle section for French horns and harp during which somebody can speak. Majestic, slightly pompous, as if the organiser took himself very seriously. Large concert hall recording, broad phrases, no sudden silence. Instrumental only, no vocals, no choir."
     },
