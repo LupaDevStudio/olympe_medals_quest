@@ -282,9 +282,25 @@ class Studio():
                     "group": get_group(name, self.characters), "kind": image["kind"],
                     "prompts": [
                         alternative["prompt"] for alternative in image.get("alternatives", [image])],
+                    "needs": self.get_needs(image),
                     "is_optional": image.get("is_optional", False)}
                 for name, image in self.images.items()},
             "notes": self.get_notes()}
+
+    def get_needs(self, image: dict) -> list[str]:
+        """
+        Get the images which must be chosen before the generation of another one.
+        """
+        names = []
+        for reference in image.get("references", []):
+            retouch = f"retouches/{reference}"
+            if "/" in reference:
+                names.append(reference)
+            elif image["kind"] != "retouch" and retouch in self.images:
+                names.append(retouch)
+            else:
+                names.append(f"references/{reference}")
+        return names
 
     def get_state(self) -> dict:
         choices = kit.get_choices()

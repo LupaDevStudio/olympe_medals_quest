@@ -172,13 +172,14 @@ def describe_expression(prompts: dict[str, str], character: dict, details: dict)
         prompts["expression"].format(
             face=face, pose=details.get("pose", ""), gesture=details.get("gesture", ""),
             # Their colour would open the eyes which must be closed
-            eyes="" if "eyes are gently closed" in details.get("pose", "") else f"{character['eyes']}, ",
+            eyes="" if "closed" in details.get("pose", "") else f"{character['eyes']}, ",
             features=character["features"]).replace("  ", " ").replace("  ", " ")
         for face in (details["face"], prompts["neutral_face"]))
     return {
         "prompt": prompt,
         "neutral_prompt": neutral_prompt,
         "has_pose": "pose" in details,
+        **({"based_on": details["based_on"]} if "based_on" in details else {}),
         "strength": details.get("strength", EXPRESSION_STRENGTH)
     }
 
@@ -221,7 +222,8 @@ def load_images_dict() -> dict[str, dict]:
                 template.format(
                     description=character["description"],
                     hairstyle="" if changed_hairstyle else "the same hairstyle, "),
-                changed_hairstyle, prompts["background"]]).replace("  ", " "),
+                changed_hairstyle, character.get("changes", ""),
+                prompts["background"]]).replace("  ", " ").replace("  ", " "),
             "original": character["original"]
         }
 
@@ -249,7 +251,10 @@ def load_images_dict() -> dict[str, dict]:
                 for alternative in (details if isinstance(details, list) else [details])]
             images[f"characters/{character_id}/{expression}.png"] = {
                 "kind": "expression",
-                "references": [character_id],
+                # An expression can be made from another one, to keep its details
+                "references": [
+                    f"characters/{character_id}/{alternatives[0]['based_on']}.png"
+                    if "based_on" in alternatives[0] else character_id],
                 "alternatives": alternatives,
                 **alternatives[0]
             }
@@ -258,7 +263,8 @@ def load_images_dict() -> dict[str, dict]:
             images[f"characters/frame_{character_id}.jpg"] = {
                 "kind": "frame",
                 "prompt": prompts["frame"].format(background=character["frame_background"]),
-                "references": [character_id],
+                # Everybody is smiling in the credits
+                "references": [f"characters/{character_id}/happy.png"],
                 "color": character["frame_color"]
             }
 

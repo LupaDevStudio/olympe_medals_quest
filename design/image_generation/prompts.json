@@ -19,12 +19,13 @@
         "background": "Plain uniform light grey background, nothing else.",
         "retouch": "This character has {eyes}{features}. {retouch} Neutral calm expression, closed mouth. Everything else stays identical: the same person, the same face shape, the same head size, the same hairstyle, the same clothes, the same front view, the same framing, the same drawing style and the same plain light grey background.",
         "expression": "This character has {eyes}{features}. Change only the facial expression: {face}. {pose} {gesture} Everything else stays identical: the same person, the same head size, the same hairstyle, the same clothes, the shoulders facing the viewer, the same framing, the same drawing style and the same plain light grey background. Keep {features}.",
-        "frame": "Replace the plain background with {background}, slightly blurred. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background.",
+        "frame": "Replace the plain background with a real place, whose elements are clearly recognizable although slightly blurred: {background}. Keep exactly the same person, face, expression, hairstyle, accessories, clothes, pose, framing and drawing style. Match the light of the background.",
         "neutral_face": "a calm neutral expression, closed mouth"
     },
     "characters": {
         "olympe": {
-            "description": "an elegant adult woman with a slender anime face, a small delicate nose, silver grey hair in a chin-length bob with side-swept bangs, big bright blue eyes with long eyelashes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "description": "an elegant mature woman of about thirty with a slender oval face, defined cheekbones and a defined jaw, a small delicate nose, silver grey hair in a chin-length bob with side-swept bangs, bright blue eyes of a moderate size with long eyelashes, thin black rectangular glasses, a navy blue suit jacket, a white shirt and a light blue tie",
+            "changes": "Make her look older than in the original: she is a confident president of about thirty, not a teenager. The face is slightly longer and less round, the eyes are slightly smaller.",
             "original": {
                 "file": "olympe.png",
                 "head": {
@@ -35,9 +36,9 @@
             },
             "eyes": "blue eyes",
             "features": "thin black rectangular glasses",
-            "retouch": "Remove the blush: her cheeks and her nose have the same even pale skin colour as her forehead. Relax her face: softly arched eyebrows, well apart from each other, without any frown.",
+            "retouch": "Remove the blush: her cheeks and her nose have the same even pale skin colour as her forehead. Relax her face: softly arched eyebrows, well apart from each other, without any frown. She looks about thirty.",
             "frame_color": "#00356B",
-            "frame_background": "a slate blue wood-panelled presidential office",
+            "frame_background": "a slate blue wood-panelled presidential office, with a big desk and bookshelves, without any flag",
             "expressions": {
                 "happy": {
                     "face": "a small kind smile, lips just parted",
@@ -105,7 +106,7 @@
             }
         },
         "phil": {
-            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, a short three-day beard, a beige trench coat with a raised collar over a pale grey t-shirt",
+            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, a light two-day stubble, a beige trench coat with a raised collar over a pale grey t-shirt",
             "original": {
                 "file": "phil.png",
                 "head": {
@@ -115,8 +116,8 @@
                 }
             },
             "eyes": "brown eyes",
-            "features": "a short brown three-day beard",
-            "retouch": "Give him a well visible three-day beard: short brown stubble, of the same length everywhere, on the jaw, the chin, the cheeks and above the upper lip. It is not a full beard, the skin is still visible under it.",
+            "features": "a light two-day stubble, with exactly the same length and the same density as in the image, not a beard",
+            "retouch": "Give him a light two-day stubble: very short brown hairs, evenly spread on the jaw, the chin and above the upper lip, with the skin well visible under them. It is not a beard.",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
             "expressions": {
@@ -134,16 +135,15 @@
                 },
                 "embarrassed": [
                     {
-                        "face": "an awkward forced smile with closed lips, inner eyebrows raised, eyes turned away to the side",
-                        "pose": "The head is slightly lowered and turned to the side.",
-                        "gesture": "One hand scratches the back of his head. The other arm stays down, out of the image.",
-                        "strength": 0.9
+                        "face": "a slightly uneasy look, inner eyebrows slightly raised, lips pressed together, eyes turned to the side",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.5
                     },
                     {
-                        "face": "a tense uneasy look, inner eyebrows raised, lips pressed together, eyes turned away to the side",
-                        "pose": "The head is slightly lowered.",
-                        "gesture": "One hand pulls on the collar of his coat. The other arm stays down, out of the image.",
-                        "strength": 0.9
+                        "face": "a small uneasy closed-mouth smile, eyes turned to the side",
+                        "pose": "The head is slightly tilted to the side.",
+                        "gesture": "One hand is behind his neck. The other arm stays down, out of the image.",
+                        "strength": 0.5
                     }
                 ],
                 "disinterested": {
@@ -232,15 +232,23 @@
                     "face": "a soft warm smile",
                     "pose": "The head is slightly tilted to the side."
                 },
-                "delighted": {
-                    "face": "a radiant smile, lips just parted",
-                    "pose": "Her eyes are gently closed and her eyebrows are relaxed. The head is slightly tilted to the side.",
-                    "strength": 0.7
-                },
+                "delighted": [
+                    {
+                        "face": "a big sincere smile, lips parted, raised cheeks, bright eyes wide open",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.7
+                    },
+                    {
+                        "face": "a soft happy closed-mouth smile, raised cheeks",
+                        "pose": "Her eyes are gently closed and her eyebrows are relaxed.",
+                        "strength": 0.6
+                    }
+                ],
                 "embarrassed": {
-                    "face": "a shy smile",
+                    "face": "a shy embarrassed smile, lips pressed together, inner eyebrows raised, eyes looking down to the side, a light blush on the cheeks",
                     "pose": "The head is slightly lowered.",
-                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
+                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image.",
+                    "strength": 0.85
                 },
                 "surprised": {
                     "face": "surprise, both eyebrows raised, eyes a little wider, lips parted",
@@ -260,17 +268,17 @@
                     "gesture": "One hand holds a slim black pen with a golden clip upright next to her shoulder, between two fingers. The other arm stays down, out of the image."
                 },
                 "worry": {
-                    "face": "a worried look, closed mouth",
-                    "gesture": "One hand holds a slim black pen with a golden clip, with the end of the pen against her lower lip. The other arm stays down, out of the image."
+                    "face": "a worried look, inner eyebrows raised, closed mouth"
                 },
                 "happy_clay": {
                     "face": "a soft amused smile, with one small smudge of wet greyish brown clay on the tip of her nose",
                     "pose": "The head is slightly tilted to the side."
                 },
                 "embarrassed_clay": {
-                    "face": "a shy smile, with one small smudge of wet greyish brown clay on the tip of her nose",
-                    "pose": "The head is slightly lowered.",
-                    "gesture": "One hand tucks her hair behind her ear. The other arm stays down, out of the image."
+                    "based_on": "happy_clay",
+                    "face": "a shy embarrassed smile, lips pressed together, inner eyebrows raised, eyes looking down to the side",
+                    "pose": "The smudge of clay on her nose does not change at all: same place, same size, same shape.",
+                    "strength": 0.85
                 },
                 "thinking": {
                     "face": "a thoughtful look, eyes looking up to the side, closed mouth",
@@ -316,23 +324,23 @@
                 },
                 "angry": [
                     {
-                        "face": "cold anger, eyebrows strongly lowered and drawn together, narrowed eyes, tight lips",
-                        "strength": 1
+                        "face": "cold restrained anger, lowered eyebrows, tight closed lips",
+                        "strength": 0.7
                     },
                     {
-                        "face": "contempt and anger, frowning eyebrows, one corner of the mouth raised in disdain",
+                        "face": "a cold contemptuous look, slightly frowning eyebrows, closed mouth",
                         "pose": "The chin is slightly raised.",
-                        "strength": 0.9
+                        "strength": 0.7
                     }
                 ],
                 "surprised": [
                     {
-                        "face": "surprise, one eyebrow raised very high, the other one low, eyes a little wider, closed mouth",
-                        "strength": 1
+                        "face": "slight surprise, one eyebrow raised, closed mouth, eyes of normal size",
+                        "strength": 0.6
                     },
                     {
-                        "face": "surprise, both eyebrows raised high, eyes wider, lips just parted",
-                        "strength": 0.9
+                        "face": "mild surprise, both eyebrows slightly raised, lips just parted, eyes of normal size",
+                        "strength": 0.55
                     }
                 ],
                 "sad": {
@@ -340,15 +348,23 @@
                     "pose": "The head is slightly lowered.",
                     "strength": 0.8
                 },
-                "embarrassed": {
-                    "face": "an uncomfortable look, inner eyebrows slightly raised, eyes turned away to the side, tight closed mouth",
-                    "pose": "The head is slightly turned to the side.",
-                    "strength": 0.7
-                },
+                "embarrassed": [
+                    {
+                        "face": "a very uncomfortable look, inner eyebrows raised, eyes looking down to the side, lips pressed together",
+                        "pose": "The head is turned to the side and slightly lowered.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "an awkward forced little smile, inner eyebrows raised, eyes turned away to the side",
+                        "pose": "The head is slightly turned to the side.",
+                        "gesture": "One hand loosens the knot of his tie. The other arm stays down, out of the image.",
+                        "strength": 0.95
+                    }
+                ],
                 "blushing": {
-                    "face": "an offended embarrassed look, eyes turned away to the side, tight closed mouth, a clear pink blush on both cheeks",
+                    "face": "an offended look, eyes turned away to the side, tight closed mouth, a very light and discreet pink tint on the cheekbones only",
                     "pose": "The head is slightly turned to the side.",
-                    "strength": 0.9
+                    "strength": 0.6
                 }
             }
         },
@@ -365,18 +381,33 @@
             "eyes": "green eyes",
             "features": "round green earrings",
             "frame_color": "#FF809B",
-            "frame_background": "a plain green wall crossed by a sunbeam",
+            "frame_background": "a bright infirmary, with a white hospital bed, a pale green curtain, a cabinet full of medicine bottles and a window",
             "expressions": {
-                "happy": {
-                    "face": "a cheerful open smile",
-                    "pose": "The head is slightly tilted to the side."
-                },
-                "happy_wink": {
-                    "face": "a playful smile, one eye closed in a wink",
-                    "pose": "The head is slightly tilted to the side.",
-                    "gesture": "One hand makes a V sign near her cheek. The other arm stays down, out of the image.",
-                    "strength": 1
-                },
+                "happy": [
+                    {
+                        "face": "a small natural closed-mouth smile, raised cheeks, joyful eyes",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.7
+                    },
+                    {
+                        "face": "a small sincere open smile, relaxed lips, joyful eyes",
+                        "pose": "The head is slightly tilted to the side.",
+                        "strength": 0.6
+                    }
+                ],
+                "happy_wink": [
+                    {
+                        "face": "a wink with a playful closed-mouth smile",
+                        "pose": "She winks: one of her eyes is completely closed, with only its eyelashes visible as a curved line, and her other green eye is open. The head is slightly tilted to the side.",
+                        "gesture": "One hand makes a V sign near her cheek. The other arm stays down, out of the image.",
+                        "strength": 1
+                    },
+                    {
+                        "face": "a wink with a playful open smile",
+                        "pose": "She winks: one of her eyes is completely closed, with only its eyelashes visible as a curved line, and her other green eye is open. The head is slightly tilted to the side.",
+                        "strength": 1
+                    }
+                ],
                 "surprised": {
                     "face": "surprise, both eyebrows raised high, eyes wider, small open mouth",
                     "strength": 0.9
@@ -385,10 +416,17 @@
                     "face": "a sad look, eyes open and closed mouth",
                     "pose": "The head is slightly lowered."
                 },
-                "angry": {
-                    "face": "a sulky pout",
-                    "gesture": "Her arms are crossed."
-                },
+                "angry": [
+                    {
+                        "face": "a clearly angry look, strongly frowning eyebrows, puffed cheeks, closed mouth",
+                        "gesture": "Her arms are crossed.",
+                        "strength": 0.95
+                    },
+                    {
+                        "face": "an indignant angry look, strongly frowning eyebrows, open mouth as if she was protesting",
+                        "strength": 0.85
+                    }
+                ],
                 "embarrassed": {
                     "face": "an apologetic smile",
                     "pose": "The head is slightly tilted to the side.",
@@ -407,9 +445,9 @@
                 }
             },
             "eyes": "brown eyes",
-            "features": "a dark brown full beard with a moustache",
+            "features": "a trimmed dark brown beard and moustache, with exactly the same shape, the same length and the same density as in the image",
             "frame_color": "#331900",
-            "frame_background": "a black art deco wall with thin golden lines",
+            "frame_background": "the official stand of a gigantic stadium at night, with a wooden lectern, rows of blue seats and bright spotlights",
             "expressions": {
                 "happy": {
                     "face": "a warm dignified smile",

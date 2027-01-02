@@ -159,7 +159,7 @@ const choose = (name, number) =>
   send('/choose', { name, number: getImage(name).choice === number ? null : number });
 
 function generate(names, action) {
-  if (names.length === 0) { showMessage('Tout est déjà choisi ici.'); return; }
+  if (names.length === 0) { showMessage('Rien à générer pour le moment.'); return; }
   const count = Number($('count').value);
   const removed = names.reduce((sum, name) => {
     const { variants, choice } = getImage(name);
@@ -287,7 +287,18 @@ document.querySelectorAll('[data-move]').forEach(button => { button.onclick = ()
 $('pick').onclick = () => choose(viewed.name, viewed.number);
 $('close').onclick = () => $('viewer').close();
 $('filter').onchange = () => update(state);
-const getTodo = () => getGroupImages(group).filter(image => isTodo(image) && !description.images[image.name].is_optional).map(({ name }) => name);
+/** Ids of the images to choose, except those whose model has to be chosen first. */
+function getTodo() {
+  const names = getGroupImages(group)
+    .filter(image => isTodo(image) && !description.images[image.name].is_optional).map(({ name }) => name);
+  const ready = names.filter(name => description.images[name].needs.every(need => getImage(need).choice !== null));
+  if (ready.length < names.length) {
+    showMessage(`${names.length - ready.length} image(s) attendent que vous choisissiez d'abord leur modèle : ${
+      [...new Set(names.filter(name => !ready.includes(name)).flatMap(name => description.images[name].needs))]
+        .filter(name => getImage(name).choice === null).map(getLabel).join(', ')}.`);
+  }
+  return ready;
+}
 $('complete').onclick = () => generate(getTodo(), 'add');
 $('renew').onclick = () => generate(getTodo(), 'replace');
 $('install').onclick = () => {

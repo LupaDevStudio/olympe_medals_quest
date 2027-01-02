@@ -139,6 +139,17 @@ class TestApp(unittest.TestCase):
         self.assertEqual(groups["backgrounds/arena_pool.jpg"], "arenas")
         self.assertEqual(groups["backgrounds/office.jpg"], "backgrounds")
 
+    def test_needs(self):
+        images = self.studio.get_description()["images"]
+        self.assertEqual(images["references/phil"]["needs"], [])
+        self.assertEqual(images["retouches/phil"]["needs"], ["references/phil"])
+        self.assertEqual(images[NAME]["needs"], ["retouches/phil"])
+        self.assertEqual(images["characters/hector/sad.png"]["needs"], ["references/hector"])
+        self.assertEqual(images["characters/frame_phil.jpg"]["needs"], [NAME])
+        self.assertEqual(
+            images["characters/ariane/embarrassed_clay.png"]["needs"],
+            ["characters/ariane/happy_clay.png"])
+
     def test_server(self):
         server = ThreadingHTTPServer((app.HOST, 0), app.Handler)
         app.Handler.studio = self.studio

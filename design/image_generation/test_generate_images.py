@@ -178,7 +178,7 @@ class TestImagePrompts(unittest.TestCase):
 
     def test_closed_eyes(self):
         # The eyes must be closed in the two prompts, or be half open in the result
-        image = kit.load_images_dict()["characters/ariane/delighted.png"]
+        image = kit.load_images_dict()["characters/olympe/delighted.png"]
         for key in ("prompt", "neutral_prompt"):
             self.assertIn("eyes are gently closed", image[key])
             self.assertNotIn("amber eyes", image[key])
