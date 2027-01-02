@@ -1719,13 +1719,13 @@
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "Chaque athlète a une réputation auprès du public, et les interviews permettent de l'accroître. [NAME_ATHLETE] s'est déjà fait remarquer au FIGHT : j'ai compté onze articles, dont trois qui écrivent son nom correctement !",
+            "text": "La réputation d'un athlète, c'est son nombre de followers, et les interviews lui en apportent. [NAME_ATHLETE] s'est déjà fait remarquer au FIGHT : j'ai compté onze articles, dont trois qui écrivent son nom correctement !",
             "background": "sports_complex"
         },
         {
             "character": "ariane",
             "expression": "happy",
-            "text": "La réussite d'une interview dépend du charme de l'athlète, évidemment. Et avec une réputation suffisante, nous attirerons des sponsors ! Olympe m'a conseillé d'en discuter avec un certain Narcisse. Vous le connaissez ?",
+            "text": "La réussite d'une interview dépend du charme de l'athlète, évidemment. Et avec assez de followers, nous attirerons des sponsors ! Olympe m'a conseillé d'en discuter avec un certain Narcisse. Vous le connaissez ?",
             "background": "sports_complex"
         },
         {

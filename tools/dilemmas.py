@@ -47,6 +47,8 @@ PROBABILITY_DILEMMA = 0.35
 # Number of trimesters before the same dilemma can occur again
 TIME_BETWEEN_SAME_DILEMMA = 16
 # Effects displayed as percentages
+# Effects displayed with a number of followers
+REPUTATION_EFFECTS = ("reputation", "athlete_reputation")
 PERCENTAGE_EFFECTS = [
     "fatigue", "athlete_fatigue", "experience_bonus", "rivals_malus", "research", "athlete_salary"]
 
@@ -207,7 +209,8 @@ def get_effects_text(GAME: Game, effects: dict) -> str:
         sign = "+" if value > 0 else "-"
         if effect_id == "rivals_malus":
             sign = "-"
-        number = TEXT.format_number(abs(value))
+        number = TEXT.format_followers(abs(value)) if effect_id in REPUTATION_EFFECTS else \
+            TEXT.format_number(abs(value))
         # The sign is always before the currency
         list_effects.append(text.replace("$@", sign + "$" + number).replace("@", sign + number))
     if list_effects == []:

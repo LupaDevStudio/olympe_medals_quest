@@ -178,8 +178,8 @@ def get_competition_text(GAME: Game, activity_id: str, athlete: Athlete) -> str:
         list_lines.append(my_text["title"].replace("@", str(round(100 * (title_factor - 1)))))
     if "reputation" in GAME.unlocked_modes:
         list_lines.append(my_text["reputation"].replace(
-            "@", str(REPUTATION_COMPETITION[activity.category_sport])).replace(
-            "€", str(REPUTATION_LOST_DEFEAT)))
+            "@", TEXT.format_followers(REPUTATION_COMPETITION[activity.category_sport])).replace(
+            "€", TEXT.format_followers(REPUTATION_LOST_DEFEAT)))
     return "\n".join(list_lines)
 
 

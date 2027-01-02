@@ -230,15 +230,15 @@ def get_injury_label(athlete: Athlete, fatigue: float, injury_risk: float) -> st
 
 def get_reputation_label(reputation: float, new_reputation: float) -> str:
     """
-    Build the label showing how the reputation of an athlete will evolve.
+    Build the label showing how the followers of an athlete will evolve.
     """
     reputation, new_reputation = round(reputation, 1), round(new_reputation, 1)
     # A decimal is displayed for the small variations
     number_decimals = int(
         round(reputation) == round(new_reputation) and reputation != new_reputation)
     return TEXT.general["reputation_evolution"].replace(
-        "@", TEXT.format_decimal(reputation, number_decimals=number_decimals)).replace(
-        "€", TEXT.format_decimal(new_reputation, number_decimals=number_decimals))
+        "@", TEXT.format_followers(reputation, number_decimals=number_decimals)).replace(
+        "€", TEXT.format_followers(new_reputation, number_decimals=number_decimals))
 
 def format_money(money: int) -> str:
     """
@@ -303,6 +303,8 @@ def get_report_text(GAME: Game) -> str:
                 value = TEXT.sports[value]["name"]
             elif key == "HEALTH":
                 value = TEXT.injuries[value].lower()
+            elif key == "REPUTATION":
+                value = TEXT.format_followers(value)
             elif key == "MONEY":
                 value = format_money(value)
             elif key == "GOAL":

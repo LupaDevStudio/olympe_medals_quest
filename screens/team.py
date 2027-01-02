@@ -123,7 +123,7 @@ class TeamScreen(OlympeScreen):
         # Display the value used to sort the athletes
         if self.sort_key == "reputation":
             list_information.append(
-                TEXT.general["reputation"].replace("@", str(int(athlete.reputation))))
+                TEXT.general["reputation"].replace("@", TEXT.format_followers(athlete.reputation)))
         else:
             list_information.append(
                 TEXT.general["salary"] + TEXT.format_short_money(athlete.salary))

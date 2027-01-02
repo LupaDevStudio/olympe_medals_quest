@@ -202,6 +202,33 @@ class Text():
                 return (text.replace(".", ",") if self.language == "french" else text) + unit
         return str(math.floor(money))
 
+    def format_followers(self, reputation: float, number_decimals: int | None = None) -> str:
+        """
+        Convert a reputation into a number of followers, such as "84 k" or "1 M".
+
+        Parameters
+        ----------
+        reputation : float
+            Reputation, or variation of the reputation. One point is a thousand followers.
+        number_decimals : int | None, optional (default is None)
+            Number of decimals of the thousands. By default, only the small numbers have one.
+
+        Returns
+        -------
+        str
+            Text of the number, without the name of the unit.
+        """
+        value = abs(reputation)
+        if number_decimals is None:
+            number_decimals = int(value < 9.95)
+        if round(1000 * value) < 1000:
+            text = str(round(1000 * value))
+        elif round(value, number_decimals) >= 1000:
+            text = self.format_decimal(value / 1000) + "\u00a0M"
+        else:
+            text = self.format_decimal(value, number_decimals=number_decimals) + "\u00a0k"
+        return ("-" if reputation < 0 and text != "0" else "") + text
+
     def replace_number(self, text: str, number: int) -> str:
         """
         Write a number in a sentence, whose optional plurals are written "(s)".

@@ -170,7 +170,7 @@ class AthleteScreen(OlympeScreen):
             salary=self.athlete.salary,
             age=TEXT.general["age"].replace("@", str(self.athlete.age)),
             reputation=TEXT.general["reputation"].replace(
-                "@", str(int(self.athlete.reputation)) if reputation_unlocked else UNKNOWN_VALUE),
+                "@", TEXT.format_followers(self.athlete.reputation) if reputation_unlocked else UNKNOWN_VALUE),
             fatigue_text=TEXT.general["fatigue"] if fatigue_unlocked else
             self.my_text["fatigue"].replace("@", UNKNOWN_VALUE),
             fatigue=self.athlete.fatigue if fatigue_unlocked else UNKNOWN_FATIGUE,

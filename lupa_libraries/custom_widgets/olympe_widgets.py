@@ -1211,7 +1211,7 @@ class RecruitCard(RelativeLayout):
                 TEXT.traits[self.athlete.trait]["description"] + "\n" +
                 self.get_time_left_text(),
                 reputation=TEXT.general["reputation"].replace(
-                    "@", str(int(self.athlete.reputation))
+                    "@", TEXT.format_followers(self.athlete.reputation)
                     if self.reputation_unlocked else UNKNOWN_VALUE),
                 recruit_price=self.athlete.recruit_price,
                 disable_button=not(self.can_recruit_athlete),

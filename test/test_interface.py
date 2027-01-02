@@ -62,8 +62,12 @@ from tools.constants import (
     TEXT
 )
 from tools.data_structures import ACTIVITIES, EVENTS_DICT, SPORTS
-from tools.graphics import COLORS
-from tools.olympe import generate_athlete, get_activity_name_or_description
+from tools.graphics import COLORS, DIALOG_SIZES
+from tools.olympe import (
+    generate_athlete,
+    get_activity_name_or_description,
+    get_reputation_label
+)
 from tools.path import (
     BACKGROUND_FIGHT,
     PATH_ICONS,
@@ -129,6 +133,24 @@ class TestTexts(unittest.TestCase):
             label.texture_update()
             last_words = [word.text for word in label._label._cached_lines[-1].words]
             self.assertIn("déjeuner.", "".join(last_words), width)
+
+    def test_size_of_the_dialogs(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        layout = DialogLayout(width=500, font_ratio=2)
+        layout.dialog_text = "Phil ! " * 40
+        list_heights = []
+        for size, ratio in DIALOG_SIZES.items():
+            for language in ("french", "english"):
+                TEXT.change_language(language)
+                self.assertIn(f"dialog_{size}", TEXT.settings)
+            layout.text_ratio = ratio
+            # The strip with the name follows the size of the text
+            list_heights.append((layout.bubble_height, layout.header_height))
+        self.assertEqual(list_heights, sorted(list_heights))
+        self.assertEqual(len(set(list_heights)), len(DIALOG_SIZES))
+        # The name and the title are as visible as the text
+        self.assertGreater(layout.font_size_character_name, layout.font_size_text)
+        self.assertGreaterEqual(layout.font_size_character_title, 0.9*layout.font_size_text)
 
     def test_badge_with_the_colors_of_the_sport(self):
         portrait = CharacterButtonWithIcon()
@@ -374,6 +396,20 @@ class TestTexts(unittest.TestCase):
                             self.assertNotIn("...", text)
         self.assertEqual(wrap_text("Fatigue\n4 %", PATH_TEXT_FONT, 10, 200, 40)[1], "Fatigue\n4 %")
         self.assertTrue(wrap_text("word " * 30, PATH_TEXT_FONT, 17, 130, 33)[1].endswith("..."))
+
+    def test_number_of_followers(self):
+        self.addCleanup(TEXT.change_language, TEXT.language)
+        for language, separator in (("french", ","), ("english", ".")):
+            TEXT.change_language(language)
+            for reputation, text in (
+                    (0, "0"), (0.4, "400"), (0.9999, "1 k"), (8.42, f"8{separator}4 k"), (84.3, "84 k"),
+                    (321.4, "321 k"), (999.8, "1 M"), (1000, "1 M"), (-5, "-5 k")):
+                with self.subTest(language=language, reputation=reputation):
+                    self.assertEqual(
+                        TEXT.format_followers(reputation).replace("\u00a0", " "), text)
+            # The small variations stay visible
+            self.assertIn(f"99{separator}2", get_reputation_label(99.2, 99.4))
+            self.assertNotIn(separator, get_reputation_label(99.2, 105))
 
     def test_sort_of_the_team_by_reputation(self):
         game = prepare_game()

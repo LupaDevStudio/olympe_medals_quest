@@ -104,7 +104,7 @@ SECRET_ACHIEVEMENTS = [
     "no_athletes", "no_money", "bad_potion", "icarus", "hurt_team", "secrets", "olympe_ending",
     "ariane_ending", *DIALOGS_DILEMMAS]
 # Achievements whose values are not meaningful for the user
-PERCENTAGE_ACHIEVEMENTS = ["rank_s", "from_zero", "reputation"]
+PERCENTAGE_ACHIEVEMENTS = ["rank_s", "from_zero"]
 
 #################
 ### Functions ###
@@ -140,6 +140,8 @@ def get_progress_text(achievement_id: str, value: float, target: float) -> str:
         return TEXT.achievements_menu["percentage"].replace("@", str(int(100 * value / target)))
     if achievement_id == "money":
         return TEXT.format_short_money(value) + " / " + TEXT.format_short_money(target)
+    if achievement_id == "reputation":
+        return TEXT.format_followers(value) + " / " + TEXT.format_followers(target)
     return f"{int(value)} / {int(target)}"
 
 #############
