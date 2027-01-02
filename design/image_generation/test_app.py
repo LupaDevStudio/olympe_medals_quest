@@ -1,0 +1,155 @@
+"""
+Check the page used to choose the generated images.
+
+Launch it from the root folder with `python -m unittest design/image_generation/test_app.py`.
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import json
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
+
+### Dependencies ###
+
+from PIL import Image
+
+### Local imports ###
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app
+import generate_images as kit
+
+#################
+### Constants ###
+#################
+
+NAME = "characters/phil/happy.png"
+
+###############
+### Classes ###
+###############
+
+
+class FakeComfyUI():
+    """
+    Answer with plain images, and remember the seeds.
+    """
+
+    def __init__(self) -> None:
+        self.seeds: list[int] = []
+
+    def upload(self, path: Path) -> str:
+        return path.name
+
+    def run(self, workflow: dict) -> list[Image.Image]:
+        seeds = [
+            node["inputs"][key] for node in workflow.values()
+            for key in ("seed", "noise_seed") if key in node["inputs"]]
+        self.seeds += seeds
+        # The seed is only used by the generation, not by the removal of the background
+        number = 4 if seeds != [] else 1
+        return [Image.new("RGBA", (64, 64), "#336699") for _ in range(number)]
+
+
+class TestApp(unittest.TestCase):
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.output = Path(folder.name)
+        patch = mock.patch.object(kit, "OUTPUT_FOLDER", self.output)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.studio = app.Studio(server="http://127.0.0.1:1")
+        self.create_variants("references/phil", 1)
+        self.create_variants(NAME, 3)
+
+    def create_variants(self, name: str, number: int) -> None:
+        folder = self.output / "variants" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for index in range(1, number + 1):
+            Image.new("RGB", (64, 64), "white").save(folder / f"{index}.png")
+
+    def get_numbers(self) -> list[int]:
+        return [int(path.stem) for path in kit.get_variants(NAME)]
+
+    def test_choice(self):
+        self.studio.choose(NAME, 2)
+        self.assertEqual(kit.get_choices(), {NAME: 2})
+        self.assertRaises(SystemExit, self.studio.choose, NAME, 9)
+        self.assertRaises(SystemExit, self.studio.choose, "../secret", 1)
+        self.studio.choose(NAME, None)
+        self.assertEqual(kit.get_choices(), {})
+
+    def test_new_variants_have_new_numbers(self):
+        self.studio.comfy = FakeComfyUI()
+        self.studio.execute({"name": NAME, "action": "add", "count": 4})
+        self.assertEqual(self.studio.messages, [])
+        self.assertEqual(self.get_numbers(), [1, 2, 3, 4, 5, 6, 7])
+        self.studio.choose(NAME, 2)
+        self.studio.execute({"name": NAME, "action": "replace", "count": 4})
+        # The chosen variant is kept
+        self.assertEqual(self.get_numbers(), [2, 8, 9, 10, 11])
+        self.assertEqual(len(set(self.studio.comfy.seeds)), 2)
+
+    def test_nothing_is_removed_after_an_error(self):
+        self.studio.add_jobs([NAME, "references/phil"], "replace")
+        # The references are generated before the images which need them
+        self.assertEqual([job["name"] for job in self.studio.jobs], ["references/phil", NAME])
+        self.studio.execute({"name": NAME, "action": "replace", "count": 4})
+        self.assertTrue(self.studio.messages[-1]["is_error"])
+        self.assertEqual(self.get_numbers(), [1, 2, 3])
+        self.assertEqual(self.studio.jobs, [])
+
+    def test_groups(self):
+        groups = {
+            name: image["group"] for name, image in self.studio.get_description()["images"].items()}
+        self.assertEqual(groups["characters/frame_phil.jpg"], "phil")
+        self.assertEqual(groups["retouches/phil"], "phil")
+        self.assertEqual(groups[NAME], "phil")
+        self.assertEqual(groups["backgrounds/arena_pool.jpg"], "arenas")
+        self.assertEqual(groups["backgrounds/office.jpg"], "backgrounds")
+
+    def test_server(self):
+        server = ThreadingHTTPServer((app.HOST, 0), app.Handler)
+        app.Handler.studio = self.studio
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        address = f"http://{app.HOST}:{server.server_address[1]}"
+
+        def send(path: str, content: dict | None = None, **headers: str) -> bytes:
+            request = urllib.request.Request(
+                address + path, data=None if content is None else json.dumps(content).encode(),
+                headers={"Content-Type": "application/json", **headers})
+            with urllib.request.urlopen(request) as response:
+                return response.read()
+
+        self.assertIn(b"<html", send("/"))
+        self.assertEqual(
+            send(f"/image?name={NAME}&number=1&version=1")[8:12], b"WEBP")
+        state = json.loads(send("/choose", {"name": NAME, "number": 3}))
+        choice = next(image for image in state["images"] if image["name"] == NAME)["choice"]
+        self.assertEqual(choice, 3)
+        # Another website cannot use it
+        for headers in ({"Origin": "https://example.com"}, {"Host": "example.com"}):
+            with self.assertRaises(urllib.error.HTTPError) as context:
+                send("/choose", {"name": NAME, "number": 1}, **headers)
+            self.assertEqual(context.exception.code, 403)
+        self.assertEqual(kit.get_choices(), {NAME: 3})
+
+
+if __name__ == "__main__":
+    unittest.main()

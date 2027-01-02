@@ -60,20 +60,36 @@
                     "gesture": "One hand holds her chin with the index finger along her cheek. Her other arm stays down, out of the image.",
                     "strength": 0.8
                 },
-                "surprised": {
-                    "face": "mild surprise, slightly raised eyebrows, lips just parted",
-                    "strength": 0.6
-                },
+                "surprised": [
+                    {
+                        "face": "clear surprise, both eyebrows raised high above her glasses, wide open eyes, mouth slightly open in a small round shape",
+                        "strength": 0.9
+                    },
+                    {
+                        "face": "astonishment, both eyebrows raised high, wide open eyes",
+                        "pose": "The head is slightly pulled back.",
+                        "gesture": "One open hand is in front of her mouth. Her other arm stays down, out of the image.",
+                        "strength": 0.9
+                    }
+                ],
                 "angry": {
                     "face": "a serious stern look, closed mouth",
                     "gesture": "Her arms are crossed.",
                     "strength": 0.6
                 },
-                "sad": {
-                    "face": "a slightly sad look, closed mouth",
-                    "pose": "The head is slightly lowered.",
-                    "strength": 0.6
-                },
+                "sad": [
+                    {
+                        "face": "a sad disappointed look, inner eyebrows raised, eyes looking down, the corners of the mouth turned down",
+                        "pose": "The head is lowered and leans to the side, her glasses and her hair lean with it.",
+                        "strength": 0.9
+                    },
+                    {
+                        "face": "a hurt look, inner eyebrows raised, shiny eyes, lips pressed together",
+                        "pose": "The head is slightly lowered.",
+                        "gesture": "One hand is flat on her chest. Her other arm stays down, out of the image.",
+                        "strength": 0.9
+                    }
+                ],
                 "embarrassed": [
                     {
                         "face": "a nervous little smile showing the teeth, inner eyebrows raised",
@@ -89,7 +105,7 @@
             }
         },
         "phil": {
-            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, light stubble, a beige trench coat with a raised collar over a pale grey t-shirt",
+            "description": "a man in his mid-thirties with short messy brown hair, brown eyes, a short three-day beard, a beige trench coat with a raised collar over a pale grey t-shirt",
             "original": {
                 "file": "phil.png",
                 "head": {
@@ -99,7 +115,8 @@
                 }
             },
             "eyes": "brown eyes",
-            "features": "a clean jaw with only a faint shadow of stubble, exactly as in the image",
+            "features": "a short brown three-day beard",
+            "retouch": "Give him a well visible three-day beard: short brown stubble, of the same length everywhere, on the jaw, the chin, the cheeks and above the upper lip. It is not a full beard, the skin is still visible under it.",
             "frame_color": "#004A0A",
             "frame_background": "a bright apartment with a window and a small painting",
             "expressions": {
@@ -115,18 +132,28 @@
                 "surprised": {
                     "face": "mild surprise, raised eyebrows"
                 },
-                "embarrassed": {
-                    "face": "an awkward little smile, inner eyebrows raised",
-                    "pose": "The head is slightly tilted to the side.",
-                    "strength": 0.7
-                },
+                "embarrassed": [
+                    {
+                        "face": "an awkward forced smile with closed lips, inner eyebrows raised, eyes turned away to the side",
+                        "pose": "The head is slightly lowered and turned to the side.",
+                        "gesture": "One hand scratches the back of his head. The other arm stays down, out of the image.",
+                        "strength": 0.9
+                    },
+                    {
+                        "face": "a tense uneasy look, inner eyebrows raised, lips pressed together, eyes turned away to the side",
+                        "pose": "The head is slightly lowered.",
+                        "gesture": "One hand pulls on the collar of his coat. The other arm stays down, out of the image.",
+                        "strength": 0.9
+                    }
+                ],
                 "disinterested": {
                     "face": "a deadpan unimpressed look",
                     "gesture": "His arms are crossed."
                 },
                 "sad": {
-                    "face": "a tired sad look, eyes open",
-                    "pose": "The head is slightly lowered."
+                    "face": "a tired sad look, inner eyebrows raised, eyes open and looking down, closed mouth",
+                    "pose": "The head is slightly lowered.",
+                    "strength": 0.8
                 },
                 "angry": {
                     "face": "a serious annoyed look, closed mouth"

@@ -1,0 +1,397 @@
+"""
+Page to choose the generated images and to generate others, in the browser.
+
+Usage, from the root folder of the project, with ComfyUI opened to generate images:
+    python design/image_generation/app.py
+"""
+
+###############
+### Imports ###
+###############
+
+### Python imports ###
+
+import argparse
+import io
+import json
+import subprocess
+import sys
+import threading
+import urllib.parse
+import webbrowser
+from functools import lru_cache
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+### Dependencies ###
+
+from PIL import Image
+
+### Local imports ###
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import generate_images as kit
+
+#################
+### Constants ###
+#################
+
+HOST = "127.0.0.1"
+DEFAULT_PORT = 8350
+PAGE_PATH = kit.FOLDER / "app.html"
+NAMES_PATH = kit.PROJECT_FOLDER / "resources" / "languages" / "characters_french.json"
+ASSETS_SCRIPT = kit.PROJECT_FOLDER / "scripts" / "generate_assets.py"
+THUMBNAIL_SIZE = 360
+MAX_BODY_SIZE = 1_000_000
+MAX_VARIANTS = 12
+
+#################
+### Functions ###
+#################
+
+
+def get_group(name: str, characters: list[str]) -> str:
+    """
+    Get the group in which an image is displayed: a character or a type of image.
+    """
+    parts = Path(name).with_suffix("").parts
+    character_id = parts[-1].split("_")[-1] if len(parts) == 2 else parts[1] if len(parts) > 2 else ""
+    if parts[0] in ("references", "retouches", "characters") and character_id in characters:
+        return character_id
+    if parts[-1].startswith("arena_"):
+        return "arenas"
+    return parts[0] if parts[0] in ("backgrounds", "flags", "title") else "others"
+
+
+def get_state_of_image(name: str, image: dict, choices: dict[str, int]) -> dict:
+    """
+    Get the variants of an image, and whether they were made before the current reference.
+    """
+    reference_time = 0.
+    if image["kind"] != "reference":
+        for reference in image.get("references", []):
+            path = kit.get_chosen_variant(
+                kit.get_character_name(reference, use_retouch=image["kind"] != "retouch"))
+            if path is not None:
+                reference_time = max(reference_time, path.stat().st_mtime)
+    variants = []
+    for path in kit.get_variants(name):
+        time = path.stat().st_mtime
+        cutout = kit.get_cutout_path(path)
+        variants.append({
+            "number": int(path.stem),
+            # The address changes with the file, so that the browser does not show an old one
+            "version": int(max(time, cutout.stat().st_mtime if cutout.exists() else 0) * 1000),
+            "is_old": time < reference_time})
+    return {"name": name, "variants": variants, "choice": choices.get(name)}
+
+
+@lru_cache(maxsize=2000)
+def create_thumbnail(path: Path, _version: str, size: int) -> bytes:
+    """
+    Create a light version of an image. The version is only there to update the cache.
+    """
+    with Image.open(path) as image:
+        image = image.convert("RGBA")
+        if size > 0:
+            image.thumbnail((size, size))
+        content = io.BytesIO()
+        image.save(content, "WEBP", quality=90)
+    return content.getvalue()
+
+###############
+### Classes ###
+###############
+
+
+class Studio():
+    """
+    Choices of the user, and generations executed one after the other.
+    """
+
+    def __init__(self, server: str, batch_size: int = 4) -> None:
+        self.comfy = kit.ComfyUI(server=server)
+        self.batch_size = batch_size
+        self.images = {
+            name: image for name, image in kit.load_images_dict().items()
+            if image["kind"] not in kit.DERIVED_KINDS}
+        self.characters = list(kit.load_json(kit.FOLDER / "prompts.json")["characters"])
+        self.lock = threading.Condition()
+        self.jobs: list[dict] = []
+        self.current: dict | None = None
+        self.messages: list[dict] = []
+        self.number_messages = 0
+
+    ### Choices ###
+
+    @property
+    def notes_path(self) -> Path:
+        return kit.OUTPUT_FOLDER / "notes.json"
+
+    def get_notes(self) -> dict[str, str]:
+        return kit.load_json(self.notes_path) if self.notes_path.exists() else {}
+
+    def save(self, path: Path, content: dict) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(content, indent=4, ensure_ascii=False), encoding="utf-8")
+
+    def choose(self, name: str, number: int | None) -> None:
+        """
+        Choose a variant, or cancel the choice without any number.
+        """
+        self.check_name(name)
+        with self.lock:
+            if number is not None:
+                kit.choose_variant(name=name, number=int(number))
+                return
+            choices = kit.get_choices()
+            if choices.pop(name, None) is not None:
+                self.save(kit.OUTPUT_FOLDER / "choices.json", choices)
+
+    def write_note(self, name: str, text: str) -> None:
+        self.check_name(name)
+        with self.lock:
+            notes = {**self.get_notes(), name: str(text).strip()}
+            self.save(self.notes_path, {key: note for key, note in notes.items() if note})
+
+    def check_name(self, name: str) -> None:
+        if name not in self.images:
+            raise SystemExit(f"Unknown image: {name}")
+
+    ### Generations ###
+
+    def add_jobs(self, names: list[str], action: str, count: int = 4) -> None:
+        """
+        Add some work to do.
+
+        Parameters
+        ----------
+        names : list[str]
+            Images to generate, empty to install the choices.
+        action : str
+            "add" for more variants, "replace" to also remove the previous ones, or "install".
+        count : int, optional (default is 4)
+            Number of variants to generate for each image.
+        """
+        if action not in ("add", "replace", "install"):
+            raise SystemExit(f"Unknown action: {action}")
+        for name in names:
+            self.check_name(name)
+        count = min(max(int(count), 1), MAX_VARIANTS)
+        with self.lock:
+            waiting = [job["name"] for job in self.jobs]
+            self.jobs += [
+                {"name": name, "action": action, "count": count}
+                for name in ([""] if action == "install" else self.sort(names)) if name not in waiting]
+            self.lock.notify_all()
+
+    def sort(self, names: list[str]) -> list[str]:
+        # The references are needed by the other images
+        return sorted(names, key=list(self.images).index)
+
+    def cancel(self) -> None:
+        with self.lock:
+            self.jobs = []
+
+    def add_message(self, text: str, is_error: bool = False) -> None:
+        self.number_messages += 1
+        self.messages = [
+            *self.messages[-4:], {"id": self.number_messages, "text": text, "is_error": is_error}]
+
+    def generate(self, name: str, action: str, count: int) -> None:
+        """
+        Generate new variants, whose numbers and thus whose seeds have never been used.
+        """
+        old_variants = kit.get_variants(name)
+        last_number = max((int(path.stem) for path in old_variants), default=0)
+        kit.generate_images(
+            comfy=self.comfy, images={name: self.images[name]},
+            number_variants=last_number + count, batch_size=self.batch_size,
+            first_number=last_number + 1)
+        if action == "replace":
+            with self.lock:
+                chosen = kit.get_choices().get(name)
+                for path in old_variants:
+                    if int(path.stem) != chosen:
+                        path.unlink(missing_ok=True)
+                        kit.get_cutout_path(path).unlink(missing_ok=True)
+
+    def install(self) -> None:
+        """
+        Put the chosen images in the game, and update the list of its images.
+        """
+        choices = kit.get_choices()
+        images = {
+            name: image for name, image in kit.load_images_dict().items()
+            if name in choices or image["kind"] == "compose" or (
+                image["kind"] == "neutral" and
+                kit.get_character_name(image["references"][0]) in choices)}
+        installed = kit.install_images(images=images)
+        result = subprocess.run(
+            [sys.executable, str(ASSETS_SCRIPT)], capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            raise SystemExit(
+                f"{len(installed)} images installées, mais la liste des images du jeu n'a pas été "
+                f"mise à jour : {result.stderr.strip()[-300:]}")
+        self.add_message(f"{len(installed)} images installées dans le jeu.")
+
+    def work(self) -> None:
+        """
+        Execute the jobs, until the program is closed.
+        """
+        while True:
+            with self.lock:
+                while self.jobs == []:
+                    self.lock.wait()
+                self.current = self.jobs.pop(0)
+            self.execute(self.current)
+            self.current = None
+
+    def execute(self, job: dict) -> None:
+        try:
+            if job["action"] == "install":
+                self.install()
+            else:
+                self.generate(**job)
+        # The kit stops with this exception when something is wrong
+        except (Exception, SystemExit) as error:  # pylint: disable=broad-exception-caught
+            # The next ones would fail too
+            is_closed = "does not answer" in str(error)
+            if is_closed:
+                self.cancel()
+            self.add_message(
+                f"ComfyUI ne répond pas sur {self.comfy.server}. Est-il ouvert ?" if is_closed
+                else f"{job['name']} : {error}".removeprefix(" : "), is_error=True)
+
+    ### State ###
+
+    def get_description(self) -> dict:
+        """
+        Get what never changes: the images, their group and their prompt.
+        """
+        names = kit.load_json(NAMES_PATH)
+        return {
+            "groups": {key: names.get(key, {}).get("name", key) for key in self.characters},
+            "images": {
+                name: {
+                    "group": get_group(name, self.characters), "kind": image["kind"],
+                    "prompts": [
+                        alternative["prompt"] for alternative in image.get("alternatives", [image])],
+                    "is_optional": image.get("is_optional", False)}
+                for name, image in self.images.items()},
+            "notes": self.get_notes()}
+
+    def get_state(self) -> dict:
+        choices = kit.get_choices()
+        return {
+            "images": [
+                get_state_of_image(name, image, choices) for name, image in self.images.items()],
+            "jobs": self.jobs, "current": self.current, "messages": self.messages}
+
+    def get_image(self, name: str, number: str, version: str, size: int) -> bytes:
+        self.check_name(name)
+        for path in kit.get_variants(name):
+            if path.stem == number:
+                cutout = kit.get_cutout_path(path)
+                return create_thumbnail(cutout if cutout.exists() else path, version, size)
+        raise SystemExit(f"Unknown variant: {number}")
+
+
+class Handler(BaseHTTPRequestHandler):
+    """
+    Answers to the requests of the page.
+    """
+
+    studio: Studio
+
+    def is_allowed(self) -> bool:
+        """
+        Refuse the requests made by other websites opened in the browser.
+        """
+        address = f":{self.server.server_address[1]}"
+        hosts = (HOST + address, "localhost" + address)
+        origin = self.headers.get("Origin")
+        return self.headers.get("Host") in hosts and (
+            origin is None or origin.removeprefix("http://") in hosts)
+
+    def answer(self, content: bytes, content_type: str, status: int = 200) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header(
+            "Cache-Control", "max-age=86400" if content_type == "image/webp" else "no-store")
+        self.end_headers()
+        self.wfile.write(content)
+
+    def answer_json(self, content: dict, status: int = 200) -> None:
+        self.answer(json.dumps(content).encode(), "application/json", status)
+
+    def do_GET(self) -> None:  # pylint: disable=invalid-name
+        url = urllib.parse.urlsplit(self.path)
+        query = dict(urllib.parse.parse_qsl(url.query))
+        if not self.is_allowed():
+            self.answer_json({"error": "Forbidden"}, 403)
+        elif url.path == "/":
+            self.answer(PAGE_PATH.read_bytes(), "text/html; charset=utf-8")
+        elif url.path == "/description":
+            self.answer_json(self.studio.get_description())
+        elif url.path == "/state":
+            self.answer_json(self.studio.get_state())
+        elif url.path == "/image":
+            try:
+                self.answer(self.studio.get_image(
+                    query.get("name", ""), query.get("number", ""), query.get("version", ""),
+                    0 if "full" in query else THUMBNAIL_SIZE), "image/webp")
+            except (SystemExit, OSError) as error:
+                self.answer_json({"error": str(error)}, 404)
+        else:
+            self.answer_json({"error": "Unknown address"}, 404)
+
+    def do_POST(self) -> None:  # pylint: disable=invalid-name
+        length = int(self.headers.get("Content-Length", 0))
+        if not self.is_allowed() or length > MAX_BODY_SIZE or \
+                self.headers.get("Content-Type") != "application/json":
+            self.answer_json({"error": "Forbidden"}, 403)
+            return
+        actions = {
+            "/choose": self.studio.choose, "/note": self.studio.write_note,
+            "/jobs": self.studio.add_jobs, "/cancel": self.studio.cancel}
+        try:
+            actions[self.path](**json.loads(self.rfile.read(length)))
+            self.answer_json(self.studio.get_state())
+        except (SystemExit, KeyError, TypeError, ValueError) as error:
+            self.answer_json({"error": str(error)}, 400)
+
+    def log_message(self, *args) -> None:  # pylint: disable=arguments-differ
+        # Only the progress of the generations is displayed in the terminal
+        pass
+
+#################
+### Execution ###
+#################
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.strip().split("\n", maxsplit=1)[0])
+    parser.add_argument("--server", default=kit.DEFAULT_SERVER, help="address of ComfyUI")
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="port of the page")
+    parser.add_argument(
+        "--batch", type=int, default=4, help="variants generated at the same time")
+    parser.add_argument("--no-browser", action="store_true", help="do not open the browser")
+    arguments = parser.parse_args()
+
+    Handler.studio = Studio(server=arguments.server, batch_size=arguments.batch)
+    threading.Thread(target=Handler.studio.work, daemon=True).start()
+    server = ThreadingHTTPServer((HOST, arguments.port), Handler)
+    address = f"http://{HOST}:{arguments.port}"
+    print(f"Page opened on {address}. Press Ctrl+C to close it.", flush=True)
+    if not arguments.no_browser:
+        webbrowser.open(address)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Closed.")
+
+
+if __name__ == "__main__":
+    main()

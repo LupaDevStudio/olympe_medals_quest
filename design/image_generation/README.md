@@ -32,7 +32,25 @@ python design/image_generation/generate_images.py check
 
 L'application de bureau écoute souvent sur le port 8000 au lieu de 8188. Dans ce cas, ajoutez `--server http://127.0.0.1:8000` juste après `generate_images.py`.
 
+## La page de sélection
+
+Le plus simple est de tout faire depuis le navigateur, avec ComfyUI ouvert :
+
+```bash
+python design/image_generation/app.py
+```
+
+- **Cliquer sur une image** la choisit, et cliquer de nouveau annule le choix. « Agrandir » permet de comparer les variantes avec les flèches du clavier.
+- **Ajouter** crée de nouvelles variantes. **Remplacer** fait de même, puis supprime les anciennes, sauf celle qui est choisie. Les nouvelles sont toujours différentes des précédentes.
+- **Compléter** et **Remplacer les non choisies** font la même chose pour tout un personnage.
+- **Remarque** : notez ce qui ne va pas, puis utilisez « Copier le bilan » pour tout récupérer.
+- **Installer dans le jeu** n'installe que les images choisies, et met à jour `src/assets/images.ts`.
+
+Les choix sont les mêmes que ceux de la commande `choose`. Si les prompts changent, relancez la page. L'option `--server` indique une autre adresse de ComfyUI, comme ci-dessus, et `--batch 2` réduit la mémoire utilisée.
+
 ## Ordre conseillé
+
+Les commandes ci-dessous font la même chose que la page.
 
 ### 1. Les références des personnages
 

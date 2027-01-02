@@ -728,7 +728,8 @@ def get_reference_paths(image: dict) -> list[Path]:
 
 
 def generate_images(
-        comfy: ComfyUI, images: dict[str, dict], number_variants: int, batch_size: int) -> None:
+        comfy: ComfyUI, images: dict[str, dict], number_variants: int, batch_size: int,
+        first_number: int = 1) -> None:
     """
     Generate the missing variants of the images, then remove their background if needed.
 
@@ -742,6 +743,8 @@ def generate_images(
         Number of variants wanted for each image. Those already generated are kept.
     batch_size : int
         Maximum number of variants generated at the same time.
+    first_number : int, optional (default is 1)
+        Number of the first variant to generate, to ignore the previous ones.
     """
     # The images made by the same model are generated together, to load it only once
     ordered = sorted(
@@ -764,7 +767,8 @@ def generate_images(
         is_comparison = len(strengths) > 1
         list_paths = [
             folder / f"{number}.png"
-            for number in range(1, (len(strengths) if is_comparison else number_variants) + 1)]
+            for number in range(
+                first_number, (len(strengths) if is_comparison else number_variants) + 1)]
         missing = [path for path in list_paths if not path.exists()]
         alternatives = image.get("alternatives", [])
         step = 1 if is_comparison or len(alternatives) > 1 else batch_size

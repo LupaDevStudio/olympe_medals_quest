@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images d'Olympe's Medal Quest</title>
+<style>
+  :root {
+    --back: #141d2e; --card: #1d293f; --line: #33435f; --text: #f2f5fa; --soft: #a9b7cd;
+    --gold: #f8c24e; --blue: #2a8fa8; --red: #ff7a70; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; display: grid; grid-template-columns: 220px 1fr; height: 100vh;
+    background: var(--back); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+  button, select, input { font: inherit; color: inherit; }
+  button { border: 1px solid var(--line); background: var(--card); border-radius: 8px;
+    padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  nav { overflow-y: auto; padding: 16px 10px; border-right: 1px solid var(--line); }
+  nav h1 { font-size: 16px; margin: 0 8px 14px; }
+  nav button { display: flex; width: 100%; justify-content: space-between; gap: 8px;
+    background: none; border-color: transparent; text-align: left; }
+  nav button[aria-current=true] { background: var(--card); border-color: var(--line); }
+  nav small { color: var(--soft); font-variant-numeric: tabular-nums; }
+  nav .done small { color: var(--gold); }
+  main { overflow-y: auto; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--back);
+    border-bottom: 1px solid var(--line); padding: 12px 24px; display: flex; flex-wrap: wrap;
+    gap: 10px; align-items: center; }
+  header h2 { margin: 0 auto 0 0; font-size: 22px; }
+  select { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+  #progress { flex-basis: 100%; color: var(--soft); display: flex; gap: 12px; align-items: center; }
+  #progress b { color: var(--gold); font-weight: 600; }
+  #list { padding: 8px 24px 60px; }
+  .row { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .row > div:first-child { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row h3 { margin: 0; font-size: 17px; }
+  .state { color: var(--soft); margin-right: auto; }
+  .state.chosen { color: var(--gold); }
+  .variants { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .variant { position: relative; }
+  .variant > button:first-child { padding: 0; width: 190px; height: 190px; overflow: hidden;
+    display: block; background: #2b3245; border: 3px solid transparent; }
+  .wide .variant > button:first-child { width: 250px; }
+  .variant.chosen > button:first-child { border-color: var(--gold); }
+  .variant img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .variant span { position: absolute; left: 10px; top: 8px; font-weight: 700;
+    text-shadow: 0 0 4px #000, 0 0 4px #000; pointer-events: none; }
+  .variant.chosen span { color: var(--gold); }
+  .variant .zoom { position: absolute; right: 8px; bottom: 8px; padding: 2px 9px; }
+  .note { width: min(100%, 640px); background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 10px; }
+  details { color: var(--soft); margin-top: 8px; max-width: 900px; }
+  #messages { position: fixed; right: 20px; bottom: 20px; z-index: 5; display: grid; gap: 8px;
+    max-width: 460px; }
+  #messages div { background: var(--card); border: 1px solid var(--gold); border-radius: 8px;
+    padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #messages .error { border-color: var(--red); }
+  dialog { border: 0; padding: 0; background: #2b3245; color: var(--text); border-radius: 12px;
+    max-width: 96vw; max-height: 96vh; }
+  dialog::backdrop { background: #080c14dd; }
+  dialog img { display: block; max-width: 92vw; max-height: calc(96vh - 62px); margin: auto;
+    min-height: 300px; object-fit: contain; }
+  dialog div { display: flex; gap: 8px; padding: 12px; align-items: center; background: var(--card); }
+  dialog strong { margin-right: auto; }
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    nav { display: flex; padding: 8px; border: 0; } nav h1 { display: none; }
+    nav button { width: auto; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<nav aria-label="Personnages et types d'images"><h1>Images du jeu</h1><div id="groups" style="display:contents"></div></nav>
+<main>
+  <header>
+    <h2 id="title"></h2>
+    <label>Afficher
+      <select id="filter"><option value="all">tout</option><option value="todo">à choisir</option><option value="old">anciennes</option></select></label>
+    <label>Variantes à créer
+      <select id="count"><option>2</option><option selected>4</option><option>8</option></select></label>
+    <button id="complete">Compléter les non choisies</button>
+    <button id="renew">Remplacer les non choisies</button>
+    <button id="copy">Copier le bilan</button>
+    <button id="install">Installer dans le jeu</button>
+    <div id="progress" role="status"></div>
+  </header>
+  <div id="list"></div>
+</main>
+<dialog id="viewer">
+  <img alt="">
+  <div><strong></strong><button data-move="-1">← Précédente</button><button data-move="1">Suivante →</button>
+    <button id="pick"></button><button id="close">Fermer</button></div>
+</dialog>
+<div id="messages" role="alert"></div>
+<script>
+const $ = id => document.getElementById(id);
+const GROUPS = { backgrounds: 'Décors', arenas: 'Arènes', title: 'Écran titre', flags: 'Drapeaux', others: 'Autres' };
+const LABELS = {
+  happy: 'Content', delighted: 'Ravi', proud: 'Fier', thinking: 'Songeur', surprised: 'Surpris', angry: 'Fâché',
+  sad: 'Triste', embarrassed: 'Embarrassé', disinterested: 'Blasé', worry: 'Inquiet', malicious: 'Malicieux',
+  happy_wink: 'Clin d\'œil', happy_clay: 'Content, avec de l\'argile', embarrassed_clay: 'Embarrassé, avec de l\'argile',
+  blushing: 'Rougissant',
+};
+const WOMEN = ['olympe', 'ariane', 'diana', 'daphne', 'theresa', 'clio'];
+const FEMININE = {
+  Ravi: 'Ravie', Fier: 'Fière', Songeur: 'Songeuse', Surpris: 'Surprise', Fâché: 'Fâchée', Embarrassé: 'Embarrassée',
+  Blasé: 'Blasée', Inquiet: 'Inquiète', Malicieux: 'Malicieuse', Content: 'Contente' };
+const KINDS = {
+  reference: 'Référence', retouch: 'Référence corrigée', frame: 'Portrait du générique', full_body: 'En pied' };
+let description, state = { images: [], jobs: [], messages: [], current: null };
+let group = localStorage.getItem('group'), viewed = null;
+const seenMessages = new Set();
+const signatures = new Map();
+
+function create(tag, properties = {}, ...children) {
+  const element = Object.assign(document.createElement(tag), properties);
+  element.append(...children);
+  return element;
+}
+
+function getLabel(name) {
+  const { kind } = description.images[name];
+  const id = name.split('/').pop().replace(/\.\w+$/, '');
+  if (kind === 'expression' && LABELS[id]) {
+    return WOMEN.includes(description.images[name].group)
+      ? LABELS[id].replace(/^[^\s,]+/, word => FEMININE[word] ?? word) : LABELS[id];
+  }
+  return KINDS[kind] ?? id.replaceAll('_', ' ');
+}
+const getUrl = (name, { number, version }, isFull) =>
+  `/image?${new URLSearchParams({ name, number, version, ...(isFull ? { full: 1 } : {}) })}`;
+const getImage = name => state.images.find(image => image.name === name);
+const getGroupName = id => description.groups[id] ?? GROUPS[id];
+const isTodo = image => image.choice === null;
+const isOld = image => image.variants.some(variant =>
+  variant.is_old && (image.choice === null || image.choice === variant.number));
+const getGroupImages = id => state.images.filter(({ name }) => description.images[name].group === id);
+
+function showMessage(text, isError) {
+  const message = create('div', { textContent: text, className: isError ? 'error' : '' });
+  $('messages').append(message);
+  setTimeout(() => message.remove(), isError ? 15000 : 6000);
+}
+
+async function send(path, body = {}) {
+  try {
+    const response = await fetch(path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const content = await response.json();
+    if (!response.ok) { throw new Error(content.error); }
+    if (content.images) { update(content); }
+  } catch (error) { showMessage(error.message, true); }
+}
+
+const choose = (name, number) =>
+  send('/choose', { name, number: getImage(name).choice === number ? null : number });
+
+function generate(names, action) {
+  if (names.length === 0) { showMessage('Tout est déjà choisi ici.'); return; }
+  const count = Number($('count').value);
+  const removed = names.reduce((sum, name) => {
+    const { variants, choice } = getImage(name);
+    return sum + variants.filter(({ number }) => number !== choice).length;
+  }, 0);
+  if (action === 'replace' && removed > 0 && !confirm(
+    `${removed} variante(s) seront supprimées une fois les nouvelles créées. La variante choisie est gardée. Continuer ?`)) {
+    return;
+  }
+  send('/jobs', { names, action, count });
+}
+
+function createRow(image) {
+  const { name, variants, choice } = image;
+  const { prompts, kind, is_optional: isOptional } = description.images[name];
+  const isWaiting = state.jobs.some(job => job.name === name);
+  const isRunning = state.current?.name === name;
+  const status = isRunning ? 'Génération en cours…' : isWaiting ? 'En attente' : choice !== null ? `Variante ${choice} choisie`
+    : variants.length === 0 ? 'Pas encore générée' : 'À choisir';
+  const head = create('div', {},
+    create('h3', { textContent: getLabel(name) }),
+    create('span', {
+      className: choice !== null ? 'state chosen' : 'state',
+      textContent: status + (isOptional ? ' (facultative)' : '') + (isOld(image) ? ' – créée avant la référence actuelle' : '') }),
+    create('button', { textContent: variants.length === 0 ? 'Générer' : 'Ajouter', onclick: () => generate([name], 'add') }));
+  if (variants.length > 0) {
+    head.append(create('button', { textContent: 'Remplacer', onclick: () => generate([name], 'replace') }));
+  }
+  const list = create('div', { className: 'variants' }, ...variants.map(variant => create('div',
+    { className: variant.number === choice ? 'variant chosen' : 'variant' },
+    create('button', {
+      onclick: () => choose(name, variant.number), ariaLabel: `Choisir la variante ${variant.number}`,
+      ariaPressed: String(variant.number === choice) },
+    create('img', { src: getUrl(name, variant), loading: 'lazy', alt: '' })),
+    create('span', { textContent: variant.number }),
+    create('button', {
+      className: 'zoom', textContent: 'Agrandir', onclick: () => openViewer(name, variant.number) }))));
+  const note = create('input', {
+    className: 'note', value: description.notes[name] ?? '', placeholder: 'Remarque, par exemple « pas assez de barbe »',
+    ariaLabel: `Remarque sur ${getLabel(name)}`,
+    onchange: event => { description.notes[name] = event.target.value; send('/note', { name, text: event.target.value }); } });
+  return create('section', {
+    className: ['room', 'arena', 'flag'].includes(kind) ? 'row wide' : 'row' },
+  head, list, note, create('details', {}, create('summary', { textContent: 'Prompt' }),
+    ...prompts.map((prompt, index) => create('p', {
+      textContent: prompts.length > 1 ? `Description ${index + 1} : ${prompt}` : prompt }))));
+}
+
+function update(newState) {
+  state = newState;
+  const ids = [...Object.keys(description.groups), ...Object.keys(GROUPS)].filter(id => getGroupImages(id).length > 0);
+  if (!ids.includes(group)) { [group] = ids; }
+  $('groups').replaceChildren(...ids.map(id => {
+    const images = getGroupImages(id);
+    const number = images.filter(image => !isTodo(image)).length;
+    return create('button', {
+      className: number === images.length ? 'done' : '', ariaCurrent: String(id === group),
+      onclick: () => { group = id; localStorage.setItem('group', id); signatures.clear(); $('list').replaceChildren(); update(state); document.querySelector('main').scrollTop = 0; } },
+    create('span', { textContent: getGroupName(id) }), create('small', { textContent: `${number}/${images.length}` }));
+  }));
+  $('title').textContent = getGroupName(group);
+
+  const filter = $('filter').value;
+  const images = getGroupImages(group).filter(image =>
+    filter === 'all' || (filter === 'todo' ? isTodo(image) : isOld(image)));
+  const rows = new Map([...$('list').children].map(row => [row.dataset.name, row]));
+  const wanted = images.map(image => {
+    const signature = JSON.stringify([image, state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
+    let row = rows.get(image.name);
+    // Only what has changed is displayed again, to keep the scroll and the text being written
+    if (row === undefined || signatures.get(image.name) !== signature) {
+      const isWriting = row?.contains(document.activeElement) && document.activeElement.className === 'note';
+      if (isWriting) { return row; }
+      const newRow = createRow(image);
+      newRow.dataset.name = image.name;
+      row?.replaceWith(newRow);
+      row = newRow;
+      signatures.set(image.name, signature);
+    }
+    return row;
+  });
+  const current = [...$('list').children];
+  if (current.length !== wanted.length || wanted.some((row, index) => row !== current[index])) {
+    $('list').replaceChildren(...wanted);
+  }
+  if (wanted.length === 0) { $('list').replaceChildren(create('p', { textContent: 'Rien à afficher avec ce filtre.' })); }
+
+  const { jobs, current: job } = state;
+  $('progress').hidden = job === null && jobs.length === 0;
+  if (job !== null || jobs.length > 0) {
+    const shown = job ?? jobs[0];
+    const text = shown.action === 'install' ? 'Installation dans le jeu'
+      : `${getGroupName(description.images[shown.name].group)}, ${getLabel(shown.name).toLowerCase()}`;
+    $('progress').replaceChildren(create('b', { textContent: text }), create('span', { textContent: `${jobs.length} en attente` }),
+      ...(jobs.length > 0 ? [create('button', { textContent: 'Vider la file', onclick: () => send('/cancel') })] : []));
+  }
+  for (const { id, text, is_error: isError } of state.messages) {
+    if (!seenMessages.has(id)) { seenMessages.add(id); showMessage(text, isError); }
+  }
+  if (viewed !== null) { showViewed(); }
+}
+
+function showViewed() {
+  const { variants, choice } = getImage(viewed.name);
+  const variant = variants.find(({ number }) => number === viewed.number);
+  if (variant === undefined) { $('viewer').close(); return; }
+  const url = getUrl(viewed.name, variant, true), image = $('viewer').querySelector('img');
+  if (image.getAttribute('src') !== url) { image.src = url; }
+  $('viewer').querySelector('strong').textContent = `${getLabel(viewed.name)}, variante ${viewed.number}`;
+  $('pick').textContent = choice === viewed.number ? 'Annuler ce choix' : 'Choisir';
+}
+function openViewer(name, number) { viewed = { name, number }; showViewed(); $('viewer').showModal(); }
+function move(step) {
+  const numbers = getImage(viewed.name).variants.map(({ number }) => number);
+  viewed.number = numbers[(numbers.indexOf(viewed.number) + step + numbers.length) % numbers.length];
+  showViewed();
+}
+$('viewer').onclose = () => { viewed = null; };
+$('viewer').onclick = event => { if (event.target === $('viewer')) { $('viewer').close(); } };
+$('viewer').onkeydown = event => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (step) { event.preventDefault(); move(step); }
+};
+document.querySelectorAll('[data-move]').forEach(button => { button.onclick = () => move(Number(button.dataset.move)); });
+$('pick').onclick = () => choose(viewed.name, viewed.number);
+$('close').onclick = () => $('viewer').close();
+$('filter').onchange = () => update(state);
+const getTodo = () => getGroupImages(group).filter(image => isTodo(image) && !description.images[image.name].is_optional).map(({ name }) => name);
+$('complete').onclick = () => generate(getTodo(), 'add');
+$('renew').onclick = () => generate(getTodo(), 'replace');
+$('install').onclick = () => {
+  if (confirm('Les images choisies remplaceront celles du jeu. Les anciennes sont copiées dans output/backup. Continuer ?')) {
+    send('/jobs', { names: [], action: 'install' });
+  }
+};
+$('copy').onclick = async () => {
+  const lines = state.images.filter(({ name, choice, variants }) => description.notes[name] || (choice === null && variants.length > 0))
+    .map(({ name, choice }) => `${name} : ${choice === null ? 'pas de choix' : `variante ${choice}`}${description.notes[name] ? ` (${description.notes[name]})` : ''}`);
+  await navigator.clipboard.writeText(lines.join('\n') || 'Toutes les images générées sont choisies.');
+  showMessage('Bilan copié : images sans choix et remarques.');
+};
+
+async function refresh() {
+  try {
+    const response = await fetch('/state');
+    update(await response.json());
+    document.title = state.jobs.length > 0 || state.current ? `(${state.jobs.length + 1}) Images du jeu` : 'Images du jeu';
+  } catch { $('progress').hidden = false; $('progress').textContent = 'Le programme est fermé. Relancez-le dans le terminal.'; }
+  setTimeout(refresh, 1500);
+}
+fetch('/description').then(response => response.json()).then(content => { description = content; refresh(); });
+</script>
+</body>
+</html>
