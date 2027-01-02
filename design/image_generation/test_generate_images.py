@@ -20,7 +20,8 @@ from unittest import mock
 
 from PIL import (
     Image,
-    ImageDraw
+    ImageDraw,
+    ImageOps
 )
 
 ### Local imports ###
@@ -151,32 +152,50 @@ class TestImagePrompts(unittest.TestCase):
                         self.assertIn(value[0], workflow)
 
     def test_zoom(self):
-        name = "backgrounds/olympe_phone.jpg"
-        image = kit.load_images_dict()[name]
+        name, place_name = "backgrounds/olympe_phone.jpg", "backgrounds/office.jpg"
         size = kit.GENERATION_SIZE["background"]
-        place = Image.new("RGB", size, "blue")
-        ImageDraw.Draw(place).rectangle((150, 700, 250, 800), fill="black")
+        place = Image.new("RGB", size, "#3A5A80")
+        draw = ImageDraw.Draw(place)
+        # A telephone on the right, and a navy armchair which is bigger
+        draw.rectangle((540, 880, 660, 960), fill="#101014")
+        draw.rectangle((200, 750, 450, 900), fill="#20284A")
+        list_zooms: list[Image.Image] = []
+
+        class Upscaler():
+            """Only give back the image, twice bigger."""
+
+            def upload(self, path: Path) -> str:
+                with Image.open(path) as image:
+                    list_zooms.append(image.convert("RGB"))
+                return path.name
+
+            def run(self, workflow: dict) -> list[Image.Image]:
+                return [ImageOps.scale(list_zooms[-1], 2)]
+
         with tempfile.TemporaryDirectory() as temporary_folder:
             output = Path(temporary_folder)
             with mock.patch.object(kit, "OUTPUT_FOLDER", output):
-                create_variant(folder=output, name="backgrounds/office.jpg", kind="background")
-                place.save(output / "variants" / "backgrounds" / "office.jpg" / "1.png")
-                # The point chosen by the user is in the upper half of the zoom
-                kit.save_json(output / "zooms.json", {name: [200 / size[0], 750 / size[1]]})
-                path, = kit.get_reference_paths(image)
-                with Image.open(path) as zoom:
-                    self.assertEqual(zoom.size, size)
-                    self.assertLess(
-                        zoom.getpixel((size[0] // 2, round(kit.ZOOM_CENTER * size[1])))[2], 10)
-                    self.assertGreater(zoom.getpixel((size[0] // 2, size[1] - 100))[2], 240)
-
-    def test_changes_of_a_place(self):
-        reference = Image.linear_gradient("L").convert("RGB")
-        lighter = reference.point(lambda value: round(90 + 0.6 * value))
-        ImageDraw.Draw(lighter).rectangle((100, 100, 140, 140), fill="black")
-        matched = kit.match_colors(reference, lighter)
-        self.assertLess(
-            abs(matched.getpixel((10, 200))[0] - reference.getpixel((10, 200))[0]), 25)
+                create_variant(folder=output, name=place_name, kind="background")
+                place.save(output / "variants" / place_name / "1.png")
+                images = {name: kit.load_images_dict()[name]}
+                kit.generate_images(Upscaler(), images, number_variants=2, batch_size=4)
+                # The telephone is centred, and the two variants have a different width
+                for zoom in list_zooms:
+                    x, y = zoom.width // 2, round(kit.ZOOM_CENTER * zoom.height)
+                    self.assertEqual(zoom.getpixel((x, y)), (16, 16, 20))
+                self.assertLess(list_zooms[0].width, list_zooms[1].width)
+                with Image.open(output / "variants" / name / "2.png") as result:
+                    self.assertEqual(result.size, kit.GAME_SIZE["zoom"])
+                # The point chosen by the user is only used for the same variant of the place
+                for variant, color in ((1, (32, 40, 74)), (2, (16, 16, 20))):
+                    kit.save_json(output / "zooms.json", {
+                        name: {"variant": variant, "point": [325 / size[0], 825 / size[1]]}})
+                    kit.generate_images(
+                        Upscaler(), images, number_variants=variant + 2, batch_size=4,
+                        first_number=variant + 2)
+                    zoom = list_zooms[-1]
+                    self.assertEqual(zoom.getpixel(
+                        (zoom.width // 2, round(kit.ZOOM_CENTER * zoom.height))), color)
 
     def test_places_follow_the_style_of_others(self):
         images = kit.load_images_dict()

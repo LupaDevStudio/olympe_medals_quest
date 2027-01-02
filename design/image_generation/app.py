@@ -166,9 +166,13 @@ class Studio():
         Choose the point of the model on which a zoom is centred, in proportion of its size.
         """
         self.check_name(name)
-        point = [min(max(float(value), 0), 1) for value in (x, y)]
+        place = kit.get_chosen_variant(self.images[name]["references"][0])
+        if place is None:
+            raise SystemExit("Choose the place first.")
+        zoom = {
+            "variant": int(place.stem), "point": [min(max(float(value), 0), 1) for value in (x, y)]}
         with self.lock:
-            kit.save_json(kit.OUTPUT_FOLDER / "zooms.json", {**kit.get_zooms(), name: point})
+            kit.save_json(kit.OUTPUT_FOLDER / "zooms.json", {**kit.get_zooms(), name: zoom})
 
     def check_name(self, name: str) -> None:
         if name not in self.images:
@@ -295,7 +299,7 @@ class Studio():
                     "group": get_group(name, self.characters), "kind": image["kind"],
                     "prompts": [
                         alternative["prompt"] for alternative in image.get("alternatives", [image])],
-                    "needs": self.get_needs(image), "is_zoom": "zoom" in image,
+                    "needs": self.get_needs(image), "is_zoom": image["kind"] == "zoom",
                     "is_optional": image.get("is_optional", False)}
                 for name, image in self.images.items()}}
 

@@ -875,17 +875,21 @@
             "prompt": "The immense pavilion of medals of a presidential palace, as monumental as the nave of a great museum. {palace} A very high vaulted ceiling with a glass dome, several storeys of balconies, two endless rows of tall glass cabinets with empty velvet shelves, which get smaller and smaller up to the far end of the hall, a long blue carpet in the centre, shafts of light falling from the dome. Wide-angle view, a feeling of grandeur."
         },
         "backgrounds/olympe_phone.jpg": {
-            "kind": "background_edit",
+            "kind": "zoom",
             "references": [
                 "backgrounds/office.jpg"
             ],
-            "zoom": [
-                0.48,
-                0.57,
-                0.4
+            "center": [
+                0.5,
+                0.6
             ],
-            "keeps_colors": true,
-            "prompt": "Redraw this enlarged and blurred image in high definition, with sharp edges and precise details. Exactly the same composition, the same framing, the same objects at the same places, the same colours, the same light and the same drawing style. The main subject is the old black rotary telephone on the desk, with its white dial and its handset on its cradle."
+            "widths": [
+                0.4,
+                0.5,
+                0.32,
+                0.6
+            ],
+            "prompt": "The telephone of the office, enlarged without drawing it again. Each variant shows a different width."
         },
         "backgrounds/olympe_tv.jpg": {
             "kind": "background_edit",

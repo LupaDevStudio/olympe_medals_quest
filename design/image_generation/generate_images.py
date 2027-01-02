@@ -71,7 +71,8 @@ GENERATION_SIZE = {
     "expression": (768, 768),
     "frame": (768, 768),
     "full_body": (832, 1248),
-    "ending": (832, 1472)
+    "ending": (832, 1472),
+    "zoom": (1080, 1920)
 }
 # Size of the images in the game
 GAME_SIZE = {
@@ -84,7 +85,8 @@ GAME_SIZE = {
     "neutral": (640, 640),
     "frame": (512, 512),
     "full_body": (1024, 1538),
-    "ending": (1080, 1920)
+    "ending": (1080, 1920),
+    "zoom": (1080, 1920)
 }
 STYLE_OF_KIND = {
     "background": "background",
@@ -105,10 +107,14 @@ JPG_QUALITY = 88
 ICON_LEVELS = (50, 190)
 # Intensity of the expressions: 0 is the neutral face, 1 is what the model does by itself
 EXPRESSION_STRENGTH = 0.7
-# The colours of a modified place are not corrected more than this
-COLOR_GAINS = (0.7, 1.4)
 # Vertical position of the centre of a zoom, in proportion of the image
 ZOOM_CENTER = 0.36
+# Detection of a black object in a place: width of the reduced image, part of its height where the
+# object can be, maximum level of its colours and minimum number of pixels
+DETECTION_WIDTH = 200
+DETECTION_AREA = (0.4, 0.75)
+BLACK_LEVEL = 45
+MIN_OBJECT_PIXELS = 60
 # Top of the head and height of the face in the references, in proportion of the image
 HEAD_TOP, HEAD_HEIGHT = 0.13, 0.42
 BACKGROUND_COLOR = "#D3D3D3"
@@ -196,7 +202,7 @@ def complete_prompt(data: dict, kind: str, prompt: str, style: str | None = None
         return f"{prompt} {data['styles'][style]}"
     if kind in EDIT_KINDS and kind != "background_edit":
         return prompt + " " + data["styles"]["character"]
-    if kind in ("background_edit", "arena_edit", "compose"):
+    if kind in ("background_edit", "arena_edit", "compose", "zoom"):
         return prompt
     return f"{prompt} {data['styles'].get(STYLE_OF_KIND[kind], '')}".strip()
 
@@ -775,62 +781,90 @@ def align_image(
 ##############
 
 
-def get_zooms() -> dict[str, list[float]]:
+def get_zooms() -> dict[str, dict]:
     """
-    Get the points on which the user has centred the zooms.
+    Get the points on which the user has centred the zooms, with the variant of the place.
     """
     path = OUTPUT_FOLDER / "zooms.json"
-    return load_json(path) if path.exists() else {}
+    zooms = load_json(path) if path.exists() else {}
+    return {name: zoom for name, zoom in zooms.items() if isinstance(zoom, dict)}
 
 
-def create_zoom(path: Path, name: str, zoom: list[float]) -> Path:
+def find_black_object(image: Image.Image) -> list[float] | None:
     """
-    Enlarge a part of a place, whose centre is put in the upper half of the result.
+    Find the centre of the biggest black object in the middle of a place, such as a telephone.
+
+    Parameters
+    ----------
+    image : Image.Image
+        Image of the place.
+
+    Returns
+    -------
+    list[float] | None
+        Centre of the object in proportion of the image, or None if there is not any.
+    """
+    width = DETECTION_WIDTH
+    height = round(width * image.height / image.width)
+    channels = image.convert("RGB").resize((width, height), Image.Resampling.BOX).split()
+    brightest = ImageChops.lighter(ImageChops.lighter(channels[0], channels[1]), channels[2])
+    remaining = {
+        (x, y) for x in range(width)
+        for y in range(round(DETECTION_AREA[0] * height), round(DETECTION_AREA[1] * height))
+        if brightest.getpixel((x, y)) < BLACK_LEVEL}
+    largest: list[tuple[int, int]] = []
+    while remaining:
+        group, waiting = [], [remaining.pop()]
+        while waiting:
+            x, y = waiting.pop()
+            group.append((x, y))
+            neighbours = remaining & {
+                (x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+            remaining -= neighbours
+            waiting += neighbours
+        largest = max(largest, group, key=len)
+    if len(largest) < MIN_OBJECT_PIXELS:
+        return None
+    return [
+        (min(values) + max(values) + 1) / 2 / size
+        for values, size in zip(zip(*largest), (width, height))]
+
+
+def create_zoom(path: Path, image: dict, width: float) -> Path:
+    """
+    Cut a part of a place, whose centre will be in the upper half of the result.
+
+    The centre is the point chosen by the user for this variant of the place, or else the black
+    object found in it.
 
     Parameters
     ----------
     path : Path
         Image of the place.
-    name : str
-        Name of the image to create.
-    zoom : list[float]
-        Default centre and width of the part, in proportion of the place.
+    image : dict
+        Description of the image to create.
+    width : float
+        Width of the part, in proportion of the place.
 
     Returns
     -------
     Path
-        Enlarged image, with the size of the place.
+        Part of the place, which is not enlarged yet.
     """
-    x, y = get_zooms().get(name, zoom[:2])
-    ratio = zoom[2]
-    with Image.open(path) as image:
-        width, height = image.size
-        left = min(max(x - ratio / 2, 0), 1 - ratio) * width
-        top = min(max(y - ZOOM_CENTER * ratio, 0), 1 - ratio) * height
-        result = image.convert("RGB").resize(
-            image.size, Image.Resampling.LANCZOS,
-            box=(left, top, left + ratio * width, top + ratio * height))
-    result_path = OUTPUT_FOLDER / "bases" / f"{Path(name).stem}_zoom.png"
+    zoom = get_zooms().get(image["name"], {})
+    with Image.open(path) as place:
+        place = place.convert("RGB")
+        x, y = zoom["point"] if zoom.get("variant") == int(path.stem) \
+            else find_black_object(place) or image["center"]
+        left = min(max(x - width / 2, 0), 1 - width)
+        top = min(max(y - ZOOM_CENTER * width, 0), 1 - width)
+        result = place.crop((
+            round(left * place.width), round(top * place.height),
+            round((left + width) * place.width), round((top + width) * place.height)))
+    result_path = OUTPUT_FOLDER / "bases" / f"{Path(image['name']).stem}_zoom.png"
     result_path.parent.mkdir(parents=True, exist_ok=True)
     result.save(result_path)
     return result_path
-
-
-def match_colors(reference: Image.Image, image: Image.Image) -> Image.Image:
-    """
-    Give to an image the brightness and the contrast of another one, for each colour.
-
-    The model often makes the colours lighter when it modifies a place.
-    """
-    wanted, current = (ImageStat.Stat(element.convert("RGB")) for element in (reference, image))
-    channels = []
-    for channel, *values in zip(
-            image.convert("RGB").split(), wanted.mean, wanted.stddev, current.mean, current.stddev):
-        wanted_mean, wanted_contrast, mean, contrast = values
-        gain = min(max(wanted_contrast / max(contrast, 1), COLOR_GAINS[0]), COLOR_GAINS[1])
-        channels.append(channel.point([
-            round(min(max(wanted_mean + gain * (value - mean), 0), 255)) for value in range(256)]))
-    return Image.merge("RGB", channels)
 
 
 ##################
@@ -856,8 +890,6 @@ def get_reference_paths(image: dict) -> list[Path]:
                 "Generate the reference first: generate "
                 f'"{get_character_name(character_id, use_retouch=False)}"')
         list_paths.append(path)
-    if "zoom" in image:
-        list_paths[0] = create_zoom(list_paths[0], image["name"], image["zoom"])
     return list_paths
 
 
@@ -905,7 +937,8 @@ def generate_images(
                 first_number, (len(strengths) if is_comparison else number_variants) + 1)]
         missing = [path for path in list_paths if not path.exists()]
         alternatives = image.get("alternatives", [])
-        step = 1 if is_comparison or len(alternatives) > 1 else batch_size
+        step = 1 if is_comparison or len(alternatives) > 1 or image["kind"] == "zoom" \
+            else batch_size
         for position in range(0, len(missing), step):
             batch = missing[position:position + step]
             start = time.time()
@@ -918,7 +951,13 @@ def generate_images(
                 image = {**image, **alternatives[(number - 1) % len(alternatives)]}
             if strengths != []:
                 image = {**image, "strength": strengths[number - 1 if is_comparison else 0]}
-            if image["kind"] in EDIT_KINDS:
+            if image["kind"] == "zoom":
+                # A place is enlarged without drawing it again, to keep exactly its style
+                width = image["widths"][(number - 1) % len(image["widths"])]
+                workflow = load_json(WORKFLOWS_FOLDER / "upscale_image.json")
+                set_input(workflow, "Image", image=comfy.upload(
+                    create_zoom(get_reference_paths(image)[0], image, width)))
+            elif image["kind"] in EDIT_KINDS:
                 list_files = [comfy.upload(path) for path in get_reference_paths(image)]
                 workflow = prepare_edit_workflow(image, seed, list_files, len(batch))
             else:
@@ -929,9 +968,9 @@ def generate_images(
                     with Image.open(get_reference_paths(image)[0]) as reference:
                         result = align_image(
                             reference, result, has_pose=image.get("has_pose", False))
-                if image.get("keeps_colors", False):
-                    with Image.open(get_reference_paths(image)[0]) as reference:
-                        result = match_colors(reference, result)
+                if image["kind"] == "zoom":
+                    result = ImageOps.fit(
+                        result, GENERATION_SIZE["zoom"], Image.Resampling.LANCZOS)
                 result.save(path)
             print(
                 f"[{index + 1}/{len(ordered)}] {name}: {len(batch)} variants, "

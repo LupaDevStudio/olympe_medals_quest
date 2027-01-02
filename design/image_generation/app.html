@@ -196,7 +196,8 @@ function createRow(image) {
   const { is_zoom: isZoom, needs } = description.images[name];
   if (isZoom && missing.length === 0) {
     head.append(create('button', {
-      textContent: state.zooms[name] ? 'Zoom centré' : 'Centrer le zoom',
+      // By default, the script finds the black object by itself
+      textContent: state.zooms[name]?.variant === getImage(needs[0]).choice ? 'Zoom centré à la main' : 'Centrer à la main',
       onclick: () => openViewer(needs[0], getImage(needs[0]).choice, name) }));
   }
   const list = create('div', { className: 'variants' }, ...variants.map(variant => create('div',
@@ -238,7 +239,7 @@ function update(newState) {
     filter === 'all' || (filter === 'todo' ? isTodo(image) : isOld(image)));
   const rows = new Map([...$('list').children].map(row => [row.dataset.name, row]));
   const wanted = images.map(image => {
-    const signature = JSON.stringify([image, state.notes[image.name], state.zooms[image.name], getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
+    const signature = JSON.stringify([image, state.notes[image.name], state.zooms[image.name], description.images[image.name].is_zoom && getImage(description.images[image.name].needs[0])?.choice, getMissing(image.name), state.jobs.some(({ name }) => name === image.name), state.current?.name === image.name]);
     let row = rows.get(image.name);
     // Only what has changed is displayed again, to keep the scroll and the text being written
     if (row === undefined || signatures.get(image.name) !== signature) {

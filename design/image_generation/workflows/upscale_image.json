@@ -1,0 +1,49 @@
+{
+    "1": {
+        "class_type": "LoadImage",
+        "_meta": {
+            "title": "Image"
+        },
+        "inputs": {
+            "image": "office.png"
+        }
+    },
+    "2": {
+        "class_type": "UpscaleModelLoader",
+        "_meta": {
+            "title": "Upscale model"
+        },
+        "inputs": {
+            "model_name": "RealESRGAN_x4plus.safetensors"
+        }
+    },
+    "3": {
+        "class_type": "ImageUpscaleWithModel",
+        "_meta": {
+            "title": "Enlarge"
+        },
+        "inputs": {
+            "upscale_model": [
+                "2",
+                0
+            ],
+            "image": [
+                "1",
+                0
+            ]
+        }
+    },
+    "4": {
+        "class_type": "SaveImage",
+        "_meta": {
+            "title": "Save"
+        },
+        "inputs": {
+            "filename_prefix": "olympe/upscale_image",
+            "images": [
+                "3",
+                0
+            ]
+        }
+    }
+}
